@@ -1,13 +1,13 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.Notifications;
-using Nato.Cms.Common.Mail;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -20,23 +20,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with <see cref="Notification"/> entities.
         /// </summary>
-        private readonly NotificationService _notificationService;
+        private readonly INotificationService _notificationService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NotificationController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
-        /// <param name="mailHandler">Handler to send mail messages with.</param>
-        /// <param name="urlService">Service for resolving URLs to the application.</param>
+        /// <param name="notificationService">Service for notifications within the application.</param>
         public NotificationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMailHandler mailHandler,
-            IUrlService urlService)
+            INotificationService notificationService)
             : base(logger, unitOfWork)
         {
-            _notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
+            _notificationService = notificationService;
         }
 
         /// <summary>
@@ -101,46 +99,46 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Deletes a <see cref="Notification"/>.
+        /// Processes a request to retrieve the delete <see cref="Notification"/>s modal.
         /// </summary>
-        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the <see cref="Notification"/> to delete.</param>
-        /// <returns>Confirmation view to delete <see cref="Notification"/>.</returns>
-        [HttpGet]
-        public ActionResult Delete(int id)
+        /// <param name="ids">The ids of <see cref="Notification"/> objects to retrieve.</param>
+        /// <returns>The modal for deleting <see cref="Notification"/>objects.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult DeleteNotificationsModal(IEnumerable<int> ids)
         {
-            var notificationToDelete = UnitOfWork.GetRepository<Notification>().Get(id);
-            RequireNotificationIsForCurrentUser(notificationToDelete);
-
-            return View(new DeleteNotificationViewModel(notificationToDelete));
+            var viewModels = ids ?? new List<int>();
+            return PartialView("_DeleteNotificationsConfirmationModal", viewModels);
         }
 
         /// <summary>
-        /// Processes a request to delete a <see cref="Notification"/>.
+        /// Delete a selection of <see cref="Notification"/>.
         /// </summary>
-        /// <param name="model">Details of the notification to delete.</param>
-        /// <returns>Redirect to Index on success.</returns>
+        /// <param name="ids">The Ids of the <see cref="Notification"/> to be deleted.</param>
+        /// <returns>The result of the operation.</returns>
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public RedirectToRouteResult Delete(DeleteNotificationViewModel model)
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult DeleteNotifications(IEnumerable<int> ids)
         {
-            var notificationToDelete = UnitOfWork.GetRepository<Notification>().Get(model.Id);
-            RequireNotificationIsForCurrentUser(notificationToDelete);
+            // Get all of the notifications requested.
+            var notifications = _notificationService.GetAll()
+                .Where(notification => ids.Contains(notification.Id))
+                .ToList();
 
-            _notificationService.Delete(notificationToDelete);
+            foreach (var notification in notifications)
+            {
+                // Validate each notification, if they are valid, delete.
+                RequireNotificationIsForCurrentUser(notification);
+                _notificationService.Delete(notification);
+            }
 
-            return RedirectToAction("Index");
-        }
+            // Create a temporary feedback message for when the page is reloaded.
+            if (notifications.Any())
+            {
+                TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, "Notification deleted successfully.");
+            }
 
-        /// <summary>
-        /// Deletes all notifications for the currently logged in user.
-        /// </summary>
-        /// <returns>Redirect to the index page.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public RedirectToRouteResult DeleteAll()
-        {
-            _notificationService.DeleteAllForUser(GetCurrentUser());
-            return RedirectToAction("Index");
+            return default(ActionResult);
         }
 
         /// <summary>

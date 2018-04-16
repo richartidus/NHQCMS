@@ -2,11 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Collaborations;
+using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -61,6 +64,54 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns view for adding new <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="DocumentCollaboration"/>.</param>
+        /// <returns>A view for adding a new <see cref="Collaborator"/> to a <see cref="DocumentCollaboration"/>.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        public ActionResult AddCollaboratorsModal(int id)
+        {
+            var collaboration = _collaborationService.Get(id);
+            var viewModel = new AddCollaboratorsViewModel(collaboration);
+
+            return PartialView("_AddCollaboratorsModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to add <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model containing details to add <see cref="Collaborator"/> entities.</param>
+        /// <returns>The result of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireCollaborationOriginator(nameof(AddCollaboratorsViewModel.CollaborationId))]
+        public ActionResult AddCollaborators(AddCollaboratorsViewModel viewModel)
+        {
+            var returnResult = PartialView("_AddCollaboratorsModal", viewModel);
+            Response.StatusCode = 400;
+            if (ModelState.IsValid)
+            {
+                // Convert collaborator view models to domain models.
+                var collaborators = ConvertCollaboratorViewModels(viewModel.Collaborators);
+                var collaboration = _collaborationService.Get(viewModel.CollaborationId.Value);
+
+                try
+                {
+                    _collaborationService.AddCollaborators(collaborators, collaboration);
+                    returnResult = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Returns view for starting a collaboration phase for the document
         /// </summary>
         /// <param name="id">Id of the document</param>
@@ -70,11 +121,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             RequireUserCanStartCollaboration(id);
 
-            var viewModel = new StartCollaborationViewModel()
+            var viewModel = new StartCollaborationViewModel(id)
             {
-                DocumentId = id,
                 EndDate = DateTime.UtcNow.Date
             };
+
             return PartialView("_StartCollaborationModal", viewModel);
         }
 
@@ -89,7 +140,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             RequireUserCanStartCollaboration(model.DocumentId);
 
-            ActionResult returnAction = PartialView("_StartCollaborationModalBody", model);
+            ActionResult returnAction = PartialView("_StartCollaborationModal", model);
+            Response.StatusCode = 400;
 
             if (ModelState.IsValid)
             {
@@ -112,7 +164,8 @@ namespace Nato.Cms.App.Web.Controllers
                             };
 
                             _collaborationService.StartCollaboration(collaborationDetails, currentUser);
-                            returnAction = Json(new { success = true });
+                            returnAction = default(ActionResult);
+                            Response.StatusCode = 200;
                         }
                         catch (Exception ex)
                         {
@@ -152,6 +205,13 @@ namespace Nato.Cms.App.Web.Controllers
             var revision = GetRepository<Document>().Get(documentId).GetUnpublishedRevision();
 
             var eligibleUsers = GetEligibleUsers(revision, searchText);
+            if (revision.ActiveCollaboration != null)
+            {
+                // If there is a collaboration, do not include users that are in the collaboration.
+                eligibleUsers = eligibleUsers
+                    .Where(user => revision.ActiveCollaboration.Collaborators
+                        .Any(collaborator => collaborator.User.Id == user.Id) == false);
+            }
 
             var collaborators = eligibleUsers
                 .Select(
@@ -167,16 +227,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a row for a collaborator
+        /// Returns a row for a <see cref="Collaborator"/>.
         /// </summary>
-        /// <param name="userId"></param>
-        /// <returns></returns>
+        /// <param name="userId">The Id of the <see cref="User"/>.</param>
+        /// <returns>The partial view result for a row of a <see cref="Collaborator"/>.</returns>
         public PartialViewResult GetCollaboratorRow(int userId, CollaborationRight collaborationRight)
         {
             var user = GetRepository<User>()
                 .Get(userId);
 
-            var model = new CollaboratorViewModel()
+            var model = new CollaboratorListViewModelItem()
             {
                 UserId = user.Id,
                 DisplayName = user.DisplayName,
@@ -190,6 +250,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the document to stop collaboration on</param>
         /// <returns>View for stopping collaboration</returns>
+        [HttpGet]
         public ActionResult ConfirmStopModal(int id)
         {
             RequireUserCanStartCollaboration(id);
@@ -289,6 +350,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Send a message to all collaborators notifying them that the originator wishes to end collaboration
         /// </summary>
         /// <param name="id">Document Id</param>
+        /// <returns>Redirection result for the operation.</returns>
         public RedirectToRouteResult NotifyOfIntentionToStop(int id)
         {
             RequireUserCanStartCollaboration(id);
@@ -315,6 +377,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns the modal for creating a new <see cref="CollaborationMessage"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/> that the <see cref="CollaborationMessage"/> is for.</param>
+        /// <returns>The modal for creating a new <see cref="CollaborationMessage"/>.</returns>
+        [RequireInCollaboration("id")]
+        [HttpGet]
+        public ActionResult AddCollaborationMessageModal(int id)
+        {
+            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+            var newMessageViewModel = new NewCollaborationMessageViewModel(collaboration);
+
+            return PartialView("Messages/_NewCollaborationMessageModal", newMessageViewModel);
+        }
+
+        /// <summary>
         /// Add a message to a collaboration.
         /// </summary>
         /// <param name="viewModel">View model containing information that will construct the message.</param>
@@ -324,7 +401,9 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)
         {
-            ActionResult returnResult = PartialView("~/Views/Collaboration/Messages/_NewCollaborationMessageModalBody.cshtml", viewModel);
+            ActionResult returnResult = PartialView("Messages/_NewCollaborationMessageModal", viewModel);
+            Response.StatusCode = 400;
+
             if (ModelState.IsValid)
             {
                 using (var transaction = GetRepository<DocumentCollaboration>().BeginTransaction())
@@ -333,8 +412,10 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.CollaborationId);
                         _collaborationService.AddMessageToCollaboration(collaboration, viewModel.Message, GetCurrentUser());
-                        returnResult = Json(new { success = true });
                         transaction.Commit();
+
+                        returnResult = default(ActionResult);
+                        Response.StatusCode = 200;
                     }
                     catch (Exception ex)
                     {
@@ -380,8 +461,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="collaboratorViewModels"></param>
         /// <returns></returns>
-        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(
-            IEnumerable<CollaboratorViewModel> collaboratorViewModels)
+        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(CollaboratorsListViewModel collaboratorViewModels)
         {
             var collaborators = new List<Collaborator>();
 

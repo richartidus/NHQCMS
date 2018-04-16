@@ -1,12 +1,20 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Logging;
+using Nato.Cms.Common.Extensions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels.Collaborations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
-using System;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.Tests.DocumentService
 {
@@ -22,6 +30,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         private Mock<UnitOfWork> _unitOfWork;
 
         /// <summary>
+        /// Mocked Generic Repository for the <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        private Mock<GenericRepository<DocumentCollaboration>> _documentCollaborationRepo;
+
+        /// <summary>
         /// Mail sender for the collaboration service.
         /// </summary>
         private Mock<ICollaborationMailSender> _mailSender;
@@ -32,9 +45,13 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestInitialize]
         public void InitializeTest()
         {
-            _unitOfWork = new Mock<UnitOfWork>();
+            _documentCollaborationRepo = UnitOfWorkMocker.MockCollaborationSetup();
+            _unitOfWork = UnitOfWorkMocker.MockUnitOfWork()
+                .RegisterMockRepository(_documentCollaborationRepo.Object);
 
-            _mailSender = new Mock<ICollaborationMailSender>();
+            _mailSender = new Mock<ICollaborationMailSender>(MockBehavior.Loose);
+            _mailSender.SetupAllProperties();
+            _mailSender.DefaultValue = DefaultValue.Mock;
         }
 
         /// <summary>
@@ -82,6 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         {
             var documentCollaborationRepo = new Mock<GenericRepository<DocumentCollaboration>>();
             _unitOfWork.RegisterMockRepository(documentCollaborationRepo.Object);
+
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
@@ -113,5 +131,250 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             Assert.AreEqual(collaboration, itemToBeSaved.Collaboration);
         }
 
+        /// <summary>
+        /// Ensures that providing a <see cref="User"/> that was not the originator to the <see cref="DocumentCollaboration"/>
+        /// returns false.
+        /// </summary>
+        [TestMethod]
+        public void IsOriginator_GivenNonOriginatorUser_ReturnsFalse()
+        {
+            const int userAId = 1;
+            const int userBId = 2;
+
+            // Setup the service.
+            var userA = UserModels.GetValidUser(userAId);
+            var userB = UserModels.GetValidUser(userBId);
+            var collaboration = new Mock<DocumentCollaboration>();
+            collaboration.Setup(c => c.OriginatorUser).Returns(userB);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+
+            // Conduct the 'IsOriginator' check.
+            bool isOriginator = collaborationService.IsOriginator(collaboration.Object, userA);
+
+            // Check that the user is not the originator.
+            Assert.IsFalse(isOriginator);
+        }
+
+        /// <summary>
+        /// Ensures that providing a <see cref="User"/> that was the originator to the <see cref="DocumentCollaboration"/>
+        /// returns true.
+        /// </summary>
+        [TestMethod]
+        public void IsOriginator_GivenOriginatorUser_ReturnsTrue()
+        {
+            // Setup the service.
+            var user = UserModels.GetValidUser(1);
+            var collaboration = new Mock<DocumentCollaboration>();
+            collaboration.Setup(c => c.OriginatorUser).Returns(user);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+
+            // Conduct the 'IsOriginator' check.
+            bool isOriginator = collaborationService.IsOriginator(collaboration.Object, user);
+
+            // Check that the user is not the originator.
+            Assert.IsTrue(isOriginator);
+        }
+
+        /// <summary>
+        /// Ensures that providing a null <see cref="DocumentCollaboration"/> throws an
+        /// <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void IsOriginator_GivenNullCollaboration_ThrowsArgumentNullException()
+        {
+            var user = UserModels.GetValidUser(1);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+
+            try
+            {
+                bool isOriginator = collaborationService.IsOriginator(null, user);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("collaboration", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that providing a null <see cref="Collaborator"/> throws a <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AddCollaborators_GivenNullCollaborator_ThrowsArgumentNullException()
+        {
+            var user = UserModels.GetValidUser(1);
+            ICollaborationService collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var mockCollaboration = new Mock<DocumentCollaboration>();
+
+            try
+            {
+                collaborationService.AddCollaborators(null, mockCollaboration.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("collaborators", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensure that providing a null <see cref="DocumentCollaboration"/> throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AddCollaborators_GivenNullCollaboration_ThrowsArgumentNullException()
+        {
+            var user = UserModels.GetValidUser(1);
+            ICollaborationService collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+
+            try
+            {
+                collaborationService.AddCollaborators(new List<Collaborator>(), null);
+                Assert.Fail("${nameof(ArgumentNullException} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("collaboration", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that providing a null <see cref="User"/> throws an
+        /// <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void IsOriginator_GivenUser_ThrowsArgumentNullException()
+        {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = new Mock<DocumentCollaboration>();
+
+            try
+            {
+                bool isOriginator = collaborationService.IsOriginator(documentCollaboration.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="DocumentCollaboration"/> that is not <see cref="DocumentCollaborationStatus.Open"/>
+        /// throws a <see cref="ModelInvalidException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AddCallaborators_CollaborationNotOpen_ThrowsModelInvalidException()
+        {
+            var collaborationEndDate = DateTime.UtcNow.AddDays(-1);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(collaborationEndDate);
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(UserModels.GetValidUser(), CollaborationRight.Read)
+            };
+
+            Assert.IsTrue(documentCollaboration.Status == DocumentCollaborationStatus.Closed);
+
+            try
+            {
+                collaborationService.AddCollaborators(collaborators, documentCollaboration);
+                Assert.Fail($"Name of {nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.ContainsKey("Status"));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that providing <see cref="Collaborator"/> entities that are already within the <see cref="DocumentCollaboration"/>
+        /// throws a <see cref="ModelInvalidException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AddCollaborators_NoNewCollaborators_ThrowsModelInvalidException()
+        {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
+
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(UserModels.GetValidUser(1), CollaborationRight.Read),
+                new Collaborator(UserModels.GetValidUser(2), CollaborationRight.Read),
+                new Collaborator(UserModels.GetValidUser(3), CollaborationRight.Read),
+            };
+
+            // Add them to the collaboration. This should thrown an error later in the test.
+            documentCollaboration.Collaborators.AddRange(collaborators);
+
+            try
+            {
+                collaborationService.AddCollaborators(collaborators, documentCollaboration);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.ContainsKey("collaborators"));
+            }
+        }
+
+        /// <summary>
+        /// Ensure that provided with valid parameters, the <see cref="DocumentCollaboration"/> is saved
+        /// with new <see cref="Collaborator"/> attached.
+        /// </summary>
+        [TestMethod]
+        public void AddCollaborators_GivenValidParameters_SavesCollaborationWithNewCollaborators()
+        {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
+
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(UserModels.GetValidUser(1), CollaborationRight.ReadWrite),
+                new Collaborator(UserModels.GetValidUser(2), CollaborationRight.ReadWrite),
+                new Collaborator(UserModels.GetValidUser(3), CollaborationRight.ReadWrite)
+            };
+
+            collaborationService.AddCollaborators(collaborators, documentCollaboration);
+
+            _documentCollaborationRepo.Verify(repo => repo.Save(documentCollaboration));
+        }
+
+        /// <summary>
+        /// Ensure that when <see cref="Collaborator"/>s have been added, the <see cref="ICollaborationMailSender"/>
+        /// is used to notifiy the relevent <see cref="User"/>s.
+        /// </summary>
+        [TestMethod]
+        public void AddCollaborators_GivenValidParameters_SendsNotification()
+        {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
+
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(UserModels.GetValidUser(1), CollaborationRight.ReadWrite),
+                new Collaborator(UserModels.GetValidUser(2), CollaborationRight.ReadWrite),
+                new Collaborator(UserModels.GetValidUser(3), CollaborationRight.ReadWrite)
+            };
+
+            collaborationService.AddCollaborators(collaborators, documentCollaboration);
+
+            // Verify that the mail sender was setup correctly, and that the notification was sent.
+            _mailSender.Verify(sender => sender.SetDocumentCollaboration(documentCollaboration));
+
+            _mailSender.Verify(sender => sender
+                .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators));
+
+            _mailSender.Verify(sender => sender
+                .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators)
+                .SetNewCollaborators(collaborators));
+
+            _mailSender.Verify(sender => sender
+             .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators)
+                .SetNewCollaborators(collaborators)
+                .NotifyCollaborators(null));
+        }
     }
 }

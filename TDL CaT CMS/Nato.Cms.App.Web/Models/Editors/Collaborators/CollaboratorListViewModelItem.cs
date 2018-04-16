@@ -1,25 +1,26 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Editors.Collaborators
 {
     /// <summary>
-    /// Contains information of a collaborator for use in views.
+    /// Contains information of a <see cref="Collaborator"/> for use in views.
     /// </summary>
-    public class CollaboratorViewModel
+    public class CollaboratorListViewModelItem
     {
         /// <summary>
-        /// Id of the user collaborating
+        /// Gets or sets the Id of the <see cref="User"/> collaborating.
         /// </summary>
         public int UserId { get; set; }
 
         /// <summary>
-        /// Name to display for the collaborator
+        /// Gets or sets the Name to display for the <see cref="Collaborator"/>.
         /// </summary>
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// Access rights for the collaborator
+        /// Gets or sets the Access rights for the collaborator.
         /// </summary>
         [Display(Name = "Read/Write")]
         public CollaborationRight CollaborationRight { get; set; }

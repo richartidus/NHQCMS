@@ -1,8 +1,8 @@
-﻿@model Nato.Cms.App.Web.Models.CollaboratorViewModel
+﻿@model Nato.Cms.App.Web.Models.Editors.Collaborators.CollaboratorListViewModelItem
 
 <div class="collaboratorRow row row-margin">
 
-    @using (Html.BeginCollectionItem("Collaborators"))
+    @using (Html.BeginCollectionItem("Collaborators.CollaboratorViewModels"))
     {
         @Html.HiddenFor(m => m.UserId)
         @Html.HiddenFor(m => m.CollaborationRight)

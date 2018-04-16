@@ -1,5 +1,5 @@
-﻿
-@model Nato.Cms.App.Web.Models.CollaborationSummaryViewModel
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Collaborations.CollaborationSummaryViewModel
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Collaboration Messages</h3>
@@ -8,19 +8,27 @@
         @{ Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.Messages);}
     </div>
     <div class="panel-footer">
-        <button class="btn btn-default" data-toggle="modal" data-target="#addMessageModal">Add Message</button>
+        @Ajax.ModalLink(
+                    "Add Message",
+                    "Add Collaboration Message",
+                    "AddCollaborationMessageModal",
+                    "Collaboration",
+                    new { id = Model.CollaborationId },
+                    new { @class = "btn btn-default" },
+                    AjaxModalSize.Medium)
     </div>
 </div>
-@{Html.RenderPartial("~/Views/Collaboration/Messages/_NewCollaborationMessageModal.cshtml", Model);}
-<script type="text/javascript">
-    function closeModalOnSuccess(data) {
-        /// <summary>Hides the modal when the request for a new message has been successful.</summary>
-        /// <param name="data" type="Object">Result returned from the server after the request.</param>
+<script>
+    $(function () {
+        bindEventHandlers();
+    })
+    function bindEventHandlers() {
+        /// <summary>Bind the event handlers for the form.</summary>
 
-        if (data.success) {
-            $("#addMessageModal").modal("hide");
-            location.reload(true);
-        }
+        $(document).on('collaborationMessageAdded', 'form', function () {
+            /// <summary>On success of a collaboration message creation operation, set the button to processing and reload the page.</summary>
+
+            window.location.reload(true);
+        });
     }
 </script>
-

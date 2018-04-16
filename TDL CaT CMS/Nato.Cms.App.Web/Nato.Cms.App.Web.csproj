@@ -27,6 +27,7 @@
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -290,6 +291,7 @@
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireCollaborationOriginatorAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
@@ -310,6 +312,7 @@
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
+    <Compile Include="Filters\Validation\EnsureMinimumElementsAttribute.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322AnnexDomainModelBuilder.cs" />
@@ -333,6 +336,7 @@
     <Compile Include="Models\Classifications\NewClassificationDomainModelBuilder.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
+    <Compile Include="Models\Collaborations\AddCollaboratorsViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemDomainModelBuilder.cs" />
@@ -363,6 +367,7 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
+    <Compile Include="Models\Editors\Collaborators\CollaboratorsListViewModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModelBuilder.cs" />
     <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModelBuilder.cs" />
@@ -514,7 +519,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\BaseReferencePartialItemViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyDomainModelBuilder.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModelBuilder.cs" />
-    <Compile Include="Models\CollaborationSummaryViewModel.cs" />
+    <Compile Include="Models\Collaborations\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoDomainModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBase.cs" />
@@ -561,7 +566,7 @@
     <Compile Include="Models\MySubmissions\MySubmissionsCommentSheetViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsDocumentViewModelBase.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsPaperViewModel.cs" />
-    <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
+    <Compile Include="Models\Collaborations\NewCollaborationMessageViewModel.cs" />
     <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewAc322ExtensionNumberJsonRequest.cs" />
@@ -583,7 +588,6 @@
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
-    <Compile Include="Models\Notifications\DeleteNotificationViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolDomainModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilder.cs" />
@@ -609,6 +613,7 @@
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
@@ -656,6 +661,9 @@
     <Content Include="Views\RequestAccess\_RequestMultinationalOrganisation.cshtml" />
     <Content Include="Views\RequestAccess\_RequestMultinationalOrganisationConfirm.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModelModal.cshtml" />
+    <Content Include="Views\Notification\_DeleteNotificationsConfirmationModal.cshtml" />
+    <Content Include="Views\Collaboration\_AddCollaboratorsModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1121,7 +1129,7 @@
     <Compile Include="Models\Editors\MatrixTable\MatrixTableEditorModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
-    <Compile Include="Models\CollaboratorViewModel.cs" />
+    <Compile Include="Models\Editors\Collaborators\CollaboratorListViewModelItem.cs" />
     <Compile Include="Models\Documents\CheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
@@ -1133,7 +1141,7 @@
     <Compile Include="Models\GroupsLogo\LogoViewModel.cs" />
     <Compile Include="Models\iHubPublishingUserViewModel.cs" />
     <Compile Include="Models\DgwmWorkflowProcessViewModel.cs" />
-    <Compile Include="Models\MyCollaborationViewModel.cs" />
+    <Compile Include="Models\Collaborations\MyCollaborationViewModel.cs" />
     <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsViewModel.cs" />
@@ -1141,10 +1149,10 @@
     <Compile Include="Models\MeetingDatesViewModel.cs" />
     <Compile Include="Models\SubmissionLog\SubmissionLogDateRevisionsViewModel.cs" />
     <Compile Include="Models\SubmissionLog\SubmissionLogViewModel.cs" />
-    <Compile Include="Models\StartCollaborationViewModel.cs" />
+    <Compile Include="Models\Collaborations\StartCollaborationViewModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
-    <Compile Include="Models\StopCollaborationViewModel.cs" />
+    <Compile Include="Models\Collaborations\StopCollaborationViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
     <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
     <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
@@ -1331,7 +1339,6 @@
     <Content Include="Views\Group\Archived.cshtml" />
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
-    <Content Include="Views\Notification\Delete.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
     <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
     <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
@@ -1632,7 +1639,6 @@
     <Content Include="Views\CloseMeeting\Success.cshtml" />
     <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
     <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
-    <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModalBody.cshtml" />
     <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />

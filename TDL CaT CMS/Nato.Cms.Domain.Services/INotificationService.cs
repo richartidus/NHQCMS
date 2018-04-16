@@ -1,12 +1,13 @@
 ﻿using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services
 {
     /// <summary>
     /// Notification services are responsible for raising and sending notifications to the user
     /// </summary>
-    public interface INotificationService
+    public interface INotificationService : IBaseDbEntityService<Notification>
     {
         /// <summary>
         /// Sends notification to user
@@ -26,6 +27,18 @@ namespace Nato.Cms.Domain.Services
             string controller = null,
             string action = null,
             int? actionId = null);
+
+        /// <summary>
+        /// Marks all notifications for the passed <see cref="User"/> as read.
+        /// </summary>
+        /// <param name="user">User to mark notifications as read for.</param>
+        void MarkAllAsReadForUser(User user);
+
+        /// <summary>
+        /// Deletes a <see cref="Notification"/>.
+        /// </summary>
+        /// <param name="notification">Entity to delete.</param>
+        void Delete(Notification notification);
 
         /// <summary>
         /// Get the object responsible for dealing with sending emails to users within the system

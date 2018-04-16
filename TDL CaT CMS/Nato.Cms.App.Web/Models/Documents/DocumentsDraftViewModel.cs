@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using Nato.Cms.App.Web.Models.Documents.Enums;
+using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -15,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public DocumentsDraftViewModel()
         {
-            Collaborators = new List<CollaboratorViewModel>();
+            Collaborators = new List<CollaboratorListViewModelItem>();
         }
 
         /// <summary>
@@ -45,39 +47,41 @@ namespace Nato.Cms.App.Web.Models.Documents
         public bool CheckedOut { get; set; }
 
         /// <summary>
-        /// Gets or sets the CMS ID of the user the file is checked out to.
+        /// Gets or sets the CMS ID of the <see cref="User"/> the <see cref="File"/> is checked out to.
         /// </summary>
         public int CheckedOutToCmsId { get; set; }
 
         /// <summary>
-        /// Gets or sets the full name of the user the file is checked out to.
+        /// Gets or sets the full name of the <see cref="User"/> the <see cref="File"/> is checked out to.
         /// </summary>
         public string CheckedOutTo { get; set; }
 
         /// <summary>
-        /// Gets or sets the status of the draft revision.
+        /// Gets or sets the status of the draft <see cref="Revision"/>.
         /// </summary>
         public RevisionStatus RevisionStatus { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the user is allowed to start collaboration on a document
+        /// Gets or sets a value indicating whether the <see cref="User"/> is allowed to start <see cref="DocumentCollaboration"/>
+        /// on a <see cref="Document"/>.
         /// </summary>
         public bool UserCanStartCollaborationOnDocument { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the user is allowed to start collaboration on a document
+        /// Gets or sets a value indicating whether the <see cref="User"/> is allowed to start <see cref="DocumentCollaboration"/>
+        /// on a <see cref="Document"/>.
         /// </summary>
         public bool UserHasPermissionToStartOrCancelCollaborationOnDocument { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the current user can publish the document
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can publish the document.
         /// </summary>
         public bool UserCanPublishDocument { get; set; }
 
         /// <summary>
-        /// Gets or sets a list of collaborators for the document.
+        /// Gets or sets a list of <see cref="Collaborator"/> for the document.
         /// </summary>
-        public ICollection<CollaboratorViewModel> Collaborators { get; set; }
+        public ICollection<CollaboratorListViewModelItem> Collaborators { get; set; }
 
         /// <summary>
         /// Gets or sets an enum of flags to work out which draft buttons to display.
@@ -85,8 +89,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         public DocumentDraftButtons DraftButtons { get; set; }
 
         /// <summary>
-        /// Gets or sets the date the collaboration is set to end
+        /// Gets or sets the date the <see cref="DocumentCollaboration"/> is set to end.
         /// </summary>
         public DateTime CollaborationTargetEndDate { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        public int CollaborationId { get; set; }
     }
 }

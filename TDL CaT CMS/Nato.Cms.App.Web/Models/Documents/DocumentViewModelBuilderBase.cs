@@ -5,7 +5,9 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
+using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -31,6 +33,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Document revision service.
         /// </summary>
         private IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
+        /// Service to use when a document has a collaboration associated to it.
+        /// </summary>
+        private ICollaborationService _collaborationService;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -69,6 +76,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         /// <summary>Construct the view model.</summary>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="collaborationService">Service for collaboration on <see cref="Document"/> entities.</param>
         /// <param name="document">Document that the view model will represent.</param>
         /// <param name="user">User retrieving the view.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
@@ -76,12 +84,14 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Constructed view model.</returns>
         public DocumentViewModel Build(
             IDocumentRevisionService documentRevisionService,
+            ICollaborationService collaborationService,
             Document document,
             CmsUser user,
             UnitOfWork unitOfWork,
             ILogger logger)
         {
             _documentRevisionService = documentRevisionService;
+            _collaborationService = collaborationService;
             Document = document;
             User = user;
             UnitOfWork = unitOfWork;
@@ -264,6 +274,15 @@ namespace Nato.Cms.App.Web.Models.Documents
             if (draftRevision.Status != RevisionStatus.UnderCollaboration)
             {
                 buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
+            }
+
+            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
+            {
+                var collaboration = draftRevision.ActiveCollaboration;
+                if (_collaborationService.IsOriginator(collaboration, User))
+                {
+                    buttonsToShow |= DocumentDraftButtons.AddCollaborators;
+                }
             }
 
             if (draftRevision.Status == RevisionStatus.Draft && Document.CanStartCollaborationOnDocument(User))
@@ -511,12 +530,13 @@ namespace Nato.Cms.App.Web.Models.Documents
                 if (collaboration != null)
                 {
                     draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
+                    draftViewModel.CollaborationId = collaboration.Id;
 
                     foreach (var collaborator in collaboration.Collaborators)
                     {
                         var collaborationUser = collaborator.User;
                         draftViewModel.Collaborators.Add(
-                            new CollaboratorViewModel()
+                            new CollaboratorListViewModelItem()
                             {
                                 UserId = collaborationUser.Id,
                                 DisplayName = collaborationUser.DisplayName,

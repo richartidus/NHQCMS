@@ -74,6 +74,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUrlService _urlService;
 
         /// <summary>
+        /// Service for handling <see cref="DocumentCollaboration"/> entities.
+        /// </summary>
+        private readonly ICollaborationService _collaborationService;
+
+        /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
         private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
@@ -95,6 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="collaborationMailSender">Service to use to send collaboration mails.</param>
+        /// <param name="collaborationService">Service to use to handle <see cref="DocumentCollaboration"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/></param>
         public DocumentsController(
             ILogger logger,
@@ -106,6 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
             ICollaborationMailSender collaborationMailSender,
+            ICollaborationService collaborationService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(logger, unitOfWork)
         {
@@ -122,6 +129,7 @@ namespace Nato.Cms.App.Web.Controllers
                 PermissionChecker,
                 documentRevisionService);
             _collaborationMailBuilder = collaborationMailSender;
+            _collaborationService = collaborationService;
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
@@ -280,6 +288,7 @@ namespace Nato.Cms.App.Web.Controllers
             var builder = builderFactory.GetBuilder(requestedDocument, _documentRevisionService);
             var viewModel = builder.Build(
                 _documentRevisionService,
+                _collaborationService,
                 requestedDocument,
                 GetCurrentUser(),
                 UnitOfWork,
