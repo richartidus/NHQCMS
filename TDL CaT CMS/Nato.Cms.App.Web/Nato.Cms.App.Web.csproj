@@ -27,6 +27,7 @@
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -290,6 +291,7 @@
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireCollaborationOriginatorAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
@@ -332,6 +334,7 @@
     <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
+    <Compile Include="Models\Collaborations\AddCollaboratorsViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemDomainModelBuilder.cs" />
@@ -362,6 +365,7 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
+    <Compile Include="Models\Editors\Collaborators\CollaboratorsListViewModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModelBuilder.cs" />
     <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModelBuilder.cs" />
@@ -656,6 +660,8 @@
     <Content Include="Views\RequestAccess\_RequestMultinationalOrganisationConfirm.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModelModal.cshtml" />
     <Content Include="Views\Notification\_DeleteNotificationsConfirmationModal.cshtml" />
+    <Content Include="Views\Collaboration\_AddCollaboratorsModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1121,7 +1127,7 @@
     <Compile Include="Models\Editors\MatrixTable\MatrixTableEditorModel.cs" />
     <Compile Include="Models\CloseMeetingViewModel.cs" />
     <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
-    <Compile Include="Models\Collaborations\CollaboratorViewModel.cs" />
+    <Compile Include="Models\Editors\Collaborators\CollaboratorListViewModelItem.cs" />
     <Compile Include="Models\Documents\CheckInViewModel.cs" />
     <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
     <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />

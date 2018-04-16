@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
@@ -13,15 +14,22 @@ namespace Nato.Cms.Domain.Services
         /// Set the <see cref="DocumentCollaboration"/>.
         /// </summary>
         /// <param name="documentCollaboration">The <see cref="DocumentCollaboration"/> to use.</param>
-        /// <returns>This <see cref="CollaborationMailSender"/>.</returns>
+        /// <returns>This <see cref="ICollaborationMailSender"/>.</returns>
         ICollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration);
 
         /// <summary>
         /// Set the collaboration termination reason.
         /// </summary>
         /// <param name="changeReason">Reason for ending the collaboration.</param>
-        /// <returns>This <see cref="CollaborationMailSender"/>.</returns>
+        /// <returns>This <see cref="ICollaborationMailSender"/>.</returns>
         ICollaborationMailSender SetReason(CollaborationChangeReason changeReason);
+
+        /// <summary>
+        /// Set the new <see cref="Collaborator"/> entities.
+        /// </summary>
+        /// <param name="newCollaborators">The newly added <see cref="Collaborator"/> entities.</param>
+        /// <returns>This <see cref="ICollaborationMailSender"/>.</returns>
+        ICollaborationMailSender SetNewCollaborators(IEnumerable<Collaborator> newCollaborators);
 
         /// <summary>
         /// Set a custom message to send in the email to the Collaboration.
