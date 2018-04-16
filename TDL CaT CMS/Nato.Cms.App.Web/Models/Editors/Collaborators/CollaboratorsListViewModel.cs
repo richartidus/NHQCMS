@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Microsoft.Office.Client.Education;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.App.Web.Models.Editors.Collaborators
