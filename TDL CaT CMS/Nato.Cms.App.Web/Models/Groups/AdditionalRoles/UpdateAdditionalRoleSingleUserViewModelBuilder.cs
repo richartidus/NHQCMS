@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <returns>The currently selected <see cref="User"/> Id.</returns>
         private int? GetSelectedUserId()
         {
-            return _additionalRole.Accounts.FirstOrDefault(account => account.Group.Id == _group.Id && account.Status == AccountStatus.Activated).Id;
+             return _additionalRole.Accounts.FirstOrDefault(account => account.Group.Id == _group.Id && account.Status == AccountStatus.Activated)?.Id;
         }
 
         /// <summary>
