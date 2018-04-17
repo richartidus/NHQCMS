@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
@@ -47,6 +48,11 @@ namespace Nato.Cms.Domain.Services
         private string _customMessage = default(string);
 
         /// <summary>
+        /// The optional new <see cref="Collaborator"/> to use when adding new <see cref="Collaborator"/> entities.
+        /// </summary>
+        private IEnumerable<Collaborator> _newCollaborators = new List<Collaborator>();
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CollaborationMailSender"/> class.
         /// </summary>
         /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications.</param>
@@ -86,6 +92,17 @@ namespace Nato.Cms.Domain.Services
         public ICollaborationMailSender SetCustomMessage(string message)
         {
             _customMessage = message;
+            return this;
+        }
+
+        /// <summary>
+        /// Set a list of new <see cref="Collaborator"/> entities for the <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="newCollaborators">The <see cref="Collaborator"/> entities added to the <see cref="DocumentCollaboration"/>.</param>
+        /// <returns>This object.</returns>
+        public ICollaborationMailSender SetNewCollaborators(IEnumerable<Collaborator> newCollaborators)
+        {
+            _newCollaborators = newCollaborators;
             return this;
         }
 
@@ -169,7 +186,7 @@ namespace Nato.Cms.Domain.Services
             // Remove the current user, as they are the one sending the message.
             users.Remove(currentUser);
 
-            // Form the mesage to send.
+            // Form the message to send.
             var notificationMessage = string.Format(
                 NewCollaborationMessageBody,
                 $"{message.Author.FirstName} {message.Author.LastName}",
@@ -208,6 +225,9 @@ namespace Nato.Cms.Domain.Services
                 case CollaborationChangeReason.NewCollaboration:
                     notificationMessage = CollaborationStarted(user);
                     break;
+                case CollaborationChangeReason.NewCollaborators:
+                    notificationMessage = NewCollaborators();
+                    break;
                 case CollaborationChangeReason.OriginatorWantsToStopCollaboration:
                     notificationMessage = OriginatorWantsToEndCollaboration();
                     break;
@@ -228,6 +248,7 @@ namespace Nato.Cms.Domain.Services
             _changeReasonDisplayName = default(string);
             _changeReason = default(CollaborationChangeReason);
             _customMessage = default(string);
+            _newCollaborators = new List<Collaborator>();
         }
 
         /// <summary>
@@ -241,7 +262,7 @@ namespace Nato.Cms.Domain.Services
                 throw new BuilderException("You must set a document collaboration.", nameof(_documentCollaboration));
             }
 
-            // Check the document collaboration has some collaboartors!
+            // Check the document collaboration has some collaborators!
             if (_documentCollaboration.Collaborators.Any() == false)
             {
                 throw new ArgumentException("Collaborators cannot be empty.");
@@ -297,6 +318,29 @@ namespace Nato.Cms.Domain.Services
             {
                 stringBuilder.AppendLine(_customMessage);
             }
+
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
+        /// Retrieve the email body message for when <see cref="Collaborator"/> entities are added to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <returns>The email.</returns>
+        private string NewCollaborators()
+        {
+            var stringBuilder = new StringBuilder();
+
+            // Main body content.
+            stringBuilder.AppendLine($"New collaborators have been added to the collaboration on document {_documentCollaboration.Revision.Document.DocumentName}:");
+            stringBuilder.AppendLine();
+            stringBuilder.AppendLine();
+
+            _newCollaborators.ToList().ForEach(collaborator =>
+            {
+                stringBuilder.AppendLine($"{collaborator.User.DisplayName} - Access Right {GetDisplayTextForCollaborationRight(collaborator)}");
+            });
+
+            stringBuilder.AppendLine();
 
             return stringBuilder.ToString();
         }

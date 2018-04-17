@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Enums
 {
@@ -30,6 +29,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
         /// Request to end collaboartion.
         /// </summary>
         [Display(Name = "The originator wishes to end collaboration")]
-        OriginatorWantsToStopCollaboration = 4
+        OriginatorWantsToStopCollaboration = 4,
+
+        /// <summary>
+        /// Request to add new collaborations.
+        /// </summary>
+        [Display(Name = "Originator Added Collaborators")]
+        NewCollaborators = 5
     }
 }

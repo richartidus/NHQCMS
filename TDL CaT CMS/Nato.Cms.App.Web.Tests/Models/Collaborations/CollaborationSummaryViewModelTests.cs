@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         [TestMethod]
         public void CollaborationSummaryViewModel_GivenCollaboration_SetsMessagesOrdered()
         {
-            var collaboration = DocumentCollaborationModels.GetCollaboration();
+            var collaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
 
             // Messsages are ordered by the time submitted.
             var orderedMessages = collaboration.CollaborationMessages.OrderByDescending(message => message.TimeSubmitted);
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         public void CollaborationSummaryViewModel_GivenCollaboration_SetsId()
         {
             const int id = 1;
-            var collaboration = DocumentCollaborationModels.GetCollaboration(id);
+            var collaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, id);
 
             var viewModel = new CollaborationSummaryViewModel(collaboration);
 

@@ -2,12 +2,16 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -15,13 +19,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Service for the interaction with <see cref="DocumentCollaboration"/> entities.
     /// </summary>
-    public class CollaborationService : ICollaborationService
+    public class CollaborationService : BaseDbEntityService<DocumentCollaboration>, ICollaborationService
     {
-        /// <summary>
-        /// Unit of Work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
         /// <summary>
         /// Mail sender used to mail collaboration participants.
         /// </summary>
@@ -39,18 +38,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
         public CollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
+            : base(unitOfWork)
         {
-            _unitOfWork = unitOfWork;
             _collaborationMailSender = mailSender;
             _logger = logger;
         }
 
         /// <summary>
-        /// Starts a phase of a collaboration on a document revision
+        /// Starts a phase of a collaboration on a document revision.
         /// </summary>
         /// <param name="collaborationDetails">The details of the collaboration.</param>
         /// <param name="currentUser">The current user performing the action.</param>
-        /// <returns>Created collaboration document</returns>
+        /// <returns>Created collaboration document.</returns>
         public DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails, User currentUser)
         {
             // Check details are valid.
@@ -72,15 +71,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Ends the collaboration in the CMS
+        /// Ends the collaboration in the CMS.
         /// </summary>
-        /// <param name="documentCollaboration">List of collaborations to update in the database</param>
+        /// <param name="documentCollaboration">List of collaborations to update in the database.</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
         /// <param name="currentUser">The current user performing the action.</param>
         public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser)
         {
-            var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
-            using (var transaction = collaborationRepository.BeginTransaction())
+            using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
@@ -95,7 +93,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         TimeSubmitted = DateTime.UtcNow
                     });
 
-                    collaborationRepository.Save(documentCollaboration);
+                    Save(documentCollaboration);
                     transaction.Commit();
                     _collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
@@ -136,11 +134,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
+        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate.
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = _unitOfWork.GetRepository<DocumentCollaboration>()
+            var itemUnderCollaboration = Repository
                 .Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null)
                 .ToList();
 
@@ -175,14 +173,69 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Add a list of <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaborators">The <see cref="Collaborator"/> entities to add to the <see cref="DocumentCollaboration"/>.</param>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to add to the <see cref="Collaborator"/>.</param>
+        public void AddCollaborators(IEnumerable<Collaborator> collaborators, DocumentCollaboration collaboration)
+        {
+            // Validate that the parameters are in a valid state.
+            ValidateAddCollaboratorsParameters(collaborators, collaboration);
+
+            collaboration.Collaborators.AddRange(collaborators.Distinct());
+
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    Save(collaboration);
+
+                    transaction.Commit();
+
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaborators)
+                        .SetNewCollaborators(collaborators.Distinct())
+                        .NotifyCollaborators(null);
+                }
+                catch (SmtpException smtpException)
+                {
+                    transaction.Rollback();
+                    HandleException("An error occurred attempting to send email notifications.", smtpException);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException("An error occurred while starting the collaboration.", exception);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the provided <see cref="User"/> is the originator
+        /// of the provided <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="documentCollaboration">The <see cref="DocumentCollaboration"/> for originator check.</param>
+        /// <param name="currentUser">The current <see cref="User"/> for the originator check.</param>
+        /// <returns>A boolean value as to whether the provided <see cref="User"/> is the originator.</returns>
+        public bool IsOriginator(DocumentCollaboration documentCollaboration, User currentUser)
+        {
+            // Ensure both arguments are not null.
+            ValidateCollaboration(documentCollaboration);
+            ValidateUser(currentUser);
+
+            return documentCollaboration.OriginatorUser.Id == currentUser.Id;
+        }
+
+        /// <summary>
         /// Save the collaboration message and notify the users of the collaboration.
         /// </summary>
         /// <param name="message">Collaboration Message to save and notify users for.</param>
         /// <param name="user">The user who created the message.</param>
         private void SaveCollaborationMessage(CollaborationMessage message, User user)
         {
-            // Add message to collaboartion.
-            var collaborationMessageRepo = _unitOfWork.GetRepository<CollaborationMessage>();
+            // Add message to collaboration.
+            var collaborationMessageRepo = UnitOfWork.GetRepository<CollaborationMessage>();
             collaborationMessageRepo.Save(message);
 
             // Send notification.
@@ -190,25 +243,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Adds collaborators to the collaboration.
-        /// </summary>
-        /// <param name="collaborators">Collaborators to add to the collaboration process.</param>
-        /// <param name="collaboration">Collaboration to add the collaboration to.</param>
-        private static void AddCollaboratorsToCollaboration(
-            IEnumerable<Collaborator> collaborators,
-            DocumentCollaboration collaboration)
-        {
-            foreach (var collaborator in collaborators)
-            {
-                collaboration.Collaborators.Add(collaborator);
-            }
-        }
-
-        /// <summary>
         /// Ensures the values for starting a <see cref="DocumentCollaboration"/> are valid.
         /// </summary>
         /// <param name="details">The details of the <see cref="DocumentCollaboration"/>.</param>
-        private static void ValidateStartCollaborationParameters(NewCollaborationDetails details)
+        private void ValidateStartCollaborationParameters(NewCollaborationDetails details)
         {
             if (details.EndDate.Date < DateTime.UtcNow.Date)
             {
@@ -250,21 +288,62 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Validate that the provided <see cref="Collaborator"/> and <see cref="DocumentCollaboration"/> entities
+        /// are valid, before adding the <see cref="Collaborator"/> entities to the <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaborators">The <see cref="Collaborator"/> for the <see cref="DocumentCollaboration"/>.</param>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to add <see cref="Collaborator"/> entities to.</param>
+        private void ValidateAddCollaboratorsParameters(IEnumerable<Collaborator> collaborators, DocumentCollaboration collaboration)
+        {
+            var modelErrors = new Dictionary<string, string>();
+            ValidateCollaboration(collaboration);
+
+            if (collaborators == null)
+            {
+                throw new ArgumentNullException(nameof(collaborators), "Collaborators cannot be null.");
+            }
+
+            if (collaboration.Status != DocumentCollaborationStatus.Open)
+            {
+                modelErrors.Add(nameof(collaboration.Status), "Collaboration is not open.");
+            }
+
+            var uniqueNewCollaborators = collaborators
+               .Where(collaborator => collaboration.Collaborators.Any(c => collaborator.User.Id == c.User.Id) == false)
+               .Distinct();
+
+            if (uniqueNewCollaborators.Any() == false)
+            {
+                modelErrors.Add(nameof(collaborators), "No new collaborators provided.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
         /// Factory method that creates the collaboration.
         /// </summary>
         /// <param name="collaborationDetails">The details of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>New collaboration, constructed from the objects provided.</returns>
-        private static DocumentCollaboration CreateCollaboration(NewCollaborationDetails collaborationDetails)
+        private DocumentCollaboration CreateCollaboration(NewCollaborationDetails collaborationDetails)
         {
             var collaboration = new DocumentCollaboration(collaborationDetails.EndDate, collaborationDetails.Revision, collaborationDetails.User);
             collaboration.Revision.SetToUnderCollaboration();
-            AddCollaboratorsToCollaboration(collaborationDetails.Collaborators, collaboration);
+
+            foreach (var collaborator in collaborationDetails.Collaborators)
+            {
+                collaboration.Collaborators.Add(collaborator);
+            }
+
             return collaboration;
         }
 
         /// <summary>
         /// Helper function to handle exceptions thrown during system actions.
-        /// Logs the error in the database and returns and application exception message to be shown to the user
+        /// Logs the error in the database and returns and application exception message to be shown to the user.
         /// </summary>
         /// <param name="applicationExceptionMessage">The message that will be contained within the <see cref="ApplicationException"/>.</param>
         /// <param name="causeOfError">Exception that is being handled.</param>
@@ -277,19 +356,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Initiates the collaboration in the CMS
+        /// Initiates the collaboration in the CMS.
         /// </summary>
-        /// <param name="collaboration">Collaboration to be initiated</param>
+        /// <param name="collaboration">Collaboration to be initiated.</param>
         /// <param name="message">The optional message to send to the Collaborators.</param>
         /// <param name="currentUser">The current user performing the action.</param>
         private void InitiateCollaboration(DocumentCollaboration collaboration, string message, User currentUser)
         {
-            var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
-            using (var transaction = collaborationRepository.BeginTransaction())
+            using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
-                    collaborationRepository.Save(collaboration);
+                    Save(collaboration);
                     _collaborationMailSender
                         .SetDocumentCollaboration(collaboration)
                         .SetReason(CollaborationChangeReason.NewCollaboration)
