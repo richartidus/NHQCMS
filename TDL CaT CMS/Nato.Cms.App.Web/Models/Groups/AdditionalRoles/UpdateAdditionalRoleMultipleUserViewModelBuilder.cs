@@ -111,11 +111,11 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
                 SelectedUsers = users.Select(user => new PeoplePickerItemViewModel(user)),
                 AutoCompleteAction = _urlService.GetAbsoluteUrl(
                    AdditionalRolesControllerUrl,
-                   nameof(AdditionalRolesController.SearchRoleUsers),
+                   nameof(AdditionalAccountRoleController.SearchRoleUsers),
                    new { groupId = _group.Id, role = _additionalRole.Role }),
 
                 NewRowAction = _urlService.GetAbsoluteUrl(
-                    AdditionalRolesControllerUrl, nameof(AdditionalRolesController.GetIncludedUserRow), new { groupId = _group.Id })
+                    AdditionalRolesControllerUrl, nameof(AdditionalAccountRoleController.GetIncludedUserRow), new { groupId = _group.Id })
             };
 
             return peoplePickerViewModel;

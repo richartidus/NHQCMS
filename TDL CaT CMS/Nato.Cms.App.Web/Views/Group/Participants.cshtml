@@ -13,7 +13,7 @@
     @if (Model.CanEditRoles)
     {
         <div class="pull-right">
-            @Html.ActionLink("Manage Group Roles", "AdditionalRoles", "AdditionalRoles", new { id = Model.GroupId }, new { @class = "btn btn-default" })
+            @Html.ActionLink("Manage Group Roles", "AdditionalRoles", "AdditionalAccountRole", new { id = Model.GroupId }, new { @class = "btn btn-default" })
         </div>
     }
 </div>
