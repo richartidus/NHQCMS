@@ -1,8 +1,5 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using System.Data.Entity;
+﻿using System.Data.Entity;
 using System.Data.Entity.Migrations;
-using System.Diagnostics;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -38,14 +35,14 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 
             DbContext.SaveChanges();
 
-            UpdateAccountAdditionalRoles();
+            UpdateAdditionalAccountRoles();
         }
 
         /// <summary>
         /// Update the <see cref="Account"/> entities to use the <see cref="AddAdditionalAccountRole"/> relationship,
         /// rather than the <see cref="AdditionalRole"/> property.
         /// </summary>
-        private void UpdateAccountAdditionalRoles()
+        private void UpdateAdditionalAccountRoles()
         {
             // Update the Account to now use the additional role.
             var accounts = DbContext.Set<Account>().Where(m => m.AdditionalRole.HasValue && m.AdditionalAccountRole == null).ToList();

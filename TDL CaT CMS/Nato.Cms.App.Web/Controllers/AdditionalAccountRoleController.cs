@@ -19,7 +19,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller reponsible for the interaction with additional roles for a <see cref="Group"/>.
+    /// Controller responsible for the interaction with additional roles for a <see cref="Group"/>.
     /// </summary>
     public class AdditionalAccountRoleController : CmsController
     {

@@ -27,7 +27,7 @@
         </div>
         <div class="form-group">
             @Html.LabelFor(model => model.AvailableUsers)
-            @Html.DropDownListFor(model => model.SelectedUserId, Model.AvailableUsers, string.Empty,  new { @class = "form-control"})
+            @Html.DropDownListFor(model => model.SelectedUserId, Model.AvailableUsers, string.Empty, new { @class = "form-control"})
             @Html.ValidationMessageFor(model => model.SelectedUserId)
         </div>
     </div>

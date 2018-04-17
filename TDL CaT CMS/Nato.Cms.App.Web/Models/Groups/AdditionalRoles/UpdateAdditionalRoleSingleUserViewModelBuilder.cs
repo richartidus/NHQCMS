@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         }
 
         /// <summary>
-        /// Retrieve the select list for the available <see cref="User"/> entities for the <see cref="AccountAdditionalRole"/>.
+        /// Retrieve the select list for the available <see cref="User"/> entities for the <see cref="AdditionalAccountRole"/>.
         /// </summary>
         /// <returns>Select list containing all of the available <see cref="User"/> entities.</returns>
         private SelectList GetAvailableUsers()
