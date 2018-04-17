@@ -21,16 +21,17 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <summary>
         /// Saves the provided <see cref="AdditionalAccountRole"/> to the database.
         /// </summary>
-        /// <param name="accountRoleModel">Account role to save.</param>
-        void SaveRole(AccountAdditionalRole accountRoleModel);
+        /// <param name="accountRole">Account role to save.</param>
+        /// <param name="group">The <see cref="Group"/> that the role is for.</param>
+        void UpdateRoleForUser(AdditionalRole accountRole, Group group, User user);
 
         /// <summary>
-        /// Saves the provided <see cref="AccountAdditionalRole"/> entities to the database.
+        /// Saves the provided <see cref="AdditionalAccountRole"/> entities to the database.
         /// </summary>
+        /// <param name="role">The role the users are saving the role for.</param>
         /// <param name="users">The users to save.</param>
         /// <param name="group">The group the account roles are for.</param>
-        /// <param name="role">The role the users are saving the role for.</param>
-        void SaveRoles(IEnumerable<User> users, Group group, AdditionalRole role);
+        void UpdateRoleForUsers(AdditionalRole role, Group group, IEnumerable<User> users);
 
         /// <summary>
         /// Retrieve the <see cref="User"/> to be assigned to a <see cref="AccountAdditionalRole"/>.

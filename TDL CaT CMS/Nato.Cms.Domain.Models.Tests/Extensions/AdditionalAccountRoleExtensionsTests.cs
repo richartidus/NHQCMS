@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests.Extensions
 {
@@ -8,7 +9,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
     /// Tests for the <see cref="AdditionalAccountRoleExtensions"/> class.
     /// </summary>
     [TestClass]
-    public class AdditionalRoleExtensionsTests
+    public class AdditionalAccountRoleExtensionsTests
     {
         /// <summary>
         /// Ensures that providing a <see cref="AdditionalRole.Chairperson"/> returns
@@ -18,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void AccountPermissionRole_GivenChairperson_ReturnsChairperson()
         {
             const PermissionRole expectedRole = PermissionRole.Chairperson;
-            var additionalRole = AdditionalRole.Chairperson;
+            var additionalRole = AdditionalAccountRoleModels.GetValidAdditionalAccountRole("Chairperson", AdditionalRole.Chairperson);
 
             Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
         }
@@ -31,7 +32,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void AccountPermissionRole_GivenViceChairperson_ReturnsViceChairperson()
         {
             const PermissionRole expectedRole = PermissionRole.ViceChairperson;
-            var additionalRole = AdditionalRole.ViceChairperson;
+            var additionalRole = AdditionalAccountRoleModels.GetValidAdditionalAccountRole("Vice-Chairperson", AdditionalRole.ViceChairperson);
 
             Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
         }
@@ -44,7 +45,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void AccountPermissionRole_GivenCoChairperson_ReturnsChairperson()
         {
             const PermissionRole expectedRole = PermissionRole.Chairperson;
-            var additionalRole = AdditionalRole.Chairperson;
+            var additionalRole = AdditionalAccountRoleModels.GetValidAdditionalAccountRole("Co-Chairperson", AdditionalRole.CoChairperson);
 
             Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
         }
@@ -57,7 +58,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void AccountPermissionRole_GivenSecretary_ReturnsViceChairperson()
         {
             const PermissionRole expectedRole = PermissionRole.ViceChairperson;
-            var additionalRole = AdditionalRole.Secretary;
+            var additionalRole = AdditionalAccountRoleModels.GetValidAdditionalAccountRole("Secretary", AdditionalRole.Secretary);
 
             Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
         }
@@ -70,7 +71,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void AccountPermissionRole_GivenCoViceChairperson_ReturnsCoViceChairperson()
         {
             const PermissionRole expectedRole = PermissionRole.ViceChairperson;
-            var additionalRole = AdditionalRole.ViceChairperson;
+            var additionalRole = AdditionalAccountRoleModels.GetValidAdditionalAccountRole("CoViceChairperson", AdditionalRole.CoViceChairperson);
 
             Assert.AreEqual(expectedRole, additionalRole.AccountPermissionRole());
         }

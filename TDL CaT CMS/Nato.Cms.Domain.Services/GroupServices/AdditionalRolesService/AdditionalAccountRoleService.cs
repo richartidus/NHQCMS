@@ -60,41 +60,31 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         }
 
         /// <summary>
-        /// Saves the provided <see cref="AdditionalAccountRole"/> to the database.
+        /// Updates the provided <see cref="User"/> entity with a <see cref="AdditionalAccountRole"/> within a <see cref="Group"/>.
         /// </summary>
-        /// <param name="accountRoleModel">Account role to save.</param>
-        public void SaveRole(AccountAdditionalRole accountRoleModel)
+        /// <param name="role"><see cref="AdditionalRole"/> to save.</param>
+        /// <param name="group">The <see cref="Group"/> that the <see cref="AdditionalAccountRole"/> is for.</param>
+        /// <param name="user">The <see cref="User"/> to add the <see cref="AdditionalAccountRole"/> to.</param>
+        public void UpdateRoleForUser(AdditionalRole role, Group group, User user)
         {
-            if (accountRoleModel != null)
-            {
-                RemoveRoleFromAccountsWithinGroup(accountRoleModel.Group, accountRoleModel.Role);
-                AssociateRoleToAccount(accountRoleModel);
-            }
-            else
-            {
-                RemoveRoleFromAccountsWithinGroup(accountRoleModel.Group, accountRoleModel.Role);
-            }
+            RemoveRoleFromAccountsWithinGroup(group, role);
+            UpdateRole(role, group, user);
         }
 
         /// <summary>
-        /// Saves the provided <see cref="AccountAdditionalRole"/> entities to the database.
+        /// Updates the provided <see cref="User"/> entities with the provided <see cref="AdditionalRole"/>.
         /// </summary>
-        /// <param name="users">The users to save.</param>
-        /// <param name="group">The group the account roles are for.</param>
         /// <param name="role">The role the users are saving the role for.</param>
-        public void SaveRoles(IEnumerable<User> users, Group group, AdditionalRole role)
+        /// <param name="group">The group the account roles are for.</param>
+        /// <param name="users">The users to save.</param>
+        /// <remarks>If no <see cref="User"/> are provided, the existing <see cref="User"/> entities are removed.</remarks>
+        public void UpdateRoleForUsers(AdditionalRole role, Group group, IEnumerable<User> users)
         {
-            if (users.Any())
+            RemoveRoleFromAccountsWithinGroup(group, role);
+
+            foreach (var user in users)
             {
-                RemoveRoleFromAccountsWithinGroup(group, role);
-                foreach (var user in users)
-                {
-                    AssociateRoleToAccount(new AccountAdditionalRole(group, user, role));
-                }
-            }
-            else
-            {
-                RemoveRoleFromAccountsWithinGroup(group, role);
+                UpdateRole(role, group, user);
             }
         }
 
@@ -122,11 +112,11 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         }
 
         /// <summary>
-        /// Retrieve the <see cref="User"/> to be assigned to a <see cref="AccountAdditionalRole"/>.
+        /// Retrieve the <see cref="User"/> to be assigned to a <see cref="AdditionalAccountRole"/>.
         /// </summary>
         /// <param name="group"><see cref="Group"/> that the <see cref="User"/> is going to be assigned a <see cref="AccountAdditionalRole"/> for.</param>
         /// <param name="userId">The Id of the <see cref="User"/> that is going to be assigned </param>
-        /// <returns><see cref="User"/> to be assigned to a <see cref="AccountAdditionalRole"/>.</returns>
+        /// <returns><see cref="User"/> to be assigned to a <see cref="AdditionalAccountRole"/>.</returns>
         /// <exception cref="UnauthorizedAccessException">Thrown if the <see cref="User"/> requested is not a member of the <see cref="Group"/>.</exception>
         public User GetUserForRole(Group group, int userId)
         {
@@ -141,50 +131,63 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         }
 
         /// <summary>
+        /// Update the <see cref="AdditionalAccountRole"/> for a <see cref="User"/>.
+        /// </summary>
+        /// <param name="role">The <see cref="AdditionalRole"/> to update.</param>
+        /// <param name="group">The <see cref="Group"/> that the <see cref="AdditionalRole"/> is for.</param>
+        /// <param name="user">The <see cref="User"/> to update the <see cref="AdditionalRole"/> with.</param>
+        private void UpdateRole(AdditionalRole role, Group group, User user)
+        {
+            if (user != null)
+            {
+                var account = group.GetAccount(user);
+                AssociateRoleToAccount(role, account);
+            }
+        }
+
+        /// <summary>
         /// Unassociate an <see cref="AccountRole"/> from all of the <see cref="Account"/> elements within a group.
         /// </summary>
         /// <param name="group">The group to remove accounts from.</param>
         /// <param name="additionalRole">The additional role that is to remove accounts for.</param>
         private void RemoveRoleFromAccountsWithinGroup(Group group, AdditionalRole additionalRole)
         {
-            var accountsToModify = group.Accounts
-                    .Where(account => account.AdditionalAccountRole?.Role == additionalRole);
+            var additionalRoleEntity = GetRole(additionalRole);
+            additionalRoleEntity.Accounts?
+                .Where(account => account.Group.Id == group.Id)
+                .ToList()
+                .ForEach(account => { additionalRoleEntity.Accounts.Remove(account); });
 
-            foreach (var account in accountsToModify)
-            {
-                account.AdditionalAccountRole = null;
-            }
-
-            _unitOfwork.GetRepository<Group>().Save(group);
+            _unitOfwork.GetRepository<AdditionalAccountRole>().Save(additionalRoleEntity);
         }
 
         /// <summary>
         /// Associate an <see cref="AccountRole"/> to a <see cref="Account"/>.
         /// </summary>
         /// <param name="accountRole">Role to associate to an <see cref="Account"/>.</param>
-        private void AssociateRoleToAccount(AccountAdditionalRole accountRole)
+        /// <param name="account">Account to associate <see cref="AdditionalAccountRole"/> to.</param>
+        private void AssociateRoleToAccount(AdditionalRole accountRole, Account account)
         {
-            ValidateAccountModel(accountRole);
-            var accountToModify = accountRole.Group.Accounts.FirstOrDefault(account => account.User.Id == accountRole.User.Id);
+            var additionalRole = GetRole(accountRole);
+            ValidateAccountModel(additionalRole, account);
 
-            if (accountToModify != null)
+            if (account != null)
             {
-                var additionalAccountRole = GetRole(accountRole.Role);
-                accountToModify.AdditionalAccountRole = additionalAccountRole;
+                account.AdditionalAccountRole = additionalRole;
+                _unitOfwork.GetRepository<Account>().Save(account);
             }
-
-            _unitOfwork.GetRepository<Account>().Save(accountToModify);
         }
 
         /// <summary>
         /// Validate that the provided model is in a valid state.
         /// </summary>
         /// <param name="accountRole">Account role model to validate.</param>
-        private void ValidateAccountModel(AccountAdditionalRole accountRole)
+        /// <param name="account">The <see cref="Account"/> to validate. </param>
+        private void ValidateAccountModel(AdditionalAccountRole accountRole, Account account)
         {
             var modelErrors = new Dictionary<string, string>();
 
-            ValidateUser(accountRole, modelErrors);
+            ValidateUser(accountRole, account, modelErrors);
 
             if (modelErrors.Any())
             {
@@ -195,28 +198,26 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// <summary>
         /// Validate that the provided <see cref="User"/> is valid.
         /// </summary>
-        /// <param name="accountRole">Account role model containing the <see cref="User"/> to validate.</param>
+        /// <param name="accountRole">The <see cref="AdditionalAccountRole"/> to update an <see cref="Account"/> with.</param>
+        /// <param name="account"><see cref="Account"/> to update the <see cref="AdditionalAccountRole"/> for.</param>
         /// <param name="modelErrors">Model errors to add to if the model is invalid.</param>
-        private void ValidateUser(AccountAdditionalRole accountRole, Dictionary<string, string> modelErrors)
+        private void ValidateUser(AdditionalAccountRole accountRole, Account account, Dictionary<string, string> modelErrors)
         {
-            var user = accountRole.User;
-            if (user != null)
+            var user = account.User;
+            if (account.Group.IsActive(user) == false)
             {
-                if (accountRole.Group.IsActive(user) == false)
-                {
-                    modelErrors.Add($"{nameof(User)}-{user.Id}", "User does not have a valid account within the group.");
-                }
+                modelErrors.Add($"{nameof(User)}-{user.Id}", "User does not have a valid account within the group.");
+            }
 
-                var otherRoleAccount = accountRole.Group.Accounts
-                    .FirstOrDefault(account => account.User.Id == user.Id
-                    && account.AdditionalAccountRole != null
-                    && account.AdditionalAccountRole.Role != accountRole.Role);
+            var otherRoleAccount = account.Group.Accounts
+                .FirstOrDefault(acc => acc.User.Id == user.Id
+                && account.AdditionalAccountRole != null
+                && account.AdditionalAccountRole.Role != accountRole.Role);
 
-                if (otherRoleAccount != null)
-                {
-                    var roleName = EnumHelper.GetValueDisplayName<AdditionalRole>(otherRoleAccount.AdditionalAccountRole?.Role);
-                    modelErrors.Add($"{nameof(User)}-{user.Id}", $"User is already associated to role '{roleName}'.");
-                }
+            if (otherRoleAccount != null)
+            {
+                var roleName = EnumHelper.GetValueDisplayName<AdditionalRole>(otherRoleAccount.AdditionalAccountRole?.Role);
+                modelErrors.Add($"{nameof(User)}-{user.Id}", $"User is already associated to role '{roleName}'.");
             }
         }
     }
