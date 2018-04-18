@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document service the controller will use
         /// </summary>
-        private readonly ICollaborationService _collaborationService;
+        private readonly IDocumentCollaborationService _collaborationService;
 
         /// <summary>
         /// Service to work with <see cref="User"/> entities.
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
             IUserService userService,
-            ICollaborationService collaborationService)
+            IDocumentCollaborationService collaborationService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;

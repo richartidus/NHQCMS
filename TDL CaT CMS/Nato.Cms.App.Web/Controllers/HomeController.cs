@@ -18,6 +18,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IDocumentCollaborationService _documentCollaborationService;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HomeController"/> class.
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Unit of Work for interaction with the database.</param>
+        /// <param name="documentCollaborationService">Service for working with <see cref="DocumentCollaboration"/> entities.</param>
         public HomeController(
             ILogger logger,
             UnitOfWork unitOfWork,

@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for handling <see cref="DocumentCollaboration"/> entities.
         /// </summary>
-        private readonly ICollaborationService _collaborationService;
+        private readonly IDocumentCollaborationService _collaborationService;
 
         /// <summary>
         /// Service for accessing IMS header logos.
@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
             ICollaborationMailSender collaborationMailSender,
-            ICollaborationService collaborationService,
+            IDocumentCollaborationService collaborationService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(logger, unitOfWork)
         {
