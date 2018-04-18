@@ -134,18 +134,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate.
+        /// Extend the date for all <see cref="DocumentCollaboration"/> entities that have exceeded the
+        /// <see cref="DocumentCollaboration.TargetEndDate"/>.
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = Repository
+            Repository
                 .Get(collaboration => collaboration.TargetEndDate < DateTime.UtcNow && collaboration.EndDate == null)
-                .ToList();
-
-            foreach (var collaboration in itemUnderCollaboration)
-            {
-                EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired, null);
-            }
+                .ToList()
+                .ForEach(collaboration => ExtendCollaboration(collaboration));
         }
 
         /// <summary>
@@ -275,6 +272,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             return GetActiveForUserAsOriginator(user)
                 .Where(documentCollaboration => documentCollaboration.Revision.Document.Group.Id == group.Id);
+        }
+
+        /// <summary>
+        /// Extend the <see cref="DocumentCollaboration"/> by a day. Notify the <see cref="DocumentCollaboration.OriginatorUser"/>
+        /// that it has been extended.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to extend.</param>
+        private void ExtendCollaboration(DocumentCollaboration collaboration)
+        {
+            const int NumberOfCollaborationExtensionDays = 1;
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    // Extend the collaboration
+                    collaboration.TargetEndDate = collaboration.TargetEndDate
+                        .AddDays(NumberOfCollaborationExtensionDays);
+
+                    Save(collaboration);
+                    transaction.Commit();
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.CollaborationExtended)
+                        .NotifyOriginator();
+                }
+                catch (SmtpException exception)
+                {
+                    HandleException(
+                        "An error occurred whilst sending mail. Collaboration has been successfully extended.",
+                        exception);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException($"An error occurred while extending collaboration {collaboration.Id}.", exception);
+                }
+            }
         }
 
         /// <summary>
