@@ -218,7 +218,6 @@ namespace Nato.Cms.Domain.Services
 
             switch (_changeReason)
             {
-                case CollaborationChangeReason.TimeExpired:
                 case CollaborationChangeReason.OriginatorStoppedCollaboration:
                     notificationMessage = CollaborationEnded();
                     break;
