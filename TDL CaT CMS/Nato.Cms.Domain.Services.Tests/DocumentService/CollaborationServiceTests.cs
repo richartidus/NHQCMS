@@ -273,7 +273,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
                 new Collaborator(UserModels.GetValidUser(), CollaborationRight.Read)
             };
 
-            Assert.IsTrue(documentCollaboration.Status == DocumentCollaborationStatus.Closed);
+            Assert.IsTrue(documentCollaboration.Status != DocumentCollaborationStatus.Open);
 
             try
             {
