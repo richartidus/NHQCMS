@@ -40,9 +40,9 @@ namespace Nato.Cms.Domain.Models.Collaborations
         public DateTime StartDate { get; private set; }
 
         /// <summary>
-        /// Gets the date when collaboration is intended to end
+        /// Gets or sets the date when collaboration is intended to end
         /// </summary>
-        public DateTime TargetEndDate { get; private set; }
+        public DateTime TargetEndDate { get; set; }
 
         /// <summary>
         /// Gets or sets the date when collaboration ends
