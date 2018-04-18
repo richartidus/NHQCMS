@@ -53,7 +53,7 @@
         @foreach (var item in Model.Accounts)
         {
             var roleName = EnumHelper.GetValueDisplayName<AccountRole>(item.Role);
-            var additionalRole = item.AdditionalRole;
+            var additionalRole = item.AdditionalAccountRole?.Role;
             var additionalRoleName = additionalRole.HasValue ? EnumHelper.GetValueDisplayName<AdditionalRole>(additionalRole) : roleName;
 
             <tr>
