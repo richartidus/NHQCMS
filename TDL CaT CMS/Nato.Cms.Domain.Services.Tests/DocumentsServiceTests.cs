@@ -375,11 +375,9 @@ namespace Nato.Cms.Domain.Services.Tests
                         It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
-            var collaborationTargetDates = new Dictionary<int, DateTime>();
-            foreach (var collaboration in expiredCollaborations)
-            {
-                collaborationTargetDates.Add(collaboration.Id, collaboration.TargetEndDate);
-            }
+            // Capture all of the original target dates.
+            Dictionary<int, DateTime> collaborationTargetDates = expiredCollaborations
+                .ToDictionary(collaboration => collaboration.Id, collaboration => collaboration.TargetEndDate);
 
             CollaborationService.EndElapsedCollaborations();
 
