@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.App_Start
             // Check and handle elapsed configurations every minute.
             RecurringJob.AddOrUpdate<IDocumentCollaborationService>(
                 (collaborationService) =>
-                collaborationService.EndElapsedCollaborations(), Cron.Minutely);
+                collaborationService.ExtendElapsedCollaborations(), Cron.Minutely);
         }
     }
 }
