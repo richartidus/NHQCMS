@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Enums
 {
