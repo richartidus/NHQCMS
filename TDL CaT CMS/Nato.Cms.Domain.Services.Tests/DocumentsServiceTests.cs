@@ -362,7 +362,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Ensure that Revisions that are elapsed are set back to Draft
         /// </summary>
         [TestMethod]
-        public void EndElapsedCollaboration_SetRevisionStatus_SetToDraft()
+        public void EndElapsedCollaboration_GivenElapsedCollaborations_ExtendsCollaborations()
         {
             // Revision is set to UnderCollaboration here.
             var expiredCollaborations = GetExpiredCollaborations();
@@ -375,9 +375,17 @@ namespace Nato.Cms.Domain.Services.Tests
                         It.IsAny<bool>()))
                 .Returns(expiredCollaborations);
 
+            var collaborationTargetDates = new Dictionary<int, DateTime>();
+            foreach (var collaboration in expiredCollaborations)
+            {
+                collaborationTargetDates.Add(collaboration.Id, collaboration.TargetEndDate);
+            }
+
             CollaborationService.EndElapsedCollaborations();
 
-            Assert.AreEqual(RevisionStatus.Draft, expiredCollaborations.First().Revision.Status);
+            var allCollaborationsExtended = expiredCollaborations.All(collaboration => collaboration.TargetEndDate == collaborationTargetDates[collaboration.Id].AddDays(1));
+
+            Assert.IsTrue(allCollaborationsExtended);
         }
 
         /// <summary>
@@ -444,7 +452,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Check that only one email is sent to each collaborator per document that is under collaboration.
         /// </summary>
         [TestMethod]
-        public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailTwice()
+        public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailOnce()
         {
             var sendNotificationCollaboratorCalled = 0;
             var expiredCollaborations = GetExpiredCollaborations();
@@ -471,8 +479,8 @@ namespace Nato.Cms.Domain.Services.Tests
 
             CollaborationService.EndElapsedCollaborations();
 
-            // Email is sent only to the collaborators (1) and the originator (1).
-            Assert.IsTrue(sendNotificationCollaboratorCalled == 2);
+            // Email is sent only to the originator (1) for each collaboration (3).
+            Assert.IsTrue(sendNotificationCollaboratorCalled == 3);
         }
 
         /// <summary>

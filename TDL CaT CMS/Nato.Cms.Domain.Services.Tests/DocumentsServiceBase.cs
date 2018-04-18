@@ -212,16 +212,19 @@ namespace Nato.Cms.Domain.Models.Tests
             revision.SetToUnderCollaboration();
 
             // Create a document collaboration
-            var documentCollabotation = new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser());
-
-            // Add a collaborator to a document collaboration
-            documentCollabotation.Collaborators.Add(new Collaborator(It.IsAny<User>(), CollaborationRight.ReadWrite));
+            var documentCollaboration = new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser());
 
             // Add the document collaboration to the list of expired document collaborations
             var expiredCollaborations = new List<DocumentCollaboration>
             {
-                documentCollabotation
+                new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser(), 1),
+                new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser(), 2),
+                new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser(), 3)
             };
+
+            // Add collaborator to each collaboration.
+            expiredCollaborations.ForEach(collaboration => collaboration.Collaborators.Add(new Collaborator(It.IsAny<User>(), CollaborationRight.ReadWrite)));
+
             return expiredCollaborations;
         }
     }
