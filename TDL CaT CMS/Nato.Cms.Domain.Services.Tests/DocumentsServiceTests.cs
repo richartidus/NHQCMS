@@ -523,7 +523,7 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
 
-            var actual = collaborationMailBuilder.SetReason(CollaborationChangeReason.TimeExpired);
+            var actual = collaborationMailBuilder.SetReason(CollaborationChangeReason.NewCollaboration);
 
             Assert.AreSame(collaborationMailBuilder, actual);
         }
