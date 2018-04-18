@@ -231,6 +231,9 @@ namespace Nato.Cms.Domain.Services
                 case CollaborationChangeReason.OriginatorWantsToStopCollaboration:
                     notificationMessage = OriginatorWantsToEndCollaboration();
                     break;
+                case CollaborationChangeReason.CollaborationExtended:
+                    notificationMessage = CollaborationExtended();
+                    break;
                 default:
                     notificationMessage = CollaborationActioned();
                     break;
@@ -318,6 +321,23 @@ namespace Nato.Cms.Domain.Services
             {
                 stringBuilder.AppendLine(_customMessage);
             }
+
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
+        /// Email message body for a <see cref="DocumentCollaboration"/> being extended.
+        /// </summary>
+        /// <returns>A message body for a <see cref="DocumentCollaboration"/> being extended.</returns>
+        private string CollaborationExtended()
+        {
+            var stringBuilder = new StringBuilder();
+            var mainBody = $"Collaboration on Document " +
+                $"{_documentCollaboration.Revision.Document.DocumentName} has been automatically extended to " +
+                $"{_documentCollaboration.TargetEndDate.ToLongDateString()}. " +
+                $"This is due to the target end date being exceeded.";
+
+            stringBuilder.AppendLine(mainBody);
 
             return stringBuilder.ToString();
         }
