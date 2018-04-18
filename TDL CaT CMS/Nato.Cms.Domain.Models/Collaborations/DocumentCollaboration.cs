@@ -85,5 +85,27 @@ namespace Nato.Cms.Domain.Models.Collaborations
         /// Gets or sets the messages submitted within the collaboration.
         /// </summary>
         public virtual ICollection<CollaborationMessage> CollaborationMessages { get; set; } = new List<CollaborationMessage>();
+
+        /// <summary>
+        /// Gets a value indicating whether the <see cref="DocumentCollaboration"/> has expired.
+        /// </summary>
+        public bool IsExpired
+        {
+            get
+            {
+                return TargetEndDate < DateTime.UtcNow && IsClosed == false;
+            }
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether the <see cref="DocumentCollaboration"/> is closed.
+        /// </summary>
+        public bool IsClosed
+        {
+            get
+            {
+                return EndDate != null;
+            }
+        }
     }
 }
