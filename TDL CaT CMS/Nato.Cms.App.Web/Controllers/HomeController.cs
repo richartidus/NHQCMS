@@ -5,12 +5,16 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Controller for the Home landing page.
+    /// </summary>
     public class HomeController : CmsController
     {
         /// <summary>
@@ -33,6 +37,10 @@ namespace Nato.Cms.App.Web.Controllers
             _documentCollaborationService = documentCollaborationService ?? throw new System.ArgumentNullException(nameof(documentCollaborationService));
         }
 
+        /// <summary>
+        /// Returns the Index view.
+        /// </summary>
+        /// <returns>The index view result.</returns>
         [HttpGet]
         public ActionResult Index()
         {
@@ -56,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// The My Collaborations view.
+        /// Returns the My Collaborations view.
         /// </summary>
         /// <returns>The documents a user is collaborating on and the documents a user has opened for collaboration</returns>
         public ActionResult MyCollaborations()
@@ -64,22 +72,38 @@ namespace Nato.Cms.App.Web.Controllers
             return View(GetCollaborationViewModel());
         }
 
+        /// <summary>
+        /// Returns the Travelers Information view.
+        /// </summary>
+        /// <returns>The Travelers Information view.</returns>
         public ActionResult TravelersInfo()
         {
             return View();
         }
 
+        /// <summary>
+        /// Returns the Disclaimer view.
+        /// </summary>
+        /// <returns>The Disclaimer view.</returns>
         public ActionResult Disclaimer()
         {
             return View();
         }
 
+        /// <summary>
+        /// Returns the error view with an error set in the ViewBag.
+        /// </summary>
+        /// <returns>The error view with an error set in the ViewBag.</returns>
         public ActionResult Error()
         {
             ViewBag.Error = Session["error"];
             return View();
         }
 
+        /// <summary>
+        /// Returns the Edit view for the Home Landing page.
+        /// </summary>
+        /// <returns>The Edit view for the Home Landing page.</returns>
         [HttpGet]
         [RequireSuperUser]
         public ActionResult Edit()
@@ -91,6 +115,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// Processes the request to edit the Home Landing page.
+        /// </summary>
+        /// <param name="model">The model for the request.</param>
+        /// <returns>The result of the operation.</returns>
         [HttpPost]
         [RequireSuperUser]
         public ActionResult Edit(HomeGroupViewModel model)
@@ -110,6 +139,12 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("Index");
         }
 
+        /// <summary>
+        /// Processes a request to add a for adding a <see cref="HomeGroupLinkModel"/> to the Home Landing Page.
+        /// </summary>
+        /// <param name="linkText">The text of the <see cref="HomeGroupModel"/>.</param>
+        /// <param name="linkUrl">The url to link to.</param>
+        /// <returns>The result of the request.</returns>
         [HttpGet]
         [RequireSuperUser]
         public PartialViewResult AddLink(string linkText, string linkUrl)
@@ -130,6 +165,11 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
+        /// <summary>
+        /// Processes a request to remove a <see cref="HomeGroupLinkModel"/>
+        /// </summary>
+        /// <param name="linkID">The id of the <see cref="HomeGroupLinkModel"/> to remove.</param>
+        /// <returns>The result of the request.</returns>
         [HttpGet]
         [RequireSuperUser]
         public PartialViewResult RemoveLink(int linkID)
