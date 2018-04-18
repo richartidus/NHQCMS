@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Service for the interaction with <see cref="DocumentCollaboration"/> entities.
     /// </summary>
-    public class CollaborationService : BaseDbEntityService<DocumentCollaboration>, ICollaborationService
+    public class DocumentCollaborationService : BaseDbEntityService<DocumentCollaboration>, IDocumentCollaborationService
     {
         /// <summary>
         /// Mail sender used to mail collaboration participants.
@@ -32,12 +32,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger _logger;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CollaborationService"/> class.
+        /// Initializes a new instance of the <see cref="DocumentCollaborationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
-        public CollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
+        public DocumentCollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
             : base(unitOfWork)
         {
             _collaborationMailSender = mailSender;
@@ -138,8 +138,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = Repository
-                .Get(dc => dc.IsExpired)
+            var itemUnderCollaboration = GetAll()
+                .Where(collaboration => collaboration.TargetEndDate < DateTime.UtcNow && collaboration.EndDate == null)
                 .ToList();
 
             foreach (var collaboration in itemUnderCollaboration)
@@ -225,6 +225,56 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ValidateUser(currentUser);
 
             return documentCollaboration.OriginatorUser.Id == currentUser.Id;
+        }
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Collaborator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <returns>Collaborations for a user as Collaborator</returns>
+        public IQueryable<DocumentCollaboration> GetActiveForUserAsCollaborator(User user)
+        {
+            return GetAll()
+                .Where(documentCollaboration =>
+                    documentCollaboration.EndDate == null &&
+                    documentCollaboration.Collaborators.Any(collaborator => collaborator.User.Id == user.Id));
+        }
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Collaborator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <param name="group">The Group to get the collaborations for.</param>
+        /// <returns>Collaborations for a user in a group as Collaborator</returns>
+        public IQueryable<DocumentCollaboration> GetActiveForUserAsCollaboratorGroup(User user, Group group)
+        {
+            return GetActiveForUserAsCollaborator(user)
+                    .Where(documentCollaboration => documentCollaboration.Revision.Document.Group.Id == group.Id);
+        }
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Originator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <returns>Collaborations for a user as Originator</returns>
+        public IQueryable<DocumentCollaboration> GetActiveForUserAsOriginator(User user)
+        {
+            return GetAll()
+                .Where(documentCollaboration =>
+                    documentCollaboration.EndDate == null &&
+                    documentCollaboration.OriginatorUser.Id == user.Id);
+        }
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Originator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <param name="group">The Group to get the collaborations for.</param>
+        /// <returns>Collaborations for a user in a group as Originator</returns>
+        public IQueryable<DocumentCollaboration> GetActiveForUserAsOriginatorGroup(User user, Group group)
+        {
+            return GetActiveForUserAsOriginator(user)
+                .Where(documentCollaboration => documentCollaboration.Revision.Document.Group.Id == group.Id);
         }
 
         /// <summary>
