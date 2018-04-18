@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
         /// </summary>
         [AutomaticRetry(Attempts = 0)]
-        void EndElapsedCollaborations();
+        void ExtendElapsedCollaborations();
 
         /// <summary>
         /// Send a message to a collaborator that the originator wishes to end the collaboration.

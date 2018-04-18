@@ -362,7 +362,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Ensure that Revisions that are elapsed are set back to Draft
         /// </summary>
         [TestMethod]
-        public void EndElapsedCollaboration_GivenElapsedCollaborations_ExtendsCollaborations()
+        public void ExtendElapsedCollaboration_GivenElapsedCollaborations_ExtendsCollaborations()
         {
             // Revision is set to UnderCollaboration here.
             var expiredCollaborations = GetExpiredCollaborations();
@@ -379,7 +379,7 @@ namespace Nato.Cms.Domain.Services.Tests
             Dictionary<int, DateTime> collaborationTargetDates = expiredCollaborations
                 .ToDictionary(collaboration => collaboration.Id, collaboration => collaboration.TargetEndDate);
 
-            CollaborationService.EndElapsedCollaborations();
+            CollaborationService.ExtendElapsedCollaborations();
 
             var allCollaborationsExtended = expiredCollaborations.All(collaboration => collaboration.TargetEndDate == collaborationTargetDates[collaboration.Id].AddDays(1));
 
@@ -390,7 +390,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Ensure the save method is called for <see cref="DocumentCollaboration"/> when removing elapsed collaborations
         /// </summary>
         [TestMethod]
-        public void EndElapsedCollaborations_SavesInDatabase_SaveIsCalled()
+        public void ExtendElapsedCollaborations_SavesInDatabase_SaveIsCalled()
         {
             var saveMethodCalled = false;
 
@@ -407,7 +407,7 @@ namespace Nato.Cms.Domain.Services.Tests
             MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
                 .Callback(() => saveMethodCalled = true);
 
-            CollaborationService.EndElapsedCollaborations();
+            CollaborationService.ExtendElapsedCollaborations();
 
             Assert.IsTrue(saveMethodCalled);
         }
@@ -416,7 +416,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Ensure notification is sent to the collaborator with correct text
         /// </summary>
         [TestMethod]
-        public void EndElapsedCollaborations_NotificationSentToCollaborators_CorrectCallToSendNotificationMade()
+        public void ExtendElapsedCollaborations_NotificationSentToCollaborators_CorrectCallToSendNotificationMade()
         {
             var sendNotificationCollaboratorCalled = false;
             var expiredCollaborations = GetExpiredCollaborations();
@@ -441,7 +441,7 @@ namespace Nato.Cms.Domain.Services.Tests
                         It.IsAny<int>()))
                 .Callback(() => sendNotificationCollaboratorCalled = true);
 
-            CollaborationService.EndElapsedCollaborations();
+            CollaborationService.ExtendElapsedCollaborations();
 
             Assert.IsTrue(sendNotificationCollaboratorCalled);
         }
@@ -450,7 +450,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Check that only one email is sent to each collaborator per document that is under collaboration.
         /// </summary>
         [TestMethod]
-        public void EndElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailOnce()
+        public void ExtendElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailsToContributors()
         {
             var sendNotificationCollaboratorCalled = 0;
             var expiredCollaborations = GetExpiredCollaborations();
@@ -475,7 +475,7 @@ namespace Nato.Cms.Domain.Services.Tests
                         It.IsAny<int>()))
                 .Callback(() => sendNotificationCollaboratorCalled++);
 
-            CollaborationService.EndElapsedCollaborations();
+            CollaborationService.ExtendElapsedCollaborations();
 
             // Email is sent only to the originator (1) for each collaboration (3).
             Assert.IsTrue(sendNotificationCollaboratorCalled == 3);

@@ -137,7 +137,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Extend the date for all <see cref="DocumentCollaboration"/> entities that have exceeded the
         /// <see cref="DocumentCollaboration.TargetEndDate"/>.
         /// </summary>
-        public void EndElapsedCollaborations()
+        public void ExtendElapsedCollaborations()
         {
             Repository
                 .Get(collaboration => collaboration.TargetEndDate < DateTime.UtcNow && collaboration.EndDate == null)
