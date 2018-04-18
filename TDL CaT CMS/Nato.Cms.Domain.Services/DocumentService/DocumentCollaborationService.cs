@@ -138,8 +138,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void EndElapsedCollaborations()
         {
-            var itemUnderCollaboration = GetAll()
-                .Where(collaboration => collaboration.TargetEndDate < DateTime.UtcNow && collaboration.EndDate == null)
+            var itemUnderCollaboration = Repository
+                .Get(collaboration => collaboration.TargetEndDate < DateTime.UtcNow && collaboration.EndDate == null)
                 .ToList();
 
             foreach (var collaboration in itemUnderCollaboration)
