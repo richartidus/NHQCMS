@@ -7,8 +7,9 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 {
     /// <summary>
-    /// Seeds the roles for the
+    /// Seeds the roles for <see cref="AdditionalAccountRole"/> document owner.
     /// </summary>
+    /// <remarks>Migrates <see cref="AdditionalRole"/> values, to be removed once deployed to the live system.</remarks>
     internal class AddAdditionalAccountRolesSeeder : BaseSeeder
     {
         /// <summary>
