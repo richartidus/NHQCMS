@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return GetAll()
                 .Where(documentCollaboration =>
-                    documentCollaboration.EndDate == null &&
+                    documentCollaboration.IsClosed == false &&
                     documentCollaboration.Collaborators.Any(collaborator => collaborator.User.Id == user.Id));
         }
 
@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return GetAll()
                 .Where(documentCollaboration =>
-                    documentCollaboration.EndDate == null &&
+                    documentCollaboration.IsClosed == false &&
                     documentCollaboration.OriginatorUser.Id == user.Id);
         }
 

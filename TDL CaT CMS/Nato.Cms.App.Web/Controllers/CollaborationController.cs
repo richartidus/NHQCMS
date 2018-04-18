@@ -618,7 +618,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentCollaborations = document.Revisions
                 .Where(r => r.Status == RevisionStatus.UnderCollaboration)
-                .SelectMany(r => r.Collaborations.Where(c => c.EndDate == null));
+                .SelectMany(r => r.Collaborations.Where(c => c.IsClosed == false));
             return documentCollaborations;
         }
 
