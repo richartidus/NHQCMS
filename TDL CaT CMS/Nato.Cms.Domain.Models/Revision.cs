@@ -218,7 +218,7 @@ namespace Nato.Cms.Domain.Models
                 if (Collaborations != null)
                 {
                     activeCollaboration = Collaborations.FirstOrDefault(
-                        collaboration => collaboration.Status == Enums.DocumentCollaborationStatus.Open);
+                        collaboration => collaboration.IsClosed == false);
                 }
 
                 return activeCollaboration;

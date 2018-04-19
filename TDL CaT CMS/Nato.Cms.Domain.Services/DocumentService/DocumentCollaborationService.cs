@@ -387,7 +387,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ArgumentNullException(nameof(collaborators), "Collaborators cannot be null.");
             }
 
-            if (collaboration.Status != DocumentCollaborationStatus.Open)
+            if (collaboration.IsClosed)
             {
                 modelErrors.Add(nameof(collaboration.Status), "Collaboration is not open.");
             }

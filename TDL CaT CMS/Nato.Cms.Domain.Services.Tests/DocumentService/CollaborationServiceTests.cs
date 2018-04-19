@@ -268,6 +268,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var collaborationEndDate = DateTime.UtcNow.AddDays(-1);
             var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var documentCollaboration = DocumentCollaborationModels.GetCollaboration(collaborationEndDate);
+            documentCollaboration.EndDate = DateTime.UtcNow;
+
             var collaborators = new List<Collaborator>()
             {
                 new Collaborator(UserModels.GetValidUser(), CollaborationRight.Read)

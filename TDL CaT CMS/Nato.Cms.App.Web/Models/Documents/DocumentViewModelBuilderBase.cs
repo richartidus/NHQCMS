@@ -325,7 +325,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             if (draftRevision.Collaborations.Any())
             {
                 // Do not show the button if it is the first collaboration, and is open.
-                if (draftRevision.Collaborations.First().Status == DocumentCollaborationStatus.Closed)
+                if (draftRevision.Collaborations.First().IsClosed)
                 {
                     buttonsToShow |= DocumentDraftButtons.CollaborationHistory;
                 }
