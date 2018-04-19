@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <summary>
         /// The controller url.
         /// </summary>
-        private const string AdditionalRolesControllerUrl = "AdditionalRoles";
+        private const string AdditionalRolesControllerUrl = "AdditionalAccountRole";
 
         /// <summary>
         /// The group to construct the view model with.
