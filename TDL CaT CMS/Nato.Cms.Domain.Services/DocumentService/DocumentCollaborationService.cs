@@ -290,6 +290,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     collaboration.TargetEndDate = collaboration.TargetEndDate
                         .AddDays(NumberOfCollaborationExtensionDays);
 
+                    // Add history of collaboration being extended.
+                    collaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = collaboration.OriginatorUser,
+                        Message = $"Collaboration end date extended to " +
+                            $"{collaboration.TargetEndDate.ToLongDateString()}  - Extended by System.",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
                     Save(collaboration);
                     transaction.Commit();
                     _collaborationMailSender
