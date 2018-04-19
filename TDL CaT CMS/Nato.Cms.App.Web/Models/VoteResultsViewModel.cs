@@ -33,5 +33,11 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the name of the <see cref="ConfigurationItem"/>.
         /// </summary>
         public string ConfigurationItemName { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the <see cref="VotingPeriod"/> for the <see cref="Document"/>
+        /// has expired prematurely.
+        /// </summary>
+        public bool IsVotingExpiredPrematurely { get; set; }
     }
 }
