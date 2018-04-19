@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces

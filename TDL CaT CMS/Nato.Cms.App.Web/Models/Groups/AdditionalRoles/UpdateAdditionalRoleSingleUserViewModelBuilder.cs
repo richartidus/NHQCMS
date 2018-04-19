@@ -3,7 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {

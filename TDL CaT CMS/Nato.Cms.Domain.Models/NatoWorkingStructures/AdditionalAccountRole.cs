@@ -1,8 +1,8 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
-using System.Collections.Generic;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
     /// Represents an additional role, which enables the ability to own <see cref="Document"/>s.
