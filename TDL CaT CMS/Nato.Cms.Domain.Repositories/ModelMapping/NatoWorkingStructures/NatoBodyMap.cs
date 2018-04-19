@@ -14,6 +14,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
         public NatoBodyMap()
         {
             ToTable(nameof(NatoBody));
+
+            HasMany(natoBody => natoBody.OfficeSymbols);
         }
     }
 }

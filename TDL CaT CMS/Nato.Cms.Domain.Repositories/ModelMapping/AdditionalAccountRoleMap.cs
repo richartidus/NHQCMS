@@ -14,6 +14,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         public AdditionalAccountRoleMap()
         {
             ToTable(nameof(AdditionalAccountRole));
+
+            HasMany(additionalAccountRole => additionalAccountRole.Accounts);
         }
     }
 }
