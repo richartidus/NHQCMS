@@ -27,7 +27,6 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<ICalendarHandler>().To<SharePointCalendarHandler>();
             Bind<ICalendarService>().To<CalendarService>();
             Bind<ICollaborationMailSender>().To<CollaborationMailSender>();
-            Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
             Bind<IFormsAuthenticationService>().To<FormsAuthenticationService>();
             Bind<IMembershipService>().To<AspMembershipService>();
             Bind<IMissingFileService>().To<MissingFileService>();
