@@ -228,7 +228,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Creates a Query that collects Collaborators for user as Collaborator.
         /// </summary>
         /// <param name="user">The User to get the collaborations for.</param>
-        /// <returns>Collaborations for a user as Collaborator</returns>
+        /// <returns>Collaborations for a user as Collaborator.</returns>
         public IQueryable<DocumentCollaboration> GetActiveForUserAsCollaborator(User user)
         {
             return GetAll()
@@ -242,7 +242,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="user">The User to get the collaborations for.</param>
         /// <param name="group">The Group to get the collaborations for.</param>
-        /// <returns>Collaborations for a user in a group as Collaborator</returns>
+        /// <returns>Collaborations for a user in a group as Collaborator.</returns>
         public IQueryable<DocumentCollaboration> GetActiveForUserAsCollaboratorGroup(User user, Group group)
         {
             return GetActiveForUserAsCollaborator(user)
@@ -253,7 +253,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Creates a Query that collects Collaborators for user as Originator.
         /// </summary>
         /// <param name="user">The User to get the collaborations for.</param>
-        /// <returns>Collaborations for a user as Originator</returns>
+        /// <returns>Collaborations for a user as Originator.</returns>
         public IQueryable<DocumentCollaboration> GetActiveForUserAsOriginator(User user)
         {
             return GetAll()
@@ -267,7 +267,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="user">The User to get the collaborations for.</param>
         /// <param name="group">The Group to get the collaborations for.</param>
-        /// <returns>Collaborations for a user in a group as Originator</returns>
+        /// <returns>Collaborations for a user in a group as Originator.</returns>
         public IQueryable<DocumentCollaboration> GetActiveForUserAsOriginatorGroup(User user, Group group)
         {
             return GetActiveForUserAsOriginator(user)
@@ -286,7 +286,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    // Extend the collaboration
+                    // Extend the collaboration.
                     collaboration.TargetEndDate = collaboration.TargetEndDate
                         .AddDays(NumberOfCollaborationExtensionDays);
 

@@ -6,7 +6,7 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.Domain.Models.Collaborations
 {
     /// <summary>
-    /// Details on a phase of collaboration on a document
+    /// Details on a phase of collaboration on a document.
     /// </summary>
     public class DocumentCollaboration : DataStoreEntityBase
     {
@@ -40,12 +40,12 @@ namespace Nato.Cms.Domain.Models.Collaborations
         public DateTime StartDate { get; private set; }
 
         /// <summary>
-        /// Gets or sets the date when collaboration is intended to end
+        /// Gets or sets the date when collaboration is intended to end.
         /// </summary>
         public DateTime TargetEndDate { get; set; }
 
         /// <summary>
-        /// Gets or sets the date when collaboration ends
+        /// Gets or sets the date when collaboration ends.
         /// </summary>
         public DateTime? EndDate { get; set; }
 
@@ -77,12 +77,12 @@ namespace Nato.Cms.Domain.Models.Collaborations
         public virtual Revision Revision { get; private set; }
 
         /// <summary>
-        /// Gets the user who started the collaboration
+        /// Gets the user who started the collaboration.
         /// </summary>
         public virtual User OriginatorUser { get; private set; }
 
         /// <summary>
-        /// Gets the collaborators working on the document
+        /// Gets the collaborators working on the document.
         /// </summary>
         public virtual ICollection<Collaborator> Collaborators { get; private set; } = new List<Collaborator>();
 

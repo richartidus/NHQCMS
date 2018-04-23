@@ -18,13 +18,13 @@ using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
 namespace Nato.Cms.Domain.Services.Tests
 {
     /// <summary>
-    /// Tests for the document service class
+    /// Tests for the document service class.
     /// </summary>
     [TestClass]
     public class DocumentsServiceTests : DocumentsServiceBase
     {
         /// <summary>
-        /// Ensure that the collaboration object constructed by the service has set the collaboration to end at the end of the day
+        /// Ensure that the collaboration object constructed by the service has set the collaboration to end at the end of the day.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_DocumentCollaborationTargetEndDateCorrect_TargetEndDateTimeSetToEndOfDay()
@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that collaboration setup on a document has been set up with provided revision
+        /// Ensure that collaboration setup on a document has been set up with provided revision.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_DocumentCollaborationDocumentSet_RevisionSetToProvidedDocument()
@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure state of revision has been updated to under collaboration
+        /// Ensure state of revision has been updated to under collaboration.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_EnsureRevisionStateChanged_RevisionStateChangedToUnderCollaboration()
@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Test to ensure that a repository call to save the document collaboration is made
+        /// Test to ensure that a repository call to save the document collaboration is made.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_EnsureCollaborationSaved_DocumentCollaborationRepositorySaveCalled()
@@ -135,7 +135,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Test to ensure null collaborator list results in an exception being thrown
+        /// Test to ensure null collaborator list results in an exception being thrown.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_EnsureCollaboratorsNotNull_ArugmentNullExceptionThrown()
@@ -162,7 +162,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Test to ensure empty list of collaborators throws an argument exception
+        /// Test to ensure empty list of collaborators throws an argument exception.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_EnsureCollaboratorsListNotEmpty_ArgumentExcpetionThrown()
@@ -190,7 +190,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that collaborations can not be started where the end date is before todays date
+        /// Ensure that collaborations can not be started where the end date is before todays date.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_EndDateBeforeTodaysDate_ArgumentExceptionThrown()
@@ -218,7 +218,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that when the collaboration is created the provided collaborators have also been added
+        /// Ensure that when the collaboration is created the provided collaborators have also been added.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_CollaboratorsAddedToCollaboration_ReturnedCollaborationContainsCollaborators()
@@ -241,7 +241,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that if the supplied list of collaborators contains the same collaborator twice that it fails
+        /// Ensure that if the supplied list of collaborators contains the same collaborator twice that it fails.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_NoDuplicateCollaboratorsAllowed_ArgumentExceptionThrown()
@@ -269,7 +269,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure notification is sent to the collaborator with correct text
+        /// Ensure notification is sent to the collaborator with correct text.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_NotificationSentToCollaborator_CorrectCallToSendNotificationMade()
@@ -314,7 +314,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that notifications are sent to each of the collaborators
+        /// Ensure that notifications are sent to each of the collaborators.
         /// </summary>
         [TestMethod]
         public void StartCollaboration_NotificationsSentToEachCollaborators_SendNotificationCallCountMatchesCollaboratorCount()
@@ -351,7 +351,7 @@ namespace Nato.Cms.Domain.Services.Tests
             Assert.IsTrue(usersNotified.Count == 3);
             Assert.IsTrue(usersNotified.Contains(user)); // Ensure that the originator user was notified.
 
-            foreach(var collaborator in Collaborators)
+            foreach (var collaborator in Collaborators)
             {
                 // Ensure collaborators were notified.
                 Assert.IsTrue(usersNotified.Contains(collaborator.User));
@@ -359,7 +359,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that Revisions that are elapsed are set back to Draft
+        /// Ensure that Revisions that are elapsed are set back to Draft.
         /// </summary>
         [TestMethod]
         public void ExtendElapsedCollaboration_GivenElapsedCollaborations_ExtendsCollaborations()
@@ -387,7 +387,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure the save method is called for <see cref="DocumentCollaboration"/> when removing elapsed collaborations
+        /// Ensure the save method is called for <see cref="DocumentCollaboration"/> when removing elapsed collaborations.
         /// </summary>
         [TestMethod]
         public void ExtendElapsedCollaborations_SavesInDatabase_SaveIsCalled()
@@ -413,7 +413,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure notification is sent to the collaborator with correct text
+        /// Ensure notification is sent to the collaborator with correct text.
         /// </summary>
         [TestMethod]
         public void ExtendElapsedCollaborations_NotificationSentToCollaborators_CorrectCallToSendNotificationMade()
@@ -482,7 +482,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Test that setting the document collaboration returns the same mail builder
+        /// Test that setting the document collaboration returns the same mail builder.
         /// </summary>
         [TestMethod]
         public void SetDocumentCollaboration_ReturnsCollaborationMailBuilder_IsCorrectType()
@@ -495,7 +495,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Test that when the document collaboration is set with no collaborators, an <see cref="ArgumentException"/> is thrown
+        /// Test that when the document collaboration is set with no collaborators, an <see cref="ArgumentException"/> is thrown.
         /// </summary>
         [TestMethod]
         public void SetDocumentCollaboration_SetWithEmptyCollaborators_ThrowsArgumentException()
@@ -511,12 +511,12 @@ namespace Nato.Cms.Domain.Services.Tests
             }
             catch (ArgumentException)
             {
-                // Nothing to do here, expected behavior was observed
+                // Nothing to do here, expected behavior was observed.
             }
         }
 
         /// <summary>
-        /// Test that when setting the reason for ending collaboration, that the type returned is the builder object
+        /// Test that when setting the reason for ending collaboration, that the type returned is the builder object.
         /// </summary>
         [TestMethod]
         public void SetReason_ReturnsCollaborationMailBuilder_IsCorrectType()
