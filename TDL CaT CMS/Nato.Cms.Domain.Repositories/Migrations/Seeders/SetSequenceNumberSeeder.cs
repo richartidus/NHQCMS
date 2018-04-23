@@ -54,8 +54,11 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 
             foreach (var paperIdToDelete in paperIdsToDelete)
             {
-                var paperToDelete = DbContext.Set<Paper>().Single(paper => paper.Id == paperIdToDelete);
-                DbContext.Set<Paper>().Remove(paperToDelete);
+                var paperToDelete = DbContext.Set<Paper>().SingleOrDefault(paper => paper.Id == paperIdToDelete);
+                if (paperToDelete != null)
+                {
+                    DbContext.Set<Paper>().Remove(paperToDelete);
+                }
             }
         }
 
@@ -95,9 +98,12 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 
             foreach (var paperFix in paperFixes)
             {
-                var paperToFix = DbContext.Set<Paper>().Single(paper => paper.Id == paperFix.PaperId);
-                paperToFix.Title = paperFix.NewTitle;
-                paperToFix.DocumentNumberBase = paperFix.NewDocumentNumberBase;
+                var paperToFix = DbContext.Set<Paper>().SingleOrDefault(paper => paper.Id == paperFix.PaperId);
+                if (paperToFix != null)
+                {
+                    paperToFix.Title = paperFix.NewTitle;
+                    paperToFix.DocumentNumberBase = paperFix.NewDocumentNumberBase;
+                }
             }
         }
 
