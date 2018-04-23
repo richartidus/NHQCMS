@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 // Fetch the collaboration and determine whether the current user is involved.
                 var collaboration = unitOfWork.GetRepository<DocumentCollaboration>().Get(collaborationIdToResolve);
-                var collaborationService = new CollaborationService(unitOfWork, mailSender, logger);
+                var collaborationService = new DocumentCollaborationService(unitOfWork, mailSender, logger);
                 if (collaborationService.IsOriginator(collaboration, currentUser) == false)
                 {
                     var errorAlert = new ErrorAlertView

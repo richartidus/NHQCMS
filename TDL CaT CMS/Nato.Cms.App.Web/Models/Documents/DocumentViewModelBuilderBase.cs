@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Service to use when a document has a collaboration associated to it.
         /// </summary>
-        private ICollaborationService _collaborationService;
+        private IDocumentCollaborationService _collaborationService;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Constructed view model.</returns>
         public DocumentViewModel Build(
             IDocumentRevisionService documentRevisionService,
-            ICollaborationService collaborationService,
+            IDocumentCollaborationService collaborationService,
             Document document,
             CmsUser user,
             UnitOfWork unitOfWork,
@@ -325,7 +325,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             if (draftRevision.Collaborations.Any())
             {
                 // Do not show the button if it is the first collaboration, and is open.
-                if (draftRevision.Collaborations.First().Status == DocumentCollaborationStatus.Closed)
+                if (draftRevision.Collaborations.First().IsClosed)
                 {
                     buttonsToShow |= DocumentDraftButtons.CollaborationHistory;
                 }

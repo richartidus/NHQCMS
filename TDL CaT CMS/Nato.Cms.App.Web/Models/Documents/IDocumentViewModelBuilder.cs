@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Constructed view model.</returns>
         DocumentViewModel Build(
             IDocumentRevisionService documentRevisionService,
-            ICollaborationService collaborationService,
+            IDocumentCollaborationService collaborationService,
             Document document,
             User user,
             UnitOfWork unitOfWork,
