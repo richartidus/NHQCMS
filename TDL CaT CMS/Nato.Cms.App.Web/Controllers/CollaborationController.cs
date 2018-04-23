@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document service the controller will use
         /// </summary>
-        private readonly ICollaborationService _collaborationService;
+        private readonly IDocumentCollaborationService _collaborationService;
 
         /// <summary>
         /// Service to work with <see cref="User"/> entities.
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
             IUserService userService,
-            ICollaborationService collaborationService)
+            IDocumentCollaborationService collaborationService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
@@ -618,7 +618,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentCollaborations = document.Revisions
                 .Where(r => r.Status == RevisionStatus.UnderCollaboration)
-                .SelectMany(r => r.Collaborations.Where(c => c.EndDate == null));
+                .SelectMany(r => r.Collaborations.Where(c => c.IsClosed == false));
             return documentCollaborations;
         }
 

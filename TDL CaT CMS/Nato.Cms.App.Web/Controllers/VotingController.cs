@@ -754,6 +754,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result.ChangeProposalSequenceNumber = changeProposal.SequenceNumber.Value;
                 result.ConfigurationItemName = changeProposal.ConfigurationItem.Name;
+                result.IsVotingExpiredPrematurely = documentVotingLink.End.Date < DateTime.UtcNow.Date
+                    && documentVotingLink.End.Date < documentVotingLink.VotingPeriod.PeriodEnd.Date;
 
                 if (changeProposal.IsMultiDocumentChangeProposal)
                 {

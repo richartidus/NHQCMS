@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Collaborations;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Enums
 {
@@ -8,33 +9,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
     public enum CollaborationChangeReason
     {
         /// <summary>
-        /// Time expired.
-        /// </summary>
-        [Display(Name = "Time Expired")]
-        TimeExpired = 1,
-
-        /// <summary>
-        /// Stopped by originator.
+        /// Request to stop the <see cref="DocumentCollaboration"/> by the originator.
         /// </summary>
         [Display(Name = "Originator Stopped Collaboration")]
-        OriginatorStoppedCollaboration = 2,
+        OriginatorStoppedCollaboration = 1,
 
         /// <summary>
-        /// New collaboartion.
+        /// Request to create a new <see cref="DocumentCollaboration"/>.
         /// </summary>
         [Display(Name = "New Collaboration")]
-        NewCollaboration = 3,
+        NewCollaboration = 2,
 
         /// <summary>
-        /// Request to end collaboartion.
+        /// Request to end <see cref="DocumentCollaboration"/>s.
         /// </summary>
         [Display(Name = "The originator wishes to end collaboration")]
-        OriginatorWantsToStopCollaboration = 4,
+        OriginatorWantsToStopCollaboration = 3,
 
         /// <summary>
-        /// Request to add new collaborations.
+        /// Request to add new <see cref="Collaborator"/>s.
         /// </summary>
         [Display(Name = "Originator Added Collaborators")]
-        NewCollaborators = 5
+        NewCollaborators = 4,
+
+        /// <summary>
+        /// Request to extend a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        [Display(Name = "Collaboration Extended by System")]
+        CollaborationExtended = 5
     }
 }

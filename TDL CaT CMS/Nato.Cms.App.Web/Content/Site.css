@@ -575,3 +575,9 @@ input[type=file] {
     /* Increases the minimum modal body size within the Add Collaborators modal.*/
     min-height: 225px;
 }
+
+.premature-voting-period {
+    /*Colours the document number within the Voting Information, if it has ended its voting period prematurely.*/
+    color: green;
+    font-weight:700;
+}

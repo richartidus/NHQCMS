@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// Gets whether the draft <see cref="Revision"/> is checked out.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
-        /// <returns>Whether the draft <see cref="Revision"/> is checked out</returns>
+        /// <returns>Whether the draft <see cref="Revision"/> is checked out.</returns>
         bool DraftCheckedOut(Revision revision);
 
         /// <summary>

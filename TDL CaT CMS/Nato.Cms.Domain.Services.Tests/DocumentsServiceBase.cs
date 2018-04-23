@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <summary>
         /// Gets or sets the collaboration service for use in tests.
         /// </summary>
-        protected ICollaborationService CollaborationService { get; set; }
+        protected IDocumentCollaborationService CollaborationService { get; set; }
 
         /// <summary>
         /// Initialise tests
@@ -153,7 +153,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 new Mock<IGroupLogoService>().Object,
                 new Mock<IDocumentRevisionService>().Object);
 
-            CollaborationService = new CollaborationService(
+            CollaborationService = new DocumentCollaborationService(
                 unitOfWorkMock.Object,
                 new CollaborationMailSender(MockNotificationService.Object),
                 mockLogger.Object);
@@ -212,16 +212,19 @@ namespace Nato.Cms.Domain.Models.Tests
             revision.SetToUnderCollaboration();
 
             // Create a document collaboration
-            var documentCollabotation = new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser());
-
-            // Add a collaborator to a document collaboration
-            documentCollabotation.Collaborators.Add(new Collaborator(It.IsAny<User>(), CollaborationRight.ReadWrite));
+            var documentCollaboration = new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser());
 
             // Add the document collaboration to the list of expired document collaborations
             var expiredCollaborations = new List<DocumentCollaboration>
             {
-                documentCollabotation
+                new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser(), 1),
+                new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser(), 2),
+                new DocumentCollaboration(It.IsAny<DateTime>(), revision, UserModels.GetValidUser(), 3)
             };
+
+            // Add collaborator to each collaboration.
+            expiredCollaborations.ForEach(collaboration => collaboration.Collaborators.Add(new Collaborator(It.IsAny<User>(), CollaborationRight.ReadWrite)));
+
             return expiredCollaborations;
         }
     }
