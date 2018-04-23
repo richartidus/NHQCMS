@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
             var viewModel = new AdditionalRoleUserViewModel
             {
                 UserId = account?.User.Id,
-                UserName = account?.User.DisplayName,
+                UserName = account?.User.DisplayName
             };
 
             return viewModel;
