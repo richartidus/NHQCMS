@@ -116,7 +116,7 @@ namespace Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService
         /// Retrieve the <see cref="User"/> to be assigned to a <see cref="AdditionalAccountRole"/>.
         /// </summary>
         /// <param name="group"><see cref="Group"/> that the <see cref="User"/> is going to be assigned a <see cref="AdditionalAccountRole"/> for.</param>
-        /// <param name="userId">The Id of the <see cref="User"/> that is going to be assigned </param>
+        /// <param name="userId">The Id of the <see cref="User"/> that is going to be assigned.</param>
         /// <returns><see cref="User"/> to be assigned to a <see cref="AdditionalAccountRole"/>.</returns>
         /// <exception cref="UnauthorizedAccessException">Thrown if the <see cref="User"/> requested is not a member of the <see cref="Group"/>.</exception>
         public User GetUserForRole(Group group, int userId)
