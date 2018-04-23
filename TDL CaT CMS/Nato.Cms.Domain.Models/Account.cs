@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -126,9 +126,14 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<AccountPermission> AccountPermissions { get; set; }
 
         /// <summary>
-        /// Gets or sets the additional, group-specific <see cref="AdditionalRole"/>.
+        /// Gets or sets the additional, group-specific <see cref="AdditionalAccountRole"/>.
         /// </summary>
         public AdditionalRole? AdditionalRole { get; set; }
+
+        /// <summary>
+        /// Gets or sets the additional, group-specific role for the <see cref="Account"/>.
+        /// </summary>
+        public virtual AdditionalAccountRole AdditionalAccountRole { get; set; }
 
         /// <summary>
         /// Gets the <see cref="PermissionRole"/> to use with the <see cref="Account"/>.
@@ -137,9 +142,9 @@ namespace Nato.Cms.Domain.Models
         public PermissionRole? AccountPermissionRole()
         {
             var permissionRole = default(PermissionRole?);
-            if (AdditionalRole.HasValue)
+            if (AdditionalAccountRole != null)
             {
-                permissionRole = AdditionalRole.Value.AccountPermissionRole();
+                permissionRole = AdditionalAccountRole.AccountPermissionRole();
             }
             else
             {

@@ -141,11 +141,16 @@
     <Compile Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.Designer.cs">
       <DependentUpon>201801291638495_AddCreatePermissionToDocumentType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201804190820223_AddAdditionalAccountRole.cs" />
+    <Compile Include="Migrations\201804190820223_AddAdditionalAccountRole.Designer.cs">
+      <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
+    <Compile Include="Migrations\Seeders\AddAdditionalAccountRolesSeeder.cs" />
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
@@ -161,6 +166,7 @@
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentReferenceMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
+    <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\GeneralDocumentMap.cs" />
@@ -311,6 +317,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.resx">
       <DependentUpon>201801291638495_AddCreatePermissionToDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201804190820223_AddAdditionalAccountRole.resx">
+      <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -27,8 +27,8 @@ namespace Nato.Cms.App.Web.Models.Groups.Participants
 
             AccountId = account.Id;
             GroupPosition = EnumHelper.GetValueDisplayName<AccountRole>(account.Role);
-            PermissionRole = account.AdditionalRole.HasValue
-                ? EnumHelper.GetValueDisplayName<AdditionalRole>(account.AdditionalRole)
+            PermissionRole = account.AdditionalAccountRole != null
+                ? EnumHelper.GetValueDisplayName<AdditionalRole>(account.AdditionalAccountRole.Role)
                 : GroupPosition;
             HasAdditionalPermissions = account.AccountPermissions.Any();
         }

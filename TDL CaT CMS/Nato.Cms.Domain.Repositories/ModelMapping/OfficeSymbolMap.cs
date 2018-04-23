@@ -19,6 +19,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             HasKey(officeSymbol => officeSymbol.Id);
 
+            HasMany(officeSymbol => officeSymbol.NatoBodies);
+
             Property(officeSymbol => officeSymbol.Name)
                 .IsRequired()
                 .HasMaxLength(OfficeSymbol.NameMaxLength)

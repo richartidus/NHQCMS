@@ -263,7 +263,7 @@
     <Compile Include="Controllers\Ac322Controller.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
-    <Compile Include="Controllers\AdditionalRolesController.cs" />
+    <Compile Include="Controllers\AdditionalAccountRoleController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\CalendarController.cs" />
     <Compile Include="Controllers\ChangeProposalConverterController.cs" />
@@ -1427,9 +1427,9 @@
     <Content Include="Views\Ac322\_NewAc322EnclosureModal.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_RedirectToDocumentPartial.cshtml" />
     <Content Include="Views\Group\ParticipantUsers.cshtml" />
-    <Content Include="Views\AdditionalRoles\Index.cshtml" />
-    <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleSingleUserModal.cshtml" />
-    <Content Include="Views\AdditionalRoles\_UpdateAdditionalRoleMultipleUserModal.cshtml" />
+    <Content Include="Views\AdditionalAccountRole\Index.cshtml" />
+    <Content Include="Views\AdditionalAccountRole\_UpdateAdditionalRoleSingleUserModal.cshtml" />
+    <Content Include="Views\AdditionalAccountRole\_UpdateAdditionalRoleMultipleUserModal.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewGeneralDocumentPartial.cshtml" />
     <Content Include="Views\Documents\GeneralDocument.cshtml" />
     <Content Include="Views\DocumentMetadataModification\GeneralDocument\_UpdateGeneralDocumentMetadata.cshtml" />

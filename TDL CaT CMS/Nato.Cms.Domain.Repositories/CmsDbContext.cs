@@ -147,6 +147,9 @@ namespace Nato.Cms.Domain.Repositories
 
             // DistributionList entity configuration
             modelBuilder.Configurations.Add(new DistributionListMap());
+
+            // Additional Account Roles mapping.
+            modelBuilder.Configurations.Add(new AdditionalAccountRoleMap());
         }
 
         /// <summary>
