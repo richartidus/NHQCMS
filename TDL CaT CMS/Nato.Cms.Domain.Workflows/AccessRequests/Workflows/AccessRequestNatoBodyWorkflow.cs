@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
         public override IEnumerable<AccountRole> GetAvailableRoles(Account account)
         {
-            return GetAvailableRoles(account.Group, account.User.Owner(account.Group));
+            return GetAvailableRoles(account.Group, account.User.Owner());
         }
 
         /// <summary>
