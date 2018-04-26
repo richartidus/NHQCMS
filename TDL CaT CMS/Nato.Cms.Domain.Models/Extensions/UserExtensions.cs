@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -68,6 +69,45 @@ namespace Nato.Cms.Domain.Models
         public static IEnumerable<Account> GetAccountsWithStatus(this User user, AccountStatus status)
         {
             return user.Accounts.Where(account => account.Status == status);
+        }
+
+        /// <summary>
+        /// Takes in the <see cref="User.Status"/> and returns a denotation of <see cref="User.Status"/>.
+        /// </summary>
+        /// <param name="user">The user to extract the status from.</param>
+        /// <returns>A denotation of <see cref="User.Status"/></returns>
+        public static string GetUserStatus(this User user)
+        {
+            var status = user.Status;
+            string returnStatus = string.Empty;
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null.");
+            }
+
+            switch (user.Status)
+            {
+                case (Statuses.National):
+                    returnStatus = $"Nation({user.Nationality.Abbreviation})";
+                    break;
+
+                case (Statuses.NATO):
+                    returnStatus = "NATO";
+                    break;
+
+                case (Statuses.Industry):
+                    returnStatus = $"Nation({user.Nationality.Abbreviation})";
+                    break;
+
+                case (Statuses.MultinationalOrganisation):
+                    returnStatus = $"Multi-National({user.MultinationalOrganisation.Abbreviation})";
+                    break;
+
+                default:
+                    throw new NotSupportedException();
+            }
+
+            return returnStatus;
         }
     }
 }

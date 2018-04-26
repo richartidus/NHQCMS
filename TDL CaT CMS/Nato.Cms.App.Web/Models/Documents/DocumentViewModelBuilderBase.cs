@@ -536,12 +536,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                     {
                         var collaborationUser = collaborator.User;
                         draftViewModel.Collaborators.Add(
-                            new CollaboratorListViewModelItem()
-                            {
-                                UserId = collaborationUser.Id,
-                                DisplayName = collaborationUser.DisplayName,
-                                CollaborationRight = collaborator.CollaborationRight
-                            });
+                            new CollaboratorListViewModelItem(collaborationUser, collaborator.CollaborationRight));
                     }
 
                     // Remove the currently open collaboration, as it is not part of the history.

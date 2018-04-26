@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Microsoft.SharePoint.Client;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Editors.Collaborators;
 

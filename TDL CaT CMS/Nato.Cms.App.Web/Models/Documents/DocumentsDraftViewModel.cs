@@ -97,5 +97,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets or sets the Id of the <see cref="DocumentCollaboration"/>.
         /// </summary>
         public int CollaborationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Status of the <see cref="Collaborator"/> for the document.
+        /// </summary>
+        public string Status { get; set; }
     }
 }
