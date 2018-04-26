@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -104,7 +105,7 @@ namespace Nato.Cms.Domain.Models
                     break;
 
                 default:
-                    throw new NotSupportedException();
+                    throw new InvalidEnumArgumentException();
             }
 
             return returnStatus;

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
@@ -28,20 +29,17 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         /// Ensures that null is returned when given null status.
         /// </summary>
         [TestMethod]
-        public void GetUserStatus_WithInvalidStatus_ThrowsException()
+        public void GetUserStatus_WithInvalidStatus_ThrowsInvalidEnumArgumentException()
         {
             var mockUser = UserModels.GetValidUser(1);
             mockUser.Status = 0;
-
-            var expectedOutput = new NotSupportedException();
-
             try
             {
-                Assert.AreEqual(expectedOutput, mockUser.GetUserStatus());
+                mockUser.GetUserStatus();
+                Assert.Fail();
             }
-            catch (NotSupportedException)
+            catch (InvalidEnumArgumentException)
             {
-                Assert.AreEqual(1, 1);
             }
         }
     }
