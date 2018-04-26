@@ -63,14 +63,5 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
             Assert.IsNotNull(viewModel.Collaborators);
             Assert.AreEqual(documentId, viewModel.Collaborators.DocumentId);
         }
-
-        /// <summary>
-        /// Ensure that an exception is thrown when given a null <see cref="User"/>.
-        /// </summary>
-        [TestMethod]
-        public void AddCollaboratorsViewModel_GivenNullUser_ThrowNullExceptionError()
-        {
-
-        }
     }
 }
