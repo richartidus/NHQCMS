@@ -502,7 +502,7 @@ namespace Nato.Cms.App.Web.Controllers
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(
                 groupsWithHoDRole,
                 AccountStatus.AwaitingApproval,
-                currentUser.GetParticipatingEntity());
+                currentUser.Owner());
 
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(AccountRole.GroupManager);
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(
@@ -930,7 +930,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 accounts = accounts.Where(
                     account =>
-                        Equals(account.User.GetParticipatingEntity(), participatingEntity));
+                        Equals(account.User.Owner(), participatingEntity));
             }
 
             return accounts.ToList();

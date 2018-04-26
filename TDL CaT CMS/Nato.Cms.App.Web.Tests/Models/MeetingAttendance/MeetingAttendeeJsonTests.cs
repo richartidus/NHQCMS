@@ -208,7 +208,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
 
             var json = new MeetingAttendeeJson(user);
 
-            Assert.AreEqual(user.GetParticipatingEntity().Name, json.ParticipatingEntity);
+            Assert.AreEqual(user.Owner().Name, json.ParticipatingEntity);
         }
     }
 }

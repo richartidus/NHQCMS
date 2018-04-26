@@ -649,7 +649,7 @@ namespace Nato.Cms.Domain.Models.Tests
             var nation = new Nation("Test Nation");
             var user = new User { Nationality = nation };
 
-            var participatingEntity = user.GetParticipatingEntity();
+            var participatingEntity = user.Owner();
 
             Assert.AreEqual(nation, participatingEntity);
         }
@@ -665,7 +665,7 @@ namespace Nato.Cms.Domain.Models.Tests
             var associatedBody = new NatoBody("Allied Command Operations");
             var user = new User { Nationality = nation, AssociatedBody = associatedBody };
 
-            var participatingEntity = user.GetParticipatingEntity();
+            var participatingEntity = user.Owner();
 
             Assert.AreEqual(associatedBody, participatingEntity);
             Assert.AreNotEqual(nation, participatingEntity);

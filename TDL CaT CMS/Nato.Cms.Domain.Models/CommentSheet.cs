@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Models
         public override bool CanStartCollaborationOnDocument(User user)
         {
             return Group.IsActive(user)
-                && user.GetParticipatingEntity().Equals(Originator);
+                && user.Owner(Group).Equals(Originator);
         }
 
         /// <summary>

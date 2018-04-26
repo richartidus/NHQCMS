@@ -44,7 +44,7 @@ namespace Nato.Cms.Domain.Services.PermissionService
             // Check if user is in the correct group and has the same participating entity as the document originator.
             var isOriginatorOfCollaboration = _revision.ActiveCollaboration != null &&
                 _revision.Document.Group.IsActive(_user) &&
-                _revision.Document.Originator.Id == _user.GetParticipatingEntity().Id;
+                _revision.Document.Originator.Id == _user.Owner(_revision.Document.Group).Id;
 
             return isActiveCollabortor || isOriginatorOfCollaboration;
         }

@@ -201,7 +201,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             return string.Format(
                 "{0} / {1}",
                 _unpublishedRevision.Document.Group.Name,
-                _creatingUser.GetParticipatingEntity().Name);
+                _creatingUser.Owner(_unpublishedRevision.Document.Group).Name);
         }
 
         /// <summary>

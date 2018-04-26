@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>True if the user can work with drafts of the document, false otherwise.</returns>
         public override bool UserCanWorkWithDrafts(User user)
         {
-            return user.GetParticipatingEntity().Id == Originator.Id;
+            return user.Owner(Group).Id == Originator.Id;
         }
 
         /// <summary>

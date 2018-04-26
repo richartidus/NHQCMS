@@ -502,7 +502,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userValid = false;
             try
             {
-                userValid = User.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id
+                userValid = User.Owner(Document.Group).Id == draftRevision.Document.Originator.Id
                             &&
                             _documentPermissionService.HasDocumentPermission(
                                 Document,
@@ -554,7 +554,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             ViewModel.IsCollaborator = UserIsCollaborator();
             ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
-            ViewModel.IsFromOriginator = User.GetParticipatingEntity().Id == Document.Originator.Id;
+            ViewModel.IsFromOriginator = User.Owner(Document.Group).Id == Document.Originator.Id;
             ViewModel.IsGroupManager =
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.Group);
             ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document);
@@ -619,7 +619,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         private bool CanViewCollaborationHistory(Revision revision)
         {
             return revision.Collaborations.Any()
-                && (revision.Document.Originator.Id == User.GetParticipatingEntity().Id
+                && (revision.Document.Originator.Id == User.Owner(revision.Document.Group).Id
                     || revision.Collaborations.Any(collaboration => collaboration.Collaborators.Any(collaborator => collaborator.User.Id == User.Id)));
         }
     }

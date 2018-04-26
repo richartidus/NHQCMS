@@ -195,7 +195,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             var rulesToValidate = new List<bool>()
             {
                 HasDocumentPermission(document, Permission.DocumentsCreateDraftDocuments),
-                User.GetParticipatingEntity().Id == document.Originator.Id,
+                User.Owner(document.Group).Id == document.Originator.Id,
                 document.HasDraft && _revisionService.DraftExists(document.Draft),
                 document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false,
                 CanEditDraft(document)

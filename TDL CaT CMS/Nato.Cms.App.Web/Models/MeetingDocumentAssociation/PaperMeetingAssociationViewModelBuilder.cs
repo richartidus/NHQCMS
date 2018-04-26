@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.AssociationDetails.AutoGenerateSequenceNumber = true;
             viewModel.AssociationDetails.SelectedSequenceNumber = 1;
             viewModel.DocumentOwnerList = new SelectList(_documentOwnerService.GetAll().ToList().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id", "Name");
-            viewModel.DocumentOwnerId = CurrentUser.GetParticipatingEntity().Id;
+            viewModel.DocumentOwnerId = CurrentUser.Owner(SourceGroup).Id;
             return viewModel;
         }
 

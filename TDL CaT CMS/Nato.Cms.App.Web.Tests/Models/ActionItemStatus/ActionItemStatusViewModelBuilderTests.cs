@@ -248,7 +248,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Get a user to use in the test, and exempt that users entity from the action item.
             var exemptUser = UserModels.GetValidUserWithAccount();
-            actionItem.SelfExemptActionee(exemptUser.GetParticipatingEntity());
+            actionItem.SelfExemptActionee(exemptUser.Owner());
 
             // Build the view model.
             var viewModel = builder

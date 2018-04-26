@@ -151,7 +151,7 @@ namespace Nato.Cms.Domain.Models
         public override bool CanStartCollaborationOnDocument(User user)
         {
             return Group.IsActive(user)
-                && user.GetParticipatingEntity().Equals(Originator);
+                && user.Owner(Group).Equals(Originator);
         }
 
         /// <summary>
@@ -161,7 +161,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Boolean value indicating whether the provdied <see cref="User"/> can work with drafts.</returns>
         public override bool UserCanWorkWithDrafts(User user)
         {
-            return user.GetParticipatingEntity().Id == Originator.Id;
+            return user.Owner(Group).Id == Originator.Id;
         }
 
         /// <summary>

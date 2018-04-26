@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Builders
                 .Get()
                 .Where(document =>
                     userGroups.Any(group => group.Id == document.Group.Id) &&
-                    document.Originator.Id == _user.GetParticipatingEntity().Id &&
+                    document.Originator.Id == _user.Owner(document.Group).Id &&
                     document.Revisions.Any(revision => revision.Status.IsDraft()));
 
             return draftSubmissions;

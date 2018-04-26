@@ -206,7 +206,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value indicating whether the participating entity provided is of a support staff entity.</returns>
         private bool HasSupportStaff(User user)
         {
-            var participatingEntity = user.GetParticipatingEntity();
+            var participatingEntity = user.Owner();
             var supportStaff = GetRepository<SupportStaff>().Get();
             var isSupportStaff = supportStaff.Any(u => u.Id == participatingEntity.Id);
             return isSupportStaff;

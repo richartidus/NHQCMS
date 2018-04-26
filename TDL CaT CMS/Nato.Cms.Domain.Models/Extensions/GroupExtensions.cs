@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Models.Extensions
                 .Where(account =>
                     account.Status == AccountStatus.Activated
                     && account.Role == AccountRole.HeadOfDelegation
-                    && account.User.GetParticipatingEntity().Id == documentOwner.Id);
+                    && account.User.Owner().Id == documentOwner.Id);
         }
 
         /// <summary>
