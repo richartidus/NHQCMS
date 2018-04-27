@@ -29,6 +29,7 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
             {
                 throw new ArgumentNullException(nameof(user), "User cannot be null.");
             }
+
             UserId = user.Id;
             DisplayName = user.DisplayName;
             CollaborationRight = CollaborationRight;
