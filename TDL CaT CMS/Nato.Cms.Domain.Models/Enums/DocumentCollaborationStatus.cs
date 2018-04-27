@@ -22,5 +22,10 @@ namespace Nato.Cms.Domain.Models.Enums
         /// and is awaiting an acknowledgment or extension.
         /// </summary>
         AwaitingAcknowledgement,
+
+        /// <summary>
+        /// Indicates that the <see cref="DocumentCollaboration"/> is soon due to expire.
+        /// </summary>
+        DueToExpire
     }
 }
