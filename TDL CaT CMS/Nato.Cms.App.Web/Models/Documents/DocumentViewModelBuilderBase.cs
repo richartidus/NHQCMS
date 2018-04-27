@@ -554,6 +554,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             ViewModel.IsCollaborator = UserIsCollaborator();
             ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
+            ViewModel.CollaborationHistoryViewModel = GetCollaborationHistoryModalViewModel();
             ViewModel.IsFromOriginator = User.GetParticipatingEntity().Id == Document.Originator.Id;
             ViewModel.IsGroupManager =
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.Group);
@@ -578,6 +579,14 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
 
             return collaborationViewModel;
+        }
+
+        private CollaborationHistoryModalViewModel GetCollaborationHistoryModalViewModel()
+        {
+            var collaborations = UnitOfWork.GetRepository<DocumentCollaboration>().UnderlyingDbSet()
+                .Where(collaboration => collaboration.Revision.Document.Id == Document.Id);
+
+            return new CollaborationHistoryModalViewModel(collaborations);
         }
 
         /// <summary>
