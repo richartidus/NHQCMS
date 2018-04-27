@@ -21,6 +21,6 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Indicates that the <see cref="DocumentCollaboration"/> has expired,
         /// and is awaiting an acknowledgment or extension.
         /// </summary>
-        Expired
+        AwaitingAcknowledgement,
     }
 }
