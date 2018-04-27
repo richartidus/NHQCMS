@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Models
             switch (user.Status)
             {
                 case (Statuses.National):
-                    returnStatus = $"Nation({user.Nationality.Abbreviation})";
+                    returnStatus = $"Nation ({user.Nationality.Abbreviation})";
                     break;
 
                 case (Statuses.NATO):
@@ -92,11 +92,11 @@ namespace Nato.Cms.Domain.Models
                     break;
 
                 case (Statuses.Industry):
-                    returnStatus = $"Nation({user.Nationality.Abbreviation})";
+                    returnStatus = $"Nation ({user.Nationality.Abbreviation})";
                     break;
 
                 case (Statuses.MultinationalOrganisation):
-                    returnStatus = $"Multi-National({user.MultinationalOrganisation.Abbreviation})";
+                    returnStatus = $"Multi-National ({user.MultinationalOrganisation.Abbreviation})";
                     break;
 
                 default:

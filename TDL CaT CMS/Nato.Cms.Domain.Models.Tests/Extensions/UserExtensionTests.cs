@@ -19,28 +19,20 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var mockUser = UserModels.GetValidUser(1);
             mockUser.Status = Enums.Statuses.Industry;
 
-            const string expectedOutput = "Nation(GBR)";
+            const string expectedOutput = "Nation (GBR)";
 
             Assert.AreEqual(expectedOutput, mockUser.GetUserStatus());
         }
 
         /// <summary>
-        /// Ensures that null is returned when given null status.
+        /// Ensures that the appropriate string/abbreviation is returned when given an unknown status.
         /// </summary>
         [TestMethod]
-        public void GetUserStatus_WithInvalidStatus_ThrowsInvalidEnumArgumentException()
+        public void GetUserStatus_WithInvalidStatus_ReturnsStatusString()
         {
             var mockUser = UserModels.GetValidUser(1);
             mockUser.Status = 0;
-            try
-            {
-                mockUser.GetUserStatus();
-                Assert.Fail($"{nameof(InvalidEnumArgumentException)} not thrown.");
-            }
-            catch (InvalidEnumArgumentException ex)
-            {
-                Assert.AreEqual("Status", ex.ParamName);
-            }
+            Assert.AreEqual("Unknown", mockUser.GetUserStatus());
         }
 
         /// <summary>
@@ -51,7 +43,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         {
             var mockUser = UserModels.GetValidUser(1);
             mockUser.Status = Enums.Statuses.National;
-            Assert.AreEqual($"Nation({mockUser.Nationality.Abbreviation})", mockUser.GetUserStatus());
+            Assert.AreEqual($"Nation ({mockUser.Nationality.Abbreviation})", mockUser.GetUserStatus());
         }
 
         /// <summary>
@@ -73,7 +65,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         {
             var mockUser = UserModels.GetValidUser(1);
             mockUser.Status = Enums.Statuses.Industry;
-            Assert.AreEqual($"Nation({mockUser.Nationality.Abbreviation})", mockUser.GetUserStatus());
+            Assert.AreEqual($"Nation ({mockUser.Nationality.Abbreviation})", mockUser.GetUserStatus());
         }
 
         /// <summary>
@@ -86,7 +78,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var multiNationalOrganisation = MultinationalOrganisationModels.GetValidMultinationalOrganisation();
             mockUser.MultinationalOrganisation = multiNationalOrganisation;
             mockUser.Status = Enums.Statuses.MultinationalOrganisation;
-            Assert.AreEqual($"Multi-National({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
+            Assert.AreEqual($"Multi-National ({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
         }
     }
 }
