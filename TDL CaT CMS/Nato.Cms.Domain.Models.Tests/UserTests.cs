@@ -640,7 +640,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that <see cref="User.Owner()"/> returns the nation when
+        /// Ensures that <see cref="User.GetUserOwner()"/> returns the nation when
         /// the user does not have an associated body.
         /// </summary>
         [TestMethod]
@@ -649,13 +649,13 @@ namespace Nato.Cms.Domain.Models.Tests
             var nation = new Nation("Test Nation");
             var user = new User { Nationality = nation };
 
-            var participatingEntity = user.Owner();
+            var participatingEntity = user.GetUserOwner();
 
             Assert.AreEqual(nation, participatingEntity);
         }
 
         /// <summary>
-        /// Ensures that the <see cref="User.Owner(Group)"/> method returns the
+        /// Ensures that the <see cref="User.GetDocumentOwner(Group)"/> method returns the
         /// <see cref="AdditionalAccountRole"/> if it has the role within the provided <see cref="Group"/>.
         /// </summary>
         [TestMethod]
@@ -666,12 +666,12 @@ namespace Nato.Cms.Domain.Models.Tests
             var account = AccountModels.CreateUserAccountLinkedToGroup(group);
             account.AdditionalAccountRole = additionalRole;
 
-            Assert.AreEqual(additionalRole, account.User.Owner(account.Group));
+            Assert.AreEqual(additionalRole, account.User.GetDocumentOwner(account.Group));
         }
 
         /// <summary>
-        /// Ensures that if the <see cref="User.Owner(Group)"/> does not have a
-        /// <see cref="AdditionalAccountRole"/> associated, the <see cref="User.Owner()"/>
+        /// Ensures that if the <see cref="User.GetDocumentOwner(Group)"/> does not have a
+        /// <see cref="AdditionalAccountRole"/> associated, the <see cref="User.GetUserOwner()"/>
         /// result is returned.
         /// </summary>
         [TestMethod]
@@ -681,11 +681,11 @@ namespace Nato.Cms.Domain.Models.Tests
             var account = AccountModels.CreateUserAccountLinkedToGroup(group);
             account.AdditionalAccountRole = null;
 
-            Assert.AreEqual(account.User.Owner(), account.User.Owner(account.Group));
+            Assert.AreEqual(account.User.GetUserOwner(), account.User.GetDocumentOwner(account.Group));
         }
 
         /// <summary>
-        /// Ensures that <see cref="User.Owner"/> returns the associated body
+        /// Ensures that <see cref="User.GetUserOwner"/> returns the associated body
         /// when the user has one.
         /// </summary>
         [TestMethod]
@@ -695,7 +695,7 @@ namespace Nato.Cms.Domain.Models.Tests
             var associatedBody = new NatoBody("Allied Command Operations");
             var user = new User { Nationality = nation, AssociatedBody = associatedBody };
 
-            var participatingEntity = user.Owner();
+            var participatingEntity = user.GetUserOwner();
 
             Assert.AreEqual(associatedBody, participatingEntity);
             Assert.AreNotEqual(nation, participatingEntity);

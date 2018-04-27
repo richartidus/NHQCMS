@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -42,9 +43,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Gets the document number for the comment sheet.
+        /// Gets the document number for the <see cref="CommentSheet"/>.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The Document Number for the <see cref="CommentSheet"/></returns>
         public override string GetDocumentNumber()
         {
             return m_commentSheet.DocumentNumberBase;
@@ -68,6 +69,15 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
 
             CommentSheetViewModel.AssociatedChangeProposals = associatedChangeProposals;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// </summary>
+        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
+        protected override DocumentOwner GetDocumentOwner()
+        {
+            return User.GetDocumentOwner(Document.Group);
         }
     }
 }

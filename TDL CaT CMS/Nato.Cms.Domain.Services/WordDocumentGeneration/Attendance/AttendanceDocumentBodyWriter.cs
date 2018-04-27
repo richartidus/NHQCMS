@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 
             // Determine what orignators are attending.
             var orignators = meeting.Attendees
-                .Select(user => user.Owner())
+                .Select(user => user.GetUserOwner())
                 .Distinct()
                 .OrderBy(orignator => orignator.Name);
 
@@ -78,7 +78,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 
                 // For each attendee associated to the orignator...
                 foreach (var attendee in meeting.Attendees
-                    .Where(attendee => attendee.Owner().Id == orignator.Id)
+                    .Where(attendee => attendee.GetUserOwner().Id == orignator.Id)
                     .OrderBy(attendee => attendee.LastName))
                 {
                     var attendeeRow = new TableRow();

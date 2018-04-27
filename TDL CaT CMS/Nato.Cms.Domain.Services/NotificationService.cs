@@ -235,7 +235,7 @@ namespace Nato.Cms.Domain.Services
             // Filter list down to only users with the same entity as the document's owner.
             var draftHoDs = hodsInGroup.Where(
                 user =>
-                    user.Owner(draftRevision.Document.Group).Id == draftRevision.Document.Originator.Id).ToList();
+                    user.GetDocumentOwner(draftRevision.Document.Group).Id == draftRevision.Document.Originator.Id).ToList();
 
             return draftHoDs;
         }
@@ -298,7 +298,7 @@ namespace Nato.Cms.Domain.Services
             // Filter list down to only users with the same entity as the document's owner.
             var draftUsers = draftusers.Where(
                 user =>
-                    user.Owner(document.Group).Id == revision.Document.Originator.Id).ToList();
+                    user.GetDocumentOwner(document.Group).Id == revision.Document.Originator.Id).ToList();
 
             // Add any draft collaborators on the document.
             draftUsers.AddRange(GetDraftCollaborators(revision));
@@ -318,7 +318,7 @@ namespace Nato.Cms.Domain.Services
             // Filter list down to only users with the same entity as the document's owner.
             var draftUsers = usersInGroup.Where(
                 user =>
-                    user.Owner(draftRevision.Meeting.Group).Id == draftRevision.Document.Originator.Id).ToList();
+                    user.GetDocumentOwner(draftRevision.Meeting.Group).Id == draftRevision.Document.Originator.Id).ToList();
 
             // Add any draft collaborators on the document.
             draftUsers.AddRange(GetDraftCollaborators(draftRevision));

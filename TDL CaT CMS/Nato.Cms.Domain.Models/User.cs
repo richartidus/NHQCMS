@@ -745,7 +745,7 @@ namespace Nato.Cms.Domain.Models
         /// Returns the <see cref="DocumentOwner"/> for the <see cref="User"/>.
         /// </summary>
         /// <returns>The <see cref="DocumentOwner"/> for the <see cref="User"/>.</returns>
-        public DocumentOwner Owner()
+        public DocumentOwner GetUserOwner()
         {
             var participatingEntity = default(DocumentOwner);
 
@@ -773,7 +773,7 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="group">The <see cref="Group"/> to retrieve the <see cref="DocumentOwner"/> for.</param>
         /// <returns>The <see cref="DocumentOwner"/> for the provided <see cref="Group"/>.</returns>
-        public DocumentOwner Owner(Group group)
+        public DocumentOwner GetDocumentOwner(Group group)
         {
             var documentOwner = default(DocumentOwner);
             var account = group.GetAccount(this);
@@ -784,7 +784,7 @@ namespace Nato.Cms.Domain.Models
             }
             else
             {
-                documentOwner = Owner();
+                documentOwner = GetUserOwner();
             }
 
             return documentOwner;
@@ -805,7 +805,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Boolean value indicating whether the participating entity provided is of a support staff entity.</returns>
         public bool IsNatoSupportStaff()
         {
-            return Owner() is SupportStaff;
+            return GetUserOwner() is SupportStaff;
         }
 
         /// <summary>

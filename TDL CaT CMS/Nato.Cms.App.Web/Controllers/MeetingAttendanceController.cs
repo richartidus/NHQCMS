@@ -114,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meeting = GetRepository<Meeting>().Get(meetingId);
             var attendees = _meetingAttendanceService.GetAttendees(meeting)
-                .OrderByDescending(attendee => attendee.Owner().Name)
+                .OrderByDescending(attendee => attendee.GetUserOwner().Name)
                 .Select(selectedMeeting => new MeetingAttendeeJson(selectedMeeting));
 
             return Json(attendees, JsonRequestBehavior.AllowGet);

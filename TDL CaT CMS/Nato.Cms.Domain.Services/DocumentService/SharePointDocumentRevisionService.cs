@@ -664,7 +664,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     // Check the user is associated group and document owner.
                     if (revision.Document.Group.IsActive(userPerformingAction)
-                        && revision.Document.Originator.Id == userPerformingAction.Owner(group).Id)
+                        && revision.Document.Originator.Id == userPerformingAction.GetDocumentOwner(group).Id)
                     {
                         returnValue = true;
                     }

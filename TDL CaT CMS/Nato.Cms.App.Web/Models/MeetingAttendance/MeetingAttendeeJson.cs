@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             EmailAddress = user.Email;
             RankTitle = user.NatoRankTitle.Name;
             PhoneFax = GetPhoneFax(user);
-            ParticipatingEntity = user.Owner().Name;
+            ParticipatingEntity = user.GetUserOwner().Name;
         }
 
         /// <summary>

@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 "{0}. {1}, {2} CIV (ext {3})",
                 actionOfficer.FirstName[0],
                 actionOfficer.LastName,
-                actionOfficer.Owner().Abbreviation,
+                actionOfficer.GetUserOwner().Abbreviation,
                 actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
 
             var ac322Document = DocumentModels.GetValidAc322DocumentModel();
@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 actionOfficer.NatoRankTitle.Name,
                 actionOfficer.FirstName[0],
                 actionOfficer.LastName,
-                actionOfficer.Owner().Abbreviation,
+                actionOfficer.GetUserOwner().Abbreviation,
                 actionOfficer.MilitaryService.Abbreviation,
                 actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
 
