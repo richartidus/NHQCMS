@@ -1,5 +1,4 @@
 ﻿using System;
-using Microsoft.SharePoint.Client;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.Domain.Models.Collaborations;
