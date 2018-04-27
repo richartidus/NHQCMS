@@ -50,6 +50,11 @@ namespace Nato.Cms.Domain.Models.Collaborations
         public DateTime? EndDate { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the <see cref="OriginatorUser"/> has been notified of the
+        /// <see cref="DocumentCollaboration"/>s expiration or extension.
+        /// </summary>
+        public bool AwaitingOriginatorAcknowledgement { get; set; }
+        /// <summary>
         /// Gets the status of the collaboration.
         /// </summary>
         public DocumentCollaborationStatus Status
