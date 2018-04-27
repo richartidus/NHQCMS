@@ -233,10 +233,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var paperNumberGenerator = CreatePaperNumberGenerator(
                 _documentModel.Meeting,
-                _documentModel.Author.GetParticipatingEntity(),
+                _documentModel.Author.GetDocumentOwner(_documentModel.Meeting.Group),
                 paperType);
 
-            var paper = new Paper(paperNumberGenerator.GetNumber(), _documentModel.Author.GetParticipatingEntity(), paperType, _documentModel.Meeting.Group)
+            var paper = new Paper(paperNumberGenerator.GetNumber(), _documentModel.Author.GetDocumentOwner(_documentModel.Meeting.Group), paperType, _documentModel.Meeting.Group)
             {
                 Title = _documentModel.Title,
                 SequenceNumber = paperNumberGenerator.GetSequenceNumber()
@@ -260,7 +260,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var generalDocument = new GeneralDocument(
                 documentNumber,
-                newDocumentDetails.Author.GetParticipatingEntity(),
+                newDocumentDetails.Author.GetDocumentOwner(newDocumentDetails.Group),
                 documentType,
                 newDocumentDetails.DocumentDate,
                 newDocumentDetails.Group,
@@ -362,7 +362,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var generalDocumentNumberGenerator = new GeneralDocumentNumberGenerator();
                 generalDocumentNumberGenerator
                     .SetDate(documentDetails.DocumentDate)
-                    .SetDocumentOwner(documentDetails.Author.GetParticipatingEntity())
+                    .SetDocumentOwner(documentDetails.Author.GetDocumentOwner(documentDetails.Group))
                     .SetGroup(documentDetails.Group);
 
                 documentNumber = generalDocumentNumberGenerator.GetNumber();
@@ -542,14 +542,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .SetConfigurationItem(changeProposalDetails.ConfigurationItem)
                 .SetMultiDocumentGroup(changeProposalDetails.MultiDocumentGroup)
                 .SetMeeting(changeProposalDetails.Meeting)
-                .SetOriginator(changeProposalDetails.Author.GetParticipatingEntity())
+                .SetOriginator(changeProposalDetails.Author.GetDocumentOwner(changeProposalDetails.Meeting.Group))
                 .GetNumber();
 
             var changeProposalNumber = documentNumberGenerator.GetNextChangeProposalNumber();
 
             var changeProposal = new ChangeProposal(
                 changeProposalLongNumber,
-                changeProposalDetails.Author.GetParticipatingEntity(),
+                changeProposalDetails.Author.GetDocumentOwner(changeProposalDetails.Meeting.Group),
                 changeProposalDetails.ConfigurationItem,
                 changeProposalNumber,
                 changeProposalType,
@@ -653,7 +653,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             bool createTemplate)
         {
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
-                raisingUser.GetParticipatingEntity(),
+                raisingUser.GetDocumentOwner(changeProposal.Group),
                 changeProposal.Group.CurrentMeeting,
                 classification,
                 releasability,
@@ -740,7 +740,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             bool createTemplate)
         {
             var commentSheetRevision = multiGroupBase.RaiseCommentSheet(
-                raisingUser.GetParticipatingEntity(),
+                raisingUser.GetDocumentOwner(multiGroupBase.Group),
                 multiGroupBase.Group.CurrentMeeting,
                 classification,
                 releasability,
@@ -849,7 +849,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 details.TargetSubstructure,
                 details.DocumentCreator,
                 documentNumber,
-                details.DocumentCreator.GetParticipatingEntity(),
+                details.DocumentCreator.GetUserOwner(),
                 ac322DocumentType)
             {
                 Title = details.Title,
@@ -897,7 +897,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 nhqc3sGroup,
                 details.DocumentCreator,
                 documentNumber,
-                details.DocumentCreator.GetParticipatingEntity(),
+                details.DocumentCreator.GetUserOwner(),
                 imstamDocumentType)
             {
                 Title = details.Title,
@@ -1182,7 +1182,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 GetNhqc3sGroup(), // Substructure for MCM documents is always NHQC3S.
                 details.DocumentCreator,
                 details.DocumentNumber,
-                details.DocumentCreator.GetParticipatingEntity(),
+                details.DocumentCreator.GetUserOwner(),
                 GetRepository<ImsDocumentType>().GetMcmDocumentType())
             {
                 Title = details.Title,
@@ -1250,7 +1250,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         nhqc3sGroup,
                         details.DocumentCreator,
                         details.DocumentNumber,
-                        details.DocumentCreator.GetParticipatingEntity(),
+                        details.DocumentCreator.GetUserOwner(),
                         documentTypeRepository.GetImsmDocumentType());
                     break;
                 case NewExternalImsDocumentType.IMSWM:
@@ -1258,7 +1258,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         nhqc3sGroup,
                         details.DocumentCreator,
                         details.DocumentNumber,
-                        details.DocumentCreator.GetParticipatingEntity(),
+                        details.DocumentCreator.GetUserOwner(),
                         documentTypeRepository.GetImswmDocumentType());
                     break;
             }
@@ -1355,7 +1355,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 nhqc3sGroup,
                 details.DocumentCreator,
                 documentNumber,
-                details.DocumentCreator.GetParticipatingEntity(),
+                details.DocumentCreator.GetUserOwner(),
                 nhqc3SDocumentType)
             {
                 Title = details.Title,
@@ -1450,7 +1450,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 details.TargetSubstructure,
                 details.DocumentCreator,
                 documentNumber,
-                details.DocumentCreator.GetParticipatingEntity(),
+                details.DocumentCreator.GetUserOwner(),
                 ac322DocumentType,
                 default(int),
                 baseDocument)

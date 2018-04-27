@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -121,8 +122,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Constructs the view model
+        /// Constructs the view model.
         /// </summary>
+        /// <returns>The view model constructed.</returns>
         public abstract DocumentViewModel ConstructViewModel();
 
         /// <summary>
@@ -130,7 +132,17 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public abstract void AddConcretePropertiesToViewModel();
 
+        /// <summary>
+        /// Retrieve the number for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// </summary>
+        /// <returns>The number for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
         public abstract string GetDocumentNumber();
+
+        /// <summary>
+        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// </summary>
+        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
+        protected abstract DocumentOwner GetDocumentOwner();
 
         private void AddGenericPropertiesToViewModel()
         {
@@ -502,7 +514,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userValid = false;
             try
             {
-                userValid = User.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id
+                userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id
                             &&
                             _documentPermissionService.HasDocumentPermission(
                                 Document,
@@ -549,7 +561,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             ViewModel.IsCollaborator = UserIsCollaborator();
             ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
-            ViewModel.IsFromOriginator = User.GetParticipatingEntity().Id == Document.Originator.Id;
+            ViewModel.IsFromOriginator = GetDocumentOwner().Id == Document.Originator.Id;
             ViewModel.IsGroupManager =
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.Group);
             ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document);
@@ -614,7 +626,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         private bool CanViewCollaborationHistory(Revision revision)
         {
             return revision.Collaborations.Any()
-                && (revision.Document.Originator.Id == User.GetParticipatingEntity().Id
+                && (revision.Document.Originator.Id == User.GetDocumentOwner(revision.Document.Group).Id
                     || revision.Collaborations.Any(collaboration => collaboration.Collaborators.Any(collaborator => collaborator.User.Id == User.Id)));
         }
     }

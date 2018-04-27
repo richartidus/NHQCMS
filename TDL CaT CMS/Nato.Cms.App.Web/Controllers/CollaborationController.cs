@@ -523,7 +523,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Filter out users who would already be able to collaborate (they are from same nation and in the group).
             return eligibleUsers.Where(user =>
-                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
+                user.GetDocumentOwner(revision.Document.Group).Equals(revision.Document.Originator) == false
                 || user.Accounts.Count(account => account.Group.Id == revision.Meeting.Group.Id) == 0);
         }
 
@@ -548,7 +548,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Filter out users who would already be able to collaborate (they are from same nation and in the group).
             return eligibleUsers.Where(user =>
-                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
+                user.GetDocumentOwner(revision.Document.Group).Equals(revision.Document.Originator) == false
                 || user.Accounts.Count(account => account.Group.Id == document.Group.Id) == 0);
         }
 

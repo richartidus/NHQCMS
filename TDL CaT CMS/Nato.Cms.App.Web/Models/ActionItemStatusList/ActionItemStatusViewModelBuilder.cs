@@ -198,14 +198,14 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             }
 
             // Ensure the user's participating entity has not self-exempted.
-            if (_actionItem.SelfExemptedActionees.Contains(_currentUser.GetParticipatingEntity()))
+            if (_actionItem.SelfExemptedActionees.Contains(_currentUser.GetUserOwner()))
             {
                 canRespond = false;
             }
 
             // Ensure the user's participating entity is an included actionee.
             if (_actionItem.IncludeAllActionees == false
-                && _actionItem.ExplicitlyIncludedActionees.Contains(_currentUser.GetParticipatingEntity()) == false)
+                && _actionItem.ExplicitlyIncludedActionees.Contains(_currentUser.GetUserOwner()) == false)
             {
                 canRespond = false;
             }

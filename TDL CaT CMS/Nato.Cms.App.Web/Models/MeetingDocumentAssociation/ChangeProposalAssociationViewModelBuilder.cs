@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             viewModel.ExistingMultiLinkNumbers = GetExistingMultiLinkNumbersSelectList();
             viewModel.ConfigurationItems = GetConfigurationItemsSelectList();
             viewModel.DocumentOwnerList = new SelectList(_documentOwnerService.GetAll().ToList().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name), "Id", "Name");
-            viewModel.DocumentOwnerId = CurrentUser.GetParticipatingEntity().Id;
+            viewModel.DocumentOwnerId = CurrentUser.GetDocumentOwner(SourceGroup).Id;
 
             return viewModel;
         }
