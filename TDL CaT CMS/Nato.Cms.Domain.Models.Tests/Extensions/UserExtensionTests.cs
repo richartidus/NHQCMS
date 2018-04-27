@@ -35,10 +35,11 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             try
             {
                 mockUser.GetUserStatus();
-                Assert.Fail();
+                Assert.Fail($"{nameof(InvalidEnumArgumentException)} not thrown.");
             }
-            catch (InvalidEnumArgumentException)
+            catch (InvalidEnumArgumentException ex)
             {
+                Assert.AreEqual("status", ex.ParamName);
             }
         }
     }
