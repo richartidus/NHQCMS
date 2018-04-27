@@ -50,10 +50,17 @@ namespace Nato.Cms.Domain.Models.Collaborations
         public DateTime? EndDate { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the <see cref="DocumentCollaboration"/> is allowed to expire.
+        /// </summary>
+        /// <remarks>If set to true, the <see cref="OriginatorUser"/> is requested to either acknowledge or extend the <see cref="DocumentCollaboration"/>.</remarks>
+        public bool AllowToExpire { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether the <see cref="OriginatorUser"/> has been notified of the
         /// <see cref="DocumentCollaboration"/>s expiration or extension.
         /// </summary>
         public bool AwaitingOriginatorAcknowledgement { get; set; }
+
         /// <summary>
         /// Gets the status of the collaboration.
         /// </summary>
@@ -66,10 +73,13 @@ namespace Nato.Cms.Domain.Models.Collaborations
                 {
                     status = DocumentCollaborationStatus.Closed;
                 }
-
-                if (IsExpired)
+                else if (AwaitingOriginatorAcknowledgement)
                 {
-                    status = DocumentCollaborationStatus.Expired;
+                    status = DocumentCollaborationStatus.AwaitingAcknowledgement;
+                }
+                else if (IsDueToExpire)
+                {
+                    status = DocumentCollaborationStatus.DueToExpire;
                 }
 
                 return status;
@@ -97,17 +107,6 @@ namespace Nato.Cms.Domain.Models.Collaborations
         public virtual ICollection<CollaborationMessage> CollaborationMessages { get; set; } = new List<CollaborationMessage>();
 
         /// <summary>
-        /// Gets a value indicating whether the <see cref="DocumentCollaboration"/> has expired.
-        /// </summary>
-        public bool IsExpired
-        {
-            get
-            {
-                return TargetEndDate < DateTime.UtcNow && IsClosed == false;
-            }
-        }
-
-        /// <summary>
         /// Gets a value indicating whether the <see cref="DocumentCollaboration"/> is closed.
         /// </summary>
         public bool IsClosed
@@ -115,6 +114,17 @@ namespace Nato.Cms.Domain.Models.Collaborations
             get
             {
                 return EndDate != null;
+            }
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether the <see cref="DocumentCollaboration"/> is due to expire.
+        /// </summary>
+        private bool IsDueToExpire
+        {
+            get
+            {
+                return TargetEndDate < DateTime.UtcNow.AddDays(1);
             }
         }
     }
