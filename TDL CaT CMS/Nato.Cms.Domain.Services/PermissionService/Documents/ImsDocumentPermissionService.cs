@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Linq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
@@ -8,7 +9,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using System.Linq;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
