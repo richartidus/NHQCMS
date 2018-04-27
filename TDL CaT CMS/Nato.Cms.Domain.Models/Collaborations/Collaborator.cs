@@ -1,6 +1,4 @@
-﻿using Nato.Cms.Domain.Models.Enums;
-
-namespace Nato.Cms.Domain.Models.Collaborations
+﻿namespace Nato.Cms.Domain.Models.Collaborations
 {
     /// <summary>
     /// Collaborator working on a document
