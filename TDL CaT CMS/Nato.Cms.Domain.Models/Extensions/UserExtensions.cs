@@ -79,12 +79,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>A denotation of <see cref="User.Status"/>.</returns>
         public static string GetUserStatus(this User user)
         {
-            var status = user.Status;
             string returnStatus = string.Empty;
-            if (user == null)
-            {
-                throw new ArgumentNullException(nameof(user), "User cannot be null.");
-            }
 
             switch (user.Status)
             {
@@ -105,7 +100,7 @@ namespace Nato.Cms.Domain.Models
                     break;
 
                 default:
-                    throw new InvalidEnumArgumentException(nameof(status), (int)user.Status, typeof(Statuses));
+                    throw new InvalidEnumArgumentException(nameof(user.Status), (int)user.Status, typeof(Statuses));
             }
 
             return returnStatus;

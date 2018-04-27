@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             }
             catch (InvalidEnumArgumentException ex)
             {
-                Assert.AreEqual("status", ex.ParamName);
+                Assert.AreEqual("Status", ex.ParamName);
             }
         }
 
