@@ -8,22 +8,21 @@ namespace Nato.Cms.Domain.Models.Collaborations
     public class Collaborator : DataStoreEntityBase
     {
         /// <summary>
-        /// EF constructor
-        /// </summary>
-        protected Collaborator()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="Collaborator"/> class.
         /// </summary>
         /// <param name="user">User participating in the collaboration.</param>
         /// <param name="collaborationRight">Rights of the collaborator.</param>
-        /// <param name="status">Status of the collaborator.</param>
         public Collaborator(User user, CollaborationRight collaborationRight)
         {
             User = user;
             CollaborationRight = collaborationRight;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Collaborator"/> class.
+        /// </summary>
+        protected Collaborator()
+        {
         }
 
         /// <summary>
