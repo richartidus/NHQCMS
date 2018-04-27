@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that the <see cref="DocumentCollaboration"/> status returns <see cref="DocumentCollaborationStatus.Expired"/>
+        /// Ensures that the <see cref="DocumentCollaboration"/> status returns <see cref="DocumentCollaborationStatus.AwaitingAcknowledgement"/>
         /// when the <see cref="DocumentCollaboration.EndDate"/> has been exceeded.
         /// </summary>
         [TestMethod]
@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
-            Assert.AreEqual(DocumentCollaborationStatus.Expired, documentCollaboration.Status);
+            Assert.AreEqual(DocumentCollaborationStatus.AwaitingAcknowledgement, documentCollaboration.Status);
         }
 
         /// <summary>
@@ -102,7 +102,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
         /// <summary>
         /// Ensures that if the <see cref="DocumentCollaboration.TargetEndDate"/> has been exceeded,
-        /// the <see cref="DocumentCollaboration.IsExpired"/> property is set to true.
+        /// the <see cref="DocumentCollaboration.IsAwaitingAcknowledgement"/> property is set to true.
         /// </summary>
         [TestMethod]
         public void IsExpired_GivenDateExceededTarget_ReturnsTrue()
@@ -110,12 +110,12 @@ namespace Nato.Cms.Domain.Models.Tests
             var endDate = DateTime.UtcNow.AddDays(-1);
             var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
-            Assert.IsTrue(documentCollaboration.IsExpired);
+            Assert.IsTrue(documentCollaboration.IsAwaitingAcknowledgement);
         }
 
         /// <summary>
         /// Ensures that if the <see cref="DocumentCollaboration.TargetEndDate"/> has not been exceeded,
-        /// the <see cref="DocumentCollaboration.IsExpired"/> property is set to false.
+        /// the <see cref="DocumentCollaboration.IsAwaitingAcknowledgement"/> property is set to false.
         /// </summary>
         [TestMethod]
         public void IsExpired_GivenDateNotExceededTarget_ReturnsFalse()
@@ -123,7 +123,7 @@ namespace Nato.Cms.Domain.Models.Tests
             var endDate = DateTime.UtcNow.AddDays(1);
             var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
-            Assert.IsFalse(documentCollaboration.IsExpired);
+            Assert.IsFalse(documentCollaboration.IsAwaitingAcknowledgement);
         }
 
         /// <summary>
