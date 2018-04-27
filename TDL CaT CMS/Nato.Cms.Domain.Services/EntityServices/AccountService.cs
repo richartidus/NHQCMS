@@ -113,7 +113,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </returns>
         public bool IsLastHodOfParticipatingEntity(Account account)
         {
-            var activeHods = account.Group.GetActiveHeadOfDelegations(account.User.Owner(account.Group));
+            var activeHods = account.Group.GetActiveHeadOfDelegations(account.User.Owner());
             return activeHods.Count() == 1 && activeHods.SingleOrDefault(hodAccount => hodAccount.Id == account.Id) != null;
         }
 
@@ -162,7 +162,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return account.Role == AccountRole.User
                 && account.Status == AccountStatus.Activated
                 && account.Group.Id == group.Id
-                && account.User.Owner(group).Id == participatingEntity.Id;
+                && account.User.Owner().Id == participatingEntity.Id;
         }
 
         /// <summary>
