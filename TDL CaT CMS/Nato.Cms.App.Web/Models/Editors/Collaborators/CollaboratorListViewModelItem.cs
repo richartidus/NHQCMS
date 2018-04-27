@@ -30,13 +30,10 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
             {
                 throw new ArgumentNullException(nameof(user), "User cannot be null.");
             }
-            else if (user != null)
-            {
-                UserId = user.Id;
-                DisplayName = user.DisplayName;
-                CollaborationRight = CollaborationRight;
-                Status = user.GetUserStatus();
-            }
+            UserId = user.Id;
+            DisplayName = user.DisplayName;
+            CollaborationRight = CollaborationRight;
+            Status = user.GetUserStatus();
         }
 
         /// <summary>
