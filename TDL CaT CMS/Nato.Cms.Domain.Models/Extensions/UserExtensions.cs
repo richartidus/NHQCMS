@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Models
         /// Takes in the <see cref="User.Status"/> and returns a denotation of <see cref="User.Status"/>.
         /// </summary>
         /// <param name="user">The user to extract the status from.</param>
-        /// <returns>A denotation of <see cref="User.Status"/></returns>
+        /// <returns>A denotation of <see cref="User.Status"/>.</returns>
         public static string GetUserStatus(this User user)
         {
             var status = user.Status;
