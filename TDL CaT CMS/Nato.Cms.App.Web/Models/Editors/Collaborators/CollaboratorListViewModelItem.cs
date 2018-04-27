@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 
