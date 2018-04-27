@@ -278,15 +278,15 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the modal contents for displaying the collaboration history of a <see cref="Revision"/>.
+        /// Gets the modal contents for displaying the collaboration history details of a <see cref="DocumentCollaboration"/>.
         /// </summary>
-        /// <param name="id">ID of the <see cref="Revision"/> to get the collaborations of.</param>
+        /// <param name="id">ID of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>Modal contents with list of collaborations.</returns>
         [HttpGet]
-        public PartialViewResult CollaborationHistoryModal(int id)
+        public PartialViewResult CollaborationHistoryDetailsModal(int id)
         {
-            var revision = GetRepository<Revision>().Get(id);
-            return PartialView("_CollaborationHistoryModal", new CollaborationHistoryModalViewModel(revision.Collaborations));
+            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+            return PartialView("_CollaborationHistoryModal", collaboration);
         }
 
         /// <summary>
