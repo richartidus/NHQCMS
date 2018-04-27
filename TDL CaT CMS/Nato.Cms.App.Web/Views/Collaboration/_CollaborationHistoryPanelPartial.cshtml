@@ -24,8 +24,8 @@
                 <td>
                     @Ajax.ModalLink(
                          "Details",
-                         "Collaboration History",
-                         "CollaborationHistoryModal",
+                         $"{Model.DocumentNumber} Collaboration History",
+                         "CollaborationHistoryDetailsModal",
                          "Collaboration",
                          new { id = collaboration.Id },
                          new { @class = "btn btn-primary pull-right" })
