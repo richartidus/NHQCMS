@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
 
             UserId = user.Id;
             DisplayName = user.DisplayName;
-            CollaborationRight = CollaborationRight;
+            CollaborationRight = collaborationRight;
             Status = user.GetUserStatus();
         }
 
