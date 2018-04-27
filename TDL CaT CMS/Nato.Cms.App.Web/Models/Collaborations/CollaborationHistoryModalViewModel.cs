@@ -23,5 +23,10 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// Gets the Collaborations within the history of the document.
         /// </summary>
         public IEnumerable<DocumentCollaboration> Collaborations { get; }
+
+        /// <summary>
+        /// Gets or sets the document number.
+        /// </summary>
+        public string DocumentNumber { get; set; }
     }
 }
