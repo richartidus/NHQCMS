@@ -100,7 +100,8 @@ namespace Nato.Cms.Domain.Models
                     break;
 
                 default:
-                    throw new InvalidEnumArgumentException(nameof(user.Status), (int)user.Status, typeof(Statuses));
+                    returnStatus = "Unknown";
+                    break;
             }
 
             return returnStatus;
