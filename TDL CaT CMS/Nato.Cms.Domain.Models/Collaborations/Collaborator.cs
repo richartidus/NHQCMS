@@ -19,6 +19,7 @@
         /// <summary>
         /// Initializes a new instance of the <see cref="Collaborator"/> class.
         /// </summary>
+        /// <remarks>Constructor for EF.</remarks>
         protected Collaborator()
         {
         }
