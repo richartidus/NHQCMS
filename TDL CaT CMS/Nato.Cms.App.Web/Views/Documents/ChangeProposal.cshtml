@@ -1,11 +1,9 @@
 ﻿@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.ChangeProposalViewModel
-
 @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
 {
     @Html.AntiForgeryToken()
 }
-
 <!-- modal for adding a new movement -->
 <div id="newMovement" class="modal fade">
     <div class="modal-dialog">
@@ -16,12 +14,10 @@
                 </button>
                 <h4 class="modal-title">New Movement</h4>
             </div>
-
             <div id="movementError" class="alert alert-warning" role="alert" hidden>
                 <button type="button" class="close" data-dismiss="alert" aria-label="Close"></button>
                 <strong>Error</strong> <span id="movementErrorMessage"></span>
             </div>
-
             <div class="modal-body" id="newMovementBody">
                 <!-- populated on page load from the partial view Movements/UpdateMovementHistory -->
             </div>
@@ -32,17 +28,14 @@
         </div>
     </div>
 </div>
-
 <h2>Change Proposal Details</h2>
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
     </div>
     <div class="panel-body">
-
         <div class="form-horizontal">
             <div class="form-group">
-
                 <label class="col-sm-2 control-label">Change Proposal Number</label>
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.DocumentNumber)</p>
@@ -105,21 +98,20 @@
         </div>
     </div>
     @if (Model.CanEditMetaData ||
-        (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument))
+(Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument))
     {
         <div class="panel-footer">
             @if (Model.CanEditMetaData)
             {
                 @Ajax.ModalLink(
-                "Update Metadata",
-                "Update Metadata",
-                "UpdateDocumentDetailsModal",
-                "DocumentUpdate",
-                new { id = Model.Id },
-                new { @class = "btn btn-default", id = "updateMetadata" },
-                AjaxModalSize.Large)
+                                                  "Update Metadata",
+                                                  "Update Metadata",
+                                                  "UpdateDocumentDetailsModal",
+                                                  "DocumentUpdate",
+                                                  new { id = Model.Id },
+                                                  new { @class = "btn btn-default", id = "updateMetadata" },
+                                                  AjaxModalSize.Large)
             }
-
             @if (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
             {
                 <button id="convertToMultiLink" class="btn btn-default" data-toggle="modal" data-target="#convertToMultiLinkModal">Convert To Multi Document</button>
@@ -127,17 +119,14 @@
         </div>
     }
 </div>
-
 @if (Model.Draft != null)
 {
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
-
 @if (Model.Revisions != null && Model.Revisions.Any())
 {
     Html.RenderPartial("_RevisionPartial", Model);
 }
-
 @if (!Model.IsCollaborator)
 {
     if (Model.Revisions != null && Model.Revisions.Any())
@@ -162,7 +151,6 @@
                         </tr>
                     </thead>
                     <tbody>
-
                         @foreach (var comment in Model.Comments)
                         {
                             <tr>
@@ -211,9 +199,7 @@
                             </td>
                         </tr>
                     </tfoot>
-
                 </table>
-
                 @if (Model.MultiDocumentGroup != null)
                 {
                     @:<b>Comment Sheets For Entire Multi Document Group</b>
@@ -228,7 +214,6 @@
                             </tr>
                         </thead>
                         <tbody>
-
                             @foreach (var comment in Model.MultiDocumentGroup.Comments)
                             {
                                 <tr>
@@ -300,7 +285,6 @@
                         </tr>
                     </thead>
                     <tbody>
-
                         @foreach (var movement in Model.Movements)
                         {
                             <tr>
@@ -334,10 +318,19 @@
     }
 }
 
-@if (Model.CollaborationSummary != null)
-{
-    Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
-}
+<div class="row">
+    <div class="col-lg-6">
+        @if (Model.CollaborationSummary != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
+        }
+    </div>
+    <div class="col-lg-6">
+        @{
+            Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
+        }
+    </div>
+</div>
 
 @if (Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
 {
@@ -349,7 +342,6 @@
                     <h4 class="modal-title">Convert To Multi Document</h4>
                 </div>
                 <div class="modal-body">
-
                 </div>
                 <div class="modal-footer hide">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
@@ -359,7 +351,6 @@
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
 }
-
 @if (!Model.IsCollaborator)
 {
     <script>
@@ -398,7 +389,6 @@
         };
     </script>
 }
-
 @if (Model.CanConvertToMultiDocument)
 {
     <script>
@@ -415,12 +405,10 @@
         });
     </script>
 }
-
 @Scripts.Render("~/bundles/downloadpromptjs")
 @Styles.Render("~/Content/dateTimePicker")
 @Scripts.Render("~/bundles/dateTimePicker")
 @Scripts.Render("~/bundles/ChangeProposalDetails")
-
 <script>
     $(function () {
         /// <summary>Initializes the download prompt for documents. </summary>
