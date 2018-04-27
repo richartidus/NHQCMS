@@ -118,9 +118,20 @@ namespace Nato.Cms.Domain.Models.Collaborations
         }
 
         /// <summary>
+        /// Gets a value indicating whether the <see cref="DocumentCollaboration"/> has expired.
+        /// </summary>
+        public bool IsExpired
+        {
+            get
+            {
+                return TargetEndDate < DateTime.UtcNow;
+            }
+        }
+
+        /// <summary>
         /// Gets a value indicating whether the <see cref="DocumentCollaboration"/> is due to expire.
         /// </summary>
-        private bool IsDueToExpire
+        public bool IsDueToExpire
         {
             get
             {

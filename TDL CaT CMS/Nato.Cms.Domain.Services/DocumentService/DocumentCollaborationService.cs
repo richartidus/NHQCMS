@@ -139,10 +139,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void ExtendElapsedCollaborations()
         {
-            Repository
-                .Get(collaboration => collaboration.TargetEndDate < DateTime.UtcNow && collaboration.EndDate == null)
-                .ToList()
-                .ForEach(collaboration => ExtendCollaboration(collaboration));
+            var unclosedCollaborations = GetAll()
+                .Where(collaboration => collaboration.EndDate != null)
+                .ToList();
+
+            // Notify Originator that collaborations are due to expire.
+            unclosedCollaborations
+            .Where(collaboration => collaboration.IsDueToExpire)
+            .ToList()
+            .ForEach(collaboration => NotifyOriginatorOfAcknowledgementRequirement(collaboration));
+
+            // Extend Collaborations that have expired.
+            unclosedCollaborations
+            .Where(collaboration => collaboration.IsExpired)
+            .ToList()
+            .ForEach(collaboration => ExtendCollaboration(collaboration));
         }
 
         /// <summary>
@@ -272,6 +283,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             return GetActiveForUserAsOriginator(user)
                 .Where(documentCollaboration => documentCollaboration.Revision.Document.Group.Id == group.Id);
+        }
+
+        /// <summary>
+        /// Notify the <see cref="DocumentCollaboration.OriginatorUser"/> of a <see cref="DocumentCollaboration"/>
+        /// requirement an acknowledgement of expiration.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/></param>
+        private void NotifyOriginatorOfAcknowledgementRequirement(DocumentCollaboration collaboration)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
