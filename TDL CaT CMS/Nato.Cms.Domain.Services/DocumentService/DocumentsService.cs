@@ -236,7 +236,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _documentModel.Author.Owner(_documentModel.Meeting.Group),
                 paperType);
 
-            var paper = new Paper(paperNumberGenerator.GetNumber(), _documentModel.Author.Owner(), paperType, _documentModel.Meeting.Group)
+            var paper = new Paper(paperNumberGenerator.GetNumber(), _documentModel.Author.Owner(_documentModel.Meeting.Group), paperType, _documentModel.Meeting.Group)
             {
                 Title = _documentModel.Title,
                 SequenceNumber = paperNumberGenerator.GetSequenceNumber()
