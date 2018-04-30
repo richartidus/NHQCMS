@@ -1339,7 +1339,6 @@
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
-    <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
     <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
     <Content Include="Views\Navigation\_Notifications.cshtml" />
     <Content Include="Views\Classification\Archived.cshtml" />

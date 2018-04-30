@@ -287,29 +287,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Retrieves the history details view for a <see cref="DocumentCollaboration"/>.
-        /// </summary>
-        /// <param name="id">The ID of the <see cref="DocumentCollaboration"/> to view.</param>
-        /// <returns>History details view for a <see cref="DocumentCollaboration"/>.</returns>
-        [HttpGet]
-        public ActionResult CollaborationHistory(int id)
-        {
-            var view = default(ActionResult);
-
-            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
-            if (collaboration.UserCanViewCollaborationHistory(GetCurrentUser()))
-            {
-                view = View("CollaborationHistory", collaboration);
-            }
-            else
-            {
-                view = BaseAuthorizeAttribute.GetAccessDeniedResult();
-            }
-
-            return view;
-        }
-
-        /// <summary>
         /// Stops the collaboration and produces an appropriate action result.
         /// </summary>
         /// <param name="id">Document Id.</param>

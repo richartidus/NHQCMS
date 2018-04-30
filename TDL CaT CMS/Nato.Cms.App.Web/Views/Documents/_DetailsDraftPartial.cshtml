@@ -179,16 +179,6 @@
                      new { id = Model.CollaborationId },
                      new { @class = "btn btn-default" })
         }
-        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
-        {
-            @Ajax.ModalLink(
-                     "Collaboration History",
-                     $"{Model.DocumentNumber} Collaboration History",
-                     "CollaborationHistoryModal",
-                     "Collaboration",
-                     new { id = Model.RevisionId },
-                     new { @class = "btn btn-default" })
-        }
 
     </div>
 </div>
