@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -776,13 +777,20 @@ namespace Nato.Cms.Domain.Models
         public DocumentOwner GetDocumentOwner(Group group)
         {
             var documentOwner = default(DocumentOwner);
-            var account = group.GetAccount(this);
-
-            if (account.AdditionalAccountRole != null)
+            try
             {
-                documentOwner = account.AdditionalAccountRole;
+                var account = group.GetAccount(this);
+
+                if (account.AdditionalAccountRole != null)
+                {
+                    documentOwner = account.AdditionalAccountRole;
+                }
+                else
+                {
+                    documentOwner = GetUserOwner();
+                }
             }
-            else
+            catch (GroupAccountNotFoundException)
             {
                 documentOwner = GetUserOwner();
             }
