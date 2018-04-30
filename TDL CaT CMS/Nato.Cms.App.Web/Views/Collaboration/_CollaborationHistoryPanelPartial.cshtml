@@ -16,22 +16,22 @@
                     <th></th>
                 </tr>
                 @foreach (var collaboration in Model.Collaborations)
-    {
-            <tr>
-                <td>@collaboration.OriginatorUser.FullName</td>
-                <td>@collaboration.StartDate</td>
-                <td>@collaboration.EndDate</td>
-                <td>
-                    @Ajax.ModalLink(
-                         "Details",
-                         $"{Model.DocumentNumber} Collaboration History",
-                         "CollaborationHistoryDetailsModal",
-                         "Collaboration",
-                         new { id = collaboration.Id },
-                         new { @class = "btn btn-primary pull-right" })
-                </td>
-            </tr>
-}
+                {
+                    <tr>
+                    <td>@collaboration.OriginatorUser.FullName</td>
+                    <td>@collaboration.StartDate</td>
+                    <td>@collaboration.EndDate</td>
+                    <td>
+                        @Ajax.ModalLink(
+                            "Details",
+                            $"{Model.DocumentNumber} Collaboration History",
+                            "CollaborationHistoryDetailsModal",
+                            "Collaboration",
+                            new { id = collaboration.Id },
+                            new { @class = "btn btn-primary pull-right" })
+                    </td>
+                </tr>
+                }
             </tbody>
         </table>
     </div>
