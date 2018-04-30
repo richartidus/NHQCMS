@@ -214,6 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var collaborators = eligibleUsers
+                .ToList()
                 .Select(
                     user => new
                     {
