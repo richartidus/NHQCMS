@@ -3,6 +3,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Documents
@@ -69,12 +70,21 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Returns the document number
+        /// Returns the document number.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The document number for the <see cref="Document"/>.</returns>
         public override string GetDocumentNumber()
         {
             return m_imsDocument.DocumentNumber;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// </summary>
+        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
+        protected override DocumentOwner GetDocumentOwner()
+        {
+            return User.GetUserOwner();
         }
 
         /// <summary>

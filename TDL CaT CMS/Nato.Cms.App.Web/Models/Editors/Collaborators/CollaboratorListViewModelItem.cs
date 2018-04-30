@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 
@@ -9,6 +10,32 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
     /// </summary>
     public class CollaboratorListViewModelItem
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CollaboratorListViewModelItem"/> class.
+        /// </summary>
+        /// <remarks>Required by MVC for model binding.</remarks>
+        public CollaboratorListViewModelItem()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CollaboratorListViewModelItem"/> class.
+        /// </summary>
+        /// <param name="user">The user to take data from.</param>
+        /// <param name="collaborationRight">The access rights to the <see cref="Collaborations"/></param>
+        public CollaboratorListViewModelItem(User user, CollaborationRight collaborationRight)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null.");
+            }
+
+            UserId = user.Id;
+            DisplayName = user.DisplayName;
+            CollaborationRight = collaborationRight;
+            Status = user.GetUserStatus();
+        }
+
         /// <summary>
         /// Gets or sets the Id of the <see cref="User"/> collaborating.
         /// </summary>
@@ -24,5 +51,10 @@ namespace Nato.Cms.App.Web.Models.Editors.Collaborators
         /// </summary>
         [Display(Name = "Read/Write")]
         public CollaborationRight CollaborationRight { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Status of a <see cref="Collaborator"/>.
+        /// </summary>
+        public string Status { get; set; }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
@@ -741,10 +742,10 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<Notification> Notifications { get; set; }
 
         /// <summary>
-        /// Gets the users participating entity.
+        /// Returns the <see cref="DocumentOwner"/> for the <see cref="User"/>.
         /// </summary>
-        /// <returns>The associated body if they have one, otherwise returns their nationality.</returns>
-        public DocumentOwner GetParticipatingEntity()
+        /// <returns>The <see cref="DocumentOwner"/> for the <see cref="User"/>.</returns>
+        public DocumentOwner GetUserOwner()
         {
             var participatingEntity = default(DocumentOwner);
 
@@ -768,6 +769,28 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Retrieve the <see cref="DocumentOwner"/> for the provided <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to retrieve the <see cref="DocumentOwner"/> for.</param>
+        /// <returns>The <see cref="DocumentOwner"/> for the provided <see cref="Group"/>.</returns>
+        public DocumentOwner GetDocumentOwner(Group group)
+        {
+            var documentOwner = default(DocumentOwner);
+            var account = group.GetAccount(this);
+
+            if (account.AdditionalAccountRole != null)
+            {
+                documentOwner = account.AdditionalAccountRole;
+            }
+            else
+            {
+                documentOwner = GetUserOwner();
+            }
+
+            return documentOwner;
+        }
+
+        /// <summary>
         /// To strings the user.
         /// </summary>
         /// <returns>The name of the user and their nationality.</returns>
@@ -782,7 +805,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Boolean value indicating whether the participating entity provided is of a support staff entity.</returns>
         public bool IsNatoSupportStaff()
         {
-            return GetParticipatingEntity() is SupportStaff;
+            return GetUserOwner() is SupportStaff;
         }
 
         /// <summary>

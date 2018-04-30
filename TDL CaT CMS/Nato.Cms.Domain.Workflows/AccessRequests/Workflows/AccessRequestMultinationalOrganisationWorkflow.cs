@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
         public override IEnumerable<AccountRole> GetAvailableRoles(Account account)
         {
-            return GetAvailableRoles(account.Group, account.User.GetParticipatingEntity());
+            return GetAvailableRoles(account.Group, account.User.GetUserOwner());
         }
 
         /// <summary>
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             var status = AccountStatus.AwaitingApproval;
 
             // If no Head of Delegations exist, the account request will go to Group Manager instead.
-            if (group.HasActiveHeadOfDelegation(RequestUser.GetParticipatingEntity()) == false)
+            if (group.HasActiveHeadOfDelegation(RequestUser.GetUserOwner()) == false)
             {
                 status = AccountStatus.AwaitingActivation;
             }

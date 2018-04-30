@@ -6,7 +6,7 @@
     public class StandardImsDocumentViewModelBuilder : ImsDocumentViewModelBuilderBase
     {
         /// <summary>
-        /// The name of the view to be used
+        /// Gets the name of the view to be used
         /// </summary>
         public override string ViewName
         {
@@ -16,7 +16,7 @@
         /// <summary>
         /// Constructs the view model
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The view model constructed.</returns>
         public override DocumentViewModel ConstructViewModel()
         {
             return new StandardImsDocumentViewModel();

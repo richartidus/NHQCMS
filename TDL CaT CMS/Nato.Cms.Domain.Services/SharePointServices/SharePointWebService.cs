@@ -172,7 +172,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             _sharePointContext.Load(containerWeb, web => web.Webs);
             _sharePointContext.ExecuteQuery();
 
-            return containerWeb.Webs.First(web => web.Title == documentOwner.Name);
+            var documentOwnerWeb = containerWeb.Webs.FirstOrDefault(web => web.Title == documentOwner.Name);
+            if (documentOwnerWeb == null)
+            {
+                documentOwnerWeb = CreateDocumentOwnerWeb(documentOwner);
+            }
+
+            return documentOwnerWeb;
         }
 
         /// <summary>
@@ -504,6 +510,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             if (containerType == typeof(MultinationalOrganisation) || containerType.BaseType == typeof(MultinationalOrganisation))
             {
                 return "Non-NATO Organisation";
+            }
+
+            if (containerType == typeof(AdditionalAccountRole) || containerType.BaseType == typeof(AdditionalAccountRole))
+            {
+                return "AdditionalAccountRole";
             }
 
             throw new NotImplementedException($"Getting container site name for '{containerType}' is not implemented.");

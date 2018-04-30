@@ -174,7 +174,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             if (RequestAccount.Role == AccountRole.HeadOfDelegation)
             {
                 // Which is the first for this group....
-                var hods = RequestAccount.Group.GetActiveHeadOfDelegations(RequestAccount.User.GetParticipatingEntity());
+                var hods = RequestAccount.Group.GetActiveHeadOfDelegations(RequestAccount.User.GetUserOwner());
                 if (hods.Count() == 1 && hods.Single().Id == RequestAccount.Id)
                 {
                     // Fetch the User accounts that are awaiting approval, as this account can now approve them.
@@ -182,7 +182,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                         .Where(account =>
                             account.Status == AccountStatus.AwaitingApproval
                             && account.Role == AccountRole.User
-                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id)
+                            && account.User.GetUserOwner().Id == RequestAccount.User.GetUserOwner().Id)
                         .ToList();
 
                     // Also fetch the Head of Delegation accounts that are awaiting activation, as this account can now approve them instead first.
@@ -190,7 +190,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                         .Where(account =>
                             account.Status == AccountStatus.AwaitingActivation
                             && account.Role == AccountRole.HeadOfDelegation
-                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id));
+                            && account.User.GetUserOwner().Id == RequestAccount.User.GetUserOwner().Id));
 
                     // Mark these accounts as awaiting approval, and notify their approvers that they are awaiting approval.
                     foreach (var account in accountsToUpdate)
@@ -266,7 +266,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             switch (account.Status)
             {
                 case AccountStatus.AwaitingApproval:
-                    usersToNotify = account.Group.GetActiveHeadOfDelegations(account.User.GetParticipatingEntity());
+                    usersToNotify = account.Group.GetActiveHeadOfDelegations(account.User.GetUserOwner());
                     break;
                 case AccountStatus.AwaitingActivation:
                     usersToNotify = account.Group.GetActiveGroupManagers();
@@ -300,7 +300,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                         account.Group,
                         Notification.Categories.Action,
                         $"{account.User.FullName} has requested access for the group '{account.Group.Name}'. " +
-                        $"No Head of Delegation account exists for '{account.User.GetParticipatingEntity()}' to approve the account. " +
+                        $"No Head of Delegation account exists for '{account.User.GetUserOwner()}' to approve the account. " +
                         "To approve the account, please add a suitable Head of Delegation.");
                 }
             }
@@ -664,7 +664,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             }
             else if (requiredRole == AccountRole.HeadOfDelegation)
             {
-                canPerformAction = RequestAccount.Group.GetActiveHeadOfDelegations(RequestUser.GetParticipatingEntity())
+                canPerformAction = RequestAccount.Group.GetActiveHeadOfDelegations(RequestUser.GetUserOwner())
                     .Select(account => account.User)
                     .Contains(invoker);
             }
@@ -822,7 +822,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                     RequestAccount.Group.GetActiveGroupManagers()
                         .Select(account => account.User));
                 usersToNotify.AddRange(
-                    RequestAccount.Group.GetActiveHeadOfDelegations(RequestUser.GetParticipatingEntity())
+                    RequestAccount.Group.GetActiveHeadOfDelegations(RequestUser.GetUserOwner())
                         .Select(account => account.User));
 
                 // Remove the user performing the rejection (they already know the account is being rejected, don't need to notify them).
