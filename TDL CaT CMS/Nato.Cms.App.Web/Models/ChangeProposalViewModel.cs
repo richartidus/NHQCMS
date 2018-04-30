@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations;
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// Initializes the model
+    /// Represents the view model for <see cref="ChangeProposalViewModel"/>.
     /// </summary>
     public class ChangeProposalViewModel : DocumentViewModel
     {
