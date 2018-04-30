@@ -331,7 +331,6 @@
     </div>
     <div class="col-lg-6">
         @{
-            Model.CollaborationHistoryViewModel.DocumentNumber = Model.Draft.DocumentNumber;
             Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
         }
     </div>
