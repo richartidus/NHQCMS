@@ -281,8 +281,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var buttonsToShow = default(DocumentDraftButtons);
 
-            buttonsToShow |= GetViewCollaborationButtons(draftRevision);
-
             if (draftRevision.Status != RevisionStatus.UnderCollaboration)
             {
                 buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
@@ -321,26 +319,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             else
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.RequestPublish);
-            }
-
-            return buttonsToShow;
-        }
-
-        /// <summary>
-        /// Gets the draft button to show if a document has a collaboration history.
-        /// </summary>
-        /// <param name="draftRevision">The draft revision to get the button of.</param>
-        /// <returns>Button to show if a document has a collaboration history.</returns>
-        private DocumentDraftButtons GetViewCollaborationButtons(Revision draftRevision)
-        {
-            var buttonsToShow = DocumentDraftButtons.None;
-            if (draftRevision.Collaborations.Any())
-            {
-                // Do not show the button if it is the first collaboration, and is open.
-                if (draftRevision.Collaborations.First().IsClosed)
-                {
-                    buttonsToShow |= DocumentDraftButtons.CollaborationHistory;
-                }
             }
 
             return buttonsToShow;
