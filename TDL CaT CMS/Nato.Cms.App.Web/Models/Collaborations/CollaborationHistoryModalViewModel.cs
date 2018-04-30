@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 
@@ -16,8 +17,8 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// <param name="documentNumber">The number of the document.</param>
         public CollaborationHistoryModalViewModel(IEnumerable<DocumentCollaboration> collaborations, string documentNumber)
         {
-            Collaborations = collaborations;
-            DocumentNumber = documentNumber;
+            Collaborations = collaborations ?? throw new ArgumentNullException(nameof(collaborations), "Collaborations cannot be null.");
+            DocumentNumber = documentNumber ?? throw new ArgumentNullException(nameof(documentNumber), "Document Number cannot be null.");
         }
 
         /// <summary>
