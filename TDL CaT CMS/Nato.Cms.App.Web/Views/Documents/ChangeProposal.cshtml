@@ -1,9 +1,11 @@
 ﻿@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.ChangeProposalViewModel
+
 @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
 {
     @Html.AntiForgeryToken()
 }
+
 <!-- modal for adding a new movement -->
 <div id="newMovement" class="modal fade">
     <div class="modal-dialog">
@@ -28,6 +30,7 @@
         </div>
     </div>
 </div>
+
 <h2>Change Proposal Details</h2>
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -97,6 +100,7 @@
             }
         </div>
     </div>
+
     @if (Model.CanEditMetaData || (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument))
     {
         <div class="panel-footer">
@@ -118,6 +122,7 @@
         </div>
     }
 </div>
+
 @if (Model.Draft != null)
 {
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
@@ -351,6 +356,7 @@
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
 }
+
 @if (!Model.IsCollaborator)
 {
     <script>
@@ -389,6 +395,7 @@
         };
     </script>
 }
+
 @if (Model.CanConvertToMultiDocument)
 {
     <script>
@@ -405,6 +412,7 @@
         });
     </script>
 }
+
 @Scripts.Render("~/bundles/downloadpromptjs")
 @Styles.Render("~/Content/dateTimePicker")
 @Scripts.Render("~/bundles/dateTimePicker")
