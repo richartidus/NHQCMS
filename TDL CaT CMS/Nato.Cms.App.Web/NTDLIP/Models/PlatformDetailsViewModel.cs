@@ -143,10 +143,5 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Gets or sets the FeedbackMessage.
         /// </summary>
         public string FeedbackMessage { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether ViewDetails is true or false.
-        /// </summary>
-        public bool ViewDetails { get; set; }
     }
 }
