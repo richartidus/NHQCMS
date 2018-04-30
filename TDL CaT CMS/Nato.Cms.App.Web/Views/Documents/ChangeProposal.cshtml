@@ -97,20 +97,19 @@
             }
         </div>
     </div>
-    @if (Model.CanEditMetaData ||
-(Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument))
+    @if (Model.CanEditMetaData || (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument))
     {
         <div class="panel-footer">
             @if (Model.CanEditMetaData)
             {
                 @Ajax.ModalLink(
-                                                  "Update Metadata",
-                                                  "Update Metadata",
-                                                  "UpdateDocumentDetailsModal",
-                                                  "DocumentUpdate",
-                                                  new { id = Model.Id },
-                                                  new { @class = "btn btn-default", id = "updateMetadata" },
-                                                  AjaxModalSize.Large)
+                    "Update Metadata",
+                    "Update Metadata",
+                    "UpdateDocumentDetailsModal",
+                    "DocumentUpdate",
+                    new { id = Model.Id },
+                    new { @class = "btn btn-default", id = "updateMetadata" },
+                    AjaxModalSize.Large)
             }
             @if (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
             {
