@@ -12,7 +12,7 @@
                         Value = m.ImplementationDetail == null ? string.Empty : m.ImplementationDetail.Reference.ToString()
                     });
                 }
-                @Html.ListBox("Data Links", dataLinksList, new { @class = "form-control input-lg", id = "lstDataLinks" })
+                @Html.ListBox("Data Links", dataLinksList, new { @class = "form-control input-md", id = "lstDataLinks" })
                 @Html.EditorFor(m => m.DataLinks)
             </div>
         </div>
