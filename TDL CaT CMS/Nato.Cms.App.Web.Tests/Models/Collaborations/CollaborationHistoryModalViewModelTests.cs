@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
     public class CollaborationHistoryModalViewModelTests
     {
         /// <summary>
-        /// Ensures that providing null <see cref="Collaborations"/> throws a <see cref="ArgumentNullException"/>.
+        /// Ensures that providing a null <see cref="DocumentCollaboration"/> list throws a <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void CollaboratorHistoryModalViewModel_GivenNullCollaborations_ThrowsArgumentNullException()
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         }
 
         /// <summary>
-        /// Ensures that providing a null <see cref="DocumentNumber"/> throws a <see cref="ArgumentNullException"/>.
+        /// Ensures that providing a null <see cref="CollaborationHistoryModalViewModel.DocumentNumber"/> throws a <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void CollaboratorHistoryModalViewModel_GivenNullDocumentNumber_ThrowsArgumentNullException()
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         }
 
         /// <summary>
-        /// Ensures that providing a valid <see cref="DocumentNumber"/> will set the <see cref="DocumentNumber"/> in the model.
+        /// Ensures that providing a valid document number value will set the <see cref="CollaborationHistoryModalViewModel.DocumentNumber"/> in the model.
         /// </summary>
         [TestMethod]
         public void CollaborationHistoryModalViewModel_GivenValidDocumentNumber_SetsDocumentNumber()
@@ -60,10 +60,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         }
 
         /// <summary>
-        /// Ensures that providing a valid <see cref="DocumentCollaboration"/> will set the collaboration in the model.
+        /// Ensures that providing a valid <see cref="DocumentCollaboration"/> list will set the
+        /// <see cref="CollaborationHistoryModalViewModel.Collaborations"/> in the model.
         /// </summary>
         [TestMethod]
-        public void CollaborationHistoryModalViewModel_GivenValidCollaboration_SetsCollaboration()
+        public void CollaborationHistoryModalViewModel_GivenValidCollaborations_SetsCollaboration()
         {
             const string documentNumber = "Test Document #1";
             var collaborations = new Mock<IEnumerable<DocumentCollaboration>>().Object;
