@@ -5,10 +5,10 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.NTDLIP.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -17,6 +17,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// </summary>
     public class DataLinkController : CmsController
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataLinkController"/> class.
+        /// </summary>
+        /// <param name="logger">The logger for the <see cref="DataLinkController"/>.</param>
+        /// <param name="unitOfWork">The unitOfWork for the <see cref="DataLinkController"/>.</param>
         public DataLinkController(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -34,10 +39,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult Manage()
         {
             var dataLinkRepository = GetRepository<DataLink>();
-            var DataLinks = dataLinkRepository.Get();
+            var dataLinks = dataLinkRepository.Get();
             var dataViewModels = new List<DataLinkViewModel>();
 
-            foreach (var dataLink in DataLinks)
+            foreach (var dataLink in dataLinks)
             {
                 var viewModel = ConvertDataLinkToViewModel(dataLink);
                 dataViewModels.Add(viewModel);
@@ -52,7 +57,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Returns a view for the editing of a single data link
         /// </summary>
         /// <param name="dataLinkId">Id of the data link to be edited</param>
-        /// <returns></returns>
+        /// <returns>A view model.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [TdlCatGroupSideBar]
@@ -65,6 +70,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return View("../../NTDLIP/Views/DataLink/Edit", viewModel);
         }
 
+        /// <summary>
+        /// The Edit ActionResult.
+        /// </summary>
+        /// <param name="model">The model to pass through.</param>
+        /// <returns>A view.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
@@ -132,7 +142,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Save a new data link to the database
         /// </summary>
         /// <param name="model">Model to save to the database</param>
-        /// <returns></returns>
+        /// <returns>A view.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
@@ -208,7 +218,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Return a new select list of categories
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A list.</returns>
         private SelectList CreateCategoriesList()
         {
             var categories = GetRepository<DataLinkCategory>().Get();
