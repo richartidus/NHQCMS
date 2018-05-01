@@ -5,7 +5,6 @@ using System.Net.Mail;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -292,7 +291,42 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/></param>
         private void NotifyOriginatorOfAcknowledgementRequirement(DocumentCollaboration collaboration)
         {
-            throw new NotImplementedException();
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    // Do not allow the collaboration to expire..
+                    collaboration.AllowToExpire = false;
+                    collaboration.AwaitingOriginatorAcknowledgement = true;
+
+                    // Add history of collaboration requiring acknowledgement.
+                    collaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = collaboration.OriginatorUser,
+                        Message = $"Collaboration on document collaboration {collaboration.Revision.DocumentName} is due to expire. " +
+                            $"The originator must acknowledge or extend it. It is due to expire on {collaboration.TargetEndDate.ToLongDateString()}.",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
+                    Save(collaboration);
+                    transaction.Commit();
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.CollaborationDueToExpire)
+                        .NotifyOriginator();
+                }
+                catch (SmtpException exception)
+                {
+                    HandleException(
+                        "An error occurred whilst sending mail. Collaboration has been successfully extended.",
+                        exception);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException($"An error occurred while extending collaboration {collaboration.Id}.", exception);
+                }
+            }
         }
 
         /// <summary>
