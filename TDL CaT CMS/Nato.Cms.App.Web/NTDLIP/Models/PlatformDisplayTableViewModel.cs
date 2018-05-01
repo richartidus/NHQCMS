@@ -3,7 +3,7 @@
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
     /// <summary>
-    /// Represents an instance of PlatformDisplayTableViewModel
+    /// Represents an instance of PlatformDisplayTableViewModel.
     /// </summary>
     public class PlatformDisplayTableViewModel
     {
@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Nation { get; set; }
 
         /// <summary>
-        /// Gets or sets the Service
+        /// Gets or sets the Service.
         /// </summary>
         public string Service { get; set; }
 
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Role { get; set; }
 
         /// <summary>
-        /// Gets or sets the RetirementYear
+        /// Gets or sets the RetirementYear.
         /// </summary>
         [DisplayName("Retirement Year")]
         public string RetirementYear { get; set; }
