@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Tests
             _mockUnitOfWork = MockPermissionObjectsHelper.GetMockUnitOfWork();
             _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
             _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockDocumentOwnerSetup().Object);
-            
+
             _controller = new PlatformController(
                 MockObject.Get<ILogger>(),
                 _mockUnitOfWork.Object);
@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Test that requesting a platform that does not exist returns a HTTP Not found
+        /// Test that requesting a platform that does not exist returns a HTTP Not found.
         /// </summary>
         [TestMethod]
         public void PlatformNotExist()
@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Check that a platform is loaded with the correct data
+        /// Check that a platform is loaded with the correct data.
         /// </summary>
         [TestMethod]
         public void PlatformExistWithData()
@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Test that a platform cannot have a null role
+        /// Test that a platform cannot have a null role.
         /// </summary>
         [TestMethod]
         public void PlatformNullRole()
@@ -116,9 +116,9 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Test that expected model data is being reflected within the model
+        /// Test that expected model data is being reflected within the model.
         /// </summary>
-        /// <param name="expectedPlatform">Platform expected</param>
+        /// <param name="expectedPlatform">Platform expected.</param>
         /// <param name="model">Model to compare against.</param>
         private void AssertDataDisplayedIsCorrect(Platform expectedPlatform, PlatformDetailsViewModel model)
         {
