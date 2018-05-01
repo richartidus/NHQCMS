@@ -135,7 +135,7 @@ namespace Nato.Cms.Domain.Models.Collaborations
         {
             get
             {
-                return TargetEndDate < DateTime.UtcNow.AddDays(1);
+                return IsExpired == false && TargetEndDate < DateTime.UtcNow.AddDays(1);
             }
         }
     }
