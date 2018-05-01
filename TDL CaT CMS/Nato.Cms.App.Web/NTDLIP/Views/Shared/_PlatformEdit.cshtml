@@ -2,106 +2,107 @@
 @using (Html.BeginForm("Edit", "Platform", FormMethod.Post, new { @class = "form-horizontal", @id = "PlatformForm" }))
 {
     @Html.AntiForgeryToken()
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.HiddenFor(m => m.ID)
-                @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.HiddenFor(m => m.NationID)
-                    @Html.TextBoxFor(m => m.Nation, new { @readonly = "readonly", @class = "form-control", id = "Nation" })
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.HiddenFor(m => m.ID)
+                    @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.HiddenFor(m => m.NationID)
+                        @Html.TextBoxFor(m => m.Nation, new { @readonly = "readonly", @class = "form-control", id = "Nation" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Name, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "Name" })
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Name, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "Name" })
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.ServiceID, Model.Services, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Version, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.Version, new { @class = "form-control", id = "Version" })
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.DropDownListFor(model => model.ServiceID, Model.Services, new { @class = "form-control" })
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Version, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.Version, new { @class = "form-control", id = "Version" })
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.TextAreaFor(m => m.Comment, new { @rows = "6", @class = "form-control", @style = "resize: none;" })
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.RetirementYear, new { @class = "form-control", @id = "RetirementYear" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SourceReleaseDate, new { @class = "col-sm-3 control-label" })
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(m => m.SourceReleaseDate, new { @class = "form-control", @id = "SourceReleaseDate" })
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextAreaFor(m => m.Comment, new { @rows = "6", @class = "form-control", @style = "resize: none;" })
+        <div id="DataLinksSection">
+            @{ Html.RenderPartial("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", Model); }
+        </div>
+        <div class="row">
+            <div class="col-md-8">
+                <div class="form-group">
+                    <div class="col-md-6">
+                        <input type="button" class="btn btn-primary" id="saveLink" value="Save Link" />
+                        <input type="button" class="btn btn-primary" id="addLink" value="Add Link" />
+                        <input type="button" class="btn btn-primary" id="removeLink" value="Remove Link" />
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.RetirementYear, new { @class = "form-control", @id = "RetirementYear" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.SourceReleaseDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.SourceReleaseDate, new { @class = "form-control", @id = "SourceReleaseDate" })
-                </div>
-            </div>
-        </div>
-    </div>
-    <div id="DataLinksSection">
-        @{ Html.RenderPartial("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", Model); }
-    </div>
-    <div class="row">
-        <div class="col-md-8">
-            <div class="form-group">
-                <div class="col-md-6">
-                    <input type="button" class="btn btn-primary" id="saveLink" value="Save Link"/>
-                    <input type="button" class="btn btn-primary" id="addLink" value="Add Link"/>
-                    <input type="button" class="btn btn-primary" id="removeLink" value="Remove Link"/>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <div class="col-md-12">
-                    <input type="button" class="btn btn-primary" id="deletePlatformPrompt" value="Delete Platform"/>
-                    <input type="button" class="btn btn-primary" id="savePlatform" value="Save Platform"/>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <input type="button" class="btn btn-primary" id="deletePlatformPrompt" value="Delete Platform" />
+                        <input type="button" class="btn btn-primary" id="savePlatform" value="Save Platform" />
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 }
-
 
 <script type="text/javascript">
 
@@ -259,7 +260,5 @@
         $('#EndYear').val(data['EndYear']);
     }
 </script>
-
-
 
 
