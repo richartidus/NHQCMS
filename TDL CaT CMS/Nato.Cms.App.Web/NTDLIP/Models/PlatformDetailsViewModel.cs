@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SelectList Roles { get; set; }
 
         /// <summary>
-        /// Gets or sets the list of available data links for the user to add to the platform
+        /// Gets or sets the list of available data links for the user to add to the platform.
         /// </summary>
         [DisplayName("Data Link")]
         public SelectList AvailableDataLinks { get; set; }
