@@ -58,6 +58,8 @@
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 
+@{ Html.RenderPartial("_RevisionPartial", Model); }
+
 <div class="row">
     <div class="col-lg-6">
         @if (Model.CollaborationSummary != null)
@@ -81,4 +83,4 @@
     </div>
 </div>
 
-@{ Html.RenderPartial("_RevisionPartial", Model); }
+
