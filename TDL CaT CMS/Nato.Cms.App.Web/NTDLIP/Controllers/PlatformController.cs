@@ -20,7 +20,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
     /// <summary>
-    /// Controller responsible NTDLIP main view
+    /// Controller responsible NTDLIP main view.
     /// </summary>
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
     [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
@@ -34,10 +34,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Index action for the controller
+        /// Index action for the controller.
         /// </summary>
-        /// <param name="groupId">Id of the group </param>
-        /// <returns>Action result appropriate for the carried out action</returns>
+        /// <param name="groupId">Id of the group.</param>
+        /// <returns>Action result appropriate for the carried out action.</returns>
         [TdlCatGroupSideBar]
         public ActionResult Index()
         {
@@ -50,10 +50,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Post the details of the platform
+        /// Post the details of the platform.
         /// </summary>
-        /// <param name="model">Platform model</param>
-        /// <returns>Model with data</returns>
+        /// <param name="model">Platform model.</param>
+        /// <returns>Model with data.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
@@ -86,6 +86,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", viewModel);
         }
 
+        /// <summary>
+        /// Function for deleting a <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="model">The <see cref="PlatformDetailsViewModel"/>.</param>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAjaxAntiForgeryToken]
@@ -120,10 +124,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a view for adding a data link to the Platform model
+        /// Return a view for adding a data link to the Platform model.
         /// </summary>
-        /// <param name="modelId">Model to add the data link to</param>
-        /// <returns>View for the new data link</returns>
+        /// <param name="model">Model to add the data link to.</param>
+        /// <returns>View for the new data link.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAjaxAntiForgeryToken]
@@ -162,11 +166,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Delete a data link implementation
+        /// Delete a data link implementation.
         /// </summary>
-        /// <param name="model">Model containing the data link implementation id</param>
-        /// <param name="dataLinkId">Data link Id of the data link to delete</param>
-        /// <returns>View of Platform Details</returns>
+        /// <param name="model">Model containing the data link implementation id.</param>
+        /// <param name="dataLinkToRemove">Data link to delete.</param>
+        /// <returns>View of Platform Details.</returns>
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [HttpPost]
         [TdlCatGroupSideBar]
@@ -181,7 +185,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     model.DataLinks.Where(link => link.ImplementationDetail.Reference != referenceId).ToList();
                 if (model.ID != 0)
                 {
-                    // If it's not a new model
+                    // If it's not a new model.
                     model.Message = new ProcessViewModelMessage(
                         MessageType.Success,
                         "Temporary Data Link Implementation Deletion successful. Please save the platform to confirm deletion.");
@@ -202,9 +206,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return the view for creating a new platform
+        /// Return the view for creating a new platform.
         /// </summary>
-        /// <returns>View for creating a new platform</returns>
+        /// <returns>View for creating a new platform.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
@@ -229,10 +233,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Save the model when creating a new platform
+        /// Save the model when creating a new platform.
         /// </summary>
-        /// <param name="model">Model to save to the database</param>
-        /// <returns>View after saving</returns>
+        /// <param name="model">Model to save to the database.</param>
+        /// <returns>View after saving.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
@@ -258,11 +262,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Save the details of a link within the view model
+        /// Save the details of a link within the view model.
         /// </summary>
-        /// <param name="model">Model to save the details of</param>
-        /// <param name="dataLinkRef">A guid of a data link</param>
-        /// <returns>Partial view result containing new model data</returns>
+        /// <param name="model">Model to save the details of.</param>
+        /// <param name="dataLinkRef">A guid of a data link.</param>
+        /// <returns>Partial view result containing new model data.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAjaxAntiForgeryToken]
@@ -309,10 +313,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns the view for platform details
+        /// Returns the view for platform details.
         /// </summary>
-        /// <param name="platformId">Platform ID to retrieve platform</param>
-        /// <returns>Partial View or HTTP Not Found</returns>
+        /// <param name="platformId">Platform ID to retrieve platform.</param>
+        /// <returns>Partial View or HTTP Not Found.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar]
@@ -342,12 +346,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return result;
         }
 
-        /// <summary>
-        /// Returns action
-        /// </summary>
-        /// <param name="model"></param>
-        /// <param name="groupId"></param>
-        /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
@@ -369,11 +367,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return JSON object of a Data Link object
+        /// Return JSON object of a Data Link object.
         /// </summary>
-        /// <param name="model">View model, provided by the view</param>
-        /// <param name="dataLinkRef">Guid refence of the object to get model data for</param>
-        /// <returns>JSON object containing the Data Link object</returns>
+        /// <param name="model">View model, provided by the view.</param>
+        /// <param name="dataLinkRef">Guid refence of the object to get model data for.</param>
+        /// <returns>JSON object containing the Data Link object.</returns>
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         [ValidateAjaxAntiForgeryToken]
         public JsonResult GetModelDataLink(PlatformDetailsViewModel model, string dataLinkRef)
@@ -397,9 +395,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Return JSON object of a Data Link object. Used to Read only view - Needs to be refactored but has been left due to lack of time.
         /// </summary>
-        /// <param name="platformId">Platform to link Data Link object to</param>
-        /// <param name="dataLinkId">Data Link object to find</param>
-        /// <returns>JSON object containing the Data Link object</returns>
+        /// <param name="platformId">Platform to link Data Link object to.</param>
+        /// <param name="dataLinkId">Data Link object to find.</param>
+        /// <returns>JSON object containing the Data Link object.</returns>
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         [ValidateAjaxAntiForgeryToken]
         public JsonResult GetModelDataLinkReadOnly(int platformId, int dataLinkId)
@@ -420,10 +418,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether a Document owner is NATO
+        /// Return a boolean value as to whether a Document owner is NATO.
         /// </summary>
-        /// <param name="platform">Document Owner to determine whether is NATO</param>
-        /// <returns>boolean value as to whether a Document Owner is NATO</returns>
+        /// <param name="platform">Document Owner to determine whether is NATO.</param>
+        /// <returns>boolean value as to whether a Document Owner is NATO.</returns>
         public bool DocumentOwnerIsNtdlipNATO(DocumentOwner documentOwner)
         {
             var user = GetCurrentUser();
@@ -432,7 +430,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Converts list of platform domain models into view models for the index view
+        /// Converts list of platform domain models into view models for the index view.
         /// </summary>
         /// <param name="platforms"></param>
         /// <returns></returns>
@@ -823,7 +821,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                             Nation = platform.Owner.Name,
                             Service = platform.Service.Name,
                             Platform = platform.Name,
-                            Version = platform.Version,
+                            platform.Version,
                             RetirementYear =
                                 platform.RetirementDate != null
                                     ? platform.RetirementDate.Value.Year.ToString()
@@ -1073,7 +1071,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 var dataLinkServiceTo = new DateTime(model.DataLinkServiceTo.Value, 1, 1);
 
-                // TODO Research need for this embedded IF.  Currently required as otherwise search returns platforms because other Data Links they implement
+                // TODO Research need for this embedded IF. Currently required as otherwise search returns platforms because other Data Links they implement.
                 if (model.DataLinkId == null)
                 {
                     searchCriteriaBuilder.AddAnd(
@@ -1110,9 +1108,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Adds the data required for the select lists of the search bar to its view model
+        /// Adds the data required for the select lists of the search bar to its view model.
         /// </summary>
-        /// <param name="searchModel">Model to populate</param>
+        /// <param name="searchModel">Model to populate.</param>
         private void AddSelectListDataToSearchModel(SearchBarViewModel searchModel)
         {
             var nations = GetRepository<Nation>().Get();
@@ -1165,10 +1163,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Convert a domain data link to a view model
+        /// Convert a domain data link to a view model.
         /// </summary>
-        /// <param name="dataLink">Data link to convert to a view model</param>
-        /// <returns>View model data link</returns>
+        /// <param name="dataLink">Data link to convert to a view model.</param>
+        /// <returns>View model data link.</returns>
         private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
             var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
@@ -1205,9 +1203,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Converts the data link implementation to a domain model.
         /// </summary>
-        /// <param name="model">Data Link Implementation View Model to convert to a Domain model</param>
-        /// <parm name="platform">Platform that the implementation detail will be for</parm>
-        /// <returns>Domain model of the Data Link Implementation</returns>
+        /// <param name="model">Data Link Implementation View Model to convert to a Domain model.</param>
+        /// <parm name="platform">Platform that the implementation detail will be for.</parm>
+        /// <returns>Domain model of the Data Link Implementation.</returns>
         private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(
             DataLinkImplementationViewModel model,
             Platform platform)
@@ -1224,9 +1222,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Create a new platform details view model
+        /// Create a new platform details view model.
         /// </summary>
-        /// <returns>A new platform details view model, with corresponding select lists</returns>
+        /// <returns>A new platform details view model, with corresponding select lists.</returns>
         private PlatformDetailsViewModel NewPlatformDetailsViewModel()
         {
             var platformViewModel = new PlatformDetailsViewModel();
