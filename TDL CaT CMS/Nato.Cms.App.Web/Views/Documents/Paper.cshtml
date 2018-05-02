@@ -98,10 +98,23 @@
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 
-@if (Model.CollaborationSummary != null)
-{
-    Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
-}
+<div class="row">
+    <div class="col-lg-6">
+        @if (Model.CollaborationSummary != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
+        }
+        else
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_NoActiveCollaborationPanelPartial.cshtml");
+        }
+    </div>
+    <div class="col-lg-6">
+        @{
+            Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
+        }
+    </div>
+</div>
 
 
 @{ Html.RenderPartial("_RevisionPartial", Model); }
