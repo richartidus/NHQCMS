@@ -664,6 +664,7 @@
     <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NoActiveCollaborationPanelPartial.cshtml" />
+    <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

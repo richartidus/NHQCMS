@@ -70,8 +70,13 @@
         }
     </div>
     <div class="col-lg-6">
-        @{
+        @if (Model.CollaborationHistoryViewModel.Collaborations != null)
+        {
             Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
+        }
+        else
+        {
+            Html.RenderPartial("~/Views/Collaboration/_NoActiveCollaborationHistoryPanelPartial.cshtml");
         }
     </div>
 </div>
