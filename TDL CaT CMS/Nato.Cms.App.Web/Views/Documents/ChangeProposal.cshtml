@@ -1,11 +1,9 @@
 ﻿@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.ChangeProposalViewModel
-
 @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
 {
     @Html.AntiForgeryToken()
 }
-
 <!-- modal for adding a new movement -->
 <div id="newMovement" class="modal fade">
     <div class="modal-dialog">
@@ -14,15 +12,19 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
+
                 <h4 class="modal-title">New Movement</h4>
             </div>
+
             <div id="movementError" class="alert alert-warning" role="alert" hidden>
                 <button type="button" class="close" data-dismiss="alert" aria-label="Close"></button>
                 <strong>Error</strong> <span id="movementErrorMessage"></span>
             </div>
+
             <div class="modal-body" id="newMovementBody">
                 <!-- populated on page load from the partial view Movements/UpdateMovementHistory -->
             </div>
+
             <div class="modal-footer">
                 <button id="closeAddNewMovement" type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 <button id="addNewMovementRecord" type="button" class="btn btn-primary">Add</button>
@@ -36,6 +38,7 @@
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
     </div>
+
     <div class="panel-body">
         <div class="form-horizontal">
             <div class="form-group">
@@ -44,48 +47,56 @@
                     <p class="form-control-static">@Html.DisplayFor(m => m.DocumentNumber)</p>
                 </div>
             </div>
+
             <div class="form-group">
                 @Html.LabelFor(m => m.Title, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.Title)</p>
                 </div>
             </div>
+
             <div class="form-group">
                 @Html.LabelFor(m => m.ConfigurationItem, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.ConfigurationItem)</p>
                 </div>
             </div>
+
             <div class="form-group">
                 @Html.LabelFor(m => m.CoOrdinatedImplementationRequired, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@(Model.CoOrdinatedImplementationRequired ? "Yes" : "No")</p>
                 </div>
             </div>
+
             <div class="form-group">
                 @Html.LabelFor(m => m.NatoEffectiveDate, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@(Model.NatoEffectiveDate != null ? Model.NatoEffectiveDate.Value.ToString("yyyy-MM-dd") : "n/a")</p>
                 </div>
             </div>
+
             <div class="form-group">
                 @Html.LabelFor(m => m.NationalCode, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@(Model.NationalCode != null ? Model.NationalCode : "n/a")</p>
                 </div>
             </div>
+
             <div class="form-group">
                 @Html.LabelFor(m => m.SecurityClassification, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.SecurityClassification)</p>
                 </div>
             </div>
+
             <div class="form-group">
                 @Html.LabelFor(m => m.Releasability, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.Releasability)</p>
                 </div>
             </div>
+
             @if (Model.MultiDocumentGroup != null)
             {
                 <div class="form-group">
@@ -107,13 +118,13 @@
             @if (Model.CanEditMetaData)
             {
                 @Ajax.ModalLink(
-                    "Update Metadata",
-                    "Update Metadata",
-                    "UpdateDocumentDetailsModal",
-                    "DocumentUpdate",
-                    new { id = Model.Id },
-                    new { @class = "btn btn-default", id = "updateMetadata" },
-                    AjaxModalSize.Large)
+                              "Update Metadata",
+                              "Update Metadata",
+                              "UpdateDocumentDetailsModal",
+                              "DocumentUpdate",
+                              new { id = Model.Id },
+                              new { @class = "btn btn-default", id = "updateMetadata" },
+                              AjaxModalSize.Large)
             }
             @if (Model.Draft == null && Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
             {
@@ -139,6 +150,7 @@
             <div class="panel-heading">
                 <h3 class="panel-title">Comment Sheets</h3>
             </div>
+
             <div class="panel-body">
                 @if (Model.MultiDocumentGroup != null)
                 {
@@ -154,6 +166,7 @@
                             <th>Status</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @foreach (var comment in Model.Comments)
                         {
@@ -196,6 +209,7 @@
                             </tr>
                         }
                     </tbody>
+
                     <tfoot>
                         <tr>
                             <td colspan="5">
@@ -204,6 +218,7 @@
                         </tr>
                     </tfoot>
                 </table>
+
                 @if (Model.MultiDocumentGroup != null)
                 {
                     @:<b>Comment Sheets For Entire Multi Document Group</b>
@@ -217,6 +232,7 @@
                                 <th>Status</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             @foreach (var comment in Model.MultiDocumentGroup.Comments)
                             {
@@ -245,6 +261,7 @@
                                             }
                                         }
                                     </td>
+
                                     <td>
                                         @if (comment.LatestUnpublishedRevision != null)
                                         {
@@ -256,9 +273,11 @@
                                             @Html.DisplayFor(m => comment.LatestPublishedRevison.Status)
                                         }
                                     </td>
+
                                 </tr>
                             }
                         </tbody>
+
                         <tfoot>
                             <tr>
                                 <td colspan="5">
@@ -270,6 +289,7 @@
                 }
             </div>
         </div>
+
     }
 
     if (Model.Revisions != null && Model.Revisions.Any())
@@ -288,6 +308,7 @@
                             <th></th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @foreach (var movement in Model.Movements)
                         {
@@ -306,6 +327,7 @@
                             </tr>
                         }
                     </tbody>
+
                     <tfoot>
                         @if (Model.IsGroupManager)
                         {
@@ -319,13 +341,15 @@
                 </table>
             </div>
         </div>
+
     }
 }
 
+@if (Model.CollaborationSummary != null)
+{
 <div class="row">
     <div class="col-lg-6">
-        @if (Model.CollaborationSummary != null)
-        {
+        @{
             Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
         }
     </div>
@@ -335,6 +359,11 @@
         }
     </div>
 </div>
+}
+else
+{
+    Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
+}
 
 @if (Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
 {
@@ -345,8 +374,10 @@
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                     <h4 class="modal-title">Convert To Multi Document</h4>
                 </div>
+
                 <div class="modal-body">
                 </div>
+
                 <div class="modal-footer hide">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                     <button type="button" class="btn btn-primary" id="converterSubmit">Convert To Multi Document</button>
@@ -354,8 +385,8 @@
             </div><!-- /.modal-content -->
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
-}
 
+}
 @if (!Model.IsCollaborator)
 {
     <script>
@@ -394,7 +425,6 @@
         };
     </script>
 }
-
 @if (Model.CanConvertToMultiDocument)
 {
     <script>
@@ -411,7 +441,6 @@
         });
     </script>
 }
-
 @Scripts.Render("~/bundles/downloadpromptjs")
 @Styles.Render("~/Content/dateTimePicker")
 @Scripts.Render("~/bundles/dateTimePicker")
