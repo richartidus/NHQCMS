@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
-        [ValidateAjaxAntiForgeryToken]
+        [ValidateAntiForgeryToken]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
             try
