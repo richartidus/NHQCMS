@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Models.NTDLIP;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -40,7 +41,8 @@ namespace Nato.Cms.App.Web.Tests
 
             _controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                _mockUnitOfWork.Object);
+                _mockUnitOfWork.Object,
+                MockObject.Get<IPlatformService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref _controller);
         }
@@ -146,7 +148,8 @@ namespace Nato.Cms.App.Web.Tests
 
             var platformController = new PlatformController(
                 mockLogger.Object,
-                _mockUnitOfWork.Object);
+                _mockUnitOfWork.Object,
+                MockObject.Get<IPlatformService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref platformController);
 

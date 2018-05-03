@@ -5,6 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -19,7 +20,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var facade = MockPermissionObjectsHelper.GetMockUnitOfWork();
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object);
+                facade.Object,
+                MockObject.Get<IPlatformService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -37,7 +39,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                unitOfWorkMock.Object);
+                unitOfWorkMock.Object,
+                MockObject.Get<IPlatformService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -81,7 +84,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object);
+                facade.Object,
+                MockObject.Get<IPlatformService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -118,7 +122,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object);
+                facade.Object,
+                MockObject.Get<IPlatformService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
