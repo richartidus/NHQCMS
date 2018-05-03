@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the selected Id for <see cref="AvailableServices"/>.
         /// </summary>
-        public int ServiceId { get; set; }
+        public int? ServiceId { get; set; }
 
         /// <summary>
         /// Gets or sets the available services for the <see cref="Platform"/>.
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the selected id for <see cref="AvailableRoles"/>.
         /// </summary>
-        public int RoleId { get; set; }
+        public int? RoleId { get; set; }
 
         /// <summary>
         /// Gets or sets the available role of the <see cref="Platform"/>.
@@ -57,11 +57,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the retirement year of the <see cref="Platform"/>.
         /// </summary>
-        public int RetirementYear { get; set; }
+        public int? RetirementYear { get; set; }
 
         /// <summary>
         /// Gets or sets the release date of the <see cref="Platform"/>.
         /// </summary>
-        public int ReleaseDate { get; set; }
+        public int? ReleaseDate { get; set; }
     }
 }
