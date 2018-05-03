@@ -50,6 +50,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// Gets the modal contents for updating a <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="Platform"/> to update.</param>
+        /// <returns>The modal contents.</returns>
+        public PartialViewResult UpdatePlatformModal(int id)
+        {
+            return PartialView("../../NTDLIP/Views/Shared/_UpdatePlatformModal", new UpdatePlatformModalViewModel());
+        }
+
+        /// <summary>
         /// Post the details of the platform.
         /// </summary>
         /// <param name="model">Platform model.</param>

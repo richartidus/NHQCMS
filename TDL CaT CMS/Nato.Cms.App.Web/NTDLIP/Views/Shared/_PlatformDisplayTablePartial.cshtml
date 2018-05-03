@@ -52,11 +52,11 @@
                 <td>
                     @Ajax.ModalLink(
                          "Details",
-                         $"{platform.Platform} Details",
-                         "Viewdetails",
+                         $"Update {platform.Platform}",
+                         "UpdatePlatformModal", 
                          "Platform",
-                         new { platformId = platform.PlatformId },
-                         new { @class = "btn btn-primary" },
+                         new { id = platform.PlatformId },
+                         new { @class = "btn btn-default" },
                          AjaxModalSize.Large)
                 </td>
             </tr>
