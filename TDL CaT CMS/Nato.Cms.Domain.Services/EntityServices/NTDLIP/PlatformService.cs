@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
-namespace Nato.Cms.Domain.Services.EntityServices
+namespace Nato.Cms.Domain.Services.EntityServices.NTDLIP
 {
     /// <summary>
     /// Service for interacting with <see cref="Platform"/> entities.
