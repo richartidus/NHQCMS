@@ -9,12 +9,14 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.NTDLIP.Models;
+using Nato.Cms.App.Web.NTDLIP.Models.Builders;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
@@ -26,11 +28,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
     public class PlatformController : CmsController
     {
+        /// <summary>
+        /// Service for working with <see cref="Platform"/> entities.
+        /// </summary>
+        private readonly IPlatformService _platformService;
+
         public PlatformController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IPlatformService platformService)
             : base(logger, unitOfWork)
         {
+            _platformService = platformService ?? throw new ArgumentNullException(nameof(platformService));
         }
 
         /// <summary>
@@ -56,7 +65,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>The modal contents.</returns>
         public PartialViewResult UpdatePlatformModal(int id)
         {
-            return PartialView("../../NTDLIP/Views/Shared/_UpdatePlatformModal", new UpdatePlatformModalViewModel());
+            var viewModel = new UpdatePlatformModalViewModelBuilder()
+                .SetPlatform(_platformService.Get(id))
+                .Build();
+
+            return PartialView("../../NTDLIP/Views/Shared/_UpdatePlatformModal", viewModel);
         }
 
         /// <summary>

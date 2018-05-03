@@ -609,6 +609,7 @@
     <Compile Include="Ninject\SimpleDependencyResolvers.cs" />
     <Compile Include="Ninject\SharePointDependencyResolvers.cs" />
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
+    <Compile Include="NTDLIP\Models\Builders\UpdatePlatformModalViewModelBuilder.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Compile Include="NTDLIP\Models\UpdatePlatformModalViewModel.cs" />
