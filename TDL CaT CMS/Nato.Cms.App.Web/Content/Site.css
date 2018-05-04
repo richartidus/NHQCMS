@@ -438,6 +438,10 @@ input[type="checkbox"].input-validation-error {
     resize: none;
 }
 
+.resize-vertical {
+    resize: vertical;
+}
+
 div.checkbox label {
     margin-right: 1em;
 }
