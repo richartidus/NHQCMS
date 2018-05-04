@@ -1,0 +1,11 @@
+﻿using Nato.Cms.Domain.Models.NTDLIP;
+
+namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
+{
+    /// <summary>
+    /// Interface for services that interact with <see cref="Service"/> entities.
+    /// </summary>
+    public interface IServiceService : IBaseDbEntityService<Service>
+    {
+    }
+}

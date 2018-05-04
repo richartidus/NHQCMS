@@ -42,7 +42,9 @@ namespace Nato.Cms.App.Web.Tests
             _controller = new PlatformController(
                 MockObject.Get<ILogger>(),
                 _mockUnitOfWork.Object,
-                MockObject.Get<IPlatformService>());
+                MockObject.Get<IPlatformService>(),
+                MockObject.Get<IServiceService>(),
+                MockObject.Get<IPlatformRoleService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref _controller);
         }
@@ -149,7 +151,9 @@ namespace Nato.Cms.App.Web.Tests
             var platformController = new PlatformController(
                 mockLogger.Object,
                 _mockUnitOfWork.Object,
-                MockObject.Get<IPlatformService>());
+                MockObject.Get<IPlatformService>(),
+                MockObject.Get<IServiceService>(),
+                MockObject.Get<IPlatformRoleService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref platformController);
 

@@ -39,6 +39,8 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
             Bind<IAdditionalAccountRoleService>().To<AdditionalAccountRoleService>();
             Bind<IPlatformService>().To<PlatformService>();
+            Bind<IPlatformRoleService>().To<PlatformRoleService>();
+            Bind<IServiceService>().To<ServiceService>();
         }
     }
 }

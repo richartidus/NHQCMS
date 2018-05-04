@@ -33,13 +33,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         private readonly IPlatformService _platformService;
 
+        /// <summary>
+        /// Service for working with <see cref="Service"/> entities.
+        /// </summary>
+        private readonly IServiceService _serviceService;
+
+        /// <summary>
+        /// Service for working with <see cref="PlatformRole"/> entities.
+        /// </summary>
+        private readonly IPlatformRoleService _platformRoleService;
+
         public PlatformController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IPlatformService platformService)
+            IPlatformService platformService,
+            IServiceService serviceService,
+            IPlatformRoleService platformRoleService)
             : base(logger, unitOfWork)
         {
             _platformService = platformService ?? throw new ArgumentNullException(nameof(platformService));
+            _serviceService = serviceService ?? throw new ArgumentNullException(nameof(serviceService));
+            _platformRoleService = platformRoleService ?? throw new ArgumentNullException(nameof(platformRoleService));
         }
 
         /// <summary>
