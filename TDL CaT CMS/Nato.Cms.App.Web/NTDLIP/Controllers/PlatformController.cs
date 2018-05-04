@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>The modal contents.</returns>
         public PartialViewResult UpdatePlatformModal(int id)
         {
-            var viewModel = new UpdatePlatformModalViewModelBuilder()
+            var viewModel = new UpdatePlatformModalViewModelBuilder(_serviceService, _platformRoleService)
                 .SetPlatform(_platformService.Get(id))
                 .Build();
 
