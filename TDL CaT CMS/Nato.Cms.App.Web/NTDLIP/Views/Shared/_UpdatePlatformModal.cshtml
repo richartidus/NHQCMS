@@ -14,64 +14,81 @@
 }
 @using (Ajax.BeginForm("updatePlatformModal", null, ajaxOptions, new { id = formId }))
 {
-    <div class="modal-body">
-        @Html.AntiForgeryToken()
-        @Html.HiddenFor(model => model.Id)
-        @Html.ValidationSummary(true, "Unable to update platform.", new { @class = "alert alert-danger" }, "strong")
-        <div class="form-group">
-            @Html.LabelFor(model => model.Nation)
-            @Html.DisplayFor(model => model.Nation)
+<div class="modal-body">
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+    @Html.ValidationSummary(true, "Unable to update platform.", new { @class = "alert alert-danger" }, "strong")
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name)
+                @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Name)
+            </div>
         </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Name)
-            @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.Name)
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.ServiceId)
-            @Html.DropDownListFor(model => model.ServiceId, Model.AvailableServices, string.Empty, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ServiceId)
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Version)
-            @Html.TextBoxFor(model => model.Version, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.Version)
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.RoleId)
-            @Html.DropDownListFor(model => model.RoleId, Model.AvailableRoles, string.Empty, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.RoleId)
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Comment)
-            @Html.TextAreaFor(model => model.Comment, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.Comment)
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.RetirementYear)
-            @Html.TextBoxFor(model => model.RetirementYear, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.RetirementYear)
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.ReleaseDate)
-            @Html.TextBoxFor(model => model.ReleaseDate, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ReleaseDate)
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nation)
+                <p class="form-control-static">@Html.DisplayFor(model => model.Nation, new { @class = "form-control" })</p>
+            </div>
         </div>
     </div>
-
-    <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal">Delete</button>
-        <button type="submit" class="btn btn-primary">Update</button>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ServiceId)
+                @Html.DropDownListFor(model => model.ServiceId, Model.AvailableServices, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ServiceId)
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.RoleId)
+                @Html.DropDownListFor(model => model.RoleId, Model.AvailableRoles, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.RoleId)
+            </div>
+        </div>
     </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Version)
+                @Html.TextBoxFor(model => model.Version, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Version)
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ReleaseDate)
+                @Html.TextBoxFor(model => model.ReleaseDate, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ReleaseDate)
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(model => model.RetirementYear)
+                @Html.TextBoxFor(model => model.RetirementYear, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.RetirementYear)
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Comment)
+                @Html.TextAreaFor(model => model.Comment, new { @class = "form-control resize-vertical", @rows = "4" })
+                @Html.ValidationMessageFor(model => model.Comment)
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-danger" data-dismiss="modal">Delete</button>
+    <button type="submit" class="btn btn-primary">Update</button>
+</div>
+}
 
-    @Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/jqueryval")
 
     <script type="text/javascript">
         $(document).ready(function () {
@@ -100,4 +117,3 @@
             $('#ajaxModal').modal('hide');
         }
     </script>
-}
