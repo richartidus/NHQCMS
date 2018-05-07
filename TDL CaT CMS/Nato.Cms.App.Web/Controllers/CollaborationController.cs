@@ -75,7 +75,9 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
         public ActionResult AcknowledgeExpirationCollaborationModal(int id)
         {
-            return PartialView("ExpirationResponse/_AcknowledgeExpirationModalBody");
+            var documentCollaboration = _collaborationService.Get(id);
+            var viewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
+            return PartialView("ExpirationResponse/_AcknowledgeExpirationModalBody", viewModel);
         }
 
         /// <summary>
