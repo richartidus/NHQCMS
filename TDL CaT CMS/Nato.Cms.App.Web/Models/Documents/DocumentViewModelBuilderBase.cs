@@ -567,7 +567,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Retrives the Collaborations for the <see cref="CollaborationHistoryModalViewModel"/>.
+        /// Retrieves the Collaborations for the <see cref="CollaborationHistoryModalViewModel"/>.
         /// </summary>
         /// <returns>A view model for <see cref="CollaborationHistoryModalViewModel"/>.</returns>
         private CollaborationHistoryModalViewModel GetCollaborationHistoryModalViewModel()
