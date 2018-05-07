@@ -76,6 +76,11 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
         /// <summary>
         /// Indicates that the Add Collaborators button should be shown.
         /// </summary>
-        AddCollaborators = 4096
+        AddCollaborators = 4096,
+
+        /// <summary>
+        /// Indicates that the Acknowledge/Extend buttons should be shown.
+        /// </summary>
+        AcknowledgeExtendCollaboration = 8192
     }
 }

@@ -279,9 +279,16 @@ namespace Nato.Cms.App.Web.Models.Documents
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
             {
                 var collaboration = draftRevision.ActiveCollaboration;
-                if (_collaborationService.IsOriginator(collaboration, User))
+                bool isOriginator = _collaborationService.IsOriginator(collaboration, User);
+
+                if (isOriginator)
                 {
                     buttonsToShow |= DocumentDraftButtons.AddCollaborators;
+                }
+
+                if (isOriginator && collaboration.AwaitingOriginatorAcknowledgement)
+                {
+                    buttonsToShow |= DocumentDraftButtons.AcknowledgeExtendCollaboration;
                 }
             }
 
