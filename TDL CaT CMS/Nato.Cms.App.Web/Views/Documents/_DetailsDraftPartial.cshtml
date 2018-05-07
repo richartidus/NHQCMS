@@ -187,6 +187,15 @@
                      "Collaboration",
                      new { id = Model.RevisionId },
                      new { @class = "btn btn-default" })
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.AcknowledgeExtendCollaboration))
+        {
+            @Ajax.ModalLink(
+                "Respond to Expiration",
+                $"Respond to Expiration of Collaboration",
+                "RespondToExpirationCollaborationModal",
+                "Collaboration",
+                new { id = Model.CollaborationId },
+                new { @class = "btn btn-warning" })
         }
 
     </div>
