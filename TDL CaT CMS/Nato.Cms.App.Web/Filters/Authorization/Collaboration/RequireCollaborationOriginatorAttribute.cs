@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Logging;
 using Ninject;
 
-namespace Nato.Cms.App.Web.Filters.Authorization
+namespace Nato.Cms.App.Web.Filters.Authorization.Collaboration
 {
     /// <summary>
     /// Authorization attribute that requires a <see cref="User"/> is the originator of a specific <see cref="DocumentCollaboration"/>.

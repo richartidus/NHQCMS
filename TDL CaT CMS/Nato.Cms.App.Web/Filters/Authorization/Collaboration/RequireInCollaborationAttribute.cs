@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Logging;
 using Ninject;
 
-namespace Nato.Cms.App.Web.Filters.Authorization
+namespace Nato.Cms.App.Web.Filters.Authorization.Collaboration
 {
     /// <summary>
     /// Authorization attribute that requires a user to be in a specific <see cref="DocumentCollaboration"/>.
