@@ -4,11 +4,13 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.Authorization.Collaboration;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
@@ -64,6 +66,32 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Return the modal body for acknowledging a <see cref="DocumentCollaboration"/>'s pending expiration.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/>.</param>
+        /// <returns>A modal body for acknowledging a <see cref="DocumentCollaboration"/>'s pending expiration.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public ActionResult AcknowledgeExpirationCollaborationModal(int id)
+        {
+            return PartialView("ExpirationResponse/_AcknowledgeExpirationModalBody");
+        }
+
+        /// <summary>
+        /// Return the modal body for extending a <see cref="DocumentCollaboration"/>'s expiration date.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/>'s expiration date.</param>
+        /// <returns>A modal body for acknowledging a <see cref="DocumentCollaboration"/>'s expiration date.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public ActionResult ExtendCollaborationModal(int id)
+        {
+            return PartialView("ExpirationResponse/_ExtendCollaborationModalBody");
+        }
+
+        /// <summary>
         /// Returns view for adding new <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
         /// </summary>
         /// <param name="id">The id of the <see cref="DocumentCollaboration"/>.</param>
@@ -109,6 +137,21 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
+        }
+
+        /// <summary>
+        /// Returns a modal body for responding to a pending expiration of a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="DocumentCollaboration"/> to respond to.</param>
+        /// <returns>A modal body for responding to a <see cref="DocumentCollaboration"/>'s pending expiration.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public ActionResult RespondToExpirationCollaborationModal(int id)
+        {
+            var collaboration = _collaborationService.Get(id);
+
+            return PartialView("ExpirationResponse/_RespondToPendingExpirationModalBody", id);
         }
 
         /// <summary>
