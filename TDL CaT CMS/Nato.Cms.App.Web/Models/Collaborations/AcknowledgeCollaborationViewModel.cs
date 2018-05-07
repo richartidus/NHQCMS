@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// <summary>
         /// Gets or sets the expiry date of the <see cref="DocumentCollaboration"/> being acknowledged.
         /// </summary>
-        [Required]
+        [Display(Name = "Expiry Date")]
         public DateTime ExpiryDate { get; set; }
 
         /// <summary>
