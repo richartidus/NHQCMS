@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using Nato.Cms.Common;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -342,8 +343,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     // Extend the collaboration.
-                    collaboration.TargetEndDate = collaboration.TargetEndDate
-                        .AddDays(NumberOfCollaborationExtensionDays);
+                    collaboration.TargetEndDate = DateTime.UtcNow
+                        .AddDays(NumberOfCollaborationExtensionDays)
+                        .ToEndOfDay();
 
                     // Add history of collaboration being extended.
                     collaboration.CollaborationMessages.Add(new CollaborationMessage
