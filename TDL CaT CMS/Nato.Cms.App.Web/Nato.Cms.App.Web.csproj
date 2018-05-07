@@ -334,6 +334,7 @@
     <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
+    <Compile Include="Models\Collaborations\AcknowledgeCollaborationViewModel.cs" />
     <Compile Include="Models\Collaborations\AddCollaboratorsViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />
