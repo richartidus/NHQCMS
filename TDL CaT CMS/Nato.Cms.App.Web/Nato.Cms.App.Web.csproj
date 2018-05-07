@@ -662,6 +662,9 @@
     <Content Include="Views\Notification\_DeleteNotificationsConfirmationModal.cshtml" />
     <Content Include="Views\Collaboration\_AddCollaboratorsModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_RespondToPendingExpirationModalBody.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_AcknowledgeExpirationModalBody.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_ExtendCollaborationModalBody.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

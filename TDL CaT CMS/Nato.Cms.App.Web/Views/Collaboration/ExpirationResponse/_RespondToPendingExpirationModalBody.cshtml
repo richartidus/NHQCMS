@@ -1,0 +1,24 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model int
+<div class="modal-body">
+        Acknowledge or Extend Collaboration, mate!
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+            "Acknowledge",
+            "Acknowledge Expiration of Collaboration",
+            "AcknowledgeExpirationCollaborationModal",
+            "Collaboration",
+            new { id = Model },
+            new { @class = "btn btn-danger" })
+
+    @Ajax.ModalLink(
+          "Extend",
+          "Extend Expiration of Collaboration",
+          "ExtendCollaborationModal",
+          "Collaboration",
+          new { id = Model },
+          new { @class = "btn btn-primary" })
+
+    <button class="btn btn-default" data-dismiss="modal">Cancel</button>
+</div>
