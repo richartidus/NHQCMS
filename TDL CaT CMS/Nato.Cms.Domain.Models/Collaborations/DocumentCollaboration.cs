@@ -11,6 +11,11 @@ namespace Nato.Cms.Domain.Models.Collaborations
     public class DocumentCollaboration : DataStoreEntityBase
     {
         /// <summary>
+        /// The expiry period for a collaboration, in days.
+        /// </summary>
+        private const int ExpiryPeriodDays = 1;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaboration"/> class.
         /// </summary>
         /// <param name="endDate">End date of the collaboration.</param>
@@ -135,7 +140,7 @@ namespace Nato.Cms.Domain.Models.Collaborations
         {
             get
             {
-                return IsExpired == false && TargetEndDate < DateTime.UtcNow.AddDays(1);
+                return IsExpired == false && TargetEndDate < DateTime.UtcNow.AddDays(ExpiryPeriodDays);
             }
         }
     }
