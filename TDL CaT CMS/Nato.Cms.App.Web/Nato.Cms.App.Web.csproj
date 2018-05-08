@@ -609,9 +609,8 @@
     <Compile Include="Ninject\SimpleDependencyResolvers.cs" />
     <Compile Include="Ninject\SharePointDependencyResolvers.cs" />
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
-    <Compile Include="NTDLIP\Models\Builders\UpdateDataLinkModalViewModelBuilder.cs" />
     <Compile Include="NTDLIP\Models\Builders\UpdatePlatformModalViewModelBuilder.cs" />
-    <Compile Include="NTDLIP\Models\DataLinkListViewModel.cs" />
+    <Compile Include="NTDLIP\Models\DataLinkListItemViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Compile Include="NTDLIP\Models\UpdatePlatformModalViewModel.cs" />
@@ -621,6 +620,7 @@
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\_ViewDataLinksModal.cshtml" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
