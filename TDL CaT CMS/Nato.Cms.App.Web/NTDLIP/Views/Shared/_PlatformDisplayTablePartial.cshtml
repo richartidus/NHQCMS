@@ -64,7 +64,7 @@
                         @Ajax.ModalLink(
                              "Data Links",
                              $"Modify Data Links for {platform.Platform}",
-                             "editDataLinks",
+                             "EditDataLinksModal",
                              "Platform",
                              new { id = platform.PlatformId },
                              new { @class = "btn btn-default btn-block" },
@@ -84,11 +84,10 @@
                         @Ajax.ModalLink(
                              "Data Links",
                              $"Data Links for {platform.Platform}",
-                             "dataLinks",
+                             "ViewDataLinksModal",
                              "Platform",
                              new { id = platform.PlatformId },
-                             new { @class = "btn btn-default btn-block" },
-                             AjaxModalSize.Large)
+                             new { @class = "btn btn-default btn-block" })
                     }
                 </td>
             </tr>
