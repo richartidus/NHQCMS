@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models.NTDLIP;
 
@@ -12,21 +14,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the database Id of the <see cref="Platform"/> being edited.
         /// </summary>
+        [Required]
         public int Id { get; set; }
 
         /// <summary>
         /// Gets or sets the Nation responsible for the <see cref="Platform"/>.
         /// </summary>
+        [Required]
         public string Nation { get; set; }
 
         /// <summary>
         /// Gets or sets the name for the <see cref="Platform"/>.
         /// </summary>
+        [Required]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or sets the selected Id for <see cref="AvailableServices"/>.
         /// </summary>
+        [Required]
+        [DisplayName("Service")]
         public int? ServiceId { get; set; }
 
         /// <summary>
@@ -42,6 +49,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the selected id for <see cref="AvailableRoles"/>.
         /// </summary>
+        [DisplayName("Role")]
         public int? RoleId { get; set; }
 
         /// <summary>
@@ -52,16 +60,23 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the comment of the <see cref="Platform"/>.
         /// </summary>
+        [DisplayName("Comments")]
         public string Comment { get; set; }
 
         /// <summary>
         /// Gets or sets the retirement year of the <see cref="Platform"/>.
         /// </summary>
+        [Required]
+        [DisplayName("Retirement Year")]
+        [Range(1900, 9999, ErrorMessage = "Retirement Year must be between 1900 and 9999")]
         public int? RetirementYear { get; set; }
 
         /// <summary>
         /// Gets or sets the release date of the <see cref="Platform"/>.
         /// </summary>
+        [Required]
+        [DisplayName("Release Date")]
+        [Range(1900, 9999, ErrorMessage = "Source Release must be between 1900 and 9999")]
         public int? ReleaseDate { get; set; }
     }
 }
