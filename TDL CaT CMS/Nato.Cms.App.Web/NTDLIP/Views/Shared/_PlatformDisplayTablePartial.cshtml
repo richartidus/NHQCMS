@@ -50,14 +50,46 @@
                     @Html.DisplayFor(m => platform.RetirementYear)
                 </td>
                 <td>
-                    @Ajax.ModalLink(
-                         "Details",
-                         $"Update {platform.Platform}",
-                         "UpdatePlatformModal", 
-                         "Platform",
-                         new { id = platform.PlatformId },
-                         new { @class = "btn btn-default" },
-                         AjaxModalSize.Large)
+                    @if (platform.CanEdit == 2)
+                    {
+                        @Ajax.ModalLink(
+                             "Details",
+                             $"Modify: {platform.Platform}",
+                             "UpdatePlatformModal",
+                             "Platform",
+                             new { id = platform.PlatformId },
+                             new { @class = "btn btn-primary btn-block" },
+                             AjaxModalSize.Large)
+
+                        @Ajax.ModalLink(
+                             "Data Links",
+                             $"Modify Data Links for {platform.Platform}",
+                             "editDataLinks",
+                             "Platform",
+                             new { id = platform.PlatformId },
+                             new { @class = "btn btn-default btn-block" },
+                             AjaxModalSize.Large)
+                    }
+                    else if (platform.CanEdit == 1)
+                    {
+                        @Ajax.ModalLink(
+                             "Details",
+                             $"Details: {platform.Platform}",
+                             "platformDetailsView",
+                             "Platform",
+                             new { id = platform.PlatformId },
+                             new { @class = "btn btn-primary btn-block" },
+                             AjaxModalSize.Large)
+
+                        @Ajax.ModalLink(
+                             "Data Links",
+                             $"Data Links for {platform.Platform}",
+                             "dataLinks",
+                             "Platform",
+                             new { id = platform.PlatformId },
+                             new { @class = "btn btn-default btn-block" },
+                             AjaxModalSize.Large)
+                    }
                 </td>
             </tr>
         }
