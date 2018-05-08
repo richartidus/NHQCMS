@@ -42,5 +42,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// </summary>
         [DisplayName("Retirement Year")]
         public string RetirementYear { get; set; }
+
+        /// <summary>
+        /// Gets or sets the value indicating whether the user is able to modify a platform.
+        /// </summary>
+        public int CanEdit { get; set; }
     }
 }
