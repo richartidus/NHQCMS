@@ -611,8 +611,10 @@
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\Builders\UpdatePlatformModalViewModelBuilder.cs" />
     <Compile Include="NTDLIP\Models\DataLinkListItemViewModel.cs" />
+    <Compile Include="NTDLIP\Models\DataLinkListViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Compile Include="NTDLIP\Models\UpdateDataLinkListItemViewModel.cs" />
     <Compile Include="NTDLIP\Models\UpdatePlatformModalViewModel.cs" />
     <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
@@ -621,6 +623,7 @@
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
     <Content Include="NTDLIP\Views\Platform\_ViewDataLinksModal.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\_EditDataLinksModal.cshtml" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
@@ -937,7 +940,7 @@
     <Content Include="NTDLIP\Views\Platform\_EditDataLinks.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDetailsView.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
-    <Content Include="NTDLIP\Views\Shared\_PlatformEdit.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_PlatformEditModal.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_SearchBarPartial.cshtml" />
     <Content Include="Scripts\Helpers\ajaxModalHelpers.js" />
     <Content Include="Scripts\bootbox.min.js" />
