@@ -87,6 +87,56 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// Gets the modal contents for updating a <see cref="Platform"/>.
+        /// </summary>
+        /// <returns>The modal contents.</returns>
+        public PartialViewResult ViewDataLinksModal(int id)
+        {
+            var viewModel = _platformService.Get(id).DataLinks.Select(datalink => new DataLinkListItemViewModel
+            {
+                Id = datalink.Id,
+                Name = datalink.DataLink.Name,
+                StartYear = datalink.StartDate.Year,
+                EndYear = datalink.EndDate.Year,
+                Priority = datalink.DataLinkImplementationPriority.Name
+            });
+
+            return PartialView("../../NTDLIP/Views/Platform/_ViewDataLinksModal", viewModel);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating a <see cref="Platform"/>.
+        /// </summary>
+        /// <returns>The modal contents.</returns>
+        public PartialViewResult EditDataLinksModal(int id)
+        {
+            var viewModel = _platformService.Get(id).DataLinks.Select(datalink => new UpdateDataLinkListItemViewModel
+            {
+                Id = datalink.Id,
+                Name = datalink.DataLink.Name,
+                StartYear = datalink.StartDate.Year,
+                EndYear = datalink.EndDate.Year,
+                Priority = datalink.DataLinkImplementationPriority.Name
+            });
+
+            return PartialView("../../NTDLIP/Views/Platform/_EditDataLinksModal", viewModel);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating a <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="Platform"/> to update.</param>
+        /// <returns>The modal contents.</returns>
+        public PartialViewResult PlatformDetailsView(int id)
+        {
+            var viewModel = new UpdatePlatformModalViewModelBuilder(_serviceService, _platformRoleService)
+                .SetPlatform(_platformService.Get(id))
+                .Build();
+
+            return PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", viewModel);
+        }
+
+        /// <summary>
         /// Post the details of the platform.
         /// </summary>
         /// <param name="model">Platform model.</param>
@@ -120,7 +170,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var viewModel = AppendModelLists(model);
             TempData["Message"] = viewModel.Message;
 
-            return PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", viewModel);
+            return PartialView("../../NTDLIP/Views/Shared/_PlatformEditModal", viewModel);
         }
 
         /// <summary>
@@ -350,6 +400,38 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// This is a function to determine whether the user is able to modify the <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="platformId">The ID needed to determine whether the user is able to modify the <see cref="Platform"/>.</param>
+        /// <returns>An integer, 1 = read, 2 = write.</returns>
+        [HttpGet]
+        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
+        public int DetermineReadWriteStatus(int platformId)
+        {
+            int status = 0;
+            if (PlatformExists(platformId))
+            {
+                PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
+
+                if (UserIsOfPlatformNation(model.ID) &&
+                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipPlatformManagement))
+                {
+                    status = 2;
+                }
+                else
+                {
+                    status = 1;
+                }
+            }
+            else
+            {
+                status = 0;
+            }
+
+            return status;
+        }
+
+        /// <summary>
         /// Returns the view for platform details.
         /// </summary>
         /// <param name="platformId">Platform ID to retrieve platform.</param>
@@ -367,7 +449,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 if (UserIsOfPlatformNation(model.ID) &&
                     CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipPlatformManagement))
                 {
-                    result = PartialView("../../NTDLIP/Views/Shared/_PlatformEdit", model);
+                    result = PartialView("../../NTDLIP/Views/Shared/_UpdatePlatformModal", model);
                 }
                 else
                 {
@@ -485,7 +567,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                         Version = p.Version ?? string.Empty,
                         Role = p.Role != null ? p.Role.Name : string.Empty,
                         RetirementYear =
-                            p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : string.Empty
+                            p.RetirementDate.HasValue ? p.RetirementDate.Value.ToString("yyyy") : string.Empty,
+                        CanEdit = DetermineReadWriteStatus(p.Id)
                     }).OrderBy(p => p.Nation).ToList();
         }
 
@@ -864,7 +947,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                                     ? platform.RetirementDate.Value.Year.ToString()
                                     : string.Empty,
                             SourceReleaseYear = platform.SourceReleaseDate.Year,
-                            Comment = platform.Comment,
+                            platform.Comment,
                             DataLink = dataLinkImplementationDetail.DataLink.Name,
                             Priority = dataLinkImplementationDetail.DataLinkImplementationPriority.Name,
                             StartYear = dataLinkImplementationDetail.StartDate.Year,
