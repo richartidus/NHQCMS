@@ -611,7 +611,6 @@
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\Builders\UpdatePlatformModalViewModelBuilder.cs" />
     <Compile Include="NTDLIP\Models\DataLinkListItemViewModel.cs" />
-    <Compile Include="NTDLIP\Models\DataLinkListViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
     <Compile Include="NTDLIP\Models\UpdateDataLinkListItemViewModel.cs" />
