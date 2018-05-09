@@ -1,6 +1,15 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.NTDLIP.Models;
+using Nato.Cms.App.Web.NTDLIP.Models.Builders;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
@@ -11,15 +20,97 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     public class DataLinkImplementationController : CmsController
     {
         /// <summary>
+        /// Service for working with <see cref="DataLink"/> entities.
+        /// </summary>
+        private readonly IDataLinkService _dataLinkService;
+
+        /// <summary>
+        /// Service for working with <see cref="DataLinkImplementationPriority"/> entities.
+        /// </summary>
+        private readonly IPriorityService _priorityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkImplementationController"/> class.
         /// </summary>
         /// <param name="logger">The logger for the <see cref="DataLinkImplementationController"/>.</param>
         /// <param name="unitOfWork">The unitOfWork for the <see cref="DataLinkImplementationController"/>.</param>
+        /// <param name="dataLinkService">The service for interacting with <see cref="DataLink"/> entitites.</param>
+        /// <param name="priorityService">The service for interacting with <see cref="DataLinkImplementationPriority"/> entities.</param>
         public DataLinkImplementationController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IDataLinkService dataLinkService,
+            IPriorityService priorityService)
             : base(logger, unitOfWork)
         {
+            _dataLinkService = dataLinkService
+                ?? throw new ArgumentNullException(nameof(dataLinkService));
+            _priorityService = priorityService
+                ?? throw new ArgumentNullException(nameof(priorityService));
+        }
+
+        /// <summary>
+        /// A method that builds and returns a partial view for modifyinh a <see cref="DataLink"/>.
+        /// </summary>
+        /// <param name="dataLinkId">The Id of the <see cref="DataLink"/> to modify.</param>
+        /// <returns>A partial view.</returns>
+        [HttpGet]
+        [TdlCatGroupSideBar]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        public PartialViewResult ModifyDataLinkModal(int dataLinkId)
+        {
+            // Todo: Create service for Data Link Implementation Detail.
+            var dataLinkImplementation = UnitOfWork.GetRepository<DataLinkImplementationDetail>().Get(dataLinkId);
+
+            var viewModel = new ModifyDataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
+                            .SetDataLinkImplementation(dataLinkImplementation)
+                            .Build();
+
+            return PartialView("../../NTDLIP/Views/DataLink/_ModifyDataLink", viewModel);
+        }
+
+        /// <summary>
+        /// A method that builds and returns a partial view for adding a <see cref="DataLink"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Platform"/> to add the <see cref="DataLink"/> to.</param>
+        /// <returns>A partial view.</returns>
+        [HttpGet]
+        [TdlCatGroupSideBar]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        public PartialViewResult AddDataLinkModal(int id, int dataLinkId)
+        {
+            var dataLinkImplementation = UnitOfWork.GetRepository<DataLinkImplementationDetail>().Get(dataLinkId);
+            var viewModel = new ModifyDataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
+                            .SetDataLinkImplementation(dataLinkImplementation)
+                            .BuildEmpty();
+
+            viewModel.PlatformId = id;
+
+            return PartialView("../../NTDLIP/Views/DataLink/_AddDataLink", viewModel);
+        }
+
+        /// <summary>
+        /// A method that posts the new <see cref="DataLink"/> to the database and returns the _EditDataLinksModal.cshtml.
+        /// </summary>
+        /// <param name="model">The model containing the data needed to post to the database.</param>
+        /// <returns>A partial view.</returns>
+        [HttpPost]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
+        [ValidateAntiForgeryToken]
+        public ActionResult SaveLink(UpdateDataLinkListItemViewModel model)
+        {
+            try
+            {
+                var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
+
+            }
+            catch(Exception e)
+            {
+
+            }
+
+            // TODO BITCH
+            return RedirectToAction;
         }
     }
 }
