@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
@@ -8,6 +9,7 @@ using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
@@ -17,6 +19,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// </summary>
     public class DataLinkController : CmsController
     {
+        /// <summary>
+        /// Service for working with <see cref="DataLink"/> entities.
+        /// </summary>
+        private readonly IDataLinkService _dataLinkService;
+
+        /// <summary>
+        /// Service for working with <see cref="DataLink"/> entities.
+        /// </summary>
+        private readonly IPlatformService _platformService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkController"/> class.
         /// </summary>
@@ -51,6 +63,32 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return View(
                 "../../NTDLIP/Views/DataLink/Manage",
                 dataViewModels);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dataLinkId"></param>
+        /// <returns></returns>
+        [HttpGet]
+        [TdlCatGroupSideBar]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        public PartialViewResult ModifyDataLinkModal(int dataLinkId)
+        {
+            // Todo: Pull this endpoint out in to a Data Link Implementation Controller.
+            // Todo: Create service for Data Link Implementation Detail.
+            var dataLinkImplementation = UnitOfWork.GetRepository<DataLinkImplementationDetail>().Get(dataLinkId);
+
+            var viewModel = new UpdateDataLinkListItemViewModel
+            {
+                Id = dataLinkImplementation.Id,
+                Name = dataLinkImplementation.DataLink.Name,
+                StartYear = dataLinkImplementation.StartDate.Year,
+                EndYear = dataLinkImplementation.EndDate.Year,
+                Priority = dataLinkImplementation.DataLinkImplementationPriority.Name
+            };
+
+            return PartialView("../../NTDLIP/Views/DataLink/_ModifyDataLink");
         }
 
         /// <summary>
