@@ -42,6 +42,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IPlatformRoleService>().To<PlatformRoleService>();
             Bind<IServiceService>().To<ServiceService>();
             Bind<IDataLinkService>().To<DataLinkService>();
+            Bind<IPriorityService>().To<PriorityService>();
         }
     }
 }
