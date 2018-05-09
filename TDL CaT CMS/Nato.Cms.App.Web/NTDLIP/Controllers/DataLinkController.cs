@@ -66,32 +66,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="dataLinkId"></param>
-        /// <returns></returns>
-        [HttpGet]
-        [TdlCatGroupSideBar]
-        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult ModifyDataLinkModal(int dataLinkId)
-        {
-            // Todo: Pull this endpoint out in to a Data Link Implementation Controller.
-            // Todo: Create service for Data Link Implementation Detail.
-            var dataLinkImplementation = UnitOfWork.GetRepository<DataLinkImplementationDetail>().Get(dataLinkId);
-
-            var viewModel = new UpdateDataLinkListItemViewModel
-            {
-                Id = dataLinkImplementation.Id,
-                Name = dataLinkImplementation.DataLink.Name,
-                StartYear = dataLinkImplementation.StartDate.Year,
-                EndYear = dataLinkImplementation.EndDate.Year,
-                Priority = dataLinkImplementation.DataLinkImplementationPriority.Name
-            };
-
-            return PartialView("../../NTDLIP/Views/DataLink/_ModifyDataLink");
-        }
-
-        /// <summary>
         /// Returns a view for the editing of a single data link.
         /// </summary>
         /// <param name="dataLinkId">Id of the data link to be edited.</param>
