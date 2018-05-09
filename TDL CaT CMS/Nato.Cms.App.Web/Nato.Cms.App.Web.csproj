@@ -611,6 +611,7 @@
     <Compile Include="Ninject\SharePointDependencyResolvers.cs" />
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Controllers\DataLinkImplementationController.cs" />
+    <Compile Include="NTDLIP\Models\Builders\ModifyDataLinkModalViewModelBuilder.cs" />
     <Compile Include="NTDLIP\Models\Builders\UpdatePlatformModalViewModelBuilder.cs" />
     <Compile Include="NTDLIP\Models\DataLinkListItemViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
@@ -626,6 +627,7 @@
     <Content Include="NTDLIP\Views\Platform\_ViewDataLinksModal.cshtml" />
     <Content Include="NTDLIP\Views\Platform\_EditDataLinksModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_ModifyDataLink.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\_AddDataLink.cshtml" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
