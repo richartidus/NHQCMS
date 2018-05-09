@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
@@ -10,9 +11,25 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
     public class UpdateDataLinkListItemViewModel
     {
         /// <summary>
-        /// Gets or sets the Id associated to the <see cref="DataLink"/>.
+        /// Gets or sets the Id of the <see cref="DataLink"/> in the context of <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         public int Id { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="Platform"/>.
+        /// </summary>
+        public int PlatformId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the <see cref="Platform"/>.
+        /// </summary>
+        public string PlatformName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="DataLink"/> itself.
+        /// </summary>
+        [DisplayName("Data Link")]
+        public int? DataLinkId { get; set; }
 
         /// <summary>
         /// Gets or sets the name of the <see cref="DataLink"/>.
@@ -39,5 +56,21 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// </summary>
         [Required]
         public string Priority { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of a <see cref="DataLinkImplementationPriority"/>.
+        /// </summary>
+        [DisplayName("Priority")]
+        public int PriorityId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="DataLink"/>s for the view model.
+        /// </summary>
+        public SelectList DataLinks { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> for the view model.
+        /// </summary>
+        public SelectList Priorities { get; set; }
     }
 }
