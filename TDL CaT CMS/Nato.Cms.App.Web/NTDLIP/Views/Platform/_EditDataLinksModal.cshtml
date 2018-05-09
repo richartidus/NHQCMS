@@ -1,4 +1,5 @@
-﻿@using Nato.Cms.App.Web.NTDLIP.Models
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.NTDLIP.Models
 @model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.UpdateDataLinkListItemViewModel>
 <div class="modal-body">
     <table class="table table-striped">
@@ -8,6 +9,7 @@
                 <th>Priority</th>
                 <th>Start Year</th>
                 <th>End Year</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -18,50 +20,30 @@
                     <td>@Datalink.Priority</td>
                     <td>@Datalink.StartYear</td>
                     <td>@Datalink.EndYear</td>
+                    <td>
+                        <div class="pull-right">
+                            @Ajax.ModalLink(
+                              "Modify",
+                              $"Modify Data Link {Datalink.Name}",
+                              "ModifyDataLinkModal",
+                              "DataLinkImplementation",
+                              new { dataLinkId = Datalink.Id },
+                              new { @class = "btn btn-primary btn-block" },
+                              AjaxModalSize.Small)
+                        </div>
+                    </td>
                 </tr>
             }
         </tbody>
     </table>
-    <div class="row">
-        <div class="col-md-3">
-            <div class="form-group">
-                @Html.LabelFor(m => m.AvailableDataLinkID, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.DropDownListFor(m => m.AvailableDataLinkID, Model.AvailableDataLinks, new { @id = "availableDataLinks", @class = "form-control" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.Priority, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, "<Select Priority>", new { @class = "form-control", @id = "Priority" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.StartYear, new { @class = "form-control", @id = "StartYear" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.EndYear, new { @class = "form-control", @id = "EndYear" })
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <button class="btn btn-success">Add link</button>
-        <button class="btn btn-warning">Edit link</button>
-        <button class="btn btn-danger">Delete link</button>
-    </div>
 </div>
 <div class="modal-footer">
-    <button type="submit" class="btn btn-primary">Save changes</button>
+    @Ajax.ModalLink(
+        "Add Data Link",
+        "Add Data Link",
+        "AddDataLinkModal",
+        "DataLinkImplementation",
+        new { id = Model.FirstOrDefault().PlatformId, dataLinkId = Model.FirstOrDefault().Id },
+        new { @class = "btn btn-primary" },
+        AjaxModalSize.Small)
 </div>
