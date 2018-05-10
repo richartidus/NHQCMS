@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Models.NTDLIP;
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
     /// <summary>
-    /// View model for the update platform modal.
+    /// View model for the update <see cref="Platform"/> modal.
     /// </summary>
     public class UpdatePlatformModalViewModel
     {
@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Version { get; set; }
 
         /// <summary>
-        /// Gets or sets the selected id for <see cref="AvailableRoles"/>.
+        /// Gets or sets the selected Id for <see cref="AvailableRoles"/>.
         /// </summary>
         [DisplayName("Role")]
         public int? RoleId { get; set; }

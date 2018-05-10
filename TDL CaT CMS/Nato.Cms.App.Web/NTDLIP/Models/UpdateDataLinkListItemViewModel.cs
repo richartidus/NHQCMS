@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int EndYear { get; set; }
 
         /// <summary>
-        /// Gets or sets the Priority of a <see cref="DataLink"/>.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> of a <see cref="DataLink"/>.
         /// </summary>
         [Required]
         public string Priority { get; set; }

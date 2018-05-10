@@ -2,11 +2,12 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
     /// <summary>
-    /// The view model for DataLink implementation.
+    /// The view model for <see cref="DataLink"/> implementation.
     /// </summary>
     public class DataLinkImplementationViewModel
     {
@@ -16,7 +17,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int Id { get; set; }
 
         /// <summary>
-        /// Gets or sets the Reference of the view model
+        /// Gets or sets the Reference of the view model.
         /// </summary>
         public Guid Reference { get; set; }
 
@@ -37,27 +38,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int EndDate { get; set; }
 
         /// <summary>
-        /// Gets or sets the PlatformID for the view model.
+        /// Gets or sets the <see cref="Platform"/>Id for the view model.
         /// </summary>
-        public int PlatformID { get; set; }
+        public int PlatformId { get; set; }
 
         /// <summary>
-        /// Gets or sets the PriorityID for the view mdoel.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/>Id for the view mdoel.
         /// </summary>
-        public int PriorityID { get; set; }
+        public int PriorityId { get; set; }
 
         /// <summary>
-        /// Gets or sets the DataLinkID for the view model.
+        /// Gets or sets the <see cref="DataLink"/>Id for the view model.
         /// </summary>
-        public int DataLinkID { get; set; }
+        public int DataLinkId { get; set; }
 
         /// <summary>
-        /// Gets or sets the Priority for the view model.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> for the view model.
         /// </summary>
         public string Priority { get; set; }
 
         /// <summary>
-        /// Gets or sets the Prioties for the view model.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/>s for the view model.
         /// </summary>
         public SelectList Priorities { get; set; }
     }

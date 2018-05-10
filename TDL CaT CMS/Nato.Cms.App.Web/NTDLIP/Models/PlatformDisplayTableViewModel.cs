@@ -1,14 +1,15 @@
 ﻿using System.ComponentModel;
+using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
     /// <summary>
-    /// Represents an instance of PlatformDisplayTableViewModel.
+    /// Represents an instance of <see cref="PlatformDisplayTableViewModel"/>.
     /// </summary>
     public class PlatformDisplayTableViewModel
     {
         /// <summary>
-        /// Gets or sets the PlatformID.
+        /// Gets or sets the <see cref="Platform"/>Id.
         /// </summary>
         public int PlatformId { get; set; }
 
@@ -23,7 +24,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// Gets or sets the Platform.
+        /// Gets or sets the <see cref="Platform"/>.
         /// </summary>
         public string Platform { get; set; }
 
@@ -33,7 +34,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Version { get; set; }
 
         /// <summary>
-        /// Gets or sets the Role.
+        /// Gets or sets the <see cref="PlatformRole"/>.
         /// </summary>
         public string Role { get; set; }
 
@@ -44,7 +45,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string RetirementYear { get; set; }
 
         /// <summary>
-        /// Gets or sets the value indicating whether the user is able to modify a platform.
+        /// Gets or sets the value indicating whether the user is able to modify a <see cref="Platform"/>.
         /// </summary>
         public int CanEdit { get; set; }
     }

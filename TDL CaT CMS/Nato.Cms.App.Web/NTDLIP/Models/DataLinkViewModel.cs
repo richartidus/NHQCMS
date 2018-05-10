@@ -11,17 +11,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
     public class DataLinkViewModel
     {
         /// <summary>
-        /// Gets or sets the PlatformId for the view model.
+        /// Gets or sets the <see cref="Platform"/>Id for the view model.
         /// </summary>
         public int PlatformId { get; set; }
 
         /// <summary>
-        /// Gets or sets the DataLinkID for the view model.
+        /// Gets or sets the <see cref="DataLink"/>Id for the view model.
         /// </summary>
-        public int DataLinkID { get; set; }
+        public int DataLinkId { get; set; }
 
         /// <summary>
-        /// Gets or sets the DataLinkName for the view model.
+        /// Gets or sets the <see cref="DataLink"/>Name for the view model.
         /// </summary>
         [DisplayName("Name")]
         [Required]
@@ -34,9 +34,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string CategoryName { get; set; }
 
         /// <summary>
-        /// Gets or sets the CategoryID for the view model.
+        /// Gets or sets the CategoryId for the view model.
         /// </summary>
-        public int CategoryID { get; set; }
+        public int CategoryId { get; set; }
 
         /// <summary>
         /// Gets or sets the Categories for the view model.
@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SelectList Categories { get; set; }
 
         /// <summary>
-        /// Gets or sets the ImplementationDetails of the view model.
+        /// Gets or sets the <see cref="DataLinkImplementationViewModel"/> of the view model.
         /// </summary>
         public DataLinkImplementationViewModel ImplementationDetail { get; set; }
     }

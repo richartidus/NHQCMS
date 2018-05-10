@@ -3,18 +3,19 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
     /// <summary>
-    /// A represenation of PlatformDetailsViewModel.
+    /// A representation of <see cref="PlatformDetailsViewModel"/>.
     /// </summary>
     public class PlatformDetailsViewModel
     {
         /// <summary>
-        /// Gets or sets the ID.
+        /// Gets or sets the Id.
         /// </summary>
-        public int ID { get; set; }
+        public int Id { get; set; }
 
         /// <summary>
         /// Gets or sets the Message.
@@ -28,9 +29,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or sets the NationID.
+        /// Gets or sets the NationId.
         /// </summary>
-        public int NationID { get; set; }
+        public int NationId { get; set; }
 
         /// <summary>
         /// Gets or sets the Nation.
@@ -38,11 +39,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Nation { get; set; }
 
         /// <summary>
-        /// Gets or sets the RoleID.
+        /// Gets or sets the RoleId.
         /// </summary>
         [DisplayName("Role Name")]
         [Required]
-        public int RoleID { get; set; }
+        public int RoleId { get; set; }
 
         /// <summary>
         /// Gets or sets the Rolename.
@@ -56,37 +57,37 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SelectList Roles { get; set; }
 
         /// <summary>
-        /// Gets or sets the list of available data links for the user to add to the platform.
+        /// Gets or sets the list of available <see cref="DataLink"/>s for the user to add to the <see cref="Platform"/>.
         /// </summary>
         [DisplayName("Data Link")]
         public SelectList AvailableDataLinks { get; set; }
 
         /// <summary>
-        /// Gets or sets the Id of the avaiable data link id.
+        /// Gets or sets the Id of the avaiable <see cref="DataLink"/> Id.
         /// </summary>
         [DisplayName("Data Link")]
         public int AvailableDataLinkID { get; set; }
 
         /// <summary>
-        /// Gets or sets the PriorityID of the a data link.
+        /// Gets or sets the PriorityId of the a <see cref="DataLink"/>.
         /// </summary>
         public int PriorityId { get; set; }
 
         /// <summary>
-        /// Gets or sets a select list of Priorities.
+        /// Gets or sets a <see cref="SelectList"/> of <see cref="DataLinkImplementationPriority"/>s.
         /// </summary>
         [DisplayName("Priority")]
         public SelectList Priorities { get; set; }
 
         /// <summary>
-        /// Gets or sets the StartYear for a data link implementation.
+        /// Gets or sets the StartYear for a <see cref="DataLink"/> implementation.
         /// </summary>
         [DisplayName("Start Year")]
         [Range(1900, 9999, ErrorMessage = "Start Year must be between 1900 and 9999")]
         public int StartYear { get; set; }
 
         /// <summary>
-        /// Gets or sets the EndYear for a data link implementation.
+        /// Gets or sets the EndYear for a <see cref="DataLink"/> implementation.
         /// </summary>
         [DisplayName("End Year")]
         [Range(1900, 9999, ErrorMessage = "End Year must be between 1900 and 9999")]
@@ -98,14 +99,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// Gets or sets the ServiceID.
+        /// Gets or sets the ServiceId.
         /// </summary>
         [Required]
         [DisplayName("Service")]
-        public int ServiceID { get; set; }
+        public int ServiceId { get; set; }
 
         /// <summary>
-        /// Gets or sets the Service.
+        /// Gets or sets the <see cref="Service"/>.
         /// </summary>
         public string Service { get; set; }
 
@@ -115,7 +116,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SelectList Services { get; set; }
 
         /// <summary>
-        /// Gets or sets the DataLinks.
+        /// Gets or sets the <see cref="DataLink"/>.
         /// </summary>
         [DisplayName("Data Links")]
         public List<DataLinkViewModel> DataLinks { get; set; }

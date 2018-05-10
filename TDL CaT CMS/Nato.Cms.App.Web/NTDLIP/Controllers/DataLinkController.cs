@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult Delete(DataLinkViewModel model)
         {
             var dataLinkRepo = GetRepository<DataLink>();
-            dataLinkRepo.Delete(model.DataLinkID);
+            dataLinkRepo.Delete(model.DataLinkId);
             return RedirectToAction("Manage");
         }
 
@@ -182,8 +182,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Domain data link model.</returns>
         private DataLink ConvertDataLinkViewToDomainModel(DataLinkViewModel model)
         {
-            var category = GetRepository<DataLinkCategory>().Get(model.CategoryID);
-            var domainModel = new DataLink(model.DataLinkName, category, model.DataLinkID);
+            var category = GetRepository<DataLinkCategory>().Get(model.CategoryId);
+            var domainModel = new DataLink(model.DataLinkName, category, model.DataLinkId);
             domainModel.CategoryId = category.Id;
             return domainModel;
         }
@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var viewModel = new DataLinkViewModel()
             {
-                DataLinkID = dataLink.Id,
+                DataLinkId = dataLink.Id,
                 DataLinkName = dataLink.Name
             };
 
@@ -205,7 +205,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 var categoryId = Convert.ToInt32(dataLink.CategoryId);
                 var category = GetRepository<DataLinkCategory>().Get(categoryId);
-                viewModel.CategoryID = category.Id;
+                viewModel.CategoryId = category.Id;
                 viewModel.CategoryName = category.Name;
             }
             else
