@@ -63,18 +63,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// A method that builds and returns a partial view for modifyinh a <see cref="DataLink"/>.
         /// </summary>
         /// <param name="dataLinkId">The Id of the <see cref="DataLink"/> to modify.</param>
+        /// <param name="platformId">The Id of the <see cref="Platform"/> to include in the model.</param>
         /// <returns>A partial view.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult ModifyDataLinkModal(int dataLinkId)
+        public PartialViewResult ModifyDataLinkModal(int dataLinkId, int platformId)
         {
-            // Todo: Create service for Data Link Implementation Detail.
-            var dataLinkImplementation = UnitOfWork.GetRepository<DataLinkImplementationDetail>().Get(dataLinkId);
+            var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkId);
 
-            var viewModel = new ModifyDataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
+            var viewModel = new DataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
                             .SetDataLinkImplementation(dataLinkImplementation)
                             .Build();
+
+            viewModel.PlatformId = platformId;
 
             return PartialView("../../NTDLIP/Views/DataLink/_ModifyDataLink", viewModel);
         }
