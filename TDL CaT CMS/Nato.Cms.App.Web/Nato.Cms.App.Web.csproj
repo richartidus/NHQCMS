@@ -625,8 +625,8 @@
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
-    <Content Include="NTDLIP\Views\Platform\_ViewDataLinksModal.cshtml" />
-    <Content Include="NTDLIP\Views\Platform\_EditDataLinksModal.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\_ViewDataLinksModal.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\_EditDataLinksModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_ModifyDataLink.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_AddDataLink.cshtml" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
