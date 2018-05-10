@@ -15,7 +15,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
     /// <summary>
-    /// Controller for the management  of data links.
+    /// Controller for the management  of <see cref="DataLink"/>.
     /// </summary>
     public class DataLinkController : CmsController
     {
@@ -42,9 +42,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns view for managing of data links.
+        /// Returns view for managing of <see cref="DataLink"/>s.
         /// </summary>
-        /// <returns>View for managing data links.</returns>
+        /// <returns>View for managing <see cref="DataLink"/>s.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
@@ -66,9 +66,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns a view for the editing of a single data link.
+        /// Returns a view for the editing of a single <see cref="DataLink"/>.
         /// </summary>
-        /// <param name="dataLinkId">Id of the data link to be edited.</param>
+        /// <param name="dataLinkId">Id of the <see cref="DataLink"/> to be edited.</param>
         /// <returns>A view model.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
@@ -83,10 +83,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// The Edit ActionResult.
+        /// The method for modifyng a <see cref="DataLink"/>.
         /// </summary>
         /// <param name="model">The model to pass through.</param>
-        /// <returns>A view.</returns>
+        /// <returns>the <see cref="Manage"/> view.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
@@ -106,10 +106,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return the DeleteConfirmation view for a data link.
+        /// Return the DeleteConfirmation view for a <see cref="DataLink"/>.
         /// </summary>
-        /// <param name="dataLinkId">Data link to display confirmation page for.</param>
-        /// <returns>Delete view for data link.</returns>
+        /// <param name="dataLinkId"><see cref="DataLink"/> to display confirmation page for.</param>
+        /// <returns>Delete view for <see cref="DataLink"/>.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
@@ -122,9 +122,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Deletes Data link and redirects the user to the 'Manage' view.
+        /// Deletes <see cref="DataLink"/> and redirects the user to the <see cref="Manage"/> view.
         /// </summary>
-        /// <param name="model">Model containing data required to delete data link.</param>
+        /// <param name="model">Model containing data required to delete <see cref="DataLink"/>.</param>
         /// <returns>Manage view.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
@@ -138,9 +138,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns view for the adding of a new data link.
+        /// Returns view for the adding of a new <see cref="DataLink"/>.
         /// </summary>
-        /// <returns>View for the adding of a new data link.</returns>
+        /// <returns>View for the adding of a new <see cref="DataLink"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [TdlCatGroupSideBar]
@@ -151,7 +151,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Save a new data link to the database.
+        /// Save a new <see cref="DataLink"/> to the database.
         /// </summary>
         /// <param name="model">Model to save to the database.</param>
         /// <returns>A view.</returns>
@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Convert a data link view model to a domain model.
+        /// Convert a <see cref="DataLink"/> view model to a domain model.
         /// </summary>
         /// <param name="model">View model to retrieve data from.</param>
         /// <returns>Domain data link model.</returns>
@@ -189,10 +189,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Converts a Data Link to a view model to be displayed within the view.
+        /// Converts a <see cref="DataLink"/> to a view model to be displayed within the view.
         /// </summary>
-        /// <param name="dataLink">Data link to convert to a view model.</param>
-        /// <returns>Data link view model.</returns>
+        /// <param name="dataLink"><see cref="DataLink"/> to convert to a view model.</param>
+        /// <returns><see cref="DataLink"/> view model.</returns>
         private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
             var viewModel = new DataLinkViewModel()
@@ -217,9 +217,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a new Data Link View Model.
+        /// Return a new <see cref="DataLink"/> View Model.
         /// </summary>
-        /// <returns>A new Data Link view Model.</returns>
+        /// <returns>A new <see cref="DataLink"/> view Model.</returns>
         private DataLinkViewModel NewDataLinkViewModel()
         {
             var model = new DataLinkViewModel();
@@ -228,7 +228,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a new select list of categories.
+        /// Return a new <see cref="SelectList"/> of categories.
         /// </summary>
         /// <returns>A list.</returns>
         private SelectList CreateCategoriesList()
