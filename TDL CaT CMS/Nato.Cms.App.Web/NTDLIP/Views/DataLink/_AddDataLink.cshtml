@@ -91,7 +91,14 @@
 
     function onSuccessFormAjax() {
         /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
-
-        $('#ajaxModal').modal('hide');
+         $.ajax({
+                beforeSend: function () { ajaxModalHelpers.onBegin($.ajaxSettings.xhr(), "Edit Data Links", ""); },
+                url: '@Url.Action("EditDataLinksModal", "Platform")',
+                data: { id : @Model.PlatformId }
+            }).error(function (data) {
+                ajaxModalHelpers.onFailure(data);
+            }).success(function (data) {
+                ajaxModalHelpers.replaceResponse(data);
+            });
     }
 </script>
