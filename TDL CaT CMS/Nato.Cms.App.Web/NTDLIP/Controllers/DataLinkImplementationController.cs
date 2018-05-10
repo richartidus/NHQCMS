@@ -109,21 +109,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>A partial view.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
-        [ValidateAntiForgeryToken]
+        [ValidateAjaxAntiForgeryToken]
         public ActionResult SaveLink(UpdateDataLinkListItemViewModel model)
         {
-            try
-            {
-                var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
+            var viewModel = _dataLinkDomainModelBuilder
+                .SetViewModel(model)
+                .GetDomainModelParameters()
+                .Build();
 
-            }
-            catch(Exception e)
-            {
+            _dataLinkImplementationService.Save(viewModel);
 
-            }
-
-            // TODO BITCH
-            return RedirectToAction;
+            return default(ActionResult);
         }
     }
 }
