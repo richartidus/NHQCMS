@@ -25,9 +25,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private readonly IDataLinkService _dataLinkService;
 
         /// <summary>
+        /// Service for working with <see cref="DataLinkImplementationDetail"/> entities.
+        /// </summary>
+        private readonly IDataLinkImplementationService _dataLinkImplementationService;
+
+        /// <summary>
         /// Service for working with <see cref="DataLinkImplementationPriority"/> entities.
         /// </summary>
         private readonly IPriorityService _priorityService;
+
+        /// <summary>
+        /// Builder for building <see cref="DataLinkImplementationDetail"/>s.
+        /// </summary>
+        private readonly DataLinkDomainModelBuilder _dataLinkDomainModelBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkImplementationController"/> class.
