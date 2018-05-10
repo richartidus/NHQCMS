@@ -5,9 +5,9 @@ using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 namespace Nato.Cms.Domain.Services.EntityServices.NTDLIP
 {
     /// <summary>
-    /// Service for interacting with <see cref="DataLink"/> entities.
+    /// Service for interacting with <see cref="DataLinkImplementationDetail"/> entities.
     /// </summary>
-    public class DataLinkImplementationService : BaseDbEntityService<DataLink>, IDataLinkImplementationService
+    public class DataLinkImplementationService : BaseDbEntityService<DataLinkImplementationDetail>, IDataLinkImplementationService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkImplementationService"/> class.
