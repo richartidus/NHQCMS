@@ -15,7 +15,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
     /// <summary>
-    /// Controller for the management of data link implementations.
+    /// Controller for the management of <see cref="DataLink"/> implementations.
     /// </summary>
     public class DataLinkImplementationController : CmsController
     {
@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that builds and returns a partial view for modifyinh a <see cref="DataLink"/>.
+        /// A method that builds and returns a partial view for modifying a <see cref="DataLink"/>.
         /// </summary>
         /// <param name="dataLinkId">The Id of the <see cref="DataLink"/> to modify.</param>
         /// <param name="platformId">The Id of the <see cref="Platform"/> to include in the model.</param>
