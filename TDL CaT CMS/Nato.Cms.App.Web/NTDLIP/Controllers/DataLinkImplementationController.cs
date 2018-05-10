@@ -85,6 +85,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// A method that builds and returns a partial view for adding a <see cref="DataLink"/>.
         /// </summary>
         /// <param name="id">The Id of the <see cref="Platform"/> to add the <see cref="DataLink"/> to.</param>
+        /// <param name="dataLinkId">The Id of the <see cref="DataLink"/> to add.</param>
         /// <returns>A partial view.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
@@ -92,7 +93,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public PartialViewResult AddDataLinkModal(int id, int dataLinkId)
         {
             var dataLinkImplementation = UnitOfWork.GetRepository<DataLinkImplementationDetail>().Get(dataLinkId);
-            var viewModel = new ModifyDataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
+            var viewModel = new DataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
                             .SetDataLinkImplementation(dataLinkImplementation)
                             .BuildEmpty();
 
