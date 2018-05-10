@@ -107,12 +107,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Gets the modal contents for updating a <see cref="Platform"/>.
         /// </summary>
+        /// <param name="id">The <see cref="Platform"/> Id.</param>
         /// <returns>The modal contents.</returns>
+        [HttpGet]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         public PartialViewResult EditDataLinksModal(int id)
         {
             var viewModel = _platformService.Get(id).DataLinks.Select(datalink => new UpdateDataLinkListItemViewModel
             {
                 Id = datalink.Id,
+                PlatformId = id,
                 Name = datalink.DataLink.Name,
                 StartYear = datalink.StartDate.Year,
                 EndYear = datalink.EndDate.Year,
@@ -346,57 +350,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
 
             return returnView;
-        }
-
-        /// <summary>
-        /// Save the details of a link within the view model.
-        /// </summary>
-        /// <param name="model">Model to save the details of.</param>
-        /// <param name="dataLinkRef">A guid of a data link.</param>
-        /// <returns>Partial view result containing new model data.</returns>
-        [HttpPost]
-        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
-        [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult SaveLink(PlatformDetailsViewModel model, string linkId)
-        {
-            try
-            {
-                var link =
-                    model.DataLinks.FirstOrDefault(m => m.ImplementationDetail.Reference.ToString() == linkId);
-                var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
-                if (link != null)
-                {
-                    RemoveMainViewEntryValidation();
-                    if (ModelState.IsValid)
-                    {
-                        model.DataLinks.Find(m => m == link).ImplementationDetail.StartDate = model.StartYear;
-                        model.DataLinks.Find(m => m == link).ImplementationDetail.EndDate = model.EndYear;
-                        model.DataLinks.Find(m => m == link).ImplementationDetail.PriorityID = model.PriorityId;
-                        model.DataLinks.Find(m => m == link).ImplementationDetail.Priority = priority.Name;
-                        model.Message = new ProcessViewModelMessage(
-                            MessageType.Success,
-                            "Saved Data Link Implementation. Please save the platform to confirm these changes.");
-                        ModelState.Clear();
-                    }
-                }
-                else
-                {
-                    model.Message = new ProcessViewModelMessage(
-                        MessageType.Error,
-                        "Error saving Data Link Implementation - Data Link Reference does not exist.");
-                }
-            }
-            catch (Exception ex)
-            {
-                var errorReference = Logger.LogUnhandledException(ex);
-                model.Message = new ProcessViewModelMessage(
-                    MessageType.Error,
-                    $"Error saving Data Link Implementation. Please contact your system administrator. Error Reference - {errorReference}");
-            }
-
-            var viewModel = AppendModelLists(model);
-            TempData["Message"] = viewModel.Message;
-            return PartialView("~/NTDLIP/Views/Platform/_EditDataLinks.cshtml", viewModel);
         }
 
         /// <summary>
