@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
     /// <summary>
     /// Builds a <see cref="UpdateDataLinkListItemViewModel"/>.
     /// </summary>
-    public class ModifyDataLinkModalViewModelBuilder
+    public class DataLinkModalViewModelBuilder
     {
         /// <summary>
         /// Service for interacting with <see cref="DataLink"/> entities.
@@ -27,11 +27,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         private DataLinkImplementationDetail _dataLinkImplementation;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ModifyDataLinkModalViewModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="DataLinkModalViewModelBuilder"/> class.
         /// </summary>
         /// <param name="datalinkService">Service for interacting with <see cref="DataLink"/> entities.</param>
         /// <param name="priorityService">Service for interacting with <see cref="DataLinkImplementationPriority"/> entitites.</param>
-        public ModifyDataLinkModalViewModelBuilder(IDataLinkService datalinkService, IPriorityService priorityService)
+        public DataLinkModalViewModelBuilder(IDataLinkService datalinkService, IPriorityService priorityService)
         {
             _dataLinkService = datalinkService
                 ?? throw new ArgumentNullException(nameof(datalinkService));
@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// </summary>
         /// <param name="model">Model to build with.</param>
         /// <returns>A model.</returns>
-        public ModifyDataLinkModalViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail model)
+        public DataLinkModalViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail model)
         {
             _dataLinkImplementation = model;
             return this;
