@@ -43,6 +43,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IServiceService>().To<ServiceService>();
             Bind<IDataLinkService>().To<DataLinkService>();
             Bind<IPriorityService>().To<PriorityService>();
+            Bind<IDataLinkImplementationService>().To<DataLinkImplementationService>();
         }
     }
 }
