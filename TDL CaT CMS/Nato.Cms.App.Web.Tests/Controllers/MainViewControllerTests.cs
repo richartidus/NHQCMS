@@ -2,10 +2,14 @@
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.Domain.Models.NTDLIP;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.NTDLIP;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -108,11 +112,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void SearchReturnsCorrectValuesFromTextSearchFilter()
         {
-            var facade = MockPermissionObjectsHelper.GetMockUnitOfWork();
-            facade.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
-            facade.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
-            facade.RegisterMockRepository(UnitOfWorkMocker.MockServiceSetup().Object);
-            facade.RegisterMockRepository(UnitOfWorkMocker.MockRoleSetup().Object);
+            var unitOfWork = MockPermissionObjectsHelper.GetMockUnitOfWork();
+            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
+            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
+            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockServiceSetup().Object);
+            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockRoleSetup().Object);
 
             var searchModel = new SearchBarViewModel()
             {
@@ -126,10 +130,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Submit = "Search"
             };
 
+            var platformService = new Mock<PlatformService>(unitOfWork.Object);
+            platformService.CallBase = true;
+            var mockPlatformService = platformService.As<IPlatformService>();
+
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object,
-                MockObject.Get<IPlatformService>(),
+                unitOfWork.Object,
+                mockPlatformService.Object,
                 MockObject.Get<IServiceService>(),
                 MockObject.Get<IPlatformRoleService>());
 
