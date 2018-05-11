@@ -16,59 +16,60 @@
 }
 @using (Ajax.BeginForm("SaveLink", "DataLinkImplementation", ajaxOptions, new { id = formId }))
 {
-    <div class="modal-body">
-        @Html.AntiForgeryToken()
-        @Html.HiddenFor(m => m.Id)
-        @Html.ValidationSummary(true, "Unable to add data link.", new { @class = "alert alert-danger" }, "strong")
-        <div class="row">
-            <div class="col-md-4">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.DataLinkId, new { @class = "control-label" })
-                </div>
-            </div>
-            <div class="col-md-8">
-                <div class="form-group">
-                    @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks, new { @class = "form-control", @id = "DataLinkDropDown" })
-                </div>
+<div class="modal-body">
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Id)
+    @Html.HiddenFor(m => m.PlatformId)
+    @Html.ValidationSummary(true, "Unable to add data link.", new { @class = "alert alert-danger" }, "strong")
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(m => m.DataLinkId, new { @class = "control-label" })
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-4">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.PriorityId, new { @class = "control-label" })
-                </div>
-            </div>
-            <div class="col-md-8">
-                <div class="form-group">
-                    @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, new { @class = "form-control", @id = "PriorityDropDown" })
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.StartYear, new { @class = "control-label" })
-                </div>
-            </div>
-            <div class="col-md-8">
-                <div class="form-group">
-                    @Html.TextBoxFor(m => m.StartYear, new { @class = "form-control" })
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.EndYear, new { @class = "control-label" })
-                </div>
-            </div>
-            <div class="col-md-8">
-                <div class="form-group">
-                    @Html.TextBoxFor(m => m.EndYear, new { @class = "form-control" })
-                </div>
+        <div class="col-md-8">
+            <div class="form-group">
+                @Html.DropDownListFor(m => m.DataLinkId, Model.DataLinks, new { @class = "form-control", @id = "DataLinkDropDown" })
             </div>
         </div>
     </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(m => m.PriorityId, new { @class = "control-label" })
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="form-group">
+                @Html.DropDownListFor(m => m.PriorityId, Model.Priorities, new { @class = "form-control", @id = "PriorityDropDown" })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(m => m.StartYear, new { @class = "control-label" })
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="form-group">
+                @Html.TextBoxFor(m => m.StartYear, new { @class = "form-control" })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(m => m.EndYear, new { @class = "control-label" })
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="form-group">
+                @Html.TextBoxFor(m => m.EndYear, new { @class = "form-control" })
+            </div>
+        </div>
+    </div>
+</div>
     <div class="modal-footer">
         <button type="submit" class="btn btn-primary">Add</button>
     </div>
@@ -77,7 +78,9 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
+
     function onBeginFormAjax() {
+        debugger;
         /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
         var submitButton = $('#@formId').find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
@@ -85,7 +88,6 @@
 
     function onFailureFormAjax(responseDetails) {
         /// <summary>Updates the modal with the response from the server on creation failure.</summary>
-
         $('#@formId').replaceWith(responseDetails.responseText);
     }
 
@@ -93,8 +95,8 @@
         /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
          $.ajax({
                 beforeSend: function () { ajaxModalHelpers.onBegin($.ajaxSettings.xhr(), "Edit Data Links", ""); },
-                url: '@Url.Action("EditDataLinksModal", "Platform")',
-                data: { id : @Model.PlatformId }
+                url: '@Url.Action("EditDataLinksModalWithResponse", "Platform")',
+                data: { id: @Model.PlatformId, response: true, responseMessage: "Data Link successfully added!" }
             }).error(function (data) {
                 ajaxModalHelpers.onFailure(data);
             }).success(function (data) {
