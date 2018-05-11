@@ -2,6 +2,13 @@
 @using Nato.Cms.App.Web.NTDLIP.Models
 @model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.UpdateDataLinkListItemViewModel>
 <div class="modal-body">
+    @if (Model.FirstOrDefault().Response == true)
+    {
+        <div class="alert alert-success alert-dismissible" role="alert">
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <strong>Success!</strong> @Model.FirstOrDefault().ResponseMessage
+        </div>
+    }
     <table class="table table-striped">
         <thead>
             <tr>
@@ -27,7 +34,7 @@
                               $"Modify Data Link {Datalink.Name}",
                               "ModifyDataLinkModal",
                               "DataLinkImplementation",
-                              new { dataLinkId = Datalink.Id, platformId = Model.FirstOrDefault().PlatformId },
+                              new { dataLinkId = Datalink.Id, platformId = Datalink.PlatformId },
                               new { @class = "btn btn-primary btn-block" },
                               AjaxModalSize.Small)
                         </div>
