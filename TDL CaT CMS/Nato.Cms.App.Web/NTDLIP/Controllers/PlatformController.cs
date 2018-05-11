@@ -400,7 +400,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             int status = 0;
             if (PlatformExists(platformId))
             {
-                PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
+                PlatformDetailsViewModel model = new PlatformDetailsViewModel();
+                model = GetDetailsViewModel(platformId);
 
                 if (UserIsOfPlatformNation(model.Id) &&
                     CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipPlatformManagement))
