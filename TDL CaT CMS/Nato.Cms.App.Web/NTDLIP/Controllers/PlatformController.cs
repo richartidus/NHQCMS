@@ -134,6 +134,35 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// Gets the modal contents for updating a <see cref="Platform"/> with.
+        /// </summary>
+        /// <remarks>
+        /// This method is used when a response is included.
+        /// </remarks>
+        /// <param name="id">The <see cref="Platform"/> Id.</param>
+        /// <param name="response">A boolean to indicate whether a response is needed or not.</param>
+        /// <param name="responseMessage">The response body.</param>
+        /// <returns>The modal contents.</returns>
+        [HttpGet]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        public PartialViewResult EditDataLinksModalWithResponse(int id, bool response, string responseMessage)
+        {
+            var viewModel = _platformService.Get(id).DataLinks.Select(datalink => new UpdateDataLinkListItemViewModel
+            {
+                Id = datalink.Id,
+                PlatformId = id,
+                Name = datalink.DataLink.Name,
+                StartYear = datalink.StartDate.Year,
+                EndYear = datalink.EndDate.Year,
+                Priority = datalink.DataLinkImplementationPriority.Name,
+                Response = response,
+                ResponseMessage = responseMessage
+            });
+
+            return PartialView("../../NTDLIP/Views/DataLink/_EditDataLinksModal", viewModel);
+        }
+
+        /// <summary>
         /// Gets the modal contents for updating a <see cref="Platform"/>.
         /// </summary>
         /// <param name="id">The id of the <see cref="Platform"/> to update.</param>
