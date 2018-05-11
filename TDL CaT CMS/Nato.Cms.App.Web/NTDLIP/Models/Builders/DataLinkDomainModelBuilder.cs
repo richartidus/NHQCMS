@@ -108,11 +108,24 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// Builds the domain model.
         /// </summary>
         /// <returns>Populated <see cref="DataLinkImplementationDetail"/>.</returns>
-        public DataLinkImplementationDetail Build()
+        public DataLinkImplementationDetail BuildNew()
         {
             Validate();
             GetDomainModelParameters();
             _domainModel = new DataLinkImplementationDetail(_platform, _dataLink, _priority);
+            DefineImplementationDetails();
+            return _domainModel;
+        }
+
+        /// <summary>
+        /// Builds the domain model.
+        /// </summary>
+        /// <returns>Populated <see cref="DataLinkImplementationDetail"/>.</returns>
+        public DataLinkImplementationDetail Build()
+        {
+            Validate();
+            GetDomainModelParameters();
+            _domainModel = new DataLinkImplementationDetail(_platform, _dataLink, _priority, _viewModel.Id);
             DefineImplementationDetails();
             return _domainModel;
         }
