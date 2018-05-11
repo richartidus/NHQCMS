@@ -125,6 +125,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var builder = new DataLinkDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
             var domainModel = builder
                 .SetViewModel(model)
+                .BuildNew();
+
+            _dataLinkImplementationService.Save(domainModel);
+
+            return default(ActionResult);
+        }
+
+        /// <summary>
+        /// A method that posts the new <see cref="DataLink"/> to the database and returns the _EditDataLinksModal.cshtml.
+        /// </summary>
+        /// <param name="model">The model containing the data needed to post to the database.</param>
+        /// <returns>An action result.</returns>
+        [HttpPost]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult EditLink(UpdateDataLinkListItemViewModel model)
+        {
+            var builder = new DataLinkDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
+            var domainModel = builder
+                .SetViewModel(model)
                 .Build();
 
             _dataLinkImplementationService.Save(domainModel);
