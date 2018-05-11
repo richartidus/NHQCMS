@@ -7,5 +7,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     /// </summary>
     public interface IDataLinkImplementationService : IBaseDbEntityService<DataLinkImplementationDetail>
     {
+        /// <summary>
+        /// Deletes the provided <see cref="DataLinkImplementationDetail"/>.
+        /// </summary>
+        /// <param name="model">Domain model to delete.</param>
+        void Delete(DataLinkImplementationDetail model);
     }
 }

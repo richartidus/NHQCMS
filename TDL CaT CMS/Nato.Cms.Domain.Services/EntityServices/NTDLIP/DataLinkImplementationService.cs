@@ -17,5 +17,23 @@ namespace Nato.Cms.Domain.Services.EntityServices.NTDLIP
             : base(unitOfWork)
         {
         }
+
+        /// <summary>
+        /// Deletes a <see cref="DataLinkImplementationDetail"/> from the database.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DataLinkImplementationDetail"/> to delete.</param>
+        public void Delete(int id)
+        {
+            Repository.Delete(id);
+        }
+
+        /// <summary>
+        /// Deletes a <see cref="DataLinkImplementationDetail"/> from the database.
+        /// </summary>
+        /// <param name="model">The <see cref="DataLinkImplementationDetail"/> to delete.</param>
+        public void Delete(DataLinkImplementationDetail model)
+        {
+            Repository.Delete(model.Id);
+        }
     }
 }
