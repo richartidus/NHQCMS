@@ -72,5 +72,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Gets or sets the <see cref="DataLinkImplementationPriority"/> for the view model.
         /// </summary>
         public SelectList Priorities { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether a response is needed for the view model.
+        /// </summary>
+        public bool Response { get; set; }
+
+        /// <summary>
+        /// Gets or sets the message attached to the <see cref="Response"/>.
+        /// </summary>
+        public string ResponseMessage { get; set; }
     }
 }
