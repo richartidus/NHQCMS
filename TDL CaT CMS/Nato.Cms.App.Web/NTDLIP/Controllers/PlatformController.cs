@@ -817,8 +817,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Boolean value as to whether the System User is a Head of Delegate for the provided <see cref="Platform"/></returns>
         private bool UserIsOfPlatformNation(int platformId)
         {
-            var platformRepo = GetRepository<Platform>();
-            var platform = platformRepo.Get(platformId);
+            var platform = _platformService.Get(platformId);
             var platformNation = GetPlatformOwner(platform);
 
             return IsOfNationality(GetCurrentUser(), platformNation);
