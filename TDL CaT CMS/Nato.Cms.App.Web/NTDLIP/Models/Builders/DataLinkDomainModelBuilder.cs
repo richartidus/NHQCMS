@@ -62,9 +62,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="dataLinkService">Service to use when working with <see cref="DataLink"/>s.</param>
-        public DataLinkDomainModelBuilder(UnitOfWork unitOfWork, IDataLinkService dataLinkService)
+        /// <param name="platformService">Service for interacting with the <see cref="Platform"/> entities.</param>
+        /// <param name="priorityService">Service for interacting with the <see cref="DataLinkImplementationPriority"/> entities.</param>
+        public DataLinkDomainModelBuilder(UnitOfWork unitOfWork, IDataLinkService dataLinkService, IPlatformService platformService, IPriorityService priorityService)
         {
             _dataLinkImplementationService = new DataLinkImplementationService(unitOfWork);
+            _platformService = platformService ?? throw new ArgumentNullException(nameof(platformService), "Platform Service cannot be null.");
+            _dataLinkService = dataLinkService ?? throw new ArgumentNullException(nameof(dataLinkService), "Data Link Service cannot be null.");
+            _priorityService = priorityService ?? throw new ArgumentNullException(nameof(priorityService), "Priority service cannot be null.");
         }
 
         /// <summary>
@@ -95,8 +100,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// </summary>
         public void DefineImplementationDetails()
         {
-            _domainModel.StartDate = new DateTime(_viewModel.StartYear, 0, 0);
-            _domainModel.EndDate = new DateTime(_viewModel.EndYear, 0, 0);
+            _domainModel.StartDate = new DateTime(_viewModel.StartYear, 1, 1);
+            _domainModel.EndDate = new DateTime(_viewModel.EndYear, 1, 1);
         }
 
         /// <summary>
@@ -106,6 +111,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         public DataLinkImplementationDetail Build()
         {
             Validate();
+            GetDomainModelParameters();
             _domainModel = new DataLinkImplementationDetail(_platform, _dataLink, _priority);
             DefineImplementationDetails();
             return _domainModel;
