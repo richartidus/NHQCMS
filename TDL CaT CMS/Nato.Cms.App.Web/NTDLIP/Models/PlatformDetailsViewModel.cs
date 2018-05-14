@@ -39,20 +39,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Nation { get; set; }
 
         /// <summary>
-        /// Gets or sets the RoleId.
+        /// Gets or sets the <see cref="PlatformRole"/> Id.
         /// </summary>
         [DisplayName("Role Name")]
         [Required]
         public int RoleId { get; set; }
 
         /// <summary>
-        /// Gets or sets the Rolename.
+        /// Gets or sets the <see cref="PlatformRole"/> name.
         /// </summary>
         [DisplayName("Role Name")]
         public string RoleName { get; set; }
 
         /// <summary>
-        /// Gets or sets the Roles.
+        /// Gets or sets the <see cref="PlatformRole"/>s.
         /// </summary>
         public SelectList Roles { get; set; }
 
@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Comment { get; set; }
 
         /// <summary>
-        /// Gets or sets the ServiceId.
+        /// Gets or sets the <see cref="Service"/> Id.
         /// </summary>
         [Required]
         [DisplayName("Service")]
@@ -111,7 +111,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// Gets or sets the Services.
+        /// Gets or sets the <see cref="Service"/>s.
         /// </summary>
         public SelectList Services { get; set; }
 
