@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkDomainModelBuilder"/> class.
         /// </summary>
-        /// <param name="unitOfWork">Unit of work to use for data access.</param>
+        /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
         /// <param name="dataLinkService">Service to use when working with <see cref="DataLink"/>s.</param>
         /// <param name="platformService">Service for interacting with the <see cref="Platform"/> entities.</param>
         /// <param name="priorityService">Service for interacting with the <see cref="DataLinkImplementationPriority"/> entities.</param>
