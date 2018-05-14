@@ -17,5 +17,23 @@ namespace Nato.Cms.Domain.Services.EntityServices.NTDLIP
             : base(unitOfWork)
         {
         }
+
+        /// <summary>
+        /// Deletes a <see cref="Platform"/> from the database.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Platform"/> to delete.</param>
+        public void Delete(int id)
+        {
+            Repository.Delete(id);
+        }
+
+        /// <summary>
+        /// Deletes a <see cref="Platform"/> from the database.
+        /// </summary>
+        /// <param name="model">The <see cref="Platform"/> to delete.</param>
+        public void Delete(Platform model)
+        {
+            Repository.Delete(model.Id);
+        }
     }
 }
