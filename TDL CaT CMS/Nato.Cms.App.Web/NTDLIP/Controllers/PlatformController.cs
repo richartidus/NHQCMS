@@ -86,12 +86,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>The modal contents.</returns>
         public PartialViewResult UpdatePlatformModal(int id)
         {
-            var viewModel = new UpdatePlatformModalViewModelBuilder(_serviceService, _platformRoleService)
+            var viewModel = new UpdatePlatformModalViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
                 .SetPlatform(_platformService.Get(id))
                 .Build();
 
             return PartialView("../../NTDLIP/Views/Shared/_UpdatePlatformModal", viewModel);
         }
+
+        /*==================================================================*/
+        /* TODO: DataLink methods does not belong in the PlatformController */
+        /*==================================================================*/
 
         /// <summary>
         /// Gets the modal contents for updating a <see cref="Platform"/>.
@@ -110,6 +114,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return PartialView("../../NTDLIP/Views/DataLink/_ViewDataLinksModal", viewModel);
         }
+
+        /*==================================================================*/
+        /* TODO: DataLink methods does not belong in the PlatformController */
+        /*==================================================================*/
 
         /// <summary>
         /// Gets the modal contents for updating a <see cref="Platform"/>.
@@ -132,6 +140,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return PartialView("../../NTDLIP/Views/DataLink/_EditDataLinksModal", viewModel);
         }
+
+        /*==================================================================*/
+        /* TODO: DataLink methods does not belong in the PlatformController */
+        /*==================================================================*/
 
         /// <summary>
         /// Gets the modal contents for updating a <see cref="Platform"/> with.
@@ -169,7 +181,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>The modal contents.</returns>
         public PartialViewResult PlatformDetailsView(int id)
         {
-            var viewModel = new UpdatePlatformModalViewModelBuilder(_serviceService, _platformRoleService)
+            var viewModel = new UpdatePlatformModalViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
                 .SetPlatform(_platformService.Get(id))
                 .Build();
 
@@ -177,40 +189,25 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Post the details of the <see cref="Platform"/>.
+        /// Convert view model to domain model and post it to the database.
         /// </summary>
-        /// <param name="model"><see cref="Platform"/> model.</param>
-        /// <returns>Model with data.</returns>
+        /// <param name="model">The view model to convert.</param>
+        /// <returns>An <see cref="ActionResult"/>.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(PlatformDetailsViewModel model)
+        public ActionResult EditPlatform(PlatformDetailsViewModel model)
         {
-            try
-            {
-                RemoveDataLinkEntryValidation();
-                if (ModelState.IsValid)
-                {
-                    UpdatePlatform(model);
-                    model.Message = new ProcessViewModelMessage(
-                        MessageType.Success,
-                        "Platform and Data Link Implementations saved successfully.");
-                    ModelState.Clear();
-                }
-            }
-            catch (Exception ex)
-            {
-                var errorReference = Logger.LogUnhandledException(ex);
-                model.Message = new ProcessViewModelMessage(
-                    MessageType.Error,
-                    $"Platform could not be saved. Please contact your system administrator. Error reference: - {errorReference}");
-            }
+            var builder = new UpdatePlatformModalViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService);
+            var domainModel = builder
+                .SetViewModel(model)
+                .BuildDomainModel();
 
-            var viewModel = AppendModelLists(model);
-            TempData["Message"] = viewModel.Message;
 
-            return PartialView("../../NTDLIP/Views/Shared/_PlatformEditModal", viewModel);
+            _platformService.Save(domainModel);
+
+            return default(ActionResult);
         }
 
         /// <summary>
@@ -581,33 +578,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Update a <see cref="Platform"/> within the database, providing an existing <see cref="Platform"/> details view model.
-        /// </summary>
-        /// <param name="model">View model to update the <see cref="Platform"/> within the database with.</param>
-        private void UpdatePlatform(PlatformDetailsViewModel model)
-        {
-            var repo = GetRepository<Platform>();
-            using (var transaction = repo.BeginTransaction())
-            {
-                try
-                {
-                    UpdateExistingDataLinkImplementations(model);
-                    CreateNewDataLinkImplementations(model);
-                    UpdateAndSavePlatform(model);
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    throw ex;
-                }
-            }
-        }
-
-        /// <summary>
         /// Update and save the <see cref="Platform"/>, derived from a view model.
         /// </summary>
         /// <param name="model">View model to save the <see cref="Platform"/> from.</param>
+        [HttpPost]
+        [TdlCatGroupSideBar]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
+        [ValidateAntiForgeryToken]
         private void UpdateAndSavePlatform(PlatformDetailsViewModel model)
         {
             var platform = GetRepository<Platform>().Get(model.Id);
@@ -619,7 +596,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             platform.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
             platform.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
             platform.Version = model.Version;
-            GetRepository<Platform>().Save(platform);
+            _platformService.Save(platform);
         }
 
         /// <summary>
