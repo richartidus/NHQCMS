@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int? ServiceId { get; set; }
 
         /// <summary>
-        /// Gets or sets the available services for the <see cref="Platform"/>.
+        /// Gets or sets the available <see cref="Service"/> for the <see cref="Platform"/>.
         /// </summary>
         public SelectList AvailableServices { get; set; } = new SelectList(new List<string> { "1", "2" });
 
@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Version { get; set; }
 
         /// <summary>
-        /// Gets or sets the selected Id for <see cref="AvailableRoles"/>.
+        /// Gets or sets the selected Id for <see cref="PlatformRole"/>.
         /// </summary>
         [DisplayName("Role")]
         public int? RoleId { get; set; }
