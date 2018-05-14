@@ -113,10 +113,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the _EditDataLinksModal.cshtml.
+        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_EditDataLinksModal.cshtml`.
         /// </summary>
         /// <param name="model">The model containing the data needed to post to the database.</param>
-        /// <returns>An action result.</returns>
+        /// <returns>An <see cref="ActionResult"/>.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
@@ -133,10 +133,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the _EditDataLinksModal.cshtml.
+        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_EditDataLinksModal.cshtml`.
         /// </summary>
         /// <param name="model">The model containing the data needed to post to the database.</param>
-        /// <returns>An action result.</returns>
+        /// <returns>An <see cref="ActionResult"/>.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
