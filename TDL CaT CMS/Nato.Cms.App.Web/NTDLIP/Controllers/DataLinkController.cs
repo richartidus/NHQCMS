@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Returns a view for the editing of a single <see cref="DataLink"/>.
         /// </summary>
         /// <param name="dataLinkId">Id of the <see cref="DataLink"/> to be edited.</param>
-        /// <returns>A view model.</returns>
+        /// <returns>A view with a model.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [TdlCatGroupSideBar]
