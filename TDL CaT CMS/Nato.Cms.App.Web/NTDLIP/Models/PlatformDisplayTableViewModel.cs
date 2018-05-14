@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Nation { get; set; }
 
         /// <summary>
-        /// Gets or sets the Service.
+        /// Gets or sets the <see cref="Service"/>.
         /// </summary>
         public string Service { get; set; }
 
