@@ -12,7 +12,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm("Edit", null, ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("EditPlatform", "Platform", ajaxOptions, new { id = formId }))
 {
 <div class="modal-body">
     @Html.AntiForgeryToken()
