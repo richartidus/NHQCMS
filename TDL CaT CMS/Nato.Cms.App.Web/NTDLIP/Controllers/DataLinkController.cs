@@ -15,7 +15,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
     /// <summary>
-    /// Controller for the management  of <see cref="DataLink"/>.
+    /// Controller for the management of <see cref="DataLink"/>.
     /// </summary>
     public class DataLinkController : CmsController
     {
