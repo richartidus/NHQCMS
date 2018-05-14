@@ -29,19 +29,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         private readonly IPlatformRoleService _platformRoleService;
 
         /// <summary>
-        /// The platform that the view model will represent.
+        /// The <see cref="Platform"/> that the <see cref="PlatformDetailsViewModel"/> will represent.
         /// </summary>
         private Platform _domainModel;
 
         /// <summary>
-        /// The view model that will get converted to the domain model.
+        /// The <see cref="PlatformDetailsViewModel"/> that will get converted to <see cref="Platform"/>.
         /// </summary>
         private PlatformDetailsViewModel _viewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdatePlatformModalViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="unitOfWork">Unit of work to use for data access.</param>
+        /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
         /// <param name="platformService">Service for interacting with the <see cref="Platform"/> entities.</param>
         /// <param name="serviceService">Service for interacting with <see cref="Service"/> entities.</param>
         /// <param name="platformRoleService">Service for interacting with <see cref="PlatformRole"/> entities.</param>
@@ -59,8 +59,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <summary>
         /// Sets the <see cref="Platform"/> to build for.
         /// </summary>
-        /// <param name="platform">Platform building for.</param>
-        /// <returns>Updated builder.</returns>
+        /// <param name="platform"><see cref="Platform"/> building for.</param>
+        /// <returns>This builder.</returns>
         public UpdatePlatformModalViewModelBuilder SetPlatform(Platform platform)
         {
             _domainModel = platform;
@@ -68,10 +68,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Takes in the view model to convert to domain model.
+        /// Takes in the <see cref="PlatformDetailsViewModel"/> to convert to <see cref="Platform"/>.
         /// </summary>
-        /// <param name="viewModel">The view model to convert.</param>
-        /// <returns>The builder.</returns>
+        /// <param name="viewModel">The <see cref="PlatformDetailsViewModel"/> to convert.</param>
+        /// <returns>This builder.</returns>
         public UpdatePlatformModalViewModelBuilder SetViewModel(PlatformDetailsViewModel viewModel)
         {
             _viewModel = viewModel;
@@ -79,9 +79,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Builds the domain model to post to the database.
+        /// Builds the <see cref="Platform"/> to post to the database.
         /// </summary>
-        /// <returns>The domain model to post to the database.</returns>
+        /// <returns>The <see cref="Platform"/> to post to the database.</returns>
         public Platform BuildDomainModel()
         {
             Validate();
@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Ensures that the view model is in a valid state.
+        /// Ensures that the <see cref="PlatformDetailsViewModel"/> is in a valid state.
         /// </summary>
         public void Validate()
         {
@@ -128,9 +128,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Builds the view model.
+        /// Builds the <see cref="UpdatePlatformModalViewModel"/>.
         /// </summary>
-        /// <returns>Built view model.</returns>
+        /// <returns><see cref="UpdatePlatformModalViewModel"/>.</returns>
         public UpdatePlatformModalViewModel Build()
         {
             var viewModelBuilding = new UpdatePlatformModalViewModel

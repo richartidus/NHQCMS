@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
@@ -9,7 +8,6 @@ using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
@@ -22,8 +20,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkController"/> class.
         /// </summary>
-        /// <param name="logger">The logger for the <see cref="DataLinkController"/>.</param>
-        /// <param name="unitOfWork">The unitOfWork for the <see cref="DataLinkController"/>.</param>
+        /// <param name="logger">The <see cref="ILogger"/> for the <see cref="DataLinkController"/>.</param>
+        /// <param name="unitOfWork">The <see cref="UnitOfWork"/> for the <see cref="DataLinkController"/>.</param>
         public DataLinkController(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -76,7 +74,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// The method for modifying a <see cref="DataLink"/>.
         /// </summary>
         /// <param name="model">The model to pass through.</param>
-        /// <returns>the <see cref="Manage"/> view.</returns>
+        /// <returns>The <see cref="Manage"/> view.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
@@ -166,10 +164,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Convert a <see cref="DataLink"/> view model to a domain model.
+        /// Convert a <see cref="DataLinkViewModel"/> to a <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
-        /// <param name="model">View model to retrieve data from.</param>
-        /// <returns><see cref="DataLink"/> domain model.</returns>
+        /// <param name="model"><see cref="DataLinkViewModel"/> to retrieve data from.</param>
+        /// <returns><see cref="DataLinkImplementationDetail"/>.</returns>
         private DataLink ConvertDataLinkViewToDomainModel(DataLinkViewModel model)
         {
             var category = GetRepository<DataLinkCategory>().Get(model.CategoryId);
@@ -179,10 +177,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Converts a <see cref="DataLink"/> to a view model to be displayed within the view.
+        /// Converts a <see cref="DataLink"/> to a <see cref="DataLinkViewModel"/> to be displayed within the view.
         /// </summary>
-        /// <param name="dataLink"><see cref="DataLink"/> to convert to a view model.</param>
-        /// <returns><see cref="DataLink"/> view model.</returns>
+        /// <param name="dataLink"><see cref="DataLink"/> to convert to a <see cref="DataLinkViewModel"/>.</param>
+        /// <returns><see cref="DataLinkViewModel"/>.</returns>
         private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
             var viewModel = new DataLinkViewModel()
@@ -207,9 +205,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a new <see cref="DataLink"/> View Model.
+        /// Return a new <see cref="DataLinkViewModel"/>.
         /// </summary>
-        /// <returns>A new <see cref="DataLink"/> view Model.</returns>
+        /// <returns>A new <see cref="DataLinkViewModel"/>.</returns>
         private DataLinkViewModel NewDataLinkViewModel()
         {
             var model = new DataLinkViewModel();

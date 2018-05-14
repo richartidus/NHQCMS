@@ -44,8 +44,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkImplementationController"/> class.
         /// </summary>
-        /// <param name="logger">The logger for the <see cref="DataLinkImplementationController"/>.</param>
-        /// <param name="unitOfWork">The unitOfWork for the <see cref="DataLinkImplementationController"/>.</param>
+        /// <param name="logger">The <see cref="ILogger"/> for the <see cref="DataLinkImplementationController"/>.</param>
+        /// <param name="unitOfWork">The <see cref="UnitOfWork"/> for the <see cref="DataLinkImplementationController"/>.</param>
         /// <param name="dataLinkService">The service for interacting with <see cref="DataLink"/> entitites.</param>
         /// <param name="priorityService">The service for interacting with <see cref="DataLinkImplementationPriority"/> entities.</param>
         /// <param name="platformService">The service for interacting with <see cref="Platform"/> entities.</param>
@@ -70,11 +70,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that builds and returns a partial view for modifying a <see cref="DataLink"/>.
+        /// A method that builds and returns a <see cref="PartialViewResult"/> for modifying a <see cref="DataLink"/>.
         /// </summary>
         /// <param name="dataLinkId">The Id of the <see cref="DataLink"/> to modify.</param>
         /// <param name="platformId">The Id of the <see cref="Platform"/> to include in the model.</param>
-        /// <returns>A partial view.</returns>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
@@ -92,11 +92,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that builds and returns a partial view for adding a <see cref="DataLink"/>.
+        /// A method that builds and returns a <see cref="PartialViewResult"/> for adding a <see cref="DataLink"/>.
         /// </summary>
         /// <param name="id">The Id of the <see cref="Platform"/> to add the <see cref="DataLink"/> to.</param>
         /// <param name="dataLinkId">The Id of the <see cref="DataLink"/> to add.</param>
-        /// <returns>A partial view.</returns>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the _EditDataLinksModal.cshtml.
+        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_EditDataLinksModal.cshtml`.
         /// </summary>
         /// <param name="id">The Id of the <see cref="DataLinkImplementationDetail"/> to delete.</param>
         /// <param name="platformId">The Id of the <see cref="Platform"/> to build a <see cref="UpdateDataLinkListItemViewModel"/> with.</param>

@@ -40,10 +40,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Sets the View model to build for.
+        /// Sets the <see cref="DataLinkImplementationDetail"/> to build a <see cref="UpdateDataLinkListItemViewModel"/> with.
         /// </summary>
-        /// <param name="model">Model to build with.</param>
-        /// <returns>A model.</returns>
+        /// <param name="model"><see cref="DataLinkImplementationDetail"/> to build with.</param>
+        /// <returns>This builder.</returns>
         public DataLinkModalViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail model)
         {
             _dataLinkImplementation = model;
@@ -51,9 +51,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Builds the view model.
+        /// Builds a <see cref="UpdateDataLinkListItemViewModel"/>.
         /// </summary>
-        /// <returns>Built view model.</returns>
+        /// <returns><see cref="UpdateDataLinkListItemViewModel"/>.</returns>
         public UpdateDataLinkListItemViewModel Build()
         {
             var viewModelBuilding = new UpdateDataLinkListItemViewModel
@@ -74,9 +74,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Builds the view model.
+        /// Builds <see cref="UpdateDataLinkListItemViewModel"/>.
         /// </summary>
-        /// <returns>Built view model.</returns>
+        /// <returns><see cref="UpdateDataLinkListItemViewModel"/>.</returns>
         public UpdateDataLinkListItemViewModel BuildEmpty()
         {
             var viewModelBuilding = new UpdateDataLinkListItemViewModel
@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Retrieves a Select List showing the <see cref="DataLink"/>s available.
+        /// Retrieves a <see cref="SelectList"/> showing the <see cref="DataLink"/>s available.
         /// </summary>
         /// <returns>A <see cref="SelectList"/> showing the available <see cref="DataLink"/>s.</returns>
         private SelectList GetDataLinksSelectList()
@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Retrieves a Select List showing the <see cref="DataLinkImplementationPriority"/>s available.
+        /// Retrieves a <see cref="SelectList"/> showing the <see cref="DataLinkImplementationPriority"/>s available.
         /// </summary>
         /// <returns>A <see cref="SelectList"/> showing the available <see cref="DataLinkImplementationPriority"/>s.</returns>
         private SelectList GetPrioritiesSelectList()

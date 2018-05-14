@@ -19,19 +19,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or sets the StartYear for the view model.
+        /// Gets or sets the StartYear for the <see cref="DataLinkListItemViewModel"/>.
         /// </summary>
         [DisplayName("Start Year")]
         public int StartYear { get; set; }
 
         /// <summary>
-        /// Gets or sets the EndYear for the view model.
+        /// Gets or sets the EndYear for the <see cref="DataLinkListItemViewModel"/>.
         /// </summary>
         [DisplayName("End Year")]
         public int EndYear { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> of a <see cref="DataLink"/>.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> of a <see cref="DataLinkListItemViewModel"/>.
         /// </summary>
         public string Priority { get; set; }
     }

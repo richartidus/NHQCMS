@@ -7,22 +7,22 @@ using Nato.Cms.Domain.Models.NTDLIP;
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
     /// <summary>
-    /// The view model for <see cref="DataLink"/> implementation.
+    /// The view model for <see cref="DataLinkImplementationDetail"/>.
     /// </summary>
     public class DataLinkImplementationViewModel
     {
         /// <summary>
-        /// Gets or sets the Id of the view model.
+        /// Gets or sets the Id of the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// Gets or sets the Reference of the view model.
+        /// Gets or sets the Reference of the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         public Guid Reference { get; set; }
 
         /// <summary>
-        /// Gets or sets the StartDate for the view model.
+        /// Gets or sets the StartDate for the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         [Required]
         [DisplayName("Start Year")]
@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int StartDate { get; set; }
 
         /// <summary>
-        /// Gets or sets the EndDate for the view model.
+        /// Gets or sets the EndDate for the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         [Required]
         [DisplayName("End Year")]
@@ -38,27 +38,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int EndDate { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="Platform"/>Id for the view model.
+        /// Gets or sets the <see cref="Platform"/>Id for the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         public int PlatformId { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="DataLinkImplementationPriority"/>Id for the view mdoel.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/>Id for the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         public int PriorityId { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="DataLink"/>Id for the view model.
+        /// Gets or sets the <see cref="DataLink"/>Id for the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         public int DataLinkId { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> for the view model.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> for the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         public string Priority { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="DataLinkImplementationPriority"/>s for the view model.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/>s for the <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         public SelectList Priorities { get; set; }
     }

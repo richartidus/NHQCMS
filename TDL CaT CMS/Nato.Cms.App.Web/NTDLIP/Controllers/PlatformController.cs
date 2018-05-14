@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Initializes a new instance of the <see cref="PlatformController"/> class.
         /// </summary>
-        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="logger"><see cref="ILogger"/> to write log messages to.</param>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="platformService">Service for working with <see cref="Platform"/> entities.</param>
         /// <param name="serviceService">Service for working with <see cref="Service"/> entities.</param>
@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Gets the modal contents for updating a <see cref="Platform"/>.
         /// </summary>
         /// <param name="id">The id of the <see cref="Platform"/> to update.</param>
-        /// <returns>The modal contents.</returns>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
         public PartialViewResult UpdatePlatformModal(int id)
         {
             var viewModel = new UpdatePlatformModalViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Gets the modal contents for updating a <see cref="Platform"/>.
         /// </summary>
-        /// <returns>The modal contents.</returns>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
         public PartialViewResult ViewDataLinksModal(int id)
         {
             var viewModel = _platformService.Get(id).DataLinks.Select(datalink => new DataLinkListItemViewModel
@@ -123,7 +123,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Gets the modal contents for updating a <see cref="Platform"/>.
         /// </summary>
         /// <param name="id">The <see cref="Platform"/> Id.</param>
-        /// <returns>The modal contents.</returns>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         public PartialViewResult EditDataLinksModal(int id)
@@ -154,7 +154,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="id">The <see cref="Platform"/> Id.</param>
         /// <param name="response">A boolean to indicate whether a response is needed or not.</param>
         /// <param name="responseMessage">The response body.</param>
-        /// <returns>The modal contents.</returns>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         public PartialViewResult EditDataLinksModalWithResponse(int id, bool response, string responseMessage)
@@ -178,7 +178,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Gets the modal contents for updating a <see cref="Platform"/>.
         /// </summary>
         /// <param name="id">The id of the <see cref="Platform"/> to update.</param>
-        /// <returns>The modal contents.</returns>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
         public PartialViewResult PlatformDetailsView(int id)
         {
             var viewModel = new UpdatePlatformModalViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
@@ -307,9 +307,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Delete a <see cref="DataLink"/> implementation.
         /// </summary>
-        /// <param name="model">Model containing the <see cref="DataLink"/> implementation id.</param>
+        /// <param name="model">Model containing the <see cref="DataLink"/> implementation Id.</param>
         /// <param name="dataLinkToRemove"><see cref="DataLink"/> to delete.</param>
-        /// <returns>View of <see cref="Platform"/> Details.</returns>
+        /// <returns>View of <see cref="Platform"/> details.</returns>
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [HttpPost]
         [TdlCatGroupSideBar]
@@ -437,7 +437,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Returns the view for <see cref="Platform"/> details.
         /// </summary>
         /// <param name="platformId"><see cref="Platform"/> Id to retrieve <see cref="Platform"/>.</param>
-        /// <returns>Partial View or HTTP Not Found.</returns>
+        /// <returns>A <see cref="PartialViewResult"/> or a <see cref="HttpNotFoundResult"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar]
@@ -539,7 +539,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether a Document owner is NATO.
+        /// Return a boolean value as to whether a <see cref="DocumentOwner"/> is NATO.
         /// </summary>
         /// <param name="platform"><see cref="DocumentOwner"/> to determine whether is NATO.</param>
         /// <returns>boolean value as to whether a <see cref="DocumentOwner"/> is NATO.</returns>
@@ -615,7 +615,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Create new <see cref="DataLink"/> implementations, where they are not already existing in the database.
+        /// Create new <see cref="DataLinkImplementationDetail"/>s, where they are not already existing in the database.
         /// </summary>
         /// <param name="model">Model to create new <see cref="DataLink"/> implementations from.</param>
         private void CreateNewDataLinkImplementations(PlatformDetailsViewModel model)
@@ -635,7 +635,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Create and save a new <see cref="DataLink"/> implementation, constructed from a <see cref="DataLink"/> implementation view model.
+        /// Create and save a new <see cref="DataLinkImplementationDetail"/>, constructed from a <see cref="DataLinkImplementationViewModel"/>.
         /// </summary>
         /// <param name="model">The model to take values from.</param>
         private void SaveNewDataLinkImplementation(DataLinkImplementationViewModel model)
@@ -653,9 +653,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Update the existing <see cref="DataLink"/> implementations, deleting or updating them as required.
+        /// Update the existing <see cref="DataLinkImplementationDetail"/>, deleting or updating them as required.
         /// </summary>
-        /// <param name="model">Model to update <see cref="DataLink"/> implementations for.</param>
+        /// <param name="model">Model to update <see cref="DataLinkImplementationDetail"/>s for.</param>
         private void UpdateExistingDataLinkImplementations(PlatformDetailsViewModel model)
         {
             var dataLinkImplementationsForPlatform =
@@ -680,9 +680,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Deletes a <see cref="DataLink"/> implementation within the database.
+        /// Deletes a <see cref="DataLinkImplementationDetail"/> within the database.
         /// </summary>
-        /// <param name="detail"><see cref="DataLink"/> Implementation to delete.</param>
+        /// <param name="detail"><see cref="DataLinkImplementationDetail"/> to delete.</param>
         private void DeleteDataLinkImplementation(DataLinkImplementationDetail detail)
         {
             var repo = GetRepository<DataLinkImplementationDetail>();
@@ -690,10 +690,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Updates a <see cref="DataLink"/> implementation within the database, via the view model that is provided.
+        /// Updates a <see cref="DataLinkImplementationDetail"/> within the database, via the view model that is provided.
         /// </summary>
-        /// <param name="detail"><see cref="DataLink"/> implementation to update within the database.</param>
-        /// <param name="viewModel">View Model to update <see cref="DataLink"/> implementation for.</param>
+        /// <param name="detail"><see cref="DataLinkImplementationDetail"/> to update within the database.</param>
+        /// <param name="viewModel">View Model to update <see cref="DataLinkImplementationDetail"/> for.</param>
         private void UpdateDataLinkImplementation(
             DataLinkImplementationDetail detail,
             DataLinkImplementationViewModel viewModel)
@@ -717,7 +717,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Remove main view entry validation, to be used for submitting/editing a <see cref="DataLink"/> implementation.
+        /// Remove main view entry validation, to be used for submitting/editing a <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         private void RemoveMainViewEntryValidation()
         {
@@ -741,10 +741,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// return the correct partial view for creation or editing.
+        /// return the correct <see cref="PartialViewResult"/> for creation or editing.
         /// </summary>
-        /// <param name="model">View model to determine the correct partial view from.</param>
-        /// <returns>Correct partial view result, depending on whether the <see cref="Platform"/> is being edited or created.</returns>
+        /// <param name="model">View model to determine the correct <see cref="PartialViewResult"/> from.</param>
+        /// <returns>Correct <see cref="PartialViewResult"/>, depending on whether the <see cref="Platform"/> is being edited or created.</returns>
         private PartialViewResult ReturnPartialForEditingOrCreation(PlatformDetailsViewModel model)
         {
             var partialView = default(PartialViewResult);
@@ -761,10 +761,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Add a new <see cref="DataLink"/> implementation to an existing view model.
+        /// Add a new <see cref="DataLinkImplementationDetail"/> to an existing view model.
         /// </summary>
         /// <param name="model">View model to add to.</param>
-        /// <param name="dataLinkViewModel"><see cref="DataLink"/> view model to add to the existing <see cref="Platform"/> details view model.</param>
+        /// <param name="dataLinkViewModel"><see cref="DataLinkViewModel"/> to add to the existing <see cref="PlatformDetailsViewModel"/>.</param>
         private void AddNewDataLinkToViewModel(PlatformDetailsViewModel model, DataLinkViewModel dataLinkViewModel)
         {
             var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
@@ -861,7 +861,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Prepates the <see cref="ActionResult"/> to be a csv with the platforms returned by the search criteria.
         /// </summary>
         /// <param name="model">The model to export as csv.</param>
-        /// <returns>An <see cref="IEnumerable{T}"/> of <see cref="Platform"/>s.</returns>
+        /// <returns>An <see cref="IEnumerable{Platform}"/>s.</returns>
         private ActionResult ReturnCsvExport(SearchBarViewModel model)
         {
             var platforms = PlatformsMatchingSearchCriteria(model);
@@ -971,10 +971,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Creates the main model used in the view model.
+        /// Creates the <see cref="MainViewModel"/>.
         /// </summary>
         /// <param name="searchBarModel">Search bar model.</param>
-        /// <returns>Created main view model.</returns>
+        /// <returns>Created <see cref="MainViewModel"/>.</returns>
         private MainViewModel CreateMainViewModel(SearchBarViewModel searchBarModel)
         {
             AddSelectListDataToSearchModel(searchBarModel);
@@ -992,7 +992,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Return boolean value indicating whether a <see cref="Platform"/> exists.
         /// </summary>
-        /// <param name="platformId"><see cref="Platform"/> id to check the <see cref="Platform"/> for.</param>
+        /// <param name="platformId"><see cref="Platform"/> Id to check the <see cref="Platform"/> for.</param>
         /// <returns>Boolean value indicating whether a <see cref="Platform"/> exists.</returns>
         private bool PlatformExists(int platformId)
         {
@@ -1079,7 +1079,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// filter the <see cref="Platform"/>s by filter parameters provided by the ViewModel.
         /// </summary>
         /// <param name="model">The model to build a search criteria with.</param>
-        /// <returns>An <see cref="IEnumerable{T}"/> of <see cref="Platform"/>.</returns>
+        /// <returns>An <see cref="IEnumerable{Platform}"/>.</returns>
         private IEnumerable<Platform> PlatformsMatchingSearchCriteria(SearchBarViewModel model)
         {
             var searchCriteria = BuildSearchCriteria(model);
@@ -1261,10 +1261,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Convert a domain <see cref="DataLink"/> to a view model.
+        /// Convert a domain <see cref="DataLink"/> to a <see cref="DataLinkViewModel"/>.
         /// </summary>
-        /// <param name="dataLink"><see cref="DataLink"/> to convert to a view model.</param>
-        /// <returns>View model <see cref="DataLink"/>.</returns>
+        /// <param name="dataLink"><see cref="DataLink"/> to convert to a <see cref="DataLinkViewModel"/>.</param>
+        /// <returns><see cref="DataLinkViewModel"/>.</returns>
         private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
             var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
@@ -1299,11 +1299,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Converts the <see cref="DataLinkImplementationViewModel"/> to a domain model.
+        /// Converts the <see cref="DataLinkImplementationViewModel"/> to a <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
-        /// <param name="model"><see cref="DataLinkImplementationViewModel"/> to convert to a Domain model.</param>
-        /// <param name="platform"><see cref="Platform"/> that the implementation detail will be for.</param>
-        /// <returns>Domain model of the <see cref="DataLinkImplementationViewModel"/>.</returns>
+        /// <param name="model"><see cref="DataLinkImplementationViewModel"/> to convert to a <see cref="DataLinkImplementationDetail"/>.</param>
+        /// <param name="platform"><see cref="Platform"/> that the <see cref="DataLinkImplementationDetail"/> will be for.</param>
+        /// <returns><see cref="DataLinkImplementationDetail"/>.</returns>
         private DataLinkImplementationDetail ConvertDataLinkImplementationToDomain(
             DataLinkImplementationViewModel model,
             Platform platform)

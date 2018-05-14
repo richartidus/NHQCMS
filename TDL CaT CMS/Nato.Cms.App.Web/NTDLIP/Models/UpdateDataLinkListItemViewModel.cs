@@ -38,14 +38,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or sets the StartYear for the view model.
+        /// Gets or sets the StartYear for the <see cref="UpdateDataLinkListItemViewModel"/>.
         /// </summary>
         [Required]
         [DisplayName("Start Year")]
         public int StartYear { get; set; }
 
         /// <summary>
-        /// Gets or sets the EndYear for the view model.
+        /// Gets or sets the EndYear for the <see cref="UpdateDataLinkListItemViewModel"/>.
         /// </summary>
         [Required]
         [DisplayName("End Year")]
@@ -64,17 +64,17 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int PriorityId { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="DataLink"/>s for the view model.
+        /// Gets or sets the <see cref="DataLink"/>s for the <see cref="UpdateDataLinkListItemViewModel"/>.
         /// </summary>
         public SelectList DataLinks { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> for the view model.
+        /// Gets or sets the <see cref="DataLinkImplementationPriority"/> for the <see cref="UpdateDataLinkListItemViewModel"/>.
         /// </summary>
         public SelectList Priorities { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether a response is needed for the view model.
+        /// Gets or sets a value indicating whether a response is needed for the <see cref="UpdateDataLinkListItemViewModel"/>.
         /// </summary>
         public bool Response { get; set; }
 

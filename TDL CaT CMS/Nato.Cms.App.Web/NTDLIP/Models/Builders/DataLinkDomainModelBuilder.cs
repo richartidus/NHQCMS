@@ -73,9 +73,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Sets the view model to populate from.
+        /// Sets the <see cref="UpdateDataLinkListItemViewModel"/> to get data from.
         /// </summary>
-        /// <param name="viewModel"><see cref="UpdateDataLinkListItemViewModel"/> to populate from.</param>
+        /// <param name="viewModel"><see cref="UpdateDataLinkListItemViewModel"/> to get data from.</param>
         /// <returns>This builder.</returns>
         public DataLinkDomainModelBuilder SetViewModel(UpdateDataLinkListItemViewModel viewModel)
         {
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Sets the parameters needed by the domain model.
+        /// Sets the parameters needed by the <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         /// <returns>This builder.</returns>
         public DataLinkDomainModelBuilder GetDomainModelParameters()
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Sets the StartDate and EndDate properties of the domain model.
+        /// Sets the StartDate and EndDate properties of the <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         public void DefineImplementationDetails()
         {
@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Builds the domain model.
+        /// Builds the <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         /// <returns>Populated <see cref="DataLinkImplementationDetail"/>.</returns>
         public DataLinkImplementationDetail BuildNew()
@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Builds the domain model.
+        /// Builds the <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         /// <returns>Populated <see cref="DataLinkImplementationDetail"/>.</returns>
         public DataLinkImplementationDetail Build()

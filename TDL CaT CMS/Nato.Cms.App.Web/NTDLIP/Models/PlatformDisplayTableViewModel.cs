@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// Gets or sets the Vesion.
+        /// Gets or sets the Version.
         /// </summary>
         public string Version { get; set; }
 
