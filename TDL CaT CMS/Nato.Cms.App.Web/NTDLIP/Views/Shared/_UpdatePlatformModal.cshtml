@@ -83,7 +83,7 @@
     </div>
 </div>
 <div class="modal-footer">
-    <button type="button" class="btn btn-danger" data-dismiss="modal">Delete</button>
+    <button type="button" class="btn btn-danger" id="deletePlatformPrompt">Delete</button>
     <button type="submit" class="btn btn-primary">Update</button>
 </div>
 }
@@ -96,6 +96,7 @@
 
             // Place cursor in the Name box ready for use to input.
             $('#@Html.IdFor(model => model.Name)').focus();
+            SetupEventHandlers();
         });
 
         function onBeginFormAjax() {
@@ -116,4 +117,27 @@
 
             $('#ajaxModal').modal('hide');
         }
+
+        function SetupEventHandlers() {
+        $("#deletePlatformPrompt").click(function () {
+            $("#ajaxModal").modal('hide');
+            $("#confirmDeleteModal").modal('show');
+        })
+
+        $("#closeConfirmModal, #noConfirm").click(function () {
+            $("#ajaxModal").modal('show');
+            $("#confirmDeleteModal").modal('hide');
+        })
+
+        $("#confirmDelete").click(function () {
+            $.ajax({
+                url: '@Url.Action("DeletePlatform", "Platform")',
+                data: { id : @Model.Id },
+                type: "POST",
+                success: function () {
+                    location.reload();
+                }
+            })
+        })
+    }
     </script>
