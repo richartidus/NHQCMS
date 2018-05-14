@@ -20,16 +20,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     public class DataLinkController : CmsController
     {
         /// <summary>
-        /// Service for working with <see cref="DataLink"/> entities.
-        /// </summary>
-        private readonly IDataLinkService _dataLinkService;
-
-        /// <summary>
-        /// Service for working with <see cref="DataLink"/> entities.
-        /// </summary>
-        private readonly IPlatformService _platformService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkController"/> class.
         /// </summary>
         /// <param name="logger">The logger for the <see cref="DataLinkController"/>.</param>
@@ -83,7 +73,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// The method for modifyng a <see cref="DataLink"/>.
+        /// The method for modifying a <see cref="DataLink"/>.
         /// </summary>
         /// <param name="model">The model to pass through.</param>
         /// <returns>the <see cref="Manage"/> view.</returns>
@@ -179,7 +169,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Convert a <see cref="DataLink"/> view model to a domain model.
         /// </summary>
         /// <param name="model">View model to retrieve data from.</param>
-        /// <returns>Domain data link model.</returns>
+        /// <returns><see cref="DataLink"/> domain model.</returns>
         private DataLink ConvertDataLinkViewToDomainModel(DataLinkViewModel model)
         {
             var category = GetRepository<DataLinkCategory>().Get(model.CategoryId);
@@ -230,7 +220,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Return a new <see cref="SelectList"/> of categories.
         /// </summary>
-        /// <returns>A list.</returns>
+        /// <returns>A <see cref="SelectList"/>.</returns>
         private SelectList CreateCategoriesList()
         {
             var categories = GetRepository<DataLinkCategory>().Get();
