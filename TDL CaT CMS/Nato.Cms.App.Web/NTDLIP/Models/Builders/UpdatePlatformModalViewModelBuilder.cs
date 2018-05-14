@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.NTDLIP;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
@@ -11,6 +13,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
     /// </summary>
     public class UpdatePlatformModalViewModelBuilder
     {
+        /// <summary>
+        /// Service for interacting with <see cref="Platform"/> entities.
+        /// </summary>
+        private readonly IPlatformService _platformService;
+
         /// <summary>
         /// Service for interacting with <see cref="Service"/> entities.
         /// </summary>
@@ -24,15 +31,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <summary>
         /// The platform that the view model will represent.
         /// </summary>
-        private Platform _platform;
+        private Platform _domainModel;
+
+        /// <summary>
+        /// The view model that will get converted to the domain model.
+        /// </summary>
+        private PlatformDetailsViewModel _viewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdatePlatformModalViewModelBuilder"/> class.
         /// </summary>
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
+        /// <param name="platformService">Service for interacting with the <see cref="Platform"/> entities.</param>
         /// <param name="serviceService">Service for interacting with <see cref="Service"/> entities.</param>
         /// <param name="platformRoleService">Service for interacting with <see cref="PlatformRole"/> entities.</param>
-        public UpdatePlatformModalViewModelBuilder(IServiceService serviceService, IPlatformRoleService platformRoleService)
+        public UpdatePlatformModalViewModelBuilder(
+            UnitOfWork unitOfWork,
+            IPlatformService platformService,
+            IServiceService serviceService,
+            IPlatformRoleService platformRoleService)
         {
+            _platformService = platformService ?? throw new ArgumentNullException(nameof(platformService));
             _serviceService = serviceService ?? throw new ArgumentNullException(nameof(serviceService));
             _platformRoleService = platformRoleService ?? throw new ArgumentNullException(nameof(serviceService));
         }
@@ -44,8 +63,68 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <returns>Updated builder.</returns>
         public UpdatePlatformModalViewModelBuilder SetPlatform(Platform platform)
         {
-            _platform = platform;
+            _domainModel = platform;
             return this;
+        }
+
+        /// <summary>
+        /// Takes in the view model to convert to domain model.
+        /// </summary>
+        /// <param name="viewModel">The view model to convert.</param>
+        /// <returns>The builder.</returns>
+        public UpdatePlatformModalViewModelBuilder SetViewModel(PlatformDetailsViewModel viewModel)
+        {
+            _viewModel = viewModel;
+            return this;
+        }
+
+        /// <summary>
+        /// Builds the domain model to post to the database.
+        /// </summary>
+        /// <returns>The domain model to post to the database.</returns>
+        public Platform BuildDomainModel()
+        {
+            Validate();
+            _domainModel = _platformService.Get(_viewModel.Id);
+            _domainModel.Name = _viewModel.Name;
+            if (_viewModel.RetirementYear != 0)
+            {
+                _domainModel.RetirementDate = new DateTime(_viewModel.RetirementYear, 1, 1);
+            }
+
+            if (_viewModel.SourceReleaseDate != 0)
+            {
+                _domainModel.SourceReleaseDate = new DateTime(_viewModel.SourceReleaseDate, 1, 1);
+            }
+            _domainModel.Service = _serviceService.Get(_viewModel.ServiceId);
+            _domainModel.Role = _platformRoleService.Get(_viewModel.RoleId);
+            _domainModel.Version = _viewModel.Version;
+            _domainModel.Comment = _viewModel.Comment;
+
+            if (_viewModel.StartYear != 0)
+            {
+                _domainModel.StartDate = new DateTime(_viewModel.StartYear, 1, 1);
+            }
+
+            if (_viewModel.EndYear != 0)
+            {
+                _domainModel.EndDate = new DateTime(_viewModel.EndYear, 1, 1);
+            }
+
+            return _domainModel;
+        }
+
+        /// <summary>
+        /// Ensures that the view model is in a valid state.
+        /// </summary>
+        public void Validate()
+        {
+            if (_viewModel == null)
+            {
+                throw new BuilderException(
+                    $"{nameof(SetViewModel)} not called or set to null.",
+                    nameof(SetViewModel));
+            }
         }
 
         /// <summary>
@@ -56,15 +135,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         {
             var viewModelBuilding = new UpdatePlatformModalViewModel
             {
-                Id = _platform.Id,
-                Nation = _platform.Owner.Name,
-                Name = _platform.Name,
-                ServiceId = _platform.Service.Id,
-                Version = _platform.Version,
-                RoleId = _platform.Role?.Id,
-                Comment = _platform.Comment,
-                RetirementYear = _platform.RetirementDate?.Year,
-                ReleaseDate = _platform.SourceReleaseDate.Year
+                Id = _domainModel.Id,
+                Nation = _domainModel.Owner.Name,
+                Name = _domainModel.Name,
+                ServiceId = _domainModel.Service.Id,
+                Version = _domainModel.Version,
+                RoleId = _domainModel.Role?.Id,
+                Comment = _domainModel.Comment,
+                RetirementYear = _domainModel.RetirementDate?.Year,
+                ReleaseDate = _domainModel.SourceReleaseDate.Year
             };
 
             // Populates the ComboBox for Service.
