@@ -391,7 +391,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// This is a function to determine whether the user is able to modify the <see cref="Platform"/>.
         /// </summary>
-        /// <param name="platformId">The ID needed to determine whether the user is able to modify the <see cref="Platform"/>.</param>
+        /// <param name="platformId">The Id needed to determine whether the user is able to modify the <see cref="Platform"/>.</param>
         /// <returns>An integer, 1 = read, 2 = write.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
@@ -424,7 +424,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Returns the view for <see cref="Platform"/> details.
         /// </summary>
-        /// <param name="platformId"><see cref="Platform"/> ID to retrieve <see cref="Platform"/>.</param>
+        /// <param name="platformId"><see cref="Platform"/> Id to retrieve <see cref="Platform"/>.</param>
         /// <returns>Partial View or HTTP Not Found.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
@@ -529,8 +529,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Return a boolean value as to whether a Document owner is NATO.
         /// </summary>
-        /// <param name="platform">Document Owner to determine whether is NATO.</param>
-        /// <returns>boolean value as to whether a Document Owner is NATO.</returns>
+        /// <param name="platform"><see cref="DocumentOwner"/> to determine whether is NATO.</param>
+        /// <returns>boolean value as to whether a <see cref="DocumentOwner"/> is NATO.</returns>
         public bool DocumentOwnerIsNtdlipNATO(DocumentOwner documentOwner)
         {
             var user = GetCurrentUser();
@@ -811,11 +811,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether the System User is a Head of Delegate
+        /// Return a boolean value as to whether the System <see cref="User"/> is a Head of Delegate
         /// Of a nation responsible for a <see cref="Platform"/>.
         /// </summary>
         /// <param name="platformId"><see cref="Platform"/> Id, linking to a <see cref="Platform"/>.</param>
-        /// <returns>Boolean value as to whether the System User is a Head of Delegate for the provided <see cref="Platform"/></returns>
+        /// <returns>Boolean value as to whether the System <see cref="User"/> is a Head of Delegate for the provided <see cref="Platform"/></returns>
         private bool UserIsOfPlatformNation(int platformId)
         {
             var platform = _platformService.Get(platformId);
@@ -825,11 +825,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether the System user is of the same nationality as a Document Owner.
+        /// Return a boolean value as to whether the System <see cref="User"/> is of the same nationality as a <see cref="DocumentOwner"/>.
         /// </summary>
-        /// <param name="user">System user to check for nationality for.</param>
-        /// <param name="owner">Document Owner to check for nationality for.</param>
-        /// <returns>Boolean value as to whether the System user is of the same nationality as the provided Document Owner.</returns>
+        /// <param name="user">System <see cref="User"/> to check for nationality for.</param>
+        /// <param name="owner"><see cref="DocumentOwner"/> to check for nationality for.</param>
+        /// <returns>Boolean value as to whether the System <see cref="User"/> is of the same nationality as the provided <see cref="DocumentOwner"/>.</returns>
         private bool IsOfNationality(User user, DocumentOwner owner)
         {
             var isOfNationality = false;
@@ -841,8 +841,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Retrieve the nation to whom the <see cref="Platform"/> belongs to.
         /// </summary>
-        /// <param name="platform"><see cref="Platform"/> to find owner for.</param>
-        /// <returns>Document Owner for the <see cref="Platform"/>.</returns>
+        /// <param name="platform"><see cref="Platform"/> to find <see cref="DocumentOwner"/> for.</param>
+        /// <returns><see cref="DocumentOwner"/> for the <see cref="Platform"/>.</returns>
         private DocumentOwner GetPlatformOwner(Platform platform)
         {
             var ownerId = platform.OwnerId;
@@ -852,7 +852,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Prepares the action result to be a view with the <see cref="Platform"/>s returned by the search criteria.
+        /// Prepares the <see cref="ActionResult"/> to be a view with the <see cref="Platform"/>s returned by the search criteria.
         /// </summary>
         /// <param name="model">The model to create the <see cref="MainViewModel"/> from.</param>
         /// <returns>The index view.</returns>
@@ -866,7 +866,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Prepates the action result to be a csv with the platforms returned by the search criteria.
+        /// Prepates the <see cref="ActionResult"/> to be a csv with the platforms returned by the search criteria.
         /// </summary>
         /// <param name="model">The model to export as csv.</param>
         /// <returns>An <see cref="IEnumerable{T}"/> of <see cref="Platform"/>s.</returns>
@@ -1016,10 +1016,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Create a new <see cref="Platform"/> Details model for use in the Details View.
+        /// Create a new <see cref="PlatformDetailsViewModel"/> for use in the Details View.
         /// </summary>
         /// <param name="platformID">Id of the <see cref="Platform"/> to retrieve.</param>
-        /// <returns>new <see cref="PlatformDetailsViewModel"/> Model.</returns>
+        /// <returns>new <see cref="PlatformDetailsViewModel"/>.</returns>
         private PlatformDetailsViewModel GetDetailsViewModel(int platformID)
         {
             var platform = GetRepository<Platform>().Get(platformID);
@@ -1107,7 +1107,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Add nation parameters within the search query. If the user has selected 'NATO', allow multiple ids of the NATO document owners.
+        /// Add nation parameters within the search query. If the user has selected 'NATO', allow multiple ids of the NATO <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="nationId">Id of the nation that has been selected as a search criteria.</param>
         /// <param name="builder">The builder being used to construct the query.</param>
