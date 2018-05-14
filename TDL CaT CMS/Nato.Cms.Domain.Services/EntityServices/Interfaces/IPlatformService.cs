@@ -7,5 +7,16 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     /// </summary>
     public interface IPlatformService : IBaseDbEntityService<Platform>
     {
+        /// <summary>
+        /// Deletes the provided <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="model">The domain model to delete.</param>
+        void Delete(Platform model);
+
+        /// <summary>
+        /// Deletes a <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Platform"/> to delete.</param>
+        void Delete(int id);
     }
 }
