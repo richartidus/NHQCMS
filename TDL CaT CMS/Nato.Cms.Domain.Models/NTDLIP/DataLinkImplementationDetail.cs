@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Models.NTDLIP
         /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkImplementationDetail"/> class.
         /// </summary>
-        /// <param name="platform">The <see cref="Platform"/> implementing the data link.</param>
+        /// <param name="platform">The <see cref="Platform"/> implementing the <see cref="DataLink"/>.</param>
         /// <param name="dataLink">The <see cref="DataLink"/> being implemented.</param>
         /// <param name="priority">The <see cref="DataLinkImplementationPriority"/> of the implementation.</param>
         /// <param name="id">Id of the implementation detail.</param>
@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Models.NTDLIP
         public DataLinkImplementationStatus Status { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="Platform"/> implementing the data link.
+        /// Gets or sets the <see cref="Platform"/> implementing the <see cref="DataLink"/>.
         /// </summary>
         public virtual Platform Platform { get; set; }
 
