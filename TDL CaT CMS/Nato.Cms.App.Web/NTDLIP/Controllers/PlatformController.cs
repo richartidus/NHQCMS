@@ -248,6 +248,21 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// Method for deleting a <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Platform"/> to delete.</param>
+        /// <returns>An <see cref="ActionResult"/>.</returns>
+        [HttpPost]
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult DeletePlatform(int id)
+        {
+            _platformService.Delete(id);
+
+            return default(ActionResult);
+        }
+
+        /// <summary>
         /// Return a view for adding a <see cref="DataLink"/> to the <see cref="Platform"/> model.
         /// </summary>
         /// <param name="model">Model to add the <see cref="DataLink"/> to.</param>
