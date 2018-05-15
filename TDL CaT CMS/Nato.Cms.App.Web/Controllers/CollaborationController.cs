@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -279,6 +280,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>Modal contents with list of collaborations.</returns>
         [HttpGet]
+        [RequireInTdlCatWithPermission(Permission.)]
+        [RequireInCollaboration("id")]
         public PartialViewResult CollaborationHistoryDetailsModal(int id)
         {
             var collaboration = GetRepository<DocumentCollaboration>().Get(id);
