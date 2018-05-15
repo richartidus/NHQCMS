@@ -3,17 +3,24 @@ using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.Domain.Models.Tests.NTDLIP
 {
+    /// <summary>
+    /// Unit tests for <see cref="PlatformRole"/>.
+    /// </summary>
     [TestClass]
     public class PlatformRoleTests
     {
+        /// <summary>
+        /// Ensures that when given a valid name, the name gets set.
+        /// </summary>
         [TestMethod]
-        public void NewPlatformRoleTest()
+        public void CreateNewModel_WithValidName_SetName()
         {
-            const string name = "test";
+            string platformRoleName = "PlatformRoleName";
 
-            PlatformRole role = new PlatformRole(name, 1);
+            PlatformRole platformRole = new PlatformRole(
+                platformRoleName);
 
-            Assert.AreEqual(name, role.Name);
+            Assert.AreEqual(platformRole.Name, platformRoleName);
         }
     }
 }
