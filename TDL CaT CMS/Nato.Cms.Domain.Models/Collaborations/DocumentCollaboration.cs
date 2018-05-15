@@ -94,12 +94,12 @@ namespace Nato.Cms.Domain.Models.Collaborations
         /// <summary>
         /// Gets the revision of the document being collaborated on.
         /// </summary>
-        public virtual Revision Revision { get; private set; }
+        public virtual Revision Revision { get; set; }
 
         /// <summary>
-        /// Gets the user who started the collaboration.
+        /// Gets or sets the user who started the collaboration.
         /// </summary>
-        public virtual User OriginatorUser { get; private set; }
+        public virtual User OriginatorUser { get; set; }
 
         /// <summary>
         /// Gets the collaborators working on the document.
