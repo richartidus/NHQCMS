@@ -515,6 +515,33 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Validate the parameters for a <see cref="AcknowledgeCollaboration(DocumentCollaboration, User)"/> operation.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to be validated.</param>
+        /// <param name="user">The current <see cref="User"/> to be validated.</param>
+        private void ValidateAcknowledgeCollaborationParameters(DocumentCollaboration collaboration, User user)
+        {
+            var modelErrors = new Dictionary<string, string>();
+            ValidateCollaboration(collaboration);
+            ValidateUser(user);
+
+            if (collaboration.AwaitingOriginatorAcknowledgement == false)
+            {
+                modelErrors.Add(nameof(collaboration.Status), "Collaboration is not awaiting originator acknowledgement.");
+            }
+
+            if (IsOriginator(collaboration, user) == false)
+            {
+                modelErrors.Add(nameof(user), "User is not an originator of the collaboration.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
         /// Factory method that creates the collaboration.
         /// </summary>
         /// <param name="collaborationDetails">The details of the <see cref="DocumentCollaboration"/>.</param>
