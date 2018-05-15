@@ -45,6 +45,47 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Acknowledge a <see cref="DocumentCollaboration"/>, allowing it to expire.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that is due to expire.</param>
+        /// <param name="currentUser">The <see cref="User"/> that is performing the action.</param>
+        public void AcknowledgeCollaboration(DocumentCollaboration collaboration, User currentUser)
+        {
+            ValidateAcknowledgeCollaborationParameters(collaboration, currentUser);
+
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    collaboration.AllowToExpire = true;
+                    collaboration.AwaitingOriginatorAcknowledgement = false;
+
+                    // Add history of collaboration being set to expire.
+                    collaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = currentUser,
+                        Message = $"Collaboration permitted to expire. Collaboration will now expire on {collaboration.TargetEndDate.ToLongDateString()}.",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
+                    Save(collaboration);
+                    transaction.Commit();
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.CollaborationAcknowledgedToExpire)
+                        .NotifyCollaborators(currentUser);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException(
+                        string.Format("An error occurred while acknowledging expiration of collaboration {0}.", collaboration.Id),
+                        exception);
+                }
+            }
+        }
+
+        /// <summary>
         /// Starts a phase of a collaboration on a document revision.
         /// </summary>
         /// <param name="collaborationDetails">The details of the collaboration.</param>
