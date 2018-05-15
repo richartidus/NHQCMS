@@ -15,6 +15,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     public interface IDocumentCollaborationService : IBaseDbEntityService<DocumentCollaboration>
     {
         /// <summary>
+        /// Acknowledge a <see cref="DocumentCollaboration"/>, allowing it to expire.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that is due to expire.</param>
+        /// <param name="user">The <see cref="User"/> that is performing the action.</param>
+        void AcknowledgeCollaboration(DocumentCollaboration collaboration, User user);
+
+        /// <summary>
         /// Add a message to a collaboration.
         /// </summary>
         /// <param name="collaboration">The collaboration to add the message to.</param>
