@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SelectList Roles { get; set; }
 
         /// <summary>
-        /// Gets or sets the list of available <see cref="DataLink"/>s for the user to add to the <see cref="Platform"/>.
+        /// Gets or sets a <see cref="SelectList"/> of available <see cref="DataLink"/>s for the user to add to the <see cref="Platform"/>.
         /// </summary>
         [DisplayName("Data Link")]
         public SelectList AvailableDataLinks { get; set; }
@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SelectList Services { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="DataLink"/>.
+        /// Gets or sets the <see cref="List{DataLink}"/>.
         /// </summary>
         [DisplayName("Data Links")]
         public List<DataLinkViewModel> DataLinks { get; set; }
