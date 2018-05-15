@@ -281,7 +281,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Modal contents with list of collaborations.</returns>
         [HttpGet]
         [RequireInCollaboration("id")]
-        public PartialViewResult CollaborationHistoryDetailsModal(int id)
+        public PartialViewResult CollaborationHistoryModal(int id)
         {
             var collaboration = _collaborationService.Get(id);
             return PartialView("_CollaborationHistoryModal", collaboration);
