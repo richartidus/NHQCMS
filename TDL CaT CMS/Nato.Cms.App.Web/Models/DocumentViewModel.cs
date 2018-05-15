@@ -89,9 +89,9 @@ namespace Nato.Cms.App.Web.Models
         public CollaborationSummaryViewModel CollaborationSummary { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="CollaborationHistoryModalViewModel"/>.
+        /// Gets or sets the <see cref="Collaborations.CollaborationHistoryViewModel"/>.
         /// </summary>
-        public CollaborationHistoryModalViewModel CollaborationHistoryViewModel { get; set; }
+        public CollaborationHistoryViewModel CollaborationHistoryViewModel { get; set; }
 
         /// <summary>
         /// Gets or sets the view models for a <see cref="Revision"/>, that is associated with the <see cref="Document"/>.

@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ViewModel.Id = Document.Id;
             ViewModel.Title = Document.Title;
             ViewModel.DocumentNumber = GetDocumentNumber();
-            ViewModel.CollaborationHistoryViewModel = GetCollaborationHistoryModalViewModel();
+            ViewModel.CollaborationHistoryViewModel = GetCollaborationHistoryViewModel();
             ViewModel.SecurityClassification = _latestRevision.Classification.Name;
             ViewModel.Releasability = _latestRevision.Releasability.DisplayName;
             AddPublishedRevisionsToViewModel();
@@ -567,15 +567,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Retrieves the Collaborations for the <see cref="CollaborationHistoryModalViewModel"/>.
+        /// Retrieves the Collaborations for the <see cref="CollaborationHistoryViewModel"/>.
         /// </summary>
-        /// <returns>A view model for <see cref="CollaborationHistoryModalViewModel"/>.</returns>
-        private CollaborationHistoryModalViewModel GetCollaborationHistoryModalViewModel()
+        /// <returns>A view model for <see cref="CollaborationHistoryViewModel"/>.</returns>
+        private CollaborationHistoryViewModel GetCollaborationHistoryViewModel()
         {
-            var collaborations = _collaborationService.GetAll();
+            var collaborations = _collaborationService.GetAll()
                 .Where(collaboration => collaboration.Revision.Document.Id == Document.Id);
 
-            var collaborationHistoryModalViewModel = new CollaborationHistoryModalViewModel(collaborations, Document.DocumentNumber);
+            var collaborationHistoryModalViewModel = new CollaborationHistoryViewModel(collaborations, Document.DocumentNumber);
 
             return collaborationHistoryModalViewModel;
         }
