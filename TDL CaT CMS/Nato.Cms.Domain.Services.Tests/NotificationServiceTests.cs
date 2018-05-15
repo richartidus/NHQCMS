@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Ran before each test is executed.
         /// </summary>
         [TestInitialize]
-        public void InitaliseTests()
+        public void InitializeTests()
         {
             MockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
         }
