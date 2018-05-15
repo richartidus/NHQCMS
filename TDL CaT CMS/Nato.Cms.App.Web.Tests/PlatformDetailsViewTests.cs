@@ -53,70 +53,10 @@ namespace Nato.Cms.App.Web.Tests
         /// Test that requesting a platform that does not exist returns a HTTP Not found.
         /// </summary>
         [TestMethod]
-        public void PlatformNotExist()
+        public void PlatformNotExist_ThatDoesNotExit_ReturnHttpNotFound()
         {
             var result = _controller.ViewDetails(40000) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)result.StatusCode);
-        }
-
-        /// <summary>
-        /// Test that viewing a Platform returns a view and a model.
-        /// </summary>
-        [TestMethod]
-        public void PlatformExists()
-        {
-            var platController = GetPlatformController();
-            var result = platController.ViewDetails(1) as PartialViewResult;
-            Assert.IsNotNull(result);
-            var model = result.Model as PlatformDetailsViewModel;
-            Assert.IsNotNull(model);
-        }
-
-        /// <summary>
-        /// Check that a platform is loaded with the correct data.
-        /// </summary>
-        [TestMethod]
-        public void PlatformExistWithData()
-        {
-            var platController = GetPlatformController();
-            var result = platController.ViewDetails(1) as PartialViewResult;
-            Assert.IsNotNull(result);
-            var model = result.Model as PlatformDetailsViewModel;
-            Assert.IsNotNull(model);
-            var expectedPlatform = _mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
-
-            AssertDataDisplayedIsCorrect(expectedPlatform, model);
-        }
-
-        /// <summary>
-        /// Test that a platform cannot have a null role.
-        /// </summary>
-        [TestMethod]
-        public void PlatformNullRole()
-        {
-            var platController = GetPlatformController();
-            var expectedPlatform = _mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
-            _mockUnitOfWork.Object.GetRepository<Platform>().Get(1).Role = null;
-            var result = platController.ViewDetails(1) as PartialViewResult;
-            expectedPlatform.Role = new PlatformRole(string.Empty, 1);
-            var model = result.Model as PlatformDetailsViewModel;
-            Assert.AreEqual(expectedPlatform.Role.Name, model.RoleName);
-        }
-
-        /// <summary>
-        /// Test that a plat form can have a null retirement date, with the expected behaviour being that the retirement year
-        /// is provided a null value.
-        /// </summary>
-        [TestMethod]
-        public void PlatformNullRetirementDate()
-        {
-            var expectedPlatform = _mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
-            expectedPlatform.RetirementDate = null;
-            _mockUnitOfWork.Object.GetRepository<Platform>().Get(1).RetirementDate = null;
-
-            var result = _controller.ViewDetails(1) as PartialViewResult;
-            var model = result.Model as PlatformDetailsViewModel;
-            AssertDataDisplayedIsCorrect(expectedPlatform, model);
         }
 
         /// <summary>

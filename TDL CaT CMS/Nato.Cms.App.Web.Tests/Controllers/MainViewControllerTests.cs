@@ -108,49 +108,5 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             Assert.AreEqual(0, model.TableModels.Count);
         }
-
-        [TestMethod]
-        public void SearchReturnsCorrectValuesFromTextSearchFilter()
-        {
-            var unitOfWork = MockPermissionObjectsHelper.GetMockUnitOfWork();
-            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
-            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
-            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockServiceSetup().Object);
-            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockRoleSetup().Object);
-
-            var searchModel = new SearchBarViewModel()
-            {
-                DataLinkId = null,
-                NationId = null,
-                SearchText = null,
-                SourceReleaseFrom = null,
-                DataLinkServiceFrom = null,
-                SourceReleaseTo = null,
-                DataLinkServiceTo = null,
-                Submit = "Search"
-            };
-
-            var platformService = new Mock<PlatformService>(unitOfWork.Object);
-            platformService.CallBase = true;
-            var mockPlatformService = platformService.As<IPlatformService>();
-
-            var controller = new PlatformController(
-                MockObject.Get<ILogger>(),
-                unitOfWork.Object,
-                mockPlatformService.Object,
-                MockObject.Get<IServiceService>(),
-                MockObject.Get<IPlatformRoleService>());
-
-            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
-
-            var results = controller.Index(searchModel) as ViewResult;
-
-            Assert.IsNotNull(results);
-
-            var model = results.Model as MainViewModel;
-            Assert.IsNotNull(model);
-
-            Assert.AreEqual(6, model.TableModels.Count);
-        }
     }
 }
