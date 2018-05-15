@@ -25,6 +25,14 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="AcknowledgeCollaborationViewModel"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for MVC.</remarks>
+        public AcknowledgeCollaborationViewModel()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the expiry date of the <see cref="DocumentCollaboration"/> being acknowledged.
         /// </summary>
         [Display(Name = "Expiry Date")]
