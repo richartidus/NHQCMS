@@ -11,7 +11,6 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.EntityServices.NTDLIP;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
