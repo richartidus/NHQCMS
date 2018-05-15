@@ -102,7 +102,7 @@
 
 <div class="row">
     <div class="col-lg-6">
-        @if (Model.CollaborationSummary != null)
+        @if (Model.CollaborationSummary != null && Model.CollaborationSummary.Messages.Any())
         {
             Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
         }
@@ -112,7 +112,7 @@
         }
     </div>
     <div class="col-lg-6">
-        @if (Model.CollaborationHistoryViewModel.Collaborations != null)
+        @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
         {
             Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
         }
