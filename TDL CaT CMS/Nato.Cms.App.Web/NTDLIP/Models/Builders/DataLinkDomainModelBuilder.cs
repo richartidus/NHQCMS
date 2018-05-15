@@ -67,9 +67,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         public DataLinkDomainModelBuilder(UnitOfWork unitOfWork, IDataLinkService dataLinkService, IPlatformService platformService, IPriorityService priorityService)
         {
             _dataLinkImplementationService = new DataLinkImplementationService(unitOfWork);
-            _platformService = platformService ?? throw new ArgumentNullException(nameof(platformService), "Platform Service cannot be null.");
-            _dataLinkService = dataLinkService ?? throw new ArgumentNullException(nameof(dataLinkService), "Data Link Service cannot be null.");
-            _priorityService = priorityService ?? throw new ArgumentNullException(nameof(priorityService), "Priority service cannot be null.");
+            _platformService = platformService
+                ?? throw new ArgumentNullException(nameof(platformService), "Platform Service cannot be null.");
+            _dataLinkService = dataLinkService
+                ?? throw new ArgumentNullException(nameof(dataLinkService), "Data Link Service cannot be null.");
+            _priorityService = priorityService
+                ?? throw new ArgumentNullException(nameof(priorityService), "Priority service cannot be null.");
         }
 
         /// <summary>
