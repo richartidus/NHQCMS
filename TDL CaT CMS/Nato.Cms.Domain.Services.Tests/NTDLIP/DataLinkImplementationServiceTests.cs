@@ -61,6 +61,5 @@ namespace Nato.Cms.Domain.Services.Tests.NTDLIP
             _dataLinkImplementationService.Delete(implementation.Object);
             _mockDataLinkImplementationDetailRepo.Verify(repo => repo.Delete(implementation.Object.Id));
         }
-
     }
 }
