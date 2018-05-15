@@ -26,8 +26,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// </summary>
         /// <param name="collaboration">The collaboration to add the message to.</param>
         /// <param name="message">Message to add to the collaboration.</param>
-        /// <param name="user">The user who created the message.</param>
-        void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, User user);
+        /// <param name="currentUser">The user who created the message.</param>
+        void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, User currentUser);
 
         /// <summary>
         /// Add a list of <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
