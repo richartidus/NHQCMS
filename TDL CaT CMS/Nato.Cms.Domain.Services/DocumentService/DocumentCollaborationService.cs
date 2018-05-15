@@ -189,8 +189,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var collaborationsToClose = unclosedCollaborations.Where(collaboration => collaboration.IsExpired && collaboration.AllowToExpire == true);
             var collaborationsToExtend = unclosedCollaborations.Where(collaboration => collaboration.IsExpired && collaboration.AllowToExpire == false);
 
-            // Notify Originator that collaborations are due to expire.
+            // Notify Originator that collaborations are due to expire, and have not informed the originator already.
             collaborationsToNotify
+                .Where(collaboration => collaboration.AwaitingOriginatorAcknowledgement == false)
                 .ToList()
                 .ForEach(collaboration => NotifyOriginatorOfAcknowledgementRequirement(collaboration));
 
