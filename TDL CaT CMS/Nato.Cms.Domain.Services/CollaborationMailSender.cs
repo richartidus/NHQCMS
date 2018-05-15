@@ -244,6 +244,9 @@ namespace Nato.Cms.Domain.Services
                 case CollaborationChangeReason.CollaborationDueToExpire:
                     notificationMessage = CollaborationDueToExpire();
                     break;
+                case CollaborationChangeReason.CollaborationAcknowledgedToExpire:
+                    notificationMessage = CollaborationAcknowledgedToExpire();
+                    break;
                 default:
                     notificationMessage = CollaborationActioned();
                     break;
@@ -406,9 +409,23 @@ namespace Nato.Cms.Domain.Services
         {
             var stringBuilder = new StringBuilder();
             stringBuilder.AppendLine($"Collaboration on document {_documentCollaboration.Revision.Document.DocumentName} is due to expire.");
-            stringBuilder.AppendLine($"You must acknowledge or extend it.It is due to expire on { _documentCollaboration.TargetEndDate.ToLongDateString()}.");
+            stringBuilder.AppendLine($"You must acknowledge or extend it. It is due to expire on { _documentCollaboration.TargetEndDate.ToLongDateString()}.");
             stringBuilder.AppendLine("Use the following link to extend or acknowledge the collaboration: ");
             stringBuilder.Append(_urlService.GetAbsoluteUrl("Documents", "Document", new { id = _documentCollaboration.Revision.Document.Id }));
+
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
+        /// Email body message for <see cref="DocumentCollaboration"/> that are acknowledged to expire.
+        /// </summary>
+        /// <returns>The message body.</returns>
+        private string CollaborationAcknowledgedToExpire()
+        {
+            var stringBuilder = new StringBuilder();
+            stringBuilder.AppendLine($"Collaboration on document {_documentCollaboration.Revision.Document.DocumentName} has been acknowledged for expiration by the originator.");
+            stringBuilder.AppendLine();
+            stringBuilder.AppendLine($"Collaboration will now expire on {_documentCollaboration.TargetEndDate.ToLongDateString()}");
 
             return stringBuilder.ToString();
         }
