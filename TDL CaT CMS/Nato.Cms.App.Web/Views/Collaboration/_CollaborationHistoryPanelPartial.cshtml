@@ -15,10 +15,10 @@
                         <th>End Date</th>
                         <th></th>
                     </tr>
-                    @foreach (var collaboration in Model.Collaborations)
+                    @foreach (var collaboration in Model.Collaborations.ToList())
                     {
                         <tr>
-                            <td>@collaboration.OriginatorUser.FullName</td>
+                            <td>@collaboration.OriginatorUser.DisplayName</td>
                             <td>@collaboration.StartDate</td>
                             <td>@collaboration.EndDate</td>
                             <td>
