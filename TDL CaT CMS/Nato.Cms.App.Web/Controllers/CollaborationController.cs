@@ -280,11 +280,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>Modal contents with list of collaborations.</returns>
         [HttpGet]
-        [RequireInTdlCatWithPermission(Permission.)]
         [RequireInCollaboration("id")]
         public PartialViewResult CollaborationHistoryDetailsModal(int id)
         {
-            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+            var collaboration = _collaborationService.Get(id);
             return PartialView("_CollaborationHistoryModal", collaboration);
         }
 
