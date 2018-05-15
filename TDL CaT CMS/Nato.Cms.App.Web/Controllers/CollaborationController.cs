@@ -81,6 +81,39 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes the request to acknowledge the expiration of a <see cref="DocumentCollaboration"/> request.
+        /// </summary>
+        /// <param name="viewModel">The view model containing the details of the request.</param>
+        /// <returns>The result of the requested operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireCollaborationOriginator("CollaborationId")]
+        [RequireCollaborationWithStatus("CollaborationId", DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public ActionResult AcknowledgeExpirationCollaborationModal(AcknowledgeCollaborationViewModel viewModel)
+        {
+            var documentCollaboration = _collaborationService.Get(viewModel.CollaborationId);
+            var returnViewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
+            var returnResult = PartialView("ExpirationResponse/_AcknowledgeExpirationModalBody", returnViewModel);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _collaborationService.AcknowledgeCollaboration(documentCollaboration, GetCurrentUser());
+                    returnResult = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Return the modal body for extending a <see cref="DocumentCollaboration"/>'s expiration date.
         /// </summary>
         /// <param name="id">The Id of the <see cref="DocumentCollaboration"/>'s expiration date.</param>
