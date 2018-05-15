@@ -6,6 +6,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -117,7 +118,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="documentCollaboration">List of collaborations to update in the database.</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
         /// <param name="currentUser">The current user performing the action.</param>
-        public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser)
+        public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser = null)
         {
             using (var transaction = Repository.BeginTransaction())
             {
@@ -184,17 +185,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .Where(collaboration => collaboration.EndDate == null)
                 .ToList();
 
-            // Notify Originator that collaborations are due to expire.
-            unclosedCollaborations
-            .Where(collaboration => collaboration.IsDueToExpire && collaboration.AwaitingOriginatorAcknowledgement == false)
-            .ToList()
-            .ForEach(collaboration => NotifyOriginatorOfAcknowledgementRequirement(collaboration));
+            var collaborationsToNotify = unclosedCollaborations.Where(collaboration => collaboration.IsDueToExpire && collaboration.AllowToExpire == false);
+            var collaborationsToClose = unclosedCollaborations.Where(collaboration => collaboration.IsExpired && collaboration.AllowToExpire == true);
+            var collaborationsToExtend = unclosedCollaborations.Where(collaboration => collaboration.IsExpired && collaboration.AllowToExpire == false);
 
-            // Extend Collaborations that have expired.
-            unclosedCollaborations
-            .Where(collaboration => collaboration.IsExpired)
-            .ToList()
-            .ForEach(collaboration => ExtendCollaboration(collaboration));
+            // Notify Originator that collaborations are due to expire.
+            collaborationsToNotify
+                .ToList()
+                .ForEach(collaboration => NotifyOriginatorOfAcknowledgementRequirement(collaboration));
+
+            // Extend Collaborations that have expired, but not permitted to expire.
+            collaborationsToExtend
+                .ToList()
+                .ForEach(collaboration => ExtendCollaboration(collaboration));
+
+            // End Collaborations that have expired, and been permitted to expire.
+            collaborationsToClose
+                .ToList()
+                .ForEach(collaboration => EndCollaboration(collaboration, CollaborationChangeReason.CollaborationExpired));
         }
 
         /// <summary>
