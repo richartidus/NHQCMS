@@ -1,7 +1,18 @@
 ﻿@using Nato.Cms.App.Web.Extensions
 @model int
 <div class="modal-body">
-        Acknowledge or Extend Collaboration, mate!
+    <div class="container">
+        <div class="row">
+            <div class="alert alert-info">
+                <span class="glyphicon glyphicon-info-sign"></span>
+                 This collaboration is currently awaiting acknowledgement or extension by the originator.
+                <ul>
+                    <li><strong>Acknowledge</strong><span>- Allow the collaboration to expire. Otherwise, the collaboration will continue to be extended on a daily basis.</span></li>
+                    <li><strong>Extend</strong><span> - Extend the end date of the collaboration.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </div>
 <div class="modal-footer">
     @Ajax.ModalLink(
