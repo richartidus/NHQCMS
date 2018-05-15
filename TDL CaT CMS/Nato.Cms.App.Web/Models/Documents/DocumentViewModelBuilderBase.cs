@@ -572,7 +572,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>A view model for <see cref="CollaborationHistoryModalViewModel"/>.</returns>
         private CollaborationHistoryModalViewModel GetCollaborationHistoryModalViewModel()
         {
-            var collaborations = UnitOfWork.GetRepository<DocumentCollaboration>().UnderlyingDbSet()
+            var collaborations = _collaborationService.GetAll();
                 .Where(collaboration => collaboration.Revision.Document.Id == Document.Id);
 
             var collaborationHistoryModalViewModel = new CollaborationHistoryModalViewModel(collaborations, Document.DocumentNumber);
