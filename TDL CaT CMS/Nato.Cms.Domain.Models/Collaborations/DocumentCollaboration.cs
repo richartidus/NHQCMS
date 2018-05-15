@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Models.Collaborations
         }
 
         /// <summary>
-        /// Gets the revision of the document being collaborated on.
+        /// Gets or sets the revision of the document being collaborated on.
         /// </summary>
         public virtual Revision Revision { get; set; }
 
