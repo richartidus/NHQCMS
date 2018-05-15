@@ -149,6 +149,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ViewModel.Id = Document.Id;
             ViewModel.Title = Document.Title;
             ViewModel.DocumentNumber = GetDocumentNumber();
+            ViewModel.CollaborationHistoryViewModel = GetCollaborationHistoryModalViewModel();
             ViewModel.SecurityClassification = _latestRevision.Classification.Name;
             ViewModel.Releasability = _latestRevision.Releasability.DisplayName;
             AddPublishedRevisionsToViewModel();
@@ -540,7 +541,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             ViewModel.IsCollaborator = UserIsCollaborator();
             ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
             ViewModel.IsFromOriginator = GetDocumentOwner().Id == Document.Originator.Id;
-            ViewModel.CollaborationHistoryViewModel = GetCollaborationHistoryModalViewModel();
             ViewModel.IsGroupManager =
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.Group);
             ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document);
