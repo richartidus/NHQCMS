@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.NTDLIP;
+﻿using System;
+using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
@@ -24,7 +25,14 @@ namespace Nato.Cms.Domain.Services.EntityServices.NTDLIP
         /// <param name="id">The Id of the <see cref="Platform"/> to delete.</param>
         public void Delete(int id)
         {
-            Repository.Delete(id);
+            try
+            {
+                Repository.Delete(id);
+            }
+            catch (ArgumentNullException)
+            {
+                throw new ArgumentNullException(nameof(id), "The Id cannot be null");
+            }
         }
 
         /// <summary>
@@ -33,7 +41,14 @@ namespace Nato.Cms.Domain.Services.EntityServices.NTDLIP
         /// <param name="model">The <see cref="Platform"/> to delete.</param>
         public void Delete(Platform model)
         {
-            Repository.Delete(model.Id);
+            try
+            {
+                Repository.Delete(model.Id);
+            }
+            catch (ArgumentNullException)
+            {
+                throw new ArgumentNullException(nameof(model.Id), "The model cannot be null");
+            }
         }
     }
 }
