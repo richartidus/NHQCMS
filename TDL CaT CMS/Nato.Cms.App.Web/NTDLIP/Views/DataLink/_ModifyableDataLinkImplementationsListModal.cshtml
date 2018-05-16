@@ -1,14 +1,12 @@
 ﻿@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.App.Web.NTDLIP.Models
-@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.UpdateDataLinkListItemViewModel>
+@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.DataLinkImplementationListItemViewModel>
 <div class="modal-body">
-    @if (Model.FirstOrDefault().Response == true)
-    {
-        <div class="alert alert-success alert-dismissible" role="alert">
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <strong>Success!</strong> @Model.FirstOrDefault().ResponseMessage
+    <div class="row-fluid">
+        <div class="form-group">
+            @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
         </div>
-    }
+    </div>
     <table class="table table-striped">
         <thead>
             <tr>
@@ -20,21 +18,21 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (UpdateDataLinkListItemViewModel Datalink in Model)
+            @foreach (DataLinkImplementationListItemViewModel ModelListItem in Model)
             {
                 <tr>
-                    <td>@Datalink.Name</td>
-                    <td>@Datalink.Priority</td>
-                    <td>@Datalink.StartYear</td>
-                    <td>@Datalink.EndYear</td>
+                    <td>@ModelListItem.Name</td>
+                    <td>@ModelListItem.Priority</td>
+                    <td>@ModelListItem.StartYear</td>
+                    <td>@ModelListItem.EndYear</td>
                     <td>
                         <div class="pull-right">
                             @Ajax.ModalLink(
                               "Modify",
-                              $"Modify Data Link {Datalink.Name}",
-                              "ModifyDataLinkModal",
+                              $"Modify Data Link {ModelListItem.Name}",
+                              "EditDataLinkImplementationModal",
                               "DataLinkImplementation",
-                              new { dataLinkId = Datalink.Id, platformId = Datalink.PlatformId },
+                              new { dataLinkImplementationId = ModelListItem.Id, platformId = ModelListItem.PlatformId },
                               new { @class = "btn btn-primary btn-block" },
                               AjaxModalSize.Small)
                         </div>
@@ -48,9 +46,9 @@
     @Ajax.ModalLink(
         "Add Data Link",
         "Add Data Link",
-        "AddDataLinkModal",
+        "AddDataLinkImplementationModal",
         "DataLinkImplementation",
-        new { id = Model.FirstOrDefault().PlatformId, dataLinkId = Model.FirstOrDefault().Id },
+        new { platformId = Model.FirstOrDefault().PlatformId },
         new { @class = "btn btn-primary" },
         AjaxModalSize.Small)
 </div>
