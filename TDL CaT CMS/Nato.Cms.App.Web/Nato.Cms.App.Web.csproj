@@ -943,7 +943,6 @@
     <Content Include="NTDLIP\Views\Platform\_EditDataLinks.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDetailsView.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
-    <Content Include="NTDLIP\Views\Shared\_PlatformEditModal.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_SearchBarPartial.cshtml" />
     <Content Include="Scripts\Helpers\ajaxModalHelpers.js" />
     <Content Include="Scripts\bootbox.min.js" />
