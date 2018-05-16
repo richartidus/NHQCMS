@@ -57,16 +57,16 @@
                              $"Modify: {platform.Platform}",
                              "UpdatePlatformModal",
                              "Platform",
-                             new { id = platform.PlatformId },
+                             new { platformId = platform.PlatformId },
                              new { @class = "btn btn-primary btn-block" },
                              AjaxModalSize.Large)
 
                         @Ajax.ModalLink(
                              "Data Links",
                              $"Modify Data Links for {platform.Platform}",
-                             "EditDataLinksModal",
-                             "Platform",
-                             new { id = platform.PlatformId },
+                             "ModifyableDataLinkImplementationsListModal",
+                             "DataLinkImplementation",
+                             new { platformId = platform.PlatformId },
                              new { @class = "btn btn-default btn-block" })
                     }
                     else if (platform.CanEdit == 1)
@@ -76,16 +76,16 @@
                              $"Details: {platform.Platform}",
                              "platformDetailsView",
                              "Platform",
-                             new { id = platform.PlatformId },
+                             new { platformId = platform.PlatformId },
                              new { @class = "btn btn-primary btn-block" },
                              AjaxModalSize.Large)
 
                         @Ajax.ModalLink(
                              "Data Links",
                              $"Data Links for {platform.Platform}",
-                             "ViewDataLinksModal",
-                             "Platform",
-                             new { id = platform.PlatformId },
+                             "DataLinkImplementationsListModal",
+                             "DataLinkImplementation",
+                             new { platformId = platform.PlatformId },
                              new { @class = "btn btn-default btn-block" })
                     }
                 </td>
