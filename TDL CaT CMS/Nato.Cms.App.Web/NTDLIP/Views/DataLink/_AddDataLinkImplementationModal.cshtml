@@ -1,10 +1,8 @@
-﻿@using Nato.Cms.App.Web.Extensions
-@using Nato.Cms.App.Web.NTDLIP.Models
-@model Nato.Cms.App.Web.NTDLIP.Models.UpdateDataLinkListItemViewModel
+﻿@model Nato.Cms.App.Web.NTDLIP.Models.DataLinkImplementationListItemViewModel
 @{
     // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
     // binding.
-    const string formId = "addDataLinkForm";
+    const string formId = "addDataLinkImplementationForm";
 
     // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
     var ajaxOptions = new AjaxOptions
@@ -94,8 +92,8 @@
         /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
          $.ajax({
                 beforeSend: function () { ajaxModalHelpers.onBegin($.ajaxSettings.xhr(), "Edit Data Links", ""); },
-                url: '@Url.Action("EditDataLinksModalWithResponse", "Platform")',
-                data: { id: @Model.PlatformId, response: true, responseMessage: "Data Link successfully added!" }
+                url: '@Url.Action("ModifyableDataLinkImplementationsListModal", "DataLinkImplementation")',
+                data: { platformId: @Model.PlatformId }
             }).error(function (data) {
                 ajaxModalHelpers.onFailure(data);
             }).success(function (data) {
