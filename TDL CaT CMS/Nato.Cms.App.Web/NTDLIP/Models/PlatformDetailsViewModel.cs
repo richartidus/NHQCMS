@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Gets or sets the Id of the avaiable <see cref="DataLink"/> Id.
         /// </summary>
         [DisplayName("Data Link")]
-        public int AvailableDataLinkID { get; set; }
+        public int AvailableDataLinkId { get; set; }
 
         /// <summary>
         /// Gets or sets the PriorityId of the a <see cref="DataLink"/>.
