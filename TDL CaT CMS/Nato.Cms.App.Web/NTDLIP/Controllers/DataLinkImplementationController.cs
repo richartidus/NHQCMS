@@ -71,19 +71,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// A method that builds and returns a <see cref="PartialViewResult"/> for modifying a <see cref="DataLink"/>.
         /// </summary>
-        /// <param name="dataLinkId">The Id of the <see cref="DataLink"/> to modify.</param>
+        /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationDetail"/> to modify.</param>
         /// <param name="platformId">The Id of the <see cref="Platform"/> to include in the model.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult ModifyDataLinkModal(int dataLinkId, int platformId)
+        public PartialViewResult ModifyDataLinkModal(int dataLinkImplementationId, int platformId)
         {
-            var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkId);
+            var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
+            var platform = _platformService.Get(platformId);
 
             var viewModel = new DataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
-                            .SetDataLinkImplementation(dataLinkImplementation)
-                            .Build();
+                            .SetPlatform(platform)
+                            .Build(dataLinkImplementation);
 
             viewModel.PlatformId = platformId;
 
@@ -101,10 +102,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         public PartialViewResult AddDataLinkModal(int id, int dataLinkId)
         {
-            var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkId);
             var viewModel = new DataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
-                            .SetDataLinkImplementation(dataLinkImplementation)
-                            .BuildEmpty();
+                            .Build();
 
             viewModel.PlatformId = id;
 

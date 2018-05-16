@@ -27,6 +27,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         private DataLinkImplementationDetail _dataLinkImplementation;
 
         /// <summary>
+        /// The <see cref="Platform"/> to construct a new view model from.
+        /// </summary>
+        private Platform _platform;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DataLinkModalViewModelBuilder"/> class.
         /// </summary>
         /// <param name="datalinkService">Service for interacting with <see cref="DataLink"/> entities.</param>
@@ -40,13 +45,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Sets the <see cref="DataLinkImplementationDetail"/> to build a <see cref="UpdateDataLinkListItemViewModel"/> with.
+        /// Sets the <see cref="Platform"/>.
         /// </summary>
-        /// <param name="model"><see cref="DataLinkImplementationDetail"/> to build with.</param>
+        /// <param name="platform">The <see cref="Platform"/> to set.</param>
         /// <returns>This builder.</returns>
-        public DataLinkModalViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail model)
+        public DataLinkModalViewModelBuilder SetPlatform(Platform platform)
         {
-            _dataLinkImplementation = model;
+            _platform = platform;
             return this;
         }
 
@@ -58,15 +63,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         {
             var viewModelBuilding = new UpdateDataLinkListItemViewModel
             {
-                Id = _dataLinkImplementation.Id,
-                Name = _dataLinkImplementation.DataLink.Name,
-                Priority = _dataLinkImplementation.DataLinkImplementationPriority.Name,
-                StartYear = _dataLinkImplementation.StartDate.Year,
-                EndYear = _dataLinkImplementation.EndDate.Year,
-                PriorityId = _dataLinkImplementation.PriorityId,
                 DataLinks = GetDataLinksSelectList(),
-                Priorities = GetPrioritiesSelectList(),
-                DataLinkId = _dataLinkImplementation.DataLink.Id
+                Priorities = GetPrioritiesSelectList()
             };
 
             return viewModelBuilding;
@@ -75,16 +73,37 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <summary>
         /// Builds <see cref="UpdateDataLinkListItemViewModel"/>.
         /// </summary>
+        /// <param name="model">The <see cref="DataLinkImplementationDetail"/> to construct a view model with.</param>
         /// <returns><see cref="UpdateDataLinkListItemViewModel"/>.</returns>
-        public UpdateDataLinkListItemViewModel BuildEmpty()
+        public UpdateDataLinkListItemViewModel Build(DataLinkImplementationDetail model)
         {
+            SetDataLinkImplementation(model);
             var viewModelBuilding = new UpdateDataLinkListItemViewModel
             {
+                Id = _dataLinkImplementation.Id,
+                Name = _dataLinkImplementation.DataLink.Name,
+                Priority = _dataLinkImplementation.DataLinkImplementationPriority.Name,
+                StartYear = _dataLinkImplementation.StartDate.Year,
+                EndYear = _dataLinkImplementation.EndDate.Year,
+                PriorityId = _dataLinkImplementation.PriorityId,
                 DataLinks = GetDataLinksSelectList(),
-                Priorities = GetPrioritiesSelectList()
+                Priorities = GetPrioritiesSelectList(),
+                DataLinkId = _dataLinkImplementation.DataLink.Id,
+                PlatformId = _platform.Id
             };
 
             return viewModelBuilding;
+        }
+
+        /// <summary>
+        /// Sets the <see cref="DataLinkImplementationDetail"/> to build a <see cref="UpdateDataLinkListItemViewModel"/> with.
+        /// </summary>
+        /// <param name="model"><see cref="DataLinkImplementationDetail"/> to build with.</param>
+        /// <returns>This builder.</returns>
+        private DataLinkModalViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail model)
+        {
+            _dataLinkImplementation = model;
+            return this;
         }
 
         /// <summary>
