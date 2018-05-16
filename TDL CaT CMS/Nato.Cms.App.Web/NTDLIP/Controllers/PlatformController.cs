@@ -44,6 +44,21 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private readonly IPlatformRoleService _platformRoleService;
 
         /// <summary>
+        /// Service for working with <see cref="DataLinkImplementationPriority"/> entities.
+        /// </summary>
+        private readonly IPriorityService _priorityService;
+
+        /// <summary>
+        /// Service for working with <see cref="DataLink"/> entities.
+        /// </summary>
+        private readonly IDataLinkService _dataLinkService;
+
+        /// <summary>
+        /// Service for working with <see cref="DataLinkImplementationDetail"/> entities.
+        /// </summary>
+        private readonly IDataLinkImplementationService _dataLinkImplementationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="PlatformController"/> class.
         /// </summary>
         /// <param name="logger"><see cref="ILogger"/> to write log messages to.</param>
@@ -51,17 +66,33 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformService">Service for working with <see cref="Platform"/> entities.</param>
         /// <param name="serviceService">Service for working with <see cref="Service"/> entities.</param>
         /// <param name="platformRoleService">Service for working with <see cref="PlatformRole"/> entities.</param>
+        /// <param name="priorityService">Service for working with <see cref="DataLinkImplementationPriority"/> entities.</param>
+        /// <param name="dataLinkService">Service for working with <see cref="DataLink"/> entities.</param>
+        /// <param name="dataLinkImplementationService">Service for working with <see cref="DataLinkImplementationDetail"/> entities.</param>
         public PlatformController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IPlatformService platformService,
             IServiceService serviceService,
-            IPlatformRoleService platformRoleService)
+            IPlatformRoleService platformRoleService,
+            IPriorityService priorityService,
+            IDataLinkService dataLinkService,
+            IDataLinkImplementationService dataLinkImplementationService)
             : base(logger, unitOfWork)
         {
-            _platformService = platformService ?? throw new ArgumentNullException(nameof(platformService));
-            _serviceService = serviceService ?? throw new ArgumentNullException(nameof(serviceService));
-            _platformRoleService = platformRoleService ?? throw new ArgumentNullException(nameof(platformRoleService));
+            _platformService = platformService
+                ?? throw new ArgumentNullException(nameof(platformService));
+            _serviceService = serviceService
+                ?? throw new ArgumentNullException(nameof(serviceService));
+            _platformRoleService = platformRoleService
+                ?? throw new ArgumentNullException(nameof(platformRoleService));
+            _priorityService = priorityService
+                ?? throw new ArgumentNullException(nameof(priorityService));
+            _dataLinkService = dataLinkService
+                ?? throw new ArgumentNullException(nameof(dataLinkService));
+            _dataLinkImplementationService = dataLinkImplementationService
+                ?? throw new ArgumentNullException(nameof(dataLinkImplementationService));
+
         }
 
         /// <summary>
@@ -73,7 +104,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             MainViewModel model = CreateMainViewModel();
 
-            var platforms = GetRepository<Platform>().Get();
+            var platforms = _platformService.GetAll().ToList();
             model.TableModels = ConvertDomainModelsToIndexViewModels(platforms);
 
             return View("../../NTDLIP/Views/Platform/Index", model);
@@ -136,12 +167,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAjaxAntiForgeryToken]
         public void Delete(PlatformDetailsViewModel model)
         {
-            var platformRepo = GetRepository<Platform>();
             try
             {
                 if (UserIsOfPlatformNation(model.Id))
                 {
-                    platformRepo.Delete(model.Id);
+                    _platformService.Delete(model.Id);
                     TempData["Message"] = new ProcessViewModelMessage(
                         MessageType.Success,
                         "Platform deleted successfully.");
@@ -191,10 +221,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public PartialViewResult AddLink(PlatformDetailsViewModel model)
         {
             var partialView = default(PartialViewResult);
-            var dataLinkRepo = GetRepository<DataLink>();
             try
             {
-                var dataLink = dataLinkRepo.Get(model.AvailableDataLinkID);
+                var dataLink = _dataLinkService.Get(model.AvailableDataLinkId);
                 var dataLinkViewModel = ConvertDataLinkToViewModel(dataLink);
                 RemoveMainViewEntryValidation();
                 if (ModelState.IsValid)
@@ -300,12 +329,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult New(PlatformDetailsViewModel model)
         {
             var returnView = default(ActionResult);
-            var platformRepo = GetRepository<Platform>();
             RemoveDataLinkEntryValidation();
             if (ModelState.IsValid)
             {
                 var domainModel = ConvertToDomainModel(model);
-                platformRepo.Save(domainModel);
+                _platformService.Save(domainModel);
                 returnView = RedirectToAction("Index");
             }
             else
@@ -440,7 +468,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAjaxAntiForgeryToken]
         public JsonResult GetModelDataLinkReadOnly(int platformId, int dataLinkId)
         {
-            var platform = GetRepository<Platform>().Get(platformId);
+            var platform = _platformService.Get(platformId);
             var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
             ModelState.Clear();
             return Json(
@@ -519,7 +547,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAntiForgeryToken]
         private void UpdateAndSavePlatform(PlatformDetailsViewModel model)
         {
-            var platform = GetRepository<Platform>().Get(model.Id);
+            var platform = _platformService.Get(model.Id);
             platform.Comment = model.Comment;
             platform.Name = model.Name;
             platform.PlatformRoleId = model.RoleId;
@@ -557,16 +585,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">The model to take values from.</param>
         private void SaveNewDataLinkImplementation(DataLinkImplementationViewModel model)
         {
-            var repo = GetRepository<DataLinkImplementationDetail>();
-            var platform = GetRepository<Platform>().Get(model.PlatformId);
-            var dataLink = GetRepository<DataLink>().Get(model.DataLinkId);
-            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
+            var platform = _platformService.Get(model.PlatformId);
+            var dataLink = _dataLinkService.Get(model.DataLinkId);
+            var priority = _priorityService.Get(model.PriorityId);
             var newDataLinkImplementation = new DataLinkImplementationDetail(platform, dataLink, priority)
             {
                 StartDate = new DateTime(model.StartDate, 1, 1),
                 EndDate = new DateTime(model.EndDate, 1, 1)
             };
-            repo.Save(newDataLinkImplementation);
+            _dataLinkImplementationService.Save(newDataLinkImplementation);
         }
 
         /// <summary>
@@ -602,8 +629,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="detail"><see cref="DataLinkImplementationDetail"/> to delete.</param>
         private void DeleteDataLinkImplementation(DataLinkImplementationDetail detail)
         {
-            var repo = GetRepository<DataLinkImplementationDetail>();
-            repo.Delete(detail.Id);
+            _dataLinkImplementationService.Delete(detail.Id);
         }
 
         /// <summary>
@@ -615,11 +641,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             DataLinkImplementationDetail detail,
             DataLinkImplementationViewModel viewModel)
         {
-            var repo = GetRepository<DataLinkImplementationDetail>();
             detail.PriorityId = viewModel.PriorityId;
             detail.StartDate = new DateTime(viewModel.StartDate, 1, 1);
             detail.EndDate = new DateTime(viewModel.EndDate, 1, 1);
-            repo.Save(detail);
+            _dataLinkImplementationService.Save(detail);
         }
 
         /// <summary>
@@ -627,7 +652,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         private void RemoveDataLinkEntryValidation()
         {
-            ModelState.Remove("AvailableDataLinkID");
+            ModelState.Remove("AvailableDataLinkId");
             ModelState.Remove("PriorityID");
             ModelState.Remove("StartYear");
             ModelState.Remove("EndYear");
@@ -684,9 +709,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkViewModel"><see cref="DataLinkViewModel"/> to add to the existing <see cref="PlatformDetailsViewModel"/>.</param>
         private void AddNewDataLinkToViewModel(PlatformDetailsViewModel model, DataLinkViewModel dataLinkViewModel)
         {
-            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
+            var priority = _priorityService.Get(model.PriorityId);
             var implementation = NewDataLinkImplementationViewModel(0, model.StartYear, model.EndYear, priority);
-            implementation.DataLinkId = model.AvailableDataLinkID;
+            implementation.DataLinkId = model.AvailableDataLinkId;
             dataLinkViewModel.ImplementationDetail = implementation;
             if (model.DataLinks == null)
             {
@@ -703,10 +728,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Model with <see cref="SelectList"/>s appended.</returns>
         private PlatformDetailsViewModel AppendModelLists(PlatformDetailsViewModel model)
         {
-            var services = GetRepository<Service>().Get();
-            var roles = GetRepository<PlatformRole>().Get();
-            var dataLinks = GetRepository<DataLink>().Get();
-            var priorities = GetRepository<DataLinkImplementationPriority>().Get();
+            var services = _serviceService.GetAll().ToList();
+            var roles = _platformRoleService.GetAll().ToList();
+            var dataLinks = _dataLinkService.GetAll().ToList();
+            var priorities = _priorityService.GetAll().ToList();
             model.Services = new SelectList(services, "Id", "Name");
             model.Roles = new SelectList(roles, "Id", "Name");
             model.AvailableDataLinks = new SelectList(dataLinks, "Id", "Name");
@@ -915,7 +940,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             try
             {
-                var platform = GetRepository<Platform>().Get(platformId);
+                var platform = _platformService.Get(platformId);
                 return platform != null;
             }
             catch (EntityNotFoundException)
@@ -931,7 +956,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>new <see cref="PlatformDetailsViewModel"/>.</returns>
         private PlatformDetailsViewModel GetDetailsViewModel(int platformID)
         {
-            var platform = GetRepository<Platform>().Get(platformID);
+            var platform = _platformService.Get(platformID);
 
             var model = new PlatformDetailsViewModel()
             {
@@ -963,8 +988,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private List<DataLinkViewModel> CreateDataLinkModels(
             ICollection<DataLinkImplementationDetail> dataLinkImplementations)
         {
-            var dataLinks = GetRepository<DataLink>().Get();
-            var priorities = GetRepository<DataLinkImplementationPriority>().Get();
+            var dataLinks = _dataLinkService.GetAll().ToList();
+            var priorities = _priorityService.GetAll().ToList();
             List<DataLinkViewModel> dataLinkModels = new List<DataLinkViewModel>();
             foreach (var implementation in dataLinkImplementations)
             {
@@ -1005,7 +1030,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             if (searchCriteria == default(Specification<Platform>))
             {
-                platforms = GetRepository<Platform>().Get();
+                platforms = _platformService.GetAll().ToList();
             }
             else
             {
@@ -1139,15 +1164,15 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             selectListItems.Add(selectListItem);
             searchModel.Nations = new SelectList(selectListItems.OrderBy(n => n.Text), "Value", "Text");
 
-            var datalinks = GetRepository<DataLink>().Get().OrderBy(dl => dl.Name);
+            var datalinks = _dataLinkService.Get().OrderBy(dl => dl.Name);
             searchModel.DataLinks = new SelectList(datalinks, "Id", "Name");
         }
 
         private Platform ConvertToDomainModel(PlatformDetailsViewModel model)
         {
-            var role = GetRepository<PlatformRole>().Get(model.RoleId);
+            var role = _platformRoleService.Get(model.RoleId);
             var documentOwner = GetRepository<DocumentOwner>().Get(model.NationId);
-            var service = GetRepository<Service>().Get(model.ServiceId);
+            var service = _serviceService.Get(model.ServiceId);
             var domainModel = default(Platform);
             if (model.Id == 0)
             {
@@ -1155,7 +1180,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             else
             {
-                domainModel = GetRepository<Platform>().Get(model.Id);
+                domainModel = _platformService.Get(model.Id);
             }
 
             domainModel.Comment = model.Comment;
@@ -1181,12 +1206,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Convert a domain <see cref="DataLink"/> to a <see cref="DataLinkViewModel"/>.
         /// </summary>
         /// <param name="dataLink"><see cref="DataLink"/> to convert to a <see cref="DataLinkViewModel"/>.</param>
-        /// <returns><see cref="DataLinkViewModel"/>.</returns>
+        /// <returns><see cref="DataLinkViewModel"/>.</returns> 
         private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
-            var dataImplementationRepo = GetRepository<DataLinkImplementationDetail>();
-            var priorityRepo = GetRepository<DataLinkImplementationPriority>();
-            var priorities = priorityRepo.Get();
+            var priorities = _priorityService.GetAll().ToList();
             var viewModel = new DataLinkViewModel()
             {
                 DataLinkId = dataLink.Id,
@@ -1225,8 +1248,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             DataLinkImplementationViewModel model,
             Platform platform)
         {
-            var dataLink = GetRepository<DataLink>().Get(model.DataLinkId);
-            var priority = GetRepository<DataLinkImplementationPriority>().Get(model.PriorityId);
+            var dataLink = _dataLinkService.Get(model.DataLinkId);
+            var priority = _priorityService.Get(model.PriorityId);
             var domainModel = new DataLinkImplementationDetail(platform, dataLink, priority, model.Id)
             {
                 EndDate = new DateTime(model.EndDate, 1, 1),
