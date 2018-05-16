@@ -25,14 +25,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NTDLIP
         /// <param name="id">The Id of the <see cref="Platform"/> to delete.</param>
         public void Delete(int id)
         {
-            try
-            {
-                Repository.Delete(id);
-            }
-            catch (ArgumentNullException)
-            {
-                throw new ArgumentNullException(nameof(id), "The Id cannot be null");
-            }
+            Repository.Delete(id);
         }
 
         /// <summary>
@@ -41,14 +34,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NTDLIP
         /// <param name="model">The <see cref="Platform"/> to delete.</param>
         public void Delete(Platform model)
         {
-            try
-            {
-                Repository.Delete(model.Id);
-            }
-            catch (ArgumentNullException)
-            {
-                throw new ArgumentNullException(nameof(model.Id), "The model cannot be null");
-            }
+            Repository.Delete(model.Id);
         }
     }
 }
