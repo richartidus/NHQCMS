@@ -50,7 +50,7 @@
                     @Html.DisplayFor(m => platform.RetirementYear)
                 </td>
                 <td>
-                    @if (platform.CanEdit == 2)
+                    @if (platform.CanEdit == true)
                     {
                         @Ajax.ModalLink(
                              "Details",
@@ -69,7 +69,7 @@
                              new { platformId = platform.PlatformId },
                              new { @class = "btn btn-default btn-block" })
                     }
-                    else if (platform.CanEdit == 1)
+                    else if (platform.CanEdit == false)
                     {
                         @Ajax.ModalLink(
                              "Details",

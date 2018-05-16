@@ -321,12 +321,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// This is a function to determine whether the user is able to modify the <see cref="Platform"/>.
         /// </summary>
         /// <param name="platformId">The Id needed to determine whether the user is able to modify the <see cref="Platform"/>.</param>
-        /// <returns>An integer, 1 = read, 2 = write.</returns>
+        /// <returns>true or false.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
-        public int DetermineReadWriteStatus(int platformId)
+        public bool DetermineReadWriteStatus(int platformId)
         {
-            int status = 0;
+            bool canEdit = false;
             if (PlatformExists(platformId))
             {
                 PlatformDetailsViewModel model = new PlatformDetailsViewModel();
@@ -335,19 +335,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 if (UserIsOfPlatformNation(model.Id) &&
                     CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipPlatformManagement))
                 {
-                    status = 2;
+                    canEdit = true;
                 }
                 else
                 {
-                    status = 1;
+                    canEdit = false;
                 }
             }
             else
             {
-                status = 0;
+                canEdit = false;
             }
 
-            return status;
+            return canEdit;
         }
 
         /// <summary>

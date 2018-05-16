@@ -45,8 +45,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string RetirementYear { get; set; }
 
         /// <summary>
-        /// Gets or sets the value indicating whether the user is able to modify a <see cref="Platform"/>.
+        /// Gets or sets a value indicating whether the user is able to modify a <see cref="Platform"/>.
         /// </summary>
-        public int CanEdit { get; set; }
+        public bool CanEdit { get; set; }
     }
 }
