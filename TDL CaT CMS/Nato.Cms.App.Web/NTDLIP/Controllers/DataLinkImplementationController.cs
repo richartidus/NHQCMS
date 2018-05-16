@@ -190,36 +190,32 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_EditDataLinksModal.cshtml`.
+        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_ModifyableDataLinkImplementationsListModal.cshtml`.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="DataLinkImplementationDetail"/> to delete.</param>
-        /// <param name="platformId">The Id of the <see cref="Platform"/> to build a <see cref="UpdateDataLinkListItemViewModel"/> with.</param>
-        /// <param name="response">A boolean to indicate whether a response is needed or not.</param>
-        /// <param name="responseMessage">The response body.</param>
+        /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationDetail"/> to delete.</param>
+        /// <param name="platformId">The Id of the <see cref="Platform"/> to build a <see cref="DataLinkImplementationListItemViewModel"/> with.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult DeleteLink(int id, int platformId, bool response, string responseMessage)
+        public PartialViewResult DeleteDataLinkImplementation(int dataLinkImplementationId, int platformId)
         {
-            var dataLinkImplementation = _dataLinkImplementationService.Get(id);
+            var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
             _dataLinkImplementationService.Delete(dataLinkImplementation);
 
-            return PartialView("../../NTDLIP/Views/DataLink/_EditDataLinksModal", CreateEditDataLinksModel(platformId, response, responseMessage));
+            return PartialView("../../NTDLIP/Views/DataLink/_ModifyableDataLinkImplementationsListModal", CreateViewModelForEditDataLinkImplementationModal(platformId));
         }
 
-        private IEnumerable<UpdateDataLinkListItemViewModel> CreateEditDataLinksModel(int id, bool response, string responseMessage)
+        private IEnumerable<DataLinkImplementationListItemViewModel> CreateViewModelForEditDataLinkImplementationModal(int platformId)
         {
-            var viewModel = _platformService.Get(id).DataLinks.Select(datalink => new UpdateDataLinkListItemViewModel
+            var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
             {
                 Id = datalink.Id,
-                PlatformId = id,
+                PlatformId = platformId,
                 Name = datalink.DataLink.Name,
                 StartYear = datalink.StartDate.Year,
                 EndYear = datalink.EndDate.Year,
                 Priority = datalink.DataLinkImplementationPriority.Name,
-                Response = response,
-                ResponseMessage = responseMessage
             });
 
             return viewModel;
