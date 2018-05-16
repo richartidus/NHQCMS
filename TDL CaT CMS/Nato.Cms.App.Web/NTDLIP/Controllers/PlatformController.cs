@@ -118,11 +118,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult EditPlatform(PlatformDetailsViewModel model)
         {
-            var builder = new UpdatePlatformModalViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService);
-            var domainModel = builder
+            var domainModel = new PlatformDomainModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
                 .SetViewModel(model)
-                .BuildDomainModel();
-
+                .Build();
 
             _platformService.Save(domainModel);
 
