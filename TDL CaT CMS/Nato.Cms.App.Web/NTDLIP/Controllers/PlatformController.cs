@@ -167,14 +167,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// Method for deleting a <see cref="Platform"/>.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="Platform"/> to delete.</param>
+        /// <param name="platformId">The Id of the <see cref="Platform"/> to delete.</param>
         /// <returns>An <see cref="ActionResult"/>.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult DeletePlatform(int id)
+        public ActionResult DeletePlatform(int platformId)
         {
-            _platformService.Delete(id);
+            _platformService.Delete(platformId);
 
             return default(ActionResult);
         }
