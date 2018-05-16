@@ -77,53 +77,73 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult ModifyDataLinkModal(int dataLinkImplementationId, int platformId)
+        public PartialViewResult EditDataLinkImplementationModal(int dataLinkImplementationId, int platformId)
         {
             var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
             var platform = _platformService.Get(platformId);
 
-            var viewModel = new DataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
+            var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
+                            .SetDataLinkImplementation(dataLinkImplementation)
                             .SetPlatform(platform)
-                            .Build(dataLinkImplementation);
+                            .Build();
 
-            viewModel.PlatformId = platformId;
-
-            return PartialView("../../NTDLIP/Views/DataLink/_ModifyDataLink", viewModel);
+            return PartialView("../../NTDLIP/Views/DataLink/_EditDataLinkImplementationModal", viewModel);
         }
 
         /// <summary>
-        /// A method that builds and returns a <see cref="PartialViewResult"/> for adding a <see cref="DataLink"/>.
+        /// Gets the modal contents for updating the <see cref="DataLinkImplementationDetail"/>s of a <see cref="Platform"/>.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="Platform"/> to add the <see cref="DataLink"/> to.</param>
-        /// <param name="dataLinkId">The Id of the <see cref="DataLink"/> to add.</param>
+        /// <param name="platformId">The <see cref="Platform"/> Id.</param>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
+        [HttpGet]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        public PartialViewResult ModifyableDataLinkImplementationsListModal(int platformId)
+        {
+            var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
+            {
+                Id = datalink.Id,
+                PlatformId = platformId,
+                Name = datalink.DataLink.Name,
+                StartYear = datalink.StartDate.Year,
+                EndYear = datalink.EndDate.Year,
+                Priority = datalink.DataLinkImplementationPriority.Name
+            });
+
+            return PartialView("../../NTDLIP/Views/DataLink/_ModifyableDataLinkImplementationsListModal", viewModel);
+        }
+
+        /// <summary>
+        /// A method that builds and returns a <see cref="PartialViewResult"/> for adding a <see cref="DataLinkImplementationDetail"/>.
+        /// </summary>
+        /// <param name="platformId">The Id of the <see cref="Platform"/> associated to the <see cref="DataLinkImplementationDetail"/>.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult AddDataLinkModal(int id, int dataLinkId)
+        public PartialViewResult AddDataLinkImplementationModal(int platformId)
         {
-            var viewModel = new DataLinkModalViewModelBuilder(_dataLinkService, _priorityService)
+            var platform = _platformService.Get(platformId);
+            var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
+                            .SetPlatform(platform)
                             .Build();
 
-            viewModel.PlatformId = id;
-
-            return PartialView("../../NTDLIP/Views/DataLink/_AddDataLink", viewModel);
+            return PartialView("../../NTDLIP/Views/DataLink/_AddDataLinkImplementationModal", viewModel);
         }
 
         /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_EditDataLinksModal.cshtml`.
+        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_ModifyableDataLinkImplementationsListModal.cshtml`.
         /// </summary>
         /// <param name="model">The model containing the data needed to post to the database.</param>
         /// <returns>An <see cref="ActionResult"/>.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult SaveLink(UpdateDataLinkListItemViewModel model)
+        public ActionResult SaveLink(DataLinkImplementationListItemViewModel model)
         {
-            var builder = new DataLinkDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
+            var builder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
             var domainModel = builder
                 .SetViewModel(model)
-                .BuildNew();
+                .Build();
 
             _dataLinkImplementationService.Save(domainModel);
 
