@@ -151,16 +151,35 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_EditDataLinksModal.cshtml`.
+        /// Gets the modal contents for updating a <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="platformId">The Id of the <see cref="Platform"/> to view the <see cref="DataLinkImplementationDetail"/>s for.</param>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
+        public PartialViewResult DataLinkImplementationsListModal(int platformId)
+        {
+            var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkListItemViewModel
+            {
+                Id = datalink.Id,
+                Name = datalink.DataLink.Name,
+                StartYear = datalink.StartDate.Year,
+                EndYear = datalink.EndDate.Year,
+                Priority = datalink.DataLinkImplementationPriority.Name
+            });
+
+            return PartialView("../../NTDLIP/Views/DataLink/_DataLinkImplementationsListModal", viewModel);
+        }
+
+        /// <summary>
+        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_ModifyableDataLinkImplementationsListModal.cshtml`.
         /// </summary>
         /// <param name="model">The model containing the data needed to post to the database.</param>
         /// <returns>An <see cref="ActionResult"/>.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult EditLink(UpdateDataLinkListItemViewModel model)
+        public ActionResult EditLink(DataLinkImplementationListItemViewModel model)
         {
-            var builder = new DataLinkDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
+            var builder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
             var domainModel = builder
                 .SetViewModel(model)
                 .Build();
