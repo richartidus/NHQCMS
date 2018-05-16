@@ -21,11 +21,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int PlatformId { get; set; }
 
         /// <summary>
-        /// Gets or sets the name of the <see cref="Platform"/>.
-        /// </summary>
-        public string PlatformName { get; set; }
-
-        /// <summary>
         /// Gets or sets the Id of the <see cref="DataLink"/> itself.
         /// </summary>
         [DisplayName("Data Link")]

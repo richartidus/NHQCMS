@@ -60,7 +60,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             {
                 Id = _dataLinkImplementation.Id,
                 Name = _dataLinkImplementation.DataLink.Name,
-                PlatformName = _dataLinkImplementation.Platform.Name,
                 Priority = _dataLinkImplementation.DataLinkImplementationPriority.Name,
                 StartYear = _dataLinkImplementation.StartDate.Year,
                 EndYear = _dataLinkImplementation.EndDate.Year,
@@ -81,7 +80,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         {
             var viewModelBuilding = new UpdateDataLinkListItemViewModel
             {
-                PlatformName = _dataLinkImplementation.Platform.Name,
                 DataLinks = GetDataLinksSelectList(),
                 Priorities = GetPrioritiesSelectList()
             };
