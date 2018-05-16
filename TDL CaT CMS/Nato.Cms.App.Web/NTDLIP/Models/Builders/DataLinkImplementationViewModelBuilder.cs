@@ -1,15 +1,16 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
 {
     /// <summary>
-    /// Builds a <see cref="UpdateDataLinkListItemViewModel"/>.
+    /// Builds a <see cref="DataLinkImplementationListItemViewModel"/>.
     /// </summary>
-    public class DataLinkModalViewModelBuilder
+    public class DataLinkImplementationViewModelBuilder
     {
         /// <summary>
         /// Service for interacting with <see cref="DataLink"/> entities.
@@ -32,11 +33,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         private Platform _platform;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataLinkModalViewModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="DataLinkImplementationViewModelBuilder"/> class.
         /// </summary>
         /// <param name="datalinkService">Service for interacting with <see cref="DataLink"/> entities.</param>
         /// <param name="priorityService">Service for interacting with <see cref="DataLinkImplementationPriority"/> entitites.</param>
-        public DataLinkModalViewModelBuilder(IDataLinkService datalinkService, IPriorityService priorityService)
+        public DataLinkImplementationViewModelBuilder(IDataLinkService datalinkService, IPriorityService priorityService)
         {
             _dataLinkService = datalinkService
                 ?? throw new ArgumentNullException(nameof(datalinkService));
@@ -49,58 +50,45 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// </summary>
         /// <param name="platform">The <see cref="Platform"/> to set.</param>
         /// <returns>This builder.</returns>
-        public DataLinkModalViewModelBuilder SetPlatform(Platform platform)
+        public DataLinkImplementationViewModelBuilder SetPlatform(Platform platform)
         {
             _platform = platform;
             return this;
         }
 
         /// <summary>
-        /// Builds a <see cref="UpdateDataLinkListItemViewModel"/>.
+        /// Builds <see cref="DataLinkImplementationListItemViewModel"/>.
         /// </summary>
-        /// <returns><see cref="UpdateDataLinkListItemViewModel"/>.</returns>
-        public UpdateDataLinkListItemViewModel Build()
+        /// <returns><see cref="DataLinkImplementationListItemViewModel"/>.</returns>
+        public DataLinkImplementationListItemViewModel Build()
         {
-            var viewModelBuilding = new UpdateDataLinkListItemViewModel
+            Validate();
+            var viewModelBuilding = new DataLinkImplementationListItemViewModel();
+            viewModelBuilding.DataLinks = GetDataLinksSelectList();
+            viewModelBuilding.Priorities = GetPrioritiesSelectList();
+            viewModelBuilding.PlatformId = _platform.Id;
+
+            if (_dataLinkImplementation != null)
             {
-                DataLinks = GetDataLinksSelectList(),
-                Priorities = GetPrioritiesSelectList()
-            };
+                viewModelBuilding.Id = _dataLinkImplementation.Id;
+                viewModelBuilding.Name = _dataLinkImplementation.DataLink.Name;
+                viewModelBuilding.Priority = _dataLinkImplementation.DataLinkImplementationPriority.Name;
+                viewModelBuilding.StartYear = _dataLinkImplementation.StartDate.Year;
+                viewModelBuilding.EndYear = _dataLinkImplementation.EndDate.Year;
+                viewModelBuilding.PriorityId = _dataLinkImplementation.PriorityId;
+                viewModelBuilding.DataLinkId = _dataLinkImplementation.DataLink.Id;
+                _dataLinkImplementation = null;
+            }
 
             return viewModelBuilding;
         }
 
         /// <summary>
-        /// Builds <see cref="UpdateDataLinkListItemViewModel"/>.
-        /// </summary>
-        /// <param name="model">The <see cref="DataLinkImplementationDetail"/> to construct a view model with.</param>
-        /// <returns><see cref="UpdateDataLinkListItemViewModel"/>.</returns>
-        public UpdateDataLinkListItemViewModel Build(DataLinkImplementationDetail model)
-        {
-            SetDataLinkImplementation(model);
-            var viewModelBuilding = new UpdateDataLinkListItemViewModel
-            {
-                Id = _dataLinkImplementation.Id,
-                Name = _dataLinkImplementation.DataLink.Name,
-                Priority = _dataLinkImplementation.DataLinkImplementationPriority.Name,
-                StartYear = _dataLinkImplementation.StartDate.Year,
-                EndYear = _dataLinkImplementation.EndDate.Year,
-                PriorityId = _dataLinkImplementation.PriorityId,
-                DataLinks = GetDataLinksSelectList(),
-                Priorities = GetPrioritiesSelectList(),
-                DataLinkId = _dataLinkImplementation.DataLink.Id,
-                PlatformId = _platform.Id
-            };
-
-            return viewModelBuilding;
-        }
-
-        /// <summary>
-        /// Sets the <see cref="DataLinkImplementationDetail"/> to build a <see cref="UpdateDataLinkListItemViewModel"/> with.
+        /// Sets the <see cref="DataLinkImplementationDetail"/> to build a <see cref="DataLinkImplementationListItemViewModel"/> with.
         /// </summary>
         /// <param name="model"><see cref="DataLinkImplementationDetail"/> to build with.</param>
         /// <returns>This builder.</returns>
-        private DataLinkModalViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail model)
+        public DataLinkImplementationViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail model)
         {
             _dataLinkImplementation = model;
             return this;
@@ -129,6 +117,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
                 .Select(priority => new { Id = priority.Id, Name = priority.Name });
 
             return new SelectList(priorities, "Id", "Name");
+        }
+
+        private void Validate()
+        {
+            if (_platform == null)
+            {
+                throw new BuilderException(
+                    $"{nameof(SetPlatform)} not called or set to null",
+                    nameof(SetPlatform));
+            }
         }
     }
 }
