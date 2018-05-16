@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult SaveLink(DataLinkImplementationListItemViewModel model)
+        public ActionResult SaveDataLinkImplementation(DataLinkImplementationListItemViewModel model)
         {
             var builder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
             var domainModel = builder
@@ -167,26 +167,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             });
 
             return PartialView("../../NTDLIP/Views/DataLink/_DataLinkImplementationsListModal", viewModel);
-        }
-
-        /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_ModifyableDataLinkImplementationsListModal.cshtml`.
-        /// </summary>
-        /// <param name="model">The model containing the data needed to post to the database.</param>
-        /// <returns>An <see cref="ActionResult"/>.</returns>
-        [HttpPost]
-        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        [ValidateAjaxAntiForgeryToken]
-        public ActionResult EditLink(DataLinkImplementationListItemViewModel model)
-        {
-            var builder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
-            var domainModel = builder
-                .SetViewModel(model)
-                .Build();
-
-            _dataLinkImplementationService.Save(domainModel);
-
-            return default(ActionResult);
         }
 
         /// <summary>
