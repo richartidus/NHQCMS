@@ -53,16 +53,6 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Test that requesting a platform that does not exist returns a HTTP Not found.
-        /// </summary>
-        [TestMethod]
-        public void PlatformNotExist_ThatDoesNotExit_ReturnHttpNotFound()
-        {
-            var result = _controller.ViewDetails(40000) as HttpStatusCodeResult;
-            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)result.StatusCode);
-        }
-
-        /// <summary>
         /// Test that expected model data is being reflected within the model.
         /// </summary>
         /// <param name="expectedPlatform">Platform expected.</param>
