@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <summary>
         /// The <see cref="DataLinkImplementationDetail"/> to construct a new view model from.
         /// </summary>
-        private DataLinkImplementationDetail _dataLinkImplementation;
+        private DataLinkImplementationDetail _domainModel;
 
         /// <summary>
         /// The <see cref="Platform"/> to construct a new view model from.
@@ -68,16 +68,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             viewModelBuilding.Priorities = GetPrioritiesSelectList();
             viewModelBuilding.PlatformId = _platform.Id;
 
-            if (_dataLinkImplementation != null)
+            if (_domainModel != null)
             {
-                viewModelBuilding.Id = _dataLinkImplementation.Id;
-                viewModelBuilding.Name = _dataLinkImplementation.DataLink.Name;
-                viewModelBuilding.Priority = _dataLinkImplementation.DataLinkImplementationPriority.Name;
-                viewModelBuilding.StartYear = _dataLinkImplementation.StartDate.Year;
-                viewModelBuilding.EndYear = _dataLinkImplementation.EndDate.Year;
-                viewModelBuilding.PriorityId = _dataLinkImplementation.PriorityId;
-                viewModelBuilding.DataLinkId = _dataLinkImplementation.DataLink.Id;
-                _dataLinkImplementation = null;
+                viewModelBuilding.Id = _domainModel.Id;
+                viewModelBuilding.Name = _domainModel.DataLink.Name;
+                viewModelBuilding.Priority = _domainModel.DataLinkImplementationPriority.Name;
+                viewModelBuilding.StartYear = _domainModel.StartDate.Year;
+                viewModelBuilding.EndYear = _domainModel.EndDate.Year;
+                viewModelBuilding.PriorityId = _domainModel.PriorityId;
+                viewModelBuilding.DataLinkId = _domainModel.DataLink.Id;
+                _domainModel = null;
             }
 
             return viewModelBuilding;
@@ -86,11 +86,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <summary>
         /// Sets the <see cref="DataLinkImplementationDetail"/> to build a <see cref="DataLinkImplementationListItemViewModel"/> with.
         /// </summary>
-        /// <param name="model"><see cref="DataLinkImplementationDetail"/> to build with.</param>
+        /// <param name="domainModel"><see cref="DataLinkImplementationDetail"/> to build with.</param>
         /// <returns>This builder.</returns>
-        public DataLinkImplementationViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail model)
+        public DataLinkImplementationViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail domainModel)
         {
-            _dataLinkImplementation = model;
+            _domainModel = domainModel;
             return this;
         }
 
