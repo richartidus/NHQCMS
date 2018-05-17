@@ -72,6 +72,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <returns><see cref="UpdatePlatformModalViewModel"/>.</returns>
         public UpdatePlatformModalViewModel Build()
         {
+            Validate();
             var viewModelBuilding = new UpdatePlatformModalViewModel
             {
                 Id = _domainModel.Id,
