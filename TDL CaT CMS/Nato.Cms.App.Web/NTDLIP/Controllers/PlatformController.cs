@@ -323,7 +323,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>true or false.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
-        public bool DetermineReadWriteStatus(int platformId)
+        private bool DetermineReadWriteStatus(int platformId)
         {
             bool canEdit = false;
             if (PlatformExists(platformId))
