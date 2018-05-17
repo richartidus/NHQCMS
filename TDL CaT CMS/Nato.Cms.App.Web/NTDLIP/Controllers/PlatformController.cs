@@ -159,42 +159,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Function for deleting a <see cref="Platform"/>.
-        /// </summary>
-        /// <param name="model">The <see cref="PlatformDetailsViewModel"/>.</param>
-        [HttpPost]
-        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
-        [ValidateAjaxAntiForgeryToken]
-        public void Delete(PlatformDetailsViewModel model)
-        {
-            try
-            {
-                if (UserIsOfPlatformNation(model.Id))
-                {
-                    _platformService.Delete(model.Id);
-                    TempData["Message"] = new ProcessViewModelMessage(
-                        MessageType.Success,
-                        "Platform deleted successfully.");
-                }
-                else
-                {
-                    TempData["Message"] = new ProcessViewModelMessage(
-                        MessageType.Error,
-                        "Access Denied - Cannot delete platform.");
-                }
-            }
-            catch (Exception ex)
-            {
-                var errorReference = Logger.LogUnhandledException(ex);
-                TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Error,
-                    string.Format(
-                        "Error deleting platform. Please contact your administrator. Error Reference",
-                        errorReference));
-            }
-        }
-
-        /// <summary>
         /// Method for deleting a <see cref="Platform"/>.
         /// </summary>
         /// <param name="platformId">The Id of the <see cref="Platform"/> to delete.</param>
@@ -208,6 +172,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return default(ActionResult);
         }
+
+        /*
+        ||#########################################################################################################||
+        || TODO: | Some datalink methods are still required by AddPlatform,                                        ||
+        ||       | AddPlatform needs to go into it's own modal and all datalink related methods must be replaced.  ||
+        ||#########################################################################################################||
+        */
 
         /// <summary>
         /// Return a view for adding a <see cref="DataLink"/> to the <see cref="Platform"/> model.
@@ -378,40 +349,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return canEdit;
         }
 
-        /// <summary>
-        /// Returns the view for <see cref="Platform"/> details.
-        /// </summary>
-        /// <param name="platformId"><see cref="Platform"/> Id to retrieve <see cref="Platform"/>.</param>
-        /// <returns>A <see cref="PartialViewResult"/> or a <see cref="HttpNotFoundResult"/>.</returns>
-        [HttpGet]
-        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
-        [TdlCatGroupSideBar]
-        public ActionResult ViewDetails(int platformId)
-        {
-            ActionResult result;
-            if (PlatformExists(platformId))
-            {
-                PlatformDetailsViewModel model = GetDetailsViewModel(platformId);
-
-                if (UserIsOfPlatformNation(model.Id) &&
-                    CurrentUserHasGroupPermission(GetRepository<Group>().GetTdlCat(), Permission.NtdlipPlatformManagement))
-                {
-                    result = PartialView("../../NTDLIP/Views/Shared/_UpdatePlatformModal", model);
-                }
-                else
-                {
-                    result = PartialView("../../NTDLIP/Views/Shared/_PlatformDetailsView", model);
-                }
-            }
-            else
-            {
-                result = HttpNotFound();
-            }
-
-            ModelState.Clear();
-            return result;
-        }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
@@ -430,57 +367,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
 
             return actionResult;
-        }
-
-        /// <summary>
-        /// Return JSON object of a <see cref="DataLink"/> object.
-        /// </summary>
-        /// <param name="model">View model, provided by the view.</param>
-        /// <param name="dataLinkRef">Guid refence of the object to get model data for.</param>
-        /// <returns>JSON object containing the <see cref="DataLink"/> object.</returns>
-        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
-        [ValidateAjaxAntiForgeryToken]
-        public JsonResult GetModelDataLink(PlatformDetailsViewModel model, string dataLinkRef)
-        {
-            var reference = default(Guid);
-            Guid.TryParse(dataLinkRef, out reference);
-            var dataLink = model.DataLinks.Where(dl => dl.ImplementationDetail.Reference == reference).First();
-            ModelState.Clear();
-            return Json(
-                new
-                {
-                    ID = dataLink.DataLinkId,
-                    Name = dataLink.DataLinkName,
-                    Priority = dataLink.ImplementationDetail.PriorityId,
-                    StartYear = dataLink.ImplementationDetail.StartDate.ToString(),
-                    EndYear = dataLink.ImplementationDetail.EndDate.ToString(),
-                },
-                JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Return JSON object of a <see cref="DataLink"/> object. Used to Read only view - Needs to be refactored but has been left due to lack of time.
-        /// </summary>
-        /// <param name="platformId"><see cref="Platform"/> to link <see cref="DataLink"/> object to.</param>
-        /// <param name="dataLinkId"><see cref="DataLink"/> object to find.</param>
-        /// <returns>JSON object containing the <see cref="DataLink"/> object.</returns>
-        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
-        [ValidateAjaxAntiForgeryToken]
-        public JsonResult GetModelDataLinkReadOnly(int platformId, int dataLinkId)
-        {
-            var platform = _platformService.Get(platformId);
-            var dataLink = platform.DataLinks.Where(dl => dl.DataLinkId == dataLinkId).First();
-            ModelState.Clear();
-            return Json(
-                new
-                {
-                    ID = dataLink.Id,
-                    Name = dataLink.DataLink.Name,
-                    Priority = dataLink.DataLinkImplementationPriority.Name,
-                    StartYear = dataLink.StartDate.Year.ToString(),
-                    EndYear = dataLink.EndDate.Year.ToString(),
-                },
-                JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -538,116 +424,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Update and save the <see cref="Platform"/>, derived from a view model.
-        /// </summary>
-        /// <param name="model">View model to save the <see cref="Platform"/> from.</param>
-        [HttpPost]
-        [TdlCatGroupSideBar]
-        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
-        [ValidateAntiForgeryToken]
-        private void UpdateAndSavePlatform(PlatformDetailsViewModel model)
-        {
-            var platform = _platformService.Get(model.Id);
-            platform.Comment = model.Comment;
-            platform.Name = model.Name;
-            platform.PlatformRoleId = model.RoleId;
-            platform.ServiceId = model.ServiceId;
-            platform.OwnerId = model.NationId;
-            platform.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
-            platform.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
-            platform.Version = model.Version;
-            _platformService.Save(platform);
-        }
-
-        /// <summary>
-        /// Create new <see cref="DataLinkImplementationDetail"/>s, where they are not already existing in the database.
-        /// </summary>
-        /// <param name="model">Model to create new <see cref="DataLink"/> implementations from.</param>
-        private void CreateNewDataLinkImplementations(PlatformDetailsViewModel model)
-        {
-            var existingDataLinks = GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.Id);
-            if (model.DataLinks != null)
-            {
-                foreach (var dataLinkViewModel in model.DataLinks)
-                {
-                    if (existingDataLinks.Where(dl => dl.Id == dataLinkViewModel.ImplementationDetail.Id).Count() == 0)
-                    {
-                        dataLinkViewModel.ImplementationDetail.PlatformId = model.Id;
-                        SaveNewDataLinkImplementation(dataLinkViewModel.ImplementationDetail);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Create and save a new <see cref="DataLinkImplementationDetail"/>, constructed from a <see cref="DataLinkImplementationViewModel"/>.
-        /// </summary>
-        /// <param name="model">The model to take values from.</param>
-        private void SaveNewDataLinkImplementation(DataLinkImplementationViewModel model)
-        {
-            var platform = _platformService.Get(model.PlatformId);
-            var dataLink = _dataLinkService.Get(model.DataLinkId);
-            var priority = _priorityService.Get(model.PriorityId);
-            var newDataLinkImplementation = new DataLinkImplementationDetail(platform, dataLink, priority)
-            {
-                StartDate = new DateTime(model.StartDate, 1, 1),
-                EndDate = new DateTime(model.EndDate, 1, 1)
-            };
-            _dataLinkImplementationService.Save(newDataLinkImplementation);
-        }
-
-        /// <summary>
-        /// Update the existing <see cref="DataLinkImplementationDetail"/>, deleting or updating them as required.
-        /// </summary>
-        /// <param name="model">Model to update <see cref="DataLinkImplementationDetail"/>s for.</param>
-        private void UpdateExistingDataLinkImplementations(PlatformDetailsViewModel model)
-        {
-            var dataLinkImplementationsForPlatform =
-                GetRepository<DataLinkImplementationDetail>().Get(m => m.PlatformId == model.Id);
-            foreach (var implementation in dataLinkImplementationsForPlatform)
-            {
-                if (model.DataLinks != null &&
-                    model.DataLinks.Where(dl => dl.ImplementationDetail.Id == implementation.Id).Count() > 0)
-                {
-                    var viewModel =
-                        model.DataLinks.Where(m => m.ImplementationDetail.Id == implementation.Id).FirstOrDefault();
-                    if (viewModel != null)
-                    {
-                        UpdateDataLinkImplementation(implementation, viewModel.ImplementationDetail);
-                    }
-                }
-                else
-                {
-                    DeleteDataLinkImplementation(implementation);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Deletes a <see cref="DataLinkImplementationDetail"/> within the database.
-        /// </summary>
-        /// <param name="detail"><see cref="DataLinkImplementationDetail"/> to delete.</param>
-        private void DeleteDataLinkImplementation(DataLinkImplementationDetail detail)
-        {
-            _dataLinkImplementationService.Delete(detail.Id);
-        }
-
-        /// <summary>
-        /// Updates a <see cref="DataLinkImplementationDetail"/> within the database, via the view model that is provided.
-        /// </summary>
-        /// <param name="detail"><see cref="DataLinkImplementationDetail"/> to update within the database.</param>
-        /// <param name="viewModel">View Model to update <see cref="DataLinkImplementationDetail"/> for.</param>
-        private void UpdateDataLinkImplementation(
-            DataLinkImplementationDetail detail,
-            DataLinkImplementationViewModel viewModel)
-        {
-            detail.PriorityId = viewModel.PriorityId;
-            detail.StartDate = new DateTime(viewModel.StartDate, 1, 1);
-            detail.EndDate = new DateTime(viewModel.EndDate, 1, 1);
-            _dataLinkImplementationService.Save(detail);
-        }
-
-        /// <summary>
         /// Remove date validation, due to unwanted ids being placed within view.
         /// </summary>
         private void RemoveDataLinkEntryValidation()
@@ -667,19 +443,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             ModelState.Remove("RoleID");
             ModelState.Remove("SourceReleaseDate");
             ModelState.Remove("RetirementYear");
-        }
-
-        /// <summary>
-        /// Add a list of errors to the model state.
-        /// </summary>
-        /// <param name="errors">Errors to add to the model state.</param>
-        /// <param name="key">Key of the model property.</param>
-        private void AddModelErrors(ModelErrorCollection errors, string key)
-        {
-            foreach (var error in errors)
-            {
-                ModelState.AddModelError(key, error.ErrorMessage);
-            }
         }
 
         /// <summary>
