@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.NTDLIP.Models.Builders;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Repositories;
@@ -144,8 +145,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var domainModel = builder
                 .SetViewModel(model)
                 .Build();
-
-            _dataLinkImplementationService.Save(domainModel);
+            if (ModelState.IsValid)
+            {
+                _dataLinkImplementationService.Save(domainModel);
+            }
+            else
+            {
+                throw new BuilderException($"{nameof(ModelState)} is invalid", nameof(ModelState));
+            }
 
             return default(ActionResult);
         }
