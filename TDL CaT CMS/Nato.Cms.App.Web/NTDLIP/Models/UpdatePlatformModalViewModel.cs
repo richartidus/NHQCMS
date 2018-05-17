@@ -20,7 +20,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the Nation responsible for the <see cref="Platform"/>.
         /// </summary>
-        [Required]
         public string Nation { get; set; }
 
         /// <summary>
