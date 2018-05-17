@@ -186,6 +186,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return PartialView("../../NTDLIP/Views/DataLink/_ModifyableDataLinkImplementationsListModal", CreateViewModelForEditDataLinkImplementationModal(platformId));
         }
 
+        /// <summary>
+        /// Creates the view model needed to return to the `_ModifyableDataLinkImplementationsListModal`.
+        /// </summary>
+        /// <param name="platformId">The Id of the <see cref="Platform"/> to create the model with.</param>
+        /// <returns>An <see cref="IEnumerable{DataLinkImplementationListItemViewModel}"/>.</returns>
         private IEnumerable<DataLinkImplementationListItemViewModel> CreateViewModelForEditDataLinkImplementationModal(int platformId)
         {
             var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
