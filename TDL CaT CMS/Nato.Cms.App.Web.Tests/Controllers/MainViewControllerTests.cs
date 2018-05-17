@@ -27,7 +27,10 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 facade.Object,
                 MockObject.Get<IPlatformService>(),
                 MockObject.Get<IServiceService>(),
-                MockObject.Get<IPlatformRoleService>());
+                MockObject.Get<IPlatformRoleService>(),
+                MockObject.Get<IPriorityService>(),
+                MockObject.Get<IDataLinkService>(),
+                MockObject.Get<IDataLinkImplementationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -48,7 +51,10 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 unitOfWorkMock.Object,
                 MockObject.Get<IPlatformService>(),
                 MockObject.Get<IServiceService>(),
-                MockObject.Get<IPlatformRoleService>());
+                MockObject.Get<IPlatformRoleService>(),
+                MockObject.Get<IPriorityService>(),
+                MockObject.Get<IDataLinkService>(),
+                MockObject.Get<IDataLinkImplementationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -95,7 +101,10 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 facade.Object,
                 MockObject.Get<IPlatformService>(),
                 MockObject.Get<IServiceService>(),
-                MockObject.Get<IPlatformRoleService>());
+                MockObject.Get<IPlatformRoleService>(),
+                MockObject.Get<IPriorityService>(),
+                MockObject.Get<IDataLinkService>(),
+                MockObject.Get<IDataLinkImplementationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
