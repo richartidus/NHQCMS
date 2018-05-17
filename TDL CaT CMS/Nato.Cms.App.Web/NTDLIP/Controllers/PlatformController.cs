@@ -115,6 +115,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="platformId">The id of the <see cref="Platform"/> to update.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
+        [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         public PartialViewResult UpdatePlatformModal(int platformId)
         {
             var viewModel = new PlatformViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
