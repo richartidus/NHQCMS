@@ -13,7 +13,20 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <returns>Boolean value as to whether the user can view the history of a <see cref="DocumentCollaboration"/>.</returns>
         public static bool UserCanViewCollaborationHistory(this DocumentCollaboration documentCollaboration, User user)
         {
-            return UserIsInCollaborationGroup(user, documentCollaboration) || UserIsPartOfCollaboration(user, documentCollaboration);
+            return UserIsInCollaborationGroup(user, documentCollaboration) || documentCollaboration.UserIsPartOfCollaboration(user);
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaboration">Collaboration to determine whether the <see cref="User"/> is part of.</param>
+        /// <param name="user">The <see cref="User"/> to check for.</param>
+        /// <returns>Boolean value as to whether the <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.</returns>
+        public static bool UserIsPartOfCollaboration(this DocumentCollaboration collaboration, User user)
+        {
+            var userId = user.Id;
+            return collaboration.Collaborators.Any(collaborator => collaborator.User.Id == userId)
+                || collaboration.OriginatorUser.Id == userId;
         }
 
         /// <summary>
@@ -47,19 +60,6 @@ namespace Nato.Cms.Domain.Models.Extensions
             }
 
             return isInCollaborationGroup;
-        }
-
-        /// <summary>
-        /// Return a boolean value as to whether the <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to check for.</param>
-        /// <param name="collaboration">Collaboration to determine whether the <see cref="User"/> is part of.</param>
-        /// <returns>Boolean value as to whether the <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.</returns>
-        private static bool UserIsPartOfCollaboration(User user, DocumentCollaboration collaboration)
-        {
-            var userId = user.Id;
-            return collaboration.Collaborators.Any(collaborator => collaborator.User.Id == userId)
-                || collaboration.OriginatorUser.Id == userId;
         }
     }
 }

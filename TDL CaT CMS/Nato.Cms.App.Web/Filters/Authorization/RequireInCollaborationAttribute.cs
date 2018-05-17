@@ -3,6 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -54,8 +55,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 // Fetch the collaboration and determine whether the current user is involved.
                 var collaboration = unitOfWork.GetRepository<DocumentCollaboration>().Get(collaborationIdToResolve);
-                var revisionPermissionService = new RevisionPermissionService(collaboration.Revision, currentUser);
-                if (revisionPermissionService.UserIsActiveCollaborator() == false)
+                if (collaboration.UserIsPartOfCollaboration(currentUser) == false)
                 {
                     var errorAlert = new ErrorAlertView
                     {
