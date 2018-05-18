@@ -12,13 +12,16 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm("SaveDataLinkImplementation", "DataLinkImplementation", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("AddDataLinkImplementation", "DataLinkImplementation", ajaxOptions, new { id = formId }))
 {
 <div class="modal-body">
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.Id)
     @Html.HiddenFor(m => m.PlatformId)
-    @Html.ValidationSummary(true, "Unable to add data link.", new { @class = "alert alert-danger" }, "strong")
+    @Html.ValidationSummary(false, "Unable to add data link.", new { @class = "alert alert-danger" }, "strong")
+    <div class="row-fluid">
+        @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+    </div>
     <div class="row">
         <div class="col-md-4">
             <div class="form-group">

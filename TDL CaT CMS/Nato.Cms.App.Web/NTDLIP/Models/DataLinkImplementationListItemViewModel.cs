@@ -29,7 +29,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the name of the <see cref="DataLink"/>.
         /// </summary>
-        [Required]
         public string Name { get; set; }
 
         /// <summary>
@@ -37,6 +36,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// </summary>
         [Required]
         [DisplayName("Start Year")]
+        [Range(1900, 9999, ErrorMessage = "Start year must be between 1900 and 9999")]
         public int StartYear { get; set; }
 
         /// <summary>
@@ -44,17 +44,18 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// </summary>
         [Required]
         [DisplayName("End Year")]
+        [Range(1900, 9999, ErrorMessage = "End year must be between 1900 and 9999")]
         public int EndYear { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="DataLinkImplementationPriority"/> of a <see cref="DataLink"/>.
         /// </summary>
-        [Required]
         public string Priority { get; set; }
 
         /// <summary>
         /// Gets or sets the Id of a <see cref="DataLinkImplementationPriority"/>.
         /// </summary>
+        [Required]
         [DisplayName("Priority")]
         public int PriorityId { get; set; }
 

@@ -1,14 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.NTDLIP.Models.Builders;
-using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -21,6 +20,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// </summary>
     public class DataLinkImplementationController : CmsController
     {
+        /// <summary>
+        /// Set the file path for `_AddDataLinkImplementationModal`.
+        /// </summary>
+        private const string _pathToAddModal = "../../NTDLIP/Views/DataLink/_AddDataLinkImplementationModal";
+
+        /// <summary>
+        /// Set the file path for `_EditDataLinkImplementationModal`.
+        /// </summary>
+        private const string _pathToEditModal = "../../NTDLIP/Views/DataLink/_EditDataLinkImplementationModal";
+
+        /// <summary>
+        /// Set the file path for `_ModifyableDataLinkImplementationListModal`.
+        /// </summary>
+        private const string _pathToModifyableListModal = "../../NTDLIP/Views/DataLink/_ModifyableDataLinkImplementationsListModal";
+
+        /// <summary>
+        /// Set the file path for `_DataLinkImplementationListModal`.
+        /// </summary>
+        private const string _pathToReadOnlyListModal = "../../NTDLIP/Views/DataLink/_DataLinkImplementationsListModal";
+
         /// <summary>
         /// Service for working with <see cref="DataLink"/> entities.
         /// </summary>
@@ -70,91 +89,127 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// A method that builds and returns a <see cref="PartialViewResult"/> for modifying a <see cref="DataLink"/>.
-        /// </summary>
-        /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationDetail"/> to modify.</param>
-        /// <param name="platformId">The Id of the <see cref="Platform"/> to include in the model.</param>
-        /// <returns>A <see cref="PartialViewResult"/>.</returns>
-        [HttpGet]
-        [TdlCatGroupSideBar]
-        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult EditDataLinkImplementationModal(int dataLinkImplementationId, int platformId)
-        {
-            var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
-            var platform = _platformService.Get(platformId);
-
-            var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
-                            .SetDataLinkImplementation(dataLinkImplementation)
-                            .SetPlatform(platform)
-                            .Build();
-
-            return PartialView("../../NTDLIP/Views/DataLink/_EditDataLinkImplementationModal", viewModel);
-        }
-
-        /// <summary>
         /// Gets the modal contents for updating the <see cref="DataLinkImplementationDetail"/>s of a <see cref="Platform"/>.
         /// </summary>
         /// <param name="platformId">The <see cref="Platform"/> Id.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult ModifyableDataLinkImplementationsListModal(int platformId)
+        public ActionResult ModifyableDataLinkImplementationsListModal(int platformId)
         {
-            var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
+            var returnResult = default(ActionResult);
+            Response.StatusCode = 404;
+            try
             {
-                Id = datalink.Id,
-                PlatformId = platformId,
-                Name = datalink.DataLink.Name,
-                StartYear = datalink.StartDate.Year,
-                EndYear = datalink.EndDate.Year,
-                Priority = datalink.DataLinkImplementationPriority.Name
-            });
+                var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
+                {
+                    Id = datalink.Id,
+                    PlatformId = platformId,
+                    Name = datalink.DataLink.Name,
+                    StartYear = datalink.StartDate.Year,
+                    EndYear = datalink.EndDate.Year,
+                    Priority = datalink.DataLinkImplementationPriority.Name
+                });
+                returnResult = PartialView(_pathToModifyableListModal, viewModel);
+                Response.StatusCode = 200;
+            }
+            catch (EntityNotFoundException ex)
+            {
+                throw new EntityNotFoundException($"{nameof(Platform)} could not be found." + ex.Message);
+            }
 
-            return PartialView("../../NTDLIP/Views/DataLink/_ModifyableDataLinkImplementationsListModal", viewModel);
+            return returnResult;
         }
 
         /// <summary>
-        /// A method that builds and returns a <see cref="PartialViewResult"/> for adding a <see cref="DataLinkImplementationDetail"/>.
-        /// </summary>
-        /// <param name="platformId">The Id of the <see cref="Platform"/> associated to the <see cref="DataLinkImplementationDetail"/>.</param>
-        /// <returns>A <see cref="PartialViewResult"/>.</returns>
-        [HttpGet]
-        [TdlCatGroupSideBar]
-        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult AddDataLinkImplementationModal(int platformId)
-        {
-            var platform = _platformService.Get(platformId);
-            var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
-                            .SetPlatform(platform)
-                            .Build();
-
-            return PartialView("../../NTDLIP/Views/DataLink/_AddDataLinkImplementationModal", viewModel);
-        }
-
-        /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_ModifyableDataLinkImplementationsListModal.cshtml`.
+        /// A method that updates a pre-existing <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         /// <param name="model">The model containing the data needed to post to the database.</param>
         /// <returns>An <see cref="ActionResult"/>.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult SaveDataLinkImplementation(DataLinkImplementationListItemViewModel model)
+        public ActionResult UpdateDataLinkImplementation(DataLinkImplementationListItemViewModel model)
         {
+            var returnResult = PartialView(_pathToEditModal, model);
+            Response.StatusCode = 400;
+
             var builder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
-            var domainModel = builder
-                .SetViewModel(model)
-                .Build();
-            if (ModelState.IsValid)
+            TryValidateModel(model);
+            try
             {
-                _dataLinkImplementationService.Save(domainModel);
+                if (ModelState.IsValid)
+                {
+                    var domainModel = builder
+                        .SetViewModel(model)
+                        .Build();
+                    _dataLinkImplementationService.Save(domainModel);
+                    Response.StatusCode = 200;
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Success,
+                        "Successfully updated data link implementation.");
+                    returnResult = default(PartialViewResult);
+                }
+                else
+                {
+                    var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
+                        .SetDataLinkImplementation(_dataLinkImplementationService.Get(model.Id))
+                        .Build();
+                    returnResult = PartialView(_pathToEditModal, viewModel);
+                }
             }
-            else
+            catch (ModelInvalidException ex)
             {
-                throw new BuilderException($"{nameof(ModelState)} is invalid", nameof(ModelState));
+                throw new ModelInvalidException($"{nameof(model)} is invalid.", ex.Message);
             }
 
-            return default(ActionResult);
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Posts the new <see cref="DataLinkImplementationDetail"/> to the server.
+        /// </summary>
+        /// <param name="model">The view model to convert to a <see cref="DataLinkImplementationDetail"/>.</param>
+        /// <returns>Either a <see cref="ActionResult"/> or a <see cref="PartialViewResult"/>.</returns>
+        [HttpPost]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult AddDataLinkImplementation(DataLinkImplementationListItemViewModel model)
+        {
+            var returnResult = default(ActionResult);
+            Response.StatusCode = 400;
+
+            var domainModelBuilder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
+            TryValidateModel(model);
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var domainModel = domainModelBuilder
+                        .SetViewModel(model)
+                        .Build();
+                    _dataLinkImplementationService.Save(domainModel);
+                    Response.StatusCode = 200;
+                    TempData["Message"] = new ProcessViewModelMessage(
+                    MessageType.Success,
+                    "Successfully added new data link implementation.");
+                }
+                else
+                {
+                    var viewModelBuilder = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService);
+                    var viewModel = viewModelBuilder
+                        .SetPlatform(_platformService.Get(model.PlatformId))
+                        .Build();
+
+                    returnResult = PartialView(_pathToAddModal, viewModel);
+                }
+            }
+            catch (ModelInvalidException ex)
+            {
+                throw new ModelInvalidException($"{nameof(model)} is invalid.", ex.Message);
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -162,6 +217,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="platformId">The Id of the <see cref="Platform"/> to view the <see cref="DataLinkImplementationDetail"/>s for.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
+        [HttpGet]
         public PartialViewResult DataLinkImplementationsListModal(int platformId)
         {
             var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkListItemViewModel
@@ -173,11 +229,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 Priority = datalink.DataLinkImplementationPriority.Name
             });
 
-            return PartialView("../../NTDLIP/Views/DataLink/_DataLinkImplementationsListModal", viewModel);
+            return PartialView(_pathToReadOnlyListModal, viewModel);
         }
 
         /// <summary>
-        /// A method that posts the new <see cref="DataLink"/> to the database and returns the `_ModifyableDataLinkImplementationsListModal.cshtml`.
+        /// A method that deletes a <see cref="DataLinkImplementationDetail"/> to the database and returns the `_ModifyableDataLinkImplementationsListModal.cshtml`.
         /// </summary>
         /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationDetail"/> to delete.</param>
         /// <param name="platformId">The Id of the <see cref="Platform"/> to build a <see cref="DataLinkImplementationListItemViewModel"/> with.</param>
@@ -185,32 +241,26 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult DeleteDataLinkImplementation(int dataLinkImplementationId, int platformId)
+        public ActionResult DeleteDataLinkImplementation(int dataLinkImplementationId, int platformId)
         {
-            var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
-            _dataLinkImplementationService.Delete(dataLinkImplementation);
-
-            return PartialView("../../NTDLIP/Views/DataLink/_ModifyableDataLinkImplementationsListModal", CreateViewModelForEditDataLinkImplementationModal(platformId));
-        }
-
-        /// <summary>
-        /// Creates the view model needed to return to the `_ModifyableDataLinkImplementationsListModal`.
-        /// </summary>
-        /// <param name="platformId">The Id of the <see cref="Platform"/> to create the model with.</param>
-        /// <returns>An <see cref="IEnumerable{DataLinkImplementationListItemViewModel}"/>.</returns>
-        private IEnumerable<DataLinkImplementationListItemViewModel> CreateViewModelForEditDataLinkImplementationModal(int platformId)
-        {
-            var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
+            var returnResult = default(ActionResult);
+            Response.StatusCode = 400;
+            try
             {
-                Id = datalink.Id,
-                PlatformId = platformId,
-                Name = datalink.DataLink.Name,
-                StartYear = datalink.StartDate.Year,
-                EndYear = datalink.EndDate.Year,
-                Priority = datalink.DataLinkImplementationPriority.Name,
-            });
+                var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
+                _dataLinkImplementationService.Delete(dataLinkImplementation);
+                Response.StatusCode = 200;
+                TempData["Message"] = new ProcessViewModelMessage(
+                    MessageType.Success,
+                    "Successfully deleted data link implementation.");
+                returnResult = ModifyableDataLinkImplementationsListModal(platformId);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                throw new EntityNotFoundException($"{nameof(DataLinkImplementationDetail)} not found." + ex.Message);
+            }
 
-            return viewModel;
+            return returnResult;
         }
     }
 }
