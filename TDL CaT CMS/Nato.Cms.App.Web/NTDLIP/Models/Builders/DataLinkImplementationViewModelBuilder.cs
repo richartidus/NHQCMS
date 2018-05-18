@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// </summary>
         /// <param name="domainModel"><see cref="DataLinkImplementationDetail"/> to build with.</param>
         /// <returns>This builder.</returns>
-        public DataLinkImplementationViewModelBuilder SetDataLinkImplementation(DataLinkImplementationDetail domainModel)
+        public DataLinkImplementationViewModelBuilder SetDomainModel(DataLinkImplementationDetail domainModel)
         {
             _domainModel = domainModel;
             return this;

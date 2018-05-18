@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 else
                 {
                     var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
-                        .SetDataLinkImplementation(_dataLinkImplementationService.Get(model.Id))
+                        .SetDomainModel(_dataLinkImplementationService.Get(model.Id))
                         .Build();
                     returnResult = PartialView(_pathToEditModal, viewModel);
                 }
