@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests.Models.NTDLIP
             try
             {
                 Assert.IsTrue(Validator.TryValidateObject(model.Name, context, results, false));
-                Assert.Fail();
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException)
             {
@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Tests.Models.NTDLIP
             try
             {
                 Assert.IsTrue(Validator.TryValidateObject(model.ServiceId, context, results, false));
-                Assert.Fail();
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException)
             {
@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.Tests.Models.NTDLIP
             try
             {
                 Assert.IsTrue(Validator.TryValidateObject(model.RoleId, context, results, false));
-                Assert.Fail();
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException)
             {
@@ -156,7 +156,7 @@ namespace Nato.Cms.App.Web.Tests.Models.NTDLIP
             try
             {
                 Assert.IsTrue(Validator.TryValidateObject(model.RetirementYear, context, results, false));
-                Assert.Fail();
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException)
             {
@@ -188,7 +188,7 @@ namespace Nato.Cms.App.Web.Tests.Models.NTDLIP
             try
             {
                 Assert.IsTrue(Validator.TryValidateObject(model.ReleaseDate, context, results, false));
-                Assert.Fail();
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException)
             {
