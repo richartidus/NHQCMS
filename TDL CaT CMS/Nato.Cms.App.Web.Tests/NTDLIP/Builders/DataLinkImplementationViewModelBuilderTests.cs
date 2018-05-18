@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
         /// Ensures that a <see cref="BuilderException"/> gets thrown when `SetViewModel()` isn't called
         /// </summary>
         [TestMethod]
-        public void CallBuildMethod_WithoutSettingViewModel_ThrowsBuilderException()
+        public void CallBuildMethod_WithoutSettingDomainModel_ThrowsBuilderException()
         {
             var builder = new DataLinkImplementationViewModelBuilder(
                     _dataLinkService.Object,
