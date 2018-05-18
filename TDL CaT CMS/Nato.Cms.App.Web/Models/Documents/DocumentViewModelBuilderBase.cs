@@ -15,7 +15,6 @@ using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Logging;
 using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.App.Web.Models.Documents
@@ -44,11 +43,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Latest revision for the document or draft revision if there is no published revision.
         /// </summary>
         private Revision _latestRevision;
-
-        /// <summary>
-        /// Logger for logging information.
-        /// </summary>
-        private ILogger _logger;
 
         /// <summary>
         /// Gets the name of the view that is to be used with document view model
@@ -81,22 +75,19 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="document">Document that the view model will represent.</param>
         /// <param name="user">User retrieving the view.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
-        /// <param name="logger">Logger for logging information.</param>
         /// <returns>Constructed view model.</returns>
         public DocumentViewModel Build(
             IDocumentRevisionService documentRevisionService,
             IDocumentCollaborationService collaborationService,
             Document document,
             CmsUser user,
-            UnitOfWork unitOfWork,
-            ILogger logger)
+            UnitOfWork unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
             _collaborationService = collaborationService;
             Document = document;
             User = user;
             UnitOfWork = unitOfWork;
-            _logger = logger;
             ViewModel = ConstructViewModel();
 
             var permissionChecker = new PermissionChecker(
