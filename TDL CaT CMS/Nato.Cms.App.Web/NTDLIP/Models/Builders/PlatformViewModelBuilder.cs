@@ -83,12 +83,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
                 RoleId = _domainModel.Role?.Id,
                 Comment = _domainModel.Comment,
                 RetirementYear = _domainModel.RetirementDate?.Year,
-                ReleaseDate = _domainModel.SourceReleaseDate.Year
-            };
-
-            viewModelBuilding.AvailableServices = CreateServicesSelectList();
-
-            viewModelBuilding.AvailableRoles = CreateRolesSelectList();
+                ReleaseDate = _domainModel.SourceReleaseDate.Year,
+                AvailableServices = CreateServicesSelectList(),
+                AvailableRoles = CreateRolesSelectList()
+        };
 
             return viewModelBuilding;
         }
