@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -529,7 +530,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddUserInformationToViewModel()
         {
-            ViewModel.IsCollaborator = UserIsCollaborator();
+            ViewModel.IsCollaborator = Document.GetUnpublishedRevision()?.ActiveCollaboration?.UserIsPartOfCollaboration(User) ?? false;
             ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
             ViewModel.IsFromOriginator = GetDocumentOwner().Id == Document.Originator.Id;
             ViewModel.IsGroupManager =
@@ -569,26 +570,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             var collaborationHistoryModalViewModel = new CollaborationHistoryViewModel(collaborations, Document.DocumentNumber);
 
             return collaborationHistoryModalViewModel;
-        }
-
-        /// <summary>
-        /// If the current user is a collaborator on the document if there is a draft.
-        /// </summary>
-        /// <returns>True if the user is a collaborator, false otherwise.</returns>
-        private bool UserIsCollaborator()
-        {
-            var isCollaborator = false;
-
-            if (Document.GetUnpublishedRevision() != null &&
-                Document.GetUnpublishedRevision().ActiveCollaboration != null)
-            {
-                var revisionPermissionService = new RevisionPermissionService(
-                    Document.GetUnpublishedRevision(),
-                    User);
-                isCollaborator = revisionPermissionService.UserIsActiveCollaborator();
-            }
-
-            return isCollaborator;
         }
 
         private void AddPublishedRevisionsToViewModel()
