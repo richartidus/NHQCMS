@@ -64,7 +64,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <param name="dataLinkService">Service to use when working with <see cref="DataLink"/>s.</param>
         /// <param name="platformService">Service for interacting with the <see cref="Platform"/> entities.</param>
         /// <param name="priorityService">Service for interacting with the <see cref="DataLinkImplementationPriority"/> entities.</param>
-        public DataLinkImplementationDomainModelBuilder(UnitOfWork unitOfWork, IDataLinkService dataLinkService, IPlatformService platformService, IPriorityService priorityService)
+        public DataLinkImplementationDomainModelBuilder(
+            UnitOfWork unitOfWork,
+            IDataLinkService dataLinkService,
+            IPlatformService platformService,
+            IPriorityService priorityService)
         {
             _dataLinkImplementationService = new DataLinkImplementationService(unitOfWork);
             _platformService = platformService
