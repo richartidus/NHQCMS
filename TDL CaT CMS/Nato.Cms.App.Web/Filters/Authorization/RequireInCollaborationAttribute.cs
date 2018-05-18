@@ -6,7 +6,6 @@ using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Logging;
 using Ninject;
 
