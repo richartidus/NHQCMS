@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
         }
 
         /// <summary>
-        /// Ensures that a <see cref="BuilderException"/> gets thrown when `SetDomainModel()` isn't called
+        /// Ensures that a <see cref="PlatformDetailsViewModel"/> gets returned when using build.
         /// </summary>
         [TestMethod]
         public void CallBuildMethod_WithDomainModel_ReturnsViewModel()
