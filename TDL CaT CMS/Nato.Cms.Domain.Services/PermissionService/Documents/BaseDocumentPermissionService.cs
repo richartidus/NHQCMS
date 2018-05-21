@@ -159,8 +159,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 userCanViewDraft = true;
             }
-
-            if (CanManageMissingFilesOfDocument(documentWithDraft))
+            else if (CanManageMissingFilesOfDocument(documentWithDraft))
             {
                 userCanViewDraft = true;
             }
