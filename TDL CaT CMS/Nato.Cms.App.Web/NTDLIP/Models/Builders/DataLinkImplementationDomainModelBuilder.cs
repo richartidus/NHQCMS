@@ -91,27 +91,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
-        /// Sets the parameters needed by the <see cref="DataLinkImplementationDetail"/>.
-        /// </summary>
-        /// <returns>This builder.</returns>
-        public DataLinkImplementationDomainModelBuilder GetDomainModelParameters()
-        {
-            _platform = _platformService.Get(_viewModel.PlatformId);
-            _dataLink = _dataLinkService.Get(_viewModel.DataLinkId.Value);
-            _priority = _priorityService.Get(_viewModel.PriorityId);
-            return this;
-        }
-
-        /// <summary>
-        /// Sets the StartDate and EndDate properties of the <see cref="DataLinkImplementationDetail"/>.
-        /// </summary>
-        public void DefineImplementationDetails()
-        {
-            _domainModel.StartDate = new DateTime(_viewModel.StartYear, 1, 1);
-            _domainModel.EndDate = new DateTime(_viewModel.EndYear, 1, 1);
-        }
-
-        /// <summary>
         /// Builds the <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         /// <returns>Populated <see cref="DataLinkImplementationDetail"/>.</returns>
@@ -143,6 +122,27 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
                     $"{nameof(SetViewModel)} not called or set to null.",
                     nameof(SetViewModel));
             }
+        }
+
+        /// <summary>
+        /// Sets the parameters needed by the <see cref="DataLinkImplementationDetail"/>.
+        /// </summary>
+        /// <returns>This builder.</returns>
+        private DataLinkImplementationDomainModelBuilder GetDomainModelParameters()
+        {
+            _platform = _platformService.Get(_viewModel.PlatformId);
+            _dataLink = _dataLinkService.Get(_viewModel.DataLinkId.Value);
+            _priority = _priorityService.Get(_viewModel.PriorityId);
+            return this;
+        }
+
+        /// <summary>
+        /// Sets the StartDate and EndDate properties of the <see cref="DataLinkImplementationDetail"/>.
+        /// </summary>
+        private void DefineImplementationDetails()
+        {
+            _domainModel.StartDate = new DateTime(_viewModel.StartYear, 1, 1);
+            _domainModel.EndDate = new DateTime(_viewModel.EndYear, 1, 1);
         }
     }
 }
