@@ -122,6 +122,23 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
+        /// A method that returns the <see cref="PartialViewResult"/> for the `_EditDataLinkImplementation.cshtml` modal.
+        /// </summary>
+        /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationListItemViewModel"/> to create a <see cref="DataLinkImplementationDetail"/> with.</param>
+        /// <param name="platformId">The Id of the <see cref="Platform"/> to create the view model with.</param>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
+        public PartialViewResult GetEditDataLinkImplementationModal(int dataLinkImplementationId, int platformId)
+        {
+            Response.StatusCode = 200;
+            var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
+                        .SetDomainModel(_dataLinkImplementationService.Get(dataLinkImplementationId))
+                        .SetPlatform(_platformService.Get(platformId))
+                        .Build();
+
+            return PartialView(_pathToEditModal, viewModel);
+        }
+
+        /// <summary>
         /// A method that updates a pre-existing <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
         /// <param name="model">The model containing the data needed to post to the database.</param>
@@ -164,6 +181,21 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
 
             return returnResult;
+        }
+
+        /// <summary>
+        /// A method that returns the <see cref="PartialViewResult"/> for the `_EditDataLinkImplementation.cshtml` modal.
+        /// </summary>
+        /// <param name="platformId">The Id of the <see cref="Platform"/> associated to the <see cref="DataLinkImplementationDetail"/>.</param>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
+        public PartialViewResult GetAddDataLinkImplementationModal(int platformId)
+        {
+            Response.StatusCode = 200;
+            var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
+                        .SetPlatform(_platformService.Get(platformId))
+                        .Build();
+
+            return PartialView(_pathToAddModal, viewModel);
         }
 
         /// <summary>
