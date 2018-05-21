@@ -179,12 +179,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return default(ActionResult);
         }
 
-        /*
-        ||#########################################################################################################||
-        || TODO: | Some datalink methods are still required by AddPlatform,                                        ||
-        ||       | AddPlatform needs to go into it's own modal and all datalink related methods must be replaced.  ||
-        ||#########################################################################################################||
-        */
+        // TODO: Some datalink methods are still required by AddPlatform. AddPlatform needs to go into it's own modal and all datalink related methods must be replaced.
 
         /// <summary>
         /// Return a view for adding a <see cref="DataLink"/> to the <see cref="Platform"/> model.
