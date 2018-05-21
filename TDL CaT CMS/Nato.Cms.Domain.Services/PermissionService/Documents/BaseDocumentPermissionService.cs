@@ -192,16 +192,27 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </remarks>
         public bool CanEditMetadata(IDocument document)
         {
-            var rulesToValidate = new List<bool>()
-            {
-                HasDocumentPermission(document, Permission.DocumentsCreateDraftDocuments),
-                GetDocumentOwner(document).Id == document.Originator.Id,
-                document.HasDraft && _revisionService.DraftExists(document.Draft),
-                document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false,
-                CanEditDraft(document)
-            };
+            var canEditMetadata = false;
 
-            return rulesToValidate.TrueForAll(rule => rule);
+            try
+            {
+                var rulesToValidate = new List<bool>()
+                {
+                    HasDocumentPermission(document, Permission.DocumentsCreateDraftDocuments),
+                    GetDocumentOwner(document).Id == document.Originator.Id,
+                    document.HasDraft && _revisionService.DraftExists(document.Draft),
+                    document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false,
+                    CanEditDraft(document)
+                };
+
+                canEditMetadata = rulesToValidate.TrueForAll(rule => rule);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                canEditMetadata = false;
+            }
+
+            return canEditMetadata;
         }
 
         /// <summary>
