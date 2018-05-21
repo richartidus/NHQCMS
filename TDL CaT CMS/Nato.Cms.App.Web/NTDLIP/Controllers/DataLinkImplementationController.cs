@@ -125,14 +125,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// A method that returns the <see cref="PartialViewResult"/> for the `_EditDataLinkImplementation.cshtml` modal.
         /// </summary>
         /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationListItemViewModel"/> to create a <see cref="DataLinkImplementationDetail"/> with.</param>
-        /// <param name="platformId">The Id of the <see cref="Platform"/> to create the view model with.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
-        public PartialViewResult GetEditDataLinkImplementationModal(int dataLinkImplementationId, int platformId)
+        public PartialViewResult GetEditDataLinkImplementationModal(int dataLinkImplementationId)
         {
             Response.StatusCode = 200;
+            var dataLinkImplementationDetail = _dataLinkImplementationService.Get(dataLinkImplementationId);
+            var platform = _platformService.Get(dataLinkImplementationDetail.PlatformId);
             var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
-                        .SetDomainModel(_dataLinkImplementationService.Get(dataLinkImplementationId))
-                        .SetPlatform(_platformService.Get(platformId))
+                        .SetSelectListSelectedValue(dataLinkImplementationDetail.DataLinkId, dataLinkImplementationDetail.PriorityId)
+                        .SetDomainModel(dataLinkImplementationDetail)
+                        .SetPlatform(platform)
                         .Build();
 
             return PartialView(_pathToEditModal, viewModel);

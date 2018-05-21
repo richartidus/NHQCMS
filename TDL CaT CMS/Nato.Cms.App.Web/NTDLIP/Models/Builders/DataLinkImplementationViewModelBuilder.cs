@@ -12,6 +12,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
     /// </summary>
     public class DataLinkImplementationViewModelBuilder
     {
+        private int? _dataLinkId;
+        private int? _priorityId;
+
         /// <summary>
         /// Service for interacting with <see cref="DataLink"/> entities.
         /// </summary>
@@ -95,6 +98,20 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         }
 
         /// <summary>
+        /// Sets the selected value for the <see cref="DataLink"/> and <see cref="DataLinkImplementationPriority"/>
+        /// <see cref="SelectList"/>s.
+        /// </summary>
+        /// <param name="dataLinkId">The selected Id of the <see cref="DataLink"/>.</param>
+        /// <param name="priorityId">The selected Id of the <see cref="DataLinkImplementationPriority"/>.</param>
+        /// <returns>This builder.</returns>
+        public DataLinkImplementationViewModelBuilder SetSelectListSelectedValue(int dataLinkId, int priorityId)
+        {
+            _dataLinkId = dataLinkId;
+            _priorityId = priorityId;
+            return this;
+        }
+
+        /// <summary>
         /// Retrieves a <see cref="SelectList"/> showing the <see cref="DataLink"/>s available.
         /// </summary>
         /// <returns>A <see cref="SelectList"/> showing the available <see cref="DataLink"/>s.</returns>
@@ -103,8 +120,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             var dataLinks = _dataLinkService.GetAll()
                 .Select(dataLink => new { Id = dataLink.Id, Name = dataLink.Name })
                 .OrderBy(dataLink => dataLink.Name);
+            var returnList = new SelectList(dataLinks, "Id", "Name");
+            if (_dataLinkId != null)
+            {
+                returnList = new SelectList(dataLinks, "Id", "Name", _dataLinkId);
+                _dataLinkId = null;
+            }
 
-            return new SelectList(dataLinks, "Id", "Name");
+            return returnList;
         }
 
         /// <summary>
@@ -115,8 +138,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         {
             var priorities = _priorityService.GetAll()
                 .Select(priority => new { Id = priority.Id, Name = priority.Name });
+            var returnList = new SelectList(priorities, "Id", "Name");
+            if (_priorityId != null)
+            {
+                returnList = new SelectList(priorities, "Id", "Name", _priorityId);
+                _priorityId = null;
+            }
 
-            return new SelectList(priorities, "Id", "Name");
+            return returnList;
         }
 
         private void Validate()

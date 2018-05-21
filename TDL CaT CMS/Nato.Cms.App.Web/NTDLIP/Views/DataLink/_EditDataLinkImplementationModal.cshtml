@@ -77,10 +77,6 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
-    $(function () {
-        SelectDataLink();
-        SelectPriority();
-     });
     function onBeginFormAjax() {
         /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
         var submitButton = $('#@formId').find('button[type=submit]');
@@ -119,14 +115,4 @@
             ajaxModalHelpers.replaceResponse(data);
         });
     })
-
-    function SelectDataLink() {
-        var element = document.getElementById("DataLinkDropDown");
-        element.value = @Model.DataLinkId;
-    }
-
-    function SelectPriority() {
-        var element = document.getElementById("PriorityDropDown");
-        element.value = @Model.PriorityId;
-    }
 </script>
