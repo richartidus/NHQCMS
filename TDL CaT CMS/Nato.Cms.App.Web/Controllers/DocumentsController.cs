@@ -291,8 +291,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _collaborationService,
                 requestedDocument,
                 GetCurrentUser(),
-                UnitOfWork,
-                Logger);
+                UnitOfWork);
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)

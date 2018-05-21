@@ -5,6 +5,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// Represents the view model for <see cref="ChangeProposalViewModel"/>.
+    /// </summary>
     public class ChangeProposalViewModel : DocumentViewModel
     {
         private IEnumerable<CommentSheetViewModel> m_comments = new List<CommentSheetViewModel>();

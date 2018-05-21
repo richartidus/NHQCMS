@@ -10,7 +10,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -276,38 +275,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the modal contents for displaying the collaboration history of a <see cref="Revision"/>.
+        /// Gets the modal contents for displaying the collaboration history details of a <see cref="DocumentCollaboration"/>.
         /// </summary>
-        /// <param name="id">ID of the <see cref="Revision"/> to get the collaborations of.</param>
+        /// <param name="id">ID of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>Modal contents with list of collaborations.</returns>
         [HttpGet]
+        [RequireInCollaboration("id")]
         public PartialViewResult CollaborationHistoryModal(int id)
         {
-            var revision = GetRepository<Revision>().Get(id);
-            return PartialView("_CollaborationHistoryModal", new CollaborationHistoryModalViewModel(revision.Collaborations));
-        }
-
-        /// <summary>
-        /// Retrieves the history details view for a <see cref="DocumentCollaboration"/>.
-        /// </summary>
-        /// <param name="id">The ID of the <see cref="DocumentCollaboration"/> to view.</param>
-        /// <returns>History details view for a <see cref="DocumentCollaboration"/>.</returns>
-        [HttpGet]
-        public ActionResult CollaborationHistory(int id)
-        {
-            var view = default(ActionResult);
-
-            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
-            if (collaboration.UserCanViewCollaborationHistory(GetCurrentUser()))
-            {
-                view = View("CollaborationHistory", collaboration);
-            }
-            else
-            {
-                view = BaseAuthorizeAttribute.GetAccessDeniedResult();
-            }
-
-            return view;
+            var collaboration = _collaborationService.Get(id);
+            return PartialView("_CollaborationHistoryModal", collaboration);
         }
 
         /// <summary>
