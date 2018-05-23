@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <summary>
         /// A method that returns the <see cref="PartialViewResult"/> for the `_EditDataLinkImplementation.cshtml` modal.
         /// </summary>
-        /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationListItemViewModel"/> to create a <see cref="DataLinkImplementationDetail"/> with.</param>
+        /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationDetail"/> to create a <see cref="DataLinkImplementationListItemViewModel"/> with.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
