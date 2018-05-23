@@ -18,7 +18,9 @@
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(model => model.Name)
-                @Html.DisplayFor(model => model.Name, new { @class = "form-control", @readonly = "readonly" })
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Name, new { @class = "form-control", @readonly = "readonly" })
+                </p>
                 @Html.ValidationMessageFor(model => model.Name)
             </div>
         </div>
@@ -49,21 +51,27 @@
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(model => model.Version)
-                @Html.DisplayFor(model => model.Version, new { @class = "form-control", @readonly = "readonly" })
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Version, new { @class = "form-control", @readonly = "readonly" })
+                </p>
                 @Html.ValidationMessageFor(model => model.Version)
             </div>
         </div>
         <div class="col-md-3">
             <div class="form-group">
                 @Html.LabelFor(model => model.ReleaseDate)
-                @Html.DisplayFor(model => model.ReleaseDate, new { @class = "form-control", @readonly = "readonly" })
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.ReleaseDate, new { @class = "form-control", @readonly = "readonly" })
+                    </p>
                 @Html.ValidationMessageFor(model => model.ReleaseDate)
             </div>
         </div>
         <div class="col-md-3">
             <div class="form-group">
                 @Html.LabelFor(model => model.RetirementYear)
-                @Html.DisplayFor(model => model.RetirementYear, new { @class = "form-control", @readonly = "readonly" })
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.RetirementYear, new { @class = "form-control", @readonly = "readonly" })
+                </p>
                 @Html.ValidationMessageFor(model => model.RetirementYear)
             </div>
         </div>
@@ -72,7 +80,9 @@
         <div class="col-md-12">
             <div class="form-group">
                 @Html.LabelFor(model => model.Comment)
-                @Html.DisplayFor(model => model.Comment, new { @class = "form-control resize-vertical", @rows = "4", @readonly = "readonly" })
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Comment, new { @class = "form-control resize-vertical", @rows = "4", @readonly = "readonly" })
+                </p>
                 @Html.ValidationMessageFor(model => model.Comment)
             </div>
         </div>
