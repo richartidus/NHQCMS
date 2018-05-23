@@ -29,7 +29,15 @@ namespace Nato.Cms.App.Web.Tests.Models.NTDLIP
             var context = new ValidationContext(model);
 
             // Assert.
-            Assert.IsTrue(Validator.TryValidateObject(model.DataLinkName, context, results, false));
+            try
+            {
+                Assert.IsTrue(Validator.TryValidateObject(model.DataLinkName, context, results, false));
+                Assert.Fail(nameof(ArgumentNullException), "was not thrown.");
+            }
+            catch (ArgumentNullException)
+            {
+                // Nothing to do here, Expected behaviour was observed.
+            }
         }
     }
 }
