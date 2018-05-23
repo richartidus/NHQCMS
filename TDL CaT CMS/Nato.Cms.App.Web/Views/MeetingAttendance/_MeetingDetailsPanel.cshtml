@@ -1,5 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.MeetingAttendance.MeetingDetailsViewModel
 @using Nato.Cms.Common
+@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
 @{
     // ID for the Ajax form.
@@ -59,43 +60,34 @@
                     </p>
                 </div>
             </div>
-            <div class="form-group">
-                @Html.Label("First/Last Meeting?", "First/Last Meeting?", new { @class = "col-md-1 control-label" })
-                <div class="col-md-1">
-                    <p class="form-control-static">
-                        First Meeting
-                        @Html.RadioButton("Meeting", 1)
-                    </p>
-                </div>
-                <div class="col-md-1">
-                    <p class="form-control-static">
-                        Last Meeting
-                        @Html.RadioButton("Meeting", 2)
-                    </p>
-                </div>
-                <div class="col-md-1">
-                    <p class="form-control-static">
-                        N/A
-                        @Html.RadioButton("Meeting", 3, true)
-                    </p>
-                </div>
-            </div>
         </div>
         @if (Model.MeetingIsOpen)
         {
-            <div class="panel-footer">
-                @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
-                {
-                    <button type="submit" id="notAttendingMeetingButton" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
-                }
-                else
-                {
-                    <button type="submit" id="attendingMeetingButton" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
-                }
-            </div>
+        <div class="panel-footer">
+            @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+            {
+                <button type="submit" id="attendingMeetingButton" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going" disabled>Set as Attending</button>
+                <button type="submit" id="notAttendingMeetingButton" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Set as Not Attending</button>
+            }
+            else
+            {
+                @Ajax.ModalLink(
+                    "Set as Attending",
+                    "Is this your first or last meeting?",
+                    "FirstOrLastMeetingModal",
+                    "MeetingAttendance",
+                    new { id = Model.MeetingId },
+                    new { @class = "btn btn-primary", @id = "attendingMeetingButton", @value = MeetingAttendanceStatus.Going },
+                    AjaxModalSize.Small)
+                <button type="submit" id="notAttendingMeetingButton" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing" disabled>Set as Not Attending</button>
+            }
+        </div>
         }
     </div>
 }
+
+
+
 <script>
     function onBeginFormAjax() {
         /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
