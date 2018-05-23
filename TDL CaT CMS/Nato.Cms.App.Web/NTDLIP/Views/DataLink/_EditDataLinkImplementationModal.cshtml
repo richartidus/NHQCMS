@@ -12,7 +12,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm("UpdateDataLinkImplementation", "DataLinkImplementation", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("UpdateDataLinkImplementationModal", "DataLinkImplementation", ajaxOptions, new { id = formId }))
 {
     <div class="modal-body">
         @Html.AntiForgeryToken()

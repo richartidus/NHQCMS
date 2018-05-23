@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult UpdateDataLinkImplementation(DataLinkImplementationListItemViewModel model)
+        public ActionResult UpdateDataLinkImplementationModal(DataLinkImplementationListItemViewModel model)
         {
             var returnResult = PartialView(_pathToEditModal, model);
             Response.StatusCode = 400;
