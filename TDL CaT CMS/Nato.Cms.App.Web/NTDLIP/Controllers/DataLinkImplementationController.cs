@@ -126,9 +126,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationListItemViewModel"/> to create a <see cref="DataLinkImplementationDetail"/> with.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
-        public PartialViewResult GetEditDataLinkImplementationModal(int dataLinkImplementationId)
+        [HttpGet]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        public PartialViewResult EditDataLinkImplementationModal(int dataLinkImplementationId)
         {
-            Response.StatusCode = 200;
             var dataLinkImplementationDetail = _dataLinkImplementationService.Get(dataLinkImplementationId);
             var platform = _platformService.Get(dataLinkImplementationDetail.PlatformId);
             var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
