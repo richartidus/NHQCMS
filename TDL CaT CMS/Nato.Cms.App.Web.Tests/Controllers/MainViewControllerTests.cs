@@ -40,42 +40,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         [TestMethod]
-        public void SearchModelPopulates()
-        {
-            var unitOfWorkMock = MockPermissionObjectsHelper.GetMockUnitOfWork();
-            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
-            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object);
-
-            var controller = new PlatformController(
-                MockObject.Get<ILogger>(),
-                unitOfWorkMock.Object,
-                MockObject.Get<IPlatformService>(),
-                MockObject.Get<IServiceService>(),
-                MockObject.Get<IPlatformRoleService>(),
-                MockObject.Get<IPriorityService>(),
-                MockObject.Get<IDataLinkService>(),
-                MockObject.Get<IDataLinkImplementationService>());
-
-            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
-
-            var result = controller.Index(new SearchBarViewModel() { Submit = "Search" }) as ViewResult;
-
-            Assert.IsNotNull(result);
-
-            var model = result.Model as MainViewModel;
-
-            Assert.IsNotNull(model);
-
-            var nations = model.SearchModel.Nations;
-
-            Assert.AreEqual(2, nations.Count());
-
-            var datalinks = model.SearchModel.DataLinks;
-
-            Assert.AreEqual(1, datalinks.Count());
-        }
-
-        [TestMethod]
         public void SearchReturnsCorrectValuesFromReleaseToFilter()
         {
             var facade = MockPermissionObjectsHelper.GetMockUnitOfWork();
