@@ -154,13 +154,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var returnResult = PartialView(_pathToEditModal, model);
             Response.StatusCode = 400;
 
-            var builder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
             TryValidateModel(model);
             try
             {
                 if (ModelState.IsValid)
                 {
-                    var domainModel = builder
+                    var domainModel = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService)
                         .SetViewModel(model)
                         .Build();
                     _dataLinkImplementationService.Save(domainModel);
