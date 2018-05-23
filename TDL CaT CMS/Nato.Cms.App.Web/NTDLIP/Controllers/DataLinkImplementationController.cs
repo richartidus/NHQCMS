@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult EditDataLinkImplementationModal(int dataLinkImplementationId)
+        public PartialViewResult UpdateDataLinkImplementationModal(int dataLinkImplementationId)
         {
             var dataLinkImplementationDetail = _dataLinkImplementationService.Get(dataLinkImplementationId);
             var platform = dataLinkImplementationDetail.Platform;
