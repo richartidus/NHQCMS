@@ -132,7 +132,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var dataLinkImplementationDetail = _dataLinkImplementationService.Get(dataLinkImplementationId);
             var platform = dataLinkImplementationDetail.Platform;
-            //var platform = _platformService.Get(dataLinkImplementationDetail.PlatformId);
             var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
                         .SetSelectListSelectedValue(dataLinkImplementationDetail.DataLinkId, dataLinkImplementationDetail.PriorityId)
                         .SetDomainModel(dataLinkImplementationDetail)
