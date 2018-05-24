@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         [Required]
         [DisplayName("End Year")]
         [Range(1900, 9999, ErrorMessage = "End year must be between 1900 and 9999")]
-        public int EndYear { get; set; }
+        public int? EndYear { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="DataLinkImplementationPriority"/> of a <see cref="DataLink"/>.
