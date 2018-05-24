@@ -25,5 +25,15 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// Gets or sets the attendance status for the <see cref="User"/>.
         /// </summary>
         public MeetingAttendanceStatus AttendanceStatus { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this is the users first meeting.
+        /// </summary>
+        public bool FirstMeeting { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this is the users last meeting.
+        /// </summary>
+        public bool LastMeeting { get; set; }
     }
 }
