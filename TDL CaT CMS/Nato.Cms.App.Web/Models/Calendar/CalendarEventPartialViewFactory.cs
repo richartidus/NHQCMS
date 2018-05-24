@@ -1,6 +1,7 @@
 ﻿using System;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
@@ -126,12 +127,18 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <returns>The data transfer object for viewing a calendar event.</returns>
         private ViewDto GetViewCalendarEventView(ICalendarEvent calendarEvent, User currentUser)
         {
+            var meetingAttendee = new MeetingAttendee
+            {
+                Id = calendarEvent.Id,
+                Meeting = _unitOfWork.GetRepository<Meeting>().Get(calendarEvent.Id),
+                User = currentUser
+            };
             var viewModel = default(ViewCalendarEventViewModel);
             var viewName = string.Empty;
             if (calendarEvent.EventScope == CalendarEventScope.Meeting)
             {
                 var meeting = _unitOfWork.GetRepository<Meeting>().Get(calendarEvent.Id);
-                var attendanceStatus = _meetingAttendanceService.GetAttendanceStatus(currentUser, meeting);
+                var attendanceStatus = _meetingAttendanceService.GetAttendanceStatus(meetingAttendee, meeting);
                 viewModel = new ViewMeetingCalendarEventViewModel(calendarEvent, meeting, attendanceStatus);
                 viewName = ViewMeetingEventPartialView;
             }
