@@ -23,6 +23,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the Id of the <see cref="DataLink"/> itself.
         /// </summary>
+        [Required]
         [DisplayName("Data Link")]
         public int? DataLinkId { get; set; }
 
