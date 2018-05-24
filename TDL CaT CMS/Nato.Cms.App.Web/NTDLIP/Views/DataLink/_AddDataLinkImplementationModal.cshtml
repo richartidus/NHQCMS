@@ -92,7 +92,7 @@
     }
 
     function onSuccessFormAjax() {
-        /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
+        /// <summary>Closes the modal and returns the user to `_ModifyableDataLinkImplementationModal`.</summary>
          $.ajax({
                 beforeSend: function () { ajaxModalHelpers.onBegin($.ajaxSettings.xhr(), "Edit Data Links", ""); },
                 url: '@Url.Action("ModifyableDataLinkImplementationsListModal", "DataLinkImplementation")',
