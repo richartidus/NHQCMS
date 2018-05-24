@@ -1,0 +1,67 @@
+﻿@model Nato.Cms.App.Web.Models.MeetingAttendance.MeetingDetailsViewModel
+@using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
+@{
+    var formId = "firstOrLastMeetingModalForm";
+
+    const string updateContainerId = "meeting-details-panel";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax",
+        UpdateTargetId = updateContainerId,
+        InsertionMode = InsertionMode.Replace
+    };
+}
+
+@using (Ajax.BeginForm("UpdateAttendanceStatus", null, ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body">
+        @Html.HiddenFor(model => model.MeetingId)
+        @Html.HiddenFor(model => model.AttendanceStatus)
+        <div class="col-md-12">
+            <div class="row">
+                <p class="form-control-static">
+                    Is this your first meeting or last meeting? If it's your first and last meeting, please select both checkboxes.
+                </p>
+            </div>
+            <div class="row">
+                <p class="form-control-static">
+                    <strong>First Meeting</strong> &nbsp;
+                    @Html.CheckBox("firstOrLastMeetingRadioButton", new { @class = "control-label" })
+                </p>
+            </div>
+            <div class="row">
+                <p class="form-control-static">
+                    <strong>Last Meeting</strong> &nbsp;
+                    @Html.CheckBox("firstOrLastMeetingRadioButton", new { @class = "control-label" })
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" id="okButton" name="AttendanceStatus" value="@MeetingAttendanceStatus.Going" class="btn btn-primary">Confirm</button>
+    </div>
+}
+<script>
+    $("#okButton").click(function () {
+        @{ Model.AttendanceStatus = MeetingAttendanceStatus.Going; }
+        $('#@formId').trigger('attendanceStatusUpdated');
+        $("[data-dismiss=modal]").trigger({ type: "click" });
+    })
+
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+    }
+</script>
