@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MeetingAttendance;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
@@ -46,10 +47,15 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", ResolverIdSource.MeetingId)]
         public ActionResult Index(int id)
         {
-            var meeting = GetRepository<Meeting>().Get(id);
+            var meetingAttendee = new MeetingAttendee
+            {
+                Id = id,
+                Meeting = GetRepository<Meeting>().Get(id),
+                User = GetCurrentUser()
+            };
 
-            var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(GetCurrentUser(), meeting);
-            var viewModel = new MeetingAttendanceIndexViewModel(meeting, userIsAttending);
+            var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting);
+            var viewModel = new MeetingAttendanceIndexViewModel(meetingAttendee.Meeting, userIsAttending);
 
             return View(viewModel);
         }
@@ -93,12 +99,17 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroup(nameof(MeetingAttendanceStatusResponseViewModel.MeetingId), ResolverIdSource.MeetingId)]
         public PartialViewResult UpdateAttendanceStatus(MeetingAttendanceStatusResponseViewModel viewModel)
         {
-            var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
+            var meetingAttendee = new MeetingAttendee
+            {
+                Id = viewModel.MeetingId,
+                Meeting = GetRepository<Meeting>().Get(viewModel.MeetingId),
+                User = GetCurrentUser()
+            };
 
-            _meetingAttendanceService.ChangeAttendanceStatus(GetCurrentUser(), meeting, viewModel.AttendanceStatus);
+            _meetingAttendanceService.ChangeAttendanceStatus(meetingAttendee, meetingAttendee.Meeting, viewModel.AttendanceStatus);
 
-            var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(GetCurrentUser(), meeting);
-            var meetingDetails = new MeetingDetailsViewModel(meeting, userIsAttending);
+            var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting);
+            var meetingDetails = new MeetingDetailsViewModel(meetingAttendee.Meeting, userIsAttending);
 
             return PartialView("_MeetingDetailsPanel", meetingDetails);
         }
@@ -114,8 +125,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meeting = GetRepository<Meeting>().Get(meetingId);
             var attendees = _meetingAttendanceService.GetAttendees(meeting)
-                .OrderByDescending(attendee => attendee.GetUserOwner().Name)
-                .Select(selectedMeeting => new MeetingAttendeeJson(selectedMeeting));
+                .OrderByDescending(attendee => attendee.User.GetUserOwner().Name)
+                .Select(selectedMeeting => new MeetingAttendeeJson(selectedMeeting.User));
 
             return Json(attendees, JsonRequestBehavior.AllowGet);
         }
