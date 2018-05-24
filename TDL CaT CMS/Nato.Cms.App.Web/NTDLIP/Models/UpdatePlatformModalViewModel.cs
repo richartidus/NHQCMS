@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the available role of the <see cref="Platform"/>.
         /// </summary>
-        public SelectList AvailableRoles { get; set; } = new SelectList(new List<string> { "1", "2" });
+        public SelectList AvailableRoles { get; set; };
 
         /// <summary>
         /// Gets or sets the comment of the <see cref="Platform"/>.
