@@ -146,11 +146,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A modal.</returns>
         public PartialViewResult FirstOrLastMeetingModal(int id)
         {
-            var meeting = GetRepository<Meeting>().Get(id);
-            var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(GetCurrentUser(), meeting);
-            var meetingDetails = new MeetingDetailsViewModel(meeting, userIsAttending);
+            var viewModel = new MeetingAttendanceStatusResponseViewModel
+            {
+                MeetingId = id
+            };
 
-            return PartialView("../../Views/MeetingAttendance/_FirstOrLastMeetingModal", meetingDetails);
+            return PartialView("../../Views/MeetingAttendance/_FirstOrLastMeetingModal", viewModel);
         }
     }
 }
