@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Moq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
@@ -34,11 +35,41 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidGroup);
             mockMeeting.SetupGet(meeting => meeting.Host).Returns(() => NationModels.GetValidNation());
             mockMeeting.SetupGet(meeting => meeting.Releasability).Returns(() => ReleasabilityModels.GetValidReleasability());
-            mockMeeting.SetupGet(meeting => meeting.Attendees).Returns(() => new List<User>()
+            mockMeeting.SetupGet(meeting => meeting.Attendees).Returns(() => new List<MeetingAttendee>()
             {
-                UserModels.GetValidUser(1),
-                UserModels.GetValidUser(2),
-                UserModels.GetValidUser(3)
+                new MeetingAttendee
+                {
+                    Id = It.IsAny<int>(),
+                    Meeting = new Meeting(
+                        1,
+                        new DateTime(1995, 6, 6),
+                        new DateTime(2005, 6, 6),
+                        new Group(
+                            "Group")),
+                    User = UserModels.GetValidUser(1)
+                },
+                new MeetingAttendee
+                {
+                    Id = It.IsAny<int>(),
+                    Meeting = new Meeting(
+                        1,
+                        new DateTime(2005, 6, 6),
+                        new DateTime(2015, 6, 6),
+                        new Group(
+                            "Group")),
+                    User = UserModels.GetValidUser(2)
+                },
+                new MeetingAttendee
+                {
+                    Id = It.IsAny<int>(),
+                    Meeting = new Meeting(
+                        1,
+                        new DateTime(2015, 6, 6),
+                        new DateTime(2025, 6, 6),
+                        new Group(
+                           "Group")),
+                    User = UserModels.GetValidUser(3)
+                }
             });
 
             return mockMeeting.Object;
