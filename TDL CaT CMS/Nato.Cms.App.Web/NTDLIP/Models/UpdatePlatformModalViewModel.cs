@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the available <see cref="Service"/> for the <see cref="Platform"/>.
         /// </summary>
-        public SelectList AvailableServices { get; set; };
+        public SelectList AvailableServices { get; set; }
 
         /// <summary>
         /// Gets or sets the version of the <see cref="Platform"/>.
@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the available role of the <see cref="Platform"/>.
         /// </summary>
-        public SelectList AvailableRoles { get; set; };
+        public SelectList AvailableRoles { get; set; }
 
         /// <summary>
         /// Gets or sets the comment of the <see cref="Platform"/>.
