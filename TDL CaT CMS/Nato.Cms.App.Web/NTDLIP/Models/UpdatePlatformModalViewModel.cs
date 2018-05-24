@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the available <see cref="Service"/> for the <see cref="Platform"/>.
         /// </summary>
-        public SelectList AvailableServices { get; set; } = new SelectList(new List<string> { "1", "2" });
+        public SelectList AvailableServices { get; set; };
 
         /// <summary>
         /// Gets or sets the version of the <see cref="Platform"/>.
