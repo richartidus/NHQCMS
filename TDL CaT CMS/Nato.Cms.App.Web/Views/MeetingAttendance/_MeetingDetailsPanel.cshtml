@@ -66,20 +66,18 @@
         <div class="panel-footer">
             @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
             {
-                <button type="submit" id="attendingMeetingButton" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going" disabled>Set as Attending</button>
                 <button type="submit" id="notAttendingMeetingButton" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Set as Not Attending</button>
             }
             else
             {
                 @Ajax.ModalLink(
                     "Set as Attending",
-                    "Is this your first or last meeting?",
+                    "Meeting",
                     "FirstOrLastMeetingModal",
                     "MeetingAttendance",
                     new { id = Model.MeetingId },
                     new { @class = "btn btn-primary", @id = "attendingMeetingButton", @value = MeetingAttendanceStatus.Going },
                     AjaxModalSize.Small)
-                <button type="submit" id="notAttendingMeetingButton" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing" disabled>Set as Not Attending</button>
             }
         </div>
         }
@@ -89,6 +87,16 @@
 
 
 <script>
+    $("#attendingMeetinButton").click(function () {
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    })
+
+    $("#notAttentingMeetingButton").click(function () {
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    })
+
     function onBeginFormAjax() {
         /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
         var submitButton = $('#@formId').find('button[type=submit]');
