@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// </summary>
         [Required]
         [DisplayName("Priority")]
-        public int PriorityId { get; set; }
+        public int? PriorityId { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="DataLink"/>s for the <see cref="DataLinkImplementationListItemViewModel"/>.
