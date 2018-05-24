@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         {
             _platform = _platformService.Get(_viewModel.PlatformId);
             _dataLink = _dataLinkService.Get(_viewModel.DataLinkId.Value);
-            _priority = _priorityService.Get(_viewModel.PriorityId);
+            _priority = _priorityService.Get(_viewModel.PriorityId.Value);
             return this;
         }
 
@@ -141,8 +141,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// </summary>
         private void DefineImplementationDetails()
         {
-            _domainModel.StartDate = new DateTime(_viewModel.StartYear, 1, 1);
-            _domainModel.EndDate = new DateTime(_viewModel.EndYear, 1, 1);
+            _domainModel.StartDate = new DateTime(_viewModel.StartYear.Value, 1, 1);
+            _domainModel.EndDate = new DateTime(_viewModel.EndYear.Value, 1, 1);
         }
     }
 }
