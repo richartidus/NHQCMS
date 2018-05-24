@@ -138,5 +138,19 @@ namespace Nato.Cms.App.Web.Controllers
                 FileDownloadName = wordDocument.DocumentName + ".docx"
             };
         }
+
+        /// <summary>
+        /// Generates a view model and returns it with a modal.
+        /// </summary>
+        /// <param name="id">The Id of the meeting to build the view model with.</param>
+        /// <returns>A modal.</returns>
+        public PartialViewResult FirstOrLastMeetingModal(int id)
+        {
+            var meeting = GetRepository<Meeting>().Get(id);
+            var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(GetCurrentUser(), meeting);
+            var meetingDetails = new MeetingDetailsViewModel(meeting, userIsAttending);
+
+            return PartialView("../../Views/MeetingAttendance/_FirstOrLastMeetingModal", meetingDetails);
+        }
     }
 }
