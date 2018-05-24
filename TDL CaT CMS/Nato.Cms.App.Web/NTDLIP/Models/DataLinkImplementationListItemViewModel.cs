@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         [Required]
         [DisplayName("Start Year")]
         [Range(1900, 9999, ErrorMessage = "Start year must be between 1900 and 9999")]
-        public int StartYear { get; set; }
+        public int? StartYear { get; set; }
 
         /// <summary>
         /// Gets or sets the EndYear for the <see cref="DataLinkImplementationListItemViewModel"/>.
