@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Gets or sets the database Id of the <see cref="Platform"/> being edited.
         /// </summary>
         [Required]
-        public int Id { get; set; }
+        public int? Id { get; set; }
 
         /// <summary>
         /// Gets or sets the Nation responsible for the <see cref="Platform"/>.
