@@ -4,6 +4,7 @@ using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Repositories.ModelMapping.DistributionLists;
+using Nato.Cms.Domain.Repositories.ModelMapping.Meetings;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -150,6 +151,8 @@ namespace Nato.Cms.Domain.Repositories
 
             // Additional Account Roles mapping.
             modelBuilder.Configurations.Add(new AdditionalAccountRoleMap());
+
+            modelBuilder.Configurations.Add(new MeetingAttendeeMap());
         }
 
         /// <summary>
