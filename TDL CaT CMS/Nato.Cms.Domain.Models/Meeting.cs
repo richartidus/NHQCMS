@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Models.Meetings.Reports;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
@@ -58,9 +59,9 @@ namespace Nato.Cms.Domain.Models
         public MeetingStatus Status { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="User"/> entities attending the meeting.
+        /// Gets or sets the <see cref="MeetingAttendee"/> entities attending the meeting.
         /// </summary>
-        public virtual ICollection<User> Attendees { get; set; }
+        public virtual ICollection<MeetingAttendee> Attendees { get; set; }
 
         /// <summary>
         /// Gets or sets the planned start date for the meeting.
