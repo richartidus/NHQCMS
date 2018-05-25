@@ -21,9 +21,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             Property(meeting => meeting.End).IsRequired();
             Property(meeting => meeting.Number).IsRequired();
             HasMany(meeting => meeting.Attendees)
-                .WithMany()
-                .Map(mappingConfiguration => mappingConfiguration
-                    .ToTable($"{nameof(Meeting)}{nameof(Meeting.Attendees)}"));
+                .WithMany();
             HasRequired(meeting => meeting.Group);
         }
     }
