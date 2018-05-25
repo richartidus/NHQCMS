@@ -142,7 +142,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             if (_priorityId != null)
             {
                 returnList = new SelectList(priorities, "Id", "Name", _priorityId);
-                _priorityId = null;
             }
 
             return returnList;
