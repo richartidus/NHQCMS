@@ -120,10 +120,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             var dataLinks = _dataLinkService.GetAll()
                 .Select(dataLink => new { dataLink.Id, dataLink.Name })
                 .OrderBy(dataLink => dataLink.Name);
-            var returnList = new SelectList(dataLinks, "Id", "Name");
+            var returnList = new SelectList(dataLinks, nameof(DataLink.Id), nameof(DataLink.Name));
             if (_dataLinkId != null)
             {
-                returnList = new SelectList(dataLinks, "Id", "Name", _dataLinkId);
+                returnList = new SelectList(dataLinks, nameof(DataLink.Id), nameof(DataLink.Name), _dataLinkId);
             }
 
             return returnList;
