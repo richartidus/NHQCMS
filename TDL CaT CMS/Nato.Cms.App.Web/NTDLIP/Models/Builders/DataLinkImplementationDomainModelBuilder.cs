@@ -18,11 +18,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         private readonly IDataLinkService _dataLinkService;
 
         /// <summary>
-        /// Service for interacting with the <see cref="DataLinkImplementationDetail"/> entitites.
-        /// </summary>
-        private readonly IDataLinkImplementationService _dataLinkImplementationService;
-
-        /// <summary>
         /// Service for interacting with <see cref="DataLinkImplementationPriority"/>.
         /// </summary>
         private readonly IPriorityService _priorityService;
@@ -70,7 +65,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             IPlatformService platformService,
             IPriorityService priorityService)
         {
-            _dataLinkImplementationService = new DataLinkImplementationService(unitOfWork);
             _platformService = platformService
                 ?? throw new ArgumentNullException(nameof(platformService), "Platform Service cannot be null.");
             _dataLinkService = dataLinkService
