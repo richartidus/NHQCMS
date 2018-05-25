@@ -13,16 +13,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
     public class DataLinkImplementationViewModelBuilder
     {
         /// <summary>
-        /// The <see cref="DataLink"/> Id to set the <see cref="SelectList"/> selected value with.
-        /// </summary>
-        private int? _dataLinkId;
-
-        /// <summary>
-        /// The <see cref="DataLinkImplementationPriority"/> Id to set the <see cref="SelectList"/> selected value with.
-        /// </summary>
-        private int? _priorityId;
-
-        /// <summary>
         /// Service for interacting with <see cref="DataLink"/> entities.
         /// </summary>
         private readonly IDataLinkService _dataLinkService;
@@ -31,6 +21,16 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// Service for interacting with <see cref="DataLinkImplementationPriority"/>.
         /// </summary>
         private readonly IPriorityService _priorityService;
+
+        /// <summary>
+        /// The <see cref="DataLink"/> Id to set the <see cref="SelectList"/> selected value with.
+        /// </summary>
+        private int? _dataLinkId;
+
+        /// <summary>
+        /// The <see cref="DataLinkImplementationPriority"/> Id to set the <see cref="SelectList"/> selected value with.
+        /// </summary>
+        private int? _priorityId;
 
         /// <summary>
         /// The <see cref="DataLinkImplementationDetail"/> to construct a new view model from.
