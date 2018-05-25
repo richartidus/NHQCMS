@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         {
             Validate();
             GetDomainModelParameters();
-            if (_viewModel.Id == default(int))
+            if (_viewModel.Id == default(int) || _viewModel.Id == null)
             {
                 _domainModel = new DataLinkImplementationDetail(_platform, _dataLink, _priority);
             }
