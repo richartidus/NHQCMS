@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Gets the modal contents for updating a <see cref="Platform"/>.
+        /// Gets the modal contents for viewing a <see cref="Platform"/>.
         /// </summary>
         /// <param name="platformId">The id of the <see cref="Platform"/> to get the domain model with.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
