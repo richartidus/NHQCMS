@@ -153,14 +153,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult EditPlatform(PlatformDetailsViewModel model)
         {
-            if (ModelState.IsValid)
-            {
-                var domainModel = new PlatformDomainModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
-                    .SetViewModel(model)
-                    .Build();
+            var domainModel = new PlatformDomainModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
+                .SetViewModel(model)
+                .Build();
 
-                _platformService.Save(domainModel);
-            }
+            _platformService.Save(domainModel);
             return default(ActionResult);
         }
 
