@@ -213,7 +213,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
 
-            TryValidateModel(model);
             if (ModelState.IsValid)
             {
                 var domainModelBuilder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
