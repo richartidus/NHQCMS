@@ -13,30 +13,6 @@ namespace Nato.Cms.App.Web.Tests.Models.NTDLIP
     public class UpdatePlatformModalViewModelTests
     {
         /// <summary>
-        /// Ensures that a null Id results in a failed validation check.
-        /// </summary>
-        [TestMethod]
-        public void CreateNewModel_GivenNullId_FailsValidation()
-        {
-            // Arrange.
-            var results = new List<ValidationResult>();
-
-            // Act.
-            var model = new UpdatePlatformModalViewModel
-            {
-                Name = "Name",
-                ServiceId = 1,
-                RoleId = 1,
-                RetirementYear = 1995,
-                ReleaseDate = 2005
-            };
-            var context = new ValidationContext(model);
-
-            // Assert.
-            Assert.IsTrue(Validator.TryValidateObject(model, context, results, false));
-        }
-
-        /// <summary>
         /// Ensures that a null Name results in an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
