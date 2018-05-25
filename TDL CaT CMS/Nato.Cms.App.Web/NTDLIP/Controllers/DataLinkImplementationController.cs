@@ -252,6 +252,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformId">The Id of the <see cref="Platform"/> to view the <see cref="DataLinkImplementationDetail"/>s for.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
+        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         public PartialViewResult DataLinkImplementationsListModal(int platformId)
         {
             var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkListItemViewModel
