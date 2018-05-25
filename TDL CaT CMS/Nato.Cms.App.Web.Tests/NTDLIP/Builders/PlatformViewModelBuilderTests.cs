@@ -44,27 +44,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
         }
 
         /// <summary>
-        /// Ensures that a null <see cref="IPlatformService"/> results in an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void InitializeBuilder_GivenNullPlatformService_ThrowsArgumentNullException()
-        {
-            try
-            {
-                var builder = new PlatformViewModelBuilder(
-                    _unitOfWork.Object,
-                    null,
-                    _serviceService.Object,
-                    _platformRoleService.Object);
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
-            }
-            catch (ArgumentNullException)
-            {
-                // Nothing to do here, expected behaviour was observed.
-            }
-        }
-
-        /// <summary>
         /// Ensures that a null <see cref="IServiceService"/> results in an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
@@ -74,7 +53,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
             {
                 var builder = new PlatformViewModelBuilder(
                     _unitOfWork.Object,
-                    _platformService.Object,
                     null,
                     _platformRoleService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
@@ -95,7 +73,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
             {
                 var builder = new PlatformViewModelBuilder(
                     _unitOfWork.Object,
-                    _platformService.Object,
                     _serviceService.Object,
                     null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
@@ -114,7 +91,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
         {
             var builder = new PlatformViewModelBuilder(
                     _unitOfWork.Object,
-                    _platformService.Object,
                     _serviceService.Object,
                     _platformRoleService.Object);
 
@@ -141,7 +117,6 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
             // Act.
             var builder = new PlatformViewModelBuilder(
                     _unitOfWork.Object,
-                    _platformService.Object,
                     _serviceService.Object,
                     _platformRoleService.Object);
             var viewModel = builder
