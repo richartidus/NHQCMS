@@ -124,7 +124,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             if (_dataLinkId != null)
             {
                 returnList = new SelectList(dataLinks, "Id", "Name", _dataLinkId);
-                _dataLinkId = null;
             }
 
             return returnList;
