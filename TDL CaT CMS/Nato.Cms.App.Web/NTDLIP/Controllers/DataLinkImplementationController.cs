@@ -172,7 +172,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 else
                 {
                     var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
-                        .SetDomainModel(_dataLinkImplementationService.Get(model.Id))
+                        .SetDomainModel(_dataLinkImplementationService.Get(model.Id.Value))
                         .Build();
                     returnResult = PartialView(_pathToEditModal, viewModel);
                 }
@@ -232,7 +232,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 {
                     var viewModelBuilder = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService);
                     var viewModel = viewModelBuilder
-                        .SetPlatform(_platformService.Get(model.PlatformId))
+                        .SetPlatform(_platformService.Get(model.PlatformId.Value))
                         .Build();
 
                     returnResult = PartialView(_pathToAddModal, viewModel);
