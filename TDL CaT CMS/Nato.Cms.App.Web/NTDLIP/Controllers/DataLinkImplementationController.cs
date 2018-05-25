@@ -215,32 +215,25 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             var domainModelBuilder = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService);
             TryValidateModel(model);
-            try
+            if (ModelState.IsValid)
             {
-                if (ModelState.IsValid)
-                {
-                    var domainModel = domainModelBuilder
-                        .SetViewModel(model)
-                        .Build();
-                    _dataLinkImplementationService.Save(domainModel);
-                    Response.StatusCode = 200;
-                    TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Success,
-                    "Successfully added new data link implementation.");
-                }
-                else
-                {
-                    var viewModelBuilder = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService);
-                    var viewModel = viewModelBuilder
-                        .SetPlatform(_platformService.Get(model.PlatformId.Value))
-                        .Build();
-
-                    returnResult = PartialView(_pathToAddModal, viewModel);
-                }
+                var domainModel = domainModelBuilder
+                    .SetViewModel(model)
+                    .Build();
+                _dataLinkImplementationService.Save(domainModel);
+                Response.StatusCode = 200;
+                TempData["Message"] = new ProcessViewModelMessage(
+                MessageType.Success,
+                "Successfully added new data link implementation.");
             }
-            catch (ModelInvalidException ex)
+            else
             {
-                throw new ModelInvalidException($"{nameof(model)} is invalid.", ex.Message);
+                var viewModelBuilder = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService);
+                var viewModel = viewModelBuilder
+                    .SetPlatform(_platformService.Get(model.PlatformId.Value))
+                    .Build();
+
+                returnResult = PartialView(_pathToAddModal, viewModel);
             }
 
             return returnResult;
