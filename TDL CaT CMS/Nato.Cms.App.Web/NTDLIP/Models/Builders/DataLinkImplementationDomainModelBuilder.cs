@@ -127,13 +127,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <summary>
         /// Sets the parameters needed by the <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
-        /// <returns>This builder.</returns>
-        private DataLinkImplementationDomainModelBuilder GetDomainModelParameters()
+        private void GetDomainModelParameters()
         {
             _platform = _platformService.Get(_viewModel.PlatformId.Value);
             _dataLink = _dataLinkService.Get(_viewModel.DataLinkId.Value);
             _priority = _priorityService.Get(_viewModel.PriorityId.Value);
-            return this;
         }
 
         /// <summary>
