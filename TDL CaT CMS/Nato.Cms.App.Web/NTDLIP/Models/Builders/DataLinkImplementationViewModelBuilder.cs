@@ -138,10 +138,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         {
             var priorities = _priorityService.GetAll()
                 .Select(priority => new { Id = priority.Id, Name = priority.Name });
-            var returnList = new SelectList(priorities, "Id", "Name");
+            var returnList = new SelectList(priorities, nameof(DataLinkImplementationPriority.Id), nameof(DataLinkImplementationPriority.Name));
             if (_priorityId != null)
             {
-                returnList = new SelectList(priorities, "Id", "Name", _priorityId);
+                returnList = new SelectList(priorities, nameof(DataLinkImplementationPriority.Id), nameof(DataLinkImplementationPriority.Name), _priorityId);
             }
 
             return returnList;
