@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         public Platform Build()
         {
             Validate();
-            Platform domainModel = _platformService.Get(_viewModel.Id);
+            var domainModel = _platformService.Get(_viewModel.Id);
 
             if (_viewModel.RetirementYear != 0)
             {
