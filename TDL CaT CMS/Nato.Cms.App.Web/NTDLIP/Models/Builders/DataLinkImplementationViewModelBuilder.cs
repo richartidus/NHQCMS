@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         private SelectList GetDataLinksSelectList()
         {
             var dataLinks = _dataLinkService.GetAll()
-                .Select(dataLink => new { Id = dataLink.Id, Name = dataLink.Name })
+                .Select(dataLink => new { dataLink.Id, dataLink.Name })
                 .OrderBy(dataLink => dataLink.Name);
             var returnList = new SelectList(dataLinks, "Id", "Name");
             if (_dataLinkId != null)
@@ -137,7 +137,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         private SelectList GetPrioritiesSelectList()
         {
             var priorities = _priorityService.GetAll()
-                .Select(priority => new { Id = priority.Id, Name = priority.Name });
+                .Select(priority => new { priority.Id, priority.Name });
             var returnList = new SelectList(priorities, nameof(DataLinkImplementationPriority.Id), nameof(DataLinkImplementationPriority.Name));
             if (_priorityId != null)
             {
