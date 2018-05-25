@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Exceptions;
 
@@ -34,39 +35,39 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         }
 
         /// <summary>
-        /// Process a request to change the <see cref="MeetingAttendanceStatus"/> for a <see cref="User"/>,
+        /// Process a request to change the <see cref="MeetingAttendanceStatus"/> for a <see cref="MeetingAttendee"/>,
         /// for a specific <see cref="Meeting"/>.
         /// </summary>
-        /// <param name="user"><see cref="User"/> that is changing their attendance status.</param>
+        /// <param name="attendee"><see cref="MeetingAttendee"/> that is changing their attendance status.</param>
         /// <param name="meeting">The <see cref="Meeting"> to change <see cref="MeetingAttendanceStatus"/> for.</see></param>
-        /// <param name="status">Status that the <see cref="User"/> is changing to.</param>
-        public void ChangeAttendanceStatus(User user, Meeting meeting, MeetingAttendanceStatus status)
+        /// <param name="status">Status that the <see cref="MeetingAttendee"/> is changing to.</param>
+        public void ChangeAttendanceStatus(MeetingAttendee attendee, Meeting meeting, MeetingAttendanceStatus status)
         {
-            ValidateUserIsInGroup(user, meeting.Group);
+            ValidateUserIsInGroup(attendee, meeting.Group);
 
-            if (status == MeetingAttendanceStatus.Going && meeting.Attendees.Contains(user) == false)
+            if (status == MeetingAttendanceStatus.Going && meeting.Attendees.Contains(attendee) == false)
             {
-                meeting.Attendees.Add(user);
+                meeting.Attendees.Add(attendee);
             }
-            else if (status == MeetingAttendanceStatus.NotGoing && meeting.Attendees.Contains(user))
+            else if (status == MeetingAttendanceStatus.NotGoing && meeting.Attendees.Contains(attendee))
             {
-                meeting.Attendees.Remove(user);
+                meeting.Attendees.Remove(attendee);
             }
 
             _unitOfwork.GetRepository<Meeting>().Save(meeting);
         }
 
         /// <summary>
-        /// Retrieves the <see cref="MeetingAttendanceStatus"/> for a specific <see cref="User"/>
+        /// Retrieves the <see cref="MeetingAttendanceStatus"/> for a specific <see cref="MeetingAttendee"/>
         /// and <see cref="Meeting"/>.
         /// </summary>
-        /// <param name="user"><see cref="User"/> requesting their <see cref="MeetingAttendanceStatus"/> for.</param>
+        /// <param name="attendee"><see cref="MeetingAttendee"/> requesting their <see cref="MeetingAttendanceStatus"/> for.</param>
         /// <param name="meeting"><see cref="Meeting"/> to retrieve <see cref="MeetingAttendanceStatus"/> for.</param>
-        /// <returns>Status of the <see cref="User"/>'s attendance at a <see cref="Meeting"/>.</returns>
-        public MeetingAttendanceStatus GetAttendanceStatus(User user, Meeting meeting)
+        /// <returns>Status of the <see cref="MeetingAttendee"/>'s attendance at a <see cref="Meeting"/>.</returns>
+        public MeetingAttendanceStatus GetAttendanceStatus(MeetingAttendee attendee, Meeting meeting)
         {
             var attendanceStatus = MeetingAttendanceStatus.NotGoing;
-            if (meeting.Attendees.Contains(user))
+            if (meeting.Attendees.Contains(attendee))
             {
                 attendanceStatus = MeetingAttendanceStatus.Going;
             }
@@ -79,22 +80,22 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// </summary>
         /// <param name="meeting"><see cref="Meeting"/> to retrieve attendees for. </param>
         /// <returns>The attendees for a <see cref="Meeting"/>.</returns>
-        public IEnumerable<User> GetAttendees(Meeting meeting)
+        public IEnumerable<MeetingAttendee> GetAttendees(Meeting meeting)
         {
             return meeting.Attendees;
         }
 
         /// <summary>
-        /// Validates that the <see cref="User"/> is in the <see cref="Group"/>.
+        /// Validates that the <see cref="MeetingAttendee"/> is in the <see cref="Group"/>.
         /// </summary>
-        /// <param name="user"><see cref="User"/> to validate.</param>
+        /// <param name="attendee"><see cref="MeetingAttendee"/> to validate.</param>
         /// <param name="group"><see cref="Group"/> to validate.</param>
-        private void ValidateUserIsInGroup(User user, Group group)
+        private void ValidateUserIsInGroup(MeetingAttendee attendee, Group group)
         {
-            if (group.IsActive(user) == false)
+            if (group.IsActive(attendee.User) == false)
             {
                 throw new UserCannotAttendMeetingException(
-                    $@"User '{user.FullName}' with an ID of '{user.Id}' does not have an account with group
+                    $@"User '{attendee.User.FullName}' with an ID of '{attendee.User.Id}' does not have an account with group
                     '{group.FullName}' with an ID of '{group.Id}'");
             }
         }
