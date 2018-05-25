@@ -54,11 +54,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private readonly IDataLinkService _dataLinkService;
 
         /// <summary>
-        /// Service for working with <see cref="DataLinkImplementationDetail"/> entities.
-        /// </summary>
-        private readonly IDataLinkImplementationService _dataLinkImplementationService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="PlatformController"/> class.
         /// </summary>
         /// <param name="logger"><see cref="ILogger"/> to write log messages to.</param>
@@ -68,7 +63,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformRoleService">Service for working with <see cref="PlatformRole"/> entities.</param>
         /// <param name="priorityService">Service for working with <see cref="DataLinkImplementationPriority"/> entities.</param>
         /// <param name="dataLinkService">Service for working with <see cref="DataLink"/> entities.</param>
-        /// <param name="dataLinkImplementationService">Service for working with <see cref="DataLinkImplementationDetail"/> entities.</param>
         public PlatformController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -76,8 +70,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             IServiceService serviceService,
             IPlatformRoleService platformRoleService,
             IPriorityService priorityService,
-            IDataLinkService dataLinkService,
-            IDataLinkImplementationService dataLinkImplementationService)
+            IDataLinkService dataLinkService)
             : base(logger, unitOfWork)
         {
             _platformService = platformService
@@ -90,9 +83,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 ?? throw new ArgumentNullException(nameof(priorityService));
             _dataLinkService = dataLinkService
                 ?? throw new ArgumentNullException(nameof(dataLinkService));
-            _dataLinkImplementationService = dataLinkImplementationService
-                ?? throw new ArgumentNullException(nameof(dataLinkImplementationService));
-
         }
 
         /// <summary>
