@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 
             // Determine what orignators are attending.
             var orignators = meeting.Attendees
-                .Select(user => user.GetUserOwner())
+                .Select(attendee => attendee.User.GetUserOwner())
                 .Distinct()
                 .OrderBy(orignator => orignator.Name);
 
@@ -78,14 +78,14 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 
                 // For each attendee associated to the orignator...
                 foreach (var attendee in meeting.Attendees
-                    .Where(attendee => attendee.GetUserOwner().Id == orignator.Id)
-                    .OrderBy(attendee => attendee.LastName))
+                    .Where(attendee => attendee.User.GetUserOwner().Id == orignator.Id)
+                    .OrderBy(attendee => attendee.User.LastName))
                 {
                     var attendeeRow = new TableRow();
 
                     // Name
                     attendeeRow.Append(
-                        new TableCell(GenerateName(attendee))
+                        new TableCell(GenerateName(attendee.User))
                         {
                             TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
@@ -93,38 +93,38 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
                     // Rank / Title.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.NatoRankTitle.Name, StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.User.NatoRankTitle.Name, StandardDocumentStyleInformation.TableCellBoldStyleId),
                             WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Nation.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.Nationality.Abbreviation, StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.User.Nationality.Abbreviation, StandardDocumentStyleInformation.TableCellBoldStyleId),
                             WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Svc.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.MilitaryService?.Abbreviation ?? "Civ", StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.User.MilitaryService?.Abbreviation ?? "Civ", StandardDocumentStyleInformation.TableCellBoldStyleId),
                             WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Organisation / Mailing Address.
                     attendeeRow.Append(
-                        new TableCell(GenerateOrganisation(attendee))
+                        new TableCell(GenerateOrganisation(attendee.User))
                         {
                             TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
 
                     // Email Addresses.
                     attendeeRow.Append(
-                        new TableCell(GenerateEmailAddress(attendee))
+                        new TableCell(GenerateEmailAddress(attendee.User))
                         {
                             TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
 
                     // Phone.
                     attendeeRow.Append(
-                        new TableCell(GeneratePhoneFax(attendee))
+                        new TableCell(GeneratePhoneFax(attendee.User))
                         {
                             TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
