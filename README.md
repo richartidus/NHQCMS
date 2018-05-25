@@ -42,6 +42,10 @@ To use the Package Manager Console cmdlets provided by the `SolutionScripts` pro
 
 Before running the CMS for the first time in development a database backup needs to be restored to the database configured in the 'Private.ConnectionStrings.config' file. This can be accomplished by using the `Restore-Database` Package Manager Console cmdlet. See the Solution Scripts section above for details on how to load the cmdlet.
 
+### How to update database backups
+
+When the customer provides new database backups steps need to be followed to ensure all environments use the updated backup. Steps can be found in the `doc\NEW_DATABASE_BACKUP_RESTORE_PROCEDURE.md` file.
+
 ### How to build
 
 #### Web Application and Tooling
