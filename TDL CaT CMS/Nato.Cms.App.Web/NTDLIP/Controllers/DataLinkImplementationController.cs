@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult ModifyableDataLinkImplementationsListModal(int platformId)
         {
             var returnResult = default(ActionResult);
-            Response.StatusCode = 404;
+            Response.StatusCode = 500;
             try
             {
                 var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
