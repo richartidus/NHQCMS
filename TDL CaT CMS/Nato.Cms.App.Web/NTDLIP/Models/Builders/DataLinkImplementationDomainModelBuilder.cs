@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             }
             else
             {
-                _domainModel = new DataLinkImplementationDetail(_platform, _dataLink, _priority, _viewModel.Id);
+                _domainModel = new DataLinkImplementationDetail(_platform, _dataLink, _priority, _viewModel.Id.Value);
             }
 
             DefineImplementationDetails();
@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// <returns>This builder.</returns>
         private DataLinkImplementationDomainModelBuilder GetDomainModelParameters()
         {
-            _platform = _platformService.Get(_viewModel.PlatformId);
+            _platform = _platformService.Get(_viewModel.PlatformId.Value);
             _dataLink = _dataLinkService.Get(_viewModel.DataLinkId.Value);
             _priority = _priorityService.Get(_viewModel.PriorityId.Value);
             return this;
