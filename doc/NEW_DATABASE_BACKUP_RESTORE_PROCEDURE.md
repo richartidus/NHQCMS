@@ -8,8 +8,8 @@ When a developer uses the `Restore-Database` cmdlet the database backup is retri
 
 ### Retrieve backup from SharePoint
 
-1. Database backups provided by NATO are usually uploaded to the NATO CMS customer site (https://share.borwell.com/customers/nato/cms/Documents/Forms/AllItems.aspx?RootFolder=%2Fcustomers%2Fnato%2Fcms%2FDocuments%2FBackups&FolderCTID=0x01200099C7A405439E7C4EA7F1F245CC896CA8&View=%7B74282AB0-F814-4A33-B6AC-71E7955C4F1E%7D)
-    - The uploaded backup ZIP should renamed to have a name in the format `CMS YYYY_MM_DD.zip` (where `YYYY_MM_DD` is the date of the database backup)
+1. Database backups provided by NATO are usually uploaded to the NATO CMS customer site: https://share.borwell.com/customers/nato/cms/Documents/Forms/AllItems.aspx?RootFolder=%2Fcustomers%2Fnato%2Fcms%2FDocuments%2FBackups&FolderCTID=0x01200099C7A405439E7C4EA7F1F245CC896CA8&View=%7B74282AB0-F814-4A33-B6AC-71E7955C4F1E%7D
+    - The uploaded backup ZIP should renamed to have a name in the format `CMS YYYY_MM_DD.zip` (where `YYYY_MM_DD` is the date of the database backup).
     - Once renamed a major version of the backup should be published and then approved.
 1. Download and extract the database backup.
 
