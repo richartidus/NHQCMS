@@ -192,7 +192,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
-        public PartialViewResult GetAddDataLinkImplementationModal(int platformId)
+        public PartialViewResult AddDataLinkImplementationModal(int platformId)
         {
             var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
                         .SetPlatform(_platformService.Get(platformId))
