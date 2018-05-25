@@ -179,7 +179,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             catch (ModelInvalidException ex)
             {
-                throw new ModelInvalidException($"{nameof(model)} is invalid.", ex.Message);
+                Response.StatusCode = 400;
+                TempData["Message"] = new ProcessViewModelMessage(
+                    MessageType.Error,
+                    "Unable to update DataLinkImplementation. Please contact an administrator.");
             }
 
             return returnResult;
