@@ -80,7 +80,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
                 viewModelBuilding.EndYear = _domainModel.EndDate.Year;
                 viewModelBuilding.PriorityId = _domainModel.PriorityId;
                 viewModelBuilding.DataLinkId = _domainModel.DataLink.Id;
-                _domainModel = null;
             }
 
             return viewModelBuilding;
