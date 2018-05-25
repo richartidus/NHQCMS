@@ -154,35 +154,24 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var returnResult = PartialView(_pathToEditModal, model);
             Response.StatusCode = 400;
 
-            TryValidateModel(model);
-            try
+            if (ModelState.IsValid)
             {
-                if (ModelState.IsValid)
-                {
-                    var domainModel = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService)
-                        .SetViewModel(model)
-                        .Build();
-                    _dataLinkImplementationService.Save(domainModel);
-                    Response.StatusCode = 200;
-                    TempData["Message"] = new ProcessViewModelMessage(
-                        MessageType.Success,
-                        "Successfully updated data link implementation.");
-                    returnResult = default(PartialViewResult);
-                }
-                else
-                {
-                    var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
-                        .SetDomainModel(_dataLinkImplementationService.Get(model.Id.Value))
-                        .Build();
-                    returnResult = PartialView(_pathToEditModal, viewModel);
-                }
-            }
-            catch (ModelInvalidException ex)
-            {
-                Response.StatusCode = 400;
+                var domainModel = new DataLinkImplementationDomainModelBuilder(UnitOfWork, _dataLinkService, _platformService, _priorityService)
+                    .SetViewModel(model)
+                    .Build();
+                _dataLinkImplementationService.Save(domainModel);
+                Response.StatusCode = 200;
                 TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Error,
-                    "Unable to update DataLinkImplementation. Please contact an administrator.");
+                    MessageType.Success,
+                    "Successfully updated data link implementation.");
+                returnResult = default(PartialViewResult);
+            }
+            else
+            {
+                var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
+                    .SetDomainModel(_dataLinkImplementationService.Get(model.Id.Value))
+                    .Build();
+                returnResult = PartialView(_pathToEditModal, viewModel);
             }
 
             return returnResult;
