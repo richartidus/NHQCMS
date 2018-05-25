@@ -14,7 +14,7 @@ The following tooling/applications are required to build, run and test the proje
 
 To restore the correct packages the NuGet configuration in the development environment must use the [nexus](https://nexus.borwell.com/repository/nuget/) feed.
 This is due to Microsoft's Open XML SDK not being hosted on the normal NuGet package source. See the [GitHub repository](https://github.com/OfficeDev/Open-Xml-Sdk#how-to-install-the-nuget-package) for more details.
-The v-nexus server has been configured to prioritise the correct feed for the Open XML SDK package.
+The nexus server has been configured to prioritise the correct feed for the Open XML SDK package.
 
 ### Configuration files
 
