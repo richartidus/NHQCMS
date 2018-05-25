@@ -275,7 +275,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult DeleteDataLinkImplementation(int dataLinkImplementationId, int platformId)
+        public ActionResult DeleteDataLinkImplementation(int dataLinkImplementationId)
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
@@ -287,7 +287,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 TempData["Message"] = new ProcessViewModelMessage(
                     MessageType.Success,
                     "Successfully deleted data link implementation.");
-                returnResult = ModifyableDataLinkImplementationsListModal(platformId);
+                returnResult = ModifyableDataLinkImplementationsListModal(dataLinkImplementation.PlatformId);
             }
             catch (EntityNotFoundException ex)
             {

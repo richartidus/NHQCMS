@@ -106,7 +106,7 @@
         $.ajax({
             beforeSend: function () { ajaxModalHelpers.onBegin($.ajaxSettings.xhr(), "Edit Data Links", ""); },
             url: '@Url.Action("DeleteDataLinkImplementation", "DataLinkImplementation")',
-            data: { dataLinkImplementationId: @Model.Id, platformId: @Model.PlatformId },
+            data: { dataLinkImplementationId: @Model.Id },
             type : "POST"
             
         }).error(function (data) {
