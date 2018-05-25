@@ -100,7 +100,7 @@ The Virtual Machine `SP-NAT001-STAGE` hosted on `ESXI-NATO` hosts the staging en
 
 Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release building is an automated process performed by the Jenkins CI job.
 
-Before generating a release, log into `ESXI-NATO` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.Y.Z` where `X.Y.Z` is the release version that you are about to deploy).
+Before generating a release, log into `ESXI-NATO` (using the username `root` and standard borwell password) and create a snapshot of the current system state (label the snapshot `BEFORE-vX.Y.Z` where `X.Y.Z` is the release version that you are about to deploy).
 
 Once the snapshot has been created you may choose to restore the Virtual Machine to the initial `READY` snapshot, as this will restore the Virtual Machine to a state where the database has been initialised but has no modifications applied.
 
