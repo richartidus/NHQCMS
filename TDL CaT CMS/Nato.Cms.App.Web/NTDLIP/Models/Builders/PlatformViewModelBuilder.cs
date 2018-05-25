@@ -14,11 +14,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
     public class PlatformViewModelBuilder
     {
         /// <summary>
-        /// Service for interacting with <see cref="Platform"/> entities.
-        /// </summary>
-        private readonly IPlatformService _platformService;
-
-        /// <summary>
         /// Service for interacting with <see cref="Service"/> entities.
         /// </summary>
         private readonly IServiceService _serviceService;
@@ -37,17 +32,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
         /// Initializes a new instance of the <see cref="PlatformViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
-        /// <param name="platformService">Service for interacting with the <see cref="Platform"/> entities.</param>
         /// <param name="serviceService">Service for interacting with <see cref="Service"/> entities.</param>
         /// <param name="platformRoleService">Service for interacting with <see cref="PlatformRole"/> entities.</param>
         public PlatformViewModelBuilder(
             UnitOfWork unitOfWork,
-            IPlatformService platformService,
             IServiceService serviceService,
             IPlatformRoleService platformRoleService)
         {
-            _platformService = platformService
-                ?? throw new ArgumentNullException(nameof(platformService));
             _serviceService = serviceService
                 ?? throw new ArgumentNullException(nameof(serviceService));
             _platformRoleService = platformRoleService

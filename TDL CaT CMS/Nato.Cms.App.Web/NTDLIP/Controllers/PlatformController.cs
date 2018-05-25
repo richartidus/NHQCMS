@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         public PartialViewResult UpdatePlatformModal(int platformId)
         {
-            var viewModel = new PlatformViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
+            var viewModel = new PlatformViewModelBuilder(UnitOfWork, _serviceService, _platformRoleService)
                 .SetDomainModel(_platformService.Get(platformId))
                 .Build();
 
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [RequireInTdlCatWithPermission(Permission.NtdlipPlatformManagement)]
         public PartialViewResult PlatformDetailsView(int platformId)
         {
-            var viewModel = new PlatformViewModelBuilder(UnitOfWork, _platformService, _serviceService, _platformRoleService)
+            var viewModel = new PlatformViewModelBuilder(UnitOfWork, _serviceService, _platformRoleService)
                 .SetDomainModel(_platformService.Get(platformId))
                 .Build();
 
