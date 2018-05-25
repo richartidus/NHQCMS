@@ -270,7 +270,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// A method that deletes a <see cref="DataLinkImplementationDetail"/> to the database and returns the `_ModifyableDataLinkImplementationsListModal.cshtml`.
         /// </summary>
         /// <param name="dataLinkImplementationId">The Id of the <see cref="DataLinkImplementationDetail"/> to delete.</param>
-        /// <param name="platformId">The Id of the <see cref="Platform"/> to build a <see cref="DataLinkImplementationListItemViewModel"/> with.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
