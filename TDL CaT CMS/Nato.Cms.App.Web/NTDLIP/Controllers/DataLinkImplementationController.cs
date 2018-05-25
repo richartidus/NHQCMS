@@ -194,7 +194,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         public PartialViewResult GetAddDataLinkImplementationModal(int platformId)
         {
-            Response.StatusCode = 200;
             var viewModel = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService)
                         .SetPlatform(_platformService.Get(platformId))
                         .Build();
