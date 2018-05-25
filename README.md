@@ -34,7 +34,13 @@ Before you can build/test/run the project, you will need to configure the follow
   - `CMS_DB_NAME` set to `NAT001_XX_DEV` (where `XX` is your initials)
   - `EXTRANET_DB_SERVER` set to `DEV-MSSQL`
 
+### Solution Scripts
+
 To use the Package Manager Console cmdlets provided by the `SolutionScripts` project see `TDL CaT CMS\SolutionScripts\README.md`.
+
+### Database Restoration
+
+Before running the CMS for the first time in development a database backup needs to be restored to the database configured in the 'Private.ConnectionStrings.config' file. This can be accomplished by using the `Restore-Database` Package Manager Console cmdlet. See the Solution Scripts section above for details on how to load the cmdlet.
 
 ### How to build
 
