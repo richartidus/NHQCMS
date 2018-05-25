@@ -190,6 +190,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="platformId">The Id of the <see cref="Platform"/> associated to the <see cref="DataLinkImplementationDetail"/>.</param>
         /// <returns>A <see cref="PartialViewResult"/>.</returns>
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         public PartialViewResult GetAddDataLinkImplementationModal(int platformId)
         {
             Response.StatusCode = 200;
