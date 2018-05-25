@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings;
 
 namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
 {
@@ -10,28 +11,28 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
     public interface IMeetingAttendanceService
     {
         /// <summary>
-        /// Process a request to change the <see cref="MeetingAttendanceStatus"/> for a <see cref="User"/>,
+        /// Process a request to change the <see cref="MeetingAttendanceStatus"/> for a <see cref="MeetingAttendee"/>,
         /// for a specific <see cref="Meeting"/>.
         /// </summary>
-        /// <param name="user"><see cref="User"/> that is changing their attendance status.</param>
+        /// <param name="attendee"><see cref="MeetingAttendee"/> that is changing their attendance status.</param>
         /// <param name="meeting">The <see cref="Meeting"> to change <see cref="MeetingAttendanceStatus"/> for.</see></param>
-        /// <param name="status">Status that the <see cref="User"/> is changing to.</param>
-        void ChangeAttendanceStatus(User user, Meeting meeting, MeetingAttendanceStatus status);
+        /// <param name="status">Status that the <see cref="MeetingAttendee"/> is changing to.</param>
+        void ChangeAttendanceStatus(MeetingAttendee attendee, Meeting meeting, MeetingAttendanceStatus status);
 
         /// <summary>
-        /// Retrieves the <see cref="MeetingAttendanceStatus"/> for a specific <see cref="User"/>
+        /// Retrieves the <see cref="MeetingAttendanceStatus"/> for a specific <see cref="MeetingAttendee"/>
         /// and <see cref="Meeting"/>.
         /// </summary>
-        /// <param name="user"><see cref="User"/> requesting their <see cref="MeetingAttendanceStatus"/> for.</param>
+        /// <param name="attendee"><see cref="MeetingAttendee"/> requesting their <see cref="MeetingAttendanceStatus"/> for.</param>
         /// <param name="meeting"><see cref="Meeting"/> to retrieve <see cref="MeetingAttendanceStatus"/> for.</param>
-        /// <returns>Status of the <see cref="User"/>'s attendance at a <see cref="Meeting"/>.</returns>
-        MeetingAttendanceStatus GetAttendanceStatus(User user, Meeting meeting);
+        /// <returns>Status of the <see cref="MeetingAttendee"/>'s attendance at a <see cref="Meeting"/>.</returns>
+        MeetingAttendanceStatus GetAttendanceStatus(MeetingAttendee attendee, Meeting meeting);
 
         /// <summary>
-        /// Retrieves the <see cref="User"/> entities that are attending a <see cref="Meeting"/>.
+        /// Retrieves the <see cref="MeetingAttendee"/> entities that are attending a <see cref="Meeting"/>.
         /// </summary>
         /// <param name="meeting">The <see cref="Meeting"/> to retrieve the attendees for.</param>
         /// <returns>User entities that are attending a <see cref="Meeting"/>.</returns>
-        IEnumerable<User> GetAttendees(Meeting meeting);
+        IEnumerable<MeetingAttendee> GetAttendees(Meeting meeting);
     }
 }
