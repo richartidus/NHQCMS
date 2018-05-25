@@ -114,7 +114,7 @@ Once the deployment is complete, create a snapshot of the new system state (labe
 
 Once a release has been made public, we recommend that you create a pull request to merge the release branch into `master` and tag the commit with the version number.
 
-### How to perform a customer demostration
+### How to perform a customer demonstration
 
 Customers can access the staging environment by using the follow external web address:
 
