@@ -12,7 +12,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
     /// </summary>
     public class DataLinkImplementationViewModelBuilder
     {
+        /// <summary>
+        /// The <see cref="DataLink"/> Id to set the <see cref="SelectList"/> selected value with.
+        /// </summary>
         private int? _dataLinkId;
+
+        /// <summary>
+        /// The <see cref="DataLinkImplementationPriority"/> Id to set the <see cref="SelectList"/> selected value with.
+        /// </summary>
         private int? _priorityId;
 
         /// <summary>
