@@ -291,7 +291,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                throw new EntityNotFoundException($"{nameof(DataLinkImplementationDetail)} not found." + ex.Message);
+                Response.StatusCode = 404;
+                TempData["Message"] = new ProcessViewModelMessage(
+                    MessageType.Error,
+                    "Unable to delete DataLinkImplementation, please contact your administrator.");
             }
 
             return returnResult;
