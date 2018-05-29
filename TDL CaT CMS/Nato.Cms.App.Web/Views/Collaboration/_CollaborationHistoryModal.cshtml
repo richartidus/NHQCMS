@@ -1,16 +1,4 @@
 ﻿@model Nato.Cms.Domain.Models.Collaborations.DocumentCollaboration
-@{ 
-    const string formId = "collaborationHistoryModalForm";
-
-    var ajaxOptions = new AjaxOptions
-    {
-        OnBegin = "onBeginFormAjax",
-        OnSuccess = "onSuccessFormAjax",
-        OnFailure = "onFailureFormAjax"
-    };
-}
-@using (Ajax.BeginForm(null, null, ajaxOptions, new { id = formId }))
-{
 <div class="modal-body">
     <div class="form-horizontal">
         <div class="form-group">
@@ -54,4 +42,3 @@
 <div class="modal-footer">
     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
 </div>
-}
