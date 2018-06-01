@@ -102,8 +102,7 @@
         function onBeginFormAjax() {
             /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
 
-            var submitButton = $('#@formId').find('button[type=submit]');
-            inputHelpers.setButtonProcessingState(submitButton, true);
+
         }
 
         function onFailureFormAjax(responseDetails) {
@@ -119,25 +118,25 @@
         }
 
         function SetupEventHandlers() {
-        $("#deletePlatformPrompt").click(function () {
-            $("#ajaxModal").modal('hide');
-            $("#confirmDeleteModal").modal('show');
-        })
-
-        $("#closeConfirmModal, #noConfirm").click(function () {
-            $("#ajaxModal").modal('show');
-            $("#confirmDeleteModal").modal('hide');
-        })
-
-        $("#confirmDelete").click(function () {
-            $.ajax({
-                url: '@Url.Action("DeletePlatform", "Platform")',
-                data: { platformId : @Model.Id },
-                type: "POST",
-                success: function () {
-                    location.reload();
-                }
+            $("#deletePlatformPrompt").click(function () {
+                $("#ajaxModal").modal('hide');
+                $("#confirmDeleteModal").modal('show');
             })
-        })
-    }
+
+            $("#closeConfirmModal, #noConfirm").click(function () {
+                $("#ajaxModal").modal('show');
+                $("#confirmDeleteModal").modal('hide');
+            })
+
+            $("#confirmDelete").click(function () {
+                $.ajax({
+                    url: '@Url.Action("DeletePlatform", "Platform")',
+                    data: { platformId : @Model.Id },
+                    type: "POST",
+                    success: function () {
+                        location.reload();
+                    }
+                })
+            })
+        }
     </script>
