@@ -18,5 +18,11 @@
                 @message.Content
             </div>
             break;
+        case MessageType.Info:
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                @message.Content
+            </div>
+            break;
     }
 }
