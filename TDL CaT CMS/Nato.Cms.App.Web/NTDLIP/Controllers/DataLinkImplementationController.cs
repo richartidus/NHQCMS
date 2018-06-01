@@ -114,8 +114,22 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     EndYear = datalink.EndDate.Year,
                     Priority = datalink.DataLinkImplementationPriority.Name
                 });
-                returnResult = PartialView(_pathToModifyableListModal, viewModel);
-                Response.StatusCode = 200;
+                if (viewModel.Any())
+                {
+                    returnResult = PartialView(_pathToModifyableListModal, viewModel);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Error,
+                        "This platform does not have any DataLinkImplementations, Click the add button below to add one.");
+                    var model = new DataLinkImplementationListItemViewModel
+                    {
+                        PlatformId = platformId
+                    };
+                    returnResult = PartialView(_pathToNoDataLinkModal, model);
+                }
             }
             catch (EntityNotFoundException ex)
             {
@@ -272,11 +286,36 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
                 _dataLinkImplementationService.Delete(dataLinkImplementation);
-                Response.StatusCode = 200;
-                TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Success,
-                    "Successfully deleted data link implementation.");
-                returnResult = ModifyableDataLinkImplementationsListModal(dataLinkImplementation.PlatformId);
+
+                var viewModel = _platformService.Get(dataLinkImplementation.PlatformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
+                {
+                    Id = datalink.Id,
+                    PlatformId = dataLinkImplementation.PlatformId,
+                    Name = datalink.DataLink.Name,
+                    StartYear = datalink.StartDate.Year,
+                    EndYear = datalink.EndDate.Year,
+                    Priority = datalink.DataLinkImplementationPriority.Name
+                });
+                if (viewModel.Any())
+                {
+                    Response.StatusCode = 200;
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Success,
+                        "Successfully deleted data link implementation.");
+                    returnResult = ModifyableDataLinkImplementationsListModal(dataLinkImplementation.PlatformId);
+                }
+                else
+                {
+                    Response.StatusCode = 200;
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Success,
+                        "Successfully deleted data link implementation. This Platform has now got no DataLinkImplementations");
+                    var model = new DataLinkImplementationListItemViewModel
+                    {
+                        PlatformId = dataLinkImplementation.PlatformId
+                    };
+                    returnResult = PartialView(_pathToNoDataLinkModal, model);
+                }
             }
             catch (EntityNotFoundException ex)
             {
@@ -287,6 +326,23 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
 
             return returnResult;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating the <see cref="DataLinkImplementationDetail"/>s of a <see cref="Platform"/>.
+        /// </summary>
+        /// <param name="platformId">The <see cref="Platform"/> Id.</param>
+        /// <returns>A <see cref="PartialViewResult"/>.</returns>
+        [HttpGet]
+        [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
+        public ActionResult NoModifyableDataLinkImplementationModal(int platformId)
+        {
+            var model = new DataLinkImplementationListItemViewModel
+            {
+                PlatformId = platformId
+            };
+
+            return PartialView(_pathToNoDataLinkModal, model);
         }
     }
 }
