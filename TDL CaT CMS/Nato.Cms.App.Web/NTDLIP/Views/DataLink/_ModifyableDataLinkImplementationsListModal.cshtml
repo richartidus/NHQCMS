@@ -1,5 +1,4 @@
 ﻿@using Nato.Cms.App.Web.Extensions
-@using Nato.Cms.App.Web.NTDLIP.Models
 @model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.DataLinkImplementationListItemViewModel>
 <div class="modal-body">
     <div class="row-fluid">
@@ -7,6 +6,8 @@
             @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
         </div>
     </div>
+    @if (Model.Any())
+    { 
     <table class="table table-striped">
         <thead>
             <tr>
@@ -41,6 +42,7 @@
             }
         </tbody>
     </table>
+    }
 </div>
 <div class="modal-footer">
     @Ajax.ModalLink(
@@ -48,7 +50,7 @@
         "Add Data Link",
         "AddDataLinkImplementationModal",
         "DataLinkImplementation",
-        new { platformId = Model.FirstOrDefault().PlatformId },
+        new { platformId = Model.First().PlatformId },
         new { @class = "btn btn-primary" },
         AjaxModalSize.Small)
 </div>
