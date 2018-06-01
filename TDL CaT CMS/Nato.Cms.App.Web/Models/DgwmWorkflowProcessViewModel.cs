@@ -14,7 +14,9 @@ namespace Nato.Cms.App.Web.Models
     {
         Error = 1,
 
-        Success = 2
+        Success = 2,
+
+        Info = 3
     }
 
     /// <summary>
