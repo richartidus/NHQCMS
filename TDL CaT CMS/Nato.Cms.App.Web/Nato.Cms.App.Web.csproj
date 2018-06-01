@@ -629,6 +629,7 @@
     <Content Include="NTDLIP\Views\DataLink\_ModifyableDataLinkImplementationsListModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_EditDataLinkImplementationModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_AddDataLinkImplementationModal.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\_NoModifyableDataLinkImplementationModal.cshtml" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
