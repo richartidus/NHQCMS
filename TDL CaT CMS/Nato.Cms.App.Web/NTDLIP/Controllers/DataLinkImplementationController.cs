@@ -35,6 +35,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private const string _pathToModifyableListModal = "../../NTDLIP/Views/DataLink/_ModifyableDataLinkImplementationsListModal";
 
         /// <summary>
+        /// Set the file path for `_NoModifyableDataLinkImplementationModal`.
+        /// </summary>
+        private const string _pathToNoDataLinkModal = "../../NTDLIP/Views/DataLink/_NoModifyableDataLinkImplementationModal";
+
+        /// <summary>
         /// Set the file path for `_DataLinkImplementationListModal`.
         /// </summary>
         private const string _pathToReadOnlyListModal = "../../NTDLIP/Views/DataLink/_DataLinkImplementationsListModal";
