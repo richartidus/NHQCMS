@@ -3,7 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
@@ -18,9 +18,9 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         private Group _group;
 
         /// <summary>
-        /// The <see cref="AdditionalRole"/> to construct the view model with.
+        /// The <see cref="AdditionalAccountRole"/> to construct the view model with.
         /// </summary>
-        private AdditionalRole _additionalRole;
+        private AdditionalAccountRole _additionalRole;
 
         /// <summary>
         /// Sets the <see cref="Group"/> option within the builder.
@@ -34,11 +34,11 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         }
 
         /// <summary>
-        /// Sets the <see cref="AdditionalRole"/> option within the builder.
+        /// Sets the <see cref="AdditionalAccountRole"/> option within the builder.
         /// </summary>
         /// <param name="additionalRole">Account role to set within the builder.</param>
-        /// <returns>The builder, with the <see cref="AdditionalRole"/> option set.</returns>
-        public UpdateAdditionalRoleSingleUserViewModelBuilder WithAdditionalRole(AdditionalRole additionalRole)
+        /// <returns>The builder, with the <see cref="AdditionalAccountRole"/> option set.</returns>
+        public UpdateAdditionalRoleSingleUserViewModelBuilder WithAdditionalRole(AdditionalAccountRole additionalRole)
         {
             _additionalRole = additionalRole;
             return this;
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
             var viewModel = new UpdateAdditionalRoleSingleUserViewModel
             {
                 GroupId = _group.Id,
-                Role = _additionalRole,
+                Role = _additionalRole.Role,
                 SelectedUserId = GetSelectedUserId(),
                 AvailableUsers = GetAvailableUsers(),
             };
@@ -69,18 +69,18 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         /// <returns>The currently selected <see cref="User"/> Id.</returns>
         private int? GetSelectedUserId()
         {
-            return _group.Accounts.FirstOrDefault(account => account.AdditionalRole == _additionalRole)?.Id;
+            return _additionalRole.Accounts.FirstOrDefault(account => account.Group.Id == _group.Id && account.Status == AccountStatus.Activated)?.Id;
         }
 
         /// <summary>
-        /// Retrieve the select list for the available <see cref="User"/> entities for the <see cref="AccountAdditionalRole"/>.
+        /// Retrieve the select list for the available <see cref="User"/> entities for the <see cref="AdditionalAccountRole"/>.
         /// </summary>
         /// <returns>Select list containing all of the available <see cref="User"/> entities.</returns>
         private SelectList GetAvailableUsers()
         {
             var users = _group.Accounts
-                .Where(account => account.Status == AccountStatus.Activated && (account.AdditionalRole == _additionalRole || account.AdditionalRole.HasValue == false))
-                .Select(account => new { Id = account.User.Id, Name = account.User.DisplayName });
+                .Where(account => account.Status == AccountStatus.Activated && _additionalRole.Accounts.Contains(account) == false)
+                .Select(account => new { account.User.Id, Name = account.User.DisplayName });
 
             return new SelectList(users, "Id", "Name");
         }

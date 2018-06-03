@@ -39,6 +39,20 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
+        /// Ensures that the <see cref="DocumentCollaboration"/> status returns <see cref="DocumentCollaborationStatus.Expired"/>
+        /// when the <see cref="DocumentCollaboration.EndDate"/> has been exceeded.
+        /// </summary>
+        [TestMethod]
+        public void Status_GivenEndDateExceeded_ReturnsExpired()
+        {
+            var endDate = DateTime.UtcNow.AddDays(-1);
+
+            var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
+
+            Assert.AreEqual(DocumentCollaborationStatus.Expired, documentCollaboration.Status);
+        }
+
+        /// <summary>
         /// Ensures that providing null to a <see cref="DocumentCollaboration"/> in relation to the <see cref="User"/> parameter,
         /// Throws an <see cref="ArgumentNullException"/>.
         /// </summary>
@@ -84,6 +98,60 @@ namespace Nato.Cms.Domain.Models.Tests
             var documentCollaboration = new DocumentCollaboration(DateTime.UtcNow, revision, UserModels.GetValidUser());
 
             Assert.AreEqual(revision, documentCollaboration.Revision);
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="DocumentCollaboration.TargetEndDate"/> has been exceeded,
+        /// the <see cref="DocumentCollaboration.IsExpired"/> property is set to true.
+        /// </summary>
+        [TestMethod]
+        public void IsExpired_GivenDateExceededTarget_ReturnsTrue()
+        {
+            var endDate = DateTime.UtcNow.AddDays(-1);
+            var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
+
+            Assert.IsTrue(documentCollaboration.IsExpired);
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="DocumentCollaboration.TargetEndDate"/> has not been exceeded,
+        /// the <see cref="DocumentCollaboration.IsExpired"/> property is set to false.
+        /// </summary>
+        [TestMethod]
+        public void IsExpired_GivenDateNotExceededTarget_ReturnsFalse()
+        {
+            var endDate = DateTime.UtcNow.AddDays(1);
+            var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
+
+            Assert.IsFalse(documentCollaboration.IsExpired);
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="DocumentCollaboration.EndDate"/> has not been set,
+        /// the <see cref="DocumentCollaboration.IsClosed"/> property is set to false.
+        /// </summary>
+        [TestMethod]
+        public void IsClosed_GivenEndDateNotSet_ReturnsFalse()
+        {
+            var documentCollaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
+            documentCollaboration.EndDate = null;
+
+            Assert.IsFalse(documentCollaboration.IsClosed);
+        }
+
+        /// <summary>
+        /// Ensures that if the <see cref="DocumentCollaboration.EndDate"/> has been set,
+        /// the <see cref="DocumentCollaboration.IsClosed"/> property is set to true.
+        /// </summary>
+        [TestMethod]
+        public void IsClosed_GivenEndDateSet_ReturnsTrue()
+        {
+            var endDate = DateTime.UtcNow.AddDays(-1);
+
+            var documentCollaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
+            documentCollaboration.EndDate = endDate;
+
+            Assert.IsTrue(documentCollaboration.IsClosed);
         }
     }
 }

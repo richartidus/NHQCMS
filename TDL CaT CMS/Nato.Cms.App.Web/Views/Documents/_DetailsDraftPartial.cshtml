@@ -80,7 +80,8 @@
                             {
                                 <p class="form-control-static">
                                     @collaborator.DisplayName
-                                    (@Html.DisplayFor(m => collaborator.CollaborationRight))
+                                    (@Html.DisplayFor(m => collaborator.CollaborationRight)),
+                                    @collaborator.Status
                                 </p>
                             }
                         </div>
@@ -178,17 +179,6 @@
                      new { id = Model.CollaborationId },
                      new { @class = "btn btn-default" })
         }
-        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
-        {
-            @Ajax.ModalLink(
-                     "Collaboration History",
-                     $"{Model.DocumentNumber} Collaboration History",
-                     "CollaborationHistoryModal",
-                     "Collaboration",
-                     new { id = Model.RevisionId },
-                     new { @class = "btn btn-default" })
-        }
-
     </div>
 </div>
 

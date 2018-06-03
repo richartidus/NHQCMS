@@ -7,14 +7,14 @@ using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
     /// <summary>
-    /// View model responsible for updating a <see cref="AccountAdditionalRole"/>
+    /// View model responsible for updating a <see cref="AdditionalAccountRole"/>
     /// with multiple <see cref="User"/>.
     /// </summary>
     public class UpdateAdditionalRoleMultipleUserViewModel
     {
         /// <summary>
         /// Gets or sets the Id of the <see cref="Group"/> that the
-        /// <see cref="AccountAdditionalRole"/> is associated to.
+        /// <see cref="AdditionalAccountRole"/> is associated to.
         /// </summary>
         public int GroupId { get; set; }
 

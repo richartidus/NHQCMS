@@ -6,6 +6,7 @@ using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -15,15 +16,20 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
 {
     /// <summary>
-    /// Unit tests for <see cref="AdditionalRoleService"/>.
+    /// Unit tests for <see cref="AdditionalAccountRoleService"/>.
     /// </summary>
     [TestClass]
-    public class AdditionalRoleServiceTests
+    public class AdditionalAccountRoleServiceTests
     {
         /// <summary>
         /// Unit of work for use in tests.
         /// </summary>
         private Mock<UnitOfWork> _unitOfWork;
+
+        /// <summary>
+        /// <see cref="AdditionalAccountRole"/> repository for use in tests.
+        /// </summary>
+        private Mock<GenericRepository<AdditionalAccountRole>> _additionalAccountRepo;
 
         /// <summary>
         /// <see cref="Account"/> repository for use in tests.
@@ -34,11 +40,6 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         /// <see cref="Group"/> repository for use in tests.
         /// </summary>
         private Mock<GenericRepository<Group>> _groupRepo;
-
-        /// <summary>
-        /// The role model considered valid in tests.
-        /// </summary>
-        private AccountAdditionalRole _roleModel;
 
         /// <summary>
         /// The group to be used in tests.
@@ -56,19 +57,21 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         private Mock<IUserService> _userService;
 
         /// <summary>
-        /// Initialization of the enviornment for testing.
+        /// Initialization of the environment for testing.
         /// </summary>
         [TestInitialize]
         public void TestInitialize()
         {
-            _unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            _unitOfWork = UnitOfWorkMocker.MockUnitOfWork()
+                .WithRepository(UnitOfWorkMocker.MockAdditionalAccountRoleRepo);
             _groupRepo = UnitOfWorkMocker.MockGroupSetup();
             _accountRepo = UnitOfWorkMocker.MockAccountSetup();
+            _additionalAccountRepo = UnitOfWorkMocker.MockAdditionalAccountRoleRepo();
             _unitOfWork.RegisterMockRepository(_accountRepo.Object);
             _unitOfWork.RegisterMockRepository(_groupRepo.Object);
+            _unitOfWork.RegisterMockRepository(_additionalAccountRepo.Object);
             _group = GroupModels.GetValidGroup();
             _user = UserModels.GetValidUser(1);
-            _roleModel = new AccountAdditionalRole(_group, _user, AdditionalRole.Chairperson);
             _userService = new Mock<IUserService>();
         }
 
@@ -80,7 +83,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         {
             try
             {
-                var service = new AdditionalRoleService(null, _userService.Object);
+                var service = new AdditionalAccountRoleService(null, _userService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -97,7 +100,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         {
             try
             {
-                var service = new AdditionalRoleService(_unitOfWork.Object, null);
+                var service = new AdditionalAccountRoleService(_unitOfWork.Object, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -112,13 +115,15 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         [TestMethod]
         public void SaveRole_GivenNotActivatedAccount_ThrowsModelInvalidException()
         {
-            var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
-            _group.Accounts.First().Status = AccountStatus.AwaitingActivation;
-            var roleModel = new AccountAdditionalRole(_group, _user, AdditionalRole.Chairperson);
+            _group = new Group("Example Group");
+            var account = AccountModels.CreateUserAccountLinkedToGroup(_group, AccountRole.User, 1);
+            account.Status = AccountStatus.AwaitingActivation;
+
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
 
             try
             {
-                service.SaveRole(roleModel);
+                service.UpdateRoleForUser(AdditionalRole.Chairperson, _group, UserModels.GetValidUserWithAccount());
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -134,13 +139,18 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         [TestMethod]
         public void SaveRole_GivenUserNotWithinGroup_ThrowsModelInvalidException()
         {
-            var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
-            _user = UserModels.GetValidUser(5);
-            var roleModel = new AccountAdditionalRole(_group, _user, AdditionalRole.Chairperson);
+            _group = new Group("Example Group", 1);
+            var account = AccountModels.CreateUserAccountLinkedToGroup(_group, AccountRole.User, 1);
+            account.AdditionalAccountRole = _additionalAccountRepo.Object.Get(5);
+
+            _group.Accounts.First().AdditionalAccountRole = _additionalAccountRepo.Object.Get(5);
+
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
+            _user = UserModels.GetValidUserWithAccount();
 
             try
             {
-                service.SaveRole(roleModel);
+                service.UpdateRoleForUser(AdditionalRole.Chairperson, _group, _user);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -157,14 +167,14 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         public void SaveRole_GivenRoleWithUser_AssociatesRole()
         {
             var savedAccount = default(Account);
-            var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
 
             _accountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(account => { savedAccount = account; });
 
-            service.SaveRole(_roleModel);
+            service.UpdateRoleForUser(AdditionalRole.Chairperson, _group, _user);
 
             _accountRepo.Verify(repo => repo.Save(It.IsAny<Account>()), Times.Once);
-            Assert.AreEqual(savedAccount.AdditionalRole, AdditionalRole.Chairperson);
+            Assert.AreEqual(savedAccount.AdditionalAccountRole?.Role, AdditionalRole.Chairperson);
         }
 
         /// <summary>
@@ -174,33 +184,39 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         [TestMethod]
         public void SaveRole_GivenRoleWithNoUser_UnassociatesRole()
         {
-            var savedGroup = default(Group);
-            var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
-            _group.Accounts.First().AdditionalRole = AdditionalRole.Chairperson;
+            var savedRole = default(AdditionalAccountRole);
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
 
-            var roleModel = new AccountAdditionalRole(_group, null, AdditionalRole.Chairperson);
+            var requestedRole = _additionalAccountRepo.Object.Get(1);
+            var accountMock = new Account() { Group = _group };
+            requestedRole.Accounts = new List<Account>() { accountMock };
 
-            _groupRepo.Setup(repo => repo.Save(It.IsAny<Group>())).Callback<Group>(group => { savedGroup = group; });
+            _additionalAccountRepo.Setup(repo => repo.Save(It.IsAny<AdditionalAccountRole>())).Callback<AdditionalAccountRole>(role => { savedRole = role; });
 
-            service.SaveRole(roleModel);
+            service.UpdateRoleForUser(AdditionalRole.Chairperson, _group, null);
 
-            _groupRepo.Verify(repo => repo.Save(It.IsAny<Group>()), Times.Once);
-            Assert.IsNull(savedGroup.Accounts.First().AdditionalRole);
+            _additionalAccountRepo.Verify(repo => repo.Save(It.IsAny<AdditionalAccountRole>()), Times.Once);
+            Assert.IsFalse(savedRole.Accounts.Any());
         }
 
         /// <summary>
-        /// Ensures that providing no roles to the <see cref="AdditionalRoleService.SaveRoles(IEnumerable{User}, Group, AdditionalRole)"/>
-        /// method unassociates all accounts with the role.
+        /// Ensures that providing no roles to the <see cref="AdditionalAccountRoleService.UpdateRoleForUsers(AdditionalRole, Group, IEnumerable{User})"/>
+        /// method unassociated all accounts with the role.
         /// </summary>
         [TestMethod]
         public void SaveRoles_GivenNoRoles_UnassociatesAllRoles()
         {
-            var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
-            _group.Accounts.First().AdditionalRole = AdditionalRole.CoChairperson;
+            _group = GroupModels.GetValidGroup();
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
 
-            service.SaveRoles(new List<User>(), _group, AdditionalRole.CoChairperson);
+            var role = _additionalAccountRepo.Object.Get(2);
+            var accountMock = new Account() { Group = _group };
+            role.Accounts = new List<Account>() { accountMock };
 
-            Assert.IsFalse(_group.Accounts.Any(account => account.AdditionalRole == AdditionalRole.CoChairperson));
+            service.UpdateRoleForUsers(AdditionalRole.CoChairperson, _group, new List<User>());
+
+            _additionalAccountRepo.Verify(repo => repo.Save(
+                It.Is<AdditionalAccountRole>(accountRole => accountRole.Role == AdditionalRole.CoChairperson && accountRole.Accounts.Any() == false)));
         }
 
         /// <summary>
@@ -209,7 +225,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         [TestMethod]
         public void GetUserForRole_GivenUserNotInGroup_ThrowsUnauthorizedAccessException()
         {
-            var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
             _userService.Setup(userService => userService.Get(It.IsAny<int>(), false)).Returns(UserModels.GetValidUser());
             var group = new Group("Example Group", 20);
 
@@ -231,7 +247,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         public void GetUserForRole_GivenUserInGroup_ReturnsUser()
         {
             var expectedUser = UserModels.GetValidUser(1, new List<Account>() { AccountModels.GetValidAccount() });
-            var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
             _userService.Setup(userService => userService.Get(It.IsAny<int>(), false)).Returns(expectedUser);
 
             var group = expectedUser.Accounts.First().Group;
@@ -248,21 +264,55 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices.AdditionalRolesService
         [TestMethod]
         public void SaveRole_GivenRoleWithUsers_AssociatesRole()
         {
-            var service = new AdditionalRoleService(_unitOfWork.Object, _userService.Object);
-            var newGroupAccount = new Account(2) { Status = AccountStatus.Activated, User = UserModels.GetValidUser() };
-            newGroupAccount.User = UserModels.GetValidUser(2);
-            _group.Accounts.Add(newGroupAccount);
+            _group = new Group("New Group", 1);
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
+            var linkedAccount = AccountModels.CreateUserAccountLinkedToGroup(_group);
 
             var users = new List<User>()
             {
-                UserModels.GetValidUser(1),
-                UserModels.GetValidUser(2)
+                UserModels.GetValidUserWithAccount(),
+                UserModels.GetValidUserWithAccount()
             };
 
-            service.SaveRoles(users, _group, AdditionalRole.CoChairperson);
+            service.UpdateRoleForUsers(AdditionalRole.CoChairperson, _group, users);
 
             _accountRepo.Verify(repo => repo.Save(It.IsAny<Account>()), Times.Exactly(2));
-            Assert.IsTrue(_group.Accounts.All(account => users.Any(user => user.Id == account.Id) && account.AdditionalRole == AdditionalRole.CoChairperson));
+            Assert.IsTrue(_group.Accounts.All(account => users.Any(user => user.Id == account.Id) && account.AdditionalAccountRole.Role == AdditionalRole.CoChairperson));
+        }
+
+        /// <summary>
+        /// Ensures that providing a <see cref="AdditionalRole"/> that is invalid produces a
+        /// <see cref="EntityNotFoundException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetRole_GivenInvalidRole_ThrowsEntityNotFoundException()
+        {
+            var invalidRole = (AdditionalRole)10001;
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
+            try
+            {
+                var role = service.GetRole(invalidRole);
+                Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
+            }
+            catch (EntityNotFoundException exception)
+            {
+                Assert.AreEqual("Additional Role not found.", exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that providing a valid <see cref="AdditionalRole"/> returns an entity with
+        /// the correct <see cref="AdditionalRole"/> applied.
+        /// </summary>
+        [TestMethod]
+        public void GetRole_GivenValidRole_ReturnsEntity()
+        {
+            var role = AdditionalRole.Secretary;
+            var service = new AdditionalAccountRoleService(_unitOfWork.Object, _userService.Object);
+
+            var entity = service.GetRole(role);
+
+            Assert.AreEqual(role, entity.Role);
         }
     }
 }

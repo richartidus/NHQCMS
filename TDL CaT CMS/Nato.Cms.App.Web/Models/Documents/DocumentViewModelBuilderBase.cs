@@ -9,12 +9,13 @@ using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Logging;
 using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.App.Web.Models.Documents
@@ -37,17 +38,12 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Service to use when a document has a collaboration associated to it.
         /// </summary>
-        private ICollaborationService _collaborationService;
+        private IDocumentCollaborationService _collaborationService;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
         /// </summary>
         private Revision _latestRevision;
-
-        /// <summary>
-        /// Logger for logging information.
-        /// </summary>
-        private ILogger _logger;
 
         /// <summary>
         /// Gets the name of the view that is to be used with document view model
@@ -80,22 +76,19 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="document">Document that the view model will represent.</param>
         /// <param name="user">User retrieving the view.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
-        /// <param name="logger">Logger for logging information.</param>
         /// <returns>Constructed view model.</returns>
         public DocumentViewModel Build(
             IDocumentRevisionService documentRevisionService,
-            ICollaborationService collaborationService,
+            IDocumentCollaborationService collaborationService,
             Document document,
             CmsUser user,
-            UnitOfWork unitOfWork,
-            ILogger logger)
+            UnitOfWork unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
             _collaborationService = collaborationService;
             Document = document;
             User = user;
             UnitOfWork = unitOfWork;
-            _logger = logger;
             ViewModel = ConstructViewModel();
 
             var permissionChecker = new PermissionChecker(
@@ -121,8 +114,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Constructs the view model
+        /// Constructs the view model.
         /// </summary>
+        /// <returns>The view model constructed.</returns>
         public abstract DocumentViewModel ConstructViewModel();
 
         /// <summary>
@@ -130,13 +124,24 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public abstract void AddConcretePropertiesToViewModel();
 
+        /// <summary>
+        /// Retrieve the number for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// </summary>
+        /// <returns>The number for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
         public abstract string GetDocumentNumber();
+
+        /// <summary>
+        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// </summary>
+        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
+        protected abstract DocumentOwner GetDocumentOwner();
 
         private void AddGenericPropertiesToViewModel()
         {
             ViewModel.Id = Document.Id;
             ViewModel.Title = Document.Title;
             ViewModel.DocumentNumber = GetDocumentNumber();
+            ViewModel.CollaborationHistoryViewModel = GetCollaborationHistoryViewModel();
             ViewModel.SecurityClassification = _latestRevision.Classification.Name;
             ViewModel.Releasability = _latestRevision.Releasability.DisplayName;
             AddPublishedRevisionsToViewModel();
@@ -269,8 +274,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var buttonsToShow = default(DocumentDraftButtons);
 
-            buttonsToShow |= GetViewCollaborationButtons(draftRevision);
-
             if (draftRevision.Status != RevisionStatus.UnderCollaboration)
             {
                 buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
@@ -309,26 +312,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             else
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.RequestPublish);
-            }
-
-            return buttonsToShow;
-        }
-
-        /// <summary>
-        /// Gets the draft button to show if a document has a collaboration history.
-        /// </summary>
-        /// <param name="draftRevision">The draft revision to get the button of.</param>
-        /// <returns>Button to show if a document has a collaboration history.</returns>
-        private DocumentDraftButtons GetViewCollaborationButtons(Revision draftRevision)
-        {
-            var buttonsToShow = DocumentDraftButtons.None;
-            if (draftRevision.Collaborations.Any())
-            {
-                // Do not show the button if it is the first collaboration, and is open.
-                if (draftRevision.Collaborations.First().Status == DocumentCollaborationStatus.Closed)
-                {
-                    buttonsToShow |= DocumentDraftButtons.CollaborationHistory;
-                }
             }
 
             return buttonsToShow;
@@ -502,7 +485,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userValid = false;
             try
             {
-                userValid = User.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id
+                userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id
                             &&
                             _documentPermissionService.HasDocumentPermission(
                                 Document,
@@ -536,12 +519,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                     {
                         var collaborationUser = collaborator.User;
                         draftViewModel.Collaborators.Add(
-                            new CollaboratorListViewModelItem()
-                            {
-                                UserId = collaborationUser.Id,
-                                DisplayName = collaborationUser.DisplayName,
-                                CollaborationRight = collaborator.CollaborationRight
-                            });
+                            new CollaboratorListViewModelItem(collaborationUser, collaborator.CollaborationRight));
                     }
 
                     // Remove the currently open collaboration, as it is not part of the history.
@@ -552,9 +530,9 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddUserInformationToViewModel()
         {
-            ViewModel.IsCollaborator = UserIsCollaborator();
+            ViewModel.IsCollaborator = Document.GetUnpublishedRevision()?.ActiveCollaboration?.UserIsPartOfCollaboration(User) ?? false;
             ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
-            ViewModel.IsFromOriginator = User.GetParticipatingEntity().Id == Document.Originator.Id;
+            ViewModel.IsFromOriginator = GetDocumentOwner().Id == Document.Originator.Id;
             ViewModel.IsGroupManager =
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.Group);
             ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document);
@@ -581,23 +559,17 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// If the current user is a collaborator on the document if there is a draft.
+        /// Retrieves the Collaborations for the <see cref="CollaborationHistoryViewModel"/>.
         /// </summary>
-        /// <returns>True if the user is a collaborator, false otherwise.</returns>
-        private bool UserIsCollaborator()
+        /// <returns>A view model for <see cref="CollaborationHistoryViewModel"/>.</returns>
+        private CollaborationHistoryViewModel GetCollaborationHistoryViewModel()
         {
-            var isCollaborator = false;
+            var collaborations = _collaborationService.GetAll()
+                .Where(collaboration => collaboration.Revision.Document.Id == Document.Id);
 
-            if (Document.GetUnpublishedRevision() != null &&
-                Document.GetUnpublishedRevision().ActiveCollaboration != null)
-            {
-                var revisionPermissionService = new RevisionPermissionService(
-                    Document.GetUnpublishedRevision(),
-                    User);
-                isCollaborator = revisionPermissionService.UserIsActiveCollaborator();
-            }
+            var collaborationHistoryModalViewModel = new CollaborationHistoryViewModel(collaborations, Document.DocumentNumber);
 
-            return isCollaborator;
+            return collaborationHistoryModalViewModel;
         }
 
         private void AddPublishedRevisionsToViewModel()
@@ -619,7 +591,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         private bool CanViewCollaborationHistory(Revision revision)
         {
             return revision.Collaborations.Any()
-                && (revision.Document.Originator.Id == User.GetParticipatingEntity().Id
+                && (revision.Document.Originator.Id == User.GetDocumentOwner(revision.Document.Group).Id
                     || revision.Collaborations.Any(collaboration => collaboration.Collaborators.Any(collaborator => collaborator.User.Id == User.Id)));
         }
     }

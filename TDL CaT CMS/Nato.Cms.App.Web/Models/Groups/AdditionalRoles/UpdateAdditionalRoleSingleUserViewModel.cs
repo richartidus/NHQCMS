@@ -2,12 +2,11 @@
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 
 namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 {
     /// <summary>
-    /// View model responsible for updating a <see cref="AccountAdditionalRole"/>
+    /// View model responsible for updating a <see cref="AdditionalAccountRole"/>
     /// with a single <see cref="User"/>.
     /// </summary>
     public class UpdateAdditionalRoleSingleUserViewModel
@@ -25,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="Group"/> that the
-        /// <see cref="AccountAdditionalRole"/> is associated to.
+        /// <see cref="AdditionalAccountRole"/> is associated to.
         /// </summary>
         public int GroupId { get; set; }
 

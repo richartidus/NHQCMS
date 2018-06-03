@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Enums
+﻿using Nato.Cms.Domain.Models.Collaborations;
+
+namespace Nato.Cms.Domain.Models.Enums
 {
     /// <summary>
     /// Represents the status of a <see cref="DocumentCollaboration"/>.
@@ -13,6 +15,12 @@
         /// <summary>
         /// Indicates that the <see cref="DocumentCollaboration"/> is closed.
         /// </summary>
-        Closed
+        Closed,
+
+        /// <summary>
+        /// Indicates that the <see cref="DocumentCollaboration"/> has expired,
+        /// and is awaiting an acknowledgment or extension.
+        /// </summary>
+        Expired
     }
 }

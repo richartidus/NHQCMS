@@ -1,6 +1,7 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
@@ -55,6 +56,17 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                                documentWithDraft,
                                document => document.CheckOutInDraftPermission);
             return canEdit;
+        }
+
+        /// <summary>
+        /// Return the <see cref="DocumentOwner"/> for the <see cref="Document"/> being
+        /// checked for permissions.
+        /// </summary>
+        /// <param name="document">Document being checked for permissions.</param>
+        /// <returns>The <see cref="DocumentOwner"/> for the <see cref="Document"/>.</returns>
+        protected override DocumentOwner GetDocumentOwner(IDocument document)
+        {
+            return User.GetDocumentOwner(document.Group);
         }
     }
 }

@@ -120,9 +120,9 @@ namespace Nato.Cms.App.Web.App_Start
             GlobalConfiguration.Configuration.UseNinjectActivator(hangfireKernel);
 
             // Check and handle elapsed configurations every minute.
-            RecurringJob.AddOrUpdate<ICollaborationService>(
+            RecurringJob.AddOrUpdate<IDocumentCollaborationService>(
                 (collaborationService) =>
-                collaborationService.EndElapsedCollaborations(), Cron.Minutely);
+                collaborationService.ExtendElapsedCollaborations(), Cron.Minutely);
         }
     }
 }

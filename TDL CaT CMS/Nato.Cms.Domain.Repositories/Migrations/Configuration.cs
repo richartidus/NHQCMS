@@ -56,6 +56,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Seed unset Position values on Classifications.
             new UpdateUnsetClassificationPositionSeeder(context).Seed();
+
+            // Set Additional Account Roles.
+            new AddAdditionalAccountRolesSeeder(context).Seed();
         }
     }
 }

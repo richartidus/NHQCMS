@@ -43,7 +43,7 @@
             var _userSearchSuccess = function(data) {
 
                 var autocompleteData = $.map(data, function(user) {
-                    return { label: user.title + " " + user.name + ", " + user.nation, value: user.id };
+                    return { label: user.title + " " + user.name + ", " + user.nation + ", " + user.status, value: user.id };
                 });
                 response(autocompleteData);
             };

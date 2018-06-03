@@ -34,7 +34,14 @@
                     foreach (var model in Model.Results)
                     {
                         <tr>
-                            <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, null)</td>
+                            @if (model.IsVotingExpiredPrematurely)
+                            {
+                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId}, new { @class = "premature-voting-period" })</td>
+                            }
+                            else
+                            {
+                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId}, null)</td>
+                            }
                             <td>@Html.DisplayFor(m => model.SectionName)</td>
                             @foreach (KeyValuePair<int, string> votingEntity in model.VotingEntities)
                             {

@@ -240,7 +240,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmVotes(int groupId)
         {
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
-            model.ParticipatingEntityName = GetCurrentUser().GetParticipatingEntity().Name;
+            model.ParticipatingEntityName = GetCurrentUser().GetUserOwner().Name;
             var group = GetRepository<Group>().Get(groupId);
             model.GroupId = group.Id;
             model.GroupName = group.Name;
@@ -376,7 +376,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
             List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
-            var participatingEntity = GetCurrentUser().GetParticipatingEntity();
+            var participatingEntity = GetCurrentUser().GetUserOwner();
             foreach (int dlcp in confirmedDLCPs)
             {
                 var docVoteLink =
@@ -524,7 +524,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model, constructed from the <see cref="Group"/> provided.</returns>
         private ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
         {
-            _userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
+            _userParticipatingEntity = GetCurrentUser().GetUserOwner();
             var group = GetRepository<Group>().Get(groupId);
             var model = new ActiveVotingPeriodViewModel
             {
@@ -754,6 +754,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result.ChangeProposalSequenceNumber = changeProposal.SequenceNumber.Value;
                 result.ConfigurationItemName = changeProposal.ConfigurationItem.Name;
+                result.IsVotingExpiredPrematurely = documentVotingLink.End.Date < DateTime.UtcNow.Date
+                    && documentVotingLink.End.Date < documentVotingLink.VotingPeriod.PeriodEnd.Date;
 
                 if (changeProposal.IsMultiDocumentChangeProposal)
                 {

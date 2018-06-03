@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Service for the interaction with <see cref="DocumentCollaboration"/> entities.
     /// </summary>
-    public class CollaborationService : BaseDbEntityService<DocumentCollaboration>, ICollaborationService
+    public class DocumentCollaborationService : BaseDbEntityService<DocumentCollaboration>, IDocumentCollaborationService
     {
         /// <summary>
         /// Mail sender used to mail collaboration participants.
@@ -32,12 +32,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger _logger;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CollaborationService"/> class.
+        /// Initializes a new instance of the <see cref="DocumentCollaborationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
-        public CollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
+        public DocumentCollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
             : base(unitOfWork)
         {
             _collaborationMailSender = mailSender;
@@ -134,18 +134,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate.
+        /// Extend the date for all <see cref="DocumentCollaboration"/> entities that have exceeded the
+        /// <see cref="DocumentCollaboration.TargetEndDate"/>.
         /// </summary>
-        public void EndElapsedCollaborations()
+        public void ExtendElapsedCollaborations()
         {
-            var itemUnderCollaboration = Repository
-                .Get(dc => dc.TargetEndDate < DateTime.UtcNow && dc.EndDate == null)
-                .ToList();
-
-            foreach (var collaboration in itemUnderCollaboration)
-            {
-                EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired, null);
-            }
+            Repository
+                .Get(collaboration => collaboration.TargetEndDate < DateTime.UtcNow && collaboration.EndDate == null)
+                .ToList()
+                .ForEach(collaboration => ExtendCollaboration(collaboration));
         }
 
         /// <summary>
@@ -228,6 +225,102 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Creates a Query that collects Collaborators for user as Collaborator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <returns>Collaborations for a user as Collaborator.</returns>
+        public IQueryable<DocumentCollaboration> GetActiveForUserAsCollaborator(User user)
+        {
+            return GetAll()
+                .Where(documentCollaboration =>
+                    documentCollaboration.EndDate == null &&
+                    documentCollaboration.Collaborators.Any(collaborator => collaborator.User.Id == user.Id));
+        }
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Collaborator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <param name="group">The Group to get the collaborations for.</param>
+        /// <returns>Collaborations for a user in a group as Collaborator.</returns>
+        public IQueryable<DocumentCollaboration> GetActiveForUserAsCollaboratorGroup(User user, Group group)
+        {
+            return GetActiveForUserAsCollaborator(user)
+                    .Where(documentCollaboration => documentCollaboration.Revision.Document.Group.Id == group.Id);
+        }
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Originator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <returns>Collaborations for a user as Originator.</returns>
+        public IQueryable<DocumentCollaboration> GetActiveForUserAsOriginator(User user)
+        {
+            return GetAll()
+                .Where(documentCollaboration =>
+                    documentCollaboration.EndDate == null &&
+                    documentCollaboration.OriginatorUser.Id == user.Id);
+        }
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Originator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <param name="group">The Group to get the collaborations for.</param>
+        /// <returns>Collaborations for a user in a group as Originator.</returns>
+        public IQueryable<DocumentCollaboration> GetActiveForUserAsOriginatorGroup(User user, Group group)
+        {
+            return GetActiveForUserAsOriginator(user)
+                .Where(documentCollaboration => documentCollaboration.Revision.Document.Group.Id == group.Id);
+        }
+
+        /// <summary>
+        /// Extend the <see cref="DocumentCollaboration"/> by a day. Notify the <see cref="DocumentCollaboration.OriginatorUser"/>
+        /// that it has been extended.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to extend.</param>
+        private void ExtendCollaboration(DocumentCollaboration collaboration)
+        {
+            const int NumberOfCollaborationExtensionDays = 1;
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    // Extend the collaboration.
+                    collaboration.TargetEndDate = collaboration.TargetEndDate
+                        .AddDays(NumberOfCollaborationExtensionDays);
+
+                    // Add history of collaboration being extended.
+                    collaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = collaboration.OriginatorUser,
+                        Message = $"Collaboration end date extended to " +
+                            $"{collaboration.TargetEndDate.ToLongDateString()}  - Extended by System.",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
+                    Save(collaboration);
+                    transaction.Commit();
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.CollaborationExtended)
+                        .NotifyOriginator();
+                }
+                catch (SmtpException exception)
+                {
+                    HandleException(
+                        "An error occurred whilst sending mail. Collaboration has been successfully extended.",
+                        exception);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException($"An error occurred while extending collaboration {collaboration.Id}.", exception);
+                }
+            }
+        }
+
+        /// <summary>
         /// Save the collaboration message and notify the users of the collaboration.
         /// </summary>
         /// <param name="message">Collaboration Message to save and notify users for.</param>
@@ -303,7 +396,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ArgumentNullException(nameof(collaborators), "Collaborators cannot be null.");
             }
 
-            if (collaboration.Status != DocumentCollaborationStatus.Open)
+            if (collaboration.IsClosed)
             {
                 modelErrors.Add(nameof(collaboration.Status), "Collaboration is not open.");
             }

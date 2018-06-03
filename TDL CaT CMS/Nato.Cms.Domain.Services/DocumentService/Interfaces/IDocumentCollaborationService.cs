@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Hangfire;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -11,7 +12,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     /// <summary>
     /// Interface for services that interact with <see cref="DocumentCollaboration"/> entities.
     /// </summary>
-    public interface ICollaborationService : IBaseDbEntityService<DocumentCollaboration>
+    public interface IDocumentCollaborationService : IBaseDbEntityService<DocumentCollaboration>
     {
         /// <summary>
         /// Add a message to a collaboration.
@@ -29,18 +30,18 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void AddCollaborators(IEnumerable<Collaborator> collaborators, DocumentCollaboration collaboration);
 
         /// <summary>
-        /// Ends the collaboration in the CMS
+        /// Ends the collaboration in the CMS.
         /// </summary>
-        /// <param name="documentCollaboration">List of collaborations to update in the database</param>
+        /// <param name="documentCollaboration">List of collaborations to update in the database.</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
         /// <param name="currentUser">The current user performing the action.</param>
         void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser);
 
         /// <summary>
-        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate
+        /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate.
         /// </summary>
         [AutomaticRetry(Attempts = 0)]
-        void EndElapsedCollaborations();
+        void ExtendElapsedCollaborations();
 
         /// <summary>
         /// Send a message to a collaborator that the originator wishes to end the collaboration.
@@ -51,11 +52,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void NotifyIntentionToStopCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser);
 
         /// <summary>
-        /// Starts a phase of a collaboration on a document revision
+        /// Starts a phase of a collaboration on a document revision.
         /// </summary>
         /// <param name="collaborationDetails">The details of the collaboration.</param>
         /// <param name="currentUser">The current user performing the action.</param>
-        /// <returns>Created collaboration document</returns>
+        /// <returns>Created collaboration document.</returns>
         DocumentCollaboration StartCollaboration(NewCollaborationDetails collaborationDetails, User currentUser);
 
         /// <summary>
@@ -66,5 +67,35 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="currentUser">The current <see cref="User"/> for the originator check.</param>
         /// <returns>A boolean value as to whether the provided <see cref="User"/> is the originator.</returns>
         bool IsOriginator(DocumentCollaboration documentCollaboration, User currentUser);
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Collaborator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <returns>Collaborations for a user as Collaborator.</returns>
+        IQueryable<DocumentCollaboration> GetActiveForUserAsCollaborator(User user);
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Collaborator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <param name="group">The Group to get the collaborations for.</param>
+        /// <returns>Collaborations for a user in a group as Collaborator.</returns>
+        IQueryable<DocumentCollaboration> GetActiveForUserAsCollaboratorGroup(User user, Group group);
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Originator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <returns>Collaborations for a user as Originator.</returns>
+        IQueryable<DocumentCollaboration> GetActiveForUserAsOriginator(User user);
+
+        /// <summary>
+        /// Creates a Query that collects Collaborators for user as Originator.
+        /// </summary>
+        /// <param name="user">The User to get the collaborations for.</param>
+        /// <param name="group">The Group to get the collaborations for.</param>
+        /// <returns>Collaborations for a user in a group as Originator.</returns>
+        IQueryable<DocumentCollaboration> GetActiveForUserAsOriginatorGroup(User user, Group group);
     }
 }

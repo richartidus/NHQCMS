@@ -22,10 +22,20 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         public AdditionalRoleUserViewModel ChairpersonRole { get; set; }
 
         /// <summary>
+        /// Gets or sets the abbreviation for the <see cref="AdditionalRole.Chairperson"/>.
+        /// </summary>
+        public string ChairpersonRoleAbbreviation { get; set; }
+
+        /// <summary>
         /// Gets or sets the view model for the <see cref="AdditionalRole.CoChairperson"/>.
         /// </summary>
         [Display(Name = "Co-Chairperson")]
         public IEnumerable<AdditionalRoleUserViewModel> CoChairpersonRoleUsers { get; set; }
+
+        /// <summary>
+        /// Gets or sets the abbreviation for the <see cref="AdditionalRole.CoChairperson"/>.
+        /// </summary>
+        public string CoChairpersonRoleAbbreviation { get; set; }
 
         /// <summary>
         /// Gets or sets the view model for the <see cref="AdditionalRole.ViceChairperson"/>.
@@ -34,15 +44,30 @@ namespace Nato.Cms.App.Web.Models.Groups.AdditionalRoles
         public AdditionalRoleUserViewModel ViceChairpersonRole { get; set; }
 
         /// <summary>
+        /// Gets or sets the abbreviation for the <see cref="AdditionalRole.ViceChairperson"/>.
+        /// </summary>
+        public string ViceChairpersonRoleAbbreviation { get; set; }
+
+        /// <summary>
         /// Gets or sets the view model for the <see cref="AdditionalRole.CoViceChairperson"/>.
         /// </summary>
         [Display(Name = "Co-Vice-Chairperson")]
         public IEnumerable<AdditionalRoleUserViewModel> CoViceChairpersonRoleUsers { get; set; }
 
         /// <summary>
+        /// Gets or sets the abbreviation for the <see cref="AdditionalRole.CoViceChairperson"/>.
+        /// </summary>
+        public string CoViceChairpersonRoleAbbreviation { get; set; }
+
+        /// <summary>
         /// Gets or sets the view model for the <see cref="AdditionalRole.Secretary"/>.
         /// </summary>
         [Display(Name = "Secretary")]
         public IEnumerable<AdditionalRoleUserViewModel> SecretaryRoleUsers { get; set; }
+
+        /// <summary>
+        /// Gets or sets the abbreviation for the <see cref="AdditionalRole.Secretary"/>.
+        /// </summary>
+        public string SecretaryRoleAbbreviation { get; set; }
     }
 }

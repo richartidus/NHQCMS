@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -50,6 +51,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var document = Document as GeneralDocument;
             return document.DocumentNumber;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// </summary>
+        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
+        protected override DocumentOwner GetDocumentOwner()
+        {
+            return User.GetDocumentOwner(Document.Group);
         }
     }
 }

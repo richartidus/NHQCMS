@@ -85,6 +85,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Group>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<ChangeProposal>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<MultinationalOrganisation>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<AdditionalAccountRole>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentCollaboration>>().Object);
             return mockUnitOfWork;
         }
@@ -102,6 +103,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                     DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, 2),
                     DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, 3)
                 });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{AdditionalAccountRole}"/>.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<AdditionalAccountRole>> MockAdditionalAccountRoleRepo()
+        {
+            var validAdditionalRoleSet = AdditionalAccountRoleModels.GetValidAdditionalRoleSet();
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AdditionalAccountRole>, AdditionalAccountRole>(validAdditionalRoleSet);
         }
 
         /// <summary>
