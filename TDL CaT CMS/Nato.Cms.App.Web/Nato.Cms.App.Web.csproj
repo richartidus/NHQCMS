@@ -332,6 +332,8 @@
     <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventPartialViewFactory.cs" />
     <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
+    <Compile Include="Models\Classifications\UpdateClassificationDomainModelBuilder.cs" />
+    <Compile Include="Models\Classifications\UpdateClassificationViewModel.cs" />
     <Compile Include="Models\Classifications\NewClassificationViewModel.cs" />
     <Compile Include="Models\Classifications\NewClassificationDomainModelBuilder.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModel.cs" />

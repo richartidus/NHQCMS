@@ -188,7 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var classification = _classificationService.Get(id);
 
-            return View(new ClassificationViewModel(classification));
+            return View(new UpdateClassificationViewModel(classification));
         }
 
         /// <summary>
@@ -198,15 +198,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(ClassificationViewModel viewModel)
+        public ActionResult Update(UpdateClassificationViewModel viewModel)
         {
-            ActionResult result = View(viewModel);
+            var result = View(viewModel) as ActionResult;
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _classificationService.Save(viewModel.ToDomainModel());
+                    var updatedModel = new UpdateClassificationDomainModelBuilder(_classificationService)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _classificationService.Save(updatedModel);
+
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
