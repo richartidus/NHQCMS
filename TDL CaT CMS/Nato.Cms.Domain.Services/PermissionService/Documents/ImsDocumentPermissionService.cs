@@ -1,14 +1,14 @@
 ﻿using System.Linq;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DGWM;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
-using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -138,6 +138,17 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             }
 
             return canEdit;
+        }
+
+        /// <summary>
+        /// Return the <see cref="DocumentOwner"/> for the <see cref="Document"/> being
+        /// checked for permissions.
+        /// </summary>
+        /// <param name="document">Document being checked for permissions.</param>
+        /// <returns>The <see cref="DocumentOwner"/> for the <see cref="Document"/>.</returns>
+        protected override DocumentOwner GetDocumentOwner(IDocument document)
+        {
+            return User.GetUserOwner();
         }
 
         /// <summary>

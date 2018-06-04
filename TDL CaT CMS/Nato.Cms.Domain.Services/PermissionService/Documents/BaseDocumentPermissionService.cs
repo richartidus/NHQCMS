@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -158,8 +159,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 userCanViewDraft = true;
             }
-
-            if (CanManageMissingFilesOfDocument(documentWithDraft))
+            else if (CanManageMissingFilesOfDocument(documentWithDraft))
             {
                 userCanViewDraft = true;
             }
@@ -192,16 +192,27 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </remarks>
         public bool CanEditMetadata(IDocument document)
         {
-            var rulesToValidate = new List<bool>()
-            {
-                HasDocumentPermission(document, Permission.DocumentsCreateDraftDocuments),
-                User.GetParticipatingEntity().Id == document.Originator.Id,
-                document.HasDraft && _revisionService.DraftExists(document.Draft),
-                document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false,
-                CanEditDraft(document)
-            };
+            var canEditMetadata = false;
 
-            return rulesToValidate.TrueForAll(rule => rule);
+            try
+            {
+                var rulesToValidate = new List<bool>()
+                {
+                    HasDocumentPermission(document, Permission.DocumentsCreateDraftDocuments),
+                    GetDocumentOwner(document).Id == document.Originator.Id,
+                    document.HasDraft && _revisionService.DraftExists(document.Draft),
+                    document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false,
+                    CanEditDraft(document)
+                };
+
+                canEditMetadata = rulesToValidate.TrueForAll(rule => rule);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                canEditMetadata = false;
+            }
+
+            return canEditMetadata;
         }
 
         /// <summary>
@@ -263,6 +274,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <param name="documentWithDraft">Document to check</param>
         /// <returns>Result of query</returns>
         protected abstract bool CanEditDraftOfDocument(IDocument documentWithDraft);
+
+        /// <summary>
+        /// Return the <see cref="DocumentOwner"/> for the <see cref="Document"/> being
+        /// checked for permissions.
+        /// </summary>
+        /// <param name="document">The <see cref="Document"/> being checked for permissions.</param>
+        /// <returns>The <see cref="DocumentOwner"/> for the <see cref="Document"/>.</returns>
+        protected abstract DocumentOwner GetDocumentOwner(IDocument document);
 
         /// <summary>
         /// Checks if a user has the correct permissions and/or participating entity to view a documents metadata.

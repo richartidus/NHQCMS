@@ -216,7 +216,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetChangeProposalType(request.Type)
                 .SetConfigurationItem(configurationItem)
                 .SetMeeting(currentMeeting)
-                .SetOriginator(currentUser.GetParticipatingEntity())
+                .SetOriginator(currentUser.GetDocumentOwner(configurationItem.Group))
                 .SetMultiDocumentGroup(existingMultiDocumentGroup);
 
             var newCpNumber = documentNumberGenerator.GetNumber();
@@ -800,7 +800,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(request.GroupId);
 
             var number = new GeneralDocumentNumberGenerator()
-                .SetDocumentOwner(GetCurrentUser().GetParticipatingEntity())
+                .SetDocumentOwner(GetCurrentUser().GetDocumentOwner(group))
                 .SetDate(request.DateOfDocument)
                 .SetGroup(group)
                 .GetNumber();
@@ -1030,7 +1030,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if current user is NATO HQ Staff. False otherwise.</returns>
         private bool CurrentUserNatoHqStaff()
         {
-            return GetCurrentUser().GetParticipatingEntity() is SupportStaff;
+            return GetCurrentUser().GetUserOwner() is SupportStaff;
         }
 
         /// <summary>

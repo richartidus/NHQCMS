@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 
@@ -85,6 +86,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         public override string GetDocumentNumber()
         {
             return ChangeProposal.DocumentNumberBase;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// </summary>
+        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
+        protected override DocumentOwner GetDocumentOwner()
+        {
+            return User.GetDocumentOwner(Document.Group);
         }
 
         /// <summary>

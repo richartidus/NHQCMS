@@ -14,7 +14,7 @@ The following tooling/applications are required to build, run and test the proje
 
 To restore the correct packages the NuGet configuration in the development environment must use the [nexus](https://nexus.borwell.com/repository/nuget/) feed.
 This is due to Microsoft's Open XML SDK not being hosted on the normal NuGet package source. See the [GitHub repository](https://github.com/OfficeDev/Open-Xml-Sdk#how-to-install-the-nuget-package) for more details.
-The v-nexus server has been configured to prioritise the correct feed for the Open XML SDK package.
+The nexus server has been configured to prioritise the correct feed for the Open XML SDK package.
 
 ### Configuration files
 
@@ -34,7 +34,17 @@ Before you can build/test/run the project, you will need to configure the follow
   - `CMS_DB_NAME` set to `NAT001_XX_DEV` (where `XX` is your initials)
   - `EXTRANET_DB_SERVER` set to `DEV-MSSQL`
 
+### Solution Scripts
+
 To use the Package Manager Console cmdlets provided by the `SolutionScripts` project see `TDL CaT CMS\SolutionScripts\README.md`.
+
+### Database Restoration
+
+Before running the CMS for the first time in development a database backup needs to be restored to the database configured in the 'Private.ConnectionStrings.config' file. This can be accomplished by using the `Restore-Database` Package Manager Console cmdlet. See the Solution Scripts section above for details on how to load the cmdlet.
+
+### How to update database backups
+
+When the customer provides new database backups steps need to be followed to ensure all environments use the updated backup. Steps can be found in the `doc\NEW_DATABASE_BACKUP_RESTORE_PROCEDURE.md` file.
 
 ### How to build
 
@@ -94,7 +104,7 @@ The Virtual Machine `SP-NAT001-STAGE` hosted on `ESXI-NATO` hosts the staging en
 
 Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release building is an automated process performed by the Jenkins CI job.
 
-Before generating a release, log into `ESXI-NATO` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.Y.Z` where `X.Y.Z` is the release version that you are about to deploy).
+Before generating a release, log into `ESXI-NATO` (using the username `root` and standard borwell password) and create a snapshot of the current system state (label the snapshot `BEFORE-vX.Y.Z` where `X.Y.Z` is the release version that you are about to deploy).
 
 Once the snapshot has been created you may choose to restore the Virtual Machine to the initial `READY` snapshot, as this will restore the Virtual Machine to a state where the database has been initialised but has no modifications applied.
 
@@ -108,7 +118,7 @@ Once the deployment is complete, create a snapshot of the new system state (labe
 
 Once a release has been made public, we recommend that you create a pull request to merge the release branch into `master` and tag the commit with the version number.
 
-### How to perform a customer demostration
+### How to perform a customer demonstration
 
 Customers can access the staging environment by using the follow external web address:
 

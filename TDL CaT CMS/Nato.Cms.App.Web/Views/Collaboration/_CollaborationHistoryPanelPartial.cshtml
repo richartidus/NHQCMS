@@ -1,0 +1,39 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Collaborations.CollaborationHistoryViewModel
+@if (Model.Collaborations.Any())
+{
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Collaboration History</h3>
+        </div>
+        <div class="panel-body">
+            <table class="table table-condensed">
+                <tbody>
+                    <tr>
+                        <th>Name</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th></th>
+                    </tr>
+                    @foreach (var collaboration in Model.Collaborations.ToList())
+                    {
+                        <tr>
+                            <td>@collaboration.OriginatorUser.DisplayName</td>
+                            <td>@collaboration.StartDate</td>
+                            <td>@collaboration.EndDate</td>
+                            <td>
+                                @Ajax.ModalLink(
+                                         "Details",
+                                         $"{Model.DocumentNumber} Collaboration History",
+                                         "CollaborationHistoryModal",
+                                         "Collaboration",
+                                         new { id = collaboration.Id },
+                                         new { @class = "btn btn-primary pull-right" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

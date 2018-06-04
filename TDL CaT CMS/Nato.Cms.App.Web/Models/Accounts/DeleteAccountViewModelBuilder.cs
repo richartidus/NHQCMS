@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Models.Accounts
                     .Get(account => account.Status == AccountStatus.Activated)
                     .Where(account => account.Role == AccountRole.User)
                     .Where(account => account.Group.Id == _account.Group.Id)
-                    .Where(account => account.User.GetParticipatingEntity().Id == _account.User.GetParticipatingEntity().Id)
+                    .Where(account => account.User.GetUserOwner().Id == _account.User.GetUserOwner().Id)
                     .Where(account => account.Id != _account.Id)
                     .ToList();
             }

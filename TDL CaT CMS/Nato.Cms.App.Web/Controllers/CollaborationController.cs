@@ -13,7 +13,6 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -340,13 +339,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var collaborators = eligibleUsers
+                .ToList()
                 .Select(
-                    u => new
+                    user => new
                     {
-                        id = u.Id,
-                        title = u.NatoRankTitle.Name,
-                        name = string.Format("{0} {1}", u.FirstName, u.LastName),
-                        nation = u.Nationality.Abbreviation
+                        id = user.Id,
+                        title = user.NatoRankTitle.Name,
+                        name = string.Format("{0} {1}", user.FirstName, user.LastName),
+                        nation = user.Nationality.Abbreviation,
+                        status = user.GetUserStatus()
                     });
 
             return Json(collaborators, JsonRequestBehavior.AllowGet);
@@ -362,20 +363,16 @@ namespace Nato.Cms.App.Web.Controllers
             var user = GetRepository<User>()
                 .Get(userId);
 
-            var model = new CollaboratorListViewModelItem()
-            {
-                UserId = user.Id,
-                DisplayName = user.DisplayName,
-                CollaborationRight = collaborationRight
-            };
+            var model = new CollaboratorListViewModelItem(user, collaborationRight);
+
             return PartialView("_CollaboratorRow", model);
         }
 
         /// <summary>
-        /// Produces a modal to confirm user wants to stop the collaboration
+        /// Produces a modal to confirm user wants to stop the collaboration.
         /// </summary>
-        /// <param name="id">Id of the document to stop collaboration on</param>
-        /// <returns>View for stopping collaboration</returns>
+        /// <param name="id">Id of the document to stop collaboration on.</param>
+        /// <returns>View for stopping collaboration.</returns>
         [HttpGet]
         public ActionResult ConfirmStopModal(int id)
         {
@@ -404,44 +401,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the modal contents for displaying the collaboration history of a <see cref="Revision"/>.
+        /// Gets the modal contents for displaying the collaboration history details of a <see cref="DocumentCollaboration"/>.
         /// </summary>
-        /// <param name="id">ID of the <see cref="Revision"/> to get the collaborations of.</param>
+        /// <param name="id">ID of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>Modal contents with list of collaborations.</returns>
         [HttpGet]
+        [RequireInCollaboration("id")]
         public PartialViewResult CollaborationHistoryModal(int id)
         {
-            var revision = GetRepository<Revision>().Get(id);
-            return PartialView("_CollaborationHistoryModal", new CollaborationHistoryModalViewModel(revision.Collaborations));
+            var collaboration = _collaborationService.Get(id);
+            return PartialView("_CollaborationHistoryModal", collaboration);
         }
 
         /// <summary>
-        /// Retrieves the history details view for a <see cref="DocumentCollaboration"/>.
+        /// Stops the collaboration and produces an appropriate action result.
         /// </summary>
-        /// <param name="id">The ID of the <see cref="DocumentCollaboration"/> to view.</param>
-        /// <returns>History details view for a <see cref="DocumentCollaboration"/>.</returns>
-        [HttpGet]
-        public ActionResult CollaborationHistory(int id)
-        {
-            var view = default(ActionResult);
-
-            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
-            if (collaboration.UserCanViewCollaborationHistory(GetCurrentUser()))
-            {
-                view = View("CollaborationHistory", collaboration);
-            }
-            else
-            {
-                view = BaseAuthorizeAttribute.GetAccessDeniedResult();
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// Stops the collaboration and produces an appropriate action result
-        /// </summary>
-        /// <param name="id">Document Id</param>
+        /// <param name="id">Document Id.</param>
         public RedirectToRouteResult Stop(int id)
         {
             RequireUserCanStartCollaboration(id);
@@ -466,16 +441,16 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                 }
 
-                // If the logging fails, silently fail
+                // If the logging fails, silently fail.
             }
 
             return RedirectToAction("Document", "Documents", new { id });
         }
 
         /// <summary>
-        /// Send a message to all collaborators notifying them that the originator wishes to end collaboration
+        /// Send a message to all collaborators notifying them that the originator wishes to end collaboration.
         /// </summary>
-        /// <param name="id">Document Id</param>
+        /// <param name="id">Document Id.</param>
         /// <returns>Redirection result for the operation.</returns>
         public RedirectToRouteResult NotifyOfIntentionToStop(int id)
         {
@@ -496,7 +471,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                 }
 
-                // If the logging fails, silently fail
+                // If the logging fails, silently fail.
             }
 
             return RedirectToAction("Document", "Documents", new { id });
@@ -558,7 +533,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Query method that determines if current user can perform collaboration on a document
+        /// Query method that determines if current user can perform collaboration on a document.
         /// </summary>
         /// <param name="document"></param>
         /// <returns></returns>
@@ -583,7 +558,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Converts the provided collaborator view models into a corresponding collaborator domain object
+        /// Converts the provided collaborator view models into a corresponding collaborator domain object.
         /// </summary>
         /// <param name="collaboratorViewModels"></param>
         /// <returns></returns>
@@ -603,7 +578,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Returns a list of user who have the right accessibility access.
-        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// Will also filter out users who are from the same participating entity who have access to the group already.
         /// </summary>
         /// <param name="revision">The revision to retrieve eligible users for.</param>
         /// <param name="searchText">The search text to find collaborators for.</param>
@@ -635,7 +610,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Returns a list of user who have the right accessibility access for a capability team document.
-        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// Will also filter out users who are from the same participating entity who have access to the group already.
         /// </summary>
         /// <param name="revision">The revision to get users for.</param>
         /// <param name="searchText">The search term to use when finding users.</param>
@@ -652,13 +627,13 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Filter out users who would already be able to collaborate (they are from same nation and in the group).
             return eligibleUsers.Where(user =>
-                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
+                user.GetDocumentOwner(revision.Document.Group).Equals(revision.Document.Originator) == false
                 || user.Accounts.Count(account => account.Group.Id == revision.Meeting.Group.Id) == 0);
         }
 
         /// <summary>
-        /// Returns a list of user who have the right accessibility access for a <see cref="GeneralDocument"/>
-        /// Will also filter out users who are from the same participating entity who have access to the group already
+        /// Returns a list of user who have the right accessibility access for a <see cref="GeneralDocument"/>.
+        /// Will also filter out users who are from the same participating entity who have access to the group already.
         /// </summary>
         /// <param name="revision">The revision to get users for.</param>
         /// <param name="searchText">The search term to use when finding users.</param>
@@ -677,7 +652,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Filter out users who would already be able to collaborate (they are from same nation and in the group).
             return eligibleUsers.Where(user =>
-                user.GetParticipatingEntity().Equals(revision.Document.Originator) == false
+                user.GetDocumentOwner(revision.Document.Group).Equals(revision.Document.Originator) == false
                 || user.Accounts.Count(account => account.Group.Id == document.Group.Id) == 0);
         }
 
@@ -736,7 +711,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        ///  Get all revisions where status is under collaborations, take all collaborations for these revisions
+        ///  Get all revisions where status is under collaborations, take all collaborations for these revisions.
         /// </summary>
         /// <param name="document">The document to fetch.</param>
         /// <returns>The document collaboartions.</returns>

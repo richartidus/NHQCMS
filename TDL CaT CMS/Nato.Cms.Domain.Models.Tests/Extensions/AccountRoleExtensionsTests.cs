@@ -52,6 +52,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var account = AccountModels.GetValidAccountMock();
             account.Setup(mockAccount => mockAccount.User.Nationality.Communities).Returns(
                 new List<Community>() { new Community("Example", "EXC") { IsNatoCommunity = true } });
+
             var accountRole = AccountRole.HeadOfDelegation;
 
             Assert.AreEqual(expectedRole, accountRole.AccountPermissionRole(account.Object));
