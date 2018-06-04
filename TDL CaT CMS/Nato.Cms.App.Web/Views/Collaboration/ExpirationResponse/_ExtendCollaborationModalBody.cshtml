@@ -1,11 +1,62 @@
-﻿<div class="modal-body">
-    <div class="row row-margin">
-        <div class="col-md-12">
-            Extend the collaboration's expiration date.
+﻿@model Nato.Cms.App.Web.Models.Collaborations.ExtendCollaborationViewModel
+@{
+    const string formId = "extendCollaborationModalBodyForm";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("ExtendCollaboration", "Collaboration", ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body modal-body-overflow">
+        @Html.HiddenFor(m => m.Id)
+        <div class="row-fluid">
+            <div class="form-group">
+                @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+            </div>
+        </div>
+        <div class="row row-margin">
+            <div class="col-md-12">
+                Extend the collaboration's expiration date.
+            </div>
+        </div>
+        <div class="row row-margin">
+            <div class="form-group">
+                <div class="col-md-4">
+                    @Html.LabelFor(m => m.ExpiryDate, new { @class = "control-label" })
+                </div>
+                <div class="col-md-8">
+                    @Html.EditorFor(m => m.ExpiryDate, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(m => m.ExpiryDate)
+                </div>
+            </div>
         </div>
     </div>
-</div>
-<div class="modal-footer">
-    <button class="btn btn-primary">Extend</button>
-    <button class="btn btn-default" data-dismiss="modal">Cancel</button>
-</div>
+    <div class="modal-footer">
+        <button class="btn btn-primary">Extend</button>
+        <button class="btn btn-default" data-dismiss="modal">Cancel</button>
+    </div>
+}
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script type="text/javascript">
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
+        location.reload();
+    }
+</script>
