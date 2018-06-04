@@ -43,9 +43,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing Index page.</returns>
         public ActionResult Index()
         {
-            var classifications = GetRepository<Classification>().Get()
-                .Select(classification => new ClassificationViewModel(classification))
-                .OrderBy(classification => classification.Position);
+            var classifications = _classificationService.GetAll()
+                .OrderBy(classification => classification.Position)
+                .ToList()
+                .Select(classification => new ClassificationViewModel(classification));
 
             return View("Index", classifications);
         }
