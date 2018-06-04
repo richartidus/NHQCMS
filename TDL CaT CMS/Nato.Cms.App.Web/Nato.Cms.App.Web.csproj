@@ -337,6 +337,7 @@
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
     <Compile Include="Models\Collaborations\AcknowledgeCollaborationViewModel.cs" />
     <Compile Include="Models\Collaborations\AddCollaboratorsViewModel.cs" />
+    <Compile Include="Models\Collaborations\ExtendCollaborationViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemDomainModelBuilder.cs" />
