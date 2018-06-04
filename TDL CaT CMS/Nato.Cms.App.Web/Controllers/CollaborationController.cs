@@ -147,7 +147,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 TempData["Message"] = new ProcessViewModelMessage(
                     MessageType.Error,
-                    "The new expire date must be set in the future.");
+                    "The new collaboration expiry date must be set in the future.");
+                return ExtendCollaborationModal(viewModel.Id.Value);
             }
             else
             {
