@@ -13,6 +13,7 @@
 @using (Ajax.BeginForm("ExtendCollaboration", "Collaboration", ajaxOptions, new { id = formId }))
 {
     <div class="modal-body modal-body-overflow">
+        @Html.AntiForgeryToken()
         @Html.HiddenFor(m => m.Id)
         <div class="row-fluid">
             <div class="form-group">
@@ -37,7 +38,7 @@
         </div>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-primary">Extend</button>
+        <button class="btn btn-primary" type="submit">Extend</button>
         <button class="btn btn-default" data-dismiss="modal">Cancel</button>
     </div>
 }
@@ -47,16 +48,17 @@
 <script type="text/javascript">
     function onBeginFormAjax() {
         /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
-
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
     }
 
     function onFailureFormAjax(responseDetails) {
         /// <summary>Updates the modal with the response from the server on creation failure.</summary>
-
+        $('#@formId').replaceWith(responseDetails.responseText);
     }
 
     function onSuccessFormAjax() {
-        /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
+        
         location.reload();
     }
 </script>
