@@ -4,6 +4,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 
