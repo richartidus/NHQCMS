@@ -5,7 +5,7 @@ namespace Nato.Cms.Domain.Models.Meetings
     /// <summary>
     /// Initializes a new instance of <see cref="MeetingAttendee"/>.
     /// </summary>
-    public class MeetingAttendee
+    public class MeetingAttendee : DataStoreEntityBase
     {
         /// <summary>
         /// Gets or sets the Id of the <see cref="MeetingAttendee"/>.
