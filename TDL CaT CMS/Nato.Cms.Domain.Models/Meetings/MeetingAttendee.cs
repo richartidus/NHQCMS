@@ -23,8 +23,13 @@ namespace Nato.Cms.Domain.Models.Meetings
         public virtual Meeting Meeting { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="MeetingType"/>.
+        /// Gets or sets a value indicating whether it is a user's first meeting.
         /// </summary>
-        public MeetingType MeetingType { get; set; }
+        public bool IsFirstMeeting { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether it is a user's last meeting.
+        /// </summary>
+        public bool IsLastMeeting { get; set; }
     }
 }
