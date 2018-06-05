@@ -149,6 +149,10 @@
     <Compile Include="Migrations\201806051042431_FirstOrLastMeeting.Designer.cs">
       <DependentUpon>201806051042431_FirstOrLastMeeting.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201806051457103_MeetingAttendeeArchived.cs" />
+    <Compile Include="Migrations\201806051457103_MeetingAttendeeArchived.Designer.cs">
+      <DependentUpon>201806051457103_MeetingAttendeeArchived.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -328,6 +332,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201806051042431_FirstOrLastMeeting.resx">
       <DependentUpon>201806051042431_FirstOrLastMeeting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201806051457103_MeetingAttendeeArchived.resx">
+      <DependentUpon>201806051457103_MeetingAttendeeArchived.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
