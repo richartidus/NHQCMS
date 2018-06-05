@@ -33,5 +33,15 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces
         /// <param name="meeting">The <see cref="Meeting"/> to retrieve the attendees for.</param>
         /// <returns>User entities that are attending a <see cref="Meeting"/>.</returns>
         IEnumerable<MeetingAttendee> GetAttendees(Meeting meeting);
+
+        /// <summary>
+        /// Checks if a duplicate <see cref="MeetingAttendee"/> already exists in the database.
+        /// </summary>
+        /// <param name="attendee">The attendee to check against.</param>
+        /// <returns>
+        /// { 0} - No attendees found,
+        /// {!0} - Attendee found, returns Id.
+        /// </returns>
+        int GetImplementationId(MeetingAttendee attendee);
     }
 }

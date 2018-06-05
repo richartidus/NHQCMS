@@ -59,6 +59,10 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
                     attendee.Id = meetingAttendeeId;
                     meeting.Attendees.Add(attendee);
                 }
+                else
+                {
+                    meeting.Attendees.Add(attendee);
+                }
             }
             else if (status == MeetingAttendanceStatus.NotGoing && meeting.Attendees.Contains(attendee))
             {
@@ -79,18 +83,19 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         public int GetImplementationId(MeetingAttendee attendee)
         {
             int returnValue = 0;
-            var attendees = _meetingAttendeeService.GetAll()
+            var allAttendees = _unitOfwork.GetRepository<MeetingAttendee>().UnderlyingDbSet();
+            var singleAttendee = allAttendees
                 .Where(a => a.Meeting.Id == attendee.Meeting.Id && a.User.Id == attendee.User.Id);
-            if (attendees.Count() == 1)
+            if (singleAttendee.Count() == 1)
             {
-                returnValue = attendees.First().Id;
+                returnValue = singleAttendee.First().Id;
             }
-            else if (attendees.Count() > 1)
+            else if (singleAttendee.Count() > 1)
             {
-                returnValue = attendees.First().Id;
-                for (int i = 1; i < (attendees.Count() - 1); i++)
+                returnValue = singleAttendee.First().Id;
+                for (int i = 1; i < (singleAttendee.Count() - 1); i++)
                 {
-                    _meetingAttendeeService.Delete(attendees.ElementAt(i));
+                    _meetingAttendeeService.Delete(singleAttendee.ElementAt(i));
                 }
             }
 
