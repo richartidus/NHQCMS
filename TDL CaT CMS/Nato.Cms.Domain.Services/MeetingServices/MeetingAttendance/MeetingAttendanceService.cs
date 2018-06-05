@@ -84,18 +84,21 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         {
             int returnValue = 0;
             var allAttendees = _unitOfwork.GetRepository<MeetingAttendee>().UnderlyingDbSet();
-            var singleAttendee = allAttendees
-                .Where(a => a.Meeting.Id == attendee.Meeting.Id && a.User.Id == attendee.User.Id);
-            if (singleAttendee.Count() == 1)
+            var selectedAttendees = allAttendees
+                .Where(a => a.Meeting.Id == attendee.Meeting.Id && a.User.Id == attendee.User.Id)
+                .Select(a => a.Id)
+                .ToList();
+            if (selectedAttendees.Count() == 1)
             {
-                returnValue = singleAttendee.First().Id;
+                returnValue = selectedAttendees.First();
+                _meetingAttendeeService.Delete(returnValue);
             }
-            else if (singleAttendee.Count() > 1)
+            else if (selectedAttendees.Count() > 1)
             {
-                returnValue = singleAttendee.First().Id;
-                for (int i = 1; i < (singleAttendee.Count() - 1); i++)
+                returnValue = selectedAttendees.First();
+                for (int i = 0; i < selectedAttendees.Count(); i++)
                 {
-                    _meetingAttendeeService.Delete(singleAttendee.ElementAt(i));
+                    _meetingAttendeeService.Delete(selectedAttendees.ElementAt(i));
                 }
             }
 
