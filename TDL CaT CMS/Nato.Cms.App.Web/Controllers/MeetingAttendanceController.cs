@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
 
@@ -103,7 +104,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = viewModel.MeetingId,
                 Meeting = GetRepository<Meeting>().Get(viewModel.MeetingId),
-                User = GetCurrentUser()
+                User = GetCurrentUser(),
+                IsFirstMeeting = viewModel.FirstMeeting,
+                IsLastMeeting = viewModel.LastMeeting
             };
 
             _meetingAttendanceService.ChangeAttendanceStatus(meetingAttendee, meetingAttendee.Meeting, viewModel.AttendanceStatus);
