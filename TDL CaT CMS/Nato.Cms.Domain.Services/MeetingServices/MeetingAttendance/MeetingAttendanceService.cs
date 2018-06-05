@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
@@ -7,6 +6,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Exceptions;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 
 namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
 {
@@ -21,6 +21,11 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         private readonly UnitOfWork _unitOfwork;
 
         /// <summary>
+        /// Service for interacting with <see cref="MeetingAttendee"/> entities.
+        /// </summary>
+        private IMeetingAttendeeService _meetingAttendeeService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendanceService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -32,6 +37,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
             }
 
             _unitOfwork = unitOfWork;
+            _meetingAttendeeService = new MeetingAttendeeService(unitOfWork);
         }
 
         /// <summary>
@@ -47,7 +53,12 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
 
             if (status == MeetingAttendanceStatus.Going && meeting.Attendees.Contains(attendee) == false)
             {
-                meeting.Attendees.Add(attendee);
+                int meetingAttendeeId = GetImplementationId(attendee);
+                if (meetingAttendeeId != 0)
+                {
+                    attendee.Id = meetingAttendeeId;
+                    meeting.Attendees.Add(attendee);
+                }
             }
             else if (status == MeetingAttendanceStatus.NotGoing && meeting.Attendees.Contains(attendee))
             {
@@ -55,6 +66,35 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
             }
 
             _unitOfwork.GetRepository<Meeting>().Save(meeting);
+        }
+
+        /// <summary>
+        /// Checks if a duplicate <see cref="MeetingAttendee"/> already exists in the database.
+        /// </summary>
+        /// <param name="attendee">The attendee to check against.</param>
+        /// <returns>
+        /// { 0} - No attendees found,
+        /// {!0} - Attendee found, returns Id.
+        /// </returns>
+        public int GetImplementationId(MeetingAttendee attendee)
+        {
+            int returnValue = 0;
+            var attendees = _meetingAttendeeService.GetAll()
+                .Where(a => a.Meeting.Id == attendee.Meeting.Id && a.User.Id == attendee.User.Id);
+            if (attendees.Count() == 1)
+            {
+                returnValue = attendees.First().Id;
+            }
+            else if (attendees.Count() > 1)
+            {
+                returnValue = attendees.First().Id;
+                for (int i = 1; i < (attendees.Count() - 1); i++)
+                {
+                    _meetingAttendeeService.Delete(attendees.ElementAt(i));
+                }
+            }
+
+            return returnValue;
         }
 
         /// <summary>
