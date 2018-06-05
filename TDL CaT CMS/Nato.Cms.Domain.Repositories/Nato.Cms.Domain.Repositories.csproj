@@ -145,6 +145,10 @@
     <Compile Include="Migrations\201804190820223_AddAdditionalAccountRole.Designer.cs">
       <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201806051042431_FirstOrLastMeeting.cs" />
+    <Compile Include="Migrations\201806051042431_FirstOrLastMeeting.Designer.cs">
+      <DependentUpon>201806051042431_FirstOrLastMeeting.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -170,6 +174,7 @@
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\GeneralDocumentMap.cs" />
+    <Compile Include="ModelMapping\MeetingAttendeeMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
@@ -320,6 +325,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201804190820223_AddAdditionalAccountRole.resx">
       <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201806051042431_FirstOrLastMeeting.resx">
+      <DependentUpon>201806051042431_FirstOrLastMeeting.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
