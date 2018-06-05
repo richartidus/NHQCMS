@@ -1,9 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings;
 
-namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
+namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces
 {
     /// <summary>
     /// Service for interacting with the attendance of a <see cref="Meeting"/>.
