@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Hangfire;
 using Nato.Cms.Domain.Models;
@@ -104,5 +105,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="group">The Group to get the collaborations for.</param>
         /// <returns>Collaborations for a user in a group as Originator.</returns>
         IQueryable<DocumentCollaboration> GetActiveForUserAsOriginatorGroup(User user, Group group);
+
+        /// <summary>
+        /// Extends a collaboration to the date inputted.
+        /// </summary>
+        /// <param name="documentCollaboration">The collaboration.</param>
+        /// <param name="currentUser">The user to send out collaborator notifications with.</param>
+        void ExtendCollaboration(DocumentCollaboration documentCollaboration, User currentUser);
     }
 }
