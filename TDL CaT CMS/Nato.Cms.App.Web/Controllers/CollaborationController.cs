@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.Controllers
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
             var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
-            if (viewModel.ExpiryDate < DateTime.Now)
+            if (viewModel.ExpiryDate.Date < DateTime.Now.Date)
             {
                 TempData["Message"] = new ProcessViewModelMessage(
                     MessageType.Error,
