@@ -148,6 +148,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
+            var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
             if (viewModel.ExpiryDate < DateTime.Now)
             {
                 TempData["Message"] = new ProcessViewModelMessage(
@@ -159,14 +160,18 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (ModelState.IsValid)
                 {
+                    documentCollaboration.TargetEndDate = new DateTime(
+                        viewModel.ExpiryDate.Year,
+                        viewModel.ExpiryDate.Month,
+                        viewModel.ExpiryDate.Day,
+                        23,
+                        59,
+                        59);
                     try
                     {
-                        var domainModel = _collaborationService.Get(viewModel.Id.Value);
-                        domainModel.TargetEndDate = viewModel.ExpiryDate.ToEndOfDay();
-                        domainModel.AwaitingOriginatorAcknowledgement = false;
-                        _collaborationService.Save(domainModel);
-                        string message = ($"Collaboration end date on document collaboration {domainModel.Revision.DocumentNumber} has been extended. It is now due to expire on {domainModel.TargetEndDate.ToLongDateString()}");
-                        _collaborationService.AddMessageToCollaboration(domainModel, message, GetCurrentUser());
+                        _collaborationService.ExtendCollaboration(
+                            documentCollaboration,
+                            GetCurrentUser());
                         Response.StatusCode = 200;
                     }
                     catch (ModelInvalidException ex)
