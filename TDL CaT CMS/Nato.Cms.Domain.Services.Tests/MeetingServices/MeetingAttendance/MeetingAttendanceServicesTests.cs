@@ -129,38 +129,6 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         }
 
         /// <summary>
-        /// Ensures that if the <see cref="User"/> has set their attendance status to
-        /// <see cref="MeetingAttendanceStatus.Going"/>, they are added to the
-        /// <see cref="Meeting.Attendees"/> list.
-        /// </summary>
-        [TestMethod]
-        public void ChangeAttendanceStatus_GivenUserIsGoing_AddsUser()
-        {
-            var service = new MeetingAttendanceService(_unitOfWork.Object);
-            var meetingAttendee = new MeetingAttendee
-            {
-                Id = It.IsAny<int>(),
-                Meeting = new Meeting(
-                        1,
-                        new DateTime(1995, 6, 6),
-                        new DateTime(2005, 6, 6),
-                        new Group(
-                            "Group")),
-                User = UserModels.GetValidUser(2)
-            };
-            var meeting = new Mock<Meeting>();
-            meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>()
-            {
-                new Account(1) { User = meetingAttendee.User, Status = AccountStatus.Activated }
-            });
-            meeting.Setup(mockMeeting => mockMeeting.Attendees.Contains(It.IsAny<MeetingAttendee>())).Returns(false);
-
-            service.ChangeAttendanceStatus(meetingAttendee, meeting.Object, MeetingAttendanceStatus.Going);
-
-            meeting.Verify(mockMeeting => mockMeeting.Attendees.Add(meetingAttendee), Times.Once);
-        }
-
-        /// <summary>
         /// Ensures that if the <see cref="User"/> is not going to the <see cref="Meeting"/>,
         /// the <see cref="User"/> is removed from the attendance list.
         /// </summary>
