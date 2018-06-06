@@ -125,8 +125,14 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ExtendCollaborationModal(int id)
         {
             var viewModel = new ExtendCollaborationViewModel(id);
-            viewModel.ExpiryDate = DateTime.Now.AddDays(1);
-            viewModel.ExpiryDate = viewModel.ExpiryDate.ToEndOfDay();
+            var documentCollaboration = _collaborationService.Get(id);
+            viewModel.ExpiryDate = new DateTime(
+                documentCollaboration.TargetEndDate.Year,
+                documentCollaboration.TargetEndDate.Month,
+                documentCollaboration.TargetEndDate.Day + 1,
+                documentCollaboration.TargetEndDate.Hour,
+                documentCollaboration.TargetEndDate.Minute,
+                documentCollaboration.TargetEndDate.Second);
 
             return PartialView("ExpirationResponse/_ExtendCollaborationModalBody", viewModel);
         }
