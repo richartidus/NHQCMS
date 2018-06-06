@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Filters.Authorization.Collaboration;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Editors.Collaborators;
+using Nato.Cms.Common;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -125,9 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ExtendCollaborationViewModel(id);
             viewModel.ExpiryDate = DateTime.Now.AddDays(1);
-            viewModel.ExpiryDate.AddHours(23);
-            viewModel.ExpiryDate.AddMinutes(59);
-            viewModel.ExpiryDate.AddSeconds(59);
+            viewModel.ExpiryDate = viewModel.ExpiryDate.ToEndOfDay();
 
             return PartialView("ExpirationResponse/_ExtendCollaborationModalBody", viewModel);
         }
@@ -157,7 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         var domainModel = _collaborationService.Get(viewModel.Id.Value);
-                        domainModel.TargetEndDate = viewModel.ExpiryDate;
+                        domainModel.TargetEndDate = viewModel.ExpiryDate.ToEndOfDay();
                         domainModel.AwaitingOriginatorAcknowledgement = false;
                         _collaborationService.Save(domainModel);
                         string message = ($"Collaboration end date on document collaboration {domainModel.Revision.DocumentNumber} has been extended. It is now due to expire on {domainModel.TargetEndDate.ToLongDateString()}");
