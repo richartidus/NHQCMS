@@ -206,6 +206,46 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Extends a collaboration to the date inputted.
+        /// </summary>
+        /// <param name="documentCollaboration">The collaboration.</param>
+        /// <param name="currentUser">The user to send out collaborator notifications with.</param>
+        public void ExtendCollaboration(DocumentCollaboration documentCollaboration, User currentUser)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    // Add history of collaboration being extended.
+                    documentCollaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = documentCollaboration.OriginatorUser,
+                        Message = $"Collaboration end date on document collaboration {documentCollaboration.Revision.DocumentNumber} has been extended. It is now due to expire on {documentCollaboration.TargetEndDate.ToLongDateString()}",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
+                    Save(documentCollaboration);
+                    transaction.Commit();
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(documentCollaboration)
+                        .SetReason(CollaborationChangeReason.CollaborationExtended)
+                        .NotifyCollaborators(currentUser);
+                }
+                catch (SmtpException exception)
+                {
+                    HandleException(
+                        "An error occurred whilst sending mail. Collaboration has been successfully extended.",
+                        exception);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException($"An error occurred while extending collaboration {documentCollaboration.Id}.", exception);
+                }
+            }
+        }
+
+        /// <summary>
         /// Add a message to a collaboration.
         /// </summary>
         /// <param name="collaboration">The collaboration to add the message to.</param>
