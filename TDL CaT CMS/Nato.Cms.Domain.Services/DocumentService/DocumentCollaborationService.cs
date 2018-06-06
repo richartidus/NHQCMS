@@ -375,6 +375,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Validate an entity.
+        /// </summary>
+        /// <param name="collaboration">Entity to validate.</param>
+        /// <param name="modelErrors">Model errors.</param>
+        protected override void Validate(DocumentCollaboration collaboration, Dictionary<string, string> modelErrors)
+        {
+            if (collaboration.TargetEndDate.Date < collaboration.StartDate.Date)
+            {
+                modelErrors.Add(nameof(collaboration.TargetEndDate), "Target End Date cannot be before the start date.");
+            }
+        }
+
+        /// <summary>
         /// Notify the <see cref="DocumentCollaboration.OriginatorUser"/> of a <see cref="DocumentCollaboration"/>
         /// requirement an acknowledgement of expiration.
         /// </summary>
