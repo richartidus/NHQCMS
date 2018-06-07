@@ -1,10 +1,11 @@
 ﻿@using Nato.Cms.App.Web.Controllers
 @model Nato.Cms.App.Web.Models.Collaborations.AcknowledgeCollaborationViewModel
 @{
-    // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
-    // event binding.
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
     const string formId = "acknowledgeCollaborationModal";
 
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
     var ajaxOptions = new AjaxOptions
     {
         OnBegin = "onBeginFormAjax",
@@ -12,6 +13,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
+
 @using (Ajax.BeginForm(nameof(CollaborationController.AcknowledgeExpirationModal), null, ajaxOptions, new { id = formId }))
 {
     <div class="modal-body">
@@ -46,15 +48,15 @@
         }
 
         function onFailureFormAjax(responseDetails) {
-            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+            /// <summary>Updates the modal with the response from the server on failure.</summary>
 
             $("#@formId").replaceWith(responseDetails.responseText);
         }
 
         function onSuccessFormAjax() {
-            /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+            /// <summary>Closes the modal and reloads the page on successful response.</summary>
 
-            $('#@formId').trigger('collaborationAcknowledged');
+            location.reload();
         }
     </script>
 }
