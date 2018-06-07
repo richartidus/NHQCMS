@@ -140,18 +140,8 @@ namespace Nato.Cms.Domain.Models.Collaborations
         {
             get
             {
-                return IsExpired == false && TargetEndDate <= ToEndOfDay(DateTime.UtcNow.AddDays(ExpiryPeriodDays));
+                return IsExpired == false && TargetEndDate <= (DateTime.UtcNow.AddDays(ExpiryPeriodDays).ToEndOfDay());
             }
-        }
-
-        /// <summary>
-        /// Sets a given DateTime to the end of the day.
-        /// </summary>
-        /// <param name="datetime">The DateTime to set.</param>
-        /// <returns>The same DateTime but with the time set to the end of the day.</returns>
-        private DateTime ToEndOfDay(DateTime datetime)
-        {
-            return new DateTime(datetime.Year, datetime.Month, datetime.Day, 23, 59, 59);
         }
     }
 }
