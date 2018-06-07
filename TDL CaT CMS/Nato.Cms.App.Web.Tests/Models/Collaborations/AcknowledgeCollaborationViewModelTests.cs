@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         [TestMethod]
         public void AcknowledgeCollaborationViewModel_GivenDocumentCollaboration_SetsCollaborationId()
         {
-            var collaborationId = 5;
+            const int collaborationId = 5;
             var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow, collaborationId);
 
             var viewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
