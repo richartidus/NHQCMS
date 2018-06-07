@@ -12,56 +12,49 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm(nameof(CollaborationController.AcknowledgeExpirationModal), "Collaboration", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm(nameof(CollaborationController.AcknowledgeExpirationModal), null, ajaxOptions, new { id = formId }))
 {
-    @Html.HiddenFor(m => m.CollaborationId)
     <div class="modal-body">
-        <div class="row-fluid">
-            <div class="alert alert-warning">
-                <span class="glyphicon glyphicon-alert"></span>
-                <strong>Warning!</strong> Acknowledging the expiry of the collaboration will ensure that the collaboration will close on the date and time shown below. This is irreversible.
+        @Html.HiddenFor(model => model.CollaborationId)
+
+        <div class="alert alert-warning">
+            <span class="glyphicon glyphicon-alert"></span>
+            Acknowledging the expiry of the collaboration will ensure that the collaboration will close on the date and time shown below. This is irreversible.
+        </div>
+
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-3 control-label">@Html.DisplayNameFor(model => model.ExpiryDate)</label>
+                <div class="col-sm-9">
+                    <p class="form-control-static">@Html.DisplayFor(model => model.ExpiryDate)</p>
+                </div>
             </div>
         </div>
-        <div class="row-fluid">
-        </div>
-        <div class="row-fluid">
-            <table class="table table-bordered table-striped">
-                <colgroup>
-                    <col class="col-xs-2" />
-                    <col class="col-xs-6" />
-                </colgroup>
-                <tbody>
-                    <tr>
-                        <td>@Html.DisplayNameFor(model => model.ExpiryDate)</td>
-                        <td>@Html.DisplayFor(item => item.ExpiryDate)</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
     </div>
+
     <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
         <button type="submit" class="btn btn-warning">Acknowledge</button>
-        <button class="btn btn-default" data-dismiss="modal">Cancel</button>
     </div>
+
+    <script>
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+            $("#@formId").replaceWith(responseDetails.responseText);
+        }
+
+        function onSuccessFormAjax() {
+            /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+            $('#@formId').trigger('collaborationAcknowledged');
+        }
+    </script>
 }
-
-<script>
-    function onBeginFormAjax() {
-        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
-
-        var submitButton = $('#@formId').find('button[type=submit]');
-        inputHelpers.setButtonProcessingState(submitButton, true);
-    }
-
-    function onFailureFormAjax(responseDetails) {
-        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
-
-        $("#@formId").replaceWith(responseDetails.responseText);
-    }
-
-     function onSuccessFormAjax() {
-        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
-
-        $('#@formId').trigger('collaborationAcknowledged');
-    }
-</script>
