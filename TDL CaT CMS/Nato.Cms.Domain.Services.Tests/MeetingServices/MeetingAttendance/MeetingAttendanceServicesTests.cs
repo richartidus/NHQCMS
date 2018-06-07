@@ -33,6 +33,41 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         {
             _unitOfWork = UnitOfWorkMocker.MockUnitOfWork()
                 .WithRepository(UnitOfWorkMocker.MockMeetingSetup);
+            _unitOfWork.Setup(u => u.GetRepository<MeetingAttendee>()).Returns(new Mock<GenericRepository<MeetingAttendee>>().Object);
+        }
+
+        /// <summary>
+        /// Generates a list of <see cref="MeetingAttendee"/>s.
+        /// </summary>
+        /// <returns>A <see cref="List{T}"/> of <see cref="MeetingAttendee"/>s.</returns>
+        public List<MeetingAttendee> GenerateMeetingAttendeeList()
+        {
+            return new List<MeetingAttendee>()
+            {
+                GenerateMeetingAttendee(1),
+                GenerateMeetingAttendee(2),
+                GenerateMeetingAttendee(3)
+            };
+        }
+
+        /// <summary>
+        /// generates a single <see cref="MeetingAttendee"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="User"/> to get</param>
+        /// <returns>A <see cref="MeetingAttendee"/>.</returns>
+        public MeetingAttendee GenerateMeetingAttendee(int id)
+        {
+            return new MeetingAttendee
+            {
+                Id = It.IsAny<int>(),
+                Meeting = new Meeting(
+                        1,
+                        new DateTime(2015, 6, 6),
+                        new DateTime(2025, 6, 6),
+                        new Group(
+                            "Group")),
+                User = UserModels.GetValidUser(id)
+            };
         }
 
         /// <summary>
@@ -62,17 +97,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         {
             var service = new MeetingAttendanceService(_unitOfWork.Object);
             var meeting = MeetingModels.GetValidMeeting(1);
-            var meetingAttendee = new MeetingAttendee
-            {
-                Id = It.IsAny<int>(),
-                Meeting = new Meeting(
-                        1,
-                        new DateTime(1995, 6, 6),
-                        new DateTime(2005, 6, 6),
-                        new Group(
-                            "Group")),
-                User = UserModels.GetValidUser(1)
-            };
+            var meetingAttendee = GenerateMeetingAttendee(1);
 
             Assert.AreEqual(MeetingAttendanceStatus.NotGoing, service.GetAttendanceStatus(meetingAttendee, meeting));
         }
@@ -85,12 +110,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         public void GetAttendanceStatus_IfUserInAttendees_ReturnsGoing()
         {
             var service = new MeetingAttendanceService(_unitOfWork.Object);
-            var meetingAttendee = new MeetingAttendee
-            {
-                Id = 1,
-                Meeting = MeetingModels.GetValidMeeting(1),
-                User = UserModels.GetValidUser(1)
-            };
+            var meetingAttendee = GenerateMeetingAttendee(1);
 
             Assert.AreEqual(MeetingAttendanceStatus.NotGoing, service.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting));
         }
@@ -103,17 +123,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         public void ChangeAttendanceStatus_GivenUserNotInGroup_ThrowsUserCannotAttendMeetingException()
         {
             var service = new MeetingAttendanceService(_unitOfWork.Object);
-            var meetingAttendee = new MeetingAttendee
-            {
-                Id = It.IsAny<int>(),
-                Meeting = new Meeting(
-                        1,
-                        new DateTime(1995, 6, 6),
-                        new DateTime(2005, 6, 6),
-                        new Group(
-                            "Group")),
-                User = UserModels.GetValidUser(1)
-            };
+            var meetingAttendee = GenerateMeetingAttendee(1);
             var meeting = new Mock<Meeting>();
             meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>());
 
@@ -135,45 +145,10 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         [TestMethod]
         public void ChangeAttendanceStatus_GivenUserIsNotGoing_RemovesUser()
         {
-            var service = new MeetingAttendanceService(_unitOfWork.Object);
+            var service = new Mock<MeetingAttendanceService>(_unitOfWork.Object);
             var meeting = new Mock<Meeting>(MockBehavior.Loose);
             meeting.SetupAllProperties();
-            meeting.Object.Attendees = new List<MeetingAttendee>()
-            {
-                new MeetingAttendee
-                {
-                    Id = It.IsAny<int>(),
-                    Meeting = new Meeting(
-                        1,
-                        new DateTime(1995, 6, 6),
-                        new DateTime(2005, 6, 6),
-                        new Group(
-                           "Group")),
-                    User = UserModels.GetValidUser(1)
-                },
-                new MeetingAttendee
-                {
-                    Id = It.IsAny<int>(),
-                    Meeting = new Meeting(
-                        1,
-                        new DateTime(2005, 6, 6),
-                        new DateTime(2015, 6, 6),
-                        new Group(
-                            "Group")),
-                    User = UserModels.GetValidUser(2)
-                },
-                new MeetingAttendee
-                {
-                    Id = It.IsAny<int>(),
-                    Meeting = new Meeting(
-                        1,
-                        new DateTime(2015, 6, 6),
-                        new DateTime(2025, 6, 6),
-                        new Group(
-                            "Group")),
-                    User = UserModels.GetValidUser(3)
-                }
-            };
+            meeting.Object.Attendees = GenerateMeetingAttendeeList();
             var meetingAttendee = meeting.Object.Attendees.First();
 
             meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>()
@@ -181,7 +156,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
                 new Account(1) { User = meetingAttendee.User, Status = AccountStatus.Activated }
             });
 
-            service.ChangeAttendanceStatus(meetingAttendee, meeting.Object, MeetingAttendanceStatus.NotGoing);
+            service.Object.ChangeAttendanceStatus(meetingAttendee, meeting.Object, MeetingAttendanceStatus.NotGoing);
 
             Assert.IsFalse(meeting.Object.Attendees.Contains(meetingAttendee));
         }
@@ -195,42 +170,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
             var service = new MeetingAttendanceService(_unitOfWork.Object);
             var meeting = new Mock<Meeting>(MockBehavior.Loose);
             meeting.SetupAllProperties();
-            meeting.Object.Attendees = new List<MeetingAttendee>()
-            {
-                new MeetingAttendee
-                {
-                    Id = It.IsAny<int>(),
-                    Meeting = new Meeting(
-                        1,
-                        new DateTime(1995, 6, 6),
-                        new DateTime(2005, 6, 6),
-                        new Group(
-                            "Group")),
-                    User = UserModels.GetValidUser(1)
-                },
-                new MeetingAttendee
-                {
-                    Id = It.IsAny<int>(),
-                    Meeting = new Meeting(
-                        1,
-                        new DateTime(2005, 6, 6),
-                        new DateTime(2015, 6, 6),
-                        new Group(
-                            "Group")),
-                    User = UserModels.GetValidUser(2)
-                },
-                new MeetingAttendee
-                {
-                    Id = It.IsAny<int>(),
-                    Meeting = new Meeting(
-                        1,
-                        new DateTime(2015, 6, 6),
-                        new DateTime(2025, 6, 6),
-                        new Group(
-                            "Group")),
-                    User = UserModels.GetValidUser(3)
-                }
-            };
+            meeting.Object.Attendees = GenerateMeetingAttendeeList();
 
             var attendees = service.GetAttendees(meeting.Object);
             Assert.AreEqual(meeting.Object.Attendees, attendees);
