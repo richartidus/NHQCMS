@@ -140,45 +140,37 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Extends a collaboration to the date set in the view model.
         /// </summary>
-        /// <param name="viewModel">The view model to convert to a <see cref="DocumentCollaboration"/>.</param>
+        /// <param name="viewModel">The view model containing details to update.</param>
         /// <returns>An <see cref="ActionResult"/>.</returns>
         [HttpPost]
-        [RequireCollaborationOriginator("id")]
-        public ActionResult ExtendCollaboration(ExtendCollaborationViewModel viewModel)
+        [ValidateAntiForgeryToken]
+        [RequireCollaborationOriginator(nameof(ExtendCollaborationViewModel.Id))]
+        public ActionResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
-            var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
-            if (viewModel.ExpiryDate.Date < DateTime.Now.Date)
+
+            if (ModelState.IsValid)
             {
-                TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Error,
-                    "The new collaboration expiry date must be set in the future.");
-                return ExtendCollaborationModal(viewModel.Id.Value);
+                try
+                {
+                    var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
+
+                    _collaborationService.ExtendCollaboration(
+                        documentCollaboration,
+                        viewModel.ExpiryDate,
+                        GetCurrentUser());
+
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
             }
             else
             {
-                if (ModelState.IsValid)
-                {
-                    documentCollaboration.TargetEndDate = new DateTime(
-                        viewModel.ExpiryDate.Year,
-                        viewModel.ExpiryDate.Month,
-                        viewModel.ExpiryDate.Day,
-                        23,
-                        59,
-                        59);
-                    try
-                    {
-                        _collaborationService.ExtendCollaboration(
-                            documentCollaboration,
-                            GetCurrentUser());
-                        Response.StatusCode = 200;
-                    }
-                    catch (ModelInvalidException ex)
-                    {
-                        ModelState.AddModelErrors(ex.ModelErrors);
-                    }
-                }
+                returnResult = View(viewModel);
             }
 
             return returnResult;

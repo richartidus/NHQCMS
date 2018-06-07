@@ -14,7 +14,7 @@
     };
 }
 
-@using (Ajax.BeginForm(nameof(CollaborationController.ExtendCollaboration), null, ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm(nameof(CollaborationController.ExtendCollaborationModal), null, ajaxOptions, new { id = formId }))
 {
     <div class="modal-body modal-body-overflow">
         @Html.AntiForgeryToken()
