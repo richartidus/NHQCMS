@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentCollaboration = _collaborationService.Get(id);
             var viewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
-            return PartialView("ExpirationResponse/_AcknowledgeExpirationModalBody", viewModel);
+            return PartialView("ExpirationResponse/_AcknowledgeExpirationModal", viewModel);
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentCollaboration = _collaborationService.Get(viewModel.CollaborationId);
             var returnViewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
-            var returnResult = PartialView("ExpirationResponse/_AcknowledgeExpirationModalBody", returnViewModel);
+            var returnResult = PartialView("ExpirationResponse/_AcknowledgeExpirationModal", returnViewModel);
             Response.StatusCode = 400;
 
             if (ModelState.IsValid)
