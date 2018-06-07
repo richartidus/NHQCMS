@@ -145,6 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireCollaborationOriginator(nameof(ExtendCollaborationViewModel.Id))]
+        [RequireCollaborationWithStatus(nameof(ExtendCollaborationViewModel.Id), DocumentCollaborationStatus.AwaitingAcknowledgement)]
         public ActionResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
         {
             // Assume model is invalid until proven valid.
