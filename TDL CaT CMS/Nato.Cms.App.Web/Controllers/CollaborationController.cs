@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a modal body for responding to a pending expiration of a <see cref="DocumentCollaboration"/>.
+        /// Returns a modal for responding to a pending expiration of a <see cref="DocumentCollaboration"/>.
         /// </summary>
         /// <param name="id">The id of the <see cref="DocumentCollaboration"/> to respond to.</param>
         /// <returns>A modal body for responding to a <see cref="DocumentCollaboration"/>'s pending expiration.</returns>
@@ -180,11 +180,11 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
         public PartialViewResult RespondToExpirationCollaborationModal(int id)
         {
-            return PartialView("ExpirationResponse/_RespondToPendingExpirationModalBody", id);
+            return PartialView("ExpirationResponse/_RespondToPendingExpirationModal", id);
         }
 
         /// <summary>
-        /// Return the modal body for acknowledging a <see cref="DocumentCollaboration"/>'s pending expiration.
+        /// Return the modal for acknowledging a <see cref="DocumentCollaboration"/>'s pending expiration.
         /// </summary>
         /// <param name="id">The Id of the <see cref="DocumentCollaboration"/>.</param>
         /// <returns>A modal body for acknowledging a <see cref="DocumentCollaboration"/>'s pending expiration.</returns>

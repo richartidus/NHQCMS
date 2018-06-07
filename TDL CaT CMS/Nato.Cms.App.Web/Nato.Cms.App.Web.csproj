@@ -665,7 +665,7 @@
     <Content Include="Views\Notification\_DeleteNotificationsConfirmationModal.cshtml" />
     <Content Include="Views\Collaboration\_AddCollaboratorsModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
-    <Content Include="Views\Collaboration\ExpirationResponse\_RespondToPendingExpirationModalBody.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_RespondToPendingExpirationModal.cshtml" />
     <Content Include="Views\Collaboration\ExpirationResponse\_AcknowledgeExpirationModal.cshtml" />
     <Content Include="Views\Collaboration\ExpirationResponse\_ExtendCollaborationModal.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryPanelPartial.cshtml" />
