@@ -52,25 +52,12 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
             ValidateUserIsInGroup(attendee, meeting.Group);
             int meetingAttendeeId = GetImplementationId(attendee);
             attendee.Id = meetingAttendeeId;
-            if (status == MeetingAttendanceStatus.Going && meeting.Attendees.Contains(attendee) == false)
+            if (status == MeetingAttendanceStatus.Going)
             {
-                if (meetingAttendeeId != 0)
-                {
-                    attendee.Id = meetingAttendeeId;
-                    meeting.Attendees.Add(attendee);
-                }
-                else
-                {
-                    meeting.Attendees.Add(attendee);
-                }
+                meeting.Attendees.Add(attendee);
             }
-            else if (status == MeetingAttendanceStatus.NotGoing && meeting.Attendees.Contains(attendee))
+            else if (status == MeetingAttendanceStatus.NotGoing)
             {
-                if (meetingAttendeeId != 0)
-                {
-                    _meetingAttendeeService.Delete(meetingAttendeeId);
-                }
-
                 meeting.Attendees.Remove(attendee);
             }
 

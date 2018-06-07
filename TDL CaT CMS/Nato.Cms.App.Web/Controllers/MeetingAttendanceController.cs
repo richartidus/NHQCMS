@@ -48,12 +48,22 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", ResolverIdSource.MeetingId)]
         public ActionResult Index(int id)
         {
+            var attendees = GetRepository<MeetingAttendee>().UnderlyingDbSet();
+            var user = GetCurrentUser();
+            var attendee = attendees
+                .Where(a => a.Meeting.Id == id && a.User.Id == user.Id)
+                .ToList();
             var meetingAttendee = new MeetingAttendee
             {
                 Id = id,
                 Meeting = GetRepository<Meeting>().Get(id),
                 User = GetCurrentUser()
             };
+
+            if (attendee.Count() == 1)
+            {
+                meetingAttendee = attendee.First();
+            }
 
             var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting);
             var viewModel = new MeetingAttendanceIndexViewModel(meetingAttendee.Meeting, userIsAttending);
