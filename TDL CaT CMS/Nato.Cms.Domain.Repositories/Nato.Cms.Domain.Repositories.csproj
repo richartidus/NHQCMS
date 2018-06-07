@@ -141,6 +141,10 @@
     <Compile Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.Designer.cs">
       <DependentUpon>201801291638495_AddCreatePermissionToDocumentType.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201803221113155_AddPositionToClassification.cs" />
+    <Compile Include="Migrations\201803221113155_AddPositionToClassification.Designer.cs">
+      <DependentUpon>201803221113155_AddPositionToClassification.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201804190820223_AddAdditionalAccountRole.cs" />
     <Compile Include="Migrations\201804190820223_AddAdditionalAccountRole.Designer.cs">
       <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
@@ -160,6 +164,7 @@
     <Compile Include="Migrations\Seeders\ISeeder.cs" />
     <Compile Include="Migrations\Seeders\SetSequenceNumberSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNullMeetingRaisedAtSeeder.cs" />
+    <Compile Include="Migrations\Seeders\UpdateUnsetClassificationPositionSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetCommentPositionSeeder.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentEnclosureMap.cs" />
@@ -317,6 +322,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201801291638495_AddCreatePermissionToDocumentType.resx">
       <DependentUpon>201801291638495_AddCreatePermissionToDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201803221113155_AddPositionToClassification.resx">
+      <DependentUpon>201803221113155_AddPositionToClassification.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201804190820223_AddAdditionalAccountRole.resx">
       <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
