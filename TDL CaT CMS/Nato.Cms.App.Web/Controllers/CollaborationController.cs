@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireCollaborationOriginator("id")]
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
-        public PartialViewResult RespondToExpirationCollaborationModal(int id)
+        public PartialViewResult RespondToPendingExpirationModal(int id)
         {
             return PartialView("ExpirationResponse/_RespondToPendingExpirationModal", id);
         }
