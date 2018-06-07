@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="documentCollaboration">List of collaborations to update in the database.</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
         /// <param name="currentUser">The current user performing the action.</param>
-        void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser);
+        void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser = null);
 
         /// <summary>
         /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate.
