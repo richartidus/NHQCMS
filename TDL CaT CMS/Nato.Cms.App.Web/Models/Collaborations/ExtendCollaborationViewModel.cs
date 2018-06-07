@@ -13,10 +13,13 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// <summary>
         /// Initializes a new instance of the <see cref="ExtendCollaborationViewModel"/> class.
         /// </summary>
-        /// <param name="id">The Id of the document collaboration.</param>
-        public ExtendCollaborationViewModel(int id)
+        /// <param name="documentCollaboration">Collaboration to be extended.</param>
+        public ExtendCollaborationViewModel(DocumentCollaboration documentCollaboration)
         {
-            Id = id;
+            Id = documentCollaboration.Id;
+
+            // Default new expiry date to the next day.
+            NewExpiryDate = documentCollaboration.TargetEndDate.AddDays(1);
         }
 
         /// <summary>

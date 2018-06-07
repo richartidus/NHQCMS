@@ -115,25 +115,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return the modal body for extending a <see cref="DocumentCollaboration"/>'s expiration date.
+        /// Return the modal for extending a <see cref="DocumentCollaboration"/>'s expiration date.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/>'s expiration date.</param>
-        /// <returns>A modal body for acknowledging a <see cref="DocumentCollaboration"/>'s expiration date.</returns>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/> to extend.</param>
+        /// <returns>A modal for setting a <see cref="DocumentCollaboration"/>'s expiration date.</returns>
         [HttpGet]
         [RequireCollaborationOriginator("id")]
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
         public ActionResult ExtendCollaborationModal(int id)
         {
-            var viewModel = new ExtendCollaborationViewModel(id);
             var documentCollaboration = _collaborationService.Get(id);
-            viewModel.NewExpiryDate = new DateTime(
-                documentCollaboration.TargetEndDate.Year,
-                documentCollaboration.TargetEndDate.Month,
-                documentCollaboration.TargetEndDate.Day + 1,
-                documentCollaboration.TargetEndDate.Hour,
-                documentCollaboration.TargetEndDate.Minute,
-                documentCollaboration.TargetEndDate.Second);
 
+            var viewModel = new ExtendCollaborationViewModel(documentCollaboration);
             return PartialView("ExpirationResponse/_ExtendCollaborationModalBody", viewModel);
         }
 
