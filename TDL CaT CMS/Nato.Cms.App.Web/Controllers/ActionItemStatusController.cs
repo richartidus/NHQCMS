@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
@@ -49,6 +50,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ActionItemResponseService _actionItemResponseService;
 
         /// <summary>
+        /// Service for interacting with <see cref="Meeting"/> entities.
+        /// </summary>
+        private readonly IMeetingService _meetingService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write messages to.</param>
@@ -57,19 +63,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="baseActionItemService">Injected action item service.</param>
         /// <param name="documentOwnerService">Injected document owner service.</param>
         /// <param name="actionItemResponseService">Injected action item response service.</param>
+        /// <param name="meetingService">Intjected meeting service.</param>
         public ActionItemStatusController(
             ILogger logger,
             UnitOfWork unitOfWork,
             ISharePointWebService sharePointWebService,
             BaseActionItemService<BaseActionItem> baseActionItemService,
             DocumentOwnerService<DocumentOwner> documentOwnerService,
-            ActionItemResponseService actionItemResponseService)
+            ActionItemResponseService actionItemResponseService,
+            IMeetingService meetingService)
             : base(logger, unitOfWork)
         {
             _actionItemStatusViewModelBuilder = new ActionItemStatusViewModelBuilder(PermissionChecker);
-            _baseActionItemService = baseActionItemService;
-            _documentOwnerService = documentOwnerService;
-            _actionItemResponseService = actionItemResponseService;
+            _baseActionItemService = baseActionItemService
+                ?? throw new ArgumentNullException(nameof(baseActionItemService), "Cannot be null.");
+            _documentOwnerService = documentOwnerService
+                ?? throw new ArgumentNullException(nameof(documentOwnerService), "Cannot be null.");
+            _actionItemResponseService = actionItemResponseService
+                ?? throw new ArgumentNullException(nameof(actionItemResponseService), "Cannot be null.");
+            _meetingService = meetingService
+                ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null.");
         }
 
         /// <summary>
@@ -87,8 +100,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var meetingID = group.CurrentMeeting.Id;
-                    var actionItems = GetActionItems(meetingID, true);
+                    var meetingId = group.CurrentMeeting.Id;
+                    var actionItems = GetActionItems(meetingId, true);
                     result = PartialView("~/Views/ActionItemStatus/_ActionItemStatus.cshtml", actionItems);
                 }
                 catch (NoCurrentMeetingException)
@@ -515,7 +528,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (filterByUser)
             {
-                var userParticipatingEntity = GetCurrentUser().GetUserOwner();
+                var userParticipatingEntity = GetCurrentUser().GetDocumentOwner(_meetingService.Get(id).Group);
                 actionItemListViewModel.ActionItems = actionItemListViewModel.ActionItems
                     .Where(actionItem =>
                         actionItem.IncludeAll
@@ -647,7 +660,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool UserNationCanView(BaseActionItem item)
         {
             return item.IncludeAllActionees
-                || item.ExplicitlyIncludedActionees.Contains(GetCurrentUser().GetUserOwner());
+                || item.ExplicitlyIncludedActionees.Contains(GetCurrentUser().GetDocumentOwner(item.Meeting.Group));
         }
 
         /// <summary>
