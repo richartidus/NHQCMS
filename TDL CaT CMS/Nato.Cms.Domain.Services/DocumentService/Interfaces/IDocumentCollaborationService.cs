@@ -19,8 +19,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// Acknowledge a <see cref="DocumentCollaboration"/>, allowing it to expire.
         /// </summary>
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that is due to expire.</param>
-        /// <param name="user">The <see cref="User"/> that is performing the action.</param>
-        void AcknowledgeCollaboration(DocumentCollaboration collaboration, User user);
+        /// <param name="currentUser">The <see cref="User"/> that is performing the action.</param>
+        void AcknowledgeCollaboration(DocumentCollaboration collaboration, User currentUser);
 
         /// <summary>
         /// Add a message to a collaboration.
