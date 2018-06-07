@@ -6,7 +6,7 @@ using Nato.Cms.Domain.Models.Collaborations;
 namespace Nato.Cms.App.Web.Models.Collaborations
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="ExtendCollaborationViewModel"/> class.
+    /// View model used when extending a <see cref="DocumentCollaboration"/>.
     /// </summary>
     public class ExtendCollaborationViewModel
     {
