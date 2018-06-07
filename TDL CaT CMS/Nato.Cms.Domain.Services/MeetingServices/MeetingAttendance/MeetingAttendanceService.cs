@@ -31,12 +31,8 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public MeetingAttendanceService(UnitOfWork unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
-            }
-
-            _unitOfwork = unitOfWork;
+            _unitOfwork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
             _meetingAttendeeService = new MeetingAttendeeService(unitOfWork);
         }
 
