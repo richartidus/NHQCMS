@@ -157,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
                         GetCurrentUser());
 
                     // Extend successful, set success error code and return null ActionResult (since client just refreshes the page).
-                    returnResult = null;
+                    returnResult = default(PartialViewResult);
                     Response.StatusCode = 200;
                 }
                 catch (ModelInvalidException ex)
