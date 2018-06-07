@@ -50,10 +50,10 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         public void ChangeAttendanceStatus(MeetingAttendee attendee, Meeting meeting, MeetingAttendanceStatus status)
         {
             ValidateUserIsInGroup(attendee, meeting.Group);
-
+            int meetingAttendeeId = GetImplementationId(attendee);
+            attendee.Id = meetingAttendeeId;
             if (status == MeetingAttendanceStatus.Going && meeting.Attendees.Contains(attendee) == false)
             {
-                int meetingAttendeeId = GetImplementationId(attendee);
                 if (meetingAttendeeId != 0)
                 {
                     attendee.Id = meetingAttendeeId;
@@ -66,6 +66,11 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
             }
             else if (status == MeetingAttendanceStatus.NotGoing && meeting.Attendees.Contains(attendee))
             {
+                if (meetingAttendeeId != 0)
+                {
+                    _meetingAttendeeService.Delete(meetingAttendeeId);
+                }
+
                 meeting.Attendees.Remove(attendee);
             }
 
