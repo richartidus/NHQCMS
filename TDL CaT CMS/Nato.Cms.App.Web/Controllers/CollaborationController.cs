@@ -147,30 +147,30 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireCollaborationOriginator(nameof(ExtendCollaborationViewModel.Id))]
         public ActionResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
         {
-            var returnResult = default(ActionResult);
+            // Assume model is invalid until proven valid.
+            var returnResult = View(viewModel);
             Response.StatusCode = 400;
 
             if (ModelState.IsValid)
             {
                 try
                 {
+                    // Extend the collaboration.
                     var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
-
                     _collaborationService.ExtendCollaboration(
                         documentCollaboration,
                         viewModel.ExpiryDate,
                         GetCurrentUser());
 
+                    // Extend successful, set success error code and return null ActionResult (since client just refreshes the page).
+                    returnResult = null;
                     Response.StatusCode = 200;
                 }
                 catch (ModelInvalidException ex)
                 {
+                    // Model is invalid, add errors to model state.
                     ModelState.AddModelErrors(ex.ModelErrors);
                 }
-            }
-            else
-            {
-                returnResult = View(viewModel);
             }
 
             return returnResult;
