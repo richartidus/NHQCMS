@@ -20,8 +20,6 @@
         @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.Id)
 
-        @Html.ValidationSummary(true, "Unable to perform action.", new { @class = "alert alert-danger" }, "strong")
-
         <div class="form-group">
             @Html.LabelFor(model => model.NewExpiryDate)
             @Html.EditorFor(model => model.NewExpiryDate, new { htmlAttributes = new { @class = "form-control" } })
