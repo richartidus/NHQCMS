@@ -440,7 +440,6 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var user = UserModels.GetValidUser(2);
             var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
             var collaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow.AddHours(5));
-            collaboration.OriginatorUser = UserModels.GetValidUser(1);
 
             try
             {
