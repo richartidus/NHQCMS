@@ -109,10 +109,20 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         [TestMethod]
         public void GetAttendanceStatus_IfUserInAttendees_ReturnsGoing()
         {
-            var service = new MeetingAttendanceService(_unitOfWork.Object);
+            var service = new Mock<MeetingAttendanceService>(_unitOfWork.Object);
             var meetingAttendee = GenerateMeetingAttendee(1);
 
-            Assert.AreEqual(MeetingAttendanceStatus.NotGoing, service.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting));
+            meetingAttendee.Meeting = new Meeting(
+                1,
+                DateTime.UtcNow,
+                DateTime.UtcNow.AddDays(1),
+                new Group("defaultGroup"),
+                1);
+
+            meetingAttendee.Meeting.Attendees = new List<MeetingAttendee>();
+            meetingAttendee.Meeting.Attendees = GenerateMeetingAttendeeList();
+
+            Assert.AreEqual(MeetingAttendanceStatus.NotGoing, service.Object.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting));
         }
 
         /// <summary>
