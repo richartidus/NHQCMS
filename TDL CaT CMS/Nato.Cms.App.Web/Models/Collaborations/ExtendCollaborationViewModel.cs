@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         }
 
         /// <summary>
-        /// Gets or sets the Id of the view model.
+        /// Gets or sets the Id of the <see cref="DocumentCollaboration"/> to extend.
         /// </summary>
         [Required]
         public int? Id { get; set; }
