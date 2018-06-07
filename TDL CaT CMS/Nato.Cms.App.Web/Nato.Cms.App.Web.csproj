@@ -667,7 +667,7 @@
     <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
     <Content Include="Views\Collaboration\ExpirationResponse\_RespondToPendingExpirationModalBody.cshtml" />
     <Content Include="Views\Collaboration\ExpirationResponse\_AcknowledgeExpirationModalBody.cshtml" />
-    <Content Include="Views\Collaboration\ExpirationResponse\_ExtendCollaborationModalBody.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_ExtendCollaborationModal.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NoCollaborationMessagesPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />

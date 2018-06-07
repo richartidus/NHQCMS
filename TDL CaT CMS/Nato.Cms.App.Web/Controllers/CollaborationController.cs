@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
             var documentCollaboration = _collaborationService.Get(id);
 
             var viewModel = new ExtendCollaborationViewModel(documentCollaboration);
-            return PartialView("ExpirationResponse/_ExtendCollaborationModalBody", viewModel);
+            return PartialView("ExpirationResponse/_ExtendCollaborationModal", viewModel);
         }
 
         /// <summary>
@@ -142,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
         {
             // Assume model is invalid until proven valid.
-            var returnResult = PartialView("ExpirationResponse/_ExtendCollaborationModalBody", viewModel);
+            var returnResult = PartialView("ExpirationResponse/_ExtendCollaborationModal", viewModel);
             Response.StatusCode = 400;
 
             if (ModelState.IsValid)
