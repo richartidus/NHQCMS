@@ -43,13 +43,13 @@
         }
 
         function onFailureFormAjax(responseDetails) {
-            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+            /// <summary>Updates the modal with the response from the server on failure.</summary>
 
             $("#@formId").replaceWith(responseDetails.responseText);
         }
 
         function onSuccessFormAjax() {
-            /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+            /// <summary>Closes the modal and reloads the page on successful response.</summary>
 
             location.reload();
         }
