@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireCollaborationOriginator("id")]
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
-        public PartialViewResult AcknowledgeExpirationCollaborationModal(int id)
+        public PartialViewResult AcknowledgeExpirationModal(int id)
         {
             var documentCollaboration = _collaborationService.Get(id);
             var viewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         [RequireCollaborationOriginator("CollaborationId")]
         [RequireCollaborationWithStatus("CollaborationId", DocumentCollaborationStatus.AwaitingAcknowledgement)]
-        public PartialViewResult AcknowledgeExpirationCollaborationModal(AcknowledgeCollaborationViewModel viewModel)
+        public PartialViewResult AcknowledgeExpirationModal(AcknowledgeCollaborationViewModel viewModel)
         {
             var documentCollaboration = _collaborationService.Get(viewModel.CollaborationId);
             var returnViewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);

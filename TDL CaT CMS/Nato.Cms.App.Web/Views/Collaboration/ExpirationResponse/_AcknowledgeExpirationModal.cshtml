@@ -1,4 +1,4 @@
-﻿@using Nato.Cms.App.Web.Models.Collaborations;
+﻿@using Nato.Cms.App.Web.Controllers
 @model Nato.Cms.App.Web.Models.Collaborations.AcknowledgeCollaborationViewModel
 @{
     // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
@@ -12,7 +12,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm("AcknowledgeExpirationCollaborationModal", "Collaboration", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm(nameof(CollaborationController.AcknowledgeExpirationModal), "Collaboration", ajaxOptions, new { id = formId }))
 {
     @Html.HiddenFor(m => m.CollaborationId)
     <div class="modal-body">
