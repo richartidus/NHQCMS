@@ -61,9 +61,12 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         }
 
         /// <summary>
-        /// Checks if a duplicate <see cref="MeetingAttendee"/> already exists in the database.
+        /// Checks if a <see cref="MeetingAttendee"/> already exists in the database, if so, return the Id.
         /// </summary>
         /// <param name="attendee">The attendee to check against.</param>
+        /// <remarks>
+        /// This method also ensures that any duplicates get erased from the database.
+        /// </remarks>
         /// <returns>
         /// { 0} - No attendees found,
         /// {!0} - Attendee found, returns Id.
