@@ -136,11 +136,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     });
 
                     Save(documentCollaboration);
-                    transaction.Commit();
                     _collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
                         .SetReason(reason)
                         .NotifyCollaborators(currentUser);
+
+                    transaction.Commit();
                 }
                 catch (SmtpException exception)
                 {
