@@ -178,7 +178,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireCollaborationOriginator("id")]
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
-        public ActionResult RespondToExpirationCollaborationModal(int id)
+        public PartialViewResult RespondToExpirationCollaborationModal(int id)
         {
             var collaboration = _collaborationService.Get(id);
 
