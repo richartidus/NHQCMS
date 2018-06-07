@@ -16,6 +16,11 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// <param name="documentCollaboration">Collaboration to be extended.</param>
         public ExtendCollaborationViewModel(DocumentCollaboration documentCollaboration)
         {
+            if (documentCollaboration == null)
+            {
+                throw new ArgumentNullException(nameof(documentCollaboration));
+            }
+
             Id = documentCollaboration.Id;
 
             // Default new expiry date to the next day.
