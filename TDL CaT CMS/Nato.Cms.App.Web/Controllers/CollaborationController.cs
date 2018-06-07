@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new ExtendCollaborationViewModel(id);
             var documentCollaboration = _collaborationService.Get(id);
-            viewModel.ExpiryDate = new DateTime(
+            viewModel.NewExpiryDate = new DateTime(
                 documentCollaboration.TargetEndDate.Year,
                 documentCollaboration.TargetEndDate.Month,
                 documentCollaboration.TargetEndDate.Day + 1,
@@ -159,7 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
                     _collaborationService.ExtendCollaboration(
                         documentCollaboration,
-                        viewModel.ExpiryDate,
+                        viewModel.NewExpiryDate,
                         GetCurrentUser());
 
                     // Extend successful, set success error code and return null ActionResult (since client just refreshes the page).

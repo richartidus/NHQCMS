@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// <summary>
         /// Initializes a new instance of the <see cref="ExtendCollaborationViewModel"/> class.
         /// </summary>
-        /// <param name="id">The Id of the document collabortion.</param>
+        /// <param name="id">The Id of the document collaboration.</param>
         public ExtendCollaborationViewModel(int id)
         {
             Id = id;
@@ -21,8 +21,8 @@ namespace Nato.Cms.App.Web.Models.Collaborations
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ExtendCollaborationViewModel"/> class.
-        /// Parameterless constructor required by MVC.
         /// </summary>
+        /// <remarks>Parameterless constructor required by MVC.</remarks>
         public ExtendCollaborationViewModel()
         {
         }
@@ -39,6 +39,6 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         [Required]
         [DisplayName("New Expiry Date")]
         [DataType(DataType.Date)]
-        public DateTime ExpiryDate { get; set; }
+        public DateTime NewExpiryDate { get; set; }
     }
 }
