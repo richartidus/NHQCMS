@@ -107,10 +107,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         IQueryable<DocumentCollaboration> GetActiveForUserAsOriginatorGroup(User user, Group group);
 
         /// <summary>
-        /// Extends a collaboration to the date inputted.
+        /// Extends a collaboration to a new target end date.
         /// </summary>
-        /// <param name="documentCollaboration">The collaboration.</param>
+        /// <param name="documentCollaboration">The collaboration to extend.</param>
+        /// <param name="newTargetEndDate">New target end date for the collaboration.</param>
         /// <param name="currentUser">The user to send out collaborator notifications with.</param>
-        void ExtendCollaboration(DocumentCollaboration documentCollaboration, User currentUser);
+        void ExtendCollaboration(DocumentCollaboration documentCollaboration, DateTime newTargetEndDate, User currentUser);
     }
 }

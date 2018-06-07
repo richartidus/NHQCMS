@@ -206,36 +206,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Extends a collaboration to the date inputted.
+        /// Extends a collaboration to a new target end date.
         /// </summary>
-        /// <param name="documentCollaboration">The collaboration.</param>
+        /// <param name="documentCollaboration">The collaboration to extend.</param>
+        /// <param name="newTargetEndDate">New target end date for the collaboration.</param>
         /// <param name="currentUser">The user to send out collaborator notifications with.</param>
-        public void ExtendCollaboration(DocumentCollaboration documentCollaboration, User currentUser)
+        public void ExtendCollaboration(DocumentCollaboration documentCollaboration, DateTime newTargetEndDate, User currentUser)
         {
             using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
+                    // Ensure details are valid to extend collaboration.
+                    ValidateExtendCollaboration(documentCollaboration, newTargetEndDate);
+
+                    // Set the new target end date.
+                    // Collaborations end at end of the day, so ensure the time of the end date is the end of the day.
+                    documentCollaboration.TargetEndDate = documentCollaboration.TargetEndDate.ToEndOfDay();
+
                     // Add history of collaboration being extended.
                     documentCollaboration.CollaborationMessages.Add(new CollaborationMessage
                     {
-                        Author = documentCollaboration.OriginatorUser,
-                        Message = $"Collaboration end date on document collaboration {documentCollaboration.Revision.DocumentNumber} has been extended. It is now due to expire on {documentCollaboration.TargetEndDate.ToLongDateString()}",
+                        Author = currentUser,
+                        Message =
+                            $"Collaboration end date on document collaboration {documentCollaboration.Revision.DocumentNumber} has been extended. " +
+                            $"It is now due to expire on {documentCollaboration.TargetEndDate.ToLongDateString()}",
                         TimeSubmitted = DateTime.UtcNow
                     });
 
+                    // Save the changes to the database and notify users of the change.
                     Save(documentCollaboration);
-                    transaction.Commit();
                     _collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
                         .SetReason(CollaborationChangeReason.CollaborationExtended)
                         .NotifyCollaborators(currentUser);
-                }
-                catch (SmtpException exception)
-                {
-                    HandleException(
-                        "An error occurred whilst sending mail. Collaboration has been successfully extended.",
-                        exception);
+
+                    // Everything has been successful, commit the changes to the database.
+                    transaction.Commit();
                 }
                 catch (Exception exception)
                 {
@@ -476,6 +483,30 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     transaction.Rollback();
                     HandleException($"An error occurred while extending collaboration {collaboration.Id}.", exception);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Ensures that details are valid when calling <see cref="ExtendCollaboration"/>.
+        /// </summary>
+        /// <param name="documentCollaboration">Collaboration being extended.</param>
+        /// <param name="newTargetEndDate">New target end date.</param>
+        private void ValidateExtendCollaboration(DocumentCollaboration documentCollaboration, DateTime newTargetEndDate)
+        {
+            // Ensure new end date is in the future.
+            if (newTargetEndDate <= DateTime.Now.Date)
+            {
+                throw new ModelInvalidException(
+                    nameof(DocumentCollaboration.TargetEndDate),
+                    "Date must be in the future.");
+            }
+
+            // Ensure we are extending a collaboration (that the new date is after the current date).
+            if (newTargetEndDate <= documentCollaboration.TargetEndDate)
+            {
+                throw new ModelInvalidException(
+                    nameof(DocumentCollaboration.TargetEndDate),
+                    $"New target end date must be after the current target end date ({documentCollaboration.TargetEndDate.Date:d}).");
             }
         }
 
