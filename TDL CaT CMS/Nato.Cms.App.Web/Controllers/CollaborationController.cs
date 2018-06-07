@@ -93,8 +93,8 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AcknowledgeExpirationModal(AcknowledgeCollaborationViewModel viewModel)
         {
             var documentCollaboration = _collaborationService.Get(viewModel.CollaborationId);
-            var returnViewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
-            var returnResult = PartialView("ExpirationResponse/_AcknowledgeExpirationModal", returnViewModel);
+            viewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
+            var returnResult = PartialView("ExpirationResponse/_AcknowledgeExpirationModal", viewModel);
             Response.StatusCode = 400;
 
             if (ModelState.IsValid)
