@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -52,10 +51,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization.Collaboration
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
             var logger = kernel.Get<ILogger>();
-
-            // Fetch the current user.
-            var currentUser = unitOfWork.GetRepository<User>()
-                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
             // Fetch the collaboration to resolve.
             var collaborationIdToResolve = FetchIdValue(filterContext, _idProperty);
