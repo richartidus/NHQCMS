@@ -244,10 +244,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     // Everything has been successful, commit the changes to the database.
                     transaction.Commit();
                 }
-                catch (Exception exception)
+                catch (Exception)
                 {
                     transaction.Rollback();
-                    HandleException($"An error occurred while extending collaboration {documentCollaboration.Id}.", exception);
+                    throw;
                 }
             }
         }
