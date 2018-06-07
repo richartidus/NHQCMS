@@ -65,62 +65,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return the modal for extending a <see cref="DocumentCollaboration"/>'s expiration date.
-        /// </summary>
-        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/> to extend.</param>
-        /// <returns>A modal for setting a <see cref="DocumentCollaboration"/>'s expiration date.</returns>
-        [HttpGet]
-        [RequireCollaborationOriginator("id")]
-        [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
-        public PartialViewResult ExtendCollaborationModal(int id)
-        {
-            var documentCollaboration = _collaborationService.Get(id);
-
-            var viewModel = new ExtendCollaborationViewModel(documentCollaboration);
-            return PartialView("ExpirationResponse/_ExtendCollaborationModal", viewModel);
-        }
-
-        /// <summary>
-        /// Extends a collaboration to the date set in the view model.
-        /// </summary>
-        /// <param name="viewModel">The view model containing details to update.</param>
-        /// <returns>An <see cref="ActionResult"/>.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [RequireCollaborationOriginator(nameof(ExtendCollaborationViewModel.Id))]
-        [RequireCollaborationWithStatus(nameof(ExtendCollaborationViewModel.Id), DocumentCollaborationStatus.AwaitingAcknowledgement)]
-        public PartialViewResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
-        {
-            // Assume model is invalid until proven valid.
-            var returnResult = PartialView("ExpirationResponse/_ExtendCollaborationModal", viewModel);
-            Response.StatusCode = 400;
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    // Extend the collaboration.
-                    var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
-                    _collaborationService.ExtendCollaboration(
-                        documentCollaboration,
-                        viewModel.NewTargetEndDate,
-                        GetCurrentUser());
-
-                    // Extend successful, set success error code and return null ActionResult (since client just refreshes the page).
-                    returnResult = default(PartialViewResult);
-                    Response.StatusCode = 200;
-                }
-                catch (ModelInvalidException ex)
-                {
-                    // Model is invalid, add errors to model state.
-                    ModelState.AddModelErrors(ex.ModelErrors);
-                }
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
         /// Returns view for adding new <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
         /// </summary>
         /// <param name="id">The id of the <see cref="DocumentCollaboration"/>.</param>
@@ -222,6 +166,62 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (ModelInvalidException ex)
                 {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Return the modal for extending a <see cref="DocumentCollaboration"/>'s expiration date.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/> to extend.</param>
+        /// <returns>A modal for setting a <see cref="DocumentCollaboration"/>'s expiration date.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public PartialViewResult ExtendCollaborationModal(int id)
+        {
+            var documentCollaboration = _collaborationService.Get(id);
+
+            var viewModel = new ExtendCollaborationViewModel(documentCollaboration);
+            return PartialView("ExpirationResponse/_ExtendCollaborationModal", viewModel);
+        }
+
+        /// <summary>
+        /// Extends a collaboration to the date set in the view model.
+        /// </summary>
+        /// <param name="viewModel">The view model containing details to update.</param>
+        /// <returns>An <see cref="ActionResult"/>.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireCollaborationOriginator(nameof(ExtendCollaborationViewModel.Id))]
+        [RequireCollaborationWithStatus(nameof(ExtendCollaborationViewModel.Id), DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public PartialViewResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
+        {
+            // Assume model is invalid until proven valid.
+            var returnResult = PartialView("ExpirationResponse/_ExtendCollaborationModal", viewModel);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    // Extend the collaboration.
+                    var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
+                    _collaborationService.ExtendCollaboration(
+                        documentCollaboration,
+                        viewModel.NewTargetEndDate,
+                        GetCurrentUser());
+
+                    // Extend successful, set success error code and return null ActionResult (since client just refreshes the page).
+                    returnResult = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException ex)
+                {
+                    // Model is invalid, add errors to model state.
                     ModelState.AddModelErrors(ex.ModelErrors);
                 }
             }
