@@ -143,12 +143,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     transaction.Commit();
                 }
-                catch (SmtpException exception)
-                {
-                    HandleException(
-                        "An error occurred whilst sending mail. Collaboration has been successfully ended.",
-                        exception);
-                }
                 catch (Exception exception)
                 {
                     transaction.Rollback();
