@@ -1,7 +1,11 @@
-﻿@model Nato.Cms.App.Web.Models.Collaborations.ExtendCollaborationViewModel
+﻿@using Nato.Cms.App.Web.Controllers
+@model Nato.Cms.App.Web.Models.Collaborations.ExtendCollaborationViewModel
 @{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
     const string formId = "extendCollaborationModalBodyForm";
 
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
     var ajaxOptions = new AjaxOptions
     {
         OnBegin = "onBeginFormAjax",
@@ -10,57 +14,46 @@
     };
 }
 
-@using (Ajax.BeginForm("ExtendCollaboration", "Collaboration", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm(nameof(CollaborationController.ExtendCollaboration), null, ajaxOptions, new { id = formId }))
 {
-<div class="modal-body modal-body-overflow">
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(m => m.Id)
-    @Html.ValidationSummary(true, "Unable to perform action.", new { @class = "alert alert-danger" }, "strong")
-    <div class="row-fluid">
+    <div class="modal-body modal-body-overflow">
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+
+        @Html.ValidationSummary(true, "Unable to perform action.", new { @class = "alert alert-danger" }, "strong")
+
         <div class="form-group">
-            @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+            @Html.LabelFor(model => model.ExpiryDate)
+            @Html.EditorFor(model => model.ExpiryDate, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.ExpiryDate)
         </div>
     </div>
-    <div class="row row-margin">
-        <div class="col-md-12">
-            Extend the collaboration's expiration date.
-        </div>
-    </div>
-    <div class="row-fluid"><hr /></div>
-    <div class="row row-margin">
-        <div class="form-group">
-            <div class="col-md-4">
-                @Html.LabelFor(m => m.ExpiryDate, new { @class = "control-label" })
-            </div>
-            <div class="col-md-8">
-                @Html.EditorFor(m => m.ExpiryDate, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(m => m.ExpiryDate)
-            </div>
-        </div>
-    </div>
-</div>
+
     <div class="modal-footer">
-        <button class="btn btn-primary" type="submit">Extend</button>
-        <button class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Extend</button>
     </div>
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+            $("#@formId").replaceWith(responseDetails.responseText);
+        }
+
+        function onSuccessFormAjax() {
+            /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+            location.reload();
+        }
+    </script>
 }
-
-@Scripts.Render("~/bundles/jqueryval")
-
-<script type="text/javascript">
-    function onBeginFormAjax() {
-        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
-        var submitButton = $('#@formId').find('button[type=submit]');
-        inputHelpers.setButtonProcessingState(submitButton, true);
-    }
-
-    function onFailureFormAjax(responseDetails) {
-        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
-        $('#@formId').replaceWith(responseDetails.responseText);
-    }
-
-    function onSuccessFormAjax() {
-        
-        location.reload();
-    }
-</script>
