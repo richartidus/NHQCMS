@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
             Id = documentCollaboration.Id;
 
             // Default new expiry date to the next day.
-            NewExpiryDate = documentCollaboration.TargetEndDate.AddDays(1);
+            NewTargetEndDate = documentCollaboration.TargetEndDate.AddDays(1);
         }
 
         /// <summary>
@@ -42,6 +42,6 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         [Required]
         [DisplayName("New Expiry Date")]
         [DataType(DataType.Date)]
-        public DateTime NewExpiryDate { get; set; }
+        public DateTime NewTargetEndDate { get; set; }
     }
 }

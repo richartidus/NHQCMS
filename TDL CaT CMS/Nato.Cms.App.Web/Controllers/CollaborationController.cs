@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
                     _collaborationService.ExtendCollaboration(
                         documentCollaboration,
-                        viewModel.NewExpiryDate,
+                        viewModel.NewTargetEndDate,
                         GetCurrentUser());
 
                     // Extend successful, set success error code and return null ActionResult (since client just refreshes the page).

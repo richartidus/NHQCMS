@@ -497,7 +497,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (newTargetEndDate <= DateTime.Now.Date)
             {
                 throw new ModelInvalidException(
-                    nameof(DocumentCollaboration.TargetEndDate),
+                    nameof(newTargetEndDate),
                     "Date must be in the future.");
             }
 
@@ -505,7 +505,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (newTargetEndDate <= documentCollaboration.TargetEndDate)
             {
                 throw new ModelInvalidException(
-                    nameof(DocumentCollaboration.TargetEndDate),
+                    nameof(newTargetEndDate),
                     $"New target end date must be after the current target end date ({documentCollaboration.TargetEndDate.Date:d}).");
             }
         }
