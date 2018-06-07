@@ -180,8 +180,6 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
         public PartialViewResult RespondToExpirationCollaborationModal(int id)
         {
-            var collaboration = _collaborationService.Get(id);
-
             return PartialView("ExpirationResponse/_RespondToPendingExpirationModalBody", id);
         }
 
