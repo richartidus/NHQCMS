@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireCollaborationOriginator("id")]
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
-        public ActionResult ExtendCollaborationModal(int id)
+        public PartialViewResult ExtendCollaborationModal(int id)
         {
             var documentCollaboration = _collaborationService.Get(id);
 
@@ -139,10 +139,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         [RequireCollaborationOriginator(nameof(ExtendCollaborationViewModel.Id))]
         [RequireCollaborationWithStatus(nameof(ExtendCollaborationViewModel.Id), DocumentCollaborationStatus.AwaitingAcknowledgement)]
-        public ActionResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
+        public PartialViewResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
         {
             // Assume model is invalid until proven valid.
-            var returnResult = View(viewModel);
+            var returnResult = PartialView("ExpirationResponse/_ExtendCollaborationModalBody", viewModel);
             Response.StatusCode = 400;
 
             if (ModelState.IsValid)
