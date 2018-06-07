@@ -69,11 +69,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     });
 
                     Save(collaboration);
-                    transaction.Commit();
                     _collaborationMailSender
                         .SetDocumentCollaboration(collaboration)
                         .SetReason(CollaborationChangeReason.CollaborationAcknowledgedToExpire)
                         .NotifyCollaborators(currentUser);
+
+                    transaction.Commit();
                 }
                 catch (Exception exception)
                 {
