@@ -220,6 +220,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     // Collaborations end at end of the day, so ensure the time of the end date is the end of the day.
                     documentCollaboration.TargetEndDate = newTargetEndDate.ToEndOfDay();
 
+                    // Mark the collaboration as no longer needing to be responded to.
+                    documentCollaboration.AwaitingOriginatorAcknowledgement = false;
+
                     // Add history of collaboration being extended.
                     documentCollaboration.CollaborationMessages.Add(new CollaborationMessage
                     {
