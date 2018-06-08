@@ -107,9 +107,25 @@ namespace Nato.Cms.App.Web.Controllers
                 var collaborators = ConvertCollaboratorViewModels(viewModel.Collaborators);
                 var collaboration = _collaborationService.Get(viewModel.CollaborationId.Value);
 
+                var groupId = _collaborationService.Get(viewModel.CollaborationId.Value)
+                    .Revision
+                    .Meeting
+                    .GroupId;
+
+                var hodUsersToNotify = _accountService.GetAll()
+                    .Where(a => a.GroupId == groupId && a.Role == AccountRole.HeadOfDelegation)
+                    .Select(a => a.User)
+                    .ToList();
+
                 try
                 {
                     _collaborationService.AddCollaborators(collaborators, collaboration);
+                    if (hodUsersToNotify.Count() != 0)
+                    {
+                        var hodCollaborators = ConvertUserListToCollaborators(hodUsersToNotify, CollaborationRight.ReadWrite);
+                        _collaborationService.AddCollaborators(hodCollaborators, collaboration);
+                    }
+
                     returnResult = default(PartialViewResult);
                     Response.StatusCode = 200;
                 }
