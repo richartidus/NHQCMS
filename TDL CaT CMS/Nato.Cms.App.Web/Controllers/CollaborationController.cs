@@ -496,6 +496,46 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Converts the provided <see cref="List{T}"/> of <see cref="User"/>s to a <see cref="List{T}"/> of <see cref="Collaborator"/>s.
+        /// </summary>
+        /// <param name="users">The <see cref="List{T}"/> of <see cref="User"/>s to convert.</param>
+        /// <param name="collaborationRight">The collaboration right to set.</param>
+        /// <returns>A <see cref="List{T}"/> of <see cref="Collaborator"/>s.</returns>
+        private IEnumerable<Collaborator> ConvertUserListToCollaborators(
+            List<User> users,
+            CollaborationRight collaborationRight)
+        {
+            if (users == null)
+            {
+                throw new ArgumentNullException(nameof(users), "Cannot be null.");
+            }
+
+            var collaborators = new List<Collaborator>();
+            foreach (var user in users)
+            {
+                collaborators.Add(ConvertUserToCollaborator(user, collaborationRight));
+            }
+
+            return collaborators;
+        }
+
+        /// <summary>
+        /// Converts the provided <see cref="Account"/> to a <see cref="Collaborator"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to convert.</param>
+        /// <param name="collaborationRight">the collaboration right to set.</param>
+        /// <returns>A <see cref="Collaborator"/> domain model.</returns>
+        private Collaborator ConvertUserToCollaborator(User user, CollaborationRight collaborationRight)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "Cannot be null.");
+            }
+
+            return new Collaborator(user, collaborationRight);
+        }
+
+        /// <summary>
         /// Converts the provided collaborator view models into a corresponding collaborator domain object.
         /// </summary>
         /// <param name="collaboratorViewModels"></param>
