@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -32,16 +33,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger _logger;
 
         /// <summary>
+        /// Service for interacting with <see cref="Account"/> entities.
+        /// </summary>
+        private IAccountService _accountService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaborationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
-        public DocumentCollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
+        public DocumentCollaborationService(
+            UnitOfWork unitOfWork,
+            ICollaborationMailSender mailSender,
+            ILogger logger)
             : base(unitOfWork)
         {
-            _collaborationMailSender = mailSender;
-            _logger = logger;
+            _collaborationMailSender = mailSender
+                ?? throw new ArgumentNullException(nameof(mailSender), "Cannot be null.");
+            _logger = logger
+                ?? throw new ArgumentNullException(nameof(logger), "Cannot be null.");
         }
 
         /// <summary>
@@ -131,6 +142,46 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .SetDocumentCollaboration(documentCollaboration)
                 .SetReason(reason)
                 .NotifyCollaborators(currentUser);
+        }
+
+        /// <summary>
+        /// Send a message to a collaborator that the originator wishes to end the collaboration.
+        /// </summary>
+        /// <param name="collaboration">The collaboration in context of the notification.</param>
+        /// <param name="currentUser">The originator of the collaboration.</param>
+        public void NotifyHeadOfDelegates(
+            DocumentCollaboration collaboration,
+            User currentUser)
+        {
+            var users = collaboration
+                .Collaborators
+                .Select(c => c.User)
+                .ToList();
+            var groupsToNotify = new List<int>();
+            foreach (var user in users)
+            {
+                foreach (var account in user.Accounts)
+                {
+                    if (!groupsToNotify.Contains(account.GroupId))
+                    {
+                        groupsToNotify.Add(account.GroupId);
+                    }
+                }
+            }
+
+            var hodUsersToNotify = new List<User>();
+
+            foreach (var group in groupsToNotify)
+            {
+                foreach (var account in UnitOfWork.GetRepository<Account>().UnderlyingDbSet()
+                    .Where(a => a.GroupId == group && a.Role == AccountRole.HeadOfDelegation))
+                {
+                    if (!hodUsersToNotify.Contains(account.User))
+                    {
+                        hodUsersToNotify.Add(account.User);
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -272,6 +323,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             return GetActiveForUserAsOriginator(user)
                 .Where(documentCollaboration => documentCollaboration.Revision.Document.Group.Id == group.Id);
+        }
+
+        /// <summary>
+        /// Sends out notifications to HoD's.
+        /// </summary>
+        /// <param name="users">The users to notify.</param>
+        /// <param name="collaboration">The collaboration to set.</param>
+        /// <param name="user">The current user.</param>
+        private void SendOutNotifications(List<User> users, DocumentCollaboration collaboration, User user)
+        {
+            _collaborationMailSender
+                .SetDocumentCollaboration(collaboration)
+                .SetReason(CollaborationChangeReason.NewCollaboration)
+                .NotifyCollaborators(user);
         }
 
         /// <summary>

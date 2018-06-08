@@ -46,6 +46,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <summary>
         /// Send a message to a collaborator that the originator wishes to end the collaboration.
         /// </summary>
+        /// <param name="collaboration">The collaboration in context of the notification.</param>
+        /// <param name="currentUser">The originator of the collaboration.</param>
+        void NotifyHeadOfDelegates(DocumentCollaboration collaboration, User currentUser);
+
+        /// <summary>
+        /// Send a message to a collaborator that the originator wishes to end the collaboration.
+        /// </summary>
         /// <param name="documentCollaboration">Collaboration that is to be ended.</param>
         /// <param name="reason">The reason that the caller wishes to end the collaboration.</param>
         /// <param name="currentUser">The current user performing the action.</param>
