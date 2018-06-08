@@ -157,6 +157,42 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Adds collaborator HoD's to the collaboration.
+        /// </summary>
+        /// <param name="collaborationId">The Id of the collaboration.</param>
+        /// <param name="collaborators">The collaborators to find and add the HoD's.</param>
+        public void AddCollaboratorHeadOfDelegates(int collaborationId, CollaboratorsListViewModel collaborators)
+        {
+            if (ModelState.IsValid)
+            {
+                var collaboration = _collaborationService.Get(collaborationId);
+
+                var groupId = _collaborationService.Get(collaborationId)
+                    .Revision
+                    .Meeting
+                    .GroupId;
+
+                var hodUsersToNotify = _accountService.GetAll()
+                    .Where(a => a.GroupId == groupId && a.Role == AccountRole.HeadOfDelegation)
+                    .Select(a => a.User)
+                    .ToList();
+
+                try
+                {
+                    if (hodUsersToNotify.Count() != 0)
+                    {
+                        var hodCollaborators = ConvertUserListToCollaborators(hodUsersToNotify, CollaborationRight.ReadWrite);
+                        _collaborationService.AddCollaborators(hodCollaborators, collaboration);
+                    }
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
+            }
+        }
+
+        /// <summary>
         /// Starts a collaboration phase using the data returned in the model.
         /// </summary>
         /// <param name="model">Model being returned to the controller</param>
