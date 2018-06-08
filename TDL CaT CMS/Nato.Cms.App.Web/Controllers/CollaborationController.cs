@@ -225,8 +225,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 User = currentUser,
                                 Message = model.Message
                             };
-
-                            _collaborationService.StartCollaboration(collaborationDetails, currentUser);
+                            AddCollaboratorHeadOfDelegates(
+                                _collaborationService.StartCollaboration(collaborationDetails, currentUser).Id, model.Collaborators);
                             returnAction = default(ActionResult);
                             Response.StatusCode = 200;
                         }
