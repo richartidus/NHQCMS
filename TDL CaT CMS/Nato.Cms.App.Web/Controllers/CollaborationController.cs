@@ -42,6 +42,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUserService _userService;
 
         /// <summary>
+        /// Service for interacting with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CollaborationController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
