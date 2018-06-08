@@ -54,17 +54,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="userService">Service to work with <see cref="User"/> entities.</param>
         /// <param name="collaborationService">Service to use for working with collaborations.</param>
+        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
         public CollaborationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
             IUserService userService,
-            IDocumentCollaborationService collaborationService)
+            IDocumentCollaborationService collaborationService,
+            IAccountService accountService)
             : base(logger, unitOfWork)
         {
-            _documentRevisionService = documentRevisionService;
-            _collaborationService = collaborationService;
-            _userService = userService;
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
+            _collaborationService = collaborationService
+                ?? throw new ArgumentNullException(nameof(collaborationService), "Cannot be null.");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null.");
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
         }
 
         /// <summary>
