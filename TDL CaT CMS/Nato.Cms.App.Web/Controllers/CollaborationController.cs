@@ -108,24 +108,12 @@ namespace Nato.Cms.App.Web.Controllers
                 var collaborators = ConvertCollaboratorViewModels(viewModel.Collaborators);
                 var collaboration = _collaborationService.Get(viewModel.CollaborationId.Value);
 
-                var groupId = _collaborationService.Get(viewModel.CollaborationId.Value)
-                    .Revision
-                    .Meeting
-                    .GroupId;
-
-                var hodUsersToNotify = _accountService.GetAll()
-                    .Where(a => a.GroupId == groupId && a.Role == AccountRole.HeadOfDelegation)
-                    .Select(a => a.User)
-                    .ToList();
-
                 try
                 {
                     _collaborationService.AddCollaborators(collaborators, collaboration);
-                    if (hodUsersToNotify.Count() != 0)
-                    {
-                        var hodCollaborators = ConvertUserListToCollaborators(hodUsersToNotify, CollaborationRight.ReadWrite);
-                        _collaborationService.AddCollaborators(hodCollaborators, collaboration);
-                    }
+                    _collaborationService.NotifyHeadOfDelegates(
+                        _collaborationService.Get(viewModel.CollaborationId.Value),
+                        GetCurrentUser());
 
                     returnResult = default(PartialViewResult);
                     Response.StatusCode = 200;
@@ -155,42 +143,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return PartialView("_StartCollaborationModal", viewModel);
-        }
-
-        /// <summary>
-        /// Adds collaborator HoD's to the collaboration.
-        /// </summary>
-        /// <param name="collaborationId">The Id of the collaboration.</param>
-        /// <param name="collaborators">The collaborators to find and add the HoD's.</param>
-        public void AddCollaboratorHeadOfDelegates(int collaborationId, CollaboratorsListViewModel collaborators)
-        {
-            if (ModelState.IsValid)
-            {
-                var collaboration = _collaborationService.Get(collaborationId);
-
-                var groupId = _collaborationService.Get(collaborationId)
-                    .Revision
-                    .Meeting
-                    .GroupId;
-
-                var hodUsersToNotify = _accountService.GetAll()
-                    .Where(a => a.GroupId == groupId && a.Role == AccountRole.HeadOfDelegation)
-                    .Select(a => a.User)
-                    .ToList();
-
-                try
-                {
-                    if (hodUsersToNotify.Count() != 0)
-                    {
-                        var hodCollaborators = ConvertUserListToCollaborators(hodUsersToNotify, CollaborationRight.ReadWrite);
-                        _collaborationService.AddCollaborators(hodCollaborators, collaboration);
-                    }
-                }
-                catch (ModelInvalidException ex)
-                {
-                    ModelState.AddModelErrors(ex.ModelErrors);
-                }
-            }
         }
 
         /// <summary>
@@ -226,8 +178,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 User = currentUser,
                                 Message = model.Message
                             };
-                            AddCollaboratorHeadOfDelegates(
-                                _collaborationService.StartCollaboration(collaborationDetails, currentUser).Id, model.Collaborators);
+                            _collaborationService.NotifyHeadOfDelegates(
+                                _collaborationService.StartCollaboration(collaborationDetails, currentUser), currentUser);
                             returnAction = default(ActionResult);
                             Response.StatusCode = 200;
                         }
@@ -494,46 +446,6 @@ namespace Nato.Cms.App.Web.Controllers
                 throw new MissingPermissionException(
                     "User does not have permission to start collaboration on the document.");
             }
-        }
-
-        /// <summary>
-        /// Converts the provided <see cref="List{T}"/> of <see cref="User"/>s to a <see cref="List{T}"/> of <see cref="Collaborator"/>s.
-        /// </summary>
-        /// <param name="users">The <see cref="List{T}"/> of <see cref="User"/>s to convert.</param>
-        /// <param name="collaborationRight">The collaboration right to set.</param>
-        /// <returns>A <see cref="List{T}"/> of <see cref="Collaborator"/>s.</returns>
-        private IEnumerable<Collaborator> ConvertUserListToCollaborators(
-            List<User> users,
-            CollaborationRight collaborationRight)
-        {
-            if (users == null)
-            {
-                throw new ArgumentNullException(nameof(users), "Cannot be null.");
-            }
-
-            var collaborators = new List<Collaborator>();
-            foreach (var user in users)
-            {
-                collaborators.Add(ConvertUserToCollaborator(user, collaborationRight));
-            }
-
-            return collaborators;
-        }
-
-        /// <summary>
-        /// Converts the provided <see cref="Account"/> to a <see cref="Collaborator"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to convert.</param>
-        /// <param name="collaborationRight">the collaboration right to set.</param>
-        /// <returns>A <see cref="Collaborator"/> domain model.</returns>
-        private Collaborator ConvertUserToCollaborator(User user, CollaborationRight collaborationRight)
-        {
-            if (user == null)
-            {
-                throw new ArgumentNullException(nameof(user), "Cannot be null.");
-            }
-
-            return new Collaborator(user, collaborationRight);
         }
 
         /// <summary>
