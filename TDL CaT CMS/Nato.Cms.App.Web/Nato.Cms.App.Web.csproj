@@ -291,7 +291,8 @@
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
-    <Compile Include="Filters\Authorization\RequireCollaborationOriginatorAttribute.cs" />
+    <Compile Include="Filters\Authorization\Collaboration\RequireCollaborationOriginatorAttribute.cs" />
+    <Compile Include="Filters\Authorization\Collaboration\RequireCollaborationWithStatusAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
@@ -308,7 +309,7 @@
     <Compile Include="Filters\UserResolver\BaseUserResolver.cs" />
     <Compile Include="Filters\UserResolver\UserResolverFactory.cs" />
     <Compile Include="Filters\GroupResolver\ChangeProposalResolver.cs" />
-    <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
+    <Compile Include="Filters\Authorization\Collaboration\RequireInCollaborationAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
@@ -338,7 +339,9 @@
     <Compile Include="Models\Classifications\NewClassificationDomainModelBuilder.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
+    <Compile Include="Models\Collaborations\AcknowledgeCollaborationViewModel.cs" />
     <Compile Include="Models\Collaborations\AddCollaboratorsViewModel.cs" />
+    <Compile Include="Models\Collaborations\ExtendCollaborationViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemDomainModelBuilder.cs" />
@@ -666,6 +669,9 @@
     <Content Include="Views\Notification\_DeleteNotificationsConfirmationModal.cshtml" />
     <Content Include="Views\Collaboration\_AddCollaboratorsModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_RespondToPendingExpirationModal.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_AcknowledgeExpirationModal.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_ExtendCollaborationModal.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NoCollaborationMessagesPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />

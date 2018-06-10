@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Models.Tests
@@ -155,7 +156,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             CollaborationService = new DocumentCollaborationService(
                 unitOfWorkMock.Object,
-                new CollaborationMailSender(MockNotificationService.Object),
+                new CollaborationMailSender(MockNotificationService.Object, new Mock<IUrlService>().Object),
                 mockLogger.Object);
         }
 

@@ -36,6 +36,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
         /// Request to extend a <see cref="DocumentCollaboration"/>.
         /// </summary>
         [Display(Name = "Collaboration Extended by System")]
-        CollaborationExtended = 5
+        CollaborationExtended = 5,
+
+        /// <summary>
+        /// Indicates that a <see cref="DocumentCollaboration"/> has expired.
+        /// </summary>
+        [Display(Name = "Collaboration Due To Expire")]
+        CollaborationDueToExpire = 6,
+
+        /// <summary>
+        /// Indicates that a <see cref="DocumentCollaboration"/> has been acknowledged for expiration.
+        /// </summary>
+        CollaborationAcknowledgedToExpire = 7,
+
+        /// <summary>
+        /// Indicates that a <see cref="DocumentCollaboration"/> has been permitted to expire.
+        /// </summary>
+        [Display(Name = "Collaboration Permitted to Expire")]
+        CollaborationExpired = 8,
     }
 }

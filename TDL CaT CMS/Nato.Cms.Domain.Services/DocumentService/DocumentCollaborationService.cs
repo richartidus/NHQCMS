@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
+using Nato.Cms.Common;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -45,6 +45,48 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Acknowledge a <see cref="DocumentCollaboration"/>, allowing it to expire.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that is due to expire.</param>
+        /// <param name="currentUser">The <see cref="User"/> that is performing the action.</param>
+        public void AcknowledgeCollaboration(DocumentCollaboration collaboration, User currentUser)
+        {
+            ValidateAcknowledgeCollaborationParameters(collaboration, currentUser);
+
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    collaboration.AllowToExpire = true;
+                    collaboration.AwaitingOriginatorAcknowledgement = false;
+
+                    // Add history of collaboration being set to expire.
+                    collaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = currentUser,
+                        Message = $"Collaboration permitted to expire. Collaboration will now expire on {collaboration.TargetEndDate.ToLongDateString()}.",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
+                    Save(collaboration);
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.CollaborationAcknowledgedToExpire)
+                        .NotifyCollaborators(currentUser);
+
+                    transaction.Commit();
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException(
+                        string.Format("An error occurred while acknowledging expiration of collaboration {0}.", collaboration.Id),
+                        exception);
+                }
+            }
+        }
+
+        /// <summary>
         /// Starts a phase of a collaboration on a document revision.
         /// </summary>
         /// <param name="collaborationDetails">The details of the collaboration.</param>
@@ -76,7 +118,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="documentCollaboration">List of collaborations to update in the database.</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
         /// <param name="currentUser">The current user performing the action.</param>
-        public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser)
+        public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser = null)
         {
             using (var transaction = Repository.BeginTransaction())
             {
@@ -94,17 +136,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     });
 
                     Save(documentCollaboration);
-                    transaction.Commit();
                     _collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
                         .SetReason(reason)
                         .NotifyCollaborators(currentUser);
-                }
-                catch (SmtpException exception)
-                {
-                    HandleException(
-                        "An error occurred whilst sending mail. Collaboration has been successfully ended.",
-                        exception);
+
+                    transaction.Commit();
                 }
                 catch (Exception exception)
                 {
@@ -139,10 +176,79 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         public void ExtendElapsedCollaborations()
         {
-            Repository
-                .Get(collaboration => collaboration.TargetEndDate < DateTime.UtcNow && collaboration.EndDate == null)
+            var unclosedCollaborations = GetAll()
+                .Where(collaboration => collaboration.EndDate == null)
+                .ToList();
+
+            var collaborationsToNotify = unclosedCollaborations.Where(collaboration => collaboration.IsDueToExpire && collaboration.AllowToExpire == false);
+            var collaborationsToClose = unclosedCollaborations.Where(collaboration => collaboration.IsExpired && collaboration.AllowToExpire == true);
+            var collaborationsToExtend = unclosedCollaborations.Where(collaboration => collaboration.IsExpired && collaboration.AllowToExpire == false);
+
+            // Notify Originator that collaborations are due to expire, and have not informed the originator already.
+            collaborationsToNotify
+                .Where(collaboration => collaboration.AwaitingOriginatorAcknowledgement == false)
+                .ToList()
+                .ForEach(collaboration => NotifyOriginatorOfAcknowledgementRequirement(collaboration));
+
+            // Extend Collaborations that have expired, but not permitted to expire.
+            collaborationsToExtend
                 .ToList()
                 .ForEach(collaboration => ExtendCollaboration(collaboration));
+
+            // End Collaborations that have expired, and been permitted to expire.
+            collaborationsToClose
+                .ToList()
+                .ForEach(collaboration => EndCollaboration(collaboration, CollaborationChangeReason.CollaborationExpired));
+        }
+
+        /// <summary>
+        /// Extends a collaboration to a new target end date.
+        /// </summary>
+        /// <param name="documentCollaboration">The collaboration to extend.</param>
+        /// <param name="newTargetEndDate">New target end date for the collaboration.</param>
+        /// <param name="currentUser">The user to send out collaborator notifications with.</param>
+        public void ExtendCollaboration(DocumentCollaboration documentCollaboration, DateTime newTargetEndDate, User currentUser)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    // Ensure details are valid to extend collaboration.
+                    ValidateExtendCollaboration(documentCollaboration, newTargetEndDate);
+
+                    // Set the new target end date.
+                    // Collaborations end at end of the day, so ensure the time of the end date is the end of the day.
+                    documentCollaboration.TargetEndDate = newTargetEndDate.ToEndOfDay();
+
+                    // Mark the collaboration as no longer needing to be responded to.
+                    documentCollaboration.AwaitingOriginatorAcknowledgement = false;
+
+                    // Add history of collaboration being extended.
+                    documentCollaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = currentUser,
+                        Message =
+                            $"Collaboration end date on document collaboration {documentCollaboration.Revision.DocumentNumber} has been extended. " +
+                            $"It is now due to expire on {documentCollaboration.TargetEndDate.ToLongDateString()}",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
+                    // Save the changes to the database and notify users of the change.
+                    Save(documentCollaboration);
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(documentCollaboration)
+                        .SetReason(CollaborationChangeReason.CollaborationExtended)
+                        .NotifyCollaborators(currentUser);
+
+                    // Everything has been successful, commit the changes to the database.
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
         }
 
         /// <summary>
@@ -275,6 +381,64 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Validate an entity.
+        /// </summary>
+        /// <param name="collaboration">Entity to validate.</param>
+        /// <param name="modelErrors">Model errors.</param>
+        protected override void Validate(DocumentCollaboration collaboration, Dictionary<string, string> modelErrors)
+        {
+            if (collaboration.TargetEndDate.Date < collaboration.StartDate.Date)
+            {
+                modelErrors.Add(nameof(collaboration.TargetEndDate), "Target End Date cannot be before the start date.");
+            }
+        }
+
+        /// <summary>
+        /// Notify the <see cref="DocumentCollaboration.OriginatorUser"/> of a <see cref="DocumentCollaboration"/>
+        /// requirement an acknowledgement of expiration.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/></param>
+        private void NotifyOriginatorOfAcknowledgementRequirement(DocumentCollaboration collaboration)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    // Do not allow the collaboration to expire..
+                    collaboration.AllowToExpire = false;
+                    collaboration.AwaitingOriginatorAcknowledgement = true;
+
+                    // Add history of collaboration requiring acknowledgement.
+                    collaboration.CollaborationMessages.Add(new CollaborationMessage
+                    {
+                        Author = collaboration.OriginatorUser,
+                        Message = $"Collaboration on document collaboration {collaboration.Revision.DocumentName} is due to expire. " +
+                            $"The originator must acknowledge or extend it. It is due to expire on {collaboration.TargetEndDate.ToLongDateString()}.",
+                        TimeSubmitted = DateTime.UtcNow
+                    });
+
+                    Save(collaboration);
+                    transaction.Commit();
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.CollaborationDueToExpire)
+                        .NotifyOriginator();
+                }
+                catch (SmtpException exception)
+                {
+                    HandleException(
+                        "An error occurred whilst sending mail. Collaboration has been successfully extended.",
+                        exception);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException($"An error occurred while extending collaboration {collaboration.Id}.", exception);
+                }
+            }
+        }
+
+        /// <summary>
         /// Extend the <see cref="DocumentCollaboration"/> by a day. Notify the <see cref="DocumentCollaboration.OriginatorUser"/>
         /// that it has been extended.
         /// </summary>
@@ -287,8 +451,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     // Extend the collaboration.
-                    collaboration.TargetEndDate = collaboration.TargetEndDate
-                        .AddDays(NumberOfCollaborationExtensionDays);
+                    collaboration.TargetEndDate = DateTime.UtcNow
+                        .AddDays(NumberOfCollaborationExtensionDays)
+                        .ToEndOfDay();
 
                     // Add history of collaboration being extended.
                     collaboration.CollaborationMessages.Add(new CollaborationMessage
@@ -317,6 +482,30 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     transaction.Rollback();
                     HandleException($"An error occurred while extending collaboration {collaboration.Id}.", exception);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Ensures that details are valid when calling <see cref="ExtendCollaboration"/>.
+        /// </summary>
+        /// <param name="documentCollaboration">Collaboration being extended.</param>
+        /// <param name="newTargetEndDate">New target end date.</param>
+        private void ValidateExtendCollaboration(DocumentCollaboration documentCollaboration, DateTime newTargetEndDate)
+        {
+            // Ensure new end date is in the future.
+            if (newTargetEndDate <= DateTime.Now.Date)
+            {
+                throw new ModelInvalidException(
+                    nameof(newTargetEndDate),
+                    "Date must be in the future.");
+            }
+
+            // Ensure we are extending a collaboration (that the new date is after the current date).
+            if (newTargetEndDate <= documentCollaboration.TargetEndDate)
+            {
+                throw new ModelInvalidException(
+                    nameof(newTargetEndDate),
+                    $"New target end date must be after the current target end date ({documentCollaboration.TargetEndDate.Date:d}).");
             }
         }
 
@@ -408,6 +597,33 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (uniqueNewCollaborators.Any() == false)
             {
                 modelErrors.Add(nameof(collaborators), "No new collaborators provided.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
+        /// Validate the parameters for a <see cref="AcknowledgeCollaboration(DocumentCollaboration, User)"/> operation.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to be validated.</param>
+        /// <param name="user">The current <see cref="User"/> to be validated.</param>
+        private void ValidateAcknowledgeCollaborationParameters(DocumentCollaboration collaboration, User user)
+        {
+            var modelErrors = new Dictionary<string, string>();
+            ValidateCollaboration(collaboration);
+            ValidateUser(user);
+
+            if (collaboration.AwaitingOriginatorAcknowledgement == false)
+            {
+                modelErrors.Add(nameof(collaboration.Status), "Collaboration is not awaiting originator acknowledgement.");
+            }
+
+            if (IsOriginator(collaboration, user) == false)
+            {
+                modelErrors.Add(nameof(user), "User is not an originator of the collaboration.");
             }
 
             if (modelErrors.Any())

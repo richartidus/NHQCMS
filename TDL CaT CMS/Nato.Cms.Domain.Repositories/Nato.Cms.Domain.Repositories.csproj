@@ -149,6 +149,10 @@
     <Compile Include="Migrations\201804190820223_AddAdditionalAccountRole.Designer.cs">
       <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201804301659169_AddCollaborationExpirationProperties.cs" />
+    <Compile Include="Migrations\201804301659169_AddCollaborationExpirationProperties.Designer.cs">
+      <DependentUpon>201804301659169_AddCollaborationExpirationProperties.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -328,6 +332,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201804190820223_AddAdditionalAccountRole.resx">
       <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201804301659169_AddCollaborationExpirationProperties.resx">
+      <DependentUpon>201804301659169_AddCollaborationExpirationProperties.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -4,11 +4,13 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.Authorization.Collaboration;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Editors.Collaborators;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -103,6 +105,123 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (ModelInvalidException ex)
                 {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Returns a modal for responding to a pending expiration of a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="DocumentCollaboration"/> to respond to.</param>
+        /// <returns>A modal body for responding to a <see cref="DocumentCollaboration"/>'s pending expiration.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public PartialViewResult RespondToPendingExpirationModal(int id)
+        {
+            return PartialView("ExpirationResponse/_RespondToPendingExpirationModal", id);
+        }
+
+        /// <summary>
+        /// Return the modal for acknowledging a <see cref="DocumentCollaboration"/>'s pending expiration.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/>.</param>
+        /// <returns>A modal body for acknowledging a <see cref="DocumentCollaboration"/>'s pending expiration.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public PartialViewResult AcknowledgeExpirationModal(int id)
+        {
+            var documentCollaboration = _collaborationService.Get(id);
+            var viewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
+            return PartialView("ExpirationResponse/_AcknowledgeExpirationModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes the request to acknowledge the expiration of a <see cref="DocumentCollaboration"/> request.
+        /// </summary>
+        /// <param name="viewModel">The view model containing the details of the request.</param>
+        /// <returns>The result of the requested operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireCollaborationOriginator(nameof(AcknowledgeCollaborationViewModel.CollaborationId))]
+        [RequireCollaborationWithStatus(nameof(AcknowledgeCollaborationViewModel.CollaborationId), DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public PartialViewResult AcknowledgeExpirationModal(AcknowledgeCollaborationViewModel viewModel)
+        {
+            var documentCollaboration = _collaborationService.Get(viewModel.CollaborationId);
+            viewModel = new AcknowledgeCollaborationViewModel(documentCollaboration);
+            var returnResult = PartialView("ExpirationResponse/_AcknowledgeExpirationModal", viewModel);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _collaborationService.AcknowledgeCollaboration(documentCollaboration, GetCurrentUser());
+                    returnResult = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Return the modal for extending a <see cref="DocumentCollaboration"/>'s expiration date.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DocumentCollaboration"/> to extend.</param>
+        /// <returns>A modal for setting a <see cref="DocumentCollaboration"/>'s expiration date.</returns>
+        [HttpGet]
+        [RequireCollaborationOriginator("id")]
+        [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public PartialViewResult ExtendCollaborationModal(int id)
+        {
+            var documentCollaboration = _collaborationService.Get(id);
+
+            var viewModel = new ExtendCollaborationViewModel(documentCollaboration);
+            return PartialView("ExpirationResponse/_ExtendCollaborationModal", viewModel);
+        }
+
+        /// <summary>
+        /// Extends a collaboration to the date set in the view model.
+        /// </summary>
+        /// <param name="viewModel">The view model containing details to update.</param>
+        /// <returns>An <see cref="ActionResult"/>.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireCollaborationOriginator(nameof(ExtendCollaborationViewModel.Id))]
+        [RequireCollaborationWithStatus(nameof(ExtendCollaborationViewModel.Id), DocumentCollaborationStatus.AwaitingAcknowledgement)]
+        public PartialViewResult ExtendCollaborationModal(ExtendCollaborationViewModel viewModel)
+        {
+            // Assume model is invalid until proven valid.
+            var returnResult = PartialView("ExpirationResponse/_ExtendCollaborationModal", viewModel);
+            Response.StatusCode = 400;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    // Extend the collaboration.
+                    var documentCollaboration = _collaborationService.Get(viewModel.Id.Value);
+                    _collaborationService.ExtendCollaboration(
+                        documentCollaboration,
+                        viewModel.NewTargetEndDate,
+                        GetCurrentUser());
+
+                    // Extend successful, set success error code and return null ActionResult (since client just refreshes the page).
+                    returnResult = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                catch (ModelInvalidException ex)
+                {
+                    // Model is invalid, add errors to model state.
                     ModelState.AddModelErrors(ex.ModelErrors);
                 }
             }

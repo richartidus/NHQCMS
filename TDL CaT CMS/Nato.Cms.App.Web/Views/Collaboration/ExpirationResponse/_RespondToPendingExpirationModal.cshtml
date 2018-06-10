@@ -1,0 +1,31 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model int
+<div class="modal-body">
+    <div class="row-fluid">
+        <div class="alert alert-info">
+            <span class="glyphicon glyphicon-info-sign"></span>
+                This collaboration is currently awaiting acknowledgement or extension by the originator. Respond to the expiration via the following actions:
+            <ul>
+                <li><strong>Acknowledge</strong><span> - Allow the collaboration to expire.</span></li>
+                <li><strong>Extend</strong><span> - Extend the end date of the collaboration.</span></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+        "Acknowledge",
+        "Acknowledge Expiration of Collaboration",
+        "AcknowledgeExpirationModal",
+        "Collaboration",
+        new { id = Model },
+        new { @class = "btn btn-warning" })
+
+    @Ajax.ModalLink(
+        "Extend",
+        "Extend Expiration of Collaboration",
+        "ExtendCollaborationModal",
+        "Collaboration",
+        new { id = Model },
+        new { @class = "btn btn-primary" })
+</div>

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Hangfire;
 using Nato.Cms.Domain.Models;
@@ -15,12 +16,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     public interface IDocumentCollaborationService : IBaseDbEntityService<DocumentCollaboration>
     {
         /// <summary>
+        /// Acknowledge a <see cref="DocumentCollaboration"/>, allowing it to expire.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that is due to expire.</param>
+        /// <param name="currentUser">The <see cref="User"/> that is performing the action.</param>
+        void AcknowledgeCollaboration(DocumentCollaboration collaboration, User currentUser);
+
+        /// <summary>
         /// Add a message to a collaboration.
         /// </summary>
         /// <param name="collaboration">The collaboration to add the message to.</param>
         /// <param name="message">Message to add to the collaboration.</param>
-        /// <param name="user">The user who created the message.</param>
-        void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, User user);
+        /// <param name="currentUser">The user who created the message.</param>
+        void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, User currentUser);
 
         /// <summary>
         /// Add a list of <see cref="Collaborator"/> entities to a <see cref="DocumentCollaboration"/>.
@@ -35,7 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="documentCollaboration">List of collaborations to update in the database.</param>
         /// <param name="reason">Reason that the collaboration has ended.</param>
         /// <param name="currentUser">The current user performing the action.</param>
-        void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser);
+        void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser = null);
 
         /// <summary>
         /// Stop collaboration for all documents that have exceeded the <see cref="DocumentCollaboration"/> TargetEndDate.
@@ -97,5 +105,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="group">The Group to get the collaborations for.</param>
         /// <returns>Collaborations for a user in a group as Originator.</returns>
         IQueryable<DocumentCollaboration> GetActiveForUserAsOriginatorGroup(User user, Group group);
+
+        /// <summary>
+        /// Extends a collaboration to a new target end date.
+        /// </summary>
+        /// <param name="documentCollaboration">The collaboration to extend.</param>
+        /// <param name="newTargetEndDate">New target end date for the collaboration.</param>
+        /// <param name="currentUser">The user to send out collaborator notifications with.</param>
+        void ExtendCollaboration(DocumentCollaboration documentCollaboration, DateTime newTargetEndDate, User currentUser);
     }
 }
