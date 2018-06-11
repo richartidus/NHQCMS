@@ -33,11 +33,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger _logger;
 
         /// <summary>
-        /// Service for interacting with <see cref="Account"/> entities.
-        /// </summary>
-        private IAccountService _accountService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaborationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -170,11 +165,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             var hodUsersToNotify = new List<User>();
+            var hodAccounts = UnitOfWork.GetRepository<Account>().UnderlyingDbSet()
+                    .Where(a => a.Role == AccountRole.HeadOfDelegation)
+                    .ToList();
 
             foreach (var group in groupsToNotify)
             {
-                foreach (var account in UnitOfWork.GetRepository<Account>().UnderlyingDbSet()
-                    .Where(a => a.GroupId == group && a.Role == AccountRole.HeadOfDelegation))
+                foreach (var account in hodAccounts.Where(a => a.GroupId == group))
                 {
                     if (!hodUsersToNotify.Contains(account.User))
                     {
@@ -337,7 +334,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             _collaborationMailSender
                 .SetDocumentCollaboration(collaboration)
-                .SetReason(CollaborationChangeReason.NewCollaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators)
                 .NotifyCollaborators(user);
         }
 
