@@ -44,11 +44,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUserService _userService;
 
         /// <summary>
-        /// Service for interacting with <see cref="Account"/> entities.
-        /// </summary>
-        private readonly IAccountService _accountService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="CollaborationController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -72,8 +67,6 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(collaborationService), "Cannot be null.");
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null.");
-            _accountService = accountService
-                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
         }
 
         /// <summary>
