@@ -2,9 +2,11 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Classifications;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -57,8 +59,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new ClassificationViewModel() { Name = "EAPC" },
-                new ClassificationViewModel() { Name = "PfP" }
+                new NewClassificationViewModel() { Name = "EAPC" },
+                new NewClassificationViewModel() { Name = "PfP" }
             };
 
             var mockContext = new Mock<GenericRepository<Classification>>();
@@ -67,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var passedObject = new Classification("TemporaryName");
 
             // When m_repository.Save is called using a Classification object, run the callback.
-            // Callback captures paramater passed to m_repository.Save and stores it in local variable.
+            // Callback captures parameter passed to m_repository.Save and stores it in local variable.
             mockContext.Setup(repository => repository.Save(It.IsAny<Classification>()))
                 .Callback<Classification>(passedToMethod => passedObject = passedToMethod);
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
@@ -92,15 +94,19 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new ClassificationViewModel() { Id = 1, Name = "EAPC" },
-                new ClassificationViewModel() { Id = 2, Name = "PfP" }
+                new UpdateClassificationViewModel { Id = 1, Name = "EAPC" },
+                new UpdateClassificationViewModel { Id = 2, Name = "PfP" }
             };
 
-            var mockContext = new Mock<GenericRepository<Classification>>();
+            var mockContext = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(new[]
+            {
+                ClassificationModels.GetValidClassification(1),
+                ClassificationModels.GetValidClassification(2)
+            });
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var passedObject = new Classification("TemporaryName");
 
             // Will hold the object passed to repository.Save()
+            var passedObject = new Classification("TemporaryName");
 
             // When m_repository.Save is called using a Classification object, run the callback.
             // Callback captures parameter passed to m_repository.Save and stores it in local variable.

@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void Status_GivenEndDateNull_ReturnsOpen()
         {
-            var documentCollaboration = new DocumentCollaboration(DateTime.UtcNow.AddHours(2), RevisionModels.GetValidRevision(), UserModels.GetValidUser());
+            var documentCollaboration = new DocumentCollaboration(DateTime.UtcNow.AddDays(2), RevisionModels.GetValidRevision(), UserModels.GetValidUser());
             documentCollaboration.EndDate = null;
 
             Assert.AreEqual(DocumentCollaborationStatus.Open, documentCollaboration.Status);
@@ -39,17 +39,33 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that the <see cref="DocumentCollaboration"/> status returns <see cref="DocumentCollaborationStatus.Expired"/>
-        /// when the <see cref="DocumentCollaboration.EndDate"/> has been exceeded.
+        /// Ensures that the <see cref="DocumentCollaboration"/> status returns <see cref="DocumentCollaborationStatus.AwaitingAcknowledgement"/>
+        /// when the <see cref="DocumentCollaboration.AwaitingOriginatorAcknowledgement"/> has been set to true.
         /// </summary>
         [TestMethod]
-        public void Status_GivenEndDateExceeded_ReturnsExpired()
+        public void Status_GivenAwaitingOriginatorAcknowledgement_ReturnsAwaitingAcknowledgement()
         {
             var endDate = DateTime.UtcNow.AddDays(-1);
 
             var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
+            documentCollaboration.AwaitingOriginatorAcknowledgement = true;
 
-            Assert.AreEqual(DocumentCollaborationStatus.Expired, documentCollaboration.Status);
+            Assert.AreEqual(DocumentCollaborationStatus.AwaitingAcknowledgement, documentCollaboration.Status);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="DocumentCollaboration"/> status returns <see cref="DocumentCollaborationStatus.DueToExpire"/>
+        /// when the <see cref="DocumentCollaboration.TargetEndDate"/> is to be exceeded by a period.
+        /// </summary>
+        [TestMethod]
+        public void Status_GivenExpiryPeriod_ReturnsDueToExpire()
+        {
+            var endDate = DateTime.UtcNow.AddHours(5);
+
+            var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
+            documentCollaboration.TargetEndDate = endDate;
+
+            Assert.AreEqual(DocumentCollaborationStatus.DueToExpire, documentCollaboration.Status);
         }
 
         /// <summary>
@@ -102,7 +118,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
         /// <summary>
         /// Ensures that if the <see cref="DocumentCollaboration.TargetEndDate"/> has been exceeded,
-        /// the <see cref="DocumentCollaboration.IsExpired"/> property is set to true.
+        /// the <see cref="DocumentCollaboration.AwaitingOriginatorAcknowledgement"/> property is set to true.
         /// </summary>
         [TestMethod]
         public void IsExpired_GivenDateExceededTarget_ReturnsTrue()
@@ -115,7 +131,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
         /// <summary>
         /// Ensures that if the <see cref="DocumentCollaboration.TargetEndDate"/> has not been exceeded,
-        /// the <see cref="DocumentCollaboration.IsExpired"/> property is set to false.
+        /// the <see cref="DocumentCollaboration.AwaitingOriginatorAcknowledgement"/> property is set to false.
         /// </summary>
         [TestMethod]
         public void IsExpired_GivenDateNotExceededTarget_ReturnsFalse()
@@ -123,7 +139,7 @@ namespace Nato.Cms.Domain.Models.Tests
             var endDate = DateTime.UtcNow.AddDays(1);
             var documentCollaboration = new DocumentCollaboration(endDate, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
-            Assert.IsFalse(documentCollaboration.IsExpired);
+            Assert.IsFalse(documentCollaboration.AwaitingOriginatorAcknowledgement);
         }
 
         /// <summary>

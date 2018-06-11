@@ -25,9 +25,13 @@ namespace Nato.Cms.Domain.Repositories.Tests
         {
             var repository = new Mock<TRepository>();
 
+            // Setup for retrieving all non-archived samples from the mock repository.
+            repository.Setup(repo => repo.UnderlyingDbSet(false)).Returns(samples.Where(entity => entity.Archived == false).AsQueryable);
+            repository.Setup(repo => repo.Get(false)).Returns(samples.Where(entity => entity.Archived == false));
+
             // Setup for retrieving all samples from the mock repository.
-            repository.Setup(repo => repo.UnderlyingDbSet(false)).Returns(samples.AsQueryable);
-            repository.Setup(repo => repo.Get(false)).Returns(samples);
+            repository.Setup(repo => repo.UnderlyingDbSet(true)).Returns(samples.AsQueryable);
+            repository.Setup(repo => repo.Get(true)).Returns(samples);
 
             // Setup no-op on LoadCollection.
             repository.Setup(repo => repo.LoadCollection(It.IsAny<TModel>(), It.IsAny<Expression<Func<TModel, ICollection<object>>>>()));

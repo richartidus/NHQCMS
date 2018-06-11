@@ -1,5 +1,4 @@
 ﻿@model Nato.Cms.Domain.Models.Collaborations.DocumentCollaboration
-
 <div class="modal-body">
     <div class="form-horizontal">
         <div class="form-group">
@@ -34,7 +33,9 @@
         <h3>Messages</h3>
         <div class="form-group">
             <div class="col-sm-12">
-                @{ Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.CollaborationMessages); }
+                @{ Html.RenderPartial(
+                       "~/Views/Collaboration/Messages/_CollaborationMessages.cshtml",
+                       Model.CollaborationMessages.OrderByDescending(message => message.TimeSubmitted)); }
             </div>
         </div>
     </div>
