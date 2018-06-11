@@ -224,7 +224,7 @@ namespace Nato.Cms.App.Web.Controllers
             var response = new SaveResultViewModel();
             var actionItemExemptingFrom = GetRepository<BaseActionItem>().Get(id);
 
-            actionItemExemptingFrom.SelfExemptActionee(GetCurrentUser().GetUserOwner());
+            actionItemExemptingFrom.SelfExemptActionee(GetCurrentUser().GetDocumentOwner(actionItemExemptingFrom.Meeting.Group));
             GetRepository<BaseActionItem>().Save(actionItemExemptingFrom);
 
             response.Success = true;
@@ -474,8 +474,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentsViewModel = new List<DocumentViewModel>();
             var user = GetCurrentUser();
+            var group = GetRepository<Group>().Get(filter.DocumentGroup);
             var documents = GetRepository<Document>().Get()
-                .Where(fr => fr.Originator.Id == user.GetUserOwner().Id && !(fr is ImsDocument));
+                .Where(fr => fr.Originator.Id == user.GetDocumentOwner(group).Id && !(fr is ImsDocument));
 
             foreach (var document in documents)
             {
@@ -541,7 +542,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingNumber = currentMeeting.Number;
                 var meetingGroup = currentMeeting.Group.Name;
                 actionItemListViewModel.DocumentTitle = $"{NumberOrdinal.Ordinal(meetingNumber)} {meetingGroup} Meeting Action Item Status List";
-                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().GetUserOwner().Abbreviation;
+                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().GetDocumentOwner(currentMeeting.Group).Abbreviation;
                 actionItemListViewModel.UserIsGroupManager = GetCurrentUser().GetRoleInGroup(currentMeeting.Group) == AccountRole.GroupManager;
             }
 
