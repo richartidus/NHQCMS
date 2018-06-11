@@ -57,8 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
             IUserService userService,
-            IDocumentCollaborationService collaborationService,
-            IAccountService accountService)
+            IDocumentCollaborationService collaborationService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService

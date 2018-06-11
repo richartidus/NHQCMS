@@ -234,8 +234,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockContext.Object,
                 MockObject.Get<IDocumentRevisionService>(),
                 mockUserService.Object,
-                MockObject.Get<IDocumentCollaborationService>(),
-                MockObject.Get<IAccountService>());
+                MockObject.Get<IDocumentCollaborationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);
 
