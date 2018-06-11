@@ -182,6 +182,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     }
                 }
             }
+
+            SendOutNotifications(hodUsersToNotify, collaboration, currentUser);
         }
 
         /// <summary>
