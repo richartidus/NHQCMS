@@ -51,6 +51,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             availableActionees.Add(Meeting.Group.SupportStaff);
             availableActionees.AddRange(Meeting.Releasability.AllNations.Where(nation => nation.Archived == false));
             availableActionees.AddRange(UnitOfWork.GetRepository<MultinationalOrganisation>().UnderlyingDbSet());
+            availableActionees.AddRange(UnitOfWork.GetRepository<AdditionalAccountRole>().UnderlyingDbSet());
 
             return availableActionees;
         }

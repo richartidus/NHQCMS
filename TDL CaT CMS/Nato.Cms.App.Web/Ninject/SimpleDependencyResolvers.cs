@@ -7,6 +7,8 @@ using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
+using Nato.Cms.Domain.Services.MeetingServices;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
@@ -40,6 +42,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
             Bind<IAdditionalAccountRoleService>().To<AdditionalAccountRoleService>();
             Bind<IMeetingAttendeeService>().To<MeetingAttendeeService>();
+            Bind<IMeetingService>().To<MeetingService>();
         }
     }
 }
