@@ -1,8 +1,10 @@
 ﻿using System.Linq;
+using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Classifications;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
@@ -41,12 +43,30 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing Index page.</returns>
         public ActionResult Index()
         {
-            var classifications = GetRepository<Classification>().Get()
-                .Select(
-                    classification => new ClassificationViewModel(classification))
-                .OrderBy(classification => classification.Name);
+            var classifications = _classificationService.GetAll()
+                .OrderBy(classification => classification.Position)
+                .ToList()
+                .Select(classification => new ClassificationViewModel(classification));
 
             return View("Index", classifications);
+        }
+
+        /// <summary>
+        /// Swaps the positions of two <see cref="Classification"/> entities.
+        /// </summary>
+        /// <param name="classificationAId">Id of the first <see cref="Classification"/> to swap.</param>
+        /// <param name="classificationBId">Id of the second <see cref="Classification"/> to swap.</param>
+        /// <returns>OK result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public HttpStatusCodeResult SwapPositions(int classificationAId, int classificationBId)
+        {
+            var classificationA = _classificationService.Get(classificationAId);
+            var classificationB = _classificationService.Get(classificationBId);
+
+            _classificationService.SwapPositions(classificationA, classificationB);
+
+            return new HttpStatusCodeResult(HttpStatusCode.OK);
         }
 
         /// <summary>
@@ -56,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New", new ClassificationViewModel());
+            return View("New", new NewClassificationViewModel());
         }
 
         /// <summary>
@@ -66,14 +86,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New(ClassificationViewModel viewModel)
+        public ActionResult New(NewClassificationViewModel viewModel)
         {
             ActionResult result = View(viewModel);
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _classificationService.Save(viewModel.ToDomainModel());
+                    var domainModel = new NewClassificationDomainModelBuilder(_classificationService)
+                        .SetViewModel(viewModel)
+                        .Build();
+
+                    _classificationService.Save(domainModel);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
@@ -165,7 +189,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var classification = _classificationService.Get(id);
 
-            return View(new ClassificationViewModel(classification));
+            return View(new UpdateClassificationViewModel(classification));
         }
 
         /// <summary>
@@ -175,15 +199,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(ClassificationViewModel viewModel)
+        public ActionResult Update(UpdateClassificationViewModel viewModel)
         {
-            ActionResult result = View(viewModel);
+            var result = View(viewModel) as ActionResult;
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _classificationService.Save(viewModel.ToDomainModel());
+                    var updatedModel = new UpdateClassificationDomainModelBuilder(_classificationService)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _classificationService.Save(updatedModel);
+
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)

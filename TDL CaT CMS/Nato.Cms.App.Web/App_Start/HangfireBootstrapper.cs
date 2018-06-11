@@ -113,7 +113,7 @@ namespace Nato.Cms.App.Web.App_Start
             hangfireKernel.Load(typeof(HangfireBootstrapper).Assembly);
             hangfireKernel.Bind<CmsDbContext>()
                 .ToSelf()
-                .InThreadScope()
+                .InBackgroundJobScope()
                 .WithConstructorArgument("CmsContext");
 
             // Assign the kernel to Hangfire.

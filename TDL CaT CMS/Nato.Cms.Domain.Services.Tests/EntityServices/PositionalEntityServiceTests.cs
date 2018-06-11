@@ -1,8 +1,10 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
@@ -43,6 +45,39 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             // Swap the positions of the entities.
             var service = new PositionalEntityService<AgendaAction>(mockUnitOfWork.Object);
+            service.SwapPositions(positionalEntityA, positionalEntityB);
+
+            // Ensure positions have swapped.
+            Assert.AreEqual(initialPositionA, positionalEntityB.Position);
+            Assert.AreEqual(initialPositionB, positionalEntityA.Position);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="PositionalEntityService{TPositionalEntity}.SwapPositions"/> correctly swaps the
+        /// <see cref="IPositionalEntity.Position"/> properties of two <see cref="IPositionalEntity"/> entities
+        /// when the <see cref="IPositionalEntity.PositionContext"/> values are null.
+        /// </summary>
+        [TestMethod]
+        public void SwapPositions_NullContexts_Swaps()
+        {
+            const int initialPositionA = 1;
+            const int initialPositionB = 2;
+
+            // Get models of entities that are positional with null contexts.
+            var positionalEntityA = ClassificationModels.GetValidClassification(1);
+            positionalEntityA.Position = initialPositionA;
+
+            var positionalEntityB = ClassificationModels.GetValidClassification(2);
+            positionalEntityB.Position = initialPositionB;
+
+            // Add the models to the repository of their type.
+            var classificationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
+                GenericRepository<Classification>, Classification>(new[] { positionalEntityA, positionalEntityB });
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
+
+            // Swap the positions of the entities.
+            var service = new PositionalEntityService<Classification>(mockUnitOfWork.Object);
             service.SwapPositions(positionalEntityA, positionalEntityB);
 
             // Ensure positions have swapped.
@@ -133,6 +168,40 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             var positionalEntityB = AgendaActionModels.GetValidAgendaAction(2);
             positionalEntityB.Position = 2;
             positionalEntityB.AgendaAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem(2);
+
+            var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
+                GenericRepository<AgendaAction>, AgendaAction>(new[] { positionalEntityA, positionalEntityB });
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(agendaActionRepository.Object);
+
+            var service = new PositionalEntityService<AgendaAction>(mockUnitOfWork.Object);
+
+            try
+            {
+                service.SwapPositions(positionalEntityA, positionalEntityB);
+                Assert.Fail($"{nameof(DifferentPositionContextException<AgendaAction>)} not thrown.");
+            }
+            catch (DifferentPositionContextException<AgendaAction> exception)
+            {
+                Assert.AreSame(positionalEntityA, exception.EntityA);
+                Assert.AreSame(positionalEntityB, exception.EntityB);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="PositionalEntityService{TPositionalEntity}.SwapPositions"/> throws if one
+        /// of the provided entities has a <see cref="IPositionalEntity.PositionContext"/> but the other is null.
+        /// </summary>
+        [TestMethod]
+        public void SwapPositions_MixedDefinedAndNullContexts_Throws()
+        {
+            var positionalEntityA = AgendaActionModels.GetValidAgendaAction(1);
+            positionalEntityA.Position = 1;
+            positionalEntityA.AgendaAgendaItem = AgendaAgendaItemModels.GetValidAgendaAgendaItem(1);
+
+            var positionalEntityB = AgendaActionModels.GetValidAgendaAction(2);
+            positionalEntityB.Position = 2;
+            positionalEntityB.AgendaAgendaItem = null;
 
             var agendaActionRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
                 GenericRepository<AgendaAction>, AgendaAction>(new[] { positionalEntityA, positionalEntityB });
