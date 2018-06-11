@@ -51,7 +51,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="userService">Service to work with <see cref="User"/> entities.</param>
         /// <param name="collaborationService">Service to use for working with collaborations.</param>
-        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
         public CollaborationController(
             ILogger logger,
             UnitOfWork unitOfWork,
