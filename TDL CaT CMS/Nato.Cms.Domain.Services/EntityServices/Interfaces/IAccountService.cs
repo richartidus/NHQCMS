@@ -33,7 +33,5 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// Boolean value as to whether the provdied <see cref="Account"/> is the last active Head of Delegation.
         /// </returns>
         bool IsLastHodOfParticipatingEntity(Account account);
-
-
     }
 }
