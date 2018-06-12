@@ -425,7 +425,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Send a message to a collaborator that the originator wishes to end the collaboration.
+        /// Send a message to a collaborator that the originator has added a collaborator.
         /// </summary>
         /// <param name="collaboration">The collaboration in context of the notification.</param>
         private void NotifyHeadOfDelegatesNewCollaboration(DocumentCollaboration collaboration)
@@ -451,15 +451,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     .ToList());
             }
 
-            hodUsersToNotify.Distinct();
+            var headOfdelegates = hodUsersToNotify.Distinct().ToList();
             _collaborationMailSender
                 .SetDocumentCollaboration(collaboration)
                 .SetReason(CollaborationChangeReason.NewCollaborators)
-                .NotifyHeadOfDelegates(hodUsersToNotify);
+                .NotifyHeadOfDelegates(headOfdelegates);
         }
 
         /// <summary>
-        /// Send a message to a collaborator that the originator wishes to end the collaboration.
+        /// Send a message to a collaborator that the originator has added a collaborator.
         /// </summary>
         /// <param name="collaboration">The collaboration in context of the notification.</param>
         /// <param name="users">The new collaborators.</param>
@@ -486,11 +486,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     .ToList());
             }
 
-            hodUsersToNotify.Distinct();
+            var headOfdelegates = hodUsersToNotify.Distinct().ToList();
             _collaborationMailSender
                 .SetDocumentCollaboration(collaboration)
                 .SetReason(CollaborationChangeReason.NewCollaborators)
-                .NotifyHeadOfDelegates(hodUsersToNotify);
+                .NotifyHeadOfDelegates(headOfdelegates);
         }
 
         /// <summary>
