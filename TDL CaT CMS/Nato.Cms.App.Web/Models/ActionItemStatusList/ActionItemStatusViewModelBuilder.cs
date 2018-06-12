@@ -182,6 +182,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         private void PopulateCanRespond()
         {
             var canRespond = true;
+            var group = _actionItem.Meeting.Group;
 
             // Ensure the item is accepting responses.
             if (_actionItem.AcceptingResponses == false)
@@ -198,14 +199,14 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             }
 
             // Ensure the user's participating entity has not self-exempted.
-            if (_actionItem.SelfExemptedActionees.Contains(_currentUser.GetUserOwner()))
+            if (_actionItem.SelfExemptedActionees.Contains(_currentUser.GetDocumentOwner(group)))
             {
                 canRespond = false;
             }
 
             // Ensure the user's participating entity is an included actionee.
             if (_actionItem.IncludeAllActionees == false
-                && _actionItem.ExplicitlyIncludedActionees.Contains(_currentUser.GetUserOwner()) == false)
+                && _actionItem.ExplicitlyIncludedActionees.Contains(_currentUser.GetDocumentOwner(group)) == false)
             {
                 canRespond = false;
             }

@@ -14,7 +14,7 @@
 
 @using (Ajax.BeginForm("NewCalendarEventModal", null, ajaxOptions, new { id = formId }))
 {
-    <div class="modal-body">
+    <div class="modal-body modal-body-overflow">
         @Html.AntiForgeryToken()
         @Html.ValidationSummary(true, "Unable to create calendar event.", new { @class = "alert alert-danger" }, "strong")
 
