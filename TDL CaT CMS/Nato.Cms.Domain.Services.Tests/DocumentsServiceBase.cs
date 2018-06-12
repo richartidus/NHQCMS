@@ -1,15 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.UrlService;
@@ -157,7 +160,8 @@ namespace Nato.Cms.Domain.Models.Tests
             CollaborationService = new DocumentCollaborationService(
                 unitOfWorkMock.Object,
                 new CollaborationMailSender(MockNotificationService.Object, new Mock<IUrlService>().Object),
-                mockLogger.Object);
+                mockLogger.Object,
+                new Mock<IAccountService>().Object);
         }
 
         /// <summary>
@@ -176,9 +180,37 @@ namespace Nato.Cms.Domain.Models.Tests
                     FirstName = firstName,
                     LastName = surname,
                     NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
-                    Nationality = new Nation("United Kingdom")
+                    Nationality = new Nation("United Kingdom"),
+                    Accounts = CreateAccounts()
                 },
                 right);
+        }
+
+        /// <summary>
+        /// Factory method to create a list of <see cref="Account"/>s for use in tests.
+        /// </summary>
+        /// <returns>A list of <see cref="Account"/>s.</returns>
+        protected ICollection<Account> CreateAccounts()
+        {
+            var accounts = new List<Account>();
+            var accountBuffer = new Account();
+            for (int i = 0; i < 15; i++)
+            {
+                accountBuffer = new Account(i)
+                {
+                    User = new User(i)
+                    {
+                        FirstName = "defaultFirstName",
+                        LastName = "defaultLastName",
+                        Email = "default@email.com"
+                    },
+                    Group = new Group("defaultGroup", i),
+                    Role = AccountRole.HeadOfDelegation
+                };
+                accounts.Add(accountBuffer);
+            }
+
+            return accounts;
         }
 
         /// <summary>
