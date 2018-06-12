@@ -434,9 +434,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .Collaborators
                 .Select(c => c.User)
                 .SelectMany(u => u.Accounts)
-                .Select(g => g.GroupId)
-                .Distinct()
-                .ToList();
+                .Select(g => g.GroupId);
+
+            groupsToNotify = groupsToNotify.Distinct().ToList();
 
             var hodUsersToNotify = new List<User>();
             var hodAccounts = _accountService.GetAll()
@@ -469,9 +469,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var groupsToNotify = users
                 .SelectMany(u => u.Accounts)
-                .Select(g => g.GroupId)
-                .Distinct()
-                .ToList();
+                .Select(g => g.GroupId);
+
+            groupsToNotify = groupsToNotify.Distinct().ToList();
 
             var hodUsersToNotify = new List<User>();
             var hodAccounts = _accountService.GetAll()
