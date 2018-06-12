@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Extensions;
@@ -13,6 +14,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -45,6 +47,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         private Mock<ILogger> _logger;
 
         /// <summary>
+        /// Mock <see cref="IAccountService"/> service for interacting with <see cref="Account"/> entities.
+        /// </summary>
+        private Mock<IAccountService> _accountService;
+
+        /// <summary>
         /// Method run on each test initialisation. Create a new <see cref="UnitOfWork"/> object.
         /// </summary>
         [TestInitialize]
@@ -57,7 +64,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             _mailSender = new Mock<ICollaborationMailSender>(MockBehavior.Loose);
             _mailSender.SetupAllProperties();
             _mailSender.DefaultValue = DefaultValue.Mock;
-
+            _accountService = new Mock<IAccountService>();
+            _accountService.Setup(a => a.GetAll(false)).Returns(GenerateAccountsList());
             _logger = new Mock<ILogger>();
         }
 
@@ -67,7 +75,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddMessageToCollaboration_GivenNullCollaboration_ThrowsArgumentNullException()
         {
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             try
             {
                 collaborationService.AddMessageToCollaboration(null, "This is a message", It.IsAny<User>());
@@ -85,7 +97,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddMessageToCollaboration_GivenNullUser_ThrowsArgumentNullException()
         {
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
             try
             {
@@ -107,7 +123,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var documentCollaborationRepo = new Mock<GenericRepository<DocumentCollaboration>>();
             _unitOfWork.RegisterMockRepository(documentCollaborationRepo.Object);
 
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
             collaborationService.AddMessageToCollaboration(collaboration, string.Empty, UserModels.GetValidUser());
@@ -128,7 +148,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             collaborationMessageRepo.Setup(repo => repo.Save(It.IsAny<CollaborationMessage>()))
                 .Callback<CollaborationMessage>((message) => itemToBeSaved = message);
             _unitOfWork.RegisterMockRepository(collaborationMessageRepo.Object);
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision(), UserModels.GetValidUser());
 
             collaborationService.AddMessageToCollaboration(collaboration, collaborationMessageContent, messageUser);
@@ -153,7 +177,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var userB = UserModels.GetValidUser(userBId);
             var collaboration = new Mock<DocumentCollaboration>();
             collaboration.Setup(c => c.OriginatorUser).Returns(userB);
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
 
             // Conduct the 'IsOriginator' check.
             bool isOriginator = collaborationService.IsOriginator(collaboration.Object, userA);
@@ -173,7 +201,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var user = UserModels.GetValidUser(1);
             var collaboration = new Mock<DocumentCollaboration>();
             collaboration.Setup(c => c.OriginatorUser).Returns(user);
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
 
             // Conduct the 'IsOriginator' check.
             bool isOriginator = collaborationService.IsOriginator(collaboration.Object, user);
@@ -190,7 +222,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void IsOriginator_GivenNullCollaboration_ThrowsArgumentNullException()
         {
             var user = UserModels.GetValidUser(1);
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
 
             try
             {
@@ -210,7 +246,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void AddCollaborators_GivenNullCollaborator_ThrowsArgumentNullException()
         {
             var user = UserModels.GetValidUser(1);
-            IDocumentCollaborationService collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            IDocumentCollaborationService collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var mockCollaboration = new Mock<DocumentCollaboration>();
 
             try
@@ -231,7 +271,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void AddCollaborators_GivenNullCollaboration_ThrowsArgumentNullException()
         {
             var user = UserModels.GetValidUser(1);
-            IDocumentCollaborationService collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            IDocumentCollaborationService collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
 
             try
             {
@@ -251,7 +295,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void IsOriginator_GivenUser_ThrowsArgumentNullException()
         {
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var documentCollaboration = new Mock<DocumentCollaboration>();
 
             try
@@ -273,7 +321,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void AddCallaborators_CollaborationNotOpen_ThrowsModelInvalidException()
         {
             var collaborationEndDate = DateTime.UtcNow.AddDays(-1);
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var documentCollaboration = DocumentCollaborationModels.GetCollaboration(collaborationEndDate);
             documentCollaboration.EndDate = DateTime.UtcNow;
 
@@ -302,7 +354,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddCollaborators_NoNewCollaborators_ThrowsModelInvalidException()
         {
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
 
             var collaborators = new List<Collaborator>()
@@ -333,7 +389,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddCollaborators_GivenValidParameters_SavesCollaborationWithNewCollaborators()
         {
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
 
             var collaborators = new List<Collaborator>()
@@ -355,7 +415,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddCollaborators_GivenValidParameters_SendsNotification()
         {
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var documentCollaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow);
 
             var collaborators = new List<Collaborator>()
@@ -394,7 +458,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AcknowledgeCollaboration_GivenNullCollaboration_ThrowsArgumentNullException()
         {
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
 
             try
             {
@@ -415,7 +483,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AcknowledgeCollaboration_GivenNullUser_ThrowsArgumentNullException()
         {
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var collaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow.AddHours(5));
 
             try
@@ -438,7 +510,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void AcknowledgeCollaboration_GivenUserNotOriginator_SetsModelError()
         {
             var user = UserModels.GetValidUser(2);
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var collaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow.AddHours(5));
 
             try
@@ -461,7 +537,11 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void AcknowledgeCollaboration_GivenCollaborationNotAwaitingOriginatorAcknowledgement_SetsModelError()
         {
             var user = UserModels.GetValidUser();
-            var collaborationService = new DocumentCollaborationService(_unitOfWork.Object, _mailSender.Object, _logger.Object);
+            var collaborationService = new DocumentCollaborationService(
+                _unitOfWork.Object,
+                _mailSender.Object,
+                _logger.Object,
+                _accountService.Object);
             var collaboration = DocumentCollaborationModels.GetCollaboration(DateTime.UtcNow.AddHours(5));
 
             try
@@ -473,6 +553,33 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             {
                 Assert.IsTrue(ex.ModelErrors.ContainsKey("Status"));
             }
+        }
+
+        /// <summary>
+        /// Generates a list of <see cref="Account"/> for testing purposes.
+        /// </summary>
+        /// <returns>A list of <see cref="Account"/>s.</returns>
+        private IQueryable<Account> GenerateAccountsList()
+        {
+            var accounts = new List<Account>();
+            var accountBuffer = new Account();
+            for (int i = 0; i < 15; i++)
+            {
+                accountBuffer = new Account(i)
+                    {
+                        User = new User(i)
+                        {
+                            FirstName = "defaultFirstName",
+                            LastName = "defaultLastName",
+                            Email = "default@email.com"
+                        },
+                        Group = new Group("defaultGroup", i),
+                        Role = AccountRole.HeadOfDelegation
+                    };
+                accounts.Add(accountBuffer);
+            }
+
+            return accounts.AsQueryable();
         }
     }
 }
