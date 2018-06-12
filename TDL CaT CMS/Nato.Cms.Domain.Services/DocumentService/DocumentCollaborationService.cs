@@ -193,21 +193,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
             DocumentCollaboration collaboration,
             User currentUser)
         {
-            var users = collaboration
+            var groupsToNotify = collaboration
                 .Collaborators
                 .Select(c => c.User)
+                .SelectMany(u => u.Accounts)
+                .Select(g => g.GroupId)
+                .Distinct()
                 .ToList();
-            var groupsToNotify = new List<int>();
-            foreach (var user in users)
-            {
-                foreach (var account in user.Accounts)
-                {
-                    if (!groupsToNotify.Contains(account.GroupId))
-                    {
-                        groupsToNotify.Add(account.GroupId);
-                    }
-                }
-            }
 
             var hodUsersToNotify = new List<User>();
             var hodAccounts = UnitOfWork.GetRepository<Account>().UnderlyingDbSet()
@@ -216,15 +208,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             foreach (var group in groupsToNotify)
             {
-                foreach (var account in hodAccounts.Where(a => a.GroupId == group))
-                {
-                    if (!hodUsersToNotify.Contains(account.User))
-                    {
-                        hodUsersToNotify.Add(account.User);
-                    }
-                }
+                hodUsersToNotify.AddRange(hodAccounts
+                    .Where(g => g.GroupId == group)
+                    .Select(g => g.User)
+                    .ToList());
             }
 
+            hodUsersToNotify.Distinct();
             SendOutNotifications(hodUsersToNotify, collaboration, currentUser);
         }
 
