@@ -152,6 +152,33 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Sends out notifications to the heads of delegation.
+        /// </summary>
+        /// <param name="users">The heads of delegation to notify.</param>
+        public void NotifyHeadOfDelegates(List<User> users)
+        {
+            // Validate builder.
+            ValidateBuilder();
+
+            // Send notification to each collaborator.
+            foreach (var user in users)
+            {
+                var notificationMessage = DetermineSetNotificationMessage(user);
+                _notificationService.SendNotification(
+                    user,
+                    _documentCollaboration.Revision.Document.Group,
+                    Notification.Categories.Action,
+                    notificationMessage,
+                    "Documents",
+                    "Document",
+                    _documentCollaboration.Revision.Document.Id);
+            }
+
+            // Reset the builder.
+            ResetBuilder();
+        }
+
+        /// <summary>
         /// Send the appropriate notification to the collaboration originator.
         /// </summary>
         public void NotifyOriginator()

@@ -103,9 +103,6 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     _collaborationService.AddCollaborators(collaborators, collaboration);
-                    _collaborationService.NotifyHeadOfDelegates(
-                        _collaborationService.Get(viewModel.CollaborationId.Value),
-                        GetCurrentUser());
 
                     returnResult = default(PartialViewResult);
                     Response.StatusCode = 200;
@@ -287,8 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 User = currentUser,
                                 Message = model.Message
                             };
-                            _collaborationService.NotifyHeadOfDelegates(
-                                _collaborationService.StartCollaboration(collaborationDetails, currentUser), currentUser);
+                            _collaborationService.StartCollaboration(collaborationDetails, currentUser);
                             returnAction = default(ActionResult);
                             Response.StatusCode = 200;
                         }

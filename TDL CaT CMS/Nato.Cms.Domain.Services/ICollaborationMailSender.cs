@@ -55,5 +55,11 @@ namespace Nato.Cms.Domain.Services
         /// <param name="message">Message that has been added to the collaboration.</param>
         /// <param name="currentUser">The current user.</param>
         void NotifyNewMessage(CollaborationMessage message, User currentUser);
+
+        /// <summary>
+        /// Notifies all the head of delegations passed in.
+        /// </summary>
+        /// <param name="users">The head of delegations to notify.</param>
+        void NotifyHeadOfDelegates(List<User> users);
     }
 }

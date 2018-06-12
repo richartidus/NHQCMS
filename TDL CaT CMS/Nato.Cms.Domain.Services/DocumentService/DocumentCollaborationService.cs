@@ -13,7 +13,6 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
 using Nato.Cms.Domain.Services.EntityServices;
-using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -115,7 +114,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Send message to collaborators.
             AddMessageToCollaboration(collaboration, collaborationDetails.Message, collaborationDetails.User);
-
+            NotifyHeadOfDelegatesNewCollaboration(collaboration);
             return collaboration;
         }
 
@@ -182,40 +181,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .SetDocumentCollaboration(documentCollaboration)
                 .SetReason(reason)
                 .NotifyCollaborators(currentUser);
-        }
-
-        /// <summary>
-        /// Send a message to a collaborator that the originator wishes to end the collaboration.
-        /// </summary>
-        /// <param name="collaboration">The collaboration in context of the notification.</param>
-        /// <param name="currentUser">The originator of the collaboration.</param>
-        public void NotifyHeadOfDelegates(
-            DocumentCollaboration collaboration,
-            User currentUser)
-        {
-            var groupsToNotify = collaboration
-                .Collaborators
-                .Select(c => c.User)
-                .SelectMany(u => u.Accounts)
-                .Select(g => g.GroupId)
-                .Distinct()
-                .ToList();
-
-            var hodUsersToNotify = new List<User>();
-            var hodAccounts = UnitOfWork.GetRepository<Account>().UnderlyingDbSet()
-                    .Where(a => a.Role == AccountRole.HeadOfDelegation)
-                    .ToList();
-
-            foreach (var group in groupsToNotify)
-            {
-                hodUsersToNotify.AddRange(hodAccounts
-                    .Where(g => g.GroupId == group)
-                    .Select(g => g.User)
-                    .ToList());
-            }
-
-            hodUsersToNotify.Distinct();
-            SendOutNotifications(hodUsersToNotify, collaboration, currentUser);
         }
 
         /// <summary>
@@ -328,7 +293,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="collaborators">The <see cref="Collaborator"/> entities to add to the <see cref="DocumentCollaboration"/>.</param>
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to add to the <see cref="Collaborator"/>.</param>
-        public void AddCollaborators(IEnumerable<Collaborator> collaborators, DocumentCollaboration collaboration)
+        public void AddCollaborators(
+            IEnumerable<Collaborator> collaborators,
+            DocumentCollaboration collaboration)
         {
             // Validate that the parameters are in a valid state.
             ValidateAddCollaboratorsParameters(collaborators, collaboration);
@@ -360,6 +327,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     HandleException("An error occurred while starting the collaboration.", exception);
                 }
             }
+
+            var collaboratorUsers = collaborators
+                .Select(c => c.User)
+                .ToList();
+
+            NotifyHeadOfDelegatesNewCollaborators(collaboration, collaboratorUsers);
         }
 
         /// <summary>
@@ -429,20 +402,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Sends out notifications to HoD's.
-        /// </summary>
-        /// <param name="users">The users to notify.</param>
-        /// <param name="collaboration">The collaboration to set.</param>
-        /// <param name="user">The current user.</param>
-        private void SendOutNotifications(List<User> users, DocumentCollaboration collaboration, User user)
-        {
-            _collaborationMailSender
-                .SetDocumentCollaboration(collaboration)
-                .SetReason(CollaborationChangeReason.NewCollaborators)
-                .NotifyCollaborators(user);
-        }
-
-        /// <summary>
         /// Validate an entity.
         /// </summary>
         /// <param name="collaboration">Entity to validate.</param>
@@ -453,6 +412,75 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 modelErrors.Add(nameof(collaboration.TargetEndDate), "Target End Date cannot be before the start date.");
             }
+        }
+
+        /// <summary>
+        /// Send a message to a collaborator that the originator wishes to end the collaboration.
+        /// </summary>
+        /// <param name="collaboration">The collaboration in context of the notification.</param>
+        private void NotifyHeadOfDelegatesNewCollaboration(DocumentCollaboration collaboration)
+        {
+            var groupsToNotify = collaboration
+                .Collaborators
+                .Select(c => c.User)
+                .SelectMany(u => u.Accounts)
+                .Select(g => g.GroupId)
+                .Distinct()
+                .ToList();
+
+            var hodUsersToNotify = new List<User>();
+            var hodAccounts = UnitOfWork.GetRepository<Account>().UnderlyingDbSet()
+                    .Where(a => a.Role == AccountRole.HeadOfDelegation)
+                    .ToList();
+
+            foreach (var group in groupsToNotify)
+            {
+                hodUsersToNotify.AddRange(hodAccounts
+                    .Where(g => g.GroupId == group)
+                    .Select(g => g.User)
+                    .ToList());
+            }
+
+            hodUsersToNotify.Distinct();
+            _collaborationMailSender
+                .SetDocumentCollaboration(collaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators)
+                .NotifyHeadOfDelegates(hodUsersToNotify);
+        }
+
+        /// <summary>
+        /// Send a message to a collaborator that the originator wishes to end the collaboration.
+        /// </summary>
+        /// <param name="collaboration">The collaboration in context of the notification.</param>
+        /// <param name="users">The new collaborators.</param>
+        private void NotifyHeadOfDelegatesNewCollaborators(
+            DocumentCollaboration collaboration,
+            List<User> users)
+        {
+            var groupsToNotify = users
+                .SelectMany(u => u.Accounts)
+                .Select(g => g.GroupId)
+                .Distinct()
+                .ToList();
+
+            var hodUsersToNotify = new List<User>();
+            var hodAccounts = UnitOfWork.GetRepository<Account>().UnderlyingDbSet()
+                    .Where(a => a.Role == AccountRole.HeadOfDelegation)
+                    .ToList();
+
+            foreach (var group in groupsToNotify)
+            {
+                hodUsersToNotify.AddRange(hodAccounts
+                    .Where(g => g.GroupId == group)
+                    .Select(g => g.User)
+                    .ToList());
+            }
+
+            hodUsersToNotify.Distinct();
+            _collaborationMailSender
+                .SetDocumentCollaboration(collaboration)
+                .SetReason(CollaborationChangeReason.NewCollaborators)
+                .NotifyHeadOfDelegates(hodUsersToNotify);
         }
 
         /// <summary>
