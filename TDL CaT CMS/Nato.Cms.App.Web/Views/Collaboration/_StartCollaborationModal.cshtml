@@ -15,7 +15,7 @@
 @using (Ajax.BeginForm("Start", "Collaboration", ajaxOptions, new { id = formId }))
 {
     @Html.AntiForgeryToken()
-    <div id="startCollaboration-modalBody" class="modal-body">
+    <div id="startCollaboration-modalBody" class="modal-body modal-body-overflow">
         @{ Html.RenderPartial("_StartCollaborationModalBody"); }
     </div>
     <div class="modal-footer">
