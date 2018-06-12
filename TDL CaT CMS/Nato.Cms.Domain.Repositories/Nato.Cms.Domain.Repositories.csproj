@@ -153,10 +153,6 @@
     <Compile Include="Migrations\201804301659169_AddCollaborationExpirationProperties.Designer.cs">
       <DependentUpon>201804301659169_AddCollaborationExpirationProperties.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201806111103070_ClassificationPositionNotNullable.cs" />
-    <Compile Include="Migrations\201806111103070_ClassificationPositionNotNullable.Designer.cs">
-      <DependentUpon>201806111103070_ClassificationPositionNotNullable.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -339,9 +335,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201804301659169_AddCollaborationExpirationProperties.resx">
       <DependentUpon>201804301659169_AddCollaborationExpirationProperties.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201806111103070_ClassificationPositionNotNullable.resx">
-      <DependentUpon>201806111103070_ClassificationPositionNotNullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
