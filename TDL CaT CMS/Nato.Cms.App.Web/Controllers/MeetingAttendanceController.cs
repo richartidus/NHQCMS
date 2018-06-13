@@ -1,5 +1,7 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -8,6 +10,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
@@ -22,21 +25,33 @@ namespace Nato.Cms.App.Web.Controllers
     public class MeetingAttendanceController : CmsController
     {
         /// <summary>
-        /// Service for interaction with a <see cref="Meeting"/>'s attendees.
+        /// Service for interacting with <see cref="MeetingAttendee"/> entities.
         /// </summary>
-        private IMeetingAttendanceService _meetingAttendanceService;
+        private IMeetingAttendeeService _meetingAttendeeService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="Meeting"/> entities.
+        /// </summary>
+        private IMeetingService _meetingService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendanceController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="meetingAttendeeService">Service for interaction with <see cref="MeetingAttendee"/> entities.</param>
+        /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         public MeetingAttendanceController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IMeetingAttendeeService meetingAttendeeService,
+            IMeetingService meetingService)
             : base(logger, unitOfWork)
         {
-            _meetingAttendanceService = new MeetingAttendanceService(unitOfWork);
+            _meetingAttendeeService = meetingAttendeeService
+                ?? throw new ArgumentNullException(nameof(meetingAttendeeService), "Cannot be null.");
+            _meetingService = meetingService
+                ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null.");
         }
 
         /// <summary>
@@ -48,24 +63,23 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", ResolverIdSource.MeetingId)]
         public ActionResult Index(int id)
         {
-            var attendees = GetRepository<MeetingAttendee>().UnderlyingDbSet();
             var user = GetCurrentUser();
-            var attendee = attendees
-                .Where(a => a.Meeting.Id == id && a.User.Id == user.Id)
-                .ToList();
-            var meetingAttendee = new MeetingAttendee
-            {
-                Id = id,
-                Meeting = GetRepository<Meeting>().Get(id),
-                User = GetCurrentUser()
-            };
+            var meeting = _meetingService.Get(id);
+            var builder = new MeetingAttendeeDomainModelBuilder();
 
-            if (attendee.Count() == 1)
+            var meetingAttendee = builder
+                .SetMeeting(meeting)
+                .SetUser(user)
+                .Build();
+
+            if (_meetingAttendeeService.GetAttendanceStatus(
+                user,
+                _meetingService.Get(id)) == MeetingAttendanceStatus.Going)
             {
-                meetingAttendee = attendee.First();
+                meetingAttendee = _meetingAttendeeService.GetAttendee(user, meeting);
             }
 
-            var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting);
+            var userIsAttending = _meetingAttendeeService.GetAttendanceStatus(meetingAttendee.User, meetingAttendee.Meeting);
             var viewModel = new MeetingAttendanceIndexViewModel(meetingAttendee.Meeting, userIsAttending);
 
             return View(viewModel);
@@ -110,19 +124,23 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroup(nameof(MeetingAttendanceStatusResponseViewModel.MeetingId), ResolverIdSource.MeetingId)]
         public PartialViewResult UpdateAttendanceStatus(MeetingAttendanceStatusResponseViewModel viewModel)
         {
-            var meetingAttendee = new MeetingAttendee
+            var builder = new MeetingAttendeeDomainModelBuilder();
+            var meetingAttendee = builder
+                .SetUser(GetCurrentUser())
+                .SetMeeting(GetRepository<Meeting>().Get(viewModel.MeetingId))
+                .SetFirstOrLastMeeting(viewModel.FirstMeeting, viewModel.LastMeeting)
+                .Build();
+
+            if (viewModel.AttendanceStatus == MeetingAttendanceStatus.Going)
             {
-                Id = viewModel.MeetingId,
-                Meeting = GetRepository<Meeting>().Get(viewModel.MeetingId),
-                User = GetCurrentUser(),
-                IsFirstMeeting = viewModel.FirstMeeting,
-                IsLastMeeting = viewModel.LastMeeting
-            };
+                _meetingAttendeeService.SetAttending(meetingAttendee);
+            }
+            else if (viewModel.AttendanceStatus == MeetingAttendanceStatus.NotGoing)
+            {
+                _meetingAttendeeService.SetNotAttending(meetingAttendee);
+            }
 
-            _meetingAttendanceService.ChangeAttendanceStatus(meetingAttendee, meetingAttendee.Meeting, viewModel.AttendanceStatus);
-
-            var userIsAttending = _meetingAttendanceService.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting);
-            var meetingDetails = new MeetingDetailsViewModel(meetingAttendee.Meeting, userIsAttending);
+            var meetingDetails = new MeetingDetailsViewModel(meetingAttendee.Meeting, viewModel.AttendanceStatus);
 
             return PartialView("_MeetingDetailsPanel", meetingDetails);
         }
@@ -137,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetAttendanceList(int meetingId)
         {
             var meeting = GetRepository<Meeting>().Get(meetingId);
-            var attendees = _meetingAttendanceService.GetAttendees(meeting)
+            var attendees = meeting.Attendees
                 .OrderByDescending(attendee => attendee.User.GetUserOwner().Name)
                 .Select(attendee => new MeetingAttendeeJson(attendee));
 
