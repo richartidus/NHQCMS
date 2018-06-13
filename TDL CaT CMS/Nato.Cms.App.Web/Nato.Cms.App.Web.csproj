@@ -259,6 +259,7 @@
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
+    <Compile Include="Builders\Meeting\MeetingAttendeeDomainModelBuilder.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
     <Compile Include="Controllers\Ac322Controller.cs" />
     <Compile Include="Controllers\AccountController.cs" />
