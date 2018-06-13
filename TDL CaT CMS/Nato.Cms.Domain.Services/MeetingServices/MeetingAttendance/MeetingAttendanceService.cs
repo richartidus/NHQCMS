@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings;
@@ -16,11 +14,6 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
     public class MeetingAttendanceService : IMeetingAttendanceService
     {
         /// <summary>
-        /// Unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfwork;
-
-        /// <summary>
         /// Service for interacting with <see cref="MeetingAttendee"/> entities.
         /// </summary>
         private IMeetingAttendeeService _meetingAttendeeService;
@@ -31,69 +24,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public MeetingAttendanceService(UnitOfWork unitOfWork)
         {
-            _unitOfwork = unitOfWork
-                ?? throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
-            _meetingAttendeeService = new MeetingAttendeeService(unitOfWork);
-        }
-
-        /// <summary>
-        /// Process a request to change the <see cref="MeetingAttendanceStatus"/> for a <see cref="MeetingAttendee"/>,
-        /// for a specific <see cref="Meeting"/>.
-        /// </summary>
-        /// <param name="attendee"><see cref="MeetingAttendee"/> that is changing their attendance status.</param>
-        /// <param name="meeting">The <see cref="Meeting"> to change <see cref="MeetingAttendanceStatus"/> for.</see></param>
-        /// <param name="status">Status that the <see cref="MeetingAttendee"/> is changing to.</param>
-        public void ChangeAttendanceStatus(MeetingAttendee attendee, Meeting meeting, MeetingAttendanceStatus status)
-        {
-            ValidateUserIsInGroup(attendee, meeting.Group);
-            int meetingAttendeeId = GetImplementationId(attendee);
-            attendee.Id = meetingAttendeeId;
-            if (status == MeetingAttendanceStatus.Going)
-            {
-                meeting.Attendees.Add(attendee);
-            }
-            else if (status == MeetingAttendanceStatus.NotGoing)
-            {
-                meeting.Attendees.Remove(attendee);
-            }
-
-            _unitOfwork.GetRepository<Meeting>().Save(meeting);
-        }
-
-        /// <summary>
-        /// Checks if a <see cref="MeetingAttendee"/> already exists in the database, if so, return the Id.
-        /// </summary>
-        /// <param name="attendee">The attendee to check against.</param>
-        /// <remarks>
-        /// This method also ensures that any duplicates get erased from the database.
-        /// </remarks>
-        /// <returns>
-        /// { 0} - No attendees found,
-        /// {!0} - Attendee found, returns Id.
-        /// </returns>
-        public int GetImplementationId(MeetingAttendee attendee)
-        {
-            int returnValue = 0;
-            var allAttendees = _unitOfwork.GetRepository<MeetingAttendee>().UnderlyingDbSet();
-            var selectedAttendees = allAttendees
-                .Where(a => a.Meeting.Id == attendee.Meeting.Id && a.User.Id == attendee.User.Id)
-                .Select(a => a.Id)
-                .ToList();
-            if (selectedAttendees.Count() == 1)
-            {
-                returnValue = selectedAttendees.First();
-                _meetingAttendeeService.Delete(returnValue);
-            }
-            else if (selectedAttendees.Count() > 1)
-            {
-                returnValue = selectedAttendees.First();
-                for (int i = 0; i < selectedAttendees.Count(); i++)
-                {
-                    _meetingAttendeeService.Delete(selectedAttendees.ElementAt(i));
-                }
-            }
-
-            return returnValue;
+            _meetingAttendeeService = new MeetingAttendeeService(unitOfWork, new MeetingService(unitOfWork));
         }
 
         /// <summary>
