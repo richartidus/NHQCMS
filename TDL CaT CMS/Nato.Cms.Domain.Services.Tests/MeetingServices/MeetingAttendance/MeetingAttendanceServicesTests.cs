@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings;
@@ -173,5 +174,27 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
 
             Assert.IsNull(_attendeeService.Get(meeting.Object.Attendees.First().Id));
         }
+
+        /// <summary>
+        /// Ensures that if the <see cref="User"/> is going to the <see cref="Meeting"/>,
+        /// the <see cref="User"/> is added to the attendance list.
+        /// </summary>
+        //[TestMethod]
+        //public void ChangeAttendanceStatus_GivenUserIsGoing_AddsUser()
+        //{
+        //    var meeting = new Mock<Meeting>(MockBehavior.Loose);
+        //    meeting.SetupAllProperties();
+        //    meeting.Object.Attendees = GenerateMeetingAttendeeList();
+        //    var meetingAttendee = meeting.Object.Attendees.First();
+
+        //    meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>()
+        //    {
+        //        new Account(1) { User = meetingAttendee.User, Status = AccountStatus.Activated }
+        //    });
+
+        //    _attendeeService.SetAttending(meetingAttendee);
+
+        //    Assert.IsNotNull(_attendeeService.Get(meeting.Object.Attendees.First().Id));
+        //}
     }
 }
