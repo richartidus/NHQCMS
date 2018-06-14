@@ -339,17 +339,5 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
 
             return PartialView(_pathToNoDataLinkModal, model);
         }
-
-        /// <summary>
-        /// Provides feedback to the user based on parameters.
-        /// </summary>
-        /// <param name="messageType">The type of message that wil be displayed.</param>
-        /// <param name="message">The message body.</param>
-        private void ProvideFeedback(MessageType messageType, string message)
-        {
-            TempData["Message"] = new ProcessViewModelMessage(
-                    messageType,
-                    message);
-        }
     }
 }

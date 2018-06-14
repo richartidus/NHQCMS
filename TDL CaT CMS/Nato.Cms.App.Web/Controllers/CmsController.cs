@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories.Extensions;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using Group = Nato.Cms.Domain.Models.Group;
+using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -146,6 +147,18 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var fieldName = GetFieldName(property);
             ModelState.AddModelError(fieldName, message);
+        }
+
+        /// <summary>
+        /// Provides feedback to the user based on parameters.
+        /// </summary>
+        /// <param name="messageType">The type of message that wil be displayed.</param>
+        /// <param name="message">The message body.</param>
+        protected void ProvideFeedback(MessageType messageType, string message)
+        {
+            TempData["Message"] = new ProcessViewModelMessage(
+                    messageType,
+                    message);
         }
 
         /// <summary>
