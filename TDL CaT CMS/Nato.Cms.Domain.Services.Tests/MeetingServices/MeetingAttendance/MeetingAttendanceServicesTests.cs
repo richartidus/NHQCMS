@@ -81,11 +81,11 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         /// is provided to the constructor.
         /// </summary>
         [TestMethod]
-        public void MeetingAttendanceService_GivenNull_ThrowsArgumentNullException()
+        public void MeetingAttendeeService_GivenNull_ThrowsArgumentNullException()
         {
             try
             {
-                var meetingAttendanceService = new MeetingAttendanceService(null);
+                var meetingAttendeeService = new MeetingAttendeeService(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -101,11 +101,10 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         [TestMethod]
         public void GetAttendanceStatus_IfUserNotInAttendees_ReturnsNotGoing()
         {
-            var service = new MeetingAttendanceService(_unitOfWork.Object);
+            var user = UserModels.GetValidUser(10000);
             var meeting = MeetingModels.GetValidMeeting(1);
-            var meetingAttendee = GenerateMeetingAttendee(1);
 
-            Assert.AreEqual(MeetingAttendanceStatus.NotGoing, service.GetAttendanceStatus(meetingAttendee, meeting));
+            Assert.AreEqual(MeetingAttendanceStatus.NotGoing, _attendeeService.GetAttendanceStatus(user, meeting));
         }
 
         /// <summary>
@@ -115,7 +114,6 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         [TestMethod]
         public void GetAttendanceStatus_IfUserInAttendees_ReturnsGoing()
         {
-            var service = new Mock<MeetingAttendanceService>(_unitOfWork.Object);
             var meetingAttendee = GenerateMeetingAttendee(1);
 
             meetingAttendee.Meeting = new Meeting(
@@ -128,7 +126,8 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
             meetingAttendee.Meeting.Attendees = new List<MeetingAttendee>();
             meetingAttendee.Meeting.Attendees = GenerateMeetingAttendeeList();
 
-            Assert.AreEqual(MeetingAttendanceStatus.NotGoing, service.Object.GetAttendanceStatus(meetingAttendee, meetingAttendee.Meeting));
+            Assert.AreEqual(MeetingAttendanceStatus.Going, _attendeeService.GetAttendanceStatus(
+                meetingAttendee.User, meetingAttendee.Meeting));
         }
 
         /// <summary>
@@ -138,7 +137,6 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         [TestMethod]
         public void ChangeAttendanceStatus_GivenUserNotInGroup_ThrowsUserCannotAttendMeetingException()
         {
-            var service = new MeetingAttendanceService(_unitOfWork.Object);
             var meetingAttendee = GenerateMeetingAttendee(1);
             var meeting = new Mock<Meeting>();
             meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>());
@@ -161,7 +159,6 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         [TestMethod]
         public void ChangeAttendanceStatus_GivenUserIsNotGoing_RemovesUser()
         {
-            var service = new Mock<MeetingAttendanceService>(_unitOfWork.Object);
             var meeting = new Mock<Meeting>(MockBehavior.Loose);
             meeting.SetupAllProperties();
             meeting.Object.Attendees = GenerateMeetingAttendeeList();
@@ -175,21 +172,6 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
             _attendeeService.SetNotAttending(meetingAttendee);
 
             Assert.IsNull(_attendeeService.Get(meeting.Object.Attendees.First().Id));
-        }
-
-        /// <summary>
-        /// Ensures that the method returns the attendees for a specific meeting.
-        /// </summary>
-        [TestMethod]
-        public void GetAttendees_GivenMeetingWithAttendees_ReturnsAttendees()
-        {
-            var service = new MeetingAttendanceService(_unitOfWork.Object);
-            var meeting = new Mock<Meeting>(MockBehavior.Loose);
-            meeting.SetupAllProperties();
-            meeting.Object.Attendees = GenerateMeetingAttendeeList();
-
-            var attendees = service.GetAttendees(meeting.Object);
-            Assert.AreEqual(meeting.Object.Attendees, attendees);
         }
     }
 }
