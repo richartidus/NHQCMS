@@ -105,14 +105,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             Response.StatusCode = 500;
             try
             {
-                var viewModel = _platformService.Get(platformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
+                var viewModel = _platformService.Get(platformId).DataLinks.Select(dataLinkImplementation => new DataLinkImplementationListItemViewModel
                 {
-                    Id = datalink.Id,
+                    Id = dataLinkImplementation.Id,
                     PlatformId = platformId,
-                    Name = datalink.DataLink.Name,
-                    StartYear = datalink.StartDate.Year,
-                    EndYear = datalink.EndDate.Year,
-                    Priority = datalink.DataLinkImplementationPriority.Name
+                    Name = dataLinkImplementation.DataLink.Name,
+                    StartYear = dataLinkImplementation.StartDate.Year,
+                    EndYear = dataLinkImplementation.EndDate.Year,
+                    Priority = dataLinkImplementation.DataLinkImplementationPriority.Name
                 });
                 if (viewModel.Any())
                 {
