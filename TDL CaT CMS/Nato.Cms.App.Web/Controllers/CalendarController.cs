@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MeetingServices;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
@@ -46,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _calendarService = calendarService;
-            _viewFactory = new CalendarEventPartialViewFactory(unitOfWork, new MeetingAttendanceService(unitOfWork));
+            _viewFactory = new CalendarEventPartialViewFactory(unitOfWork, new MeetingAttendeeService(unitOfWork));
         }
 
         /// <summary>
