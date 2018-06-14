@@ -54,7 +54,6 @@
     $("#confirmAttendanceButton").click(function () {
         @{ Model.AttendanceStatus = MeetingAttendanceStatus.Going; }
         $('#@formId').trigger('attendanceStatusUpdated');
-        $("[data-dismiss=modal]").trigger({ type: "click" });
     })
 
     function onBeginFormAjax() {
@@ -64,10 +63,12 @@
     }
 
     function onFailureFormAjax(responseDetails) {
-
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+        $("#@formId").replaceWith(responseDetails.responseText);
     }
 
     function onSuccessFormAjax() {
         /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+        $("[data-dismiss=modal]").trigger({ type: "click" });
     }
 </script>
