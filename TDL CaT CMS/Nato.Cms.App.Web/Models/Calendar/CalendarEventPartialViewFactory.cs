@@ -130,7 +130,6 @@ namespace Nato.Cms.App.Web.Models.Calendar
         {
             var meetingAttendee = new MeetingAttendee
             {
-                Id = calendarEvent.Id,
                 Meeting = _unitOfWork.GetRepository<Meeting>().Get(calendarEvent.Id),
                 User = currentUser
             };
