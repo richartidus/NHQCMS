@@ -2,8 +2,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 {
     using System;
     using System.Data.Entity.Migrations;
-    
-    public partial class FirstOrLastMeeting : DbMigration
+
+    public partial class FirstOrLastMeetingArchivable : DbMigration
     {
         public override void Up()
         {
@@ -18,6 +18,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Id = c.Int(nullable: false, identity: true),
                         IsFirstMeeting = c.Boolean(nullable: false),
                         IsLastMeeting = c.Boolean(nullable: false),
+                        Archived = c.Boolean(nullable: false),
                         User_Id = c.Int(nullable: false),
                         Meeting_Id = c.Int(nullable: false),
                     })
@@ -26,10 +27,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .ForeignKey("dbo.Meeting", t => t.Meeting_Id, cascadeDelete: true)
                 .Index(t => t.User_Id)
                 .Index(t => t.Meeting_Id);
-            
+
             DropTable("dbo.MeetingAttendees");
         }
-        
+
         public override void Down()
         {
             CreateTable(
@@ -40,7 +41,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         User_Id = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => new { t.Meeting_Id, t.User_Id });
-            
+
             DropForeignKey("dbo.MeetingAttendee", "Meeting_Id", "dbo.Meeting");
             DropForeignKey("dbo.MeetingAttendee", "User_Id", "dbo.User");
             DropIndex("dbo.MeetingAttendee", new[] { "Meeting_Id" });
