@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Text;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
@@ -87,18 +88,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
             stringBuilder.AppendLine(string.Empty);
             stringBuilder.AppendLine(meetingAttendee.User.Position);
             stringBuilder.AppendLine(string.Empty);
-            if (meetingAttendee.IsFirstMeeting && !meetingAttendee.IsLastMeeting)
-            {
-                stringBuilder.AppendLine("<i>(First meeting)</i>");
-            }
-            else if (!meetingAttendee.IsFirstMeeting && meetingAttendee.IsLastMeeting)
-            {
-                stringBuilder.AppendLine("<i>(Last meeting)</i>");
-            }
-            else if (meetingAttendee.IsFirstMeeting && meetingAttendee.IsLastMeeting)
-            {
-                stringBuilder.AppendLine("<i>(First and last meeting)</i>");
-            }
+            stringBuilder.AppendLine(meetingAttendee.MeetingAttendanceDisplayValue());
 
             return stringBuilder.ToString();
         }
