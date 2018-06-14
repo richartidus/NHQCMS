@@ -87,12 +87,7 @@
 
 
 <script>
-    $("#attendingMeetinButton").click(function () {
-        var submitButton = $('#@formId').find('button[type=submit]');
-        inputHelpers.setButtonProcessingState(submitButton, true);
-    })
-
-    $("#notAttentingMeetingButton").click(function () {
+    $("#attendingMeetingButton", "#notAttentingMeetingButton").click(function () {
         var submitButton = $('#@formId').find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
     })
