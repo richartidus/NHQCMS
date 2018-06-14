@@ -123,8 +123,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 {
                     ProvideFeedback(
                         MessageType.Info,
-                        "This platform does not have any data link implementations, Click the 'Add Data Link' button below to add one.",
-                        200);
+                        "This platform does not have any data link implementations, Click the 'Add Data Link' button below to add one.");
                     var model = new DataLinkImplementationListItemViewModel
                     {
                         PlatformId = platformId
@@ -181,8 +180,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 _dataLinkImplementationService.Save(domainModel);
                 ProvideFeedback(
                     MessageType.Success,
-                    "Successfully updated data link implementation.",
-                    200);
+                    "Successfully updated data link implementation.");
                 returnResult = default(PartialViewResult);
             }
             else
@@ -234,8 +232,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 _dataLinkImplementationService.Save(domainModel);
                 ProvideFeedback(
                     MessageType.Success,
-                    "Successfully added new data link implementation.",
-                    200);
+                    "Successfully added new data link implementation.");
             }
             else
             {
@@ -301,16 +298,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 {
                     ProvideFeedback(
                         MessageType.Success,
-                        "Successfully deleted data link implementation.",
-                        200);
+                        "Successfully deleted data link implementation.");
                     returnResult = ModifyableDataLinkImplementationsListModal(dataLinkImplementation.PlatformId);
                 }
                 else
                 {
                     ProvideFeedback(
                         MessageType.Success,
-                        "Successfully deleted data link implementation. There are no data link implementations to view, Please click 'Add Data Link' to add one.",
-                        200);
+                        "Successfully deleted data link implementation. There are no data link implementations to view, Please click 'Add Data Link' to add one.");
                     var model = new DataLinkImplementationListItemViewModel
                     {
                         PlatformId = dataLinkImplementation.PlatformId
@@ -322,8 +317,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 ProvideFeedback(
                     MessageType.Error,
-                    "Unable to delete data link implementation, please contact your administrator.",
-                    500);
+                    "Unable to delete data link implementation, please contact your administrator.");
             }
 
             return returnResult;
@@ -352,13 +346,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="messageType">The type of message that wil be displayed.</param>
         /// <param name="message">The message body.</param>
         /// <param name="responseCode">The optional response code to include in the user feedback.</param>
-        public void ProvideFeedback(MessageType messageType, string message, int? responseCode)
+        public void ProvideFeedback(MessageType messageType, string message)
         {
-            if (responseCode != null)
-            {
-                Response.StatusCode = responseCode.Value;
-            }
-
             TempData["Message"] = new ProcessViewModelMessage(
                     messageType,
                     message);
