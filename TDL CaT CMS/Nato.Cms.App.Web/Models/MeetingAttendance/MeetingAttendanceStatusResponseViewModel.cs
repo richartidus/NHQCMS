@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.ComponentModel;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
@@ -29,11 +30,13 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// <summary>
         /// Gets or sets a value indicating whether this is the users first meeting.
         /// </summary>
+        [DisplayName("First meeting")]
         public bool FirstMeeting { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this is the users last meeting.
         /// </summary>
+        [DisplayName("Last meeting")]
         public bool LastMeeting { get; set; }
     }
 }
