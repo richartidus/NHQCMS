@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public MeetingAttendanceService(UnitOfWork unitOfWork)
         {
-            _meetingAttendeeService = new MeetingAttendeeService(unitOfWork, new MeetingService(unitOfWork));
+            _meetingAttendeeService = new MeetingAttendeeService(unitOfWork);
         }
 
         /// <summary>
