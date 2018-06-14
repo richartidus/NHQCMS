@@ -59,23 +59,23 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
         Edit = 256,
 
         /// <summary>
-        /// Indicates that the Collaboration History button should be shown.
-        /// </summary>
-        CollaborationHistory = 512,
-
-        /// <summary>
         /// Indicates that the Change Header Logo button should be shown.
         /// </summary>
-        ChangeHeaderLogo = 1024,
+        ChangeHeaderLogo = 512,
 
         /// <summary>
         /// Indicates that the Delete Draft button should be shown.
         /// </summary>
-        Delete = 2048,
+        Delete = 1024,
 
         /// <summary>
         /// Indicates that the Add Collaborators button should be shown.
         /// </summary>
-        AddCollaborators = 4096
+        AddCollaborators = 2048,
+
+        /// <summary>
+        /// Indicates that the Acknowledge/Extend buttons should be shown.
+        /// </summary>
+        AcknowledgeExtendCollaboration = 4096
     }
 }

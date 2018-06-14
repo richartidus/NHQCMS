@@ -660,9 +660,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 if (revision.Document is CapabilityTeamDocument)
                 {
+                    var group = revision.Document.Group;
+
                     // Check the user is associated group and document owner.
                     if (revision.Document.Group.IsActive(userPerformingAction)
-                        && revision.Document.Originator.Id == userPerformingAction.GetParticipatingEntity().Id)
+                        && revision.Document.Originator.Id == userPerformingAction.GetDocumentOwner(group).Id)
                     {
                         returnValue = true;
                     }

@@ -1,7 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -23,14 +22,12 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="document">Document to build view model</param>
         /// <param name="user">User retrieving the view.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
-        /// <param name="logger">Logger for logging information.</param>
         /// <returns>Constructed view model.</returns>
         DocumentViewModel Build(
             IDocumentRevisionService documentRevisionService,
             IDocumentCollaborationService collaborationService,
             Document document,
             User user,
-            UnitOfWork unitOfWork,
-            ILogger logger);
+            UnitOfWork unitOfWork);
     }
 }

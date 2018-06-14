@@ -585,3 +585,8 @@ input[type=file] {
     color: green;
     font-weight:700;
 }
+
+.modal-body-overflow {
+    /* Allows content such as drop down lists to overflow from the modal content. */
+    overflow-y: inherit !important;
+}

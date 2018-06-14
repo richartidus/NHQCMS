@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             }
 
             // Ensure entities are part of the same context.
-            if (entityA.PositionContext.Id != entityB.PositionContext.Id)
+            if (entityA.PositionContext?.Id != entityB.PositionContext?.Id)
             {
                 throw new DifferentPositionContextException<TPositionalEntity>(entityA, entityB);
             }

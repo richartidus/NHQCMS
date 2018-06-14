@@ -1,5 +1,4 @@
-﻿@using Microsoft.SharePoint.Client
-@using Nato.Cms.App.Web.Extensions
+﻿@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.App.Web.Models.Documents
 @using Nato.Cms.App.Web.Models.Documents.Enums
 @using Nato.Cms.Domain.Models
@@ -107,13 +106,13 @@
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Publish))
         {
             @Ajax.ModalLink(
-                           "Publish",
-                           "Publish",
-                           "PublishDraftModal",
-                           "Documents",
-                           new { id = Model.DocumentId },
-                           new { @class = "btn btn-default" },
-                           AjaxModalSize.Medium)
+                "Publish",
+                "Publish",
+                "PublishDraftModal",
+                "Documents",
+                new { id = Model.DocumentId },
+                new { @class = "btn btn-default" },
+                AjaxModalSize.Medium)
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
         {
@@ -141,13 +140,13 @@
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Delete))
         {
             @Ajax.ModalLink(
-                           "Delete Draft",
-                           "Delete Draft",
-                           "DeleteDraftModal",
-                           "Documents",
-                           new { id = Model.DocumentId },
-                           new { @class = "btn btn-default" },
-                           AjaxModalSize.Medium)
+                "Delete Draft",
+                "Delete Draft",
+                "DeleteDraftModal",
+                "Documents",
+                new { id = Model.DocumentId },
+                new { @class = "btn btn-default" },
+                AjaxModalSize.Medium)
         }
         @if (Model.RevisionStatus == RevisionStatus.UnderCollaboration && Model.UserHasPermissionToStartOrCancelCollaborationOnDocument)
         {
@@ -162,34 +161,33 @@
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.StartCollaboration))
         {
             @Ajax.ModalLink(
-                     "Start Collaboration",
-                     "Start Collaboration",
-                     "Start",
-                     "Collaboration",
-                     new { id = Model.DocumentId },
-                     new { @class = "btn btn-default" })
+                "Start Collaboration",
+                "Start Collaboration",
+                "Start",
+                "Collaboration",
+                new { id = Model.DocumentId },
+                new { @class = "btn btn-default" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.AddCollaborators))
         {
             @Ajax.ModalLink(
-                     "Add Collaborators",
-                     "Add Collaborators",
-                     "AddCollaboratorsModal",
-                     "Collaboration",
-                     new { id = Model.CollaborationId },
-                     new { @class = "btn btn-default" })
+                "Add Collaborators",
+                "Add Collaborators",
+                "AddCollaboratorsModal",
+                "Collaboration",
+                new { id = Model.CollaborationId },
+                new { @class = "btn btn-default" })
         }
-        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.AcknowledgeExtendCollaboration))
         {
             @Ajax.ModalLink(
-                     "Collaboration History",
-                     $"{Model.DocumentNumber} Collaboration History",
-                     "CollaborationHistoryModal",
-                     "Collaboration",
-                     new { id = Model.RevisionId },
-                     new { @class = "btn btn-default" })
+                "Respond to Expiration",
+                "Respond to Expiration of Collaboration",
+                "RespondToPendingExpirationModal",
+                "Collaboration",
+                new { id = Model.CollaborationId },
+                new { @class = "btn btn-warning" })
         }
-
     </div>
 </div>
 

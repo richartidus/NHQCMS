@@ -145,6 +145,14 @@
     <Compile Include="Migrations\201804190820223_AddAdditionalAccountRole.Designer.cs">
       <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201804301659169_AddCollaborationExpirationProperties.cs" />
+    <Compile Include="Migrations\201804301659169_AddCollaborationExpirationProperties.Designer.cs">
+      <DependentUpon>201804301659169_AddCollaborationExpirationProperties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201806121036093_AddClassificationPosition.cs" />
+    <Compile Include="Migrations\201806121036093_AddClassificationPosition.Designer.cs">
+      <DependentUpon>201806121036093_AddClassificationPosition.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -160,6 +168,7 @@
     <Compile Include="Migrations\Seeders\ISeeder.cs" />
     <Compile Include="Migrations\Seeders\SetSequenceNumberSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNullMeetingRaisedAtSeeder.cs" />
+    <Compile Include="Migrations\Seeders\UpdateUnsetClassificationPositionSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetCommentPositionSeeder.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentEnclosureMap.cs" />
@@ -320,6 +329,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201804190820223_AddAdditionalAccountRole.resx">
       <DependentUpon>201804190820223_AddAdditionalAccountRole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201804301659169_AddCollaborationExpirationProperties.resx">
+      <DependentUpon>201804301659169_AddCollaborationExpirationProperties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201806121036093_AddClassificationPosition.resx">
+      <DependentUpon>201806121036093_AddClassificationPosition.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

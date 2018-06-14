@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Models.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
+using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -359,135 +360,12 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that Revisions that are elapsed are set back to Draft.
-        /// </summary>
-        [TestMethod]
-        public void ExtendElapsedCollaboration_GivenElapsedCollaborations_ExtendsCollaborations()
-        {
-            // Revision is set to UnderCollaboration here.
-            var expiredCollaborations = GetExpiredCollaborations();
-
-            MockDocumentCollaborationRepository.Setup(
-                repo =>
-                    repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
-                        It.IsAny<bool>(),
-                        It.IsAny<bool>()))
-                .Returns(expiredCollaborations);
-
-            // Capture all of the original target dates.
-            Dictionary<int, DateTime> collaborationTargetDates = expiredCollaborations
-                .ToDictionary(collaboration => collaboration.Id, collaboration => collaboration.TargetEndDate);
-
-            CollaborationService.ExtendElapsedCollaborations();
-
-            var allCollaborationsExtended = expiredCollaborations.All(collaboration => collaboration.TargetEndDate == collaborationTargetDates[collaboration.Id].AddDays(1));
-
-            Assert.IsTrue(allCollaborationsExtended);
-        }
-
-        /// <summary>
-        /// Ensure the save method is called for <see cref="DocumentCollaboration"/> when removing elapsed collaborations.
-        /// </summary>
-        [TestMethod]
-        public void ExtendElapsedCollaborations_SavesInDatabase_SaveIsCalled()
-        {
-            var saveMethodCalled = false;
-
-            var expiredCollaborations = GetExpiredCollaborations();
-
-            MockDocumentCollaborationRepository.Setup(
-                repo =>
-                    repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
-                        It.IsAny<bool>(),
-                        It.IsAny<bool>()))
-                .Returns(expiredCollaborations);
-
-            MockDocumentCollaborationRepository.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
-                .Callback(() => saveMethodCalled = true);
-
-            CollaborationService.ExtendElapsedCollaborations();
-
-            Assert.IsTrue(saveMethodCalled);
-        }
-
-        /// <summary>
-        /// Ensure notification is sent to the collaborator with correct text.
-        /// </summary>
-        [TestMethod]
-        public void ExtendElapsedCollaborations_NotificationSentToCollaborators_CorrectCallToSendNotificationMade()
-        {
-            var sendNotificationCollaboratorCalled = false;
-            var expiredCollaborations = GetExpiredCollaborations();
-
-            MockDocumentCollaborationRepository.Setup(
-                repo =>
-                    repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
-                        It.IsAny<bool>(),
-                        It.IsAny<bool>()))
-                .Returns(expiredCollaborations);
-
-            MockNotificationService.Setup(
-                service =>
-                    service.SendNotification(
-                        It.IsAny<User>(),
-                        It.IsAny<Group>(),
-                        It.IsAny<Notification.Categories>(),
-                        It.IsAny<string>(),
-                        It.IsAny<string>(),
-                        It.IsAny<string>(),
-                        It.IsAny<int>()))
-                .Callback(() => sendNotificationCollaboratorCalled = true);
-
-            CollaborationService.ExtendElapsedCollaborations();
-
-            Assert.IsTrue(sendNotificationCollaboratorCalled);
-        }
-
-        /// <summary>
-        /// Check that only one email is sent to each collaborator per document that is under collaboration.
-        /// </summary>
-        [TestMethod]
-        public void ExtendElapsedCollaborations_NotificationSentToCollaborators_OnlySendsEmailsToContributors()
-        {
-            var sendNotificationCollaboratorCalled = 0;
-            var expiredCollaborations = GetExpiredCollaborations();
-
-            MockDocumentCollaborationRepository.Setup(
-                repo =>
-                    repo.Get(
-                        It.IsAny<Expression<Func<DocumentCollaboration, bool>>>(),
-                        It.IsAny<bool>(),
-                        It.IsAny<bool>()))
-                .Returns(expiredCollaborations);
-
-            MockNotificationService.Setup(
-                service =>
-                    service.SendNotification(
-                        It.IsAny<User>(),
-                        It.IsAny<Group>(),
-                        It.IsAny<Notification.Categories>(),
-                        It.IsAny<string>(),
-                        It.IsAny<string>(),
-                        It.IsAny<string>(),
-                        It.IsAny<int>()))
-                .Callback(() => sendNotificationCollaboratorCalled++);
-
-            CollaborationService.ExtendElapsedCollaborations();
-
-            // Email is sent only to the originator (1) for each collaboration (3).
-            Assert.IsTrue(sendNotificationCollaboratorCalled == 3);
-        }
-
-        /// <summary>
         /// Test that setting the document collaboration returns the same mail builder.
         /// </summary>
         [TestMethod]
         public void SetDocumentCollaboration_ReturnsCollaborationMailBuilder_IsCorrectType()
         {
-            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>(), It.IsAny<IUrlService>());
 
             var actual = collaborationMailBuilder.SetDocumentCollaboration(GetExpiredCollaborations().FirstOrDefault());
 
@@ -500,7 +378,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetDocumentCollaboration_SetWithEmptyCollaborators_ThrowsArgumentException()
         {
-            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>(), It.IsAny<IUrlService>());
             var expiredCollaborations = GetExpiredCollaborations().FirstOrDefault();
             expiredCollaborations.Collaborators.Clear();
 
@@ -521,7 +399,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetReason_ReturnsCollaborationMailBuilder_IsCorrectType()
         {
-            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>(), It.IsAny<IUrlService>());
 
             var actual = collaborationMailBuilder.SetReason(CollaborationChangeReason.NewCollaboration);
 
@@ -534,7 +412,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetMessage_GivenMessage_ReturnsCollaborationMailSender()
         {
-            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>(), It.IsAny<IUrlService>());
 
             var actual = collaborationMailBuilder.SetCustomMessage("Test Message");
 
@@ -575,7 +453,7 @@ namespace Nato.Cms.Domain.Services.Tests
                         Revision.Document.Id))
                 .Callback(() => correctMessageBodyWasFormed = true);
 
-            var collaborationMailBuilder = new CollaborationMailSender(MockNotificationService.Object);
+            var collaborationMailBuilder = new CollaborationMailSender(MockNotificationService.Object, It.IsAny<IUrlService>());
 
             var documentCollaboration = new DocumentCollaboration(EndDateForCollaboration, Revision, UserModels.GetValidUser());
 
@@ -603,7 +481,7 @@ namespace Nato.Cms.Domain.Services.Tests
                 (user, group, category, message, controller, action, actionId) => collaborationsSentTo.Add(user));
 
             var revision = RevisionModels.GetValidRevisionWithDocument(DocumentModels.GetValidAc322DocumentModel(1));
-            var collaborationMailSender = new CollaborationMailSender(notificationService.Object);
+            var collaborationMailSender = new CollaborationMailSender(notificationService.Object, It.IsAny<IUrlService>());
             var collaborationMessage = new CollaborationMessage()
             {
                 Collaboration = new DocumentCollaboration(DateTime.UtcNow, revision.Object, UserModels.GetValidUser()),

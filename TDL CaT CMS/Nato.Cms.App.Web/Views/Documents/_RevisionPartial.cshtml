@@ -32,18 +32,6 @@
                                 <small>(@Html.ActionLink("View Original", "ViewRevision", new { id = revision.Id, original = true }))</small>
                             }
                         </td>
-                        <td class="text-right">
-                            @if (revision.ShowCollaborationHistoryButton)
-                            {
-                                @Ajax.ModalLink(
-                                    "Collaboration History",
-                                    $"{revision.DocumentNumber} Collaboration History",
-                                    "CollaborationHistoryModal",
-                                    "Collaboration",
-                                    new { id = revision.Id },
-                                    new { @class = "btn btn-default btn-xs" })
-                            }
-                        </td>
                     </tr>
                 }
                 </tbody>

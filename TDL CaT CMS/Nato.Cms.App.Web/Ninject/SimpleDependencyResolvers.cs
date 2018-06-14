@@ -8,6 +8,8 @@ using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.EntityServices.NTDLIP;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
+using Nato.Cms.Domain.Services.MeetingServices;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -44,6 +46,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDataLinkService>().To<DataLinkService>();
             Bind<IPriorityService>().To<PriorityService>();
             Bind<IDataLinkImplementationService>().To<DataLinkImplementationService>();
+            Bind<IMeetingService>().To<MeetingService>();
         }
     }
 }

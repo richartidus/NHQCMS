@@ -260,7 +260,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var viewModel = NewPlatformDetailsViewModel();
             var user = GetCurrentUser();
-            var nation = user.GetParticipatingEntity();
+            var nation = user.GetUserOwner();
 
             if (DocumentOwnerIsNtdlipNATO(nation))
             {
@@ -518,7 +518,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         private bool IsOfNationality(User user, DocumentOwner owner)
         {
             var isOfNationality = false;
-            isOfNationality = user.GetParticipatingEntity().Id == owner.Id;
+            isOfNationality = user.GetUserOwner().Id == owner.Id;
 
             return isOfNationality;
         }

@@ -54,6 +54,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             // Remove Originators Choice releasability.
             new RemoveOriginatorsChoiceReleasability(context).Seed();
 
+            // Seed unset Position values on Classifications.
+            new UpdateUnsetClassificationPositionSeeder(context).Seed();
+
             // Set Additional Account Roles.
             new AddAdditionalAccountRolesSeeder(context).Seed();
         }

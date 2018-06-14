@@ -8,6 +8,7 @@ using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.Domain.Services
 {
@@ -26,6 +27,11 @@ namespace Nato.Cms.Domain.Services
         /// Responsible for sending notifications and emails.
         /// </summary>
         private readonly INotificationService _notificationService;
+
+        /// <summary>
+        /// Responsible for calculation and interaction with URLs.
+        /// </summary>
+        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Relating to the <see cref="Revision"/> under collaboration.
@@ -56,9 +62,11 @@ namespace Nato.Cms.Domain.Services
         /// Initializes a new instance of the <see cref="CollaborationMailSender"/> class.
         /// </summary>
         /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications.</param>
-        public CollaborationMailSender(INotificationService notificationService)
+        /// <param name="urlService">The service for interaction with URL entities.</param>
+        public CollaborationMailSender(INotificationService notificationService, IUrlService urlService)
         {
             _notificationService = notificationService;
+            _urlService = urlService;
         }
 
         /// <summary>
@@ -219,6 +227,7 @@ namespace Nato.Cms.Domain.Services
             switch (_changeReason)
             {
                 case CollaborationChangeReason.OriginatorStoppedCollaboration:
+                case CollaborationChangeReason.CollaborationExpired:
                     notificationMessage = CollaborationEnded();
                     break;
                 case CollaborationChangeReason.NewCollaboration:
@@ -232,6 +241,12 @@ namespace Nato.Cms.Domain.Services
                     break;
                 case CollaborationChangeReason.CollaborationExtended:
                     notificationMessage = CollaborationExtended();
+                    break;
+                case CollaborationChangeReason.CollaborationDueToExpire:
+                    notificationMessage = CollaborationDueToExpire();
+                    break;
+                case CollaborationChangeReason.CollaborationAcknowledgedToExpire:
+                    notificationMessage = CollaborationAcknowledgedToExpire();
                     break;
                 default:
                     notificationMessage = CollaborationActioned();
@@ -385,6 +400,35 @@ namespace Nato.Cms.Domain.Services
             return string.Format(
                 "Collaboration on document: {0} has been actioned by the collaborator.",
                 _documentCollaboration.Revision.Document.DocumentName);
+        }
+
+        /// <summary>
+        /// Email body message for <see cref="DocumentCollaboration"/> that are due to expire.
+        /// </summary>
+        /// <returns>The message body.</returns>
+        private string CollaborationDueToExpire()
+        {
+            var stringBuilder = new StringBuilder();
+            stringBuilder.AppendLine($"Collaboration on document {_documentCollaboration.Revision.Document.DocumentName} is due to expire.");
+            stringBuilder.AppendLine($"You must acknowledge or extend it. It is due to expire on { _documentCollaboration.TargetEndDate.ToLongDateString()}.");
+            stringBuilder.AppendLine("Use the following link to extend or acknowledge the collaboration: ");
+            stringBuilder.Append(_urlService.GetAbsoluteUrl("Documents", "Document", new { id = _documentCollaboration.Revision.Document.Id }));
+
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
+        /// Email body message for <see cref="DocumentCollaboration"/> that are acknowledged to expire.
+        /// </summary>
+        /// <returns>The message body.</returns>
+        private string CollaborationAcknowledgedToExpire()
+        {
+            var stringBuilder = new StringBuilder();
+            stringBuilder.AppendLine($"Collaboration on document {_documentCollaboration.Revision.Document.DocumentName} has been acknowledged for expiration by the originator.");
+            stringBuilder.AppendLine();
+            stringBuilder.AppendLine($"Collaboration will now expire on {_documentCollaboration.TargetEndDate.ToLongDateString()}");
+
+            return stringBuilder.ToString();
         }
 
         /// <summary>

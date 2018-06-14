@@ -113,7 +113,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </returns>
         public bool IsLastHodOfParticipatingEntity(Account account)
         {
-            var activeHods = account.Group.GetActiveHeadOfDelegations(account.User.GetParticipatingEntity());
+            var activeHods = account.Group.GetActiveHeadOfDelegations(account.User.GetUserOwner());
             return activeHods.Count() == 1 && activeHods.SingleOrDefault(hodAccount => hodAccount.Id == account.Id) != null;
         }
 
@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <exception cref="ModelInvalidException">Thrown if the account is not in a state to be the new <see cref="AccountRole.HeadOfDelegation"/>.</exception>
         private void ValidateNewHod(Account accountToDelete, Account newHodAccount)
         {
-            if (!IsAccountSuitableForNewHod(newHodAccount, accountToDelete.User.GetParticipatingEntity(), accountToDelete.Group))
+            if (!IsAccountSuitableForNewHod(newHodAccount, accountToDelete.User.GetUserOwner(), accountToDelete.Group))
             {
                 throw new ModelInvalidException("SelectedHod", "Selected Head of Delegation is not valid.");
             }
@@ -162,7 +162,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return account.Role == AccountRole.User
                 && account.Status == AccountStatus.Activated
                 && account.Group.Id == group.Id
-                && account.User.GetParticipatingEntity().Id == participatingEntity.Id;
+                && account.User.GetUserOwner().Id == participatingEntity.Id;
         }
 
         /// <summary>

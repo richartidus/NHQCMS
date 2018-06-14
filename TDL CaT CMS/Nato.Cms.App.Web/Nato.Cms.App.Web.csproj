@@ -291,7 +291,8 @@
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
-    <Compile Include="Filters\Authorization\RequireCollaborationOriginatorAttribute.cs" />
+    <Compile Include="Filters\Authorization\Collaboration\RequireCollaborationOriginatorAttribute.cs" />
+    <Compile Include="Filters\Authorization\Collaboration\RequireCollaborationWithStatusAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
@@ -308,7 +309,7 @@
     <Compile Include="Filters\UserResolver\BaseUserResolver.cs" />
     <Compile Include="Filters\UserResolver\UserResolverFactory.cs" />
     <Compile Include="Filters\GroupResolver\ChangeProposalResolver.cs" />
-    <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
+    <Compile Include="Filters\Authorization\Collaboration\RequireInCollaborationAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
@@ -332,9 +333,15 @@
     <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventPartialViewFactory.cs" />
     <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
+    <Compile Include="Models\Classifications\UpdateClassificationDomainModelBuilder.cs" />
+    <Compile Include="Models\Classifications\UpdateClassificationViewModel.cs" />
+    <Compile Include="Models\Classifications\NewClassificationViewModel.cs" />
+    <Compile Include="Models\Classifications\NewClassificationDomainModelBuilder.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModel.cs" />
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
+    <Compile Include="Models\Collaborations\AcknowledgeCollaborationViewModel.cs" />
     <Compile Include="Models\Collaborations\AddCollaboratorsViewModel.cs" />
+    <Compile Include="Models\Collaborations\ExtendCollaborationViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemDomainModelBuilder.cs" />
@@ -446,7 +453,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\UpdateModal\UpdateRecordActionItemViewModel.cs" />
-    <Compile Include="Models\Collaborations\CollaborationHistoryModalViewModel.cs" />
+    <Compile Include="Models\Collaborations\CollaborationHistoryViewModel.cs" />
     <Compile Include="Models\ActionItemStatusList\ActionItemStatusViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\NewModal\NewRecordActionItemViewModelBuilder.cs" />
@@ -676,6 +683,12 @@
     <Content Include="Views\Notification\_DeleteNotificationsConfirmationModal.cshtml" />
     <Content Include="Views\Collaboration\_AddCollaboratorsModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\CollaboratorsListViewModel.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_RespondToPendingExpirationModal.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_AcknowledgeExpirationModal.cshtml" />
+    <Content Include="Views\Collaboration\ExpirationResponse\_ExtendCollaborationModal.cshtml" />
+    <Content Include="Views\Collaboration\_CollaborationHistoryPanelPartial.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NoCollaborationMessagesPanelPartial.cshtml" />
+    <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1348,7 +1361,6 @@
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
-    <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
     <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
     <Content Include="Views\Navigation\_Notifications.cshtml" />
     <Content Include="Views\Classification\Archived.cshtml" />
