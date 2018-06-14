@@ -39,35 +39,32 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             {
                 new MeetingAttendee
                 {
-                    Id = It.IsAny<int>(),
+                    Id = 1,
                     Meeting = new Meeting(
                         1,
                         new DateTime(1995, 6, 6),
                         new DateTime(2005, 6, 6),
-                        new Group(
-                            "Group")),
+                        GroupModels.GetValidGroup()),
                     User = UserModels.GetValidUser(1)
                 },
                 new MeetingAttendee
                 {
-                    Id = It.IsAny<int>(),
+                    Id = 2,
                     Meeting = new Meeting(
                         1,
                         new DateTime(2005, 6, 6),
                         new DateTime(2015, 6, 6),
-                        new Group(
-                            "Group")),
+                        GroupModels.GetValidGroup()),
                     User = UserModels.GetValidUser(2)
                 },
                 new MeetingAttendee
                 {
-                    Id = It.IsAny<int>(),
+                    Id = 3,
                     Meeting = new Meeting(
                         1,
                         new DateTime(2015, 6, 6),
                         new DateTime(2025, 6, 6),
-                        new Group(
-                           "Group")),
+                        GroupModels.GetValidGroup()),
                     User = UserModels.GetValidUser(3)
                 }
             });
