@@ -26,6 +26,11 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         private Mock<UnitOfWork> _unitOfWork;
 
         /// <summary>
+        /// Service for interacting with <see cref="Meeting"/> entities.
+        /// </summary>
+        private MeetingAttendeeService _attendeeService;
+
+        /// <summary>
         /// Setup the test enviornment.
         /// </summary>
         [TestInitialize]
@@ -34,6 +39,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
             _unitOfWork = UnitOfWorkMocker.MockUnitOfWork()
                 .WithRepository(UnitOfWorkMocker.MockMeetingSetup);
             _unitOfWork.Setup(u => u.GetRepository<MeetingAttendee>()).Returns(new Mock<GenericRepository<MeetingAttendee>>().Object);
+            _attendeeService = new MeetingAttendeeService(_unitOfWork.Object);
         }
 
         /// <summary>
@@ -139,7 +145,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
 
             try
             {
-                service.ChangeAttendanceStatus(meetingAttendee, meeting.Object, MeetingAttendanceStatus.Going);
+                _attendeeService.SetAttending(meetingAttendee);
                 Assert.Fail($"{nameof(UserCannotAttendMeetingException)} not thrown.");
             }
             catch (UserCannotAttendMeetingException)
@@ -166,9 +172,9 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
                 new Account(1) { User = meetingAttendee.User, Status = AccountStatus.Activated }
             });
 
-            service.Object.ChangeAttendanceStatus(meetingAttendee, meeting.Object, MeetingAttendanceStatus.NotGoing);
+            _attendeeService.SetNotAttending(meetingAttendee);
 
-            Assert.IsFalse(meeting.Object.Attendees.Contains(meetingAttendee));
+            Assert.IsNull(_attendeeService.Get(meeting.Object.Attendees.First().Id));
         }
 
         /// <summary>
