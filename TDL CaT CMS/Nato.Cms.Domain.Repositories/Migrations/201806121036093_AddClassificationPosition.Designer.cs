@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddPositionToClassification : IMigrationMetadata
+    public sealed partial class AddClassificationPosition : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddPositionToClassification));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddClassificationPosition));
         
         string IMigrationMetadata.Id
         {
-            get { return "201803221113155_AddPositionToClassification"; }
+            get { return "201806121036093_AddClassificationPosition"; }
         }
         
         string IMigrationMetadata.Source
