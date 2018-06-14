@@ -34,15 +34,6 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         }
 
         /// <summary>
-        /// Deletes a <see cref="MeetingAttendee"/> by the given <see cref="MeetingAttendee"/>.
-        /// </summary>
-        /// <param name="attendee">The <see cref="MeetingAttendee"/> to delete.</param>
-        public void Delete(MeetingAttendee attendee)
-        {
-            Repository.Delete(attendee.Id);
-        }
-
-        /// <summary>
         /// Checks and returns a users attendance status.
         /// </summary>
         /// <param name="user">The user to check.</param>

@@ -16,12 +16,6 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces
         void Delete(int id);
 
         /// <summary>
-        /// Deletes a <see cref="MeetingAttendee"/> by the given Id.
-        /// </summary>
-        /// <param name="attendee">The <see cref="MeetingAttendee"/> to delete.</param>
-        void Delete(MeetingAttendee attendee);
-
-        /// <summary>
         /// Sets the attendance status to Attending.
         /// </summary>
         /// <param name="attendee">The attendee's status to change.</param>
