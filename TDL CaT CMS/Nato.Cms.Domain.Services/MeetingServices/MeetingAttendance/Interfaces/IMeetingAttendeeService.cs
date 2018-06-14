@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
