@@ -103,37 +103,30 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 500;
-            try
+            var viewModel = _platformService.Get(platformId).DataLinks.Select(dataLinkImplementation => new DataLinkImplementationListItemViewModel
             {
-                var viewModel = _platformService.Get(platformId).DataLinks.Select(dataLinkImplementation => new DataLinkImplementationListItemViewModel
-                {
-                    Id = dataLinkImplementation.Id,
-                    PlatformId = platformId,
-                    Name = dataLinkImplementation.DataLink.Name,
-                    StartYear = dataLinkImplementation.StartDate.Year,
-                    EndYear = dataLinkImplementation.EndDate.Year,
-                    Priority = dataLinkImplementation.DataLinkImplementationPriority.Name
-                });
-                if (viewModel.Any())
-                {
-                    returnResult = PartialView(_pathToModifyableListModal, viewModel);
-                    Response.StatusCode = 200;
-                }
-                else
-                {
-                    ProvideFeedback(
-                        MessageType.Info,
-                        "This platform does not have any data link implementations, Click the 'Add Data Link' button below to add one.");
-                    var model = new DataLinkImplementationListItemViewModel
-                    {
-                        PlatformId = platformId
-                    };
-                    returnResult = PartialView(_pathToNoDataLinkModal, model);
-                }
+                Id = dataLinkImplementation.Id,
+                PlatformId = platformId,
+                Name = dataLinkImplementation.DataLink.Name,
+                StartYear = dataLinkImplementation.StartDate.Year,
+                EndYear = dataLinkImplementation.EndDate.Year,
+                Priority = dataLinkImplementation.DataLinkImplementationPriority.Name
+            });
+            if (viewModel.Any())
+            {
+                returnResult = PartialView(_pathToModifyableListModal, viewModel);
+                Response.StatusCode = 200;
             }
-            catch (EntityNotFoundException ex)
+            else
             {
-                throw new EntityNotFoundException($"{nameof(Platform)} could not be found." + ex.Message);
+                ProvideFeedback(
+                    MessageType.Info,
+                    "This platform does not have any data link implementations, Click the 'Add Data Link' button below to add one.");
+                var model = new DataLinkImplementationListItemViewModel
+                {
+                    PlatformId = platformId
+                };
+                returnResult = PartialView(_pathToNoDataLinkModal, model);
             }
 
             return returnResult;
