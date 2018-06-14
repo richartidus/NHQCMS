@@ -1,11 +1,9 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
-using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Exceptions;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 
@@ -16,21 +14,14 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
     /// </summary>
     public class MeetingAttendeeService : BaseDbEntityService<MeetingAttendee>, IMeetingAttendeeService
     {
-        /// <summary>
-        /// Service for interacting with <see cref="Meeting"/> entities.
-        /// </summary>
-        private readonly IMeetingService _meetingService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendeeService"/> class.
         /// </summary>
         /// <param name="unitOfWork">The unit of work for interacting with database entities.</param>
-        /// <param name="meetingService">Service for interacting with <see cref="Meeting"/> entities.</param>
-        public MeetingAttendeeService(UnitOfWork unitOfWork, IMeetingService meetingService)
+        public MeetingAttendeeService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
-            _meetingService = meetingService
-                ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null.");
         }
 
         /// <summary>
