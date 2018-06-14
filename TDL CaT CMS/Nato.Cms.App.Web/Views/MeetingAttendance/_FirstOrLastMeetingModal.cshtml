@@ -57,18 +57,24 @@
     })
 
     function onBeginFormAjax() {
-        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+        /// <summary>
+        /// Changes the submit button to a processing button when beginning the AJAX submit.
+        /// </summary>
         var submitButton = $('#@formId').find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
     }
 
     function onFailureFormAjax(responseDetails) {
-        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+        /// <summary>
+        /// Updates the modal with the response from the server on creation failure.
+        /// </summary>
         $("#@formId").replaceWith(responseDetails.responseText);
     }
 
     function onSuccessFormAjax() {
-        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+        /// <summary>
+        /// Closes the modal and reloads the action item panel on successful response.
+        /// </summary >
         $("[data-dismiss=modal]").trigger({ type: "click" });
     }
 </script>
