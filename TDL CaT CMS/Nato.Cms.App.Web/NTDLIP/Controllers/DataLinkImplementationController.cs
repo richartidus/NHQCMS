@@ -345,8 +345,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="messageType">The type of message that wil be displayed.</param>
         /// <param name="message">The message body.</param>
-        /// <param name="responseCode">The optional response code to include in the user feedback.</param>
-        public void ProvideFeedback(MessageType messageType, string message)
+        private void ProvideFeedback(MessageType messageType, string message)
         {
             TempData["Message"] = new ProcessViewModelMessage(
                     messageType,
