@@ -124,7 +124,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Send message to collaborators.
             AddMessageToCollaboration(collaboration, collaborationDetails.Message, collaborationDetails.User);
-            NotifyHeadOfDelegatesNewCollaboration(collaboration);
+            _collaborationMailSender.NotifyHeadOfDelegatesNewCollaboration(collaboration);
             return collaboration;
         }
 
@@ -341,7 +341,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .Select(c => c.User)
                 .ToList();
 
-            NotifyHeadOfDelegatesNewCollaborators(collaboration, collaboratorUsers);
+            _collaborationMailSender.NotifyHeadOfDelegatesNewCollaborators(collaboration, collaboratorUsers);
         }
 
         /// <summary>
@@ -421,75 +421,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 modelErrors.Add(nameof(collaboration.TargetEndDate), "Target End Date cannot be before the start date.");
             }
-        }
-
-        /// <summary>
-        /// Send a message to a collaborator that the originator has added a collaborator.
-        /// </summary>
-        /// <param name="collaboration">The collaboration in context of the notification.</param>
-        private void NotifyHeadOfDelegatesNewCollaboration(DocumentCollaboration collaboration)
-        {
-            var groupsToNotify = collaboration
-                .Collaborators
-                .Select(c => c.User)
-                .SelectMany(u => u.Accounts)
-                .Select(g => g.GroupId);
-
-            groupsToNotify = groupsToNotify.Distinct().ToList();
-
-            var hodUsersToNotify = new List<User>();
-            var hodAccounts = _accountService.GetAll()
-                    .Where(a => a.Role == AccountRole.HeadOfDelegation)
-                    .ToList();
-
-            foreach (var group in groupsToNotify)
-            {
-                hodUsersToNotify.AddRange(hodAccounts
-                    .Where(g => g.GroupId == group)
-                    .Select(g => g.User)
-                    .ToList());
-            }
-
-            var headOfdelegates = hodUsersToNotify.Distinct().ToList();
-            _collaborationMailSender
-                .SetDocumentCollaboration(collaboration)
-                .SetReason(CollaborationChangeReason.NewCollaborators)
-                .NotifyHeadOfDelegates(headOfdelegates);
-        }
-
-        /// <summary>
-        /// Send a message to a collaborator that the originator has added a collaborator.
-        /// </summary>
-        /// <param name="collaboration">The collaboration in context of the notification.</param>
-        /// <param name="users">The new collaborators.</param>
-        private void NotifyHeadOfDelegatesNewCollaborators(
-            DocumentCollaboration collaboration,
-            List<User> users)
-        {
-            var groupsToNotify = users
-                .SelectMany(u => u.Accounts)
-                .Select(g => g.GroupId);
-
-            groupsToNotify = groupsToNotify.Distinct().ToList();
-
-            var hodUsersToNotify = new List<User>();
-            var hodAccounts = _accountService.GetAll()
-                    .Where(a => a.Role == AccountRole.HeadOfDelegation)
-                    .ToList();
-
-            foreach (var group in groupsToNotify)
-            {
-                hodUsersToNotify.AddRange(hodAccounts
-                    .Where(g => g.GroupId == group)
-                    .Select(g => g.User)
-                    .ToList());
-            }
-
-            var headOfdelegates = hodUsersToNotify.Distinct().ToList();
-            _collaborationMailSender
-                .SetDocumentCollaboration(collaboration)
-                .SetReason(CollaborationChangeReason.NewCollaborators)
-                .NotifyHeadOfDelegates(headOfdelegates);
         }
 
         /// <summary>
