@@ -270,41 +270,32 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
-            try
-            {
-                var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
-                _dataLinkImplementationService.Delete(dataLinkImplementation);
+            var dataLinkImplementation = _dataLinkImplementationService.Get(dataLinkImplementationId);
+            _dataLinkImplementationService.Delete(dataLinkImplementation);
 
-                var viewModel = _platformService.Get(dataLinkImplementation.PlatformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
-                {
-                    Id = datalink.Id,
-                    PlatformId = dataLinkImplementation.PlatformId,
-                    Name = datalink.DataLink.Name,
-                    StartYear = datalink.StartDate.Year,
-                    EndYear = datalink.EndDate.Year,
-                    Priority = datalink.DataLinkImplementationPriority.Name
-                });
-                if (viewModel.Any())
-                {
-                    ProvideFeedback(
-                        MessageType.Success,
-                        "Successfully deleted data link implementation.");
-                    returnResult = ModifyableDataLinkImplementationsListModal(dataLinkImplementation.PlatformId);
-                }
-                else
-                {
-                    var model = new DataLinkImplementationListItemViewModel
-                    {
-                        PlatformId = dataLinkImplementation.PlatformId
-                    };
-                    returnResult = PartialView(_pathToNoDataLinkModal, model);
-                }
-            }
-            catch (EntityNotFoundException ex)
+            var viewModel = _platformService.Get(dataLinkImplementation.PlatformId).DataLinks.Select(datalink => new DataLinkImplementationListItemViewModel
+            {
+                Id = datalink.Id,
+                PlatformId = dataLinkImplementation.PlatformId,
+                Name = datalink.DataLink.Name,
+                StartYear = datalink.StartDate.Year,
+                EndYear = datalink.EndDate.Year,
+                Priority = datalink.DataLinkImplementationPriority.Name
+            });
+            if (viewModel.Any())
             {
                 ProvideFeedback(
-                    MessageType.Error,
-                    "Unable to delete data link implementation, please contact your administrator.");
+                    MessageType.Success,
+                    "Successfully deleted data link implementation.");
+                returnResult = ModifyableDataLinkImplementationsListModal(dataLinkImplementation.PlatformId);
+            }
+            else
+            {
+                var model = new DataLinkImplementationListItemViewModel
+                {
+                    PlatformId = dataLinkImplementation.PlatformId
+                };
+                returnResult = PartialView(_pathToNoDataLinkModal, model);
             }
 
             return returnResult;
