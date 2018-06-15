@@ -193,21 +193,9 @@ namespace Nato.Cms.Domain.Models.Tests
         protected ICollection<Account> CreateAccounts()
         {
             var accounts = new List<Account>();
-            var accountBuffer = new Account();
             for (int i = 0; i < 15; i++)
             {
-                accountBuffer = new Account(i)
-                {
-                    User = new User(i)
-                    {
-                        FirstName = "defaultFirstName",
-                        LastName = "defaultLastName",
-                        Email = "default@email.com"
-                    },
-                    Group = new Group("defaultGroup", i),
-                    Role = AccountRole.HeadOfDelegation
-                };
-                accounts.Add(accountBuffer);
+                accounts.Add(AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, i));
             }
 
             return accounts;
