@@ -18,9 +18,24 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
     [TestClass]
     public class DataLinkImplementationViewModelBuilderTests
     {
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="IDataLinkService"/> for use in tests.
+        /// </summary>
         private Mock<IDataLinkService> _dataLinkService;
+
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="IPriorityService"/> for use in tests.
+        /// </summary>
         private Mock<IPriorityService> _priorityService;
+
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="DocumentOwner"/> for user in tests.
+        /// </summary>
         private Mock<DocumentOwner> _documentOwner;
+
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="Service"/> for use in tests.
+        /// </summary>
         private Mock<Service> _service;
 
         /// <summary>
