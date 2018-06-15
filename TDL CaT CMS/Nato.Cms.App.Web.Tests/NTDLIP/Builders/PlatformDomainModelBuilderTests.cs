@@ -19,11 +19,34 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
     [TestClass]
     public class PlatformDomainModelBuilderTests
     {
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="UnitOfWork"/> for use in tests
+        /// </summary>
         private Mock<UnitOfWork> _unitOfWork;
+
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="IPlatformService"/> for use in tests
+        /// </summary>
         private Mock<IPlatformService> _platformService;
+
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="IServiceService"/> for use in tests
+        /// </summary>
         private Mock<IServiceService> _serviceService;
+
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="IPlatformRoleService"/> for use in tests
+        /// </summary>
         private Mock<IPlatformRoleService> _platformRoleService;
+
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="DocumentOwner"/> for use in tests
+        /// </summary>
         private Mock<DocumentOwner> _documentOwner;
+
+        /// <summary>
+        /// <see cref="Mock"/> <see cref="Service"/> for use in tests
+        /// </summary>
         private Mock<Service> _service;
 
         /// <summary>
