@@ -337,11 +337,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
             }
 
-            var collaboratorUsers = collaborators
-                .Select(c => c.User)
-                .ToList();
-
-            _collaborationMailSender.NotifyHeadOfDelegatesNewCollaborators(collaboration, collaboratorUsers);
+            _collaborationMailSender.NotifyHeadOfDelegatesNewCollaborators(collaboration, collaborators.Distinct().ToList());
         }
 
         /// <summary>
