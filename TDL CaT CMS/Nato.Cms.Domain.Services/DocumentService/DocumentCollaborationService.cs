@@ -158,7 +158,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         .SetReason(reason)
                         .NotifyCollaborators(currentUser);
 
-                    transaction.Commit();
                 }
                 catch (SmtpException exception)
                 {
