@@ -48,8 +48,8 @@ namespace Nato.Cms.Domain.Services
         /// Gets and notifies all the Head of Delegations for the new collaborators in the given list of <see cref="User"/>s.
         /// </summary>
         /// <param name="collaboration">The collaboration in context of the notification.</param>
-        /// <param name="users">The new collaborators to get the Head of Delegations for.</param>
-        void NotifyHeadOfDelegatesNewCollaborators(DocumentCollaboration collaboration, List<User> users);
+        /// <param name="collaborators">The new collaborators to get the Head of Delegations for.</param>
+        void NotifyHeadOfDelegatesNewCollaborators(DocumentCollaboration collaboration, List<Collaborator> collaborators);
 
         /// <summary>
         /// Send the appropriate notification to all collaborators.

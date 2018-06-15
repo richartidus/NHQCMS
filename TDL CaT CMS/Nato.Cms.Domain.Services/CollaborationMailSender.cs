@@ -35,11 +35,6 @@ namespace Nato.Cms.Domain.Services
         private readonly IUrlService _urlService;
 
         /// <summary>
-        /// Private field for setting the head of delegations to notify.
-        /// </summary>
-        private List<User> _headOfDelegates;
-
-        /// <summary>
         /// Relating to the <see cref="Revision"/> under collaboration.
         /// </summary>
         private DocumentCollaboration _documentCollaboration = default(DocumentCollaboration);
@@ -190,8 +185,8 @@ namespace Nato.Cms.Domain.Services
         /// <param name="collaboration">The collaboration with the collaborators to get the Head of Delegations for.</param>
         public void NotifyHeadOfDelegatesNewCollaboration(DocumentCollaboration collaboration)
         {
-            _headOfDelegates = new List<User>();
-            _headOfDelegates = collaboration
+            var headOfDelegates = new List<User>();
+            headOfDelegates = collaboration
                 .Collaborators
                 .Select(c => c.User)
                 .SelectMany(u => u.Accounts)
@@ -203,20 +198,22 @@ namespace Nato.Cms.Domain.Services
                 .ToList()
                 ?? throw new ArgumentNullException(nameof(collaboration), "Cannot be null.");
 
+            SetNewCollaborators(collaboration.Collaborators);
             SetDocumentCollaboration(collaboration);
             SetReason(CollaborationChangeReason.NewCollaborators);
-            NotifyHeadOfDelegates(_headOfDelegates);
+            NotifyHeadOfDelegates(headOfDelegates);
         }
 
         /// <summary>
         /// Gets and notifies all the Head of Delegations for the new collaborators in the given list of <see cref="User"/>s.
         /// </summary>
         /// <param name="collaboration">The collaboration in context of the notification.</param>
-        /// <param name="users">The new collaborators to get the Head of Delegations for.</param>
-        public void NotifyHeadOfDelegatesNewCollaborators(DocumentCollaboration collaboration, List<User> users)
+        /// <param name="collaborators">The new collaborators to get the Head of Delegations for.</param>
+        public void NotifyHeadOfDelegatesNewCollaborators(DocumentCollaboration collaboration, List<Collaborator> collaborators)
         {
-            _headOfDelegates = new List<User>();
-            _headOfDelegates = users
+            var headOfDelegates = new List<User>();
+            headOfDelegates = collaborators
+                .Select(c => c.User)
                 .SelectMany(u => u.Accounts)
                 .Select(g => g.Group)
                 .SelectMany(a => a.Accounts)
@@ -224,11 +221,12 @@ namespace Nato.Cms.Domain.Services
                 .Select(u => u.User)
                 .Distinct()
                 .ToList()
-                ?? throw new ArgumentNullException(nameof(users), "Cannot be null.");
+                ?? throw new ArgumentNullException(nameof(collaborators), "Cannot be null.");
 
+            SetNewCollaborators(collaborators);
             SetDocumentCollaboration(collaboration);
             SetReason(CollaborationChangeReason.NewCollaborators);
-            NotifyHeadOfDelegates(_headOfDelegates);
+            NotifyHeadOfDelegates(headOfDelegates);
         }
 
         /// <summary>
