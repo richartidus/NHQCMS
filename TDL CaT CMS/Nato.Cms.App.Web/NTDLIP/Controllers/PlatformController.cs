@@ -944,10 +944,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             domainModel.RetirementDate = new DateTime(model.RetirementYear, 1, 1);
             domainModel.SourceReleaseDate = new DateTime(model.SourceReleaseDate, 1, 1);
 
-            foreach (var link in model.DataLinks)
+            if (model.DataLinks.Any())
             {
-                var dataLinkDomainModel = ConvertDataLinkImplementationToDomain(link.ImplementationDetail, domainModel);
-                domainModel.DataLinks.Add(dataLinkDomainModel);
+                foreach (var link in model.DataLinks)
+                {
+                    var dataLinkDomainModel = ConvertDataLinkImplementationToDomain(link.ImplementationDetail, domainModel);
+                    domainModel.DataLinks.Add(dataLinkDomainModel);
+                }
             }
 
             return domainModel;
