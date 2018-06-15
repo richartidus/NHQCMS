@@ -124,7 +124,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Send message to collaborators.
             AddMessageToCollaboration(collaboration, collaborationDetails.Message, collaborationDetails.User);
-            _collaborationMailSender.NotifyHeadOfDelegatesNewCollaboration(collaboration);
+            _collaborationMailSender
+                .NotifyHeadOfDelegatesNewCollaboration(collaboration);
             return collaboration;
         }
 
@@ -337,7 +338,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
             }
 
-            _collaborationMailSender.NotifyHeadOfDelegatesNewCollaborators(collaboration, collaborators.Distinct().ToList());
+            _collaborationMailSender
+                .SetNewCollaborators(collaborators.Distinct().ToList())
+                .NotifyHeadOfDelegatesNewCollaboration(collaboration);
         }
 
         /// <summary>
