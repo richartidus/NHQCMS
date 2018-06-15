@@ -293,9 +293,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 }
                 else
                 {
-                    ProvideFeedback(
-                        MessageType.Success,
-                        "Successfully deleted data link implementation. There are no data link implementations to view, Please click 'Add Data Link' to add one.");
                     var model = new DataLinkImplementationListItemViewModel
                     {
                         PlatformId = dataLinkImplementation.PlatformId
