@@ -119,9 +119,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             }
             else
             {
-                ProvideFeedback(
-                    MessageType.Info,
-                    "This platform does not have any data link implementations, Click the 'Add Data Link' button below to add one.");
                 var model = new DataLinkImplementationListItemViewModel
                 {
                     PlatformId = platformId

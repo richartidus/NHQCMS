@@ -3,7 +3,13 @@
 <div class="modal-body">
     <div class="row-fluid">
         <div class="form-group">
-            @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+            <div class="alert alert-info">
+                <span class="glyphicon glyphicon-info-sign"></span>
+                <strong>This Platform does not have any DataLink Implementations to show.</strong> 
+                <ul>
+                    <li><span>Click 'Add' to add a DataLink Implementation.</span></li>
+                </ul>
+            </div>
         </div>
     </div>
 </div>
