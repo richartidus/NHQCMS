@@ -48,9 +48,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                     _priorityService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ArgumentNullException)
+            catch (ArgumentNullException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("Value cannot be null.\r\nParameter name: datalinkService", ex.Message);
             }
         }
 
@@ -67,9 +67,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                     null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ArgumentNullException)
+            catch (ArgumentNullException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("Value cannot be null.\r\nParameter name: priorityService", ex.Message);
             }
         }
 
@@ -88,9 +88,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                 builder.Build();
                 Assert.Fail($"{nameof(BuilderException)} not thrown.");
             }
-            catch (BuilderException)
+            catch (BuilderException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("SetPlatform not called or set to null | Parameter: SetPlatform", ex.Message);
             }
         }
 
