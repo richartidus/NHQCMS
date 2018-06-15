@@ -186,7 +186,9 @@ namespace Nato.Cms.Domain.Services
         public void NotifyHeadOfDelegatesNewCollaboration(DocumentCollaboration collaboration)
         {
             var headOfDelegates = new List<User>();
-            headOfDelegates = collaboration
+            if (!_newCollaborators.Any())
+            {
+                headOfDelegates = collaboration
                 .Collaborators
                 .Select(c => c.User)
                 .SelectMany(u => u.Accounts)
@@ -197,22 +199,11 @@ namespace Nato.Cms.Domain.Services
                 .Distinct()
                 .ToList()
                 ?? throw new ArgumentNullException(nameof(collaboration), "Cannot be null.");
-
-            SetNewCollaborators(collaboration.Collaborators);
-            SetDocumentCollaboration(collaboration);
-            SetReason(CollaborationChangeReason.NewCollaborators);
-            NotifyHeadOfDelegates(headOfDelegates);
-        }
-
-        /// <summary>
-        /// Gets and notifies all the Head of Delegations for the new collaborators in the given list of <see cref="User"/>s.
-        /// </summary>
-        /// <param name="collaboration">The collaboration in context of the notification.</param>
-        /// <param name="collaborators">The new collaborators to get the Head of Delegations for.</param>
-        public void NotifyHeadOfDelegatesNewCollaborators(DocumentCollaboration collaboration, List<Collaborator> collaborators)
-        {
-            var headOfDelegates = new List<User>();
-            headOfDelegates = collaborators
+                SetNewCollaborators(collaboration.Collaborators);
+            }
+            else
+            {
+                headOfDelegates = _newCollaborators
                 .Select(c => c.User)
                 .SelectMany(u => u.Accounts)
                 .Select(g => g.Group)
@@ -221,9 +212,9 @@ namespace Nato.Cms.Domain.Services
                 .Select(u => u.User)
                 .Distinct()
                 .ToList()
-                ?? throw new ArgumentNullException(nameof(collaborators), "Cannot be null.");
+                ?? throw new ArgumentNullException(nameof(_newCollaborators), "Cannot be null.");
+            }
 
-            SetNewCollaborators(collaborators);
             SetDocumentCollaboration(collaboration);
             SetReason(CollaborationChangeReason.NewCollaborators);
             NotifyHeadOfDelegates(headOfDelegates);
