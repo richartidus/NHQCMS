@@ -34,30 +34,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger _logger;
 
         /// <summary>
-        /// Service for interacting with <see cref="Account"/> entities.
-        /// </summary>
-        private readonly IAccountService _accountService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaborationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
-        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
         public DocumentCollaborationService(
             UnitOfWork unitOfWork,
             ICollaborationMailSender mailSender,
-            ILogger logger,
-            IAccountService accountService)
+            ILogger logger)
             : base(unitOfWork)
         {
             _collaborationMailSender = mailSender
                 ?? throw new ArgumentNullException(nameof(mailSender), "Cannot be null.");
             _logger = logger
                 ?? throw new ArgumentNullException(nameof(logger), "Cannot be null.");
-            _accountService = accountService
-                ?? throw new ArgumentNullException(nameof(Account), "Cannot be null.");
         }
 
         /// <summary>
