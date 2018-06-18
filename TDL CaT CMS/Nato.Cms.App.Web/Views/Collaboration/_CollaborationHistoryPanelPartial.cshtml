@@ -13,7 +13,10 @@
                         <th>Originator</th>
                         <th>Start Date</th>
                         <th>End Date</th>
-                        <th class="dt-no-sort"></th>
+                        @if (Model.CanViewCollaborationHistory)
+                        {
+                            <th class="dt-no-sort"></th>
+                        }
                     </tr>
                 </thead>
                 <tbody>
@@ -23,15 +26,18 @@
                             <td>@collaboration.OriginatorUser.DisplayName</td>
                             <td>@collaboration.StartDate</td>
                             <td>@collaboration.EndDate</td>
+                            @if (Model.CanViewCollaborationHistory)
+                            {
                             <td>
                                 @Ajax.ModalLink(
-                                         "Details",
-                                         $"{Model.DocumentNumber} Collaboration History",
-                                         "CollaborationHistoryModal",
-                                         "Collaboration",
-                                         new { id = collaboration.Id },
-                                         new { @class = "btn btn-primary pull-right" })
+                                              "Details",
+                                              $"{Model.DocumentNumber} Collaboration History",
+                                              "CollaborationHistoryModal",
+                                              "Collaboration",
+                                              new { id = collaboration.Id },
+                                              new { @class = "btn btn-primary pull-right" })
                             </td>
+                            }
                         </tr>
                     }
                 </tbody>
