@@ -19,11 +19,34 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
     [TestClass]
     public class PlatformViewModelBuilderTests
     {
+        /// <summary>
+        /// Mock <see cref="UnitOfWork"/> for use in tests.
+        /// </summary>
         private Mock<UnitOfWork> _unitOfWork;
+
+        /// <summary>
+        /// Mock <see cref="IPlatformService"/> for use in tests.
+        /// </summary>
         private Mock<IPlatformService> _platformService;
+
+        /// <summary>
+        /// Mock <see cref="IServiceService"/> for use in tests.
+        /// </summary>
         private Mock<IServiceService> _serviceService;
+
+        /// <summary>
+        /// Mock <see cref="IPlatformRoleService"/> for use in tests.
+        /// </summary>
         private Mock<IPlatformRoleService> _platformRoleService;
+
+        /// <summary>
+        /// Mock <see cref="DocumentOwner"/> for use in tests.
+        /// </summary>
         private Mock<DocumentOwner> _documentOwner;
+
+        /// <summary>
+        /// Mock <see cref="Service"/> for use in tests.
+        /// </summary>
         private Mock<Service> _service;
 
         /// <summary>
@@ -54,9 +77,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                     _platformRoleService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ArgumentNullException)
+            catch (ArgumentNullException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("Value cannot be null.\r\nParameter name: serviceService", ex.Message);
             }
         }
 
@@ -74,9 +97,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                     null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ArgumentNullException)
+            catch (ArgumentNullException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("Value cannot be null.\r\nParameter name: platformRoleService", ex.Message);
             }
         }
 
@@ -96,9 +119,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                 builder.Build();
                 Assert.Fail($"{nameof(BuilderException)} not thrown.");
             }
-            catch (BuilderException)
+            catch (BuilderException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("SetDomainModel not called or set to null. | Parameter: SetDomainModel", ex.Message);
             }
         }
 
