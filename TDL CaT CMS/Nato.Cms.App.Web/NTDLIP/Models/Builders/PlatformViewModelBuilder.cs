@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models.Builders
             _serviceService = serviceService
                 ?? throw new ArgumentNullException(nameof(serviceService));
             _platformRoleService = platformRoleService
-                ?? throw new ArgumentNullException(nameof(serviceService));
+                ?? throw new ArgumentNullException(nameof(platformRoleService));
         }
 
         /// <summary>
