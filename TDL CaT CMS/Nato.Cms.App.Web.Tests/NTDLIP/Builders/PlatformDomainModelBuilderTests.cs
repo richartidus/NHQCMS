@@ -78,9 +78,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                     _platformRoleService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ArgumentNullException)
+            catch (ArgumentNullException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("Value cannot be null.\r\nParameter name: platformService", ex.Message);
             }
         }
 
@@ -99,9 +99,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                     _platformRoleService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ArgumentNullException)
+            catch (ArgumentNullException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("Value cannot be null.\r\nParameter name: serviceService", ex.Message);
             }
         }
 
@@ -120,9 +120,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                     null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ArgumentNullException)
+            catch (ArgumentNullException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("Value cannot be null.\r\nParameter name: platformRoleService", ex.Message);
             }
         }
 
@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
         /// Ensures that a <see cref="BuilderException"/> gets thrown when `SetViewModel()` isn't called.
         /// </summary>
         [TestMethod]
-        public void CallBuildMethod_WithoutSettingDomainModel_ThrowsBuilderException()
+        public void CallBuildMethod_WithoutSettingViewModel_ThrowsBuilderException()
         {
             var builder = new PlatformDomainModelBuilder(
                     _unitOfWork.Object,
@@ -143,9 +143,9 @@ namespace Nato.Cms.App.Web.Tests.NTDLIP.Builders
                 builder.Build();
                 Assert.Fail($"{nameof(BuilderException)} not thrown.");
             }
-            catch (BuilderException)
+            catch (BuilderException ex)
             {
-                // Nothing to do here, expected behaviour was observed.
+                Assert.AreEqual("SetViewModel not called or set to null. | Parameter: SetViewModel", ex.Message);
             }
         }
 
