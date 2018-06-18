@@ -30,5 +30,10 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// Gets or sets the document number.
         /// </summary>
         public string DocumentNumber { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can view the collaboration history.
+        /// </summary>
+        public bool CanViewCollaborationHistory { get; set; }
     }
 }
