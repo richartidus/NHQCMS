@@ -359,6 +359,7 @@
     <div class="col-lg-6">
         @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
         {
+            Model.CollaborationHistoryViewModel.CanViewCollaborationHistory = Model.CanViewCollaborationHistory;
             Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
         }
         else
