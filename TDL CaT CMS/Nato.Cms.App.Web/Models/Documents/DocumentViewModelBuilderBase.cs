@@ -584,18 +584,14 @@ namespace Nato.Cms.App.Web.Models.Documents
         private CollaborationHistoryViewModel GetCollaborationHistoryViewModel()
         {
             var collaborations = _collaborationService.GetAll()
-                .Where(collaboration => collaboration.Revision.Document.Id == Document.Id);
+                .Where(collaboration => collaboration.Revision.Document.Id == Document.Id)
+                .ToList();
 
-            var collaborationViewModels = new List<CollaborationHistoryItemViewModel>();
-
-            foreach (var collaboration in collaborations)
-            {
-                collaborationViewModels.Add(
-                    _collaborationHistoryItemViewModelBuilder
-                    .SetCollaboration(collaboration)
-                    .SetCurrentUser(User)
-                    .Build());
-            }
+            var collaborationViewModels = collaborations.Select(collaboration =>
+                _collaborationHistoryItemViewModelBuilder
+                .SetCollaboration(collaboration)
+                .SetCurrentUser(User)
+                .Build());
 
             var collaborationHistoryModalViewModel = new CollaborationHistoryViewModel(
                 collaborationViewModels,
