@@ -46,6 +46,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         private Revision _latestRevision;
 
         /// <summary>
+        /// Builder for building a <see cref="CollaborationHistoryItemViewModel"/>.
+        /// </summary>
+        private CollaborationHistoryItemViewModelBuilder _collaborationHistoryItemViewModelBuilder;
+
+        /// <summary>
         /// Gets the name of the view that is to be used with document view model
         /// </summary>
         public abstract string ViewName { get; }
