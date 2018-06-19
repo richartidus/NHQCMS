@@ -38,7 +38,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
-        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
         public DocumentCollaborationService(
             UnitOfWork unitOfWork,
             ICollaborationMailSender mailSender,
