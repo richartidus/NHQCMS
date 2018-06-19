@@ -40,11 +40,17 @@
         ///<summary>Sets up the collaborator search box to return user names</summary>
         var _autoCompleteRetrieveAction = function(request, response) {
 
-            var _userSearchSuccess = function(data) {
-
-                var autocompleteData = $.map(data, function(user) {
-                    return { label: user.title + " " + user.name + ", " + user.nation + ", " + user.status, value: user.id };
+            var _userSearchSuccess = function (data) {
+                var users = $(".collaboratorRow input[name*='UserId']").map(function () {
+                    return $(this).val();
                 });
+
+                var autocompleteData = $.map(data, function (user) {
+                    return { label: user.title + " " + user.name + ", " + user.nation + ", " + user.status, value: user.id };
+                }).filter(function (user) {
+                    var thing = $.inArray(user.value.toString(), users) === -1;
+                        return thing;
+                    });
                 response(autocompleteData);
             };
             $.ajax({
