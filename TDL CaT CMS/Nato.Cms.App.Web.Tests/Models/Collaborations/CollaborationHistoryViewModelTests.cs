@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         {
             try
             {
-                var viewModel = new CollaborationHistoryViewModel(new Mock<IEnumerable<DocumentCollaboration>>().Object, null);
+                var viewModel = new CollaborationHistoryViewModel(new Mock<IEnumerable<CollaborationHistoryItemViewModel>>().Object, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         public void CollaborationHistoryViewModel_GivenValidDocumentNumber_SetsDocumentNumber()
         {
             const string documentNumber = "Test Document #1";
-            var viewModel = new CollaborationHistoryViewModel(new Mock<IEnumerable<DocumentCollaboration>>().Object, documentNumber);
+            var viewModel = new CollaborationHistoryViewModel(new Mock<IEnumerable<CollaborationHistoryItemViewModel>>().Object, documentNumber);
             Assert.AreEqual(documentNumber, viewModel.DocumentNumber);
         }
 
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Collaborations
         public void CollaborationHistoryViewModel_GivenValidCollaborations_SetsCollaboration()
         {
             const string documentNumber = "Test Document #1";
-            var collaborations = new Mock<IEnumerable<DocumentCollaboration>>().Object;
+            var collaborations = new Mock<IEnumerable<CollaborationHistoryItemViewModel>>().Object;
             var viewModel = new CollaborationHistoryViewModel(collaborations, documentNumber);
             Assert.AreEqual(collaborations, viewModel.Collaborations);
         }
