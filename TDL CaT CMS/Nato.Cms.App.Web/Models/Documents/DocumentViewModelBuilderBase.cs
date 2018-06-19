@@ -89,11 +89,17 @@ namespace Nato.Cms.App.Web.Models.Documents
             CmsUser user,
             UnitOfWork unitOfWork)
         {
-            _documentRevisionService = documentRevisionService;
-            _collaborationService = collaborationService;
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException($"{nameof(documentRevisionService)} cannot be null.");
+            _collaborationService = collaborationService
+                ?? throw new ArgumentNullException($"{nameof(collaborationService)} cannot be null.");
+
+            _collaborationHistoryItemViewModelBuilder = new CollaborationHistoryItemViewModelBuilder(collaborationService);
+
             Document = document;
             User = user;
-            UnitOfWork = unitOfWork;
+            UnitOfWork = unitOfWork
+                ?? throw new ArgumentNullException($"{nameof(unitOfWork)} cannot be null.");
             ViewModel = ConstructViewModel();
 
             var permissionChecker = new PermissionChecker(
