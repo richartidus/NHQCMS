@@ -48,9 +48,9 @@
                 var autocompleteData = $.map(data, function (user) {
                     return { label: user.title + " " + user.name + ", " + user.nation + ", " + user.status, value: user.id };
                 }).filter(function (user) {
-                    var thing = $.inArray(user.value.toString(), users) === -1;
-                        return thing;
-                    });
+                    var returnValue = $.inArray(user.value.toString(), users) === -1;
+                    return returnValue;
+                });
                 response(autocompleteData);
             };
             $.ajax({
