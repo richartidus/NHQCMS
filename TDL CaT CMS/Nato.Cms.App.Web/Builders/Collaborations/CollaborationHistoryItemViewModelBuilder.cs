@@ -129,6 +129,11 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
             {
                 throw new ArgumentNullException($"{nameof(_collaboration)} has not been set or {nameof(SetCollaboration)} not called.");
             }
+
+            if (_currentUser == null)
+            {
+                throw new ArgumentNullException($"{nameof(_currentUser)} has not been set or {nameof(SetCurrentUser)} not called.");
+            }
         }
     }
 }
