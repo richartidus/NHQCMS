@@ -282,12 +282,6 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(ActionResult);
             var requestedDocument = GetRepository<Document>().Get(id);
 
-            var collaboration = _collaborationService.GetAll()
-                    .Where(c => c.Revision.Document.Id == requestedDocument.Id)
-                    .Distinct()
-                    .ToList()
-                    .FirstOrDefault();
-
             var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, GetCurrentUser());
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
@@ -307,21 +301,10 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());
                 model.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
-
-                if (collaboration != null)
-                {
-                    model.CanViewCollaborationHistory = CanViewHistory(collaboration, GetCurrentUser());
-                }
-
                 result = View(builder.ViewName, model);
             }
             else
             {
-                if (collaboration != null)
-                {
-                    viewModel.CanViewCollaborationHistory = CanViewHistory(collaboration, GetCurrentUser());
-                }
-
                 result = View(builder.ViewName, viewModel);
             }
 
