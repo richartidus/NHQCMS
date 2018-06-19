@@ -6,7 +6,6 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -34,11 +33,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger _logger;
 
         /// <summary>
-        /// Service for interacting with <see cref="Account"/> entities.
-        /// </summary>
-        private readonly IAccountService _accountService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaborationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -48,16 +42,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public DocumentCollaborationService(
             UnitOfWork unitOfWork,
             ICollaborationMailSender mailSender,
-            ILogger logger,
-            IAccountService accountService)
+            ILogger logger)
             : base(unitOfWork)
         {
             _collaborationMailSender = mailSender
                 ?? throw new ArgumentNullException(nameof(mailSender), "Cannot be null.");
             _logger = logger
                 ?? throw new ArgumentNullException(nameof(logger), "Cannot be null.");
-            _accountService = accountService
-                ?? throw new ArgumentNullException(nameof(Account), "Cannot be null.");
         }
 
         /// <summary>
