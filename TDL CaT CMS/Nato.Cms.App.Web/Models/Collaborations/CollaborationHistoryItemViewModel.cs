@@ -15,9 +15,21 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// <param name="collaboration">The collaboration to set.</param>
         public CollaborationHistoryItemViewModel(DocumentCollaboration collaboration)
         {
-            Collaboration = collaboration
-                ?? throw new ArgumentNullException($"{nameof(collaboration)} cannot be null.");
+            if (collaboration == null)
+            {
+                throw new ArgumentNullException($"{nameof(collaboration)} cannot be null.");
+            }
+
+            CollaborationId = collaboration.Id;
+            StartDate = collaboration.StartDate;
+            EndDate = collaboration.EndDate;
+            DisplayName = collaboration.OriginatorUser.DisplayName;
         }
+
+        /// <summary>
+        /// Gets or sets the Id of the collaboration.
+        /// </summary>
+        public int CollaborationId { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the current <see cref="User"/> can view the collaboration history.
@@ -25,8 +37,18 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         public bool CanViewCollaborationHistory { get; set; }
 
         /// <summary>
-        /// Gets or sets the document collaboration in context of the collaboration history.
+        /// Gets or sets the display name of the originator.
         /// </summary>
-        public DocumentCollaboration Collaboration { get; set; }
+        public string DisplayName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the start date of the collaboration.
+        /// </summary>
+        public DateTime StartDate { get; set; }
+
+        /// <summary>
+        /// Gets or sets the end date of the collaboration.
+        /// </summary>
+        public DateTime? EndDate { get; set; }
     }
 }
