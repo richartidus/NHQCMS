@@ -20,21 +20,21 @@
                     @foreach (var collaboration in Model.Collaborations.ToList())
                     {
                         <tr>
-                            <td>@collaboration.Collaboration.OriginatorUser.DisplayName</td>
-                            <td>@collaboration.Collaboration.StartDate</td>
-                            <td>@collaboration.Collaboration.EndDate</td>
-                            @if (collaboration.CanViewCollaborationHistory)
-                            {
+                            <td>@collaboration.DisplayName</td>
+                            <td>@collaboration.StartDate</td>
+                            <td>@collaboration.EndDate</td>
                             <td>
-                                @Ajax.ModalLink(
-                                              "Details",
-                                              $"{Model.DocumentNumber} Collaboration History",
-                                              "CollaborationHistoryModal",
-                                              "Collaboration",
-                                              new { id = collaboration.Collaboration.Id },
-                                              new { @class = "btn btn-primary pull-right" })
+                                @if (collaboration.CanViewCollaborationHistory)
+                                {
+                                    @Ajax.ModalLink(
+                                                  "Details",
+                                                  $"{Model.DocumentNumber} Collaboration History",
+                                                  "CollaborationHistoryModal",
+                                                  "Collaboration",
+                                                  new { id = collaboration.CollaborationId },
+                                                  new { @class = "btn btn-primary pull-right" })
+                                }
                             </td>
-                            }
                         </tr>
                     }
                 </tbody>
