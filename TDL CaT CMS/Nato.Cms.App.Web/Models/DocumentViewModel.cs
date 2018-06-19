@@ -102,10 +102,5 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the details of a draft document (or null if the document contains no draft copy).
         /// </summary>
         public DocumentsDraftViewModel Draft { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the current <see cref="User"/> can view the collaboration history.
-        /// </summary>
-        public bool CanViewCollaborationHistory { get; set; }
     }
 }
