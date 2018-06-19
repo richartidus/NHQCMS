@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Builders.Collaborations;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
@@ -585,7 +586,20 @@ namespace Nato.Cms.App.Web.Models.Documents
             var collaborations = _collaborationService.GetAll()
                 .Where(collaboration => collaboration.Revision.Document.Id == Document.Id);
 
-            var collaborationHistoryModalViewModel = new CollaborationHistoryViewModel(collaborations, Document.DocumentNumber);
+            var collaborationViewModels = new List<CollaborationHistoryItemViewModel>();
+
+            foreach (var collaboration in collaborations)
+            {
+                collaborationViewModels.Add(
+                    _collaborationHistoryItemViewModelBuilder
+                    .SetCollaboration(collaboration)
+                    .SetCurrentUser(User)
+                    .Build());
+            }
+
+            var collaborationHistoryModalViewModel = new CollaborationHistoryViewModel(
+                collaborationViewModels,
+                Document.DocumentNumber);
 
             return collaborationHistoryModalViewModel;
         }
