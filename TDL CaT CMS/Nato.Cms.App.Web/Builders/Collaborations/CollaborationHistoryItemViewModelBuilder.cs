@@ -3,6 +3,7 @@ using System.Linq;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Builders.Collaborations
@@ -28,11 +29,6 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
         private User _currentUser;
 
         /// <summary>
-        /// Property for finding out whether the current user can view the collaboration history or not.
-        /// </summary>
-        private bool _canViewHistory;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="CollaborationHistoryItemViewModelBuilder"/> class.
         /// </summary>
         /// <param name="collaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
@@ -50,11 +46,11 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
         public CollaborationHistoryItemViewModel Build()
         {
             Validate();
-            GetViewingPermission();
-            var viewModel = new CollaborationHistoryItemViewModel(_collaboration);
-            viewModel.CanViewCollaborationHistory = _canViewHistory;
 
-            return viewModel;
+            return new CollaborationHistoryItemViewModel(_collaboration)
+            {
+                CanViewCollaborationHistory = _collaboration.UserIsPartOfCollaboration(_currentUser)
+            };
         }
 
         /// <summary>
@@ -68,7 +64,6 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
                 ?? throw new ArgumentNullException($"{nameof(collaboration)} cannot be null.");
             return this;
         }
-
 
         /// <summary>
         /// Method for setting the current <see cref="User"/>.
@@ -94,28 +89,6 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
                 .Where(c => c.Revision.Id == id)
                 .Distinct()
                 .FirstOrDefault();
-
-            return this;
-        }
-
-        /// <summary>
-        /// Method for getting and setting the viewing permission of the document collaboration history.
-        /// </summary>
-        /// <returns>This builder.</returns>
-        private CollaborationHistoryItemViewModelBuilder GetViewingPermission()
-        {
-            if (_collaboration.OriginatorUser.Id == _currentUser.Id)
-            {
-                _canViewHistory = true;
-            }
-
-            foreach (var collaborator in _collaboration.Collaborators)
-            {
-                if (_currentUser.Id == collaborator.User.Id)
-                {
-                    _canViewHistory = true;
-                }
-            }
 
             return this;
         }
