@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         {
             if (collaboration == null)
             {
-                throw new ArgumentNullException($"{nameof(collaboration)} cannot be null.");
+                throw new ArgumentNullException(nameof(collaboration), $"{nameof(collaboration)} cannot be null.");
             }
 
             CollaborationId = collaboration.Id;

@@ -2,6 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Builders.Collaborations;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -42,7 +43,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Collaborations
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("Value cannot be null.\r\nParameter name: collaborationService cannot be null.", ex.Message);
+                Assert.AreEqual("collaborationService", ex.ParamName);
             }
         }
 
@@ -60,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Collaborations
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("Value cannot be null.\r\nParameter name: collaboration cannot be null.", ex.Message);
+                Assert.AreEqual("collaboration", ex.ParamName);
             }
         }
 
@@ -78,15 +79,15 @@ namespace Nato.Cms.App.Web.Tests.Builders.Collaborations
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("Value cannot be null.\r\nParameter name: user cannot be null.", ex.Message);
+                Assert.AreEqual("user", ex.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that when you try to call Build without setting the collaboration, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you try to call Build without setting the collaboration, it throws an <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
-        public void Build_WithoutSettingCollaboration_ThrowsArgumentNullException()
+        public void Build_WithoutSettingCollaboration_ThrowsBuilderException()
         {
             try
             {
@@ -95,19 +96,19 @@ namespace Nato.Cms.App.Web.Tests.Builders.Collaborations
                     .SetCurrentUser(UserModels.GetValidUser(1))
                     .Build();
 
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+                Assert.Fail($"{nameof(BuilderException)} not thrown");
             }
-            catch (ArgumentNullException ex)
+            catch (BuilderException ex)
             {
-                Assert.AreEqual("Value cannot be null.\r\nParameter name: _collaboration has not been set or SetCollaboration not called.", ex.Message);
+                Assert.AreEqual("_collaboration", ex.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that when you try to call Build without setting the current user, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you try to call Build without setting the current user, it throws an <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
-        public void Build_WithoutSettingCurrentUser_ThrowsArgumentNullException()
+        public void Build_WithoutSettingCurrentUser_ThrowsBuilderException()
         {
             try
             {
@@ -116,11 +117,11 @@ namespace Nato.Cms.App.Web.Tests.Builders.Collaborations
                     .SetCollaboration(new Mock<DocumentCollaboration>().Object)
                     .Build();
 
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+                Assert.Fail($"{nameof(BuilderException)} not thrown");
             }
-            catch (ArgumentNullException ex)
+            catch (BuilderException ex)
             {
-                Assert.AreEqual("Value cannot be null.\r\nParameter name: _currentUser has not been set or SetCurrentUser not called.", ex.Message);
+                Assert.AreEqual("_currentUser", ex.ParamName);
             }
         }
     }

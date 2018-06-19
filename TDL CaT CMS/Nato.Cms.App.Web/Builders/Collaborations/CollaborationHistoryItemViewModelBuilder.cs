@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Nato.Cms.App.Web.Models.Collaborations;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Extensions;
@@ -36,7 +37,7 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
             IDocumentCollaborationService collaborationService)
         {
             _collaborationService = collaborationService
-                ?? throw new ArgumentNullException($"{nameof(collaborationService)} cannot be null.");
+                ?? throw new ArgumentNullException(nameof(collaborationService), $"Collaboration Service cannot be null.");
         }
 
         /// <summary>
@@ -61,7 +62,7 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
         public CollaborationHistoryItemViewModelBuilder SetCollaboration(DocumentCollaboration collaboration)
         {
             _collaboration = collaboration
-                ?? throw new ArgumentNullException($"{nameof(collaboration)} cannot be null.");
+                ?? throw new ArgumentNullException(nameof(collaboration), $"Collaboration cannot be null.");
             return this;
         }
 
@@ -73,7 +74,7 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
         public CollaborationHistoryItemViewModelBuilder SetCurrentUser(User user)
         {
             _currentUser = user
-                ?? throw new ArgumentNullException($"{nameof(user)} cannot be null.");
+                ?? throw new ArgumentNullException(nameof(user), $"User cannot be null.");
 
             return this;
         }
@@ -100,12 +101,12 @@ namespace Nato.Cms.App.Web.Builders.Collaborations
         {
             if (_collaboration == null)
             {
-                throw new ArgumentNullException($"{nameof(_collaboration)} has not been set or {nameof(SetCollaboration)} not called.");
+                throw new BuilderException($"Collaboration has not been set. {nameof(SetCollaboration)} not called.", nameof(_collaboration));
             }
 
             if (_currentUser == null)
             {
-                throw new ArgumentNullException($"{nameof(_currentUser)} has not been set or {nameof(SetCurrentUser)} not called.");
+                throw new BuilderException($"Current user has not been set. {nameof(SetCurrentUser)} not called.", nameof(_currentUser));
             }
         }
     }
