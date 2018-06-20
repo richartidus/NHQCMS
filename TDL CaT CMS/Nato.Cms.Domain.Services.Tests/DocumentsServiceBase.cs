@@ -161,8 +161,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 unitOfWorkMock.Object,
                 new CollaborationMailSender(
                     MockNotificationService.Object,
-                    new Mock<IUrlService>().Object,
-                    new Mock<IGroupService>().Object),
+                    new Mock<IUrlService>().Object),
                 mockLogger.Object);
         }
 
@@ -183,24 +182,9 @@ namespace Nato.Cms.Domain.Models.Tests
                     LastName = surname,
                     NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
                     Nationality = new Nation("United Kingdom"),
-                    Accounts = CreateAccounts()
+                    Accounts = new List<Account>()
                 },
                 right);
-        }
-
-        /// <summary>
-        /// Factory method to create a list of <see cref="Account"/>s for use in tests.
-        /// </summary>
-        /// <returns>A list of <see cref="Account"/>s.</returns>
-        protected ICollection<Account> CreateAccounts()
-        {
-            var accounts = new List<Account>();
-            for (int i = 0; i < 15; i++)
-            {
-                accounts.Add(AccountModels.GetValidAccount(AccountRole.HeadOfDelegation, i));
-            }
-
-            return accounts;
         }
 
         /// <summary>
