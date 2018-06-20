@@ -159,7 +159,10 @@ namespace Nato.Cms.Domain.Models.Tests
 
             CollaborationService = new DocumentCollaborationService(
                 unitOfWorkMock.Object,
-                new CollaborationMailSender(MockNotificationService.Object, new Mock<IUrlService>().Object),
+                new CollaborationMailSender(
+                    MockNotificationService.Object,
+                    new Mock<IUrlService>().Object,
+                    new Mock<IGroupService>().Object),
                 mockLogger.Object);
         }
 
