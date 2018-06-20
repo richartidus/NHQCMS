@@ -114,8 +114,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Send message to collaborators.
             AddMessageToCollaboration(collaboration, collaborationDetails.Message, collaborationDetails.User);
-            _collaborationMailSender
-                .NotifyHeadOfDelegatesNewCollaboration(collaboration);
             return collaboration;
         }
 
@@ -315,6 +313,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         .SetReason(CollaborationChangeReason.NewCollaborators)
                         .SetNewCollaborators(collaborators.Distinct())
                         .NotifyCollaborators(null);
+
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaborators)
+                        .NotifyHeadOfDelegatesNewCollaborators(collaborators);
                 }
                 catch (SmtpException smtpException)
                 {
@@ -327,10 +330,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     HandleException("An error occurred while starting the collaboration.", exception);
                 }
             }
-
-            _collaborationMailSender
-                .SetNewCollaborators(collaborators.Distinct().ToList())
-                .NotifyHeadOfDelegatesNewCollaboration(collaboration);
         }
 
         /// <summary>
@@ -700,6 +699,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         .SetReason(CollaborationChangeReason.NewCollaboration)
                         .SetCustomMessage(message)
                         .NotifyCollaborators(currentUser);
+
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaborators)
+                        .NotifyHeadOfDelegatesNewCollaborators(collaboration.Collaborators);
+
                     transaction.Commit();
                 }
                 catch (SmtpException smtpException)
