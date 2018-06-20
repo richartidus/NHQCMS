@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.Domain.Services
@@ -33,6 +34,11 @@ namespace Nato.Cms.Domain.Services
         /// Responsible for calculation and interaction with URLs.
         /// </summary>
         private readonly IUrlService _urlService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Group"/> entities.
+        /// </summary>
+        private readonly IGroupService _groupService;
 
         /// <summary>
         /// Relating to the <see cref="Revision"/> under collaboration.
@@ -64,10 +70,15 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications.</param>
         /// <param name="urlService">The service for interaction with URL entities.</param>
-        public CollaborationMailSender(INotificationService notificationService, IUrlService urlService)
+        /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
+        public CollaborationMailSender(
+            INotificationService notificationService,
+            IUrlService urlService,
+            IGroupService groupService)
         {
             _notificationService = notificationService;
             _urlService = urlService;
+            _groupService = groupService;
         }
 
         /// <summary>
@@ -185,39 +196,38 @@ namespace Nato.Cms.Domain.Services
         /// <param name="collaboration">The collaboration with the collaborators to get the Head of Delegations for.</param>
         public void NotifyHeadOfDelegatesNewCollaboration(DocumentCollaboration collaboration)
         {
-            var headOfDelegates = new List<User>();
-            if (!_newCollaborators.Any())
-            {
-                headOfDelegates = collaboration
+            var groups = collaboration
                 .Collaborators
-                .Select(c => c.User)
-                .SelectMany(u => u.Accounts)
+                .SelectMany(c => c.User.Accounts)
                 .Select(g => g.Group)
-                .SelectMany(a => a.Accounts)
-                .Where(g => g.Role == AccountRole.HeadOfDelegation && g.Status == AccountStatus.Activated)
-                .Select(u => u.User)
                 .Distinct()
-                .ToList()
-                ?? throw new ArgumentNullException(nameof(collaboration), "Cannot be null.");
-                SetNewCollaborators(collaboration.Collaborators);
-            }
-            else
-            {
-                headOfDelegates = _newCollaborators
-                .Select(c => c.User)
-                .SelectMany(u => u.Accounts)
-                .Select(g => g.Group)
-                .SelectMany(a => a.Accounts)
-                .Where(g => g.Role == AccountRole.HeadOfDelegation && g.Status == AccountStatus.Activated)
-                .Select(u => u.User)
-                .Distinct()
-                .ToList()
-                ?? throw new ArgumentNullException(nameof(_newCollaborators), "Cannot be null.");
-            }
+                .ToList();
 
-            SetDocumentCollaboration(collaboration);
-            SetReason(CollaborationChangeReason.NewCollaborators);
-            NotifyHeadOfDelegates(headOfDelegates);
+            var collaboratorBuffer = new List<Collaborator>();
+
+            foreach (var group in groups)
+            {
+                foreach (var collaborator in collaboration.Collaborators)
+                {
+                    foreach (var account in collaborator.User.Accounts)
+                    {
+                        if (account.Group.Id == group.Id)
+                        {
+                            collaboratorBuffer.Add(collaborator);
+                            break;
+                        }
+                    }
+                }
+
+                var hods = GetHeadOfDelegations(group);
+
+                collaboratorBuffer.Distinct();
+                SetNewCollaborators(collaboratorBuffer);
+                SetDocumentCollaboration(collaboration);
+                SetReason(CollaborationChangeReason.NewCollaborators);
+                NotifyHeadOfDelegates(GetHeadOfDelegations(group));
+                collaboratorBuffer = new List<Collaborator>();
+            }
         }
 
         /// <summary>
@@ -282,6 +292,28 @@ namespace Nato.Cms.Domain.Services
                     "Document",
                     message.Collaboration.Revision.Document.Id);
             }
+        }
+
+        /// <summary>
+        /// Gets all the Heads of Delegation for the given <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to get all the Heads of delegations for.</param>
+        /// <returns>A list of Heads of Delegation.</returns>
+        private List<User> GetHeadOfDelegations(Group group)
+        {
+            if (!group.Accounts.Any())
+            {
+                group = _groupService.Get(group.Id);
+            }
+
+            var hods = group
+                .Accounts
+                .Where(a => a.Role == AccountRole.HeadOfDelegation && a.Status == AccountStatus.Activated)
+                .Select(u => u.User)
+                .Distinct()
+                .ToList();
+
+            return hods;
         }
 
         /// <summary>
