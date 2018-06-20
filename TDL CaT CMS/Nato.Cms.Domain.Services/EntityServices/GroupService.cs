@@ -5,13 +5,14 @@ using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for the interaction with <see cref="Group"/> entities.
     /// </summary>
-    public class GroupService : BaseDbEntityService<Group>
+    public class GroupService : BaseDbEntityService<Group>, IGroupService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="GroupService"/> class.
