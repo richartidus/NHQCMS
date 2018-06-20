@@ -103,7 +103,6 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     _collaborationService.AddCollaborators(collaborators, collaboration);
-
                     returnResult = default(PartialViewResult);
                     Response.StatusCode = 200;
                 }
@@ -284,6 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 User = currentUser,
                                 Message = model.Message
                             };
+
                             _collaborationService.StartCollaboration(collaborationDetails, currentUser);
                             returnAction = default(ActionResult);
                             Response.StatusCode = 200;
@@ -353,6 +353,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a row for a <see cref="Collaborator"/>.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/>.</param>
+        /// <param name="collaborationRight">The collaboration right.</param>
         /// <returns>The partial view result for a row of a <see cref="Collaborator"/>.</returns>
         public PartialViewResult GetCollaboratorRow(int userId, CollaborationRight collaborationRight)
         {
