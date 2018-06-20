@@ -529,20 +529,5 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
                 Assert.IsTrue(ex.ModelErrors.ContainsKey("Status"));
             }
         }
-
-        /// <summary>
-        /// Generates a list of <see cref="Account"/> for testing purposes.
-        /// </summary>
-        /// <returns>A list of <see cref="Account"/>s.</returns>
-        private IQueryable<Account> GenerateAccountsList()
-        {
-            var accounts = new List<Account>();
-            for (int i = 0; i < 15; i++)
-            {
-                accounts.Add(AccountModels.GetValidAccount(AccountRole.GroupManager, i));
-            }
-
-            return accounts.AsQueryable();
-        }
     }
 }
