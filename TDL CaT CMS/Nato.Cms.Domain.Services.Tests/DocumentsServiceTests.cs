@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Models.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models.Collaborations;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.Domain.Services.Tests
@@ -365,7 +366,10 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetDocumentCollaboration_ReturnsCollaborationMailBuilder_IsCorrectType()
         {
-            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>(), It.IsAny<IUrlService>());
+            var collaborationMailBuilder = new CollaborationMailSender(
+                new Mock<INotificationService>().Object,
+                new Mock<IUrlService>().Object,
+                new Mock<IGroupService>().Object);
 
             var actual = collaborationMailBuilder.SetDocumentCollaboration(GetExpiredCollaborations().FirstOrDefault());
 
@@ -378,7 +382,10 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetDocumentCollaboration_SetWithEmptyCollaborators_ThrowsArgumentException()
         {
-            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>(), It.IsAny<IUrlService>());
+            var collaborationMailBuilder = new CollaborationMailSender(
+                new Mock<INotificationService>().Object,
+                new Mock<IUrlService>().Object,
+                new Mock<IGroupService>().Object);
             var expiredCollaborations = GetExpiredCollaborations().FirstOrDefault();
             expiredCollaborations.Collaborators.Clear();
 
@@ -399,7 +406,10 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetReason_ReturnsCollaborationMailBuilder_IsCorrectType()
         {
-            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>(), It.IsAny<IUrlService>());
+            var collaborationMailBuilder = new CollaborationMailSender(
+                new Mock<INotificationService>().Object,
+                new Mock<IUrlService>().Object,
+                new Mock<IGroupService>().Object);
 
             var actual = collaborationMailBuilder.SetReason(CollaborationChangeReason.NewCollaboration);
 
@@ -412,7 +422,10 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void SetMessage_GivenMessage_ReturnsCollaborationMailSender()
         {
-            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>(), It.IsAny<IUrlService>());
+            var collaborationMailBuilder = new CollaborationMailSender(
+                new Mock<INotificationService>().Object,
+                new Mock<IUrlService>().Object,
+                new Mock<IGroupService>().Object);
 
             var actual = collaborationMailBuilder.SetCustomMessage("Test Message");
 
@@ -453,7 +466,10 @@ namespace Nato.Cms.Domain.Services.Tests
                         Revision.Document.Id))
                 .Callback(() => correctMessageBodyWasFormed = true);
 
-            var collaborationMailBuilder = new CollaborationMailSender(MockNotificationService.Object, It.IsAny<IUrlService>());
+            var collaborationMailBuilder = new CollaborationMailSender(
+                MockNotificationService.Object,
+                new Mock<IUrlService>().Object,
+                new Mock<IGroupService>().Object);
 
             var documentCollaboration = new DocumentCollaboration(EndDateForCollaboration, Revision, UserModels.GetValidUser());
 
@@ -481,7 +497,10 @@ namespace Nato.Cms.Domain.Services.Tests
                 (user, group, category, message, controller, action, actionId) => collaborationsSentTo.Add(user));
 
             var revision = RevisionModels.GetValidRevisionWithDocument(DocumentModels.GetValidAc322DocumentModel(1));
-            var collaborationMailSender = new CollaborationMailSender(notificationService.Object, It.IsAny<IUrlService>());
+            var collaborationMailSender = new CollaborationMailSender(
+                notificationService.Object,
+                It.IsAny<IUrlService>(),
+                new Mock<IGroupService>().Object);
             var collaborationMessage = new CollaborationMessage()
             {
                 Collaboration = new DocumentCollaboration(DateTime.UtcNow, revision.Object, UserModels.GetValidUser()),
