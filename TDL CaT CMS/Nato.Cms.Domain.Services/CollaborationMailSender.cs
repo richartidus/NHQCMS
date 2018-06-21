@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
+using MoreLinq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
@@ -164,24 +165,26 @@ namespace Nato.Cms.Domain.Services
         {
             ValidateBuilder();
 
+            var userCollaborators = collaborators
+                .Where(collaborator => collaborator.User.GetGroupsWithRole(AccountRole.User).Any());
+
             // Retrieve the head of delegations for the provided collaborators.
-            var headOfDelegations = collaborators
-                    .SelectMany(collaborator => collaborator.User.GetGroupsWithRole(AccountRole.User))
-                    .SelectMany(group => group.Accounts)
-                    .SelectMany(account => account.Group.GetActiveHeadOfDelegations(account.User.GetUserOwner()))
-                    .Distinct();
+            var headOfDelegations = userCollaborators
+                .SelectMany(collaborator => collaborator.User.GetHeadOfDelegates())
+                .DistinctBy(account => account.User);
 
             foreach (var headOfDelegation in headOfDelegations)
             {
                 // For each of the head of delegations, retrieve the collaborators for them.
-                var collabboratorsForHod = collaborators
-                    .Where(m => m.User.GetActiveGroups().SelectMany(group => group.Accounts).Contains(headOfDelegation))
+                var collaboratorsForHod = userCollaborators
+                    .Where(m => m.User.IsHodForUser(headOfDelegation.User))
+                    .Distinct()
                     .ToList();
 
-                if (collabboratorsForHod.Any())
+                if (collaboratorsForHod.Any())
                 {
                     // Send the notification message for the head of delegation.
-                    var notificationMessage = NewCollaboratorsForHod(collabboratorsForHod);
+                    var notificationMessage = NewCollaboratorsForHod(collaboratorsForHod);
                     _notificationService.SendNotification(
                         headOfDelegation.User,
                         headOfDelegation.Group,
