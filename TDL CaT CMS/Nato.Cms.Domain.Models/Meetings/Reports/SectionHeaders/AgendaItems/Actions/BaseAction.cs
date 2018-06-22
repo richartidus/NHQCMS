@@ -42,6 +42,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
+        /// Gets or sets the <see cref="Classification"/> of the <see cref="BaseAction"/>.
+        /// </summary>
+        public Classification Classification { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Releasability"/> of the <see cref="BaseAction"/>.
+        /// </summary>
+        public Releasability Releasability { get; set; }
+
+        /// <summary>
         /// Gets or sets the position of the Action within the <see cref="AgendaAgendaItem"/>.
         /// </summary>
         public int Position
