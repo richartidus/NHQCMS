@@ -153,10 +153,6 @@
     <Compile Include="Migrations\201806121036093_AddClassificationPosition.Designer.cs">
       <DependentUpon>201806121036093_AddClassificationPosition.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201806221030472_AddClassificationAndReleasabilityToActionItem.cs" />
-    <Compile Include="Migrations\201806221030472_AddClassificationAndReleasabilityToActionItem.Designer.cs">
-      <DependentUpon>201806221030472_AddClassificationAndReleasabilityToActionItem.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -339,9 +335,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201806121036093_AddClassificationPosition.resx">
       <DependentUpon>201806121036093_AddClassificationPosition.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201806221030472_AddClassificationAndReleasabilityToActionItem.resx">
-      <DependentUpon>201806221030472_AddClassificationAndReleasabilityToActionItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

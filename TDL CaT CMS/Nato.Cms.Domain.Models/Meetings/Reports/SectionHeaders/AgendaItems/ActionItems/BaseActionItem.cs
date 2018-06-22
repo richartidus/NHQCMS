@@ -112,16 +112,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public bool SilenceProcedure { get; set; }
 
         /// <summary>
-        /// Gets or sets the classification of the ActionItem.
-        /// </summary>
-        public Classification Classification { get; set; }
-
-        /// <summary>
-        /// Gets or sets the releasability of the ActionItem.
-        /// </summary>
-        public Releasability Releasability { get; set; }
-
-        /// <summary>
         /// Gets or sets a value indicating whether all actionees are included.
         /// </summary>
         public bool IncludeAllActionees
