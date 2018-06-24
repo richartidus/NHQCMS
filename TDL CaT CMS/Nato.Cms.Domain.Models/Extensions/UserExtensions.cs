@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the <see cref="User"/>s <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Gets the <see cref="User"/>s <see cref="AccountRole.HeadOfDelegation"/>s.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to get the <see cref="AccountRole.HeadOfDelegation"/>s for.</param>
         /// <returns>The <see cref="AccountRole.HeadOfDelegation"/>s for the <see cref="User"/>.</returns>
