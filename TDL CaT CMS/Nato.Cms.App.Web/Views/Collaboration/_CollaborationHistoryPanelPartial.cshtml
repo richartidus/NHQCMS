@@ -20,17 +20,20 @@
                     @foreach (var collaboration in Model.Collaborations.ToList())
                     {
                         <tr>
-                            <td>@collaboration.OriginatorUser.DisplayName</td>
+                            <td>@collaboration.DisplayName</td>
                             <td>@collaboration.StartDate</td>
                             <td>@collaboration.EndDate</td>
                             <td>
-                                @Ajax.ModalLink(
-                                         "Details",
-                                         $"{Model.DocumentNumber} Collaboration History",
-                                         "CollaborationHistoryModal",
-                                         "Collaboration",
-                                         new { id = collaboration.Id },
-                                         new { @class = "btn btn-primary pull-right" })
+                                @if (collaboration.CanViewCollaborationHistory)
+                                {
+                                    @Ajax.ModalLink(
+                                                  "Details",
+                                                  $"{Model.DocumentNumber} Collaboration History",
+                                                  "CollaborationHistoryModal",
+                                                  "Collaboration",
+                                                  new { id = collaboration.CollaborationId },
+                                                  new { @class = "btn btn-primary pull-right" })
+                                }
                             </td>
                         </tr>
                     }

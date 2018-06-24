@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Interfaces;
@@ -300,7 +301,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());
                 model.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
-
                 result = View(builder.ViewName, model);
             }
             else
@@ -1278,6 +1278,32 @@ namespace Nato.Cms.App.Web.Controllers
                 Message = "You cannot access this document.",
                 Description = "Access has been restricted based on your account information."
             };
+        }
+
+        /// <summary>
+        /// Determines whether the input <see cref="User"/> can view the collaboration history of a collaboration.
+        /// </summary>
+        /// <param name="collaboration">The collaboration in question.</param>
+        /// <param name="currentUser">The <see cref="User"/> to check.</param>
+        /// <returns>Either true or false.</returns>
+        private bool CanViewHistory(DocumentCollaboration collaboration, Domain.Models.User currentUser)
+        {
+            var returnValue = false;
+
+            foreach (var collaborator in collaboration.Collaborators)
+            {
+                if (collaborator.User == currentUser)
+                {
+                    returnValue = true;
+                }
+            }
+
+            if (collaboration.OriginatorUser == currentUser)
+            {
+                returnValue = true;
+            }
+
+            return returnValue;
         }
     }
 }
