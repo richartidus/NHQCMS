@@ -32,6 +32,11 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         private MeetingAttendeeService _attendeeService;
 
         /// <summary>
+        /// The mock repository for testing.
+        /// </summary>
+        private Mock<GenericRepository<MeetingAttendee>> _mockRepository;
+
+        /// <summary>
         /// Setup the test enviornment.
         /// </summary>
         [TestInitialize]
@@ -39,7 +44,8 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         {
             _unitOfWork = UnitOfWorkMocker.MockUnitOfWork()
                 .WithRepository(UnitOfWorkMocker.MockMeetingSetup);
-            _unitOfWork.Setup(u => u.GetRepository<MeetingAttendee>()).Returns(new Mock<GenericRepository<MeetingAttendee>>().Object);
+            _mockRepository = new Mock<GenericRepository<MeetingAttendee>>();
+            _unitOfWork.Setup(u => u.GetRepository<MeetingAttendee>()).Returns(_mockRepository.Object);
             _attendeeService = new MeetingAttendeeService(_unitOfWork.Object);
         }
 
@@ -179,22 +185,24 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         /// Ensures that if the <see cref="User"/> is going to the <see cref="Meeting"/>,
         /// the <see cref="User"/> is added to the attendance list.
         /// </summary>
-        //[TestMethod]
-        //public void ChangeAttendanceStatus_GivenUserIsGoing_AddsUser()
-        //{
-        //    var meeting = new Mock<Meeting>(MockBehavior.Loose);
-        //    meeting.SetupAllProperties();
-        //    meeting.Object.Attendees = GenerateMeetingAttendeeList();
-        //    var meetingAttendee = meeting.Object.Attendees.First();
+        [TestMethod]
+        public void ChangeAttendanceStatus_GivenUserIsGoing_AddsUser()
+        {
+            var user = UserModels.GetValidUser();
+            var meeting = new Mock<Meeting>(MockBehavior.Loose);
 
-        //    meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>()
-        //    {
-        //        new Account(1) { User = meetingAttendee.User, Status = AccountStatus.Activated }
-        //    });
+            meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>()
+            {
+                new Account(1) { User = user, Status = AccountStatus.Activated }
+            });
+            meeting.Setup(mockMeeting => mockMeeting.Attendees).Returns(new List<MeetingAttendee>());
 
-        //    _attendeeService.SetAttending(meetingAttendee);
+            var meetingAttendee = new MeetingAttendee() { IsFirstMeeting = true, IsLastMeeting = true, Meeting = meeting.Object };
+            meetingAttendee.User = user;
 
-        //    Assert.IsNotNull(_attendeeService.Get(meeting.Object.Attendees.First().Id));
-        //}
+            _attendeeService.SetAttending(meetingAttendee);
+
+            _mockRepository.Verify(repo => repo.Save(It.IsAny<MeetingAttendee>()));
+        }
     }
 }
