@@ -3,19 +3,19 @@ using System.Linq.Expressions;
 using System.Net;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Domain.Models.Extensions;
-using Nato.Cms.Domain.Repositories.Extensions;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using Group = Nato.Cms.Domain.Models.Group;
-using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Controllers
 {
