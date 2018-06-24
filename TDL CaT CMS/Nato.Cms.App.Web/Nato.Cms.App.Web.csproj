@@ -257,6 +257,7 @@
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
+    <Compile Include="Builders\Collaborations\CollaborationHistoryItemViewModelBuilder.cs" />
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
     <Compile Include="Builders\Meeting\MeetingAttendeeDomainModelBuilder.cs" />
@@ -342,6 +343,7 @@
     <Compile Include="Models\CloseMeeting\DocumentNumberChangeViewModelBuilder.cs" />
     <Compile Include="Models\Collaborations\AcknowledgeCollaborationViewModel.cs" />
     <Compile Include="Models\Collaborations\AddCollaboratorsViewModel.cs" />
+    <Compile Include="Models\Collaborations\CollaborationHistoryItemViewModel.cs" />
     <Compile Include="Models\Collaborations\ExtendCollaborationViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />

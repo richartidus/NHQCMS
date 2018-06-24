@@ -59,9 +59,12 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentCollaborationService collaborationService)
             : base(logger, unitOfWork)
         {
-            _documentRevisionService = documentRevisionService;
-            _collaborationService = collaborationService;
-            _userService = userService;
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException($"{nameof(documentRevisionService)} cannot be null.");
+            _collaborationService = collaborationService
+                ?? throw new ArgumentNullException($"{nameof(collaborationService)} cannot be null.");
+            _userService = userService
+                ?? throw new ArgumentNullException($"{nameof(userService)} cannot be null.");
         }
 
         /// <summary>
@@ -350,6 +353,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a row for a <see cref="Collaborator"/>.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/>.</param>
+        /// <param name="collaborationRight">The collaboration right.</param>
         /// <returns>The partial view result for a row of a <see cref="Collaborator"/>.</returns>
         public PartialViewResult GetCollaboratorRow(int userId, CollaborationRight collaborationRight)
         {

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Builders.Collaborations;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
@@ -46,6 +47,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         private Revision _latestRevision;
 
         /// <summary>
+        /// Builder for building a <see cref="CollaborationHistoryItemViewModel"/>.
+        /// </summary>
+        private CollaborationHistoryItemViewModelBuilder _collaborationHistoryItemViewModelBuilder;
+
+        /// <summary>
         /// Gets the name of the view that is to be used with document view model
         /// </summary>
         public abstract string ViewName { get; }
@@ -84,11 +90,17 @@ namespace Nato.Cms.App.Web.Models.Documents
             CmsUser user,
             UnitOfWork unitOfWork)
         {
-            _documentRevisionService = documentRevisionService;
-            _collaborationService = collaborationService;
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException($"{nameof(documentRevisionService)} cannot be null.");
+            _collaborationService = collaborationService
+                ?? throw new ArgumentNullException($"{nameof(collaborationService)} cannot be null.");
+
+            _collaborationHistoryItemViewModelBuilder = new CollaborationHistoryItemViewModelBuilder(collaborationService);
+
             Document = document;
             User = user;
-            UnitOfWork = unitOfWork;
+            UnitOfWork = unitOfWork
+                ?? throw new ArgumentNullException($"{nameof(unitOfWork)} cannot be null.");
             ViewModel = ConstructViewModel();
 
             var permissionChecker = new PermissionChecker(
@@ -572,9 +584,18 @@ namespace Nato.Cms.App.Web.Models.Documents
         private CollaborationHistoryViewModel GetCollaborationHistoryViewModel()
         {
             var collaborations = _collaborationService.GetAll()
-                .Where(collaboration => collaboration.Revision.Document.Id == Document.Id);
+                .Where(collaboration => collaboration.Revision.Document.Id == Document.Id)
+                .ToList();
 
-            var collaborationHistoryModalViewModel = new CollaborationHistoryViewModel(collaborations, Document.DocumentNumber);
+            var collaborationViewModels = collaborations.Select(collaboration =>
+                _collaborationHistoryItemViewModelBuilder
+                .SetCollaboration(collaboration)
+                .SetCurrentUser(User)
+                .Build());
+
+            var collaborationHistoryModalViewModel = new CollaborationHistoryViewModel(
+                collaborationViewModels,
+                Document.DocumentNumber);
 
             return collaborationHistoryModalViewModel;
         }
