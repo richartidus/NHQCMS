@@ -182,8 +182,8 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         }
 
         /// <summary>
-        /// Ensures that if the <see cref="User"/> is going to the <see cref="Meeting"/>,
-        /// the <see cref="User"/> is added to the attendance list.
+        /// Ensures that if the <see cref="MeetingAttendee"/> is going to the <see cref="Meeting"/>,
+        /// the <see cref="MeetingAttendee"/> is added to the attendance list.
         /// </summary>
         [TestMethod]
         public void ChangeAttendanceStatus_GivenUserIsGoing_AddsUser()
