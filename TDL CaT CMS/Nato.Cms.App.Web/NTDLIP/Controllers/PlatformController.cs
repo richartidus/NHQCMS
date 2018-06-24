@@ -960,7 +960,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// Convert a domain <see cref="DataLink"/> to a <see cref="DataLinkViewModel"/>.
         /// </summary>
         /// <param name="dataLink"><see cref="DataLink"/> to convert to a <see cref="DataLinkViewModel"/>.</param>
-        /// <returns><see cref="DataLinkViewModel"/>.</returns> 
+        /// <returns><see cref="DataLinkViewModel"/>.</returns>
         private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
             var priorities = _priorityService.GetAll().ToList();

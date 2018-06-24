@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <param name="logger">The <see cref="ILogger"/> for the <see cref="DataLinkImplementationController"/>.</param>
         /// <param name="unitOfWork">The <see cref="UnitOfWork"/> for the <see cref="DataLinkImplementationController"/>.</param>
-        /// <param name="dataLinkService">The service for interacting with <see cref="DataLink"/> entitites.</param>
+        /// <param name="dataLinkService">The service for interacting with <see cref="DataLink"/> entities.</param>
         /// <param name="priorityService">The service for interacting with <see cref="DataLinkImplementationPriority"/> entities.</param>
         /// <param name="platformService">The service for interacting with <see cref="Platform"/> entities.</param>
         /// <param name="dataLinkImplementationService">The service for interacting with <see cref="DataLinkImplementationDetail"/> entities.</param>
@@ -242,6 +242,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     returnResult = PartialView(_pathToAddModal, viewModel);
                 }
             }
+
             return returnResult;
         }
 
