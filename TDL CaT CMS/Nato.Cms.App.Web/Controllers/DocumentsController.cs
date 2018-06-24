@@ -1153,14 +1153,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a SelectList of classifications ordered by name.
+        /// Gets a SelectList of classifications ordered by the position configured in the classification management.
         /// </summary>
-        /// <returns>SelectList of classifications ordered by name.</returns>
+        /// <returns>SelectList of classifications ordered by the position configured in the classification management.</returns>
         private SelectList GetClassificationsSelectList()
         {
             var classificationsList = new SelectList(
                 GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Name),
+                    .OrderBy(classification => classification.Position),
                 "Id",
                 "Name");
             return classificationsList;
