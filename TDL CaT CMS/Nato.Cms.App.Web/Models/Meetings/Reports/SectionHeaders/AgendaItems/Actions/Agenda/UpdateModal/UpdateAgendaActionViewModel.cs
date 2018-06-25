@@ -1,5 +1,8 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
@@ -39,6 +42,22 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         [Required]
         public int Id { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="Classification"/> of the action.
+        /// </summary>
+        [Display(Name = "Classification")]
+        public int? ClassificationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="SelectList"/> of classifications.
+        /// </summary>
+        public SelectList Classifications { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
         /// Gets or sets the description for the action.
