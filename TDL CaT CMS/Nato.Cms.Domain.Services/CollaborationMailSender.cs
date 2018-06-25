@@ -188,8 +188,8 @@ namespace Nato.Cms.Domain.Services
                         headOfDelegation.Group,
                         Notification.Categories.Information,
                         notificationMessage,
-                        "Documents",
-                        "Document",
+                        null,
+                        null,
                         _documentCollaboration.Revision.Document.Id);
                 }
             }
