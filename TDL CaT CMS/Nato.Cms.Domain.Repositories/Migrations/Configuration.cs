@@ -59,6 +59,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Set Additional Account Roles.
             new AddAdditionalAccountRolesSeeder(context).Seed();
+
+            // Set classifications to NATO Unclassified for all meetings by default.
+            new AddClassificationToMeetingSeeder(context).Seed();
         }
     }
 }
