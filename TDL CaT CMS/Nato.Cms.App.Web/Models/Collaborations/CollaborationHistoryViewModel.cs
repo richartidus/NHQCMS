@@ -15,16 +15,18 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         /// </summary>
         /// <param name="collaborations">Collaborations to construct view model with.</param>
         /// <param name="documentNumber">The number of the document.</param>
-        public CollaborationHistoryViewModel(IEnumerable<DocumentCollaboration> collaborations, string documentNumber)
+        public CollaborationHistoryViewModel(IEnumerable<CollaborationHistoryItemViewModel> collaborations, string documentNumber)
         {
-            Collaborations = collaborations ?? throw new ArgumentNullException(nameof(collaborations), "Collaborations cannot be null.");
-            DocumentNumber = documentNumber ?? throw new ArgumentNullException(nameof(documentNumber), "Document Number cannot be null.");
+            Collaborations = collaborations
+                ?? throw new ArgumentNullException(nameof(collaborations), "Collaborations cannot be null.");
+            DocumentNumber = documentNumber
+                ?? throw new ArgumentNullException(nameof(documentNumber), "Document Number cannot be null.");
         }
 
         /// <summary>
         /// Gets the Collaborations within the history of the document.
         /// </summary>
-        public IEnumerable<DocumentCollaboration> Collaborations { get; }
+        public IEnumerable<CollaborationHistoryItemViewModel> Collaborations { get; }
 
         /// <summary>
         /// Gets or sets the document number.
