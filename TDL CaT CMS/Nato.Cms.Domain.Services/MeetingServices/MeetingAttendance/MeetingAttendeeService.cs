@@ -84,15 +84,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="attendee">The attendee's status to change.</param>
         public void SetNotAttending(MeetingAttendee attendee)
         {
-            Delete(GetAttendeeId(attendee.User, attendee.Meeting));
-        }
-
-        private int GetAttendeeId(User user, Meeting meeting)
-        {
-            return GetAll()
-                .Where(m => m.User.Id == user.Id && m.Meeting.Id == meeting.Id)
-                .Select(m => m.Id)
-                .SingleOrDefault();
+            Delete(attendee.Id);
         }
 
         /// <summary>
