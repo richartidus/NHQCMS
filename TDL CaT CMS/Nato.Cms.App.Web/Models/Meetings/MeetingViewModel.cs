@@ -85,6 +85,19 @@ namespace Nato.Cms.App.Web.Models.Meetings
         public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
+        /// Gets or sets the Id of the <see cref="Classification"/> of the <see cref="Meeting"/>
+        /// </summary>
+        [Required]
+        [Display(Name = "Classification")]
+        public int ClassificationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="SelectList"/> of <see cref="Classification"/>s.
+        /// </summary>
+        [Required]
+        public SelectList Classifications { get; set; }
+
+        /// <summary>
         /// Gets or sets the model containing action drop-down options for the meeting list page.
         /// </summary>
         public MeetingDropDownViewModel MeetingDropDownModel { get; set; }

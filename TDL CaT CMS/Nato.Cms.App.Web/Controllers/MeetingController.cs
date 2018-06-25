@@ -87,6 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(int id)
         {
             var model = GenerateNewMeetingModel(id);
+            model.Classifications = GetClassificationsSelectList();
             var view = PrepareNewView(model);
             return view;
         }
@@ -602,6 +603,20 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(GetRepository<DocumentOwner>().Get(), "Id", "Name");
+        }
+
+        /// <summary>
+        /// Method for building a <see cref="SelectList"/> for <see cref="Classification"/>s.
+        /// </summary>
+        /// <returns>A <see cref="SelectList"/> of <see cref="Classification"/>s.</returns>
+        private SelectList GetClassificationsSelectList()
+        {
+            var classificationsList = new SelectList(
+                GetRepository<Classification>().Get()
+                    .OrderBy(classification => classification.Position),
+                "Id",
+                "Name");
+            return classificationsList;
         }
     }
 }
