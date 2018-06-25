@@ -1,8 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.Domain.Models
@@ -30,6 +29,32 @@ namespace Nato.Cms.Domain.Models
             }
 
             return groupAccount.Role;
+        }
+
+        /// <summary>
+        /// Gets the <see cref="User"/>s <see cref="AccountRole.HeadOfDelegation"/>s.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="AccountRole.HeadOfDelegation"/>s for.</param>
+        /// <returns>The <see cref="AccountRole.HeadOfDelegation"/>s for the <see cref="User"/>.</returns>
+        public static IEnumerable<Account> GetHeadOfDelegates(this User user)
+        {
+            return user.GetGroupsWithRole(AccountRole.User)
+                .SelectMany(group => group.GetActiveHeadOfDelegations(user.GetUserOwner()))
+                .Distinct()
+                .ToList();
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the provided user is a <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        /// <param name="user">User to determine whether the provided user is a <see cref="AccountRole.HeadOfDelegation"/>.</param>
+        /// <param name="hodUser">The <see cref="AccountRole.HeadOfDelegation"/> to check against.</param>
+        /// <returns>True or false.</returns>
+        public static bool IsHodForUser(this User user, User hodUser)
+        {
+            return user.GetHeadOfDelegates()
+                .Select(account => account.User)
+                .Contains(hodUser);
         }
 
         /// <summary>

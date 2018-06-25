@@ -1,5 +1,8 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests.Extensions
@@ -79,6 +82,33 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             mockUser.MultinationalOrganisation = multiNationalOrganisation;
             mockUser.Status = Enums.Statuses.MultinationalOrganisation;
             Assert.AreEqual($"Multi-National ({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
+        }
+
+        /// <summary>
+        /// Ensures that the Head of Delegations for the user is returned.
+        /// </summary>
+        [TestMethod]
+        public void GetHeadOfDelegates_WithValidUser_ReturnsHeadOfDelegatesForUser()
+        {
+            var mockUser = UserModels.GetValidUser(5);
+            var group = GroupModels.GetValidGroup();
+            var hod = AccountModels.CreateUserAccountLinkedToGroup(group);
+            hod.Role = AccountRole.HeadOfDelegation;
+            hod.Status = AccountStatus.Activated;
+            mockUser.Accounts.Add(
+                new Account()
+                {
+                    Role = AccountRole.User,
+                    Status = AccountStatus.Activated,
+                    Group = group
+                });
+
+            group.Accounts.Add(mockUser.Accounts.FirstOrDefault());
+            group.Accounts.Add(hod);
+
+            var returnedHod = mockUser.GetHeadOfDelegates();
+
+            Assert.AreEqual(hod, returnedHod.First());
         }
     }
 }
