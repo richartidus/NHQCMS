@@ -187,10 +187,7 @@ namespace Nato.Cms.Domain.Services
                         headOfDelegation.User,
                         headOfDelegation.Group,
                         Notification.Categories.Information,
-                        notificationMessage,
-                        null,
-                        null,
-                        _documentCollaboration.Revision.Document.Id);
+                        notificationMessage);
                 }
             }
 
