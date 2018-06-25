@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings;
@@ -14,6 +15,10 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
     /// </summary>
     public class MeetingAttendeeService : BaseDbEntityService<MeetingAttendee>, IMeetingAttendeeService
     {
+        /// <summary>
+        /// Private member variable to validate.
+        /// </summary>
+        private MeetingAttendee _attendee;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendeeService"/> class.
@@ -71,10 +76,12 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="attendee">The attendee's status to change.</param>
         public void SetAttending(MeetingAttendee attendee)
         {
-            ValidateUserIsInGroup(attendee.User, attendee.Meeting.Group);
-            if (attendee.Meeting.Attendees.Any(m => m.User.Id == attendee.User.Id) == false)
+            _attendee = attendee;
+            Validate();
+            ValidateUserIsInGroup(_attendee.User, _attendee.Meeting.Group);
+            if (attendee.Meeting.Attendees.Any(m => m.User.Id == _attendee.User.Id) == false)
             {
-                Save(attendee);
+                Save(_attendee);
             }
         }
 
@@ -84,7 +91,20 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="attendee">The attendee's status to change.</param>
         public void SetNotAttending(MeetingAttendee attendee)
         {
+            _attendee = attendee;
+            Validate();
             Delete(attendee.Id);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="MeetingAttendee"/> model is in a valid state before saving/deleting.
+        /// </summary>
+        private void Validate()
+        {
+            if (_attendee == null)
+            {
+                throw new ArgumentNullException(nameof(_attendee), "Cannot be null.");
+            }
         }
 
         /// <summary>
