@@ -41,11 +41,21 @@ namespace Nato.Cms.App.Web.Builders
         /// Sets the <see cref="MeetingAttendee"/> status of whether this is the users first or last meeting.
         /// </summary>
         /// <param name="isFirstMeeting">A boolean variable indicating if this is the users first meeting.</param>
-        /// <param name="isLastMeeting">A boolean variable indicating if this is the users last meeting.</param>
         /// <returns>This builder.</returns>
-        public MeetingAttendeeDomainModelBuilder SetFirstOrLastMeeting(bool isFirstMeeting, bool isLastMeeting)
+        public MeetingAttendeeDomainModelBuilder SetFirstMeeting(bool isFirstMeeting)
         {
             _isFirstMeeting = isFirstMeeting;
+
+            return this;
+        }
+
+        /// <summary>
+        /// Method for setting the meeting status.
+        /// </summary>
+        /// <param name="isLastMeeting">A boolean variable indication if this is the users last meeting.</param>
+        /// <returns>This builder.</returns>
+        public MeetingAttendeeDomainModelBuilder SetLastMeeting(bool isLastMeeting)
+        {
             _isLastMeeting = isLastMeeting;
 
             return this;

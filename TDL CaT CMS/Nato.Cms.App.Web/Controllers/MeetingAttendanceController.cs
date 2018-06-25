@@ -128,7 +128,8 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingAttendee = builder
                 .SetUser(GetCurrentUser())
                 .SetMeeting(GetRepository<Meeting>().Get(viewModel.MeetingId))
-                .SetFirstOrLastMeeting(viewModel.FirstMeeting, viewModel.LastMeeting)
+                .SetFirstMeeting(viewModel.FirstMeeting)
+                .SetLastMeeting(viewModel.LastMeeting)
                 .Build();
 
             if (viewModel.AttendanceStatus == MeetingAttendanceStatus.Going)
