@@ -25,13 +25,11 @@ namespace Nato.Cms.Domain.Models.Meetings
         /// <summary>
         /// Gets or sets a value indicating whether it is a user's first meeting.
         /// </summary>
-        [DisplayName("First meeting")]
         public bool IsFirstMeeting { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether it is a user's last meeting.
         /// </summary>
-        [DisplayName("Last meeting")]
         public bool IsLastMeeting { get; set; }
     }
 }
