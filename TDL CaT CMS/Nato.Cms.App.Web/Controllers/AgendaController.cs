@@ -5,6 +5,8 @@ using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.Agenda.PanelPartial;
@@ -33,13 +35,17 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
@@ -87,12 +93,40 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly UpdateAgendaActionItemDomainModelBuilder _updateAgendaActionItemDomainModelBuilder;
 
         /// <summary>
+        ///  Builder for building the editor template for <see cref="Releasability"/>.
+        /// </summary>
+        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
+
+        /// <summary>
+        /// Builder for building individual members of the <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        private readonly ReleasabilityMembersViewModelBuilder _releasabilityMembersViewModelBuilder;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Nation"/> entities.
+        /// </summary>
+        private readonly INationService _nationService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Community"/> entities.
+        /// </summary>
+        private readonly ICommunityService _communityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AgendaController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public AgendaController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        public AgendaController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
             _agendaService = new AgendaService(unitOfWork);
@@ -101,6 +135,11 @@ namespace Nato.Cms.App.Web.Controllers
             _agendaReferenceService = new AgendaReferenceService(unitOfWork);
             _agendaActionService = new AgendaActionService(unitOfWork);
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
+            _releasabilityService = new ReleasabilityService(unitOfWork);
+            _nationService = new NationService(unitOfWork, sharePointWebService);
+            _communityService = new CommunityService(unitOfWork);
+            _releasabilityMembersViewModelBuilder = new ReleasabilityMembersViewModelBuilder(_communityService, _nationService);
+            _releasabilityEditorModelBuilder = new ReleasabilityEditorModelBuilder(_releasabilityService, _releasabilityMembersViewModelBuilder);
             _updateAgendaActionItemDomainModelBuilder = new UpdateAgendaActionItemDomainModelBuilder(unitOfWork, sharePointWebService);
         }
 
@@ -807,6 +846,13 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateAgendaActionModal(int id)
         {
             var viewModel = new UpdateAgendaActionViewModel(_agendaActionService.Get(id));
+
+            viewModel.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(GetCurrentUser())
+                .Build();
+
+            viewModel.Classifications = GetClassificationsSelectList();
+
             return PartialView("_UpdateAgendaActionModal", viewModel);
         }
 
@@ -1035,6 +1081,20 @@ namespace Nato.Cms.App.Web.Controllers
             // Set the action to state that this action item raised it, then save it.
             recordAction.RecordActionItem = recordActionItem;
             GetRepository<RecordAction>().Save(recordAction);
+        }
+
+        /// <summary>
+        /// Method for building a <see cref="SelectList"/> for <see cref="Classification"/>s.
+        /// </summary>
+        /// <returns>A <see cref="SelectList"/> of <see cref="Classification"/>s.</returns>
+        private SelectList GetClassificationsSelectList()
+        {
+            var classificationsList = new SelectList(
+                GetRepository<Classification>().Get()
+                    .OrderBy(classification => classification.Position),
+                "Id",
+                "Name");
+            return classificationsList;
         }
     }
 }
