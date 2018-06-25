@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// Participating Entity.
         /// </param>
         /// <returns>
-        /// Boolean value as to whether the provdied <see cref="Account"/> is the last active Head of Delegation.
+        /// Boolean value as to whether the provided <see cref="Account"/> is the last active Head of Delegation.
         /// </returns>
         bool IsLastHodOfParticipatingEntity(Account account);
     }
