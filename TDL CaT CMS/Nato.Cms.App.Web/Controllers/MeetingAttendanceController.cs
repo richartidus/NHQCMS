@@ -27,12 +27,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interacting with <see cref="MeetingAttendee"/> entities.
         /// </summary>
-        private IMeetingAttendeeService _meetingAttendeeService;
+        private readonly IMeetingAttendeeService _meetingAttendeeService;
 
         /// <summary>
         /// Service for interacting with <see cref="Meeting"/> entities.
         /// </summary>
-        private IMeetingService _meetingService;
+        private readonly IMeetingService _meetingService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendanceController"/> class.
