@@ -400,10 +400,14 @@ namespace Nato.Cms.Domain.Services
                 notification.User.Email,
                 notification.User.AdditionalEmail);
             email.Subject = "New CMS Notification";
-            email.Body = notification.Message
+
+            if (!notification.Message.Contains("You have been notified as their Head of Delegation."))
+            {
+                email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine
                          + "Use the following link to open this notification in the CMS: "
                          + _urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
+            }
 
             _mailHandler.SendMessage(email);
         }
