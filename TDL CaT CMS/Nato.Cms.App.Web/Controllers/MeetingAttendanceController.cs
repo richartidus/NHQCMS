@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (_meetingAttendeeService.GetAttendanceStatus(
                 user,
-                _meetingService.Get(id)) == MeetingAttendanceStatus.Going)
+                meeting) == MeetingAttendanceStatus.Going)
             {
                 meetingAttendee = _meetingAttendeeService.GetAttendee(user, meeting);
             }
