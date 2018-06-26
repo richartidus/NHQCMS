@@ -51,10 +51,6 @@
 }
 
 <script type="text/javascript">
-    $("#confirmAttendanceButton").click(function () {
-        $('#@formId').trigger('attendanceStatusUpdated');
-    })
-
     function onBeginFormAjax() {
         /// <summary>
         /// Changes the submit button to a processing button when beginning the AJAX submit.
@@ -74,6 +70,7 @@
         /// <summary>
         /// Closes the modal and reloads the action item panel on successful response.
         /// </summary >
+        $('#@formId').trigger('attendanceStatusUpdated');
         $('#ajaxModal').modal('hide');
     }
 </script>
