@@ -93,7 +93,15 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         {
             _attendee = attendee;
             Validate();
-            Delete(attendee.Id);
+            if (attendee.Id == 0)
+            {
+                _attendee = GetAll()
+                    .Where(m => m.Meeting.Id == attendee.Meeting.Id && m.User.Id == attendee.User.Id)
+                    .Distinct()
+                    .Single();
+            }
+
+            Delete(_attendee.Id);
         }
 
         /// <summary>
