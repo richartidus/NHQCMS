@@ -66,8 +66,13 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the old implementation of <see cref="MeetingAttendee"/>s to convert to new model.
         /// </summary>
+        /// <remarks>
+        /// This property can be deleted after the migration:
+        /// AddFirstOrLastMeetingToMeetingAttendees
+        /// has been run on the NATO REACH servers.
+        /// </remarks>
         [Obsolete("Used for converting old meeting data, use Attendees instead.")]
-        public virtual ICollection<User> AttendeesOLD { get; set; }
+        public virtual ICollection<User> AttendeesOld { get; set; }
 
         /// <summary>
         /// Gets or sets the planned start date for the meeting.
