@@ -59,6 +59,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Set Additional Account Roles.
             new AddAdditionalAccountRolesSeeder(context).Seed();
+
+            // Converts old implementations of MeetingAttendees to the new implementation of MeetingAttendees.
+            new SetMeetingAttendeeSeeder(context).Seed();
         }
     }
 }

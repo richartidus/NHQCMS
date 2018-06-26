@@ -166,6 +166,7 @@
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
+    <Compile Include="Migrations\Seeders\SetMeetingAttendeeSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeCreatePermissionSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\InitialDataSeeder.cs" />
