@@ -94,7 +94,6 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
                 new Group("defaultGroup"),
                 1);
 
-            meetingAttendee.Meeting.Attendees = new List<MeetingAttendee>();
             meetingAttendee.Meeting.Attendees = GenerateMeetingAttendeeList();
 
             Assert.AreEqual(MeetingAttendanceStatus.Going, _attendeeService.GetAttendanceStatus(
