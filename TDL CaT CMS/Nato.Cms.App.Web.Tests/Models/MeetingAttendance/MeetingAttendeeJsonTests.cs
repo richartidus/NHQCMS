@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models.MeetingAttendance;
@@ -22,17 +23,8 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestInitialize]
         public void CreateAttendee()
         {
-            _attendee = new MeetingAttendee()
-            {
-                Id = It.IsAny<int>(),
-                User = UserModels.GetValidUser(),
-                Meeting = new Meeting(
-                    It.IsAny<int>(),
-                    DateTime.UtcNow,
-                    DateTime.UtcNow.AddDays(1),
-                    new Group("defaultGroup"),
-                    It.IsAny<int>())
-            };
+            var meeting = MeetingModels.GetValidMeeting();
+            _attendee = meeting.Attendees.FirstOrDefault();
         }
 
         /// <summary>
