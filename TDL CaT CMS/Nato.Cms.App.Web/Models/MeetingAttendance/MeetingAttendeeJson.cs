@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendeeJson"/> class.
         /// </summary>
-        /// <param name="user">User to construct the Json object with.</param>
+        /// <param name="meetingAttendee">The attendee to construct the Json object with.</param>
         public MeetingAttendeeJson(MeetingAttendee meetingAttendee)
         {
             if (meetingAttendee == null)
