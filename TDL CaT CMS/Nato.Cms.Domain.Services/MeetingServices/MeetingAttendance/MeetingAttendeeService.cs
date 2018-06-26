@@ -16,11 +16,6 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
     public class MeetingAttendeeService : BaseDbEntityService<MeetingAttendee>, IMeetingAttendeeService
     {
         /// <summary>
-        /// Private member variable to validate.
-        /// </summary>
-        private MeetingAttendee _attendee;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendeeService"/> class.
         /// </summary>
         /// <param name="unitOfWork">The unit of work for interacting with database entities.</param>
@@ -76,12 +71,10 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="attendee">The attendee's status to change.</param>
         public void SetAttending(MeetingAttendee attendee)
         {
-            _attendee = attendee;
-            Validate();
-            ValidateUserIsInGroup(_attendee.User, _attendee.Meeting.Group);
-            if (attendee.Meeting.Attendees.Any(m => m.User.Id == _attendee.User.Id) == false)
+            ValidateUserIsInGroup(attendee.User, attendee.Meeting.Group);
+            if (attendee.Meeting.Attendees.Any(m => m.User.Id == attendee.User.Id) == false)
             {
-                Save(_attendee);
+                Save(attendee);
             }
         }
 
@@ -91,28 +84,15 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         /// <param name="attendee">The attendee's status to change.</param>
         public void SetNotAttending(MeetingAttendee attendee)
         {
-            _attendee = attendee;
-            Validate();
             if (attendee.Id == 0)
             {
-                _attendee = GetAll()
+                attendee = GetAll()
                     .Where(m => m.Meeting.Id == attendee.Meeting.Id && m.User.Id == attendee.User.Id)
                     .Distinct()
                     .Single();
             }
 
-            Delete(_attendee.Id);
-        }
-
-        /// <summary>
-        /// Ensures that the <see cref="MeetingAttendee"/> model is in a valid state before saving/deleting.
-        /// </summary>
-        private void Validate()
-        {
-            if (_attendee == null)
-            {
-                throw new ArgumentNullException(nameof(_attendee), "Cannot be null.");
-            }
+            Delete(attendee.Id);
         }
 
         /// <summary>
