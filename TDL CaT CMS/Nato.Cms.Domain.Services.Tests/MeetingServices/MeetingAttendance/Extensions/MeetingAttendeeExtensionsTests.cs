@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance.Exten
         }
 
         /// <summary>
-        /// Ensures that when using the <see cref="MeetingAtttendanceDisplayValue"/> method, it returns the correct value.
+        /// Ensures that when using the <see cref="MeetingAttendeeExtensions.MeetingAttendanceDisplayValue(MeetingAttendee)"/> method, it returns the correct value.
         /// </summary>
         [TestMethod]
         public void GetMeetingAttendanceDisplayValue_IsFirstMeeting_ReturnsFirstMeetingString()
