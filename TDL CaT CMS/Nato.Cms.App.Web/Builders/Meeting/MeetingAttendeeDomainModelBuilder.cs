@@ -31,13 +31,6 @@ namespace Nato.Cms.App.Web.Builders
         private bool _isLastMeeting;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MeetingAttendeeDomainModelBuilder"/> class.
-        /// </summary>
-        public MeetingAttendeeDomainModelBuilder()
-        {
-        }
-
-        /// <summary>
         /// Sets the <see cref="MeetingAttendee"/> status of whether this is the users first or last meeting.
         /// </summary>
         /// <param name="isFirstMeeting">A boolean variable indicating if this is the users first meeting.</param>
