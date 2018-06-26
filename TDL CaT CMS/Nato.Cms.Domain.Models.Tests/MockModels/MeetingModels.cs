@@ -37,36 +37,30 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockMeeting.SetupGet(meeting => meeting.Releasability).Returns(() => ReleasabilityModels.GetValidReleasability());
             mockMeeting.SetupGet(meeting => meeting.Attendees).Returns(() => new List<MeetingAttendee>()
             {
-                new MeetingAttendee(1)
-                {
-                    Meeting = new Meeting(
-                        1,
-                        new DateTime(1995, 6, 6),
-                        new DateTime(2005, 6, 6),
-                        GroupModels.GetValidGroup()),
-                    User = UserModels.GetValidUser(1)
-                },
-                new MeetingAttendee(2)
-                {
-                    Meeting = new Meeting(
-                        1,
-                        new DateTime(2005, 6, 6),
-                        new DateTime(2015, 6, 6),
-                        GroupModels.GetValidGroup()),
-                    User = UserModels.GetValidUser(2)
-                },
-                new MeetingAttendee(3)
-                {
-                    Meeting = new Meeting(
+                GetValidMeetingAttendee(1),
+                GetValidMeetingAttendee(2),
+                GetValidMeetingAttendee(3)
+            });
+
+            return mockMeeting.Object;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="MeetingAttendee"/> for use in tests.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="MeetingAttendee"/> to set.</param>
+        /// <returns>A <see cref="MeetingAttendee"/>.</returns>
+        public static MeetingAttendee GetValidMeetingAttendee(int id = 1)
+        {
+            return new MeetingAttendee(id)
+            {
+                Meeting = new Meeting(
                         1,
                         new DateTime(2015, 6, 6),
                         new DateTime(2025, 6, 6),
                         GroupModels.GetValidGroup()),
-                    User = UserModels.GetValidUser(3)
-                }
-            });
-
-            return mockMeeting.Object;
+                User = UserModels.GetValidUser(3)
+            };
         }
     }
 }
