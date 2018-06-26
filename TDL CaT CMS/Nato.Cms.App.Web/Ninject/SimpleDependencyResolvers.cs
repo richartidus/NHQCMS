@@ -42,6 +42,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IAccountService>().To<AccountService>();
             Bind<IMeetingService>().To<MeetingService>();
             Bind<IGroupService>().To<GroupService>();
+            Bind<IClassificationService>().To<ClassificationService>();
         }
     }
 }
