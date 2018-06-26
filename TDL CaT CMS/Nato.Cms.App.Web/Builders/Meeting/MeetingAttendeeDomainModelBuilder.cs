@@ -68,8 +68,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>This builder.</returns>
         public MeetingAttendeeDomainModelBuilder SetMeeting(Meeting meeting)
         {
-            _meeting = meeting
-                ?? throw new ArgumentNullException(nameof(meeting), "Cannot be null.");
+            _meeting = meeting;
             return this;
         }
 
@@ -80,8 +79,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>This builder.</returns>
         public MeetingAttendeeDomainModelBuilder SetUser(User user)
         {
-            _user = user
-                ?? throw new ArgumentNullException(nameof(user), "Cannot be null.");
+            _user = user;
             return this;
         }
 
