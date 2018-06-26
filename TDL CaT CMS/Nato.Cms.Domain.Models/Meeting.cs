@@ -64,6 +64,12 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<MeetingAttendee> Attendees { get; set; }
 
         /// <summary>
+        /// Gets or sets the old implementation of <see cref="MeetingAttendee"/>s to convert to new model.
+        /// </summary>
+        [Obsolete("Used for converting old meeting data, use Attendees instead.")]
+        public virtual ICollection<User> AttendeesOLD { get; set; }
+
+        /// <summary>
         /// Gets or sets the planned start date for the meeting.
         /// </summary>
         /// <remarks>

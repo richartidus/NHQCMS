@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class FirstOrLastMeetingArchivable : IMigrationMetadata
+    public sealed partial class MeetingAttendees : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(FirstOrLastMeetingArchivable));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(MeetingAttendees));
         
         string IMigrationMetadata.Id
         {
-            get { return "201806141341059_FirstOrLastMeetingArchivable"; }
+            get { return "201806261345232_MeetingAttendees"; }
         }
         
         string IMigrationMetadata.Source
