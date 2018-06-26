@@ -14,7 +14,7 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
 {
     /// <summary>
-    /// Tests for the <see cref="MeetingAttendanceService"/>.
+    /// Tests for the <see cref="MeetingAttendeeService"/>.
     /// </summary>
     [TestClass]
     public class MeetingAttendanceServicesTests
