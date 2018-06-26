@@ -23,9 +23,8 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance.Exten
         [TestInitialize]
         public void Initialize()
         {
-            _attendee = new MeetingAttendee()
+            _attendee = new MeetingAttendee(1)
             {
-                Id = It.IsAny<int>(),
                 Meeting = new Mock<Meeting>().Object,
                 User = new Mock<User>().Object,
             };

@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Builders
         public MeetingAttendee Build()
         {
             Validate();
-            return new MeetingAttendee()
+            return new MeetingAttendee(0)
             {
                 User = _user,
                 Meeting = _meeting,

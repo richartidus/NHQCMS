@@ -70,9 +70,8 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         /// <returns>A <see cref="MeetingAttendee"/>.</returns>
         public MeetingAttendee GenerateMeetingAttendee(int id)
         {
-            return new MeetingAttendee
+            return new MeetingAttendee(id)
             {
-                Id = id,
                 Meeting = new Meeting(
                         1,
                         new DateTime(2015, 6, 6),
@@ -169,9 +168,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
             var meeting = new Mock<Meeting>(MockBehavior.Loose);
             meeting.SetupAllProperties();
             meeting.Object.Attendees = GenerateMeetingAttendeeList();
-            var meetingAttendee = meeting.Object.Attendees.First();
-            meetingAttendee.Id = 1;
-            meeting.Object.Attendees.First().Id = 1;
+            var meetingAttendee = GenerateMeetingAttendee(1);
 
             meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>()
             {
@@ -199,7 +196,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
             });
             meeting.Setup(mockMeeting => mockMeeting.Attendees).Returns(new List<MeetingAttendee>());
 
-            var meetingAttendee = new MeetingAttendee() { IsFirstMeeting = true, IsLastMeeting = true, Meeting = meeting.Object };
+            var meetingAttendee = new MeetingAttendee(1) { IsFirstMeeting = true, IsLastMeeting = true, Meeting = meeting.Object };
             meetingAttendee.User = user;
 
             _attendeeService.SetAttending(meetingAttendee);
