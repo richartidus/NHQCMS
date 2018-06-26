@@ -42,6 +42,17 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
         public MeetingAttendanceStatus GetAttendanceStatus(User user, Meeting meeting)
         {
             var returnResult = MeetingAttendanceStatus.Going;
+
+            if (meeting == null)
+            {
+                throw new ArgumentNullException(nameof(meeting), "Meeting cannot be null.");
+            }
+
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null");
+            }
+
             if (meeting.Attendees.Any(m => m.User.Id == user.Id) == false)
             {
                 returnResult = MeetingAttendanceStatus.NotGoing;
