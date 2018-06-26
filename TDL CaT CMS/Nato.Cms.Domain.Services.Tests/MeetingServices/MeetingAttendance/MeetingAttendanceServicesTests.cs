@@ -48,20 +48,6 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         }
 
         /// <summary>
-        /// Generates a list of <see cref="MeetingAttendee"/>s.
-        /// </summary>
-        /// <returns>A <see cref="List{T}"/> of <see cref="MeetingAttendee"/>s.</returns>
-        public List<MeetingAttendee> GenerateMeetingAttendeeList()
-        {
-            return new List<MeetingAttendee>()
-            {
-                GenerateMeetingAttendee(1),
-                GenerateMeetingAttendee(2),
-                GenerateMeetingAttendee(3)
-            };
-        }
-
-        /// <summary>
         /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null
         /// is provided to the constructor.
         /// </summary>
@@ -199,6 +185,20 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
                         new Group(
                             "Group")),
                 User = UserModels.GetValidUser(id)
+            };
+        }
+
+        /// <summary>
+        /// Generates a list of <see cref="MeetingAttendee"/>s.
+        /// </summary>
+        /// <returns>A <see cref="List{T}"/> of <see cref="MeetingAttendee"/>s.</returns>
+        private List<MeetingAttendee> GenerateMeetingAttendeeList()
+        {
+            return new List<MeetingAttendee>()
+            {
+                GenerateMeetingAttendee(1),
+                GenerateMeetingAttendee(2),
+                GenerateMeetingAttendee(3)
             };
         }
     }
