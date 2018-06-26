@@ -17,6 +17,10 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.MeetingServices;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -26,6 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class MeetingController : StandardMvcControllerBase<MeetingViewModel, Meeting>
     {
+
         private readonly MeetingModelConverter m_meetingModelConverter;
 
         /// <summary>
@@ -38,6 +43,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
+        /// <summary>
+        /// Service for interaction with <see cref="Meeting"/> entities.
+        /// </summary>
+        private readonly IMeetingService _meetingService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Classification"/> entities.
+        /// </summary>
+        private readonly IClassificationService _classificationService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MeetingController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for logging errors and actions.</param>
+        /// <param name="unitOfWork">The pipeline to the database.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for building a <see cref="Releasability"/> editor.</param>
         public MeetingController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -46,6 +67,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             m_meetingModelConverter = new MeetingModelConverter();
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            _meetingService = new MeetingService(unitOfWork);
+            _classificationService = new ClassificationService(unitOfWork);
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
 
@@ -87,7 +110,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(int id)
         {
             var model = GenerateNewMeetingModel(id);
-            model.Classifications = GetClassificationsSelectList();
             var view = PrepareNewView(model);
             return view;
         }
@@ -109,10 +131,17 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Is set up with the error if the model state is not valid.
             var returnValue = base.New(model);
-
-            if (ModelState.IsValid)
+            try
             {
-                model.Id = NewEntityId;
+                if (ModelState.IsValid)
+                {
+                    model.Id = NewEntityId;
+                }
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
             }
 
             return returnValue;
@@ -254,6 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
+                    var classification = _classificationService.Get(model.Classification.Value);
 
                     var meeting = new Meeting(
                         meetingToUpdate.Number,
@@ -262,7 +292,7 @@ namespace Nato.Cms.App.Web.Controllers
                         meetingToUpdate.Group,
                         meetingToUpdate.Id);
                     meeting.Status = model.MeetingState;
-
+                    meeting.Classification = classification;
                     var meetingDatesHelper = new MeetingDatesHelper(meeting);
                     var meetingDates = meetingDatesHelper.GetDefaultDates();
 
@@ -285,6 +315,7 @@ namespace Nato.Cms.App.Web.Controllers
                     meetingToUpdate.Number = model.Number;
                     meetingToUpdate.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
                         model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                    meetingToUpdate.Classification = classification;
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
                     if (meetingToUpdate.Status == MeetingStatus.Planned)
@@ -360,6 +391,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(GetCurrentUser())
                 .Build();
+            model.Classifications = GetClassificationsSelectList();
 
             var view = View("New", model);
             return view;
@@ -409,12 +441,15 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Releasability.ReleasabilityId.Value,
                 model.Releasability.OriginatorsChoiceMembers);
 
+            var classification = _classificationService.Get(model.Classification.Value);
+
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
                 Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
                 Location = model.Location,
                 Status = model.MeetingState,
-                Releasability = releasability
+                Releasability = releasability,
+                Classification = classification
             };
             return newMeeting;
         }
@@ -433,6 +468,8 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetEditorUser(GetCurrentUser())
                 .SetSelectedReleasability(meeting.Releasability)
                 .Build();
+            model.Classifications = GetClassificationsSelectList();
+            model.Classification = meeting.Classification.Id;
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
 
