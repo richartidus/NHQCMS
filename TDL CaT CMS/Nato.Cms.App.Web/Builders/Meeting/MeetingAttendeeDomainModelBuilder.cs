@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Builders
         }
 
         /// <summary>
-        /// Method for setting the meeting status.
+        /// Sets the <see cref="MeetingAttendee"/> status of whether this is the users first or last meeting.
         /// </summary>
         /// <param name="isLastMeeting">A boolean variable indication if this is the users last meeting.</param>
         /// <returns>This builder.</returns>
