@@ -72,7 +72,6 @@ namespace Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
             return GetAll()
                 .Where(m => m.Meeting.Id == meeting.Id && m.User.Id == user.Id)
                 .Distinct()
-                .ToList()
                 .SingleOrDefault();
         }
 
