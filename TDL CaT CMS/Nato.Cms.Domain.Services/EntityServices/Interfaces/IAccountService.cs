@@ -1,0 +1,37 @@
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+
+namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
+{
+    /// <summary>
+    /// Interface service for interacting with <see cref="Account"/> entities.
+    /// </summary>
+    public interface IAccountService : IBaseDbEntityService<Account>
+    {
+        /// <summary>
+        /// Deletes an <see cref="Account"/> from the repository.
+        /// </summary>
+        /// <param name="account"><see cref="Account"/> to delete.</param>
+        void Delete(Account account);
+
+        /// <summary>
+        /// Delete an account, specifying a new <see cref="AccountRole.HeadOfDelegation"/> for the participating entity.
+        /// </summary>
+        /// <param name="accountToDelete">Account that is being deleted.</param>
+        /// <param name="userAccount">The new account to convert into a <see cref="AccountRole.HeadOfDelegation"/>.</param>
+        void DeleteWithNewHod(Account accountToDelete, Account userAccount);
+
+        /// <summary>
+        /// Returns a boolean value as to whether an account is the last active Head of Delegation
+        /// for a Participating Entity.
+        /// </summary>
+        /// <param name="account">
+        /// Account to determine whether is the last active Head of Delegation for the <see cref="Account"/>'s
+        /// Participating Entity.
+        /// </param>
+        /// <returns>
+        /// Boolean value as to whether the provided <see cref="Account"/> is the last active Head of Delegation.
+        /// </returns>
+        bool IsLastHodOfParticipatingEntity(Account account);
+    }
+}

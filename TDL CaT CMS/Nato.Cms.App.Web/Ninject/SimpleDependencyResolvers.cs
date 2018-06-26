@@ -41,8 +41,10 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IUserService>().To<UserService>();
             Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
             Bind<IAdditionalAccountRoleService>().To<AdditionalAccountRoleService>();
+            Bind<IAccountService>().To<AccountService>();
             Bind<IMeetingAttendeeService>().To<MeetingAttendeeService>();
             Bind<IMeetingService>().To<MeetingService>();
+            Bind<IGroupService>().To<GroupService>();
         }
     }
 }

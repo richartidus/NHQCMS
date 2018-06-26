@@ -156,7 +156,9 @@ namespace Nato.Cms.Domain.Models.Tests
 
             CollaborationService = new DocumentCollaborationService(
                 unitOfWorkMock.Object,
-                new CollaborationMailSender(MockNotificationService.Object, new Mock<IUrlService>().Object),
+                new CollaborationMailSender(
+                    MockNotificationService.Object,
+                    new Mock<IUrlService>().Object),
                 mockLogger.Object);
         }
 
@@ -176,7 +178,8 @@ namespace Nato.Cms.Domain.Models.Tests
                     FirstName = firstName,
                     LastName = surname,
                     NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
-                    Nationality = new Nation("United Kingdom")
+                    Nationality = new Nation("United Kingdom"),
+                    Accounts = new List<Account>()
                 },
                 right);
         }
