@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Meetings;
+﻿using System;
+using Nato.Cms.Domain.Models.Meetings;
 
 namespace Nato.Cms.Domain.Models.Extensions
 {
@@ -14,6 +15,11 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <returns>The display value for the meeting attendee.</returns>
         public static string MeetingAttendanceDisplayValue(this MeetingAttendee attendee)
         {
+            if (attendee == null)
+            {
+                throw new ArgumentNullException(nameof(attendee), "Attendee cannot be null.");
+            }
+
             var returnString = string.Empty;
 
             if (attendee.IsFirstMeeting && !attendee.IsLastMeeting)
