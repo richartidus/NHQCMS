@@ -193,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = id
             };
 
-            return PartialView("_FirstOrLastMeetingModal.cshtml", viewModel);
+            return PartialView("_FirstOrLastMeetingModal", viewModel);
         }
     }
 }
