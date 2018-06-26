@@ -52,7 +52,6 @@
 
 <script type="text/javascript">
     $("#confirmAttendanceButton").click(function () {
-        @{ Model.AttendanceStatus = MeetingAttendanceStatus.Going; }
         $('#@formId').trigger('attendanceStatusUpdated');
     })
 
