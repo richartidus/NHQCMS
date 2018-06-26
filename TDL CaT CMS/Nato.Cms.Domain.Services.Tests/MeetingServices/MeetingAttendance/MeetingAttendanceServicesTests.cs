@@ -62,25 +62,6 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         }
 
         /// <summary>
-        /// generates a single <see cref="MeetingAttendee"/>.
-        /// </summary>
-        /// <param name="id">The id of the <see cref="User"/> to get</param>
-        /// <returns>A <see cref="MeetingAttendee"/>.</returns>
-        public MeetingAttendee GenerateMeetingAttendee(int id)
-        {
-            return new MeetingAttendee(id)
-            {
-                Meeting = new Meeting(
-                        1,
-                        new DateTime(2015, 6, 6),
-                        new DateTime(2025, 6, 6),
-                        new Group(
-                            "Group")),
-                User = UserModels.GetValidUser(id)
-            };
-        }
-
-        /// <summary>
         /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null
         /// is provided to the constructor.
         /// </summary>
@@ -200,6 +181,25 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
             _attendeeService.SetAttending(meetingAttendee);
 
             _mockRepository.Verify(repo => repo.Save(It.IsAny<MeetingAttendee>()));
+        }
+
+        /// <summary>
+        /// generates a single <see cref="MeetingAttendee"/>.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="User"/> to get</param>
+        /// <returns>A <see cref="MeetingAttendee"/>.</returns>
+        private MeetingAttendee GenerateMeetingAttendee(int id)
+        {
+            return new MeetingAttendee(id)
+            {
+                Meeting = new Meeting(
+                        1,
+                        new DateTime(2015, 6, 6),
+                        new DateTime(2025, 6, 6),
+                        new Group(
+                            "Group")),
+                User = UserModels.GetValidUser(id)
+            };
         }
     }
 }
