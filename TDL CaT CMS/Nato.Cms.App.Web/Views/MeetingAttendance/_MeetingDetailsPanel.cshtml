@@ -66,7 +66,7 @@
         <div class="panel-footer">
             @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
             {
-                <button type="submit" id="notAttendingMeetingButton" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Set as Not Attending</button>
+                <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Set as Not Attending</button>
             }
             else
             {
@@ -76,7 +76,7 @@
                     "FirstOrLastMeetingModal",
                     "MeetingAttendance",
                     new { id = Model.MeetingId },
-                    new { @class = "btn btn-primary", @id = "attendingMeetingButton", @value = MeetingAttendanceStatus.Going },
+                    new { @class = "btn btn-primary", @value = MeetingAttendanceStatus.Going },
                     AjaxModalSize.Small)
             }
         </div>
@@ -85,7 +85,7 @@
 }
 
 <script>
-    $("#attendingMeetingButton", "#notAttentingMeetingButton").click(function () {
+    $(function () {
         var submitButton = $('#@formId').find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
     })
