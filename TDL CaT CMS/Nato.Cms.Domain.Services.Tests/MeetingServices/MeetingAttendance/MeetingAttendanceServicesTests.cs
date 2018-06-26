@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
         {
             return new MeetingAttendee
             {
-                Id = It.IsAny<int>(),
+                Id = id,
                 Meeting = new Meeting(
                         1,
                         new DateTime(2015, 6, 6),
@@ -170,6 +170,8 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
             meeting.SetupAllProperties();
             meeting.Object.Attendees = GenerateMeetingAttendeeList();
             var meetingAttendee = meeting.Object.Attendees.First();
+            meetingAttendee.Id = 1;
+            meeting.Object.Attendees.First().Id = 1;
 
             meeting.Setup(mockMeeting => mockMeeting.Group.Accounts).Returns(new List<Account>()
             {
@@ -178,7 +180,7 @@ namespace Nato.Cms.Domain.Services.Tests.MeetingServices.MeetingAttendance
 
             _attendeeService.SetNotAttending(meetingAttendee);
 
-            Assert.IsNull(_attendeeService.Get(meeting.Object.Attendees.First().Id));
+            _mockRepository.Verify(repo => repo.Delete(It.IsAny<int>()));
         }
 
         /// <summary>
