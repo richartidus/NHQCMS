@@ -17,6 +17,13 @@ namespace Nato.Cms.Domain.Models.Meetings
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="MeetingAttendee"/> class.
+        /// </summary>
+        public MeetingAttendee()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the <see cref="User"/>.
         /// </summary>
         public virtual User User { get; set; }
