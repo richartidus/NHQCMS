@@ -102,7 +102,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 GroupId = m_SampleGroup.Id,
                 Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014"),
-                Releasability = _releasabilityEditorModel
+                Releasability = _releasabilityEditorModel,
+                Classification = 1
             };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
@@ -192,7 +193,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014"),
                 Id = 1,
-                Releasability = _releasabilityEditorModel
+                Releasability = _releasabilityEditorModel,
+                Classification = 1
             };
 
             var controller = MeetingControllerFactory(mockMeetingRepo);
@@ -215,7 +217,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Start = DateTime.Parse("17/10/2011"),
                 End = DateTime.Parse("20/10/2011"),
                 Location = "Spain",
-                Id = 1
+                Id = 1,
+                Classification = 1
             };
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
             var controller = MeetingControllerFactory(mockMeetingRepo);
@@ -241,7 +244,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Start = DateTime.Parse("17/10/2011"),
                 End = DateTime.Parse("20/10/2011"),
                 Location = "Spain",
-                Id = 1
+                Id = 1,
+                Classification = 1
             };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();

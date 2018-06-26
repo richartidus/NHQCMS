@@ -469,7 +469,14 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetSelectedReleasability(meeting.Releasability)
                 .Build();
             model.Classifications = GetClassificationsSelectList();
-            model.Classification = meeting.Classification.Id;
+            if (meeting.Classification != null)
+            {
+                model.Classification = meeting.Classification.Id;
+            }
+            else
+            {
+                model.Classification = 1;
+            }
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
 
