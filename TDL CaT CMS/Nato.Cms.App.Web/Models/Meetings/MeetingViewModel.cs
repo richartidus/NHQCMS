@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
@@ -89,12 +90,11 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// </summary>
         [Required]
         [Display(Name = "Classification")]
-        public int ClassificationId { get; set; }
+        public int? Classification { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="SelectList"/> of <see cref="Classification"/>s.
         /// </summary>
-        [Required]
         public SelectList Classifications { get; set; }
 
         /// <summary>
