@@ -153,9 +153,9 @@
     <Compile Include="Migrations\201806121036093_AddClassificationPosition.Designer.cs">
       <DependentUpon>201806121036093_AddClassificationPosition.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201806261345232_MeetingAttendees.cs" />
-    <Compile Include="Migrations\201806261345232_MeetingAttendees.Designer.cs">
-      <DependentUpon>201806261345232_MeetingAttendees.cs</DependentUpon>
+    <Compile Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs" />
+    <Compile Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.Designer.cs">
+      <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -341,8 +341,8 @@
     <EmbeddedResource Include="Migrations\201806121036093_AddClassificationPosition.resx">
       <DependentUpon>201806121036093_AddClassificationPosition.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201806261345232_MeetingAttendees.resx">
-      <DependentUpon>201806261345232_MeetingAttendees.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.resx">
+      <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />
