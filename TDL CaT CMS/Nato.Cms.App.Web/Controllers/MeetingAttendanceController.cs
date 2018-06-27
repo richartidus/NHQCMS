@@ -174,6 +174,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the meeting to build the view model with.</param>
         /// <returns>A modal.</returns>
+        [HttpGet]
+        [RequireInGroup("id", ResolverIdSource.MeetingId)]
         public PartialViewResult FirstOrLastMeetingModal(int id)
         {
             var viewModel = new MeetingAttendanceStatusResponseViewModel
