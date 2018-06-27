@@ -20,11 +20,6 @@ namespace Nato.Cms.App.Web.Controllers
     public class ClassificationController : CmsController
     {
         /// <summary>
-        /// Constant for the name of the public classification.
-        /// </summary>
-        private const string PublicName = "Public";
-
-        /// <summary>
         /// Service for interacting with <see cref="Classification"/> entities.
         /// </summary>
         private readonly ClassificationService _classificationService;
@@ -196,7 +191,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var returnResult = default(ActionResult);
 
-            if (classification.Name != PublicName)
+            if (classification.Name != Classification.PublicName)
             {
                 returnResult = View(new UpdateClassificationViewModel(classification));
             }
@@ -215,7 +210,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = View(viewModel) as ActionResult;
 
-            if (viewModel.Name != PublicName)
+            if (viewModel.Name != Classification.PublicName)
             {
                 if (ModelState.IsValid)
                 {
@@ -226,7 +221,7 @@ namespace Nato.Cms.App.Web.Controllers
                             .Build();
                         _classificationService.Save(updatedModel);
 
-                        result = RedirectToAction(PublicName);
+                        result = RedirectToAction(Classification.PublicName);
                     }
                     catch (ModelInvalidException exception)
                     {
