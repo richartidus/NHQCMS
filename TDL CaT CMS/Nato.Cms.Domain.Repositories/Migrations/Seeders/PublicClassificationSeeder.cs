@@ -55,15 +55,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// <returns>The position to set on Public.</returns>
         private int GetPosition(List<Classification> classifications)
         {
-            var position = new List<int>();
-
-            position.AddRange(classifications.Select(c => c.Position));
-            position.Sort();
-
-            // Gets last position, adds 1
-            var returnPosition = position.Last() + 1;
-
-            return returnPosition;
+            return (classifications
+                .Select(classification => (int?)classification.Position)
+                .Max() ?? default(int))
+                + 1;
         }
     }
 }
