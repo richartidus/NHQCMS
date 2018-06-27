@@ -131,17 +131,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Is set up with the error if the model state is not valid.
             var returnValue = base.New(model);
-            try
+
+            if (ModelState.IsValid)
             {
-                if (ModelState.IsValid)
-                {
-                    model.Id = NewEntityId;
-                }
-            }
-            catch (ModelInvalidException ex)
-            {
-                ModelState.AddModelErrors(ex.ModelErrors);
-                Response.StatusCode = 400;
+                model.Id = NewEntityId;
             }
 
             return returnValue;
