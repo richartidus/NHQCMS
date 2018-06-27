@@ -190,10 +190,12 @@ namespace Nato.Cms.App.Web.Controllers
             var classification = _classificationService.Get(id);
 
             var returnResult = default(ActionResult);
+            Response.StatusCode = 400;
 
             if (classification.Name != Classification.PublicName)
             {
                 returnResult = View(new UpdateClassificationViewModel(classification));
+                Response.StatusCode = 200;
             }
 
             return returnResult;
@@ -210,23 +212,20 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = View(viewModel) as ActionResult;
 
-            if (viewModel.Name != Classification.PublicName)
+            if (ModelState.IsValid)
             {
-                if (ModelState.IsValid)
+                try
                 {
-                    try
-                    {
-                        var updatedModel = new UpdateClassificationDomainModelBuilder(_classificationService)
-                            .SetViewModel(viewModel)
-                            .Build();
-                        _classificationService.Save(updatedModel);
+                    var updatedModel = new UpdateClassificationDomainModelBuilder(_classificationService)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _classificationService.Save(updatedModel);
 
-                        result = RedirectToAction(Classification.PublicName);
-                    }
-                    catch (ModelInvalidException exception)
-                    {
-                        ModelState.AddModelErrors(exception.ModelErrors);
-                    }
+                    result = RedirectToAction(Classification.PublicName);
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
             }
 

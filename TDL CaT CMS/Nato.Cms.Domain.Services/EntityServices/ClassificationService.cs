@@ -21,6 +21,18 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Overriding Save method.
+        /// </summary>
+        /// <param name="classification">The Classification to save to the database.</param>
+        public override void Save(Classification classification)
+        {
+            if (classification.Name != Classification.PublicName)
+            {
+                Save(classification);
+            }
+        }
+
+        /// <summary>
         /// Ensures that a <see cref="Classification"/> is in a valid state to be committed to a data store.
         /// </summary>
         /// <param name="classification">The <see cref="Classification"/> to validate.</param>
