@@ -178,5 +178,49 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Archived");
         }
+
+        /// <summary>
+        /// Gets the view to update an <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Classification"/> to update.</param>
+        /// <returns>Form to update the requested <see cref="Classification"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var classification = _classificationService.Get(id);
+
+            return View(new UpdateClassificationViewModel(classification));
+        }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="viewModel">Details to update the requested <see cref="Classification"/> with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(UpdateClassificationViewModel viewModel)
+        {
+            var result = View(viewModel) as ActionResult;
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var updatedModel = new UpdateClassificationDomainModelBuilder(_classificationService)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _classificationService.Save(updatedModel);
+
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
+        }
     }
 }
