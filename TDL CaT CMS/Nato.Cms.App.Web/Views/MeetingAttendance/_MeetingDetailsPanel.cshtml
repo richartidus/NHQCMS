@@ -85,11 +85,6 @@
 }
 
 <script>
-    $(function () {
-        var submitButton = $('#@formId').find('button[type=submit]');
-        inputHelpers.setButtonProcessingState(submitButton, true);
-    })
-
     function onBeginFormAjax() {
         /// <summary>
         /// Changes the submit button to a processing button when beginning the AJAX submit.
