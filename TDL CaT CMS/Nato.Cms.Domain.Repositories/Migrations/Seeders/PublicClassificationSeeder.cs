@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .Set<Classification>()
                 .ToList();
 
-            if (!DoesPublicExist(classifications))
+            if (classifications.Any(classification => classification.Name == PublicName) == false)
             {
                 var position = GetPosition(classifications);
 
@@ -64,28 +64,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             var returnPosition = position.Last() + 1;
 
             return returnPosition;
-        }
-
-        /// <summary>
-        /// Determines whether a Public <see cref="Classification"/> already exists.
-        /// </summary>
-        /// <param name="classifications">The <see cref="Classification"/> to check.</param>
-        /// <returns>True or false.</returns>
-        private bool DoesPublicExist(List<Classification> classifications)
-        {
-            var returnResult = false;
-            StringComparison comp = StringComparison.OrdinalIgnoreCase;
-
-            foreach (var classification in classifications)
-            {
-                if (classification.Name.Contains(PublicName, comp))
-                {
-                    returnResult = true;
-                    break;
-                }
-            }
-
-            return returnResult;
         }
     }
 }
