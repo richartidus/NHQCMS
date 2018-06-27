@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Retrieve the attendenace list for a <see cref="Meeting"/>.
+        /// Retrieve the attendance list for a <see cref="Meeting"/>.
         /// </summary>
         /// <param name="meetingId">The <see cref="Meeting"/> id to retrieve the list for.</param>
         /// <returns>Attendance list for a <see cref="Meeting"/>.</returns>
