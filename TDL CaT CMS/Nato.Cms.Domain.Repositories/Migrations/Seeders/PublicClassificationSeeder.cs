@@ -13,6 +13,11 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
     internal class PublicClassificationSeeder : BaseSeeder
     {
         /// <summary>
+        /// Constant string for the name of the new classification.
+        /// </summary>
+        private const string PublicName = "Public";
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="PublicClassificationSeeder"/> class.
         /// </summary>
         /// <param name="dbContext">Database context.</param>
@@ -34,7 +39,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             {
                 var position = GetPosition(classifications);
 
-                var publicClassification = new Classification("Public")
+                var publicClassification = new Classification(PublicName)
                 {
                     Position = position
                 };
@@ -73,7 +78,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 
             foreach (var classification in classifications)
             {
-                if (classification.Name.Contains("Public", comp))
+                if (classification.Name.Contains(PublicName, comp))
                 {
                     returnResult = true;
                     break;
