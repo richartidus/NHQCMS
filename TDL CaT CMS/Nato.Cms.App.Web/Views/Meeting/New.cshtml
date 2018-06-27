@@ -59,6 +59,7 @@
                 @Html.LabelFor(model => model.ClassificationId, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
                     @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ClassificationId)
                 </div>
             </div>
 
