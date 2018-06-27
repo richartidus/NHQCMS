@@ -7,14 +7,14 @@
 
     var ajaxOptions = new AjaxOptions
     {
-        OnBegin = "onBeginFormAjax",
-        OnSuccess = "onSuccessFormAjax",
-        OnFailure = "onFailureFormAjax",
+        OnBegin = "onBeginFormAjaxModal",
+        OnSuccess = "onSuccessFormAjaxModal",
+        OnFailure = "onFailureFormAjaxModal",
         UpdateTargetId = updateContainerId,
         InsertionMode = InsertionMode.Replace
     };
 }
-@using (Ajax.BeginForm("UpdateAttendanceStatus", null, ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("UpdateAttendanceStatus", "MeetingAttendance", ajaxOptions, new { id = formId }))
 {
 <div class="modal-body">
     @Html.HiddenFor(model => model.MeetingId)
@@ -51,7 +51,7 @@
 }
 
 <script type="text/javascript">
-    function onBeginFormAjax() {
+    function onBeginFormAjaxModal() {
         /// <summary>
         /// Changes the submit button to a processing button when beginning the AJAX submit.
         /// </summary>
@@ -59,16 +59,16 @@
         inputHelpers.setButtonProcessingState(submitButton, true);
     }
 
-    function onFailureFormAjax(responseDetails) {
+    function onFailureFormAjaxModal(responseDetails) {
         /// <summary>
         /// Updates the modal with the response from the server on creation failure.
         /// </summary>
         $("#@formId").replaceWith(responseDetails.responseText);
     }
 
-    function onSuccessFormAjax() {
+    function onSuccessFormAjaxModal() {
         /// <summary>
-        /// Closes the modal and reloads the action item panel on successful response.
+        /// Closes the modal and reloads the Attendee panel on successful response.
         /// </summary >
         $('#@formId').trigger('attendanceStatusUpdated');
         $('#ajaxModal').modal('hide');
