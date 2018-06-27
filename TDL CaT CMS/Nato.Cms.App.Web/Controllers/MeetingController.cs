@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
-                    var classification = _classificationService.Get(model.Classification.Value);
+                    var classification = _classificationService.Get(model.ClassificationId.Value);
 
                     var meeting = new Meeting(
                         meetingToUpdate.Number,
@@ -434,7 +434,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Releasability.ReleasabilityId.Value,
                 model.Releasability.OriginatorsChoiceMembers);
 
-            var classification = _classificationService.Get(model.Classification.Value);
+            var classification = _classificationService.Get(model.ClassificationId.Value);
 
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
@@ -464,11 +464,11 @@ namespace Nato.Cms.App.Web.Controllers
             model.Classifications = GetClassificationsSelectList();
             if (meeting.Classification != null)
             {
-                model.Classification = meeting.Classification.Id;
+                model.ClassificationId = meeting.Classification.Id;
             }
             else
             {
-                model.Classification = 1;
+                model.ClassificationId = 1;
             }
 
             model.AvailableHosts = BuildAvailableHostsSelectList();

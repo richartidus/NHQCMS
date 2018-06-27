@@ -66,9 +66,9 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.Classification, new { @class = "control-label col-md-2" })
+                @Html.LabelFor(model => model.ClassificationId, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.DropDownListFor(model => model.Classification, Model.Classifications, new { @class = "form-control", @id = "ClassificationDropDown" })
+                    @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, new { @class = "form-control", @id = "ClassificationDropDown" })
                 </div>
             </div>
 

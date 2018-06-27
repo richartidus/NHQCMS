@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// </summary>
         [Required]
         [Display(Name = "Classification")]
-        public int? Classification { get; set; }
+        public int? ClassificationId { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="SelectList"/> of <see cref="Classification"/>s.
