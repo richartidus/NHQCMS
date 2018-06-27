@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
@@ -12,11 +10,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
     /// </summary>
     internal class PublicClassificationSeeder : BaseSeeder
     {
-        /// <summary>
-        /// Constant string for the name of the new classification.
-        /// </summary>
-        private const string PublicName = "Public";
-
         /// <summary>
         /// Initializes a new instance of the <see cref="PublicClassificationSeeder"/> class.
         /// </summary>
@@ -35,11 +28,11 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .Set<Classification>()
                 .ToList();
 
-            if (classifications.Any(classification => classification.Name == PublicName) == false)
+            if (classifications.Any(classification => classification.Name == Classification.PublicName) == false)
             {
                 var position = GetPosition(classifications);
 
-                var publicClassification = new Classification(PublicName)
+                var publicClassification = new Classification(Classification.PublicName)
                 {
                     Position = position
                 };

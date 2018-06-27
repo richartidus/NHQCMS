@@ -1,4 +1,5 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.ClassificationViewModel>
+﻿@using Nato.Cms.Domain.Models;
+@model IEnumerable<Nato.Cms.App.Web.Models.ClassificationViewModel>
 
 @{
     ViewBag.Title = "Classification Management";
@@ -38,7 +39,7 @@
             @foreach (var item in Model)
             {
                 <tr data-classification-id="@item.Id">
-                    @if (item.Name != "Public")
+                    @if (item.Name != Classification.PublicName)
                     {
                         <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
                     }
