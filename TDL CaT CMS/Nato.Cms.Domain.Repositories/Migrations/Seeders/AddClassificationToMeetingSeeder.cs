@@ -28,22 +28,29 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// </summary>
         public override void Seed()
         {
-            var natoUnclassified = DbContext
+            var meetings = DbContext
+                .Set<Meeting>()
+                .ToList();
+
+            if (meetings.Any())
+            {
+                var natoUnclassified = DbContext
                 .Set<Classification>()
                 .Single(classification => classification.Name == "NATO Unclassified");
 
-            // Look for any comments with a Position of 0 and group by the entity they belong to.
-            var unsetMeetingClassifications = DbContext
-                .Set<Meeting>()
-                .Where(meeting => meeting.Classification == null);
+                // Look for any comments with a Position of 0 and group by the entity they belong to.
+                var unsetMeetingClassifications = DbContext
+                    .Set<Meeting>()
+                    .Where(meeting => meeting.Classification == null);
 
-            foreach (var unsetMeetingClassification in unsetMeetingClassifications)
-            {
-                unsetMeetingClassification.Classification = natoUnclassified;
+                foreach (var unsetMeetingClassification in unsetMeetingClassifications)
+                {
+                    unsetMeetingClassification.Classification = natoUnclassified;
+                }
+
+                // Commit the changes to the database.
+                DbContext.SaveChanges();
             }
-
-            // Commit the changes to the database.
-            DbContext.SaveChanges();
         }
     }
 }
