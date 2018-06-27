@@ -59,6 +59,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Set Additional Account Roles.
             new AddAdditionalAccountRolesSeeder(context).Seed();
+
+            // Creates Public classification if it doesn't already exist.
+            new PublicClassificationSeeder(context).Seed();
         }
     }
 }

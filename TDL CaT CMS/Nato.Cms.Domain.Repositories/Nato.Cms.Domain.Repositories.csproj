@@ -161,6 +161,7 @@
     <Compile Include="Migrations\Seeders\AddAdditionalAccountRolesSeeder.cs" />
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
+    <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeCreatePermissionSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeSeeder.cs" />
@@ -267,6 +268,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5E46CC01-6596-4143-ADAF-810F5BB94C88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Domain.Models</Name>
