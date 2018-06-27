@@ -17,9 +17,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.MeetingServices;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Logging;
 
@@ -387,7 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(GetCurrentUser())
                 .Build();
-            model.Classifications = GetClassificationsSelectList();
+            model.Classifications = _classificationService.GetAll().ToSelectList();
 
             var view = View("New", model);
             return view;
@@ -464,7 +462,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetEditorUser(GetCurrentUser())
                 .SetSelectedReleasability(meeting.Releasability)
                 .Build();
-            model.Classifications = GetClassificationsSelectList();
+            model.Classifications = _classificationService.GetAll().ToSelectList();
             model.ClassificationId = meeting.Classification.Id;
             model.AvailableHosts = BuildAvailableHostsSelectList();
 
@@ -635,20 +633,6 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(GetRepository<DocumentOwner>().Get(), "Id", "Name");
-        }
-
-        /// <summary>
-        /// Method for building a <see cref="SelectList"/> for <see cref="Classification"/>s.
-        /// </summary>
-        /// <returns>A <see cref="SelectList"/> of <see cref="Classification"/>s.</returns>
-        private SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(
-                GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Position),
-                "Id",
-                "Name");
-            return classificationsList;
         }
     }
 }
