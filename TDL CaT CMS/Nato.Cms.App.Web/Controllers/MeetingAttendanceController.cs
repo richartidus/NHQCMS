@@ -65,22 +65,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var user = GetCurrentUser();
             var meeting = _meetingService.Get(id);
-            var builder = new MeetingAttendeeDomainModelBuilder();
-
-            var meetingAttendee = builder
-                .SetMeeting(meeting)
-                .SetUser(user)
-                .Build();
 
             var userIsAttending = _meetingAttendeeService.GetAttendanceStatus(user, meeting);
 
-            if (userIsAttending == MeetingAttendanceStatus.Going)
-            {
-                meetingAttendee = _meetingAttendeeService.GetAttendee(user, meeting);
-            }
-
-            var viewModel = new MeetingAttendanceIndexViewModel(meetingAttendee.Meeting, userIsAttending);
-
+            var viewModel = new MeetingAttendanceIndexViewModel(meeting, userIsAttending);
             return View(viewModel);
         }
 
