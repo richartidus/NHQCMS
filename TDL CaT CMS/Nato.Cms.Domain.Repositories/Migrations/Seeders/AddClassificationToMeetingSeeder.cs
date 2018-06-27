@@ -1,16 +1,14 @@
 ﻿using System.Data.Entity;
 using System.Linq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 {
     /// <summary>
-    /// Seeder that checks for and updates any <see cref="RecordActionComment"/> entities that have an unset position.
+    /// Seeder that checks for and updates any <see cref="Meeting"/> entities that have an unset <see cref="Classification"/>.
     /// </summary>
     /// <remarks>
-    /// Entities can have an unset position since a migration can add the Position column with existing data. This
-    /// column is required and cannot be set to null, so EF adds a default value of 0.
+    /// Entities can have an unset classification since a migration can add the Classification column with existing data.
     /// </remarks>
     internal class AddClassificationToMeetingSeeder : BaseSeeder
     {
@@ -28,20 +26,17 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// </summary>
         public override void Seed()
         {
-            var meetings = DbContext
+            // Look for any meetings with an unset classification.
+            var unsetMeetingClassifications = DbContext
                 .Set<Meeting>()
+                .Where(meeting => meeting.Classification == null)
                 .ToList();
 
-            if (meetings.Any())
+            if (unsetMeetingClassifications.Any())
             {
                 var natoUnclassified = DbContext
-                .Set<Classification>()
-                .Single(classification => classification.Name == "NATO Unclassified");
-
-                // Look for any comments with a Position of 0 and group by the entity they belong to.
-                var unsetMeetingClassifications = DbContext
-                    .Set<Meeting>()
-                    .Where(meeting => meeting.Classification == null);
+                    .Set<Classification>()
+                    .Single(classification => classification.Name == "NATO Unclassified");
 
                 foreach (var unsetMeetingClassification in unsetMeetingClassifications)
                 {
