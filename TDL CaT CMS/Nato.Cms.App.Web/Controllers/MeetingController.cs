@@ -284,9 +284,12 @@ namespace Nato.Cms.App.Web.Controllers
                         model.Start,
                         model.End,
                         meetingToUpdate.Group,
-                        meetingToUpdate.Id);
-                    meeting.Status = model.MeetingState;
-                    meeting.Classification = classification;
+                        meetingToUpdate.Id)
+                    {
+                        Status = model.MeetingState,
+                        Classification = classification
+                    };
+
                     var meetingDatesHelper = new MeetingDatesHelper(meeting);
                     var meetingDates = meetingDatesHelper.GetDefaultDates();
 
