@@ -15,6 +15,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -147,7 +149,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),
                 MockRepositoryFacade.Object,
-                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
+                MockObject.Get<IMeetingService>(),
+                MockObject.Get<IClassificationService>());
             var view = controller.Index(1) as ViewResult;
 
             Assert.IsNotNull(view);
@@ -169,7 +173,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),
                 MockRepositoryFacade.Object,
-                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
+                MockObject.Get<IMeetingService>(),
+                MockObject.Get<IClassificationService>());
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);
@@ -324,7 +330,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var meetingController = new MeetingController(
                 MockObject.Get<ILogger>(),
                 MockRepositoryFacade.Object,
-                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
+                MockObject.Get<IMeetingService>(),
+                MockObject.Get<IClassificationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref meetingController);
 

@@ -30,7 +30,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class MeetingController : StandardMvcControllerBase<MeetingViewModel, Meeting>
     {
-
         private readonly MeetingModelConverter m_meetingModelConverter;
 
         /// <summary>
@@ -59,16 +58,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger for logging errors and actions.</param>
         /// <param name="unitOfWork">The pipeline to the database.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for building a <see cref="Releasability"/> editor.</param>
+        /// <param name="meetingService">Service for interacting with <see cref="Meeting"/> entities.</param>
+        /// <param name="classificationService">Service for interacting with <see cref="Classification"/> entities.</param>
         public MeetingController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            IMeetingService meetingService,
+            IClassificationService classificationService)
             : base(logger, unitOfWork)
         {
             m_meetingModelConverter = new MeetingModelConverter();
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
-            _meetingService = new MeetingService(unitOfWork);
-            _classificationService = new ClassificationService(unitOfWork);
+            _meetingService = meetingService ?? throw new ArgumentNullException(nameof(meetingService));
+            _classificationService = classificationService ?? throw new ArgumentNullException(nameof(classificationService));
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
 
