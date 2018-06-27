@@ -20,6 +20,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class ClassificationController : CmsController
     {
         /// <summary>
+        /// Constant for the name of the public classification.
+        /// </summary>
+        private const string PublicName = "Public";
+
+        /// <summary>
         /// Service for interacting with <see cref="Classification"/> entities.
         /// </summary>
         private readonly ClassificationService _classificationService;
@@ -189,7 +194,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var classification = _classificationService.Get(id);
 
-            return View(new UpdateClassificationViewModel(classification));
+            var returnResult = default(ActionResult);
+
+            if (classification.Name != PublicName)
+            {
+                returnResult = View(new UpdateClassificationViewModel(classification));
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -203,20 +215,23 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = View(viewModel) as ActionResult;
 
-            if (ModelState.IsValid)
+            if (viewModel.Name != PublicName)
             {
-                try
+                if (ModelState.IsValid)
                 {
-                    var updatedModel = new UpdateClassificationDomainModelBuilder(_classificationService)
-                        .SetViewModel(viewModel)
-                        .Build();
-                    _classificationService.Save(updatedModel);
+                    try
+                    {
+                        var updatedModel = new UpdateClassificationDomainModelBuilder(_classificationService)
+                            .SetViewModel(viewModel)
+                            .Build();
+                        _classificationService.Save(updatedModel);
 
-                    result = RedirectToAction("Index");
-                }
-                catch (ModelInvalidException exception)
-                {
-                    ModelState.AddModelErrors(exception.ModelErrors);
+                        result = RedirectToAction(PublicName);
+                    }
+                    catch (ModelInvalidException exception)
+                    {
+                        ModelState.AddModelErrors(exception.ModelErrors);
+                    }
                 }
             }
 
