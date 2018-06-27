@@ -38,7 +38,7 @@
             @foreach (var item in Model)
             {
                 <tr data-classification-id="@item.Id">
-                    <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                    <td>@item.Name</td>
                     <td class="text-right">
                         <div class="btn-group reorder-group">
                             @if (item.Id == Model.First().Id)

@@ -1345,7 +1345,6 @@
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Update.cshtml" />
     <Content Include="Views\Community\Update.cshtml" />
-    <Content Include="Views\Classification\Update.cshtml" />
     <Content Include="Views\Classification\Archive.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\Group\Activate.cshtml" />
