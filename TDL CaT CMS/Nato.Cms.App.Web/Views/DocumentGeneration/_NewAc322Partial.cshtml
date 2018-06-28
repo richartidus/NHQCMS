@@ -1,9 +1,10 @@
 ﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Models.Classifications
+@using Nato.Cms.Domain.Models.Enums
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.NewDocument.NewAc322DocumentViewModel
 
 <div id="createDocument">
-
     @using (Ajax.BeginForm("NewAc322Document", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
     {
         @Html.ValidationSummary(true, "New AC322 document could not be generated.", new { @class = "alert alert-danger" }, "strong")
@@ -107,6 +108,8 @@
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Document</button>
             </div>
         </div>
+
+        Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Document));
     }
 
     @(Html.GetEnums<TemplateType>())
