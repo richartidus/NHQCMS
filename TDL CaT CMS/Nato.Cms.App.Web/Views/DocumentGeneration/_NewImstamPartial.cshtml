@@ -1,7 +1,8 @@
-﻿@model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
-
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Models.Classifications
+@using Nato.Cms.Domain.Models.Enums
+@model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
 <div id="createDocument">
-
     @using (Ajax.BeginForm("NewImstamDocument", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
     {
         @Html.ValidationSummary(true, "New IMSTAM document could not be generated.", new { @class = "alert alert-danger" }, "strong")
@@ -41,8 +42,9 @@
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create IMSTAM Document</button>
             </div>
         </div>
-    }
 
+        Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Document));
+    }
     <script type="text/javascript">
 
         function onDocumentDetailsChange() {
