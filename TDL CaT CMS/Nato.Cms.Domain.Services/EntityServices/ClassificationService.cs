@@ -31,13 +31,26 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 throw new ArgumentNullException(nameof(classification), "Cannot be null.");
             }
 
-            if (classification.Name != Classification.PublicName)
+            var publicClassification = GetAll()
+                .Where(c => c.Name == Classification.PublicName)
+                .Select(c => c.Position)
+                .Single();
+
+            // Ensures that the public classification can only have its position modiifed and nothing else.
+            if (classification.Name == Classification.PublicName)
             {
-                base.Save(classification);
+                if (classification.Position != publicClassification)
+                {
+                    base.Save(classification);
+                }
+                else
+                {
+                    throw new InvalidOperationException($"Cannot create/modify/delete Classifications named {Classification.PublicName}");
+                }
             }
             else
             {
-                throw new InvalidOperationException($"Cannot create/modify/delete Classifications named {Classification.PublicName}");
+                base.Save(classification);
             }
         }
 
