@@ -135,15 +135,27 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Save_GivenPublicClassification_ThrowsInvalidOperationException()
         {
-            var classification = new Classification("Public");
+            var publicClassification = new Classification("Public")
+            {
+                Position = 3
+            };
 
+            var classifications = new List<Classification>
+            {
+                publicClassification
+            };
+
+            var classificationRepository =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(classifications);
+
+            _mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
             var classificationService = new ClassificationService(_mockUnitOfWork.Object);
 
             var expectedExceptionMessage = $"Cannot create/modify/delete Classifications named {Classification.PublicName}";
 
             try
             {
-                classificationService.Save(classification);
+                classificationService.Save(publicClassification);
                 Assert.Fail($"{nameof(InvalidOperationException)} not thrown.");
             }
             catch (InvalidOperationException ex)
