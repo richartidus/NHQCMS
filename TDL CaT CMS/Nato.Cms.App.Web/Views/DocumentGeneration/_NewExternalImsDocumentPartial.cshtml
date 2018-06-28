@@ -1,4 +1,6 @@
-﻿@model Nato.Cms.App.Web.Models.NewDocument.NewExternalImsDocumentViewModel
+﻿@using Nato.Cms.App.Web.Models.Classifications
+@using Nato.Cms.Domain.Models.Enums
+@model Nato.Cms.App.Web.Models.NewDocument.NewExternalImsDocumentViewModel
 
 <div id="createDocument">
 
@@ -51,6 +53,8 @@
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Document</button>
             </div>
         </div>
+
+        Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Document));
     }
 
     <script type="text/javascript">
