@@ -1,4 +1,7 @@
-﻿@model Nato.Cms.App.Web.Models.Meetings.MeetingViewModel
+﻿@using Nato.Cms.App.Web.Models.Classifications
+@using Nato.Cms.Domain.Models.Enums;
+@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Meetings.MeetingViewModel
 
 @{
     ViewBag.Title = "New Meeting";
@@ -58,7 +61,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.ClassificationId, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+                    @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control", @onchange = "onClassificationChange()", @id = "classificationDropDown" })
                     @Html.ValidationMessageFor(model => model.ClassificationId)
                 </div>
             </div>
@@ -72,10 +75,11 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Create" class="btn btn-primary"/>
+                    <input type="submit" value="Create" class="btn btn-primary" />
                 </div>
             </div>
         </div>
+        Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Meeting));
     }
 
     <div>
@@ -86,8 +90,15 @@
 
 @Scripts.Render("~/bundles/jqueryval")
 
-<script>
+<script type="text/javascript">
     var postData = {
         id: '@Model.Id'
     };
+
+    function onClassificationChange() {
+        /// <summary>Loads a confirmation modal if the user selected Public.</summary>
+        if ($('#classificationDropDown').find(":selected").text() === "Public") {
+            $('#publicClassificationConfirmationModal').modal('show');
+        }
+    }
 </script>
