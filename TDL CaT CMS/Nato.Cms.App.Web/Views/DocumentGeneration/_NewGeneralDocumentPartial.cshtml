@@ -1,4 +1,7 @@
-﻿@model Nato.Cms.App.Web.Models.NewDocument.NewGeneralDocumentViewModel
+﻿@using Nato.Cms.App.Web.Models.Classifications
+@using Nato.Cms.Domain.Models.Enums;
+@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.NewDocument.NewGeneralDocumentViewModel
 <div id="createDocument">
     @{
         // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
@@ -39,7 +42,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control", @onchange = "onClassificationChange()", @id = "classificationDropDown" })
                 @Html.ValidationMessageFor(model => model.ClassificationId)
             </div>
         </div>
@@ -93,6 +96,8 @@
                 <button type="submit" class="btn btn-primary" id="createDocumentButton"> Create Document</button>
             </div>
         </div>
+
+        Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Document));
     }
 </div>
 @Scripts.Render("~/bundles/jqueryval")
@@ -149,6 +154,13 @@
 
         inputHelpers.changeFormGroupVisibility(documentNumberTitleSpan, $(this).val() === "True");
         inputHelpers.changeFormGroupVisibility(documentNumberInput, $(this).val() === "False");
+    }
+
+    function onClassificationChange() {
+        /// <summary>Loads a confirmation modal if the user selected Public.</summary>
+        if ($('#classificationDropDown').find(":selected").text() === "Public") {
+            $('#publicClassificationConfirmationModal').modal('show');
+        }
     }
 
     function updateTitle() {
