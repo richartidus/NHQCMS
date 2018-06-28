@@ -1,4 +1,7 @@
-﻿@model Nato.Cms.App.Web.Models.NewDocument.NewMcmDocumentViewModel
+﻿@using Nato.Cms.App.Web.Models.Classifications
+@using Nato.Cms.Domain.Models.Enums;
+@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.NewDocument.NewMcmDocumentViewModel
 
 <div id="createDocument">
     @using (Ajax.BeginForm(
@@ -45,7 +48,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control", @onchange = "onClassificationChange()", @id = "classificationDropDown" })
                 @Html.ValidationMessageFor(model => model.ClassificationId)
             </div>
         </div>
@@ -112,6 +115,8 @@
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Document</button>
             </div>
         </div>
+
+        Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Document));
     }
 </div>
 
@@ -156,6 +161,13 @@
         }
 
         return validInputs;
+    }
+
+    function onClassificationChange() {
+        /// <summary>Loads a confirmation modal if the user selected Public.</summary>
+        if ($('#classificationDropDown').find(":selected").text() === "Public") {
+            $('#publicClassificationConfirmationModal').modal('show');
+        }
     }
 
     function disableButton() {
