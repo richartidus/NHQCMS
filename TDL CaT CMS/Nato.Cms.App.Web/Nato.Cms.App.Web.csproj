@@ -334,6 +334,7 @@
     <Compile Include="Models\Calendar\ViewCalendarEventViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventPartialViewFactory.cs" />
     <Compile Include="Models\Calendar\ViewMeetingCalendarEventViewModel.cs" />
+    <Compile Include="Models\Classifications\PublicClassificationConfirmationModalViewModel.cs" />
     <Compile Include="Models\Classifications\UpdateClassificationDomainModelBuilder.cs" />
     <Compile Include="Models\Classifications\UpdateClassificationViewModel.cs" />
     <Compile Include="Models\Classifications\NewClassificationViewModel.cs" />
@@ -678,6 +679,7 @@
     <Content Include="Views\Collaboration\_CollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NoCollaborationMessagesPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
+    <Content Include="Views\Classification\_PublicClassificationConfirmationModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
