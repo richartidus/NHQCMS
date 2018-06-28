@@ -1,4 +1,7 @@
-﻿@model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
+﻿@using Nato.Cms.App.Web.Models.Classifications
+@using Nato.Cms.Domain.Models.Enums;
+@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
 
 @Html.HiddenFor(model => model.SourceSubstructureId)
 
@@ -13,7 +16,7 @@
 <div class="form-group">
     @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
+        @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control", @onchange = "onClassificationChange()", @id = "classificationDropDown" })
         @Html.ValidationMessageFor(model => model.ClassificationId)
     </div>
 </div>
@@ -114,6 +117,13 @@
         } else {
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
+        }
+    }
+
+    function onClassificationChange() {
+        /// <summary>Loads a confirmation modal if the user selected Public.</summary>
+        if ($('#classificationDropDown').find(":selected").text() === "Public") {
+            $('#publicClassificationConfirmationModal').modal('show');
         }
     }
 
