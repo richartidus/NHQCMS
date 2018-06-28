@@ -221,7 +221,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .Build();
                     _classificationService.Save(updatedModel);
 
-                    result = RedirectToAction(Classification.PublicName);
+                    result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
                 {
