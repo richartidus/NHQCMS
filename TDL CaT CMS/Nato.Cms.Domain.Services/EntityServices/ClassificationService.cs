@@ -28,7 +28,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             if (classification.Name != Classification.PublicName)
             {
-                Save(classification);
+                base.Save(classification);
+            }
+            else
+            {
+                throw new InvalidOperationException($"Cannot create/modify/delete Classifications named {Classification.PublicName}");
             }
         }
 
