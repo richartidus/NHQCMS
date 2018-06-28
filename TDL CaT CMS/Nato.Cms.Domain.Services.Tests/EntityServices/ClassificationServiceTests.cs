@@ -114,18 +114,41 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         /// provided.
         /// </summary>
         [TestMethod]
-        public void Save_GivenNull_ThrowsModelInvalidException()
+        public void Save_GivenNull_ThrowsArgumentNullException()
         {
             var classificationService = new ClassificationService(_mockUnitOfWork.Object);
 
             try
             {
                 classificationService.Save(null);
-                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ModelInvalidException exception)
+            catch (ArgumentNullException exception)
             {
-                Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == "entity"));
+                Assert.AreEqual("classification", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when given a public <see cref="Classification"/>, a <see cref="InvalidOperationException"/> gets thrown as public <see cref="Classification"/>s are not allowed to be modified.
+        /// </summary>
+        [TestMethod]
+        public void Save_GivenPublicClassification_ThrowsInvalidOperationException()
+        {
+            var classification = new Classification("Public");
+
+            var classificationService = new ClassificationService(_mockUnitOfWork.Object);
+
+            var expectedExceptionMessage = $"Cannot create/modify/delete Classifications named {Classification.PublicName}";
+
+            try
+            {
+                classificationService.Save(classification);
+                Assert.Fail($"{nameof(InvalidOperationException)} not thrown.");
+            }
+            catch (InvalidOperationException ex)
+            {
+                Assert.AreEqual(expectedExceptionMessage, ex.Message);
             }
         }
 
