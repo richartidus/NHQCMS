@@ -31,14 +31,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 throw new ArgumentNullException(nameof(classification), "Cannot be null.");
             }
 
-            var publicClassification = GetAll()
+            // Ensures that the public classification can only have its position modiifed and nothing else.
+            if (classification.Name == Classification.PublicName)
+            {
+                // Gets the former position of Public classification.
+                var publicClassification = GetAll()
                 .Where(c => c.Name == Classification.PublicName)
                 .Select(c => c.Position)
                 .Single();
 
-            // Ensures that the public classification can only have its position modiifed and nothing else.
-            if (classification.Name == Classification.PublicName)
-            {
                 if (classification.Position != publicClassification)
                 {
                     base.Save(classification);
