@@ -26,6 +26,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="classification">The Classification to save to the database.</param>
         public override void Save(Classification classification)
         {
+            if (classification == null)
+            {
+                throw new ArgumentNullException(nameof(classification), "Cannot be null.");
+            }
+
             if (classification.Name != Classification.PublicName)
             {
                 base.Save(classification);
