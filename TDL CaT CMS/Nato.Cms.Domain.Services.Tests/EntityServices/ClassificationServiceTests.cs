@@ -130,41 +130,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
-        /// Ensures that when given a public <see cref="Classification"/>, a <see cref="InvalidOperationException"/> gets thrown as public <see cref="Classification"/>s are not allowed to be modified.
-        /// </summary>
-        [TestMethod]
-        public void Save_GivenPublicClassification_ThrowsInvalidOperationException()
-        {
-            var publicClassification = new Classification("Public")
-            {
-                Position = 3
-            };
-
-            var classifications = new List<Classification>
-            {
-                publicClassification
-            };
-
-            var classificationRepository =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(classifications);
-
-            _mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
-            var classificationService = new ClassificationService(_mockUnitOfWork.Object);
-
-            var expectedExceptionMessage = $"Cannot create/modify/delete Classifications named {Classification.PublicName}";
-
-            try
-            {
-                classificationService.Save(publicClassification);
-                Assert.Fail($"{nameof(InvalidOperationException)} not thrown.");
-            }
-            catch (InvalidOperationException ex)
-            {
-                Assert.AreEqual(expectedExceptionMessage, ex.Message);
-            }
-        }
-
-        /// <summary>
         /// Ensures that a <see cref="Classification"/> is saved successfully if it is valid.
         /// </summary>
         [TestMethod]
