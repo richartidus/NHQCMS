@@ -166,6 +166,11 @@ namespace Nato.Cms.Domain.Models
         public virtual Releasability Releasability { get; set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="Classification"/> of the <see cref="Meeting"/>.
+        /// </summary>
+        public virtual Classification Classification { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="Agenda"/> for the meeting.
         /// </summary>
         public virtual Agenda Agenda { get; set; }

@@ -621,6 +621,7 @@
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Compile Include="Extensions\ClassificationExtensions.cs" />
     <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />

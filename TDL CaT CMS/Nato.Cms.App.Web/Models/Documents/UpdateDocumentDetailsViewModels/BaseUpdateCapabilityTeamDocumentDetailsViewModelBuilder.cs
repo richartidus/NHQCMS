@@ -1,6 +1,5 @@
 ﻿using System;
-using System.Linq;
-using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -75,26 +74,12 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             viewModel.DocumentId = BaseDocument.Id;
             viewModel.RevisionId = BaseDocument.GetLatestCreatedRevision().Id;
             viewModel.IsFirstRevision = BaseDocument.Revisions.Count == 1;
-            viewModel.Classifications = GetClassificationsSelectList();
+            viewModel.Classifications = UnitOfWork.GetRepository<Classification>().Get().ToSelectList();
             viewModel.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(_currentUser)
                 .SetModelBuilding(viewModel.Releasability)
                 .SetSelectedReleasability(BaseDocument.Releasability)
                 .Build();
-        }
-
-        /// <summary>
-        /// Gets a SelectList of classifications ordered by the position configured in the classification management.
-        /// </summary>
-        /// <returns>SelectList of classifications ordered by the position configured in the classification management.</returns>
-        protected SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(
-                UnitOfWork.GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Position),
-                "Id",
-                "Name");
-            return classificationsList;
         }
     }
 }

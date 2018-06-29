@@ -15,6 +15,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -102,7 +104,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 GroupId = m_SampleGroup.Id,
                 Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014"),
-                Releasability = _releasabilityEditorModel
+                Releasability = _releasabilityEditorModel,
+                ClassificationId = 1
             };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
@@ -146,7 +149,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),
                 MockRepositoryFacade.Object,
-                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
+                MockObject.Get<IMeetingService>(),
+                MockObject.Get<IClassificationService>());
             var view = controller.Index(1) as ViewResult;
 
             Assert.IsNotNull(view);
@@ -168,7 +173,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),
                 MockRepositoryFacade.Object,
-                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
+                MockObject.Get<IMeetingService>(),
+                MockObject.Get<IClassificationService>());
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);
@@ -192,7 +199,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014"),
                 Id = 1,
-                Releasability = _releasabilityEditorModel
+                Releasability = _releasabilityEditorModel,
+                ClassificationId = 1
             };
 
             var controller = MeetingControllerFactory(mockMeetingRepo);
@@ -215,7 +223,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Start = DateTime.Parse("17/10/2011"),
                 End = DateTime.Parse("20/10/2011"),
                 Location = "Spain",
-                Id = 1
+                Id = 1,
+                ClassificationId = 1
             };
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
             var controller = MeetingControllerFactory(mockMeetingRepo);
@@ -241,7 +250,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Start = DateTime.Parse("17/10/2011"),
                 End = DateTime.Parse("20/10/2011"),
                 Location = "Spain",
-                Id = 1
+                Id = 1,
+                ClassificationId = 1
             };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
@@ -265,9 +275,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 DateTime.Parse("17/10/2011"),
                 DateTime.Parse("20/10/2011"),
                 m_SampleGroup,
-                1);
-            meetingToUpdate.Status = Domain.Models.Enums.MeetingStatus.Open;
-            meetingToUpdate.Releasability = ReleasabilityModels.GetValidReleasability();
+                1)
+            {
+                Classification = ClassificationModels.GetValidClassification(),
+                Status = Domain.Models.Enums.MeetingStatus.Open,
+                Releasability = ReleasabilityModels.GetValidReleasability()
+            };
 
             var originatorsChoice = new Releasability("Originators Choice", 1);
 
@@ -317,7 +330,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var meetingController = new MeetingController(
                 MockObject.Get<ILogger>(),
                 MockRepositoryFacade.Object,
-                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder());
+                ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
+                MockObject.Get<IMeetingService>(),
+                MockObject.Get<IClassificationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref meetingController);
 
