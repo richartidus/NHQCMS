@@ -9,7 +9,7 @@
 
 <div id="@editorHtmlId">
     @* Releasability drop-down. *@
-    @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control" })
+    @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control", id="releasabilitySelectList" })
     @Html.ValidationMessageFor(model => model.ReleasabilityId)
 
     @* Originators Choice button. *@
