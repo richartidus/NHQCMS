@@ -72,8 +72,11 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.Releasability, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
+            <div class="col-sm-9" id="ifClassified">
                 @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
+            </div>
+            <div class="col-sm-9" id="ifPublic" style="display:none">
+                <input type="text" class="form-control" title="None" value="None" readonly="readonly" />
             </div>
         </div>
 
@@ -223,7 +226,13 @@
     function onClassificationChange() {
         /// <summary>Loads a confirmation modal if the user selected Public.</summary>
         if ($('#classificationDropDown').find(":selected").text() === "Public") {
+            $('#ifClassified').hide();
+            $('#ifPublic').show();
             $('#publicClassificationConfirmationModal').modal('show');
+        }
+        else if ($('#classificationDropDown').find(":selected").text() !== "Public") {
+            $('#ifClassified').show();
+            $('#ifPublic').hide();
         }
     }
 
