@@ -66,22 +66,13 @@
                 </div>
             </div>
 
-
-            <div id="ifClassified">
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Releasability, new { @class = "control-label col-md-2" })
-                    <div class="col-md-3">
-                        @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
-                    </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Releasability, new { @class = "control-label col-md-2" })
+                <div class="col-md-3" id="ifClassified">
+                    @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
                 </div>
-            </div>
-
-            <div id="ifPublic" style="display:none">
-                <div class="form-group">
-                    @Html.LabelFor(model => model.Releasability, new { @class = "control-label col-md-2" })
-                    <div class="col-md-3">
-                        <input type="text" class="form-control" title="None" value="None" readonly="readonly" />
-                    </div>
+                <div class="col-md-3" id="ifPublic" style="display:none">
+                    <input type="text" class="form-control" title="None" value="None" readonly="readonly" />
                 </div>
             </div>
 
