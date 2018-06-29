@@ -5,6 +5,8 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Meetings;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 {
@@ -85,7 +87,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 
                     // Name
                     attendeeRow.Append(
-                        new TableCell(GenerateName(attendee.User))
+                        new TableCell(GenerateName(attendee))
                         {
                             TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
@@ -140,16 +142,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
         /// <summary>
         /// Geneerates the Name paragraphs.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to use.</param>
+        /// <param name="attendee">The <see cref="MeetingAttendee"/> to use.</param>
         /// <returns>The populated Name paragraphs..</returns>
-        private List<Paragraph> GenerateName(User user)
+        private List<Paragraph> GenerateName(MeetingAttendee attendee)
         {
             var paragraphs = new List<Paragraph>();
 
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.LastName, StandardDocumentStyleInformation.TableCellBoldStyleId));
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(user.FirstName));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.User.LastName, StandardDocumentStyleInformation.TableCellBoldStyleId));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(attendee.User.FirstName));
             paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(user.Position));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(attendee.User.Position));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(attendee.MeetingAttendanceDisplayValue()));
 
             return paragraphs;
         }
