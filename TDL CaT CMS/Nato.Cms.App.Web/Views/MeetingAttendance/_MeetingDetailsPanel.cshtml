@@ -63,23 +63,23 @@
         </div>
         @if (Model.MeetingIsOpen)
         {
-        <div class="panel-footer">
-            @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
-            {
-                <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Set as Not Attending</button>
-            }
-            else
-            {
-                @Ajax.ModalLink(
-                    "Set as Attending",
-                    "Meeting",
-                    "FirstOrLastMeetingModal",
-                    "MeetingAttendance",
-                    new { id = Model.MeetingId },
-                    new { @class = "btn btn-primary", @value = MeetingAttendanceStatus.Going },
-                    AjaxModalSize.Small)
-            }
-        </div>
+            <div class="panel-footer">
+                @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+                {
+                    <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Set as Not Attending</button>
+                }
+                else
+                {
+                    @Ajax.ModalLink(
+                        "Set as Attending",
+                        "Meeting",
+                        "FirstOrLastMeetingModal",
+                        "MeetingAttendance",
+                        new { id = Model.MeetingId },
+                        new { @class = "btn btn-primary", @value = MeetingAttendanceStatus.Going },
+                        AjaxModalSize.Small)
+                }
+            </div>
         }
     </div>
 }

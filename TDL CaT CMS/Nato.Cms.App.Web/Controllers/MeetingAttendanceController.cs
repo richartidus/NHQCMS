@@ -65,22 +65,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var user = GetCurrentUser();
             var meeting = _meetingService.Get(id);
-            var builder = new MeetingAttendeeDomainModelBuilder();
-
-            var meetingAttendee = builder
-                .SetMeeting(meeting)
-                .SetUser(user)
-                .Build();
 
             var userIsAttending = _meetingAttendeeService.GetAttendanceStatus(user, meeting);
 
-            if (userIsAttending == MeetingAttendanceStatus.Going)
-            {
-                meetingAttendee = _meetingAttendeeService.GetAttendee(user, meeting);
-            }
-
-            var viewModel = new MeetingAttendanceIndexViewModel(meetingAttendee.Meeting, userIsAttending);
-
+            var viewModel = new MeetingAttendanceIndexViewModel(meeting, userIsAttending);
             return View(viewModel);
         }
 
@@ -146,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Retrieve the attendenace list for a <see cref="Meeting"/>.
+        /// Retrieve the attendance list for a <see cref="Meeting"/>.
         /// </summary>
         /// <param name="meetingId">The <see cref="Meeting"/> id to retrieve the list for.</param>
         /// <returns>Attendance list for a <see cref="Meeting"/>.</returns>
@@ -186,6 +174,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the meeting to build the view model with.</param>
         /// <returns>A modal.</returns>
+        [HttpGet]
+        [RequireInGroup("id", ResolverIdSource.MeetingId)]
         public PartialViewResult FirstOrLastMeetingModal(int id)
         {
             var viewModel = new MeetingAttendanceStatusResponseViewModel

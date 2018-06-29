@@ -1,5 +1,4 @@
-﻿using System;
-using Nato.Cms.Common.Exceptions;
+﻿using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings;
 
@@ -38,19 +37,17 @@ namespace Nato.Cms.App.Web.Builders
         public MeetingAttendeeDomainModelBuilder SetFirstMeeting(bool isFirstMeeting)
         {
             _isFirstMeeting = isFirstMeeting;
-
             return this;
         }
 
         /// <summary>
-        /// Sets the <see cref="MeetingAttendee"/> status of whether this is the users last meeting
+        /// Sets the <see cref="MeetingAttendee"/> status of whether this is the users last meeting.
         /// </summary>
         /// <param name="isLastMeeting">A boolean variable indication if this is the users last meeting.</param>
         /// <returns>This builder.</returns>
         public MeetingAttendeeDomainModelBuilder SetLastMeeting(bool isLastMeeting)
         {
             _isLastMeeting = isLastMeeting;
-
             return this;
         }
 
@@ -83,7 +80,7 @@ namespace Nato.Cms.App.Web.Builders
         public MeetingAttendee Build()
         {
             Validate();
-            return new MeetingAttendee(0)
+            return new MeetingAttendee()
             {
                 User = _user,
                 Meeting = _meeting,
