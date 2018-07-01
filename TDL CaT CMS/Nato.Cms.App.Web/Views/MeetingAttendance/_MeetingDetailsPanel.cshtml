@@ -1,7 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.MeetingAttendance.MeetingDetailsViewModel
 @using Nato.Cms.Common
+@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
-
 @{
     // ID for the Ajax form.
     const string formId = "meetingDetailsForm";
@@ -18,7 +18,6 @@
         InsertionMode = InsertionMode.Replace
     };
 }
-
 @using (Ajax.BeginForm("UpdateAttendanceStatus", null, ajaxOptions, new { id = formId }))
 {
     <div class="panel panel-primary">
@@ -62,39 +61,49 @@
                 </div>
             </div>
         </div>
-            @if (Model.MeetingIsOpen)
-            {
-                <div class="panel-footer">
-                    @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
-                    {
-                    <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Not Attending</button>
-                    }
-                    else
-                    {
-                    <button type="submit" name="AttendanceStatus" class="btn btn-primary" value="@MeetingAttendanceStatus.Going">Attending</button>
-                    }
-                </div>
-            }
+        @if (Model.MeetingIsOpen)
+        {
+            <div class="panel-footer">
+                @if (Model.AttendanceStatus == MeetingAttendanceStatus.Going)
+                {
+                    <button type="submit" name="AttendanceStatus" class="btn btn-danger" value="@MeetingAttendanceStatus.NotGoing">Set as Not Attending</button>
+                }
+                else
+                {
+                    @Ajax.ModalLink(
+                        "Set as Attending",
+                        "Meeting",
+                        "FirstOrLastMeetingModal",
+                        "MeetingAttendance",
+                        new { id = Model.MeetingId },
+                        new { @class = "btn btn-primary", @value = MeetingAttendanceStatus.Going },
+                        AjaxModalSize.Small)
+                }
+            </div>
+        }
     </div>
 }
 
 <script>
     function onBeginFormAjax() {
-        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
-
+        /// <summary>
+        /// Changes the submit button to a processing button when beginning the AJAX submit.
+        /// </summary>
         var submitButton = $('#@formId').find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
     }
 
     function onFailureFormAjax(responseDetails) {
-        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
-
+        /// <summary>
+        /// Updates the modal with the response from the server on creation failure.
+        /// </summary>
         $("#meeting-details-panel-body").replaceWith(responseDetails.responseText);
     }
 
     function onSuccessFormAjax() {
-        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
-
+        /// <summary>
+        /// Closes the modal and reloads the action item panel on successful response.
+        /// </summary>
         $('#@formId').trigger('attendanceStatusUpdated');
     }
 </script>

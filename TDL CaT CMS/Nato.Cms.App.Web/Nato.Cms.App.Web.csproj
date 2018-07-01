@@ -260,6 +260,7 @@
     <Compile Include="Builders\Collaborations\CollaborationHistoryItemViewModelBuilder.cs" />
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
+    <Compile Include="Builders\Meeting\MeetingAttendeeDomainModelBuilder.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
     <Compile Include="Controllers\Ac322Controller.cs" />
     <Compile Include="Controllers\AccountController.cs" />
@@ -678,6 +679,7 @@
     <Content Include="Views\Collaboration\_CollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NoCollaborationMessagesPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
+    <Content Include="Views\MeetingAttendance\_FirstOrLastMeetingModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

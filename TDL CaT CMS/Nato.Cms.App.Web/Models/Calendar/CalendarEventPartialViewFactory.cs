@@ -2,7 +2,7 @@
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 
@@ -39,29 +39,26 @@ namespace Nato.Cms.App.Web.Models.Calendar
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Meeting attendance service for handling the attendance of meetings.
+        /// Meeting attendee service for handling the attendance of meetings.
         /// </summary>
-        private readonly IMeetingAttendanceService _meetingAttendanceService;
+        private readonly IMeetingAttendeeService _meetingAttendanceService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CalendarEventPartialViewFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        /// <param name="meetingAttendanceService">Service for interaction with the attendance of <see cref="Meeting"/>s.</param>
-        public CalendarEventPartialViewFactory(UnitOfWork unitOfWork, IMeetingAttendanceService meetingAttendanceService)
+        /// <param name="meetingAttendeeService">Service for interaction with the attendance of <see cref="Meeting"/>s.</param>
+        public CalendarEventPartialViewFactory(UnitOfWork unitOfWork, IMeetingAttendeeService meetingAttendeeService)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
-            }
+            _unitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(
+                    nameof(unitOfWork),
+                "Unit of Work cannot be null.");
 
-            if (meetingAttendanceService == null)
-            {
-                throw new ArgumentNullException(nameof(meetingAttendanceService), "Meeting Attendance service cannot be null.");
-            }
-
-            _unitOfWork = unitOfWork;
-            _meetingAttendanceService = meetingAttendanceService;
+            _meetingAttendanceService = meetingAttendeeService
+                ?? throw new ArgumentNullException(
+                    nameof(meetingAttendeeService),
+                "Meeting Attendance service cannot be null.");
         }
 
         /// <summary>

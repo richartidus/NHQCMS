@@ -1,0 +1,76 @@
+﻿@model Nato.Cms.App.Web.Models.MeetingAttendance.MeetingAttendanceStatusResponseViewModel
+@using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance
+@{
+    var formId = "firstOrLastMeetingModalForm";
+
+    const string updateContainerId = "meeting-details-panel";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjaxModal",
+        OnSuccess = "onSuccessFormAjaxModal",
+        OnFailure = "onFailureFormAjaxModal",
+        UpdateTargetId = updateContainerId,
+        InsertionMode = InsertionMode.Replace
+    };
+}
+@using (Ajax.BeginForm("UpdateAttendanceStatus", "MeetingAttendance", ajaxOptions, new { id = formId }))
+{
+<div class="modal-body">
+    @Html.HiddenFor(model => model.MeetingId)
+    @Html.HiddenFor(model => model.AttendanceStatus)
+    <div class="col-md-12">
+        <div class="row">
+            <p class="form-control-static">
+                Is this your first meeting or last meeting? If it's your first and last meeting, please select both checkboxes.
+            </p>
+        </div>
+    </div>
+    <div class="row row-margin"></div>
+    <div class="row">
+        <div class="col-sm-5">
+            @Html.LabelFor(m => m.FirstMeeting)
+        </div>
+        <div class="col-sm-5">
+            @Html.CheckBoxFor(m => m.FirstMeeting)
+        </div>
+    </div>
+    <div class="row row-margin"></div>
+    <div class="row">
+        <div class="col-sm-5">
+            @Html.LabelFor(m => m.LastMeeting)
+        </div>
+        <div class="col-sm-5">
+            @Html.CheckBoxFor(m => m.LastMeeting)
+        </div>
+    </div>
+</div>
+    <div class="modal-footer">
+        <button type="submit" id="confirmAttendanceButton" name="AttendanceStatus" value="@MeetingAttendanceStatus.Going" class="btn btn-primary">Confirm</button>
+    </div>
+}
+
+<script type="text/javascript">
+    function onBeginFormAjaxModal() {
+        /// <summary>
+        /// Changes the submit button to a processing button when beginning the AJAX submit.
+        /// </summary>
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjaxModal(responseDetails) {
+        /// <summary>
+        /// Updates the modal with the response from the server on creation failure.
+        /// </summary>
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjaxModal() {
+        /// <summary>
+        /// Closes the modal and reloads the Attendee panel on successful response.
+        /// </summary >
+        $('#@formId').trigger('attendanceStatusUpdated');
+        $('#ajaxModal').modal('hide');
+    }
+</script>
