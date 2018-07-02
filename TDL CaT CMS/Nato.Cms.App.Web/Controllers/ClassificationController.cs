@@ -189,16 +189,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var classification = _classificationService.Get(id);
 
-            var returnResult = default(ActionResult);
-            Response.StatusCode = 400;
-
-            if (classification.Name != Classification.PublicName)
-            {
-                returnResult = View(new UpdateClassificationViewModel(classification));
-                Response.StatusCode = 200;
-            }
-
-            return returnResult;
+            return View(new UpdateClassificationViewModel(classification));
         }
 
         /// <summary>
@@ -226,6 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException exception)
                 {
                     ModelState.AddModelErrors(exception.ModelErrors);
+                    Response.StatusCode = 400;
                 }
             }
 
