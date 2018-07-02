@@ -39,7 +39,7 @@
             @foreach (var item in Model)
             {
                 <tr data-classification-id="@item.Id">
-                    @if (item.Name != Classification.PublicName)
+                    @if (item.CanUpdate)
                     {
                         <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
                     }
@@ -75,8 +75,15 @@
                                 </button>
                             }
                         </div>
+                        @if (item.CanArchive)
+                        {
+                            @Html.ActionLink("Archive", "Archive", new { id = item.Id }, new { @class = "btn btn-sm btn-default" })
+                        }
+                        else
+                        {
+                            <button class="btn btn-sm btn-default" disabled>Archive</button>
+                        }
 
-                        @Html.ActionLink("Archive", "Archive", new { id = item.Id }, new { @class = "btn btn-sm btn-default" })
                     </td>
                 </tr>
             }
