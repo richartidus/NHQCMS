@@ -21,20 +21,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Overriding Save method.
-        /// </summary>
-        /// <param name="classification">The Classification to save to the database.</param>
-        public override void Save(Classification classification)
-        {
-            if (classification == null)
-            {
-                throw new ArgumentNullException(nameof(classification), "Cannot be null.");
-            }
-
-            base.Save(classification);
-        }
-
-        /// <summary>
         /// Ensures that a <see cref="Classification"/> is in a valid state to be committed to a data store.
         /// </summary>
         /// <param name="classification">The <see cref="Classification"/> to validate.</param>
@@ -44,6 +30,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (NameExists(classification))
             {
                 modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' already exists.");
+            }
+            else if (classification.Name == Classification.PublicName)
+            {
+                modelErrors.Add(nameof(classification.Name), "Public Classifications cannot be modified.");
             }
         }
 
