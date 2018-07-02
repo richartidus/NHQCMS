@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -21,6 +22,56 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Overriding Save() method in BaseDbEntityService to ensure that only the position of public <see cref="Classification"/>s can be modified.
+        /// </summary>
+        /// <param name="entityToSave">The entity to save and check.</param>
+        public override void Save(Classification entityToSave)
+        {
+            if (CanSave(entityToSave))
+            {
+                // Ensures that when the Classification to save is 'Public classification', The name doesn't change.
+                base.Save(entityToSave);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that only certain <see cref="Classification"/>s can be modified.
+        /// </summary>
+        /// <param name="classification">The <see cref="Classification"/> to check.</param>
+        /// <returns>True or false.</returns>
+        public bool CanSave(Classification classification)
+        {
+            var publicClassification = GetPublicClassification();
+
+            var returnResult = false;
+            if (publicClassification.Position != classification.Position
+                && publicClassification.Name == classification.Name
+                && classification.Archived == false)
+            {
+                returnResult = true;
+            }
+            else if (classification.Id != publicClassification.Id
+                && classification.Name != Classification.PublicName)
+            {
+                returnResult = true;
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets the public <see cref="Classification"/> to check against the <see cref="Classification"/> to save.
+        /// </summary>
+        /// <returns>The public <see cref="Classification"/>.</returns>
+        private Classification GetPublicClassification()
+        {
+            return GetAll()
+                .Where(c => c.Name == Classification.PublicName)
+                .AsNoTracking()
+                .FirstOrDefault();
+        }
+
+        /// <summary>
         /// Ensures that a <see cref="Classification"/> is in a valid state to be committed to a data store.
         /// </summary>
         /// <param name="classification">The <see cref="Classification"/> to validate.</param>
@@ -30,10 +81,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (NameExists(classification))
             {
                 modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' already exists.");
-            }
-            else if (classification.Name == Classification.PublicName)
-            {
-                modelErrors.Add(nameof(classification.Name), "Public Classifications cannot be modified.");
             }
         }
 
