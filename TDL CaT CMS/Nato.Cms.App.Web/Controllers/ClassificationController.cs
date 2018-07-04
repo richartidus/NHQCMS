@@ -157,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archive(ClassificationViewModel viewModel)
         {
             var classification = _classificationService.Get(viewModel.Id);
-            if (_classificationService.CanSave(classification))
+            if (viewModel.CanArchive)
             {
                 _classificationService.Archive(classification);
             }
