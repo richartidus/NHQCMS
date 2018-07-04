@@ -100,9 +100,9 @@ namespace Nato.Cms.App.Web.Controllers
                     _classificationService.Save(domainModel);
                     result = RedirectToAction("Index");
                 }
-                catch (ModelInvalidException exception)
+                catch (ModelInvalidException ex)
                 {
-                    ModelState.AddModelErrors(exception.ModelErrors);
+                    ModelState.AddModelErrors(ex.ModelErrors);
                 }
             }
 
@@ -145,10 +145,20 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(ClassificationViewModel viewModel)
         {
-            var classification = _classificationService.Get(viewModel.Id);
-            _classificationService.Archive(classification);
+            var returnResult = Archive(viewModel.Id);
+            try
+            {
+                var classification = _classificationService.Get(viewModel.Id);
+                _classificationService.Archive(classification);
+                returnResult = RedirectToAction("Index");
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
+            }
 
-            return RedirectToAction("Index");
+            return returnResult;
         }
 
         /// <summary>
@@ -173,10 +183,19 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Reinstate(ClassificationViewModel viewModel)
         {
-            var classification = _classificationService.Get(viewModel.Id, true);
-            _classificationService.Archive(classification, false);
+            var returnResult = default(ActionResult);
+            try
+            {
+                var classification = _classificationService.Get(viewModel.Id, true);
+                _classificationService.Archive(classification, false);
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
+            }
 
-            return RedirectToAction("Archived");
+            return returnResult;
         }
 
         /// <summary>
