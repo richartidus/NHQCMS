@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.EntityServices
@@ -32,9 +33,16 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 throw new ArgumentNullException(nameof(classification), "Cannot be null.");
             }
 
-            if (CanSave(classification))
+            if (IsPublicClassification(classification))
             {
-                // Ensures that when the Classification to save is 'Public classification', The name doesn't change.
+                if (CanSave(classification))
+                {
+                    // Ensures that when the Classification to save is 'Public classification', The name doesn't change.
+                    base.Save(classification);
+                }
+            }
+            else
+            {
                 base.Save(classification);
             }
         }
@@ -46,37 +54,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="archive">Optional archive parameter.</param>
         public override void Archive(Classification entityToArchive, bool archive = true)
         {
-            if (CanSave(entityToArchive))
+            entityToArchive.Archived = true;
+            if (!IsPublicClassification(entityToArchive))
             {
                 base.Archive(entityToArchive, archive);
             }
-        }
-
-        /// <summary>
-        /// Ensures that the <see cref="Classification"/> to save isn't 'Public Classification'. Returns False if it is.
-        /// </summary>
-        /// <param name="classification">The <see cref="Classification"/> to check.</param>
-        /// <returns>True or false.</returns>
-        public bool CanSave(Classification classification)
-        {
-            var publicClassification = GetPublicClassification();
-
-            var returnResult = false;
-
-            // Ensures only the position of public classification is changed.
-            if (publicClassification.Position != classification.Position
-                && publicClassification.Name == classification.Name
-                && classification.Archived == false)
+            else
             {
-                returnResult = true;
+                throw new ModelInvalidException(nameof(Classification), "Public classifications cannot be archived.");
             }
-            else if (classification.Id != publicClassification.Id
-                && classification.Name != Classification.PublicName)
-            {
-                returnResult = true;
-            }
-
-            return returnResult;
         }
 
         /// <summary>
@@ -90,6 +76,116 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' already exists.");
             }
+        }
+
+        /// <summary>
+        /// Checks whether the <see cref="Classification"/> to save is the public classification.
+        /// </summary>
+        /// <param name="classification">The <see cref="Classification"/> to check.</param>
+        /// <returns>True or false.</returns>
+        private bool IsPublicClassification(Classification classification)
+        {
+            var returnResult = false;
+            var publicClassification = GetPublicClassification();
+
+            // If the classification is:
+            // - Called Public
+            // - Contains the word public
+            // - Has the same Id as the public classification
+            // - Directly equals to public classification
+            // Then:
+            // - Return true
+            if ((classification.Name == Classification.PublicName)
+                || (classification.Name.ToLower().Contains("Public"))
+                || (classification.Id == publicClassification.Id)
+                || (classification == publicClassification))
+            {
+                returnResult = true;
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Performs checks to see if Public <see cref="Classification"/> can be saved.
+        /// </summary>
+        /// <param name="classification">The <see cref="Classification"/> to check.</param>
+        /// <returns>True or false.</returns>
+        private bool CanSave(Classification classification)
+        {
+            var publicClassification = GetPublicClassification();
+
+            var returnResult = false;
+
+            // Ensures only the position of public classification is changed.
+            if (PublicClassification_PositionalChange(classification, publicClassification))
+            {
+                returnResult = true;
+            }
+            else if (PublicClassification_Unchanged(classification, publicClassification))
+            {
+                returnResult = true;
+            }
+            else
+            {
+                returnResult = false;
+                throw new ModelInvalidException("Classification", "Public classifications cannot be modified in any way.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Determines whether the <see cref="Classification"/> change is a positional change.
+        /// </summary>
+        /// <param name="classification">The <see cref="Classification"/> to save.</param>
+        /// <param name="publicClassification">The <see cref="Classification"/> to check against.</param>
+        /// <returns>True or false.</returns>
+        private bool PublicClassification_PositionalChange(
+            Classification classification,
+            Classification publicClassification)
+        {
+            if (classification == null)
+            {
+                throw new ArgumentNullException(nameof(classification));
+            }
+
+            var returnResult = false;
+            if (publicClassification.Position != classification.Position
+                && publicClassification.Name == classification.Name
+                && classification.Archived == false)
+            {
+                returnResult = true;
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Determines whether the <see cref="Classification"/> is unchanged.
+        /// </summary>
+        /// <param name="classification">The <see cref="Classification"/> to check.</param>
+        /// <param name="publicClassification">The Public <see cref="Classification"/> to check against.</param>
+        /// <returns>True or false.</returns>
+        private bool PublicClassification_Unchanged(
+            Classification classification,
+            Classification publicClassification)
+        {
+            if (classification == null)
+            {
+                throw new ArgumentNullException(nameof(classification));
+            }
+
+            var returnResult = false;
+
+            if (publicClassification.Name == classification.Name
+                && publicClassification.Id == classification.Id
+                && publicClassification.Position == classification.Position)
+            {
+                returnResult = true;
+            }
+
+            return returnResult;
         }
 
         /// <summary>
