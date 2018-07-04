@@ -72,17 +72,29 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Save_GivenExistingName_ThrowsModelInvalidException()
         {
-            var classification = new Classification(ClassificationModels.GetValidClassification(1).Name, 0);
+            var classifications = new List<Classification>()
+            {
+                new Classification(ClassificationModels.GetValidClassification(1).Name, 0),
+                ClassificationModels.GetValidClassification(),
+                ClassificationModels.GetValidClassification(),
+                new Classification("Public")
+            };
+
+            var classificationRepository =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(classifications);
+
+            _mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
+            var classification = new Classification(ClassificationModels.GetValidClassification(1).Name, 1);
             var classificationService = new ClassificationService(_mockUnitOfWork.Object);
 
             try
             {
                 classificationService.Save(classification);
-                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+                Assert.Fail($"{nameof(ModelInvalidException)} Not thrown.");
             }
-            catch (ModelInvalidException exception)
+            catch (ModelInvalidException ex)
             {
-                Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == nameof(classification.Name)));
+                Assert.IsTrue(ex.ModelErrors.Any(error => error.Key == nameof(classification.Name)));
             }
         }
 
@@ -94,8 +106,21 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Save_GivenExistingNameWithUpperCase_ThrowsModelInvalidException()
         {
+            var classifications = new List<Classification>()
+            {
+                new Classification(ClassificationModels.GetValidClassification(1).Name, 0),
+                ClassificationModels.GetValidClassification(),
+                ClassificationModels.GetValidClassification(),
+                new Classification("Public")
+            };
+
+            var classificationRepository =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(classifications);
+
+            _mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
+
             var classificationName = ClassificationModels.GetValidClassification(1).Name.ToUpper();
-            var classification = new Classification(classificationName, 0);
+            var classification = new Classification(classificationName, 1);
             var classificationService = new ClassificationService(_mockUnitOfWork.Object);
 
             try
@@ -116,6 +141,18 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Save_GivenNull_ThrowsArgumentNullException()
         {
+            var classifications = new List<Classification>()
+            {
+                new Classification(ClassificationModels.GetValidClassification(1).Name, 0),
+                ClassificationModels.GetValidClassification(),
+                ClassificationModels.GetValidClassification(),
+                new Classification("Public")
+            };
+
+            var classificationRepository =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(classifications);
+
+            _mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
             var classificationService = new ClassificationService(_mockUnitOfWork.Object);
 
             try
@@ -135,18 +172,26 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Save_GivenClassification_SavesClassification()
         {
+            var classifications = new List<Classification>()
+            {
+                new Classification(ClassificationModels.GetValidClassification(1).Name, 0),
+                ClassificationModels.GetValidClassification(),
+                ClassificationModels.GetValidClassification(),
+                new Classification("Public")
+            };
+
+            var classificationRepository =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(classifications);
+
+            _mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
+
             var savedClassification = default(Classification);
             var classificationToSave = new Classification("Example Classification For Testing", 4);
             var service = new ClassificationService(_mockUnitOfWork.Object);
 
-            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Classification>()
-                .Save(It.IsAny<Classification>()))
-                .Callback<Classification>((classification) => savedClassification = classification);
-
             service.Save(classificationToSave);
 
-            Assert.AreEqual(classificationToSave.Id, savedClassification.Id);
-            Assert.AreEqual(classificationToSave.Name, savedClassification.Name);
+            classificationRepository.Verify(repo => repo.Save(classificationToSave));
         }
 
         /// <summary>
