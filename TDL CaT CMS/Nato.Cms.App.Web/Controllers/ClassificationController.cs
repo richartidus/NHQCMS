@@ -132,19 +132,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archive(int id)
         {
             var unarchivedClassification = _classificationService.Get(id);
-            var returnResult = default(ActionResult);
 
-            if (_classificationService.CanSave(unarchivedClassification))
-            {
-                returnResult = View(new ClassificationViewModel(unarchivedClassification));
-            }
-            else
-            {
-                returnResult = RedirectToAction("Index");
-                ModelState.AddModelError($"{nameof(unarchivedClassification)}", "Cannot archive public classification.");
-            }
-
-            return returnResult;
+            return View(new ClassificationViewModel(unarchivedClassification));
         }
 
         /// <summary>
@@ -157,15 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archive(ClassificationViewModel viewModel)
         {
             var classification = _classificationService.Get(viewModel.Id);
-            if (viewModel.CanArchive)
-            {
-                _classificationService.Archive(classification);
-            }
-            else
-            {
-                ModelState.AddModelError($"{nameof(classification)}", "Cannot archive public classification.");
-                Response.StatusCode = 400;
-            }
+            _classificationService.Archive(classification);
 
             return RedirectToAction("Index");
         }
