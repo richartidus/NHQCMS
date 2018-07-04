@@ -11,7 +11,7 @@
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            @Html.ValidationSummary(true)
+            @Html.ValidationSummary()
             @Html.HiddenFor(model => model.Id)
 
             <div class="form-group">
