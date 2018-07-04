@@ -23,31 +23,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Overriding Save() method in BaseDbEntityService to ensure that only the position of public <see cref="Classification"/>s can be modified.
-        /// </summary>
-        /// <param name="classification">The entity to save and check.</param>
-        public override void Save(Classification classification)
-        {
-            if (classification == null)
-            {
-                throw new ArgumentNullException(nameof(classification), "Cannot be null.");
-            }
-
-            if (IsPublicClassification(classification))
-            {
-                if (CanSave(classification))
-                {
-                    // Ensures that when the Classification to save is 'Public classification', The name doesn't change.
-                    base.Save(classification);
-                }
-            }
-            else
-            {
-                base.Save(classification);
-            }
-        }
-
-        /// <summary>
         /// Overriding Archive() method in BaseDbEntityService to ensure that Public <see cref="Classification"/> isn't archived.
         /// </summary>
         /// <param name="entityToArchive">The entity to archive.</param>
@@ -75,6 +50,14 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (NameExists(classification))
             {
                 modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' already exists.");
+            }
+
+            if (IsPublicClassification(classification))
+            {
+                if (!CanSave(classification))
+                {
+                    throw new ModelInvalidException(nameof(Classification), "Public classifications cannot be modified.");
+                }
             }
         }
 
