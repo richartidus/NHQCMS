@@ -40,15 +40,17 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Ensures that only certain <see cref="Classification"/>s can be modified.
+        /// Ensures that the <see cref="Classification"/> to save isn't 'Public Classification'. Returns False if it is.
         /// </summary>
         /// <param name="classification">The <see cref="Classification"/> to check.</param>
         /// <returns>True or false.</returns>
-        private bool CanSave(Classification classification)
+        public bool CanSave(Classification classification)
         {
             var publicClassification = GetPublicClassification();
 
             var returnResult = false;
+
+            // Ensures only the position of public classification is changed.
             if (publicClassification.Position != classification.Position
                 && publicClassification.Name == classification.Name
                 && classification.Archived == false)
