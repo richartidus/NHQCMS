@@ -30,11 +30,6 @@ namespace Nato.Cms.App.Web.Models
         public bool ANewMeetingHasBeenOpened { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the next <see cref="Meeting"/> has been planned or not.
-        /// </summary>
-        public bool NextMeetingPlanned { get; set; }
-
-        /// <summary>
         /// Gets or sets the <see cref="Meeting"/>.
         /// </summary>
         public Meeting Meeting { get; set; }
