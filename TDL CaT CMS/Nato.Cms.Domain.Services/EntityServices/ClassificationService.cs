@@ -24,13 +24,18 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Overriding Save() method in BaseDbEntityService to ensure that only the position of public <see cref="Classification"/>s can be modified.
         /// </summary>
-        /// <param name="entityToSave">The entity to save and check.</param>
-        public override void Save(Classification entityToSave)
+        /// <param name="classification">The entity to save and check.</param>
+        public override void Save(Classification classification)
         {
-            if (CanSave(entityToSave))
+            if (classification == null)
+            {
+                throw new ArgumentNullException(nameof(classification), "Cannot be null.");
+            }
+
+            if (CanSave(classification))
             {
                 // Ensures that when the Classification to save is 'Public classification', The name doesn't change.
-                base.Save(entityToSave);
+                base.Save(classification);
             }
         }
 
@@ -39,7 +44,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </summary>
         /// <param name="classification">The <see cref="Classification"/> to check.</param>
         /// <returns>True or false.</returns>
-        public bool CanSave(Classification classification)
+        private bool CanSave(Classification classification)
         {
             var publicClassification = GetPublicClassification();
 
@@ -57,18 +62,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             }
 
             return returnResult;
-        }
-
-        /// <summary>
-        /// Gets the public <see cref="Classification"/> to check against the <see cref="Classification"/> to save.
-        /// </summary>
-        /// <returns>The public <see cref="Classification"/>.</returns>
-        private Classification GetPublicClassification()
-        {
-            return GetAll()
-                .Where(c => c.Name == Classification.PublicName)
-                .AsNoTracking()
-                .FirstOrDefault();
         }
 
         /// <summary>
@@ -94,6 +87,18 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return Repository
                 .Get(repoClassification => repoClassification.Id != classification.Id, true)
                 .Any(repoClassification => string.Equals(repoClassification.Name, classification.Name, StringComparison.CurrentCultureIgnoreCase));
+        }
+
+        /// <summary>
+        /// Gets the public <see cref="Classification"/> to check against the <see cref="Classification"/> to save.
+        /// </summary>
+        /// <returns>The public <see cref="Classification"/>.</returns>
+        private Classification GetPublicClassification()
+        {
+            return GetAll()
+                .Where(c => c.Name == Classification.PublicName)
+                .AsNoTracking()
+                .FirstOrDefault();
         }
     }
 }
