@@ -165,7 +165,7 @@ namespace Nato.Cms.App.Web.Controllers
                         returnValue = GetRepository<Meeting>().Get(meeting => meeting.Group.Id == m.Group.Id)
                             .Where(meeting => meeting.Status == MeetingStatus.Planned)
                             .OrderBy(meeting => meeting.Start)
-                            .First();
+                            .FirstOrDefault();
                     });
 
             return returnValue;
