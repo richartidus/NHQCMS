@@ -60,11 +60,11 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService
-                ?? throw new ArgumentNullException($"{nameof(documentRevisionService)} cannot be null.");
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
             _collaborationService = collaborationService
-                ?? throw new ArgumentNullException($"{nameof(collaborationService)} cannot be null.");
+                ?? throw new ArgumentNullException(nameof(collaborationService), "Cannot be null.");
             _userService = userService
-                ?? throw new ArgumentNullException($"{nameof(userService)} cannot be null.");
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null.");
         }
 
         /// <summary>

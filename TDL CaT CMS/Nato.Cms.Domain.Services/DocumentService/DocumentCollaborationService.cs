@@ -37,11 +37,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
-        public DocumentCollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
+        public DocumentCollaborationService(
+            UnitOfWork unitOfWork,
+            ICollaborationMailSender mailSender,
+            ILogger logger)
             : base(unitOfWork)
         {
-            _collaborationMailSender = mailSender;
-            _logger = logger;
+            _collaborationMailSender = mailSender
+                ?? throw new ArgumentNullException(nameof(mailSender), "Cannot be null.");
+            _logger = logger
+                ?? throw new ArgumentNullException(nameof(logger), "Cannot be null.");
         }
 
         /// <summary>
@@ -108,7 +113,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Send message to collaborators.
             AddMessageToCollaboration(collaboration, collaborationDetails.Message, collaborationDetails.User);
-
             return collaboration;
         }
 
@@ -136,12 +140,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     });
 
                     Save(documentCollaboration);
+                    transaction.Commit();
                     _collaborationMailSender
                         .SetDocumentCollaboration(documentCollaboration)
                         .SetReason(reason)
                         .NotifyCollaborators(currentUser);
 
-                    transaction.Commit();
+                }
+                catch (SmtpException exception)
+                {
+                    HandleException(
+                        "An error occurred whilst sending mail. Collaboration has been successfully ended.",
+                        exception);
                 }
                 catch (Exception exception)
                 {
@@ -280,7 +290,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="collaborators">The <see cref="Collaborator"/> entities to add to the <see cref="DocumentCollaboration"/>.</param>
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to add to the <see cref="Collaborator"/>.</param>
-        public void AddCollaborators(IEnumerable<Collaborator> collaborators, DocumentCollaboration collaboration)
+        public void AddCollaborators(
+            IEnumerable<Collaborator> collaborators,
+            DocumentCollaboration collaboration)
         {
             // Validate that the parameters are in a valid state.
             ValidateAddCollaboratorsParameters(collaborators, collaboration);
@@ -300,6 +312,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         .SetReason(CollaborationChangeReason.NewCollaborators)
                         .SetNewCollaborators(collaborators.Distinct())
                         .NotifyCollaborators(null);
+
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaborators)
+                        .NotifyHeadOfDelegatesNewCollaborators(collaborators);
                 }
                 catch (SmtpException smtpException)
                 {
@@ -451,9 +468,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 try
                 {
                     // Extend the collaboration.
-                    collaboration.TargetEndDate = DateTime.UtcNow
-                        .AddDays(NumberOfCollaborationExtensionDays)
-                        .ToEndOfDay();
+                    collaboration.TargetEndDate = collaboration.TargetEndDate
+                        .AddDays(NumberOfCollaborationExtensionDays);
 
                     // Add history of collaboration being extended.
                     collaboration.CollaborationMessages.Add(new CollaborationMessage
@@ -682,6 +698,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         .SetReason(CollaborationChangeReason.NewCollaboration)
                         .SetCustomMessage(message)
                         .NotifyCollaborators(currentUser);
+
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaborators)
+                        .NotifyHeadOfDelegatesNewCollaborators(collaboration.Collaborators);
+
                     transaction.Commit();
                 }
                 catch (SmtpException smtpException)

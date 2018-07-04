@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
+using MoreLinq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UrlService;
 
@@ -63,7 +65,9 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications.</param>
         /// <param name="urlService">The service for interaction with URL entities.</param>
-        public CollaborationMailSender(INotificationService notificationService, IUrlService urlService)
+        public CollaborationMailSender(
+            INotificationService notificationService,
+            IUrlService urlService)
         {
             _notificationService = notificationService;
             _urlService = urlService;
@@ -145,6 +149,46 @@ namespace Nato.Cms.Domain.Services
             if (currentUser == null || currentUser.Id != _documentCollaboration.OriginatorUser.Id)
             {
                 NotifyOriginator();
+            }
+
+            // Reset the builder.
+            ResetBuilder();
+        }
+
+        /// <summary>
+        /// Gets and notifies all the Head of Delegations for the collaborators in the given <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaborators">The collaborators to notify the head of delegations for.</param>
+        public void NotifyHeadOfDelegatesNewCollaborators(IEnumerable<Collaborator> collaborators)
+        {
+            ValidateBuilder();
+
+            var userCollaborators = collaborators
+                .Where(collaborator => collaborator.User.GetGroupsWithRole(AccountRole.User).Any());
+
+            // Retrieve the head of delegations for the provided collaborators.
+            var headOfDelegations = userCollaborators
+                .SelectMany(collaborator => collaborator.User.GetHeadOfDelegates())
+                .DistinctBy(account => account.User);
+
+            foreach (var headOfDelegation in headOfDelegations)
+            {
+                // For each of the head of delegations, retrieve the collaborators for them.
+                var collaboratorsForHod = userCollaborators
+                    .Where(m => m.User.IsHodForUser(headOfDelegation.User))
+                    .Distinct()
+                    .ToList();
+
+                if (collaboratorsForHod.Any())
+                {
+                    // Send the notification message for the head of delegation.
+                    var notificationMessage = NewCollaboratorsForHod(collaboratorsForHod);
+                    _notificationService.SendNotification(
+                        headOfDelegation.User,
+                        headOfDelegation.Group,
+                        Notification.Categories.Information,
+                        notificationMessage);
+                }
             }
 
             // Reset the builder.
@@ -427,6 +471,26 @@ namespace Nato.Cms.Domain.Services
             stringBuilder.AppendLine($"Collaboration on document {_documentCollaboration.Revision.Document.DocumentName} has been acknowledged for expiration by the originator.");
             stringBuilder.AppendLine();
             stringBuilder.AppendLine($"Collaboration will now expire on {_documentCollaboration.TargetEndDate.ToLongDateString()}");
+
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
+        /// Email body message for <see cref="Collaborator"/> entities.
+        /// </summary>
+        /// <param name="collaborators">The collaborators that have been added.</param>
+        /// <returns>The message body.</returns>
+        private string NewCollaboratorsForHod(List<Collaborator> collaborators)
+        {
+            var stringBuilder = new StringBuilder();
+            stringBuilder.Append($"The following user{(collaborators.Count > 1 ? "s" : string.Empty)} {(collaborators.Count > 1 ? "have" : "has")} been invited to" +
+                $" collaborate on document {_documentCollaboration.Revision.Document.DocumentName}.");
+            stringBuilder.AppendLine();
+            stringBuilder.AppendLine();
+            collaborators.ForEach(collaborator => stringBuilder.AppendLine(collaborator.User.DisplayName));
+            stringBuilder.AppendLine();
+            stringBuilder.AppendLine();
+            stringBuilder.AppendLine("You have been notified as their Head of Delegation.");
 
             return stringBuilder.ToString();
         }

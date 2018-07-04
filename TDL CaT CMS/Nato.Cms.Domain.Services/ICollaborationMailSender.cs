@@ -39,6 +39,12 @@ namespace Nato.Cms.Domain.Services
         ICollaborationMailSender SetCustomMessage(string message);
 
         /// <summary>
+        /// Notifies all of the Head of Delegations for the given <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaborators">The collaborators to get the Head of Delegations for.</param>
+        void NotifyHeadOfDelegatesNewCollaborators(IEnumerable<Collaborator> collaborators);
+
+        /// <summary>
         /// Send the appropriate notification to all collaborators.
         /// </summary>
         /// <param name="currentUser">The current user.</param>

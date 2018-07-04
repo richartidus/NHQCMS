@@ -7,13 +7,14 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for working with <see cref="Account"/> entities.
     /// </summary>
-    public class AccountService : BaseDbEntityService<Account>
+    public class AccountService : BaseDbEntityService<Account>, IAccountService
     {
         /// <summary>
         /// Service to use to send notifications.

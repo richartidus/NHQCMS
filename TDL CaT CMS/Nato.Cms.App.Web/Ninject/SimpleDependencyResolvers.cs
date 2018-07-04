@@ -10,6 +10,8 @@ using Nato.Cms.Domain.Services.EntityServices.NTDLIP;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 using Nato.Cms.Domain.Services.MeetingServices;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -40,6 +42,8 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IUserService>().To<UserService>();
             Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
             Bind<IAdditionalAccountRoleService>().To<AdditionalAccountRoleService>();
+            Bind<IAccountService>().To<AccountService>();
+            Bind<IMeetingAttendeeService>().To<MeetingAttendeeService>();
             Bind<IPlatformService>().To<PlatformService>();
             Bind<IPlatformRoleService>().To<PlatformRoleService>();
             Bind<IServiceService>().To<ServiceService>();
@@ -47,6 +51,8 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IPriorityService>().To<PriorityService>();
             Bind<IDataLinkImplementationService>().To<DataLinkImplementationService>();
             Bind<IMeetingService>().To<MeetingService>();
+            Bind<IGroupService>().To<GroupService>();
+            Bind<IClassificationService>().To<ClassificationService>();
         }
     }
 }
