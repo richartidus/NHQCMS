@@ -40,6 +40,19 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Overriding Archive() method in BaseDbEntityService to ensure that Public <see cref="Classification"/> isn't archived.
+        /// </summary>
+        /// <param name="entityToArchive">The entity to archive.</param>
+        /// <param name="archive">Optional archive parameter.</param>
+        public override void Archive(Classification entityToArchive, bool archive = true)
+        {
+            if (CanSave(entityToArchive))
+            {
+                base.Archive(entityToArchive, archive);
+            }
+        }
+
+        /// <summary>
         /// Ensures that the <see cref="Classification"/> to save isn't 'Public Classification'. Returns False if it is.
         /// </summary>
         /// <param name="classification">The <see cref="Classification"/> to check.</param>
