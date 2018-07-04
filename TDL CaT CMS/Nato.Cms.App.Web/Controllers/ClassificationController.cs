@@ -188,6 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var classification = _classificationService.Get(viewModel.Id, true);
                 _classificationService.Archive(classification, false);
+                returnResult = RedirectToAction("Index");
             }
             catch (ModelInvalidException ex)
             {
