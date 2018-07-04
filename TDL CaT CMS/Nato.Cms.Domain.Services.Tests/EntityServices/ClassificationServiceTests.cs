@@ -201,12 +201,25 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Archive_GivenTrueArchive_Archives()
         {
+            var classifications = new List<Classification>()
+            {
+                new Classification(ClassificationModels.GetValidClassification(1).Name, 0),
+                ClassificationModels.GetValidClassification(),
+                ClassificationModels.GetValidClassification(),
+                new Classification("Public")
+            };
+
+            var classificationRepository =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(classifications);
+
+            _mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
+
             var unarchivedClasssification = ClassificationModels.GetValidClassification(1);
             var classificationService = new ClassificationService(_mockUnitOfWork.Object);
 
             classificationService.Archive(unarchivedClasssification);
 
-            _mockClassificationRepo.Verify(repo => repo.Archive(unarchivedClasssification, true), Times.Once);
+            classificationRepository.Verify(repo => repo.Archive(unarchivedClasssification, true), Times.Once);
         }
 
         /// <summary>
@@ -215,6 +228,19 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Archive_GivenFalseArchive_Unarchives()
         {
+            var classifications = new List<Classification>()
+            {
+                new Classification(ClassificationModels.GetValidClassification(1).Name, 0),
+                ClassificationModels.GetValidClassification(),
+                ClassificationModels.GetValidClassification(),
+                new Classification("Public")
+            };
+
+            var classificationRepository =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Classification>, Classification>(classifications);
+
+            _mockUnitOfWork.RegisterMockRepository(classificationRepository.Object);
+
             var archivedClassification = ClassificationModels.GetValidClassification(1);
             archivedClassification.Archived = true;
 
@@ -222,7 +248,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             classifcationService.Archive(archivedClassification, false);
 
-            _mockClassificationRepo.Verify(repo => repo.Archive(archivedClassification, false), Times.Once);
+            classificationRepository.Verify(repo => repo.Archive(archivedClassification, false), Times.Once);
         }
     }
 }
