@@ -128,11 +128,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             Classification classification,
             Classification publicClassification)
         {
-            if (classification == null)
-            {
-                throw new ArgumentNullException(nameof(classification));
-            }
-
             var returnResult = false;
             if (publicClassification.Position != classification.Position
                 && publicClassification.Name == classification.Name
@@ -154,11 +149,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             Classification classification,
             Classification publicClassification)
         {
-            if (classification == null)
-            {
-                throw new ArgumentNullException(nameof(classification));
-            }
-
             var returnResult = false;
 
             if (publicClassification.Name == classification.Name
