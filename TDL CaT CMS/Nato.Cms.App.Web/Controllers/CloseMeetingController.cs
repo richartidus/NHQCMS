@@ -195,6 +195,9 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
             viewModel.ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting);
 
+            // Populate list of drafts that will be migrated when the meeting is closed.
+            viewModel.DocumentNumberChanges = GetDocumentNumberChangeViewModel(meeting);
+
             if (viewModel.ANewMeetingHasBeenOpened)
             {
                 var nextMeeting = GetGroupsNextMeeting(meeting.Id);
