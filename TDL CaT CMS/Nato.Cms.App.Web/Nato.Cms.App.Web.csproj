@@ -260,6 +260,7 @@
     <Compile Include="Builders\Collaborations\CollaborationHistoryItemViewModelBuilder.cs" />
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
+    <Compile Include="Builders\Meeting\MeetingAttendeeDomainModelBuilder.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
     <Compile Include="Controllers\Ac322Controller.cs" />
     <Compile Include="Controllers\AccountController.cs" />
@@ -620,6 +621,7 @@
     <Compile Include="Ninject\LoggerDependencyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\LoadNodeQuery.cs" />
+    <Compile Include="Extensions\ClassificationExtensions.cs" />
     <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
@@ -677,7 +679,7 @@
     <Content Include="Views\Collaboration\_CollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NoCollaborationMessagesPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
-    <Content Include="Views\Classification\Update.cshtml" />
+    <Content Include="Views\MeetingAttendance\_FirstOrLastMeetingModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1346,6 +1348,7 @@
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
     <Content Include="Views\ConfigurationItem\Update.cshtml" />
     <Content Include="Views\Community\Update.cshtml" />
+    <Content Include="Views\Classification\Update.cshtml" />
     <Content Include="Views\Classification\Archive.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\Group\Activate.cshtml" />

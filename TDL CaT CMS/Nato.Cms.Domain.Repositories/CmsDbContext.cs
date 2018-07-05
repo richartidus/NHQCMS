@@ -90,6 +90,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new ConfigurationItemMap());
             modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
             modelBuilder.Configurations.Add(new MeetingMap());
+            modelBuilder.Configurations.Add(new MeetingAttendeeMap());
             modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
             modelBuilder.Configurations.Add(new DocumentMap());
             modelBuilder.Configurations.Add(new NatoRankTitleMap());

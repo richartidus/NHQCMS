@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+﻿using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -36,37 +35,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
             ViewModelBeingBuilt = new T
             {
-                Classifications = GetClassificationsSelectList(),
+                Classifications = UnitOfWork.GetRepository<Classification>().Get().ToSelectList(),
                 Releasability = releasabilityBuilder,
                 GroupId = SourceGroup.Id
             };
 
             return ViewModelBeingBuilt;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of classifications ordered by the position configured in the classification management.
-        /// </summary>
-        /// <returns>SelectList of classifications ordered by the position configured in the classification management.</returns>
-        private SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(
-                GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Position),
-                "Id",
-                "Name");
-            return classificationsList;
-        }
-
-        /// <summary>
-        /// Get a repository
-        /// </summary>
-        /// <typeparam name="TEntity">Entity type repository to be used with</typeparam>
-        /// <returns>Generic repository</returns>
-        private GenericRepository<TEntity> GetRepository<TEntity>()
-            where TEntity : DataStoreEntityBase
-        {
-            return UnitOfWork.GetRepository<TEntity>();
         }
     }
 }
