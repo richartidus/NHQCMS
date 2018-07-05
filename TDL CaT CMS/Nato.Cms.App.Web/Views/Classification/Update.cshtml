@@ -11,7 +11,7 @@
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            @Html.ValidationSummary()
+            @Html.ValidationSummary(false, "Unable to update the classification.", new { @class = "alert alert-danger" }, "strong")
             @Html.HiddenFor(model => model.Id)
 
             <div class="form-group">
