@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 if (!CanSave(classification))
                 {
-                    throw new ModelInvalidException(nameof(Classification), "Public classifications cannot be modified.");
+                    modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' cannot be modified.");
                 }
             }
         }
