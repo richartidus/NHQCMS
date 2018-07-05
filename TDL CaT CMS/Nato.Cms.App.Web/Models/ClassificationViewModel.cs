@@ -43,6 +43,29 @@ namespace Nato.Cms.App.Web.Models
         public int Position { get; set; }
 
         /// <summary>
+        /// Gets a value indicating whether a <see cref="Classification"/> can be modified.
+        /// </summary>
+        /// <returns>True or false.</returns>
+        public bool CanUpdate
+        {
+            get
+            {
+                return Name != Classification.PublicName;
+            }
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether a <see cref="Classification"/> can be archived.
+        /// </summary>
+        public bool CanArchive
+        {
+            get
+            {
+                return Name != Classification.PublicName;
+            }
+        }
+
+        /// <summary>
         /// Returns the view model represented as a domain model.
         /// </summary>
         /// <returns>Domain model, constructed via the view model.</returns>

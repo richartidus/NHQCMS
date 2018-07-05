@@ -9,6 +9,11 @@ namespace Nato.Cms.Domain.Models
     public class Classification : DataStoreEntityBase, IPositionalEntity
     {
         /// <summary>
+        /// Gets the name of the Public Classification.
+        /// </summary>
+        public const string PublicName = "Public";
+
+        /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
         private string _name = string.Empty;
