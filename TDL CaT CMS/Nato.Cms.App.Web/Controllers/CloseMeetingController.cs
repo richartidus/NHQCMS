@@ -206,10 +206,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingDates = votingDateHelper.GetDefaultDates();
                 viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
                 viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
-            }
 
-            // Populate list of drafts that will be migrated when the meeting is closed.
-            viewModel.DocumentNumberChanges = GetDocumentNumberChangeViewModel(meeting);
+            }
 
             return View(viewModel);
         }
