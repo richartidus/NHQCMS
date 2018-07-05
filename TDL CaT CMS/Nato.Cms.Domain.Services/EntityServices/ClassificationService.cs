@@ -52,12 +52,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' already exists.");
             }
 
-            if (IsPublicClassification(classification))
+            if (IsPublicClassification(classification)
+                && !CanSave(classification))
             {
-                if (!CanSave(classification))
-                {
-                    modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' cannot be modified.");
-                }
+                modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' cannot be modified.");
             }
         }
 
