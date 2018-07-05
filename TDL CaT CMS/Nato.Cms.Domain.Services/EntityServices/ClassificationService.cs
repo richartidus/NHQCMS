@@ -71,13 +71,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
             // If the classification is:
             // - Called Public
-            // - Contains the word public
             // - Has the same Id as the public classification
             // - Directly equals to public classification
             // Then:
             // - Return true
             if ((classification.Name == Classification.PublicName)
-                || (classification.Name.ToLower().Contains("Public"))
                 || (classification.Id == publicClassification.Id)
                 || (classification == publicClassification))
             {
