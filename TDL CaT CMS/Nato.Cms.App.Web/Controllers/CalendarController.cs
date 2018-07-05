@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _calendarService = calendarService;
-            _viewFactory = new CalendarEventPartialViewFactory(unitOfWork, new MeetingAttendanceService(unitOfWork));
+            _viewFactory = new CalendarEventPartialViewFactory(unitOfWork, new MeetingAttendeeService(unitOfWork));
         }
 
         /// <summary>

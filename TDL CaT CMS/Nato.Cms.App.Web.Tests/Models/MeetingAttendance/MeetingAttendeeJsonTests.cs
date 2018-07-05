@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Models.MeetingAttendance;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
@@ -12,6 +15,18 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
     [TestClass]
     public class MeetingAttendeeJsonTests
     {
+        private MeetingAttendee _attendee;
+
+        /// <summary>
+        /// Creates a new attendee for use in tests.
+        /// </summary>
+        [TestInitialize]
+        public void CreateAttendee()
+        {
+            var meeting = MeetingModels.GetValidMeeting();
+            _attendee = meeting.Attendees.FirstOrDefault();
+        }
+
         /// <summary>
         /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is provided as a
         /// constructor argument.
@@ -26,7 +41,7 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual("user", exception.ParamName);
+                Assert.AreEqual("meetingAttendee", exception.ParamName);
             }
         }
 
@@ -37,13 +52,11 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUser_SetsFullName()
         {
-            var user = UserModels.GetValidUser();
+            var json = new MeetingAttendeeJson(_attendee);
 
-            var json = new MeetingAttendeeJson(user);
-
-            Assert.IsTrue(json.AttendeeName.Contains(user.LastName));
-            Assert.IsTrue(json.AttendeeName.Contains(user.FirstName));
-            Assert.IsTrue(json.AttendeeName.Contains(user.Position));
+            Assert.IsTrue(json.AttendeeName.Contains(_attendee.User.LastName));
+            Assert.IsTrue(json.AttendeeName.Contains(_attendee.User.FirstName));
+            Assert.IsTrue(json.AttendeeName.Contains(_attendee.User.Position));
         }
 
         /// <summary>
@@ -53,11 +66,9 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUser_SetsNation()
         {
-            var user = UserModels.GetValidUser();
+            var json = new MeetingAttendeeJson(_attendee);
 
-            var json = new MeetingAttendeeJson(user);
-
-            Assert.AreEqual(user.Nationality.Abbreviation, json.Nation);
+            Assert.AreEqual(_attendee.User.Nationality.Abbreviation, json.Nation);
         }
 
         /// <summary>
@@ -67,10 +78,9 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUserWithNoMilitaryService_SetsNaMilitaryService()
         {
-            var user = UserModels.GetValidUser();
-            user.MilitaryService = null;
+            _attendee.User.MilitaryService = null;
 
-            var json = new MeetingAttendeeJson(user);
+            var json = new MeetingAttendeeJson(_attendee);
 
             Assert.AreEqual("Civ", json.MilitaryService);
         }
@@ -82,12 +92,11 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUserWithMilitaryService_SetsMilitaryService()
         {
-            var user = UserModels.GetValidUser();
-            user.MilitaryService = MilitaryServiceModel.GetValidMilitaryService();
+            _attendee.User.MilitaryService = MilitaryServiceModel.GetValidMilitaryService();
 
-            var json = new MeetingAttendeeJson(user);
+            var json = new MeetingAttendeeJson(_attendee);
 
-            Assert.AreEqual(user.MilitaryService.Abbreviation, json.MilitaryService);
+            Assert.AreEqual(_attendee.User.MilitaryService.Abbreviation, json.MilitaryService);
         }
 
         /// <summary>
@@ -97,17 +106,15 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUser_SetsOrganisation()
         {
-            var user = UserModels.GetValidUser();
+            var json = new MeetingAttendeeJson(_attendee);
 
-            var json = new MeetingAttendeeJson(user);
-
-            Assert.IsTrue(json.Organisation.Contains(user.Organisation));
-            Assert.IsTrue(json.Organisation.Contains(user.AddressLine1));
-            Assert.IsTrue(json.Organisation.Contains(user.AddressLine2));
-            Assert.IsTrue(json.Organisation.Contains(user.AddressLine3));
-            Assert.IsTrue(json.Organisation.Contains(user.City));
-            Assert.IsTrue(json.Organisation.Contains(user.Country.Name));
-            Assert.IsTrue(json.Organisation.Contains(user.ZipCode));
+            Assert.IsTrue(json.Organisation.Contains(_attendee.User.Organisation));
+            Assert.IsTrue(json.Organisation.Contains(_attendee.User.AddressLine1));
+            Assert.IsTrue(json.Organisation.Contains(_attendee.User.AddressLine2));
+            Assert.IsTrue(json.Organisation.Contains(_attendee.User.AddressLine3));
+            Assert.IsTrue(json.Organisation.Contains(_attendee.User.City));
+            Assert.IsTrue(json.Organisation.Contains(_attendee.User.Country.Name));
+            Assert.IsTrue(json.Organisation.Contains(_attendee.User.ZipCode));
         }
 
         /// <summary>
@@ -117,11 +124,9 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUser_SetsEmail()
         {
-            var user = UserModels.GetValidUser();
+            var json = new MeetingAttendeeJson(_attendee);
 
-            var json = new MeetingAttendeeJson(user);
-
-            Assert.IsTrue(json.EmailAddress.Contains(user.Email));
+            Assert.IsTrue(json.EmailAddress.Contains(_attendee.User.Email));
         }
 
         /// <summary>
@@ -131,11 +136,9 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUser_SetsRankTitle()
         {
-            var user = UserModels.GetValidUser();
+            var json = new MeetingAttendeeJson(_attendee);
 
-            var json = new MeetingAttendeeJson(user);
-
-            Assert.AreEqual(user.NatoRankTitle.Name, json.RankTitle);
+            Assert.AreEqual(_attendee.User.NatoRankTitle.Name, json.RankTitle);
         }
 
         /// <summary>
@@ -145,11 +148,9 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUser_SetsPhoneFax()
         {
-            var user = UserModels.GetValidUser();
+            var json = new MeetingAttendeeJson(_attendee);
 
-            var json = new MeetingAttendeeJson(user);
-
-            Assert.IsTrue(json.PhoneFax.Contains($"Phone {user.Phone}"));
+            Assert.IsTrue(json.PhoneFax.Contains($"Phone {_attendee.User.Phone}"));
         }
 
         /// <summary>
@@ -159,12 +160,11 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUserWithNsnDsn_SetsMilNetwork()
         {
-            var user = UserModels.GetValidUser();
-            user.NsnDsn = "1234567";
+            _attendee.User.NsnDsn = "1234567";
 
-            var json = new MeetingAttendeeJson(user);
+            var json = new MeetingAttendeeJson(_attendee);
 
-            Assert.IsTrue(json.PhoneFax.Contains($"Mil Network {user.NsnDsn}"));
+            Assert.IsTrue(json.PhoneFax.Contains($"Mil Network {_attendee.User.NsnDsn}"));
         }
 
         /// <summary>
@@ -174,12 +174,11 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUserWithNONsnDsn_DoesNotSetsMilNetwork()
         {
-            var user = UserModels.GetValidUser();
-            user.NsnDsn = null;
+            _attendee.User.NsnDsn = null;
 
-            var json = new MeetingAttendeeJson(user);
+            var json = new MeetingAttendeeJson(_attendee);
 
-            Assert.IsFalse(json.PhoneFax.Contains($"Mil Network {user.NsnDsn}"));
+            Assert.IsFalse(json.PhoneFax.Contains($"Mil Network {_attendee.User.NsnDsn}"));
         }
 
         /// <summary>
@@ -189,12 +188,11 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUserWithFax_SetsFax()
         {
-            var user = UserModels.GetValidUser();
-            user.Fax = "123412312";
+            _attendee.User.Fax = "123412312";
 
-            var json = new MeetingAttendeeJson(user);
+            var json = new MeetingAttendeeJson(_attendee);
 
-            Assert.IsTrue(json.PhoneFax.Contains($"Fax {user.Fax}"));
+            Assert.IsTrue(json.PhoneFax.Contains($"Fax {_attendee.User.Fax}"));
         }
 
         /// <summary>
@@ -204,11 +202,9 @@ namespace Nato.Cms.App.Web.Tests.Models.MeetingAttendance
         [TestMethod]
         public void MeetingAttendeeJson_GivenUser_SetsPartipatingEntity()
         {
-            var user = UserModels.GetValidUser();
+            var json = new MeetingAttendeeJson(_attendee);
 
-            var json = new MeetingAttendeeJson(user);
-
-            Assert.AreEqual(user.GetUserOwner().Name, json.ParticipatingEntity);
+            Assert.AreEqual(_attendee.User.GetUserOwner().Name, json.ParticipatingEntity);
         }
     }
 }

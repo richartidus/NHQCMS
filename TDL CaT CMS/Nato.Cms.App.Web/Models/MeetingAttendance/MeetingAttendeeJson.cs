@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Text;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Meetings;
 
 namespace Nato.Cms.App.Web.Models.MeetingAttendance
 {
@@ -12,15 +14,17 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingAttendeeJson"/> class.
         /// </summary>
-        /// <param name="user">User to construct the Json object with.</param>
-        public MeetingAttendeeJson(User user)
+        /// <param name="meetingAttendee">The attendee to construct the Json object with.</param>
+        public MeetingAttendeeJson(MeetingAttendee meetingAttendee)
         {
-            if (user == null)
+            if (meetingAttendee == null)
             {
-                throw new ArgumentNullException(nameof(user), "Meeting cannot be null.");
+                throw new ArgumentNullException(nameof(meetingAttendee), "Meeting Attendee cannot be null.");
             }
 
-            AttendeeName = GetName(user);
+            var user = meetingAttendee.User;
+
+            AttendeeName = GetName(meetingAttendee);
             Nation = $"{user.Nationality.Abbreviation}";
             MilitaryService = user.MilitaryService?.Abbreviation ?? "Civ";
             Organisation = GetOrganisation(user);
@@ -73,16 +77,18 @@ namespace Nato.Cms.App.Web.Models.MeetingAttendance
         /// <summary>
         /// Gets or sets the Name value for the attendee.
         /// </summary>
-        /// <param name="user">User to retrieve value from. </param>
+        /// <param name="meetingAttendee"><see cref="MeetingAttendee"/> to retrieve value from.</param>
         /// <returns>Name value for a user.</returns>
-        private string GetName(User user)
+        private string GetName(MeetingAttendee meetingAttendee)
         {
             var stringBuilder = new StringBuilder();
 
-            stringBuilder.AppendLine(user.LastName);
-            stringBuilder.AppendLine(user.FirstName);
+            stringBuilder.AppendLine(meetingAttendee.User.LastName);
+            stringBuilder.AppendLine(meetingAttendee.User.FirstName);
             stringBuilder.AppendLine(string.Empty);
-            stringBuilder.AppendLine(user.Position);
+            stringBuilder.AppendLine(meetingAttendee.User.Position);
+            stringBuilder.AppendLine(string.Empty);
+            stringBuilder.AppendLine(meetingAttendee.MeetingAttendanceDisplayValue());
 
             return stringBuilder.ToString();
         }

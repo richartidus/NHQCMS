@@ -63,6 +63,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             // Set classifications to NATO Unclassified for all meetings by default.
             new AddClassificationToMeetingSeeder(context).Seed();
 
+            // Converts old implementations of MeetingAttendees to the new implementation of MeetingAttendees.
+            new SetMeetingAttendeeSeeder(context).Seed();
+
             // Set 'None' releasability to include all Nations and Communities.
             new SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder(context).Seed();
         }
