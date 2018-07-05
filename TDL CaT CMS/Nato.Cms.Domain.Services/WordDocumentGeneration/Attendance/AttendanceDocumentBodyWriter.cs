@@ -5,6 +5,8 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Meetings;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 {
@@ -61,7 +63,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 
             // Determine what orignators are attending.
             var orignators = meeting.Attendees
-                .Select(user => user.GetUserOwner())
+                .Select(attendee => attendee.User.GetUserOwner())
                 .Distinct()
                 .OrderBy(orignator => orignator.Name);
 
@@ -78,8 +80,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
 
                 // For each attendee associated to the orignator...
                 foreach (var attendee in meeting.Attendees
-                    .Where(attendee => attendee.GetUserOwner().Id == orignator.Id)
-                    .OrderBy(attendee => attendee.LastName))
+                    .Where(attendee => attendee.User.GetUserOwner().Id == orignator.Id)
+                    .OrderBy(attendee => attendee.User.LastName))
                 {
                     var attendeeRow = new TableRow();
 
@@ -93,38 +95,38 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
                     // Rank / Title.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.NatoRankTitle.Name, StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.User.NatoRankTitle.Name, StandardDocumentStyleInformation.TableCellBoldStyleId),
                             WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Nation.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.Nationality.Abbreviation, StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.User.Nationality.Abbreviation, StandardDocumentStyleInformation.TableCellBoldStyleId),
                             WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Svc.
                     attendeeRow.Append(
                         new TableCell(
-                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.MilitaryService?.Abbreviation ?? "Civ", StandardDocumentStyleInformation.TableCellBoldStyleId),
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.User.MilitaryService?.Abbreviation ?? "Civ", StandardDocumentStyleInformation.TableCellBoldStyleId),
                             WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)));
 
                     // Organisation / Mailing Address.
                     attendeeRow.Append(
-                        new TableCell(GenerateOrganisation(attendee))
+                        new TableCell(GenerateOrganisation(attendee.User))
                         {
                             TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
 
                     // Email Addresses.
                     attendeeRow.Append(
-                        new TableCell(GenerateEmailAddress(attendee))
+                        new TableCell(GenerateEmailAddress(attendee.User))
                         {
                             TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
 
                     // Phone.
                     attendeeRow.Append(
-                        new TableCell(GeneratePhoneFax(attendee))
+                        new TableCell(GeneratePhoneFax(attendee.User))
                         {
                             TableCellProperties = WordprocessingTableHelper.GenerateTableCellProperties(WordprocessingTableHelper.GenerateTableCellTopBottomBorders(), TableVerticalAlignmentValues.Top)
                         });
@@ -140,16 +142,18 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.Attendance
         /// <summary>
         /// Geneerates the Name paragraphs.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to use.</param>
+        /// <param name="attendee">The <see cref="MeetingAttendee"/> to use.</param>
         /// <returns>The populated Name paragraphs..</returns>
-        private List<Paragraph> GenerateName(User user)
+        private List<Paragraph> GenerateName(MeetingAttendee attendee)
         {
             var paragraphs = new List<Paragraph>();
 
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(user.LastName, StandardDocumentStyleInformation.TableCellBoldStyleId));
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(user.FirstName));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreateWithStyle(attendee.User.LastName, StandardDocumentStyleInformation.TableCellBoldStyleId));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(attendee.User.FirstName));
             paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
-            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(user.Position));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(attendee.User.Position));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(string.Empty));
+            paragraphs.Add(WordprocessingMLHelper.QuickParagraphCreate(attendee.MeetingAttendanceDisplayValue()));
 
             return paragraphs;
         }

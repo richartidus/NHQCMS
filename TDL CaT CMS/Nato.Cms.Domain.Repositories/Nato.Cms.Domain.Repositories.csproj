@@ -153,6 +153,14 @@
     <Compile Include="Migrations\201806121036093_AddClassificationPosition.Designer.cs">
       <DependentUpon>201806121036093_AddClassificationPosition.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201806251302535_AddClassificationToMeeting.cs" />
+    <Compile Include="Migrations\201806251302535_AddClassificationToMeeting.Designer.cs">
+      <DependentUpon>201806251302535_AddClassificationToMeeting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs" />
+    <Compile Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.Designer.cs">
+      <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -163,6 +171,7 @@
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
     <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
+    <Compile Include="Migrations\Seeders\SetMeetingAttendeeSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeCreatePermissionSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\InitialDataSeeder.cs" />
@@ -170,6 +179,7 @@
     <Compile Include="Migrations\Seeders\SetSequenceNumberSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNullMeetingRaisedAtSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetClassificationPositionSeeder.cs" />
+    <Compile Include="Migrations\Seeders\AddClassificationToMeetingSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetCommentPositionSeeder.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentEnclosureMap.cs" />
@@ -180,6 +190,7 @@
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\GeneralDocumentMap.cs" />
+    <Compile Include="ModelMapping\MeetingAttendeeMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
@@ -340,6 +351,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201806121036093_AddClassificationPosition.resx">
       <DependentUpon>201806121036093_AddClassificationPosition.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201806251302535_AddClassificationToMeeting.resx">
+      <DependentUpon>201806251302535_AddClassificationToMeeting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.resx">
+      <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

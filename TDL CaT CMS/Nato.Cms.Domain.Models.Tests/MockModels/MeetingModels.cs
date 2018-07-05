@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Moq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
@@ -34,14 +35,32 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidGroup);
             mockMeeting.SetupGet(meeting => meeting.Host).Returns(() => NationModels.GetValidNation());
             mockMeeting.SetupGet(meeting => meeting.Releasability).Returns(() => ReleasabilityModels.GetValidReleasability());
-            mockMeeting.SetupGet(meeting => meeting.Attendees).Returns(() => new List<User>()
+            mockMeeting.SetupGet(meeting => meeting.Attendees).Returns(() => new List<MeetingAttendee>()
             {
-                UserModels.GetValidUser(1),
-                UserModels.GetValidUser(2),
-                UserModels.GetValidUser(3)
+                GetValidMeetingAttendee(1),
+                GetValidMeetingAttendee(2),
+                GetValidMeetingAttendee(3)
             });
 
             return mockMeeting.Object;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="MeetingAttendee"/> for use in tests.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="MeetingAttendee"/> to set.</param>
+        /// <returns>A <see cref="MeetingAttendee"/>.</returns>
+        public static MeetingAttendee GetValidMeetingAttendee(int id = 1)
+        {
+            return new MeetingAttendee(id)
+            {
+                Meeting = new Meeting(
+                        1,
+                        new DateTime(2015, 6, 6),
+                        new DateTime(2025, 6, 6),
+                        GroupModels.GetValidGroup()),
+                User = UserModels.GetValidUser(3)
+            };
         }
     }
 }

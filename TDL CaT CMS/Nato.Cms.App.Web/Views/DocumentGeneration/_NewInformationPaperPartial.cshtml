@@ -127,7 +127,8 @@
         });
 
         function disableButton() {
-            $("#createDocumentButton").attr("disabled", "disabled").button("creating");
+            var submitButton = $('#createDocumentButton').button();
+            inputHelpers.setButtonProcessingState(submitButton, true);
         }
 
     </script>

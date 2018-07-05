@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for working with <see cref="Classification"/> entities.
     /// </summary>
-    public class ClassificationService : PositionalEntityService<Classification>
+    public class ClassificationService : PositionalEntityService<Classification>, IClassificationService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ClassificationService"/> class.
