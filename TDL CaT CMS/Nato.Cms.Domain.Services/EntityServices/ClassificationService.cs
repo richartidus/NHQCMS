@@ -101,11 +101,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
             var returnResult = false;
 
             // Ensures only the position of public classification is changed.
-            if (PublicClassification_PositionalChange(classification, publicClassification))
+            if (PublicClassificationPositionalChange(classification, publicClassification))
             {
                 returnResult = true;
             }
-            else if (PublicClassification_Unchanged(classification, publicClassification))
+            else if (PublicClassificationUnchanged(classification, publicClassification))
             {
                 returnResult = true;
             }
@@ -124,7 +124,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="classification">The <see cref="Classification"/> to save.</param>
         /// <param name="publicClassification">The <see cref="Classification"/> to check against.</param>
         /// <returns>True or false.</returns>
-        private bool PublicClassification_PositionalChange(
+        private bool PublicClassificationPositionalChange(
             Classification classification,
             Classification publicClassification)
         {
@@ -150,7 +150,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="classification">The <see cref="Classification"/> to check.</param>
         /// <param name="publicClassification">The Public <see cref="Classification"/> to check against.</param>
         /// <returns>True or false.</returns>
-        private bool PublicClassification_Unchanged(
+        private bool PublicClassificationUnchanged(
             Classification classification,
             Classification publicClassification)
         {
