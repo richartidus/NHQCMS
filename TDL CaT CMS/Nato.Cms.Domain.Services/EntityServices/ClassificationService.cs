@@ -94,24 +94,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             var publicClassification = GetPublicClassification();
 
-            var returnResult = false;
-
-            // Ensures only the position of public classification is changed.
-            if (PublicClassificationPositionalChange(classification, publicClassification))
-            {
-                returnResult = true;
-            }
-            else if (PublicClassificationUnchanged(classification, publicClassification))
-            {
-                returnResult = true;
-            }
-            else
-            {
-                returnResult = false;
-                throw new ModelInvalidException("Classification", "Public classifications cannot be modified in any way.");
-            }
-
-            return returnResult;
+            return PublicClassificationPositionalChange(classification, publicClassification)
+                || PublicClassificationUnchanged(classification, publicClassification);
         }
 
         /// <summary>
