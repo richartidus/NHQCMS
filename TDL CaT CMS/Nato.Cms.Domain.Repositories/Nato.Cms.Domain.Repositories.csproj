@@ -161,6 +161,10 @@
     <Compile Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.Designer.cs">
       <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201807051542436_AddAwaitingToNotifyActionOfficersToDocument.cs" />
+    <Compile Include="Migrations\201807051542436_AddAwaitingToNotifyActionOfficersToDocument.Designer.cs">
+      <DependentUpon>201807051542436_AddAwaitingToNotifyActionOfficersToDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -352,6 +356,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.resx">
       <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201807051542436_AddAwaitingToNotifyActionOfficersToDocument.resx">
+      <DependentUpon>201807051542436_AddAwaitingToNotifyActionOfficersToDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
