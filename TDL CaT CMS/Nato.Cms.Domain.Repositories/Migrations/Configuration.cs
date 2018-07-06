@@ -65,6 +65,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Converts old implementations of MeetingAttendees to the new implementation of MeetingAttendees.
             new SetMeetingAttendeeSeeder(context).Seed();
+
+            // Sets ActionOfficersNotified to true by default.
+            new SetActionOfficersNotifiedToTrueSeeder(context).Seed();
         }
     }
 }
