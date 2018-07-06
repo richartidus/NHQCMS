@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets a value indicating whether the Action officers for this document have been notified of the Silence Procedure or For Comments reaching it's end date.
         /// </summary>
-        public bool AwaitingToNotifyActionOfficers { get; set; }
+        public bool ActionOfficersNotified { get; set; }
 
         /// <summary>
         /// Gets or sets the date and time when comment or silence is due
