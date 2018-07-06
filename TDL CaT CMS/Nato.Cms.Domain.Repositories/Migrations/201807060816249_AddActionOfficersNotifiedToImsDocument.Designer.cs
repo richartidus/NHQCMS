@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddAwaitingToNotifyActionOfficersToDocument : IMigrationMetadata
+    public sealed partial class AddActionOfficersNotifiedToImsDocument : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddAwaitingToNotifyActionOfficersToDocument));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddActionOfficersNotifiedToImsDocument));
         
         string IMigrationMetadata.Id
         {
-            get { return "201807051542436_AddAwaitingToNotifyActionOfficersToDocument"; }
+            get { return "201807060816249_AddActionOfficersNotifiedToImsDocument"; }
         }
         
         string IMigrationMetadata.Source
