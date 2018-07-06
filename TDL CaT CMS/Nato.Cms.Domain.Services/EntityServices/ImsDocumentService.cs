@@ -49,11 +49,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     .ActionOfficers
                     .ToList();
 
-                var message = "An IMS Document's For comments/Silence procedure has reached it's end date.";
+                var message = $"The {document.Group.Name} Document: {document.DocumentNumber} has passed its For comments/Silence procedure end date.";
 
                 if (document.EndOfCommentOrSilence > DateTime.UtcNow)
                 {
-                    message = "An IMS Document's For comments/Silence procedure is nearing it's end date.";
+                    message = $"The {document.Group.Name} Document: {document.DocumentNumber} is nearing the For comments/Silence procedure end date.";
                 }
 
                 // Notify each action officer.
