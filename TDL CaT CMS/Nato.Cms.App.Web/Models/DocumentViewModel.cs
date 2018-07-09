@@ -84,6 +84,11 @@ namespace Nato.Cms.App.Web.Models
         public bool CanEditDraft { get; set; }
 
         /// <summary>
+        /// Gets or sets the current <see cref="User"/> logged into the system.
+        /// </summary>
+        public User CurrentUser { get; set; }
+
+        /// <summary>
         /// Gets or sets the summary of the collaboration.
         /// </summary>
         public CollaborationSummaryViewModel CollaborationSummary { get; set; }
