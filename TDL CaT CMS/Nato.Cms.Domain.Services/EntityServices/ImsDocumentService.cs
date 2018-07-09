@@ -92,8 +92,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>An <see cref="IEnumerable{T}"/> of <see cref="ImsDocument"/>.</returns>
         private IEnumerable<ImsDocument> GetDocumentsPassedEndDate()
         {
-            var lowTimeThreshold = DateTime.UtcNow.AddDays(-2);
-            var highTimeThreshold = DateTime.UtcNow.AddHours(2);
+            var lowTimeThreshold = DateTime.UtcNow.AddDays(-1);
+            var highTimeThreshold = DateTime.UtcNow.AddHours(1);
 
             // Gets all the documents where the end date was passed recently (between yesterday and today)
             var documents = GetAll()
