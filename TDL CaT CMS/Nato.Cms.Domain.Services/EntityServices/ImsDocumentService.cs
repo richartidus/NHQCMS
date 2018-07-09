@@ -76,6 +76,25 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method to determine whether the current <see cref="User"/> is an action officer.
+        /// </summary>
+        /// <param name="id">The Id of the document to check.</param>
+        /// <param name="currentUser">The current <see cref="User"/> to check.</param>
+        /// <returns>True or false.</returns>
+        public bool IsActionOfficer(int id, User currentUser)
+        {
+            var returnResult = false;
+            var document = Get(id);
+
+            if (document.ActionOfficers.Contains(currentUser))
+            {
+                returnResult = true;
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.
         /// </summary>
         /// <remarks>
