@@ -50,10 +50,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     .ToList();
 
                 // Ensures the message is always in the correct context.
-                var message = $"The {document.Group.Name} Document: {document.DocumentNumber} has passed its For comments/Silence procedure end date.";
+                var message = $"The {document.Group.Name} Document: {document.DocumentNumber} has passed its For comments/Silence procedure end date. You can close it at any time.";
                 if (document.EndOfCommentOrSilence > DateTime.UtcNow)
                 {
-                    message = $"The {document.Group.Name} Document: {document.DocumentNumber} is nearing the For comments/Silence procedure end date.";
+                    message = $"The {document.Group.Name} Document: {document.DocumentNumber} is nearing the For comments/Silence procedure end date. You can close it at any time.";
                 }
 
                 // Notify each action officer.
