@@ -120,7 +120,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
-        /// Ensures that when calling this method and given valid parameteres. It Save the documents with ActionOfficersNotified set to true.
+        /// Ensures that when calling this method and given valid parameters. It Save the documents with ActionOfficersNotified set to true.
         /// </summary>
         [TestMethod]
         public void NotifyActionOfficers_GivenValidDocuments_SavesDocuments()
