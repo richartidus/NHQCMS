@@ -97,10 +97,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
             // Gets all the documents where the end date was passed recently (between yesterday and today)
             var documents = GetAll()
-                .Where(doc => (doc.EndOfCommentOrSilence != null
+                .Where(doc => doc.EndOfCommentOrSilence != null
                 && doc.ActionOfficersNotified == false
                 && doc.EndOfCommentOrSilence.Value >= lowTimeThreshold
-                && doc.EndOfCommentOrSilence.Value <= highTimeThreshold))
+                && doc.EndOfCommentOrSilence.Value <= highTimeThreshold)
                 .ToList();
 
             return documents;
