@@ -33,9 +33,12 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 && doc.EndOfCommentOrSilence < lowTimeThreshold)
                 .ToList();
 
-            oldDocuments.ForEach(doc => doc.ActionOfficersNotified = true);
+            if (!oldDocuments.Where(x => x.ActionOfficersNotified == false).Any())
+            {
+                oldDocuments.ForEach(doc => doc.ActionOfficersNotified = true);
 
-            DbContext.SaveChanges();
+                DbContext.SaveChanges();
+            }
         }
     }
 }
