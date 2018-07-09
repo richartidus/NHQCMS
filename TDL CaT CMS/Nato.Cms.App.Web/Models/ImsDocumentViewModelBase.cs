@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 
@@ -57,5 +59,10 @@ namespace Nato.Cms.App.Web.Models
         /// The extension documents of the current Ac322 Document
         /// </summary>
         public bool IsCheckedOutToUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can end the ForComments/SilenceProcedure.
+        /// </summary>
+        public bool CanCloseForCommentsOrSilenceProcedure { get; set; }
     }
 }
