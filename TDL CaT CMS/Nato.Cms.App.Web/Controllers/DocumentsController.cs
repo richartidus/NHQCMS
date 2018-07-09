@@ -115,6 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="collaborationMailSender">Service to use to send collaboration mails.</param>
         /// <param name="collaborationService">Service to use to handle <see cref="DocumentCollaboration"/> entities.</param>
         /// <param name="classificationService">Service to use to handle <see cref="Classification"/> entities.</param>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/></param>
         public DocumentsController(
             ILogger logger,
@@ -304,10 +305,14 @@ namespace Nato.Cms.App.Web.Controllers
             if (document.ActionOfficers.Contains(currentUser))
             {
                 document.EndOfCommentOrSilence = DateTime.UtcNow;
-                document
+                document.ActionOfficersNotified = true;
+                document.ActionType = ImsDocumentActionType.None;
+                _imsDocumentService.Save(document);
+                returnResult = RedirectToAction("Document", documentId);
             }
             else
             {
+                ModelState.AddModelError("Document", "You are not authorised to end the For Comments / Silence Procedure, This action can only be performed by action officers.");
                 Response.StatusCode = 401;
             }
 
@@ -324,8 +329,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
             var requestedDocument = GetRepository<Document>().Get(id);
+            var currentUser = GetCurrentUser();
 
-            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, GetCurrentUser());
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, currentUser);
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
@@ -334,16 +340,23 @@ namespace Nato.Cms.App.Web.Controllers
                 _documentRevisionService,
                 _collaborationService,
                 requestedDocument,
-                GetCurrentUser(),
+                currentUser,
                 UnitOfWork);
+
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
                 var model = (ImsDocumentViewModelBase)viewModel;
 
+                if (_imsDocumentService.IsActionOfficer(id, currentUser))
+                {
+                    model.CanCloseForCommentsOrSilenceProcedure = true;
+                }
+
                 var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());
                 model.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
+
                 result = View(builder.ViewName, model);
             }
             else
