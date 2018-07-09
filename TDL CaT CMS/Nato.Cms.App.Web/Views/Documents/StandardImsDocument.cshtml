@@ -86,7 +86,19 @@
             </div>
         </div>
     </div>
+    <div class="panel-footer">
+        <button class="btn btn-danger" type="submit" id="CloseForCommentsOrSilenceProcedure">Close For Comments/Silence Procedure</button>
+    </div>
 </div>
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script type="text/javascript">
+    $('#CloseForCommentsOrSilenceProcedure').click(function () {
+        var submitButton = $(document).find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    });
+</script>
 
 @if (Model.Draft != null)
 {

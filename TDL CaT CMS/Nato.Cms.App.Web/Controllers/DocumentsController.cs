@@ -97,6 +97,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IClassificationService _classificationService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -123,6 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
             ICollaborationMailSender collaborationMailSender,
             IDocumentCollaborationService collaborationService,
             IClassificationService classificationService,
+            IImsDocumentService imsDocumentService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
             : base(logger, unitOfWork)
         {
@@ -143,6 +149,8 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService;
             _classificationService = classificationService ?? throw new ArgumentNullException(nameof(classificationService));
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService));
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
         }
@@ -279,6 +287,31 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for closing a ForComments/Silence procedure.
+        /// </summary>
+        /// <param name="documentId">The Id of the document to close the ForComments/SilenceProcedure for.</param>
+        /// <returns>View with the document's ForComment/SilenceProcedure.</returns>
+        public ActionResult CloseForCommentsOrSilenceProcedure(int documentId)
+        {
+            var returnResult = default(ActionResult);
+
+            var document = _imsDocumentService.Get(documentId);
+            var currentUser = GetCurrentUser();
+
+            if (document.ActionOfficers.Contains(currentUser))
+            {
+                document.EndOfCommentOrSilence = DateTime.UtcNow;
+                document
+            }
+            else
+            {
+                Response.StatusCode = 401;
+            }
+
+            return returnResult;
         }
 
         /// <summary>
