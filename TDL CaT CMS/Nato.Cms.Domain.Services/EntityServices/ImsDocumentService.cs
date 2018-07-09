@@ -1,0 +1,109 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+
+namespace Nato.Cms.Domain.Services.EntityServices
+{
+    /// <summary>
+    /// Service for interaction with <see cref="ImsDocument"/> entities.
+    /// </summary>
+    public class ImsDocumentService : BaseDbEntityService<ImsDocument>, IImsDocumentService
+    {
+        /// <summary>
+        /// Service for interaction with <see cref="Notification"/> entities.
+        /// </summary>
+        private readonly INotificationService _notificationService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImsDocumentService"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">The pipeline to the database.</param>
+        /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
+        public ImsDocumentService(
+            UnitOfWork unitOfWork,
+            INotificationService notificationService)
+            : base(unitOfWork)
+        {
+            _notificationService = notificationService
+                ?? throw new ArgumentNullException(nameof(notificationService), "cannot be null.");
+        }
+
+        /// <summary>
+        /// Method for checking if an <see cref="ImsDocument"/> has passed it's Silence Procedure or For Comments Procedure.
+        /// </summary>
+        /// <param name="documents">The <see cref="ImsDocument"/> to notify the action officers for.</param>
+        public void NotifyActionOfficers(IEnumerable<ImsDocument> documents)
+        {
+            if (documents == null)
+            {
+                throw new ArgumentNullException(nameof(documents), "Cannot be null.");
+            }
+
+            foreach (var document in documents)
+            {
+                // Select all the action officers.
+                var actionOfficers = document
+                    .ActionOfficers
+                    .ToList();
+
+                // Ensures the message is always in the correct context.
+                var message = $"The {document.Group.Name} Document: {document.DocumentNumber} has passed its For Comments / Silence Procedure end date. You can close it at any time.";
+                if (document.EndOfCommentOrSilence > DateTime.UtcNow)
+                {
+                    message = $"The {document.Group.Name} Document: {document.DocumentNumber} is nearing the For Comments / Silence Procedure end date. You can close it at any time.";
+                }
+
+                // Notify each action officer.
+                foreach (var actionOfficer in actionOfficers)
+                {
+                    _notificationService
+                        .SendNotification(
+                        actionOfficer,
+                        document.Group,
+                        Notification.Categories.Information,
+                        message,
+                        "Documents",
+                        "Document",
+                        document.Id);
+                }
+
+                document.ActionOfficersNotified = true;
+                Save(document);
+            }
+        }
+
+        /// <summary>
+        /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.
+        /// </summary>
+        /// <remarks>
+        /// Recurring hangfire job (ran minutely).
+        /// </remarks>
+        public void SilenceProcedureOrForCommentsCheck()
+        {
+            NotifyActionOfficers(GetDocumentsPassedEndDate());
+        }
+
+        /// <summary>
+        /// Gets all the <see cref="ImsDocument"/>s that have recently passed their end date.
+        /// </summary>
+        /// <returns>An <see cref="IEnumerable{T}"/> of <see cref="ImsDocument"/>.</returns>
+        private IEnumerable<ImsDocument> GetDocumentsPassedEndDate()
+        {
+            var lowTimeThreshold = DateTime.UtcNow.AddDays(-1);
+            var highTimeThreshold = DateTime.UtcNow.AddHours(1);
+
+            // Gets all the documents where the end date was passed recently (between yesterday and today)
+            var documents = GetAll()
+                .Where(doc => doc.EndOfCommentOrSilence != null
+                && doc.ActionOfficersNotified == false
+                && doc.EndOfCommentOrSilence.Value >= lowTimeThreshold
+                && doc.EndOfCommentOrSilence.Value <= highTimeThreshold)
+                .ToList();
+
+            return documents;
+        }
+    }
+}
