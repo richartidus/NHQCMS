@@ -3,6 +3,7 @@ using System.Web.Hosting;
 using Hangfire;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Ninject;
 
 namespace Nato.Cms.App.Web.App_Start
@@ -123,6 +124,11 @@ namespace Nato.Cms.App.Web.App_Start
             RecurringJob.AddOrUpdate<IDocumentCollaborationService>(
                 (collaborationService) =>
                 collaborationService.ExtendElapsedCollaborations(), Cron.Minutely);
+
+            // Check and handle elapsed silent procedures every minute.
+            RecurringJob.AddOrUpdate<IImsDocumentService>(
+                (documentService) =>
+                documentService.SilenceProcedureOrForCommentsCheck(), Cron.Minutely);
         }
     }
 }
