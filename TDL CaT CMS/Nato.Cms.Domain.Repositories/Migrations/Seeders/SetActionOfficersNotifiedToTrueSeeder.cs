@@ -24,17 +24,17 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// </summary>
         public override void Seed()
         {
-            var lowTimeThreshold = DateTime.UtcNow.AddDays(-1);
-
-            // Gets all the ImsDocuments that aren't nearing their respective end of comment or silence procedure.
-            var oldDocuments = DbContext
-                .Set<ImsDocument>()
-                .Where(doc => doc.ActionOfficersNotified == false
-                && doc.EndOfCommentOrSilence < lowTimeThreshold)
-                .ToList();
-
-            if (!oldDocuments.Where(x => x.ActionOfficersNotified == false).Any())
+            if (DbContext.Set<ImsDocument>().Any(x => x.ActionOfficersNotified == true) == false)
             {
+                var lowTimeThreshold = DateTime.UtcNow.AddDays(-1);
+
+                // Gets all the ImsDocuments that aren't nearing their respective end of comment or silence procedure.
+                var oldDocuments = DbContext
+                    .Set<ImsDocument>()
+                    .Where(doc => doc.ActionOfficersNotified == false
+                    && doc.EndOfCommentOrSilence < lowTimeThreshold)
+                    .ToList();
+
                 oldDocuments.ForEach(doc => doc.ActionOfficersNotified = true);
 
                 DbContext.SaveChanges();
