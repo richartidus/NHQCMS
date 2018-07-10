@@ -64,6 +64,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         CalendarEventScope EventScope { get; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether a user can only view the meeting.
+        /// </summary>
+        bool Readonly { get; set; }
+
+        /// <summary>
         /// Gets a boolean value as to whether the provided <see cref="User"/> can edit the event.
         /// </summary>
         /// <param name="user">User to determine whether they can edit the event.</param>
