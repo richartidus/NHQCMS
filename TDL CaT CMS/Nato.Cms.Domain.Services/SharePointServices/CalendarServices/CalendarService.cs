@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
@@ -26,14 +27,22 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// service for interaction with <see cref="Meeting"/> entities.
+        /// </summary>
+        private readonly IMeetingService _meetingService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CalendarService"/> class.
         /// </summary>
         /// <param name="calendarHandler">The handler for interacting with calendar storage.</param>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public CalendarService(ICalendarHandler calendarHandler, UnitOfWork unitOfWork)
+        /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
+        public CalendarService(ICalendarHandler calendarHandler, UnitOfWork unitOfWork, IMeetingService meetingService)
         {
             _calendarHandler = calendarHandler ?? throw new ArgumentNullException(nameof(calendarHandler), $"{nameof(calendarHandler)} cannot be null.");
             _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork), $"{nameof(unitOfWork)} cannot be null.");
+            _meetingService = meetingService
+                ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null.");
         }
 
         /// <summary>
@@ -164,13 +173,20 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             var groupsToSearch = user.GetActiveGroups();
             var meeting = groupsToSearch.SelectMany(group => group.Meetings)
                 .FirstOrDefault(meetingSearched => meetingSearched.Id == id);
+            var returnResult = default(ICalendarEvent);
 
             if (meeting == null)
             {
-                throw new CalendarEventNotFoundException("Calendar Event not found.");
+                meeting = _meetingService.Get(id);
+                returnResult = new MeetingCalendarEvent(meeting);
+                returnResult.Readonly = true;
+            }
+            else
+            {
+                returnResult = new MeetingCalendarEvent(meeting);
             }
 
-            return new MeetingCalendarEvent(meeting);
+            return returnResult;
         }
 
         /// <summary>
