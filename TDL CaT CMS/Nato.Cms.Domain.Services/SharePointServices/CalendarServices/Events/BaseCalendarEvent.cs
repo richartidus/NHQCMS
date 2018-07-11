@@ -68,7 +68,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// <summary>
         /// Gets or sets a value indicating whether the user can view the <see cref="Meeting"/>.
         /// </summary>
-        public bool Readonly { get; set; }
+        public bool IsAttendingMeeting { get; set; }
 
         /// <summary>
         /// Gets a boolean value as to whether the provided <see cref="User"/> can edit the event.

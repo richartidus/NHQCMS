@@ -179,7 +179,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             {
                 meeting = _meetingService.Get(id);
                 returnResult = new MeetingCalendarEvent(meeting);
-                returnResult.Readonly = true;
+                returnResult.IsAttendingMeeting = true;
             }
             else
             {

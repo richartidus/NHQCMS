@@ -330,7 +330,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         /// <summary>
         /// Ensures that if the <see cref="CalendarEventScope"/> is set to <see cref="CalendarEventScope.Meeting"/>,
         /// and the provided <see cref="User"/> does not have any active <see cref="Group"/> entities with
-        /// <see cref="Meeting"/> entities assigned, an <see cref="ICalendarEvent"/> is returned with the <see cref="ICalendarEvent.Readonly"/> set to true.
+        /// <see cref="Meeting"/> entities assigned, an <see cref="ICalendarEvent"/> is returned with the <see cref="ICalendarEvent.IsAttendingMeeting"/> set to true.
         [TestMethod]
         public void GetCalendarEvent_GivenEventScopeNotNatoAndUserHasNoMeeting_ReturnsCalendarEventAsReadonly()
         {
@@ -343,7 +343,7 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
             var user = UserModels.GetValidUser(userId, new List<Account>());
 
             var calendarEvent = service.GetCalendarEvent(eventId, CalendarEventScope.Meeting, user);
-            Assert.IsTrue(calendarEvent.Readonly);
+            Assert.IsTrue(calendarEvent.IsAttendingMeeting);
 
         }
 
