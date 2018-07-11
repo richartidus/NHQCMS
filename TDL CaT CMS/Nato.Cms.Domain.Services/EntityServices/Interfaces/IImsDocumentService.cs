@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <summary>
         /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.
         /// </summary>
-        void SilenceProcedureOrForCommentsCheck();
+        void CommentPeriodOrSilenceProcedureCheck();
 
         /// <summary>
         /// Method for checking if an <see cref="ImsDocument"/> has passed it's Silence Procedure or For Comments Procedure.
@@ -28,9 +28,9 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         bool IsActionOfficer(int id, User currentUser);
 
         /// <summary>
-        /// Method for closing a ForComments/SilenceProcedure.
+        /// Method for closing a Comment Period / Silence Procedure.
         /// </summary>
-        /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the ForComments/SilenceProcedure for.</param>
-        void CloseForCommentsOrSilenceProcedure(ImsDocument imsDocument);
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the Comment Period / Silence Procedure for.</param>
+        void CloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument);
     }
 }

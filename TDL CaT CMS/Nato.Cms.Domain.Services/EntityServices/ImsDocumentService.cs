@@ -50,10 +50,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     .ToList();
 
                 // Ensures the message is always in the correct context.
-                var message = $"The {document.Group.Name} Document: {document.DocumentNumber} has passed its For Comments / Silence Procedure end date. You can close it at any time.";
+                var message = $"The {document.Group.Name} Document: {document.DocumentNumber} has passed its Comment Period / Silence Procedure end date. You can close it at any time.";
                 if (document.EndOfCommentOrSilence > DateTime.UtcNow)
                 {
-                    message = $"The {document.Group.Name} Document: {document.DocumentNumber} is nearing the For Comments / Silence Procedure end date. You can close it at any time.";
+                    message = $"The {document.Group.Name} Document: {document.DocumentNumber} is nearing the Comment Period / Silence Procedure end date. You can close it at any time.";
                 }
 
                 // Notify each action officer.
@@ -76,10 +76,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Method for closing a ForComments/SilenceProcedure.
+        /// Method for closing a Comment Period / Silence Procedure.
         /// </summary>
-        /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the ForComments/SilenceProcedure for.</param>
-        public void CloseForCommentsOrSilenceProcedure(ImsDocument imsDocument)
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the Comment Period / Silence Procedure for.</param>
+        public void CloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument)
         {
             imsDocument.EndOfCommentOrSilence = DateTime.UtcNow;
             imsDocument.ActionOfficersNotified = true;
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <remarks>
         /// Recurring hangfire job (ran minutely).
         /// </remarks>
-        public void SilenceProcedureOrForCommentsCheck()
+        public void CommentPeriodOrSilenceProcedureCheck()
         {
             NotifyActionOfficers(GetDocumentsPassedEndDate());
         }

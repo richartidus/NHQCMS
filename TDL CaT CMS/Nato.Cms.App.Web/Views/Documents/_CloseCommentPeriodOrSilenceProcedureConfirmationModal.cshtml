@@ -1,22 +1,22 @@
-﻿@model Nato.Cms.App.Web.Models.Documents.CloseForCommentsOrSilenceProcedureConfirmationViewModel
+﻿@model Nato.Cms.App.Web.Models.Documents.CloseCommentPeriodOrSilenceProcedureConfirmationViewModel
 
 <div class="modal-body">
     <div class="alert alert-info" role="alert">
         <span class="glyphicon glyphicon-alert"></span>
-        Are you sure you wish to end the For Comments / Silence Procedure for this document?
+        Are you sure you wish to end the Comment Period / Silence Procedure for this document?
     </div>
 </div>
 <div class="modal-footer">
-    <button class="btn btn-danger" id="closeForCommentsOrSilenceProcedure" type="submit">End For Comments / Silence Procedure</button>
+    <button class="btn btn-danger" id="closeCommentPeriodOrSilenceProcedure" type="submit">End Comment Period / Silence Procedure</button>
     <button class="btn btn-default" id="closeModal">Close</button>
 </div>
 
 <script type="text/javascript">
-    $('#closeForCommentsOrSilenceProcedure').click(function () {
+    $('#closeCommentPeriodOrSilenceProcedure').click(function () {
         var submitButton = $(document).find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
         $.ajax({
-            url: '@Url.Action("CloseForCommentsOrSilenceProcedure", "Documents")',
+            url: '@Url.Action("CloseCommentPeriodOrSilenceProcedure", "Documents")',
             data: { documentId : @Model.Id },
             type: "POST",
             success: function () {

@@ -370,7 +370,7 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322ReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
-    <Compile Include="Models\Documents\CloseForCommentsOrSilenceProcedureConfirmationViewModel.cs" />
+    <Compile Include="Models\Documents\CloseCommentPeriodOrSilenceProcedureConfirmationViewModel.cs" />
     <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
@@ -681,7 +681,7 @@
     <Content Include="Views\Collaboration\Messages\_NoCollaborationMessagesPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\MeetingAttendance\_FirstOrLastMeetingModal.cshtml" />
-    <Content Include="Views\Documents\_CloseForCommentsOrSilenceProcedureConfirmationModal.cshtml" />
+    <Content Include="Views\Documents\_CloseCommentPeriodOrSilenceProcedureConfirmationModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

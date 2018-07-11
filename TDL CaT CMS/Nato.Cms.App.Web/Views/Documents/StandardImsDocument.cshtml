@@ -11,7 +11,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm("CloseForCommentsOrSilenceProcedure", "Documents", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("CloseCommentPeriodOrSilenceProcedure", "Documents", ajaxOptions, new { id = formId }))
 {
     <h2>Document Details</h2>
     <div class="panel panel-primary">
@@ -98,16 +98,16 @@
                 </div>
             </div>
         </div>
-        @if (Model.CanCloseForCommentsOrSilenceProcedure)
+        @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
         {
             <div class="panel-footer">
                 @Ajax.ModalLink(
-                "Close For Comments / Silence Procedure",
-                $"End {Model.DocumentNumber}'s For Comments / Silence Procedure",
-                "CloseForCommentsOrSilenceProcedureModal",
+                "Close Comment Period / Silence Procedure",
+                $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
+                "CloseCommentPeriodOrSilenceProcedureModal",
                 "Documents",
                 new { id = Model.Id },
-                new { @class = "btn btn-danger", @id = "CloseForCommentsOrSilenceProcedure" })
+                new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
             </div>
         }
     </div>
@@ -127,7 +127,7 @@
         location.reload();
     }
 
-    $('#CloseForCommentsOrSilenceProcedure').click(function () {
+    $('#CloseCommentPeriodOrSilenceProcedure').click(function () {
         var submitButton = $(document).find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
     });

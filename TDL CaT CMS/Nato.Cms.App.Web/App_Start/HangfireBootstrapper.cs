@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.App_Start
             // Check and handle elapsed silent procedures every minute.
             RecurringJob.AddOrUpdate<IImsDocumentService>(
                 (documentService) =>
-                documentService.SilenceProcedureOrForCommentsCheck(), Cron.Minutely);
+                documentService.CommentPeriodOrSilenceProcedureCheck(), Cron.Minutely);
         }
     }
 }

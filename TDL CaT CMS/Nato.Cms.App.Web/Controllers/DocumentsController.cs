@@ -291,24 +291,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for loading the confirmation modal to close a For Comments / Silence Procedure.
+        /// Method for loading the confirmation modal to close a Comment Period / Silence Procedure.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="ImsDocument"/> to end the For Comments / Silence procedure for.</param>
+        /// <param name="id">The Id of the <see cref="ImsDocument"/> to end the Comment Period / Silence Procedure for.</param>
         /// <returns>The confirmation modal.</returns>
         [HttpGet]
-        public ActionResult CloseForCommentsOrSilenceProcedureModal(int id)
+        public ActionResult CloseCommentPeriodOrSilenceProcedureModal(int id)
         {
             return PartialView(
-                "_CloseForCommentsOrSilenceProcedureConfirmationModal",
-                new CloseForCommentsOrSilenceProcedureConfirmationViewModel(id));
+                "_CloseCommentPeriodSilenceProcedureConfirmationModal",
+                new CloseCommentPeriodOrSilenceProcedureConfirmationViewModel(id));
         }
 
         /// <summary>
-        /// Method for closing a ForComments/Silence procedure.
+        /// Method for closing a Comment Period /Silence procedure.
         /// </summary>
-        /// <param name="documentId">The Id of the document to close the ForComments/SilenceProcedure for.</param>
-        /// <returns>View with the document's ForComment/SilenceProcedure.</returns>
-        public ActionResult CloseForCommentsOrSilenceProcedure(int documentId)
+        /// <param name="documentId">The Id of the document to close the Comment Period / Silence Procedure for.</param>
+        /// <returns>View with the document's Comment Period / Silence Procedure.</returns>
+        public ActionResult CloseCommentPeriodOrSilenceProcedure(int documentId)
         {
             var returnResult = default(ActionResult);
             var document = _imsDocumentService.Get(documentId);
@@ -317,12 +317,12 @@ namespace Nato.Cms.App.Web.Controllers
             if (_imsDocumentService.IsActionOfficer(documentId, currentUser)
                 && document.ActionType != ImsDocumentActionType.None)
             {
-                _imsDocumentService.CloseForCommentsOrSilenceProcedure(document);
+                _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
                 returnResult = RedirectToAction("Document", documentId);
             }
             else
             {
-                ModelState.AddModelError("Document", "You are not authorised to end the For Comments / Silence Procedure, This action can only be performed by action officers.");
+                ModelState.AddModelError("Document", "You are not authorised to end the Comment Period / Silence Procedure, This action can only be performed by action officers.");
                 Response.StatusCode = 401;
             }
 
@@ -362,7 +362,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (_imsDocumentService.IsActionOfficer(id, currentUser)
                     && model.ActionType != ImsDocumentActionType.None)
                 {
-                    model.CanCloseForCommentsOrSilenceProcedure = true;
+                    model.CanCloseCommentPeriodOrSilenceProcedure = true;
                 }
 
                 var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());

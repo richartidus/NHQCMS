@@ -61,8 +61,8 @@ namespace Nato.Cms.App.Web.Models
         public bool IsCheckedOutToUser { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the current <see cref="User"/> can end the ForComments/SilenceProcedure.
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can end the Comment Period / Silence Procedure.
         /// </summary>
-        public bool CanCloseForCommentsOrSilenceProcedure { get; set; }
+        public bool CanCloseCommentPeriodOrSilenceProcedure { get; set; }
     }
 }
