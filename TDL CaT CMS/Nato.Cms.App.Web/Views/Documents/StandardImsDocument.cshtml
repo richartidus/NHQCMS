@@ -97,7 +97,7 @@
                 </div>
             </div>
         </div>
-        @if (Model.CanCloseForCommentsOrSilenceProcedure)
+        @if (Model.CanCloseForCommentsOrSilenceProcedure && Model.ActionType != ImsDocumentActionType.None)
         {
             <div class="panel-footer">
                 <button class="btn btn-danger" type="submit" id="CloseForCommentsOrSilenceProcedure">Close For Comments/Silence Procedure</button>
