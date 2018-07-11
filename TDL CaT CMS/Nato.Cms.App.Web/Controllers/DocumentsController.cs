@@ -291,6 +291,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for loading the confirmation modal to close a For Comments / Silence Procedure.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="ImsDocument"/> to end the For Comments / Silence procedure for.</param>
+        /// <returns>The confirmation modal.</returns>
+        [HttpGet]
+        public ActionResult CloseForCommentsOrSilenceProcedureModal(int id)
+        {
+            return PartialView(
+                "_CloseForCommentsOrSilenceProcedureConfirmationModal",
+                new CloseForCommentsOrSilenceProcedureConfirmationViewModel(id));
+        }
+
+        /// <summary>
         /// Method for closing a ForComments/Silence procedure.
         /// </summary>
         /// <param name="documentId">The Id of the document to close the ForComments/SilenceProcedure for.</param>

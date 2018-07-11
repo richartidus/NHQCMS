@@ -1,4 +1,5 @@
 ﻿@using Nato.Cms.Domain.Models
+@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.StandardImsDocumentViewModel
 @{
     const string formId = "standartIsmDocumentForm";
@@ -100,7 +101,13 @@
         @if (Model.CanCloseForCommentsOrSilenceProcedure && Model.ActionType != ImsDocumentActionType.None)
         {
             <div class="panel-footer">
-                <button class="btn btn-danger" type="submit" id="CloseForCommentsOrSilenceProcedure">Close For Comments/Silence Procedure</button>
+                @Ajax.ModalLink(
+                "Close For Comments / Silence Procedure",
+                $"End {Model.DocumentNumber}'s For Comments / Silence Procedure",
+                "CloseForCommentsOrSilenceProcedureModal",
+                "Documents",
+                new { id = Model.Id },
+                new { @class = "btn btn-danger", @id = "CloseForCommentsOrSilenceProcedure" })
             </div>
         }
     </div>
@@ -123,14 +130,6 @@
     $('#CloseForCommentsOrSilenceProcedure').click(function () {
         var submitButton = $(document).find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
-        $.ajax({
-            url: '@Url.Action("CloseForCommentsOrSilenceProcedure", "Documents")',
-            data: { documentId : @Model.Id },
-            type: "POST",
-            success: function () {
-                location.reload();
-            }
-        })
     });
 </script>
 
