@@ -302,7 +302,8 @@ namespace Nato.Cms.App.Web.Controllers
             var document = _imsDocumentService.Get(documentId);
             var currentUser = GetCurrentUser();
 
-            if (document.ActionOfficers.Contains(currentUser))
+            if (document.ActionOfficers.Contains(currentUser)
+                && document.ActionType != ImsDocumentActionType.None)
             {
                 document.EndOfCommentOrSilence = DateTime.UtcNow;
                 document.ActionOfficersNotified = true;
