@@ -298,17 +298,13 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CloseForCommentsOrSilenceProcedure(int documentId)
         {
             var returnResult = default(ActionResult);
-
             var document = _imsDocumentService.Get(documentId);
             var currentUser = GetCurrentUser();
 
-            if (_imsDocumentService.IsActionOfficer(documentId, GetCurrentUser())
+            if (_imsDocumentService.IsActionOfficer(documentId, currentUser)
                 && document.ActionType != ImsDocumentActionType.None)
             {
-                document.EndOfCommentOrSilence = DateTime.UtcNow;
-                document.ActionOfficersNotified = true;
-                document.ActionType = ImsDocumentActionType.None;
-                _imsDocumentService.Save(document);
+                _imsDocumentService.CloseForCommentsOrSilenceProcedure(document);
                 returnResult = RedirectToAction("Document", documentId);
             }
             else

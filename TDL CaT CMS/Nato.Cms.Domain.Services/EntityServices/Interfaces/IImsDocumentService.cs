@@ -26,5 +26,11 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="currentUser">The current <see cref="User"/> to check.</param>
         /// <returns>True or false.</returns>
         bool IsActionOfficer(int id, User currentUser);
+
+        /// <summary>
+        /// Method for closing a ForComments/SilenceProcedure.
+        /// </summary>
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the ForComments/SilenceProcedure for.</param>
+        void CloseForCommentsOrSilenceProcedure(ImsDocument imsDocument);
     }
 }

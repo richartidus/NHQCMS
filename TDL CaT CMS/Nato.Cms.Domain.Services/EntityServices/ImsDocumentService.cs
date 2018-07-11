@@ -76,6 +76,18 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for closing a ForComments/SilenceProcedure.
+        /// </summary>
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the ForComments/SilenceProcedure for.</param>
+        public void CloseForCommentsOrSilenceProcedure(ImsDocument imsDocument)
+        {
+            imsDocument.EndOfCommentOrSilence = DateTime.UtcNow;
+            imsDocument.ActionOfficersNotified = true;
+            imsDocument.ActionType = ImsDocumentActionType.None;
+            Save(imsDocument);
+        }
+
+        /// <summary>
         /// Method to determine whether the current <see cref="User"/> is an action officer.
         /// </summary>
         /// <param name="id">The Id of the document to check.</param>
