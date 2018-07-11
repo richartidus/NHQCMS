@@ -359,7 +359,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var model = (ImsDocumentViewModelBase)viewModel;
 
-                if (_imsDocumentService.IsActionOfficer(id, currentUser))
+                if (_imsDocumentService.IsActionOfficer(id, currentUser)
+                    && model.ActionType != ImsDocumentActionType.None)
                 {
                     model.CanCloseForCommentsOrSilenceProcedure = true;
                 }
