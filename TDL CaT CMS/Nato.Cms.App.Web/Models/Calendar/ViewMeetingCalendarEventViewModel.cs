@@ -36,7 +36,6 @@ namespace Nato.Cms.App.Web.Models.Calendar
 
             MeetingId = meeting.Id;
             AttendanceStatus = attendanceStatus.GetAttendanceStatusDisplayValue(meeting);
-            IsAttendingMeeting = calendarEvent.IsAttendingMeeting;
         }
 
         /// <summary>
@@ -53,6 +52,6 @@ namespace Nato.Cms.App.Web.Models.Calendar
         /// <summary>
         /// Gets or sets a value indicating whether the use can only view the meeting details or not.
         /// </summary>
-        public bool IsAttendingMeeting { get; set; }
+        public bool CanViewMeeting { get; set; }
     }
 }
