@@ -200,6 +200,9 @@ pipeline {
 
         stage('Deploy - Master') {
             agent { label 'vs2017 && net46' }
+            when {
+                branch 'master'
+            }
             steps {
                 dir('deploy-master') {
                     // Deploy SharePoint solution to SP-NAT001-DEV (hosts master and development SharePoint sites).
@@ -232,7 +235,7 @@ pipeline {
                             Write-Host "Deployed to \$Computer."
                         """
 
-                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-DEV\" \"$env.MSDEPLOY_USERNAME\" \"BAD_PASS\""
+                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-DEV\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                     }
 
                     // Deploy web solution to SP-NAT001-DEV (hosts master site).
