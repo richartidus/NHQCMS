@@ -209,9 +209,9 @@ pipeline {
                         unstash 'SharePointSolution-Updater'
 
                         writeFile file: 'DeployToComputer.ps1', text: """
-                            \$ErrorActionPreference = "Stop"
-
                             param([string]\$Computer, [string]\$Username, [string]\$Password)
+
+                            \$ErrorActionPreference = "Stop"
 
                             # Setup remote credentials.
                             \$administratorUsername = \$Username
