@@ -66,11 +66,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         public CalendarEventScope EventScope => GetEventScope();
 
         /// <summary>
-        /// Gets or sets a value indicating whether the user can view the <see cref="Meeting"/>.
-        /// </summary>
-        public bool IsAttendingMeeting { get; set; }
-
-        /// <summary>
         /// Gets a boolean value as to whether the provided <see cref="User"/> can edit the event.
         /// </summary>
         /// <param name="user">User to determine whether they can edit the event.</param>
