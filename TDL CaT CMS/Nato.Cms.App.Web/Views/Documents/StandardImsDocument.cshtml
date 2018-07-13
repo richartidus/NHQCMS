@@ -1,135 +1,115 @@
 ﻿@using Nato.Cms.Domain.Models
 @using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.StandardImsDocumentViewModel
-@{
-    const string formId = "standartIsmDocumentForm";
-
-    var ajaxOptions = new AjaxOptions
-    {
-        OnBegin = "onBeginFormAjax",
-        OnSuccess = "onSuccessFormAjax",
-        OnFailure = "onFailureFormAjax"
-    };
-}
-@using (Ajax.BeginForm("CloseCommentPeriodOrSilenceProcedure", "Documents", ajaxOptions, new { id = formId }))
-{
-    <h2>Document Details</h2>
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-            <h3 class="panel-title">Summary</h3>
-        </div>
-        <div class="panel-body">
-
-            <div class="form-horizontal">
-                <div class="form-group">
-
-                    <label class="col-sm-2 control-label">Document Number</label>
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.DocumentNumber)</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Title, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.Title)</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.SecurityClassification, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.SecurityClassification)</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Releasability, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.Releasability)</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.ActionOfficers, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <ul class="form-control-static list-unstyled">
-                            @foreach (var actionOfficer in Model.ActionOfficers)
-                            {
-                                <li>@actionOfficer</li>
-                            }
-                        </ul>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.ActionSheetRequired, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@(Model.ActionSheetRequired ? "Required" : "Not Required")</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.FrenchTranslationRequired, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@(Model.FrenchTranslationRequired ? "Required" : "Not Required")</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
-                    </div>
-                </div>
-                @if (Model.ActionType != ImsDocumentActionType.None)
-                {
-                    <div class="form-group">
-                        @Html.LabelFor(m => m.EndOfCommentOrSilence, new { @class = "col-sm-2 control-label" })
-                        <div class="col-sm-10">
-                            <p class="form-control-static">@Html.DisplayFor(m => m.EndOfCommentOrSilence)</p>
-                        </div>
-                    </div>
-                }
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Addressee, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.Addressee)</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Remarks, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.Remarks)</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
-        {
-            <div class="panel-footer">
-                @Ajax.ModalLink(
-                    "Close Comment Period / Silence Procedure",
-                    $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
-                    "CloseCommentPeriodOrSilenceProcedureModal",
-                    "Documents",
-                    new { id = Model.Id },
-                    new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
-            </div>
-        }
+<h2>Document Details</h2>
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+</div>
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Summary</h3>
     </div>
-}
+    <div class="panel-body">
+
+        <div class="form-horizontal">
+            <div class="form-group">
+
+                <label class="col-sm-2 control-label">Document Number</label>
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.DocumentNumber)</p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Title, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.Title)</p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.SecurityClassification, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.SecurityClassification)</p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Releasability, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.Releasability)</p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.ActionOfficers, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <ul class="form-control-static list-unstyled">
+                        @foreach (var actionOfficer in Model.ActionOfficers)
+                        {
+                            <li>@actionOfficer</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.ActionSheetRequired, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@(Model.ActionSheetRequired ? "Required" : "Not Required")</p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.FrenchTranslationRequired, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@(Model.FrenchTranslationRequired ? "Required" : "Not Required")</p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
+                </div>
+            </div>
+            @if (Model.ActionType != ImsDocumentActionType.None)
+            {
+                <div class="form-group">
+                    @Html.LabelFor(m => m.EndOfCommentOrSilence, new { @class = "col-sm-2 control-label" })
+                    <div class="col-sm-10">
+                        <p class="form-control-static">@Html.DisplayFor(m => m.EndOfCommentOrSilence)</p>
+                    </div>
+                </div>
+            }
+            <div class="form-group">
+                @Html.LabelFor(m => m.Addressee, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.Addressee)</p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Remarks, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.Remarks)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
+    {
+        <div class="panel-footer">
+            @Ajax.ModalLink(
+                "Close Comment Period / Silence Procedure",
+                $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
+                "CloseCommentPeriodOrSilenceProcedureModal",
+                "Documents",
+                new { id = Model.Id },
+                new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
+        </div>
+    }
+</div>
 @Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
-    function onBeginFormAjax() {
+    $(document).on('commentActionPeriodClosed', 'form', function () {
+        /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
 
-    }
-
-    function onFailureFormAjax(responseDetails) {
-        $('#@formId').replaceWith(responseDetails.responseText);
-    }
-
-    function onSuccessFormAjax() {
+        $('ajaxModal').modal('hide');
         location.reload();
-    }
-
-    $('#CloseCommentPeriodOrSilenceProcedure').click(function () {
-        var submitButton = $(document).find('button[type=submit]');
-        inputHelpers.setButtonProcessingState(submitButton, true);
     });
 </script>
 
