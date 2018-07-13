@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Document property as an IMS document
         /// </summary>
-        private ImsDocument m_imsDocument
+        private ImsDocument ImsDocument
         {
             get { return Document as ImsDocument; }
         }
@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// View model propert as an IMS document view model
         /// </summary>
-        private ImsDocumentViewModelBase m_imsViewModel
+        private ImsDocumentViewModelBase ImsViewModel
         {
             get { return ViewModel as ImsDocumentViewModelBase; }
         }
@@ -34,35 +34,42 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public override void AddConcretePropertiesToViewModel()
         {
-            m_imsViewModel.ActionOfficers = m_imsDocument.ActionOfficers.Select(actionOfficer => actionOfficer.ToString());
-            m_imsViewModel.ActionType = m_imsDocument.ActionType;
+            ImsViewModel.ActionOfficers = ImsDocument.ActionOfficers.Select(actionOfficer => actionOfficer.ToString());
+            ImsViewModel.ActionType = ImsDocument.ActionType;
 
-            if (m_imsDocument.ActionType != ImsDocumentActionType.None)
+            if (ImsDocument.ActionType != ImsDocumentActionType.None)
             {
-                m_imsViewModel.EndOfCommentOrSilence =
-                    m_imsDocument.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
+                ImsViewModel.EndOfCommentOrSilence =
+                    ImsDocument.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
             }
 
-            m_imsViewModel.ActionSheetRequired = m_imsDocument.ActionSheetRequired;
-            m_imsViewModel.FrenchTranslationRequired = m_imsDocument.FrenchTranslationRequired;
-            m_imsViewModel.Remarks = m_imsDocument.Remarks;
-            m_imsViewModel.Addressee = m_imsDocument.Addressee;
-            m_imsViewModel.Workflow = UnitOfWork.GetRepository<DgwmWorkflow>()
-                .Get(w => w.Document.Id == m_imsDocument.Id && w.State != DgwmWorkflowState.Closed)
+            var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(ImsDocument.GetLatestCreatedRevision());
+            ImsViewModel.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == User.Id;
+
+            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = _imsDocumentService.IsActionOfficer(ImsDocument, User)
+                    && ImsDocument.ActionType != ImsDocumentActionType.None;
+
+            ImsViewModel.ActionSheetRequired = ImsDocument.ActionSheetRequired;
+            ImsViewModel.FrenchTranslationRequired = ImsDocument.FrenchTranslationRequired;
+            ImsViewModel.Remarks = ImsDocument.Remarks;
+            ImsViewModel.Addressee = ImsDocument.Addressee;
+            ImsViewModel.Workflow = UnitOfWork.GetRepository<DgwmWorkflow>()
+                .Get(w => w.Document.Id == ImsDocument.Id && w.State != DgwmWorkflowState.Closed)
                 .FirstOrDefault();
-            if (m_imsViewModel.Workflow != null)
+
+            if (ImsViewModel.Workflow != null)
             {
-                var workflowProcess = new DgwmWorkflowProcess(m_imsViewModel.Workflow);
+                var workflowProcess = new DgwmWorkflowProcess(ImsViewModel.Workflow);
                 var currentReviewer = workflowProcess.GetCurrentViewLine();
                 if (currentReviewer != null)
                 {
-                    m_imsViewModel.UserReviewing = currentReviewer.Reviewer != null
+                    ImsViewModel.UserReviewing = currentReviewer.Reviewer != null
                         ? UserHelper.GetFullUserName(currentReviewer.Reviewer)
                         : null;
                 }
                 else
                 {
-                    m_imsViewModel.UserReviewing = null;
+                    ImsViewModel.UserReviewing = null;
                 }
             }
 
@@ -75,7 +82,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>The document number for the <see cref="Document"/>.</returns>
         public override string GetDocumentNumber()
         {
-            return m_imsDocument.DocumentNumber;
+            return ImsDocument.DocumentNumber;
         }
 
         /// <summary>
