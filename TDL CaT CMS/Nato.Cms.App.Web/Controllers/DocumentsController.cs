@@ -317,7 +317,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             var document = _imsDocumentService.Get(id);
-            var currentUser = GetCurrentUser();
             var actionType = document.ActionType.GetName();
 
             if (document.ActionType != ImsDocumentActionType.None)
