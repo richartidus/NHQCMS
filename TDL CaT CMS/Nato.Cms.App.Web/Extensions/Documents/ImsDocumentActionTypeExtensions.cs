@@ -23,7 +23,11 @@ namespace Nato.Cms.App.Web.Extensions.Documents
                     break;
 
                 case ImsDocumentActionType.UnderSilence:
-                    returnString = "Under Silence";
+                    returnString = "Silence Procedure";
+                    break;
+
+                case ImsDocumentActionType.None:
+                    returnString = "No Action";
                     break;
             }
 
