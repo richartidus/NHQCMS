@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -27,14 +28,19 @@ namespace Nato.Cms.App.Web.Models.Documents
     public abstract class DocumentViewModelBuilderBase : IDocumentViewModelBuilder
     {
         /// <summary>
-        /// Service to use when checking if a user has permissions on a document.
+        /// Service for interaction with the IMS document service.
         /// </summary>
-        private IDocumentPermissionService _documentPermissionService;
+        protected IImsDocumentService _imsDocumentService;
 
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private IDocumentRevisionService _documentRevisionService;
+        protected IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
+        /// Service to use when checking if a user has permissions on a document.
+        /// </summary>
+        private IDocumentPermissionService _documentPermissionService;
 
         /// <summary>
         /// Service to use when a document has a collaboration associated to it.
@@ -86,6 +92,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public DocumentViewModel Build(
             IDocumentRevisionService documentRevisionService,
             IDocumentCollaborationService collaborationService,
+            IImsDocumentService imsDocumentService,
             Document document,
             CmsUser user,
             UnitOfWork unitOfWork)
@@ -94,6 +101,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                 ?? throw new ArgumentNullException($"{nameof(documentRevisionService)} cannot be null.");
             _collaborationService = collaborationService
                 ?? throw new ArgumentNullException($"{nameof(collaborationService)} cannot be null.");
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException($"{nameof(imsDocumentService)} cannot be null.");
 
             _collaborationHistoryItemViewModelBuilder = new CollaborationHistoryItemViewModelBuilder(collaborationService);
 
