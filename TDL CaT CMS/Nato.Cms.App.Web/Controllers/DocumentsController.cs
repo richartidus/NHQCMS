@@ -296,10 +296,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of the <see cref="ImsDocument"/> to end the Comment Period / Silence Procedure for.</param>
         /// <returns>The confirmation modal.</returns>
         [HttpGet]
+        [RequireActionOfficer("id", ResolverIdSource.DocumentId)]
         public ActionResult CloseCommentPeriodOrSilenceProcedureModal(int id)
         {
             return PartialView(
-                "_CloseCommentPeriodSilenceProcedureConfirmationModal",
+                "_CloseCommentPeriodOrSilenceProcedureConfirmationModal",
                 new CloseCommentPeriodOrSilenceProcedureConfirmationViewModel(id));
         }
 
@@ -309,21 +310,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentId">The Id of the document to close the Comment Period / Silence Procedure for.</param>
         /// <returns>View with the document's Comment Period / Silence Procedure.</returns>
         [HttpPost]
+        [RequireActionOfficer("documentId", ResolverIdSource.DocumentId)]
         public ActionResult CloseCommentPeriodOrSilenceProcedure(int documentId)
         {
             var returnResult = default(ActionResult);
             var document = _imsDocumentService.Get(documentId);
             var currentUser = GetCurrentUser();
 
-            if (_imsDocumentService.IsActionOfficer(documentId, currentUser)
-                && document.ActionType != ImsDocumentActionType.None)
+            if (document.ActionType != ImsDocumentActionType.None)
             {
                 _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
                 returnResult = RedirectToAction("Document", documentId);
             }
             else
             {
-                ModelState.AddModelError("Document", "You are not authorised to end the Comment Period / Silence Procedure, This action can only be performed by action officers.");
+                ModelState.AddModelError("Document", "You cannot end a Comment Period / Silence Procedure that has already been closed.");
                 Response.StatusCode = 401;
             }
 
