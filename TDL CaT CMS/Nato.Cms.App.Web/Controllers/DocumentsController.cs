@@ -308,6 +308,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="documentId">The Id of the document to close the Comment Period / Silence Procedure for.</param>
         /// <returns>View with the document's Comment Period / Silence Procedure.</returns>
+        [HttpPost]
         public ActionResult CloseCommentPeriodOrSilenceProcedure(int documentId)
         {
             var returnResult = default(ActionResult);
