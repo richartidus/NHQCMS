@@ -22,10 +22,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <summary>
         /// Method to determine whether the current <see cref="User"/> is an action officer.
         /// </summary>
-        /// <param name="id">The Id of the document to check.</param>
+        /// <param name="document">The document to check.</param>
         /// <param name="currentUser">The current <see cref="User"/> to check.</param>
         /// <returns>True or false.</returns>
-        bool IsActionOfficer(int id, User currentUser);
+        bool IsActionOfficer(ImsDocument document, User currentUser);
 
         /// <summary>
         /// Method for closing a Comment Period / Silence Procedure.
