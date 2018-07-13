@@ -161,6 +161,10 @@
     <Compile Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.Designer.cs">
       <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201807131349489_AddDocumentActionComment.cs" />
+    <Compile Include="Migrations\201807131349489_AddDocumentActionComment.Designer.cs">
+      <DependentUpon>201807131349489_AddDocumentActionComment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -188,6 +192,7 @@
     <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
+    <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
     <Compile Include="ModelMapping\GeneralDocumentMap.cs" />
     <Compile Include="ModelMapping\MeetingAttendeeMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
@@ -352,6 +357,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.resx">
       <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201807131349489_AddDocumentActionComment.resx">
+      <DependentUpon>201807131349489_AddDocumentActionComment.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
