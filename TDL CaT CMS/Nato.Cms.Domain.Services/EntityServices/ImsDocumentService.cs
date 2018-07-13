@@ -90,12 +90,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Method to determine whether the current <see cref="User"/> is an action officer.
         /// </summary>
-        /// <param name="id">The Id of the document to check.</param>
+        /// <param name="document">The document to check.</param>
         /// <param name="currentUser">The current <see cref="User"/> to check.</param>
         /// <returns>True or false.</returns>
-        public bool IsActionOfficer(int id, User currentUser)
+        public bool IsActionOfficer(ImsDocument document, User currentUser)
         {
-            var document = Get(id);
             return document.ActionOfficers.Contains(currentUser);
         }
 
