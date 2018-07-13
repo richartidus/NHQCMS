@@ -95,15 +95,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True or false.</returns>
         public bool IsActionOfficer(int id, User currentUser)
         {
-            var returnResult = false;
             var document = Get(id);
-
-            if (document.ActionOfficers.Contains(currentUser))
-            {
-                returnResult = true;
-            }
-
-            return returnResult;
+            return document.ActionOfficers.Contains(currentUser);
         }
 
         /// <summary>
