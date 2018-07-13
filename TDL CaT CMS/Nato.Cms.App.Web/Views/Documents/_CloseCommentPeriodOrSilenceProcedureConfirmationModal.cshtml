@@ -1,30 +1,49 @@
 ﻿@model Nato.Cms.App.Web.Models.Documents.CloseCommentPeriodOrSilenceProcedureConfirmationViewModel
+@{
+    // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
+    // event binding.
+    const string formId = "closeCommentActionPeriodModal";
 
-<div class="modal-body">
-    <div class="alert alert-info" role="alert">
-        <span class="glyphicon glyphicon-alert"></span>
-        Are you sure you wish to end the Comment Period / Silence Procedure for this document?
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+@using (Ajax.BeginForm("CloseCommentPeriodOrSilenceProcedure", null, ajaxOptions, new { id = formId }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+    <div class="modal-body">
+        <div class="alert alert-info" role="alert">
+            <span class="glyphicon glyphicon-alert"></span>
+            Are you sure you wish to end the Comment Period / Silence Procedure for this document?
+        </div>
     </div>
-</div>
-<div class="modal-footer">
-    <button class="btn btn-danger" id="closeCommentPeriodOrSilenceProcedure" type="submit">End Comment Period / Silence Procedure</button>
-    <button class="btn btn-default" id="closeModal">Close</button>
-</div>
+    <div class="modal-footer">
+        <button class="btn btn-danger" id="closeCommentPeriodOrSilenceProcedure" type="submit">End Comment Period / Silence Procedure</button>
+        <button class="btn btn-default" id="closeModal">Close</button>
+    </div>
+}
 
-<script type="text/javascript">
-    $('#closeCommentPeriodOrSilenceProcedure').click(function () {
-        var submitButton = $(document).find('button[type=submit]');
+<script>
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
         inputHelpers.setButtonProcessingState(submitButton, true);
-        $.ajax({
-            url: '@Url.Action("CloseCommentPeriodOrSilenceProcedure", "Documents")',
-            data: { documentId : @Model.Id },
-            type: "POST",
-            success: function () {
-                location.reload();
-            }
-        })
-    });
-    $('#closeModal').click(function () {
-        $('#ajax').modal('hide');
-    });
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+        $('#@formId').trigger('commentActionPeriodClosed');
+    }
 </script>
