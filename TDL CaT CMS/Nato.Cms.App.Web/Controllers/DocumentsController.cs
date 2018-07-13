@@ -4,6 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Extensions;
+using Nato.Cms.App.Web.Extensions.Documents;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -307,20 +308,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for closing a Comment Period /Silence procedure.
         /// </summary>
-        /// <param name="documentId">The Id of the document to close the Comment Period / Silence Procedure for.</param>
+        /// <param name="id">The Id of the document to close the Comment Period / Silence Procedure for.</param>
         /// <returns>View with the document's Comment Period / Silence Procedure.</returns>
         [HttpPost]
-        [RequireActionOfficer("documentId", ResolverIdSource.DocumentId)]
-        public ActionResult CloseCommentPeriodOrSilenceProcedure(int documentId)
+        [ValidateAjaxAntiForgeryToken]
+        [RequireActionOfficer("id", ResolverIdSource.DocumentId)]
+        public ActionResult CloseCommentPeriodOrSilenceProcedure(int id)
         {
             var returnResult = default(ActionResult);
-            var document = _imsDocumentService.Get(documentId);
+            var document = _imsDocumentService.Get(id);
             var currentUser = GetCurrentUser();
+            var actionType = document.ActionType.GetName();
 
             if (document.ActionType != ImsDocumentActionType.None)
             {
                 _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
-                returnResult = RedirectToAction("Document", documentId);
+                returnResult = RedirectToAction("Document", id);
+                TempData["Message"] = new ProcessViewModelMessage(
+                    MessageType.Success,
+                    string.Format(
+                        $"Successfully ended {actionType} for Document: {document.DocumentNumber}."));
             }
             else
             {
@@ -351,6 +358,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = builder.Build(
                 _documentRevisionService,
                 _collaborationService,
+                _imsDocumentService,
                 requestedDocument,
                 currentUser,
                 UnitOfWork);
@@ -359,18 +367,7 @@ namespace Nato.Cms.App.Web.Controllers
                 && requestedDocument.GetUnpublishedRevision() != null
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
-                var model = (ImsDocumentViewModelBase)viewModel;
-
-                if (_imsDocumentService.IsActionOfficer(id, currentUser)
-                    && model.ActionType != ImsDocumentActionType.None)
-                {
-                    model.CanCloseCommentPeriodOrSilenceProcedure = true;
-                }
-
-                var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());
-                model.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
-
-                result = View(builder.ViewName, model);
+                result = View(builder.ViewName, viewModel as ImsDocumentViewModelBase);
             }
             else
             {
