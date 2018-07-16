@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Exceptions;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
@@ -81,10 +82,17 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the Comment Period / Silence Procedure for.</param>
         public void CloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument)
         {
-            imsDocument.EndOfCommentOrSilence = DateTime.UtcNow;
-            imsDocument.ActionOfficersNotified = true;
-            imsDocument.ActionType = ImsDocumentActionType.None;
-            Save(imsDocument);
+            if (imsDocument.ActionType != ImsDocumentActionType.None)
+            {
+                imsDocument.EndOfCommentOrSilence = DateTime.UtcNow;
+                imsDocument.ActionOfficersNotified = true;
+                imsDocument.ActionType = ImsDocumentActionType.None;
+                Save(imsDocument);
+            }
+            else
+            {
+                throw new InvalidDocumentStateException("Cannot close Comment Period / Silence Procedure because the document doesn't have one in progress.");
+            }
         }
 
         /// <summary>
