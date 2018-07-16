@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 }
             }
 
-            if (!authorized)
+            if (authorized == false)
             {
                 filterContext.Result = GetAccessDeniedResult();
             }
