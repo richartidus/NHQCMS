@@ -85,6 +85,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>Construct the view model.</summary>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="collaborationService">Service for collaboration on <see cref="Document"/> entities.</param>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="document">Document that the view model will represent.</param>
         /// <param name="user">User retrieving the view.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
