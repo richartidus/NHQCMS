@@ -104,15 +104,6 @@
 </div>
 @Scripts.Render("~/bundles/jqueryval")
 
-<script type="text/javascript">
-    $(document).on('commentActionPeriodClosed', 'form', function () {
-        /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
-
-        $('ajaxModal').modal('hide');
-        location.reload();
-    });
-</script>
-
 @if (Model.Draft != null)
 {
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
