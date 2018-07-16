@@ -4,7 +4,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Extensions;
-using Nato.Cms.App.Web.Extensions.Documents;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -12,6 +11,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -24,6 +24,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Exceptions;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -317,22 +318,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             var document = _imsDocumentService.Get(id);
-            var actionType = document.ActionType.GetName();
+            var actionType = EnumHelper.GetValueDisplayName<ImsDocumentActionType>(document.ActionType);
 
-            if (document.ActionType != ImsDocumentActionType.None)
-            {
-                _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
-                returnResult = RedirectToAction("Document", id);
-                TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Success,
-                    string.Format(
-                        $"Successfully ended {actionType} for Document: {document.DocumentNumber}."));
-            }
-            else
-            {
-                ModelState.AddModelError("Document", "You cannot end a Comment Period / Silence Procedure that has already been closed.");
-                Response.StatusCode = 401;
-            }
+            _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
+            returnResult = RedirectToAction("Document", id);
+            TempData["Message"] = new ProcessViewModelMessage(
+                MessageType.Success,
+                string.Format(
+                    $"Successfully ended {actionType} for Document: {document.DocumentNumber}."));
 
             return returnResult;
         }
