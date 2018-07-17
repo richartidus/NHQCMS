@@ -10,7 +10,7 @@ using Ninject;
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
     /// <summary>
-    /// Authorize attribute to require the current user to be an action officer for the given dcoument.
+    /// Authorize attribute to require the current user to be an action officer for the given document.
     /// </summary>
     public class RequireActionOfficerAttribute : BaseAuthorizeAttribute
     {
