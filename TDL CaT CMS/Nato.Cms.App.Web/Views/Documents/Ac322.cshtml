@@ -131,12 +131,9 @@
 @if ((Model.CanEditMetaData && Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo)) || Model.CanCloseCommentPeriodOrSilenceProcedure)
 {
     <div class="panel-footer">
-        @if (Model.CanEditMetaData)
+        @if (Model.CanEditMetaData && Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
         {
-            if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
-            {
-                @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
-            }
+            @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
         }
 
         @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
