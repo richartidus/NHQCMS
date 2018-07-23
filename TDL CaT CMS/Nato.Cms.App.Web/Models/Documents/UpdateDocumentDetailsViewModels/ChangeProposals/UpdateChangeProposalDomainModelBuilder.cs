@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -6,6 +7,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals
 {
@@ -14,6 +16,11 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
     /// </summary>
     public class UpdateChangeProposalDomainModelBuilder : BaseUpdateCapabilityDocumentDomainModelBuilder
     {
+        /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
         /// <summary>
         /// View model to construct the domain model with.
         /// </summary>
@@ -24,10 +31,13 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="releasabilityHelper">Releasability Helper to retrieve a <see cref="Releasability"/> from the view model.</param>
-        public UpdateChangeProposalDomainModelBuilder(UnitOfWork unitOfWork, ReleasabilityMembersHelper releasabilityHelper)
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        public UpdateChangeProposalDomainModelBuilder(UnitOfWork unitOfWork, ReleasabilityMembersHelper releasabilityHelper, IReleasabilityService releasabilityService)
             : base
             (unitOfWork, releasabilityHelper)
         {
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
         /// <summary>
@@ -70,10 +80,17 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
 
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
             constructedChangeProposal.NatoEffectiveDate = _changeProposalViewModel.Ned;
-
-            revision.Releasability = ReleasabilityMembersHelper
+            if (_changeProposalViewModel.Releasability.ReleasabilityId == null)
+            {
+                revision.Releasability = _releasabilityService.GetNoneReleasability();
+            }
+            else
+            {
+                revision.Releasability = ReleasabilityMembersHelper
                 .DetermineReleasabilityFromViewModel(_changeProposalViewModel.Releasability.ReleasabilityId.Value, _changeProposalViewModel.Releasability.OriginatorsChoiceMembers);
-            revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_changeProposalViewModel.ClassificationId);
+            }
+
+            revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_changeProposalViewModel.Classification.ClassificationId.Value);
 
             return constructedChangeProposal;
         }
