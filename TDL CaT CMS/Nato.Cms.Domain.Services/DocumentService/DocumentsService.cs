@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
@@ -56,6 +57,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Document model the service is currently working on.
         /// </summary>
         private DocumentModel _documentModel;
@@ -68,18 +74,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         public DocumentsService(
             UnitOfWork unitOfWork,
             ILogger logger,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            IReleasabilityService releasabilityService)
         {
             _unitOfWork = unitOfWork;
             _logger = logger;
             _imsHeaderLogoService = imsHeaderLogoService;
             _groupLogoService = groupLogoService;
             _documentRevisionService = documentRevisionService;
+            _releasabilityService = releasabilityService;
         }
 
         /// <summary>
@@ -90,6 +99,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>ID of the generated document.</returns>
         public int GenerateNewInformationPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             var informationPaperType = GetRepository<PaperDocumentType>().GetInformationPaperType();
 
             var targetContentType = DocumentRevisionContentTypeIds.InformationPaper;
@@ -109,6 +123,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the generated document.</returns>
         public int GenerateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             var targetContentType = DocumentRevisionContentTypeIds.DocumentPaper;
 
             return GenerateNewGeneralDocument(newDocumentDetails, sharePointContext, targetContentType);
@@ -122,6 +141,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <remarks>No SharePoint document is created</remarks>
         public int CreateNewWorkingPaper(DocumentModel newDocumentDetails)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             _documentModel = newDocumentDetails;
 
             var workingPaperType = GetRepository<PaperDocumentType>().GetWorkingPaperType();
@@ -163,6 +187,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the new Paper</returns>
         public int GenerateNewWorkingPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             var workingPaperType = GetRepository<PaperDocumentType>().GetWorkingPaperType();
 
             var targetContentType = DocumentRevisionContentTypeIds.WorkingPaper;
@@ -182,6 +211,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <remarks>No document is produce in SharePoint</remarks>
         public int CreateNewInformationPaper(DocumentModel newDocumentDetails)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             _documentModel = newDocumentDetails;
 
             var informationPaperType = GetRepository<PaperDocumentType>().GetInformationPaperType();
@@ -198,6 +232,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the new document.</returns>
         public int CreateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             var generalDocumentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
             var generalDocument = BuildGeneralDocumentModel(newDocumentDetails);
 
@@ -231,6 +270,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New paper</returns>
         private Paper BuildDomainModel(PaperDocumentType paperType)
         {
+            if (_documentModel.Classification.Name == Classification.PublicName)
+            {
+                _documentModel.Releasability = GetNoneReleasability();
+            }
+
             var paperNumberGenerator = CreatePaperNumberGenerator(
                 _documentModel.Meeting,
                 _documentModel.Author.GetDocumentOwner(_documentModel.Meeting.Group),
@@ -255,6 +299,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>General Document, created from the <see cref="NewGeneralDocumentModel"/></returns>
         private GeneralDocument BuildGeneralDocumentModel(NewGeneralDocumentModel newDocumentDetails)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             var documentType = GetRepository<GeneralDocumentType>().GetGeneralDocumentType();
             var documentNumber = CreateGeneralDocumentNumber(newDocumentDetails);
 
@@ -340,6 +389,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Configured generator.</returns>
         private PaperNumberGenerator CreatePaperNumberGenerator(Meeting meeting, DocumentOwner originator, PaperDocumentType paperType)
         {
+            if (meeting.Classification.Name == Classification.PublicName)
+            {
+                meeting.Releasability = GetNoneReleasability();
+            }
+
             var paperNumberGenerator = new PaperNumberGenerator(_unitOfWork);
 
             paperNumberGenerator.SetPaperType(paperType)
@@ -356,6 +410,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Document number.</returns>
         private string CreateGeneralDocumentNumber(NewGeneralDocumentModel documentDetails)
         {
+            if (documentDetails.Classification.Name == Classification.PublicName)
+            {
+                documentDetails.Releasability = GetNoneReleasability();
+            }
+
             var documentNumber = string.Empty;
             if (documentDetails.AutoGenerateDocumentNumber)
             {
@@ -387,6 +446,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             string contentTypeId)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             _documentModel = newDocumentDetails;
 
             var generalDocument = BuildGeneralDocumentModel(newDocumentDetails);
@@ -434,6 +498,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             string contentTypeId)
         {
             _documentModel = newDocumentDetails;
+
+            if (_documentModel.Classification.Name == Classification.PublicName)
+            {
+                _documentModel.Releasability = GetNoneReleasability();
+            }
 
             var paper = BuildDomainModel(type);
             var revision = paper.GetUnpublishedRevision();
@@ -502,6 +571,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ChangeProposalModel changeProposalDetails,
             ClientContext sharePointContext)
         {
+            if (changeProposalDetails.Classification.Name == Classification.PublicName)
+            {
+                changeProposalDetails.Releasability = GetNoneReleasability();
+            }
+
             var changeProposal = GenerateChangeProposal(changeProposalDetails);
 
             var revision = changeProposal.GetUnpublishedRevision();
@@ -535,6 +609,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated change proposal.</returns>
         public ChangeProposal GenerateChangeProposal(ChangeProposalModel changeProposalDetails)
         {
+            if (changeProposalDetails.Classification.Name == Classification.PublicName)
+            {
+                changeProposalDetails.Releasability = GetNoneReleasability();
+            }
+
             var documentNumberGenerator = new ChangeProposalNumberGenerator(_unitOfWork);
 
             var changeProposalType = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType();
@@ -617,6 +696,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             bool createTemplate)
         {
+            if (classification.Name == Classification.PublicName)
+            {
+                releasability = GetNoneReleasability();
+            }
+
             var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
 
             return GenerateNewCommentSheet(
@@ -652,6 +736,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             string contentTypeId,
             bool createTemplate)
         {
+            if (classification.Name == Classification.PublicName)
+            {
+                releasability = GetNoneReleasability();
+            }
+
             var commentSheetRevision = changeProposal.RaiseCommentSheet(
                 raisingUser.GetDocumentOwner(changeProposal.Group),
                 changeProposal.Group.CurrentMeeting,
@@ -703,6 +792,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             bool createTemplate)
         {
+            if (classification.Name == Classification.PublicName)
+            {
+                releasability = GetNoneReleasability();
+            }
+
             var commentSheetType = GetRepository<CapabilityTeamDocumentType>().GetCommentSheetType();
 
             return GenerateNewMultiLinkCommentSheet(
@@ -739,6 +833,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             string contentTypeId,
             bool createTemplate)
         {
+            if (classification.Name == Classification.PublicName)
+            {
+                releasability = GetNoneReleasability();
+            }
+
             var commentSheetRevision = multiGroupBase.RaiseCommentSheet(
                 raisingUser.GetDocumentOwner(multiGroupBase.Group),
                 multiGroupBase.Group.CurrentMeeting,
@@ -779,6 +878,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated document.</returns>
         public Ac322Document GenerateNewAc322Document(NewAc322Details details, ClientContext sharePointContext)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var ac322Document = GenerateNewAc322Document(details);
 
             var revision = ac322Document.GetUnpublishedRevision();
@@ -828,6 +932,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New AC322 document</returns>
         public Ac322Document GenerateNewAc322Document(NewAc322Details details)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var documentNumberGenerator = new Ac322DocumentNumberGenerator(_unitOfWork)
             {
                 Caveat = details.Community,
@@ -885,6 +994,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Year = details.Year
             };
 
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var imstamDocumentType = GetRepository<ImsDocumentType>().GetImstamDocumentType();
 
             var documentNumber = documentNumberGenerator.GetNumber();
@@ -936,6 +1050,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated document.</returns>
         public ImstamDocument GenerateNewImstamDocument(NewImsDetails details, ClientContext sharePointContext)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var imstamDocument = GenerateNewImstamDocument(details);
 
             var revision = imstamDocument.GetUnpublishedRevision();
@@ -975,6 +1094,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             User currentUser)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var document = default(Ac322Document);
             if (details.SubType == Ac322DocumentSubType.Revision)
             {
@@ -993,6 +1117,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             User currentUser)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var returnDocument = default(Ac322Document);
             var repo = GetRepository<Ac322Document>();
             var baseDocument = repo.Get(details.BaseDocumentId);
@@ -1047,6 +1176,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             NewAc322ExtensionDetails details,
             ClientContext sharePointContext)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var returnDocument = default(Ac322Document);
             var repo = GetRepository<Ac322Document>();
             var baseDocument = repo.Get(details.BaseDocumentId);
@@ -1136,6 +1270,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New AC322 Extension revision</returns>
         public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var repo = GetRepository<Ac322Document>();
             var baseDocument = repo.Get(details.BaseDocumentId);
             var ac322Document = ConstructAc322Extension(details, baseDocument);
@@ -1153,6 +1292,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated IMS document.</returns>
         public ImsDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var imsDocument = CreateExternalDocumentFromDetails(details);
 
             imsDocument.Title = details.Title;
@@ -1178,6 +1322,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Newly created MCM document.</returns>
         public McmDocument GenerateNewMcmDocument(NewMcmDocumentDetails details)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var mcmDocument = new McmDocument(
                 GetNhqc3sGroup(), // Substructure for MCM documents is always NHQC3S.
                 details.DocumentCreator,
@@ -1207,6 +1356,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Newly created MCM document.</returns>
         public McmDocument GenerateNewMcmDocument(NewMcmDocumentDetails details, ClientContext sharePointContext)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var mcmDocument = GenerateNewMcmDocument(details);
 
             var revision = mcmDocument.GetUnpublishedRevision();
@@ -1238,6 +1392,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New IMS document</returns>
         private ImsDocument CreateExternalDocumentFromDetails(NewExternalImsDocumentDetails details)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var imsDocument = default(ImsDocument);
             var nhqc3sGroup = GetNhqc3sGroup();
 
@@ -1279,6 +1438,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var imsDocument = GenerateNewExternalImsDocument(details);
 
             var revision = imsDocument.GetUnpublishedRevision();
+
+            if (revision.Classification.Name == Classification.PublicName)
+            {
+                revision.Releasability = GetNoneReleasability();
+            }
 
             var contentTypeId = GetImsContentTypeId(imsDocument.Type);
             var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision, _imsHeaderLogoService);
@@ -1336,6 +1500,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New NHQC3S document</returns>
         public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
             var documentNumberGenerator = new Nhqc3sDocumentNumberGenerator(_unitOfWork)
             {
                 Year = details.Year,
@@ -1433,6 +1602,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Created AC/322 document.</returns>
         public Ac322Document ConstructAc322Extension(NewAc322ExtensionDetails details, Ac322Document baseDocument)
         {
+            if (details.Classification.Name == Classification.PublicName)
+            {
+                details.Releasability = GetNoneReleasability();
+            }
+
+            if (baseDocument.Classification.Name == Classification.PublicName)
+            {
+                baseDocument
+                    .Revisions
+                    .OrderByDescending(x => x.RevisionNumber)
+                    .FirstOrDefault()
+                    .Releasability = GetNoneReleasability();
+            }
+
             var documentNumberGenerator = new Ac322ExtensionNumberGenerator(_unitOfWork)
             {
                 BaseDocument = baseDocument,
@@ -1479,6 +1662,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Database ID of the generated presentation.</returns>
         public int GenerateNewPresentation(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
+            if (newDocumentDetails.Classification.Name == Classification.PublicName)
+            {
+                newDocumentDetails.Releasability = GetNoneReleasability();
+            }
+
             var presentationType = GetRepository<PaperDocumentType>().GetPresentationType();
             newDocumentDetails.TemplateType = TemplateType.Presentation;
 
@@ -1499,11 +1687,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             _documentModel = newDocumentDetails;
 
+            if (_documentModel.Classification.Name == Classification.PublicName)
+            {
+                _documentModel.Releasability = GetNoneReleasability();
+            }
+
             var presentationPaperType = GetRepository<PaperDocumentType>().GetPresentationType();
             var paper = BuildDomainModel(presentationPaperType);
             GetRepository<Paper>().Save(paper);
 
             return paper.Id;
+        }
+
+        /// <summary>
+        /// Gets the 'None' <see cref="Releasability"/>.
+        /// </summary>
+        /// <returns>The 'None' <see cref="Releasability"/>.</returns>
+        public Releasability GetNoneReleasability()
+        {
+            return _releasabilityService.GetNoneReleasability();
         }
     }
 }
