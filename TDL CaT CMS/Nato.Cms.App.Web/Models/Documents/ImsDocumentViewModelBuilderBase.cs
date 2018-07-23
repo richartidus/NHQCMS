@@ -99,7 +99,8 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected abstract void AddAdditionalConcretePropertiesToViewModel();
 
         /// <summary>
-        /// Method for finding out if the given <see cref="User"/> is an action officer for the <see cref="Document"/>.
+        /// Method for finding out if the given <see cref="User"/> is an action officer for the <see cref="Document"/>,
+        /// and that the document is in a valid state to close a period.
         /// </summary>
         /// <returns>True or false.</returns>
         protected bool CanCloseCommentPeriodOrSilenceProcedure()
