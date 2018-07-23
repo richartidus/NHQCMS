@@ -1,0 +1,27 @@
+﻿@using Nato.Cms.App.Web.Models.Classifications
+@using Nato.Cms.Domain.Models;
+@using Nato.Cms.Domain.Models.Enums;
+@model Nato.Cms.App.Web.Models.Editors.ClassificationEditor.ClassificationEditorModel
+@{
+    // Unique ID for use in view and JS; used to identify the editor instance.
+    var editorHtmlId = $"{Html.IdForModel()}-editor";
+}
+
+<div id="@editorHtmlId">
+    @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "classification-dropdown form-control", @id = "classificationDropDown", @onchange = "onClassificationChange()" })
+    @Html.ValidationMessageFor(model => model.ClassificationId)
+</div>
+
+@{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Document)); }
+
+<script type="text/javascript">
+    function onClassificationChange() {
+        if ($('.classification-dropdown').find(":selected").text() === '@Classification.PublicName') {
+            $(document).trigger('publicClassificationSelected');
+            $('#publicClassificationConfirmationModal').modal('show');
+        }
+        else if ($('.classification-dropdown').find(":selected").text() !== '@Classification.PublicName') {
+            $(document).trigger('publicClassificationNotSelected');
+        }
+    };
+</script>
