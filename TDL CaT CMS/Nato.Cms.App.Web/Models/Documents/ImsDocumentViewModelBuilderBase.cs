@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ImsViewModel.ActionOfficers = ImsDocument.ActionOfficers.Select(actionOfficer => actionOfficer.ToString());
             ImsViewModel.ActionType = ImsDocument.ActionType;
 
-            if (ImsDocument.ActionType != ImsDocumentActionType.None)
+            if (ImsDocument.EndOfCommentOrSilence != null)
             {
                 ImsViewModel.EndOfCommentOrSilence =
                     ImsDocument.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
