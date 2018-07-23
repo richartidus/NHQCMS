@@ -46,8 +46,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(ImsDocument.GetLatestCreatedRevision());
             ImsViewModel.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == User.Id;
 
-            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = _imsDocumentService.IsActionOfficer(ImsDocument, User)
-                    && ImsDocument.ActionType != ImsDocumentActionType.None;
+            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure(ImsDocument.ActionOfficers, User) && ImsDocument.ActionType != ImsDocumentActionType.None;
 
             ImsViewModel.ActionSheetRequired = ImsDocument.ActionSheetRequired;
             ImsViewModel.FrenchTranslationRequired = ImsDocument.FrenchTranslationRequired;
