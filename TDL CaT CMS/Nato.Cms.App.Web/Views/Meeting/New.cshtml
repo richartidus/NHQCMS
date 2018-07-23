@@ -59,20 +59,16 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.ClassificationId, new { @class = "control-label col-md-2" })
+                @Html.LabelFor(model => model.Classification, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control", @onchange = "onClassificationChange()", @id = "classificationDropDown" })
-                    @Html.ValidationMessageFor(model => model.ClassificationId)
+                    @Html.EditorFor(model => model.Classification, "ClassificationEditorModelModal")
                 </div>
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Releasability, new { @class = "control-label col-md-2" })
-                <div class="col-md-3" id="ifClassified">
+                <div class="col-md-3">
                     @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
-                </div>
-                <div class="col-md-3" id="ifPublic" style="display:none">
-                    <input type="text" class="form-control" title="None" value="None" readonly="readonly" />
                 </div>
             </div>
 
@@ -82,7 +78,6 @@
                 </div>
             </div>
         </div>
-        Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Meeting));
     }
 
     <div>
@@ -97,17 +92,4 @@
     var postData = {
         id: '@Model.Id'
     };
-
-    function onClassificationChange() {
-        /// <summary>Loads a confirmation modal if the user selected Public.</summary>
-        if ($('#classificationDropDown').find(":selected").text() === "Public") {
-            $('#ifClassified').hide();
-            $('#ifPublic').show();
-            $('#publicClassificationConfirmationModal').modal('show');
-        }
-        else if ($('#classificationDropDown').find(":selected").text() !== "Public") {
-            $('#ifClassified').show();
-            $('#ifPublic').hide();
-        }
-    }
 </script>
