@@ -1,4 +1,10 @@
-﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals.UpdateChangeProposalDetailsViewModel
+﻿@using Nato.Cms.Domain.Models;
+@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals.UpdateChangeProposalDetailsViewModel
+
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationInline.cshtml"); }
+</div>
+
 <div class="form-group">
     @Html.LabelFor(model => model.Title)
     @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
@@ -39,9 +45,24 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ClassificationId)
-    @Html.DropDownListFor(model => Model.ClassificationId, Model.Classifications, new { @class = "form-control" })
-    @Html.ValidationMessageFor(model => model.ClassificationId)
+    @Html.LabelFor(model => model.Classification)
+    @Html.EditorFor(model => model.Classification)
 </div>
 
-@Html.EditorFor(model => model.Releasability)
+<div class="form-group">
+    @Html.LabelFor(model => model.Releasability)
+    @Html.EditorFor(model => model.Releasability)
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        addEventHandlers();
+    });
+
+    function addEventHandlers() {
+        if ($('.classification-dropdown').find(":selected").text() === '@Classification.PublicName') {
+            $('.releasability-dropdown option:contains(None)').prop('selected', true);
+            $('.releasability-dropdown').attr('disabled', 'disabled');
+        }
+    }
+</script>
