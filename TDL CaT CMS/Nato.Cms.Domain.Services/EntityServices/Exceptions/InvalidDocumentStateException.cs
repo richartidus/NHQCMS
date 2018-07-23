@@ -12,14 +12,18 @@ namespace Nato.Cms.Domain.Services.EntityServices.Exceptions
         /// <summary>
         /// Initializes a new instance of the <see cref="InvalidDocumentStateException"/> class.
         /// </summary>
-        public InvalidDocumentStateException() { }
+        public InvalidDocumentStateException()
+        {
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="InvalidDocumentStateException"/> class.
         /// </summary>
         /// <param name="message">Additional details about the exception.</param>
         public InvalidDocumentStateException(string message)
-            : base(message) { }
+            : base(message)
+        {
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="InvalidDocumentStateException"/> class.
@@ -27,7 +31,9 @@ namespace Nato.Cms.Domain.Services.EntityServices.Exceptions
         /// <param name="message">Additional details about the exception.</param>
         /// <param name="inner">Exception that caused this exception.</param>
         public InvalidDocumentStateException(string message, Exception inner)
-            : base(message, inner) { }
+            : base(message, inner)
+        {
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="InvalidDocumentStateException"/> class.
@@ -37,6 +43,8 @@ namespace Nato.Cms.Domain.Services.EntityServices.Exceptions
         protected InvalidDocumentStateException(
           SerializationInfo info,
           StreamingContext context)
-            : base(info, context) { }
+            : base(info, context)
+        {
+        }
     }
 }
