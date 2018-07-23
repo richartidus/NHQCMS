@@ -13,5 +13,11 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// </summary>
         /// <returns>List of releasabilities that should be used in views.</returns>
         IQueryable<Releasability> GetSelectableReleasabilities();
+
+        /// <summary>
+        /// Method for getting the 'None' <see cref="Releasability"/>.
+        /// </summary>
+        /// <returns>The 'None' <see cref="Releasability"/>.</returns>
+        Releasability GetNoneReleasability();
     }
 }
