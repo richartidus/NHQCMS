@@ -8,12 +8,14 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -39,22 +41,50 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
         /// <summary>
+        /// Builder for building a <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Classification"/> entities.
+        /// </summary>
+        private readonly IClassificationService _classificationService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentUpdateController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
+        /// <param name="classificationEditorModelBuilder">Builder to create a <see cref="ClassificationEditorModel"/></param>
         public DocumentUpdateController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            IClassificationService classificationService,
+            IReleasabilityService releasabilityService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;
-            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            _classificationService = classificationService
+                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            _classificationEditorModelBuilder = classificationEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
         }
 
         /// <summary>
@@ -66,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroup("id", ResolverIdSource.RevisionId)]
         public PartialViewResult UpdateDocumentDetailsModal(int id)
         {
-            var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder);
+            var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser(), _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var document = UnitOfWork.GetRepository<Document>().Get(id);
             var viewDto = viewDtoFactory.GetViewForDocument(document);
 
@@ -83,7 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdatePaperDetails(UpdatePaperDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdatePaperDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder);
+            var viewModelBuilder = new UpdatePaperDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var paperToUpdate = UnitOfWork.GetRepository<Paper>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(paperToUpdate), model);
             Response.StatusCode = 400;
@@ -125,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateGeneralDocumentDetails(UpdateGeneralDocumentDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder);
+            var viewModelBuilder = new UpdateGeneralDocumentDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var generalDocumentToUpdate = UnitOfWork.GetRepository<GeneralDocument>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(generalDocumentToUpdate), model);
             Response.StatusCode = 400;
@@ -167,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder);
+            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationService,  _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), model);
             Response.StatusCode = 400;
@@ -177,7 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (ModelState.IsValid)
                 {
                     var changeProposalUpdateService = new ChangeProposalMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
-                    var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper)
+                    var newChangeProposal = new UpdateChangeProposalDomainModelBuilder(UnitOfWork, _releasabilityMembersHelper, _releasabilityService)
                         .WithViewModel(model)
                         .Build();
                     changeProposalUpdateService.UpdateMetadata(newChangeProposal, GetCurrentUser());
