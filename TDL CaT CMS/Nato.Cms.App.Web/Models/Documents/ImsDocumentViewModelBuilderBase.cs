@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(ImsDocument.GetLatestCreatedRevision());
             ImsViewModel.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == User.Id;
 
-            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure() && ImsDocument.ActionType != ImsDocumentActionType.None;
+            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure();
 
             ImsViewModel.ActionSheetRequired = ImsDocument.ActionSheetRequired;
             ImsViewModel.FrenchTranslationRequired = ImsDocument.FrenchTranslationRequired;
@@ -104,7 +104,8 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>True or false.</returns>
         protected bool CanCloseCommentPeriodOrSilenceProcedure()
         {
-            return ImsDocument.ActionOfficers.Contains(User);
+            return ImsDocument.ActionType != ImsDocumentActionType.None
+                && ImsDocument.ActionOfficers.Contains(User);
         }
     }
 }
