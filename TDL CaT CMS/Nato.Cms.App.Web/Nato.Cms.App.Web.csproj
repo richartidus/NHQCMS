@@ -376,6 +376,8 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
+    <Compile Include="Models\Editors\ClassificationEditor\ClassificationEditorModel.cs" />
+    <Compile Include="Models\Editors\ClassificationEditor\ClassificationEditorModelBuilder.cs" />
     <Compile Include="Models\Editors\Collaborators\CollaboratorsListViewModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModelBuilder.cs" />
@@ -682,6 +684,9 @@
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\MeetingAttendance\_FirstOrLastMeetingModal.cshtml" />
     <Content Include="Views\Classification\_PublicClassificationConfirmationModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ClassificationEditorModelModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ClassificationEditorModel.cshtml" />
+    <Content Include="Views\Classification\_PublicClassificationConfirmationInline.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
