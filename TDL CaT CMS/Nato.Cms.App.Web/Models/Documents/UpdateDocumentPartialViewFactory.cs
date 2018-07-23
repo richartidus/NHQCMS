@@ -3,10 +3,12 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -46,12 +48,29 @@ namespace Nato.Cms.App.Web.Models.Documents
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
+        /// Builder to create a <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Classification"/> entities.
+        /// </summary>
+        private readonly IClassificationService _classificationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UpdateDocumentPartialViewFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interactions with the database.</param>
         /// <param name="currentUser">Current user that is retrieving the view.</param>
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
-        public UpdateDocumentPartialViewFactory(UnitOfWork unitOfWork, User currentUser, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder to build a <see cref="ClassificationEditorModel"/>.</param>
+        public UpdateDocumentPartialViewFactory(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            IClassificationService classificationService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
         {
             if (unitOfWork == null)
             {
@@ -65,7 +84,12 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
-            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            _classificationService = classificationService
+                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            _classificationEditorModelBuilder = classificationEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder));
         }
 
         /// <summary>
@@ -140,7 +164,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Partial View result for a <see cref="ChangeProposal"/>.</returns>
         private ViewDto GetChangeProposalPartialView(ChangeProposal changeProposal)
         {
-            var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser, _releasabilityEditorModelBuilder);
+            var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var viewModel = builder.WithChangeProposal(changeProposal).Build();
 
             return new ViewDto(ChangeProposalUpdateViewName, viewModel);
@@ -153,7 +177,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Partial View result for a <see cref="Paper"/>.</returns>
         private ViewDto GetPaperPartialView(Paper paper)
         {
-            var builder = new UpdatePaperDetailsViewModelBuilder(_unitOfWork, _currentUser, _releasabilityEditorModelBuilder);
+            var builder = new UpdatePaperDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var viewModel = builder.WithPaper(paper).Build();
 
             return new ViewDto(PaperUpdateViewName, viewModel);
@@ -166,7 +190,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Partial view result for a <see cref="GeneralDocument"/>.</returns>
         private ViewDto GetGeneralDocumentView(GeneralDocument document)
         {
-            var builder = new UpdateGeneralDocumentDetailsViewModelBuilder(_unitOfWork, _currentUser, _releasabilityEditorModelBuilder);
+            var builder = new UpdateGeneralDocumentDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var viewModel = builder.WithGeneralDocument(document).Build();
 
             return new ViewDto(GeneralDocumentViewName, viewModel);
