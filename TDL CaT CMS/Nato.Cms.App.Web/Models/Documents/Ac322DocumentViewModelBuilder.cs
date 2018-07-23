@@ -37,8 +37,8 @@ namespace Nato.Cms.App.Web.Models.Documents
             viewModel.RelatedDocuments = UnitOfWork.GetRepository<Ac322Document>()
                 .Get(document => document.RelatedDocument.Id == ac322Document.Id)
                 .Where(document => document.GetPublishedRevisions().Any());
-            viewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure(ac322Document.ActionOfficers, User)
-                    && ac322Document.ActionType != ImsDocumentActionType.None;
+            viewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure()
+                    && ImsDocument.ActionType != ImsDocumentActionType.None;
             viewModel.References = ac322Document.References;
             viewModel.Annexes = ac322Document.Annexes;
             viewModel.Enclosures = ac322Document.Enclosures;

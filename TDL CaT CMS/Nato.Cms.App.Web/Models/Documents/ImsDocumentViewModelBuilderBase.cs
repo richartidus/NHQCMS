@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(ImsDocument.GetLatestCreatedRevision());
             ImsViewModel.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == User.Id;
 
-            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure(ImsDocument.ActionOfficers, User) && ImsDocument.ActionType != ImsDocumentActionType.None;
+            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure() && ImsDocument.ActionType != ImsDocumentActionType.None;
 
             ImsViewModel.ActionSheetRequired = ImsDocument.ActionSheetRequired;
             ImsViewModel.FrenchTranslationRequired = ImsDocument.FrenchTranslationRequired;
@@ -101,11 +101,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Method for finding out if the given <see cref="User"/> is an action officer for the <see cref="Document"/>.
         /// </summary>
-        /// <param name="officers">The action officers to check.</param>
         /// <returns>True or false.</returns>
-        protected bool CanCloseCommentPeriodOrSilenceProcedure(ICollection<User> officers)
+        protected bool CanCloseCommentPeriodOrSilenceProcedure()
         {
-            return officers.Contains(User);
+            return ImsDocument.ActionOfficers.Contains(User);
         }
     }
 }
