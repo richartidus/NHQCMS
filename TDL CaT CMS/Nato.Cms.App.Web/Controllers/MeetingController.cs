@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Common;
@@ -51,6 +52,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IClassificationService _classificationService;
 
         /// <summary>
+        /// Builder for building a <see cref="ClassificationEditorModel"/>
+        /// </summary>
+        private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging errors and actions.</param>
@@ -58,19 +64,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasabilityEditorModelBuilder">Builder for building a <see cref="Releasability"/> editor.</param>
         /// <param name="meetingService">Service for interacting with <see cref="Meeting"/> entities.</param>
         /// <param name="classificationService">Service for interacting with <see cref="Classification"/> entities.</param>
+        /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
         public MeetingController(
             ILogger logger,
             UnitOfWork unitOfWork,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             IMeetingService meetingService,
-            IClassificationService classificationService)
+            IClassificationService classificationService,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
         {
             m_meetingModelConverter = new MeetingModelConverter();
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
-            _meetingService = meetingService ?? throw new ArgumentNullException(nameof(meetingService));
-            _classificationService = classificationService ?? throw new ArgumentNullException(nameof(classificationService));
-            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            _meetingService = meetingService
+                ?? throw new ArgumentNullException(nameof(meetingService));
+            _classificationService = classificationService
+                ?? throw new ArgumentNullException(nameof(classificationService));
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            _classificationEditorModelBuilder = classificationEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder));
         }
 
         /// <summary>
@@ -277,7 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
-                    var classification = _classificationService.Get(model.ClassificationId.Value);
+                    var classification = _classificationService.Get(model.Classification.ClassificationId.Value);
 
                     var meeting = new Meeting(
                         meetingToUpdate.Number,
@@ -388,7 +401,8 @@ namespace Nato.Cms.App.Web.Controllers
             model.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(GetCurrentUser())
                 .Build();
-            model.Classifications = _classificationService.GetAll().ToSelectList();
+            model.Classification = _classificationEditorModelBuilder
+                .Build();
 
             var view = View("New", model);
             return view;
@@ -438,7 +452,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Releasability.ReleasabilityId.Value,
                 model.Releasability.OriginatorsChoiceMembers);
 
-            var classification = _classificationService.Get(model.ClassificationId.Value);
+            var classification = _classificationService.Get(model.Classification.ClassificationId.Value);
 
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
@@ -465,8 +479,9 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetEditorUser(GetCurrentUser())
                 .SetSelectedReleasability(meeting.Releasability)
                 .Build();
-            model.Classifications = _classificationService.GetAll().ToSelectList();
-            model.ClassificationId = meeting.Classification.Id;
+            model.Classification = _classificationEditorModelBuilder
+                .Build();
+            model.Classification.ClassificationId = meeting.Classification.Id;
             model.AvailableHosts = BuildAvailableHostsSelectList();
 
             var view = View("Update", model);
