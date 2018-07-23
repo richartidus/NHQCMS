@@ -321,7 +321,6 @@ namespace Nato.Cms.App.Web.Controllers
             var actionType = EnumHelper.GetValueDisplayName<ImsDocumentActionType>(document.ActionType);
 
             _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
-            returnResult = RedirectToAction("Document", id);
             TempData["Message"] = new ProcessViewModelMessage(
                 MessageType.Success,
                 string.Format(
