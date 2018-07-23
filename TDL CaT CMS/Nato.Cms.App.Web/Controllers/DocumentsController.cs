@@ -322,8 +322,7 @@ namespace Nato.Cms.App.Web.Controllers
             _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
             TempData["Message"] = new ProcessViewModelMessage(
                 MessageType.Success,
-                string.Format(
-                    $"Successfully ended {actionType} for Document: {document.DocumentNumber}."));
+                $"Successfully ended {actionType} for Document: {document.DocumentNumber}.");
 
             return returnResult;
         }
