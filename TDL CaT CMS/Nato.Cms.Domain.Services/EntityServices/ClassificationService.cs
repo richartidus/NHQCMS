@@ -22,6 +22,17 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Gets the public <see cref="Classification"/>.
+        /// </summary>
+        /// <returns>The public <see cref="Classification"/>.</returns>
+        public Classification GetPublicClassification()
+        {
+            return GetAll()
+                .Where(x => x.Name == Classification.PublicName)
+                .SingleOrDefault();
+        }
+
+        /// <summary>
         /// Ensures that a <see cref="Classification"/> is in a valid state to be committed to a data store.
         /// </summary>
         /// <param name="classification">The <see cref="Classification"/> to validate.</param>
