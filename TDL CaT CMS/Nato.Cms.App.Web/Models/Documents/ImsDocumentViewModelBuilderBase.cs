@@ -105,17 +105,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>True or false.</returns>
         protected bool CanCloseCommentPeriodOrSilenceProcedure(ICollection<User> officers)
         {
-            var returnResult = false;
-
-            foreach (var officer in officers)
-            {
-                if (officer == User)
-                {
-                    returnResult = true;
-                }
-            }
-
-            return returnResult;
+            return officers.Contains(User);
         }
     }
 }
