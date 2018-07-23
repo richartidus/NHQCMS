@@ -1,9 +1,10 @@
 ﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments.UpdateGeneralDocumentDetailsViewModel
 @Html.HiddenFor(model => model.Title)
 <div class="form-group">
-    @Html.LabelFor(model => model.ClassificationId)
-    @Html.DropDownListFor(model => Model.ClassificationId, Model.Classifications, new { @class = "form-control" })
-    @Html.ValidationMessageFor(model => model.ClassificationId)
+    @Html.LabelFor(model => model.Classification)
+    @Html.EditorFor(model => Model.Classification)
 </div>
-
+@Html.LabelFor(model => model.Releasability)
 @Html.EditorFor(model => model.Releasability)
+
+
