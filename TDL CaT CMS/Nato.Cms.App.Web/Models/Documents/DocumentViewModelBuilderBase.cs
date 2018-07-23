@@ -153,27 +153,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         public abstract string GetDocumentNumber();
 
         /// <summary>
-        /// Method for finding out if the given <see cref="User"/> is an action officer for the <see cref="Document"/>.
-        /// </summary>
-        /// <param name="officers">The action officers to check.</param>
-        /// <param name="user">The user to check if they're an action officer.</param>
-        /// <returns>True or false.</returns>
-        public bool CanCloseCommentPeriodOrSilenceProcedure(ICollection<CmsUser> officers, CmsUser user)
-        {
-            var returnResult = false;
-
-            foreach (var officer in officers)
-            {
-                if (officer == user)
-                {
-                    returnResult = true;
-                }
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
         /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
         /// </summary>
         /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>

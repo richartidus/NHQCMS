@@ -97,5 +97,25 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Opportunity for inheritors to add additional properties common to that IMS document type
         /// </summary>
         protected abstract void AddAdditionalConcretePropertiesToViewModel();
+
+        /// <summary>
+        /// Method for finding out if the given <see cref="User"/> is an action officer for the <see cref="Document"/>.
+        /// </summary>
+        /// <param name="officers">The action officers to check.</param>
+        /// <returns>True or false.</returns>
+        protected bool CanCloseCommentPeriodOrSilenceProcedure(ICollection<User> officers)
+        {
+            var returnResult = false;
+
+            foreach (var officer in officers)
+            {
+                if (officer == User)
+                {
+                    returnResult = true;
+                }
+            }
+
+            return returnResult;
+        }
     }
 }
