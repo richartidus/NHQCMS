@@ -30,12 +30,6 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// <summary>
         /// Gets a value indicating whether the <see cref="Releasability"/> can be modified.
         /// </summary>
-        public bool CanModify
-        {
-            get
-            {
-                return Name != Releasability.NoneReleasabilityName;
-            }
-        }
+        public bool CanModify => Name != Releasability.NoneReleasabilityName;
     }
 }
