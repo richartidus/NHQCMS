@@ -323,8 +323,16 @@ namespace Nato.Cms.App.Web.Controllers
                         : null;
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
-                    meetingToUpdate.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    if (model.Releasability.ReleasabilityId == null)
+                    {
+                        meetingToUpdate.Releasability = GetNoneReleasability();
+                    }
+                    else
+                    {
+                        meetingToUpdate.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
                         model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                    }
+
                     meetingToUpdate.Classification = classification;
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
@@ -448,9 +456,21 @@ namespace Nato.Cms.App.Web.Controllers
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
             var group = GetRepository<Group>().Get(model.GroupId);
-            var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+            var releasability = default(Releasability);
+
+            if (model.Releasability.ReleasabilityId == null)
+            {
+                releasability = GetRepository<Releasability>()
+                    .UnderlyingDbSet()
+                    .Where(x => x.Name == Releasability.NoneName)
+                    .SingleOrDefault();
+            }
+            else
+            {
+                releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
                 model.Releasability.ReleasabilityId.Value,
                 model.Releasability.OriginatorsChoiceMembers);
+            }
 
             var classification = _classificationService.Get(model.Classification.ClassificationId.Value);
 
@@ -475,10 +495,20 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = UnitOfWork.GetRepository<Meeting>().Get(model.Id);
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
-            model.Releasability = _releasabilityEditorModelBuilder
+            if (model.Releasability == null || model.Releasability.ReleasabilityId == null)
+            {
+                model.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(GetCurrentUser())
+                .Build();
+            }
+            else
+            {
+                model.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(GetCurrentUser())
                 .SetSelectedReleasability(meeting.Releasability)
                 .Build();
+            }
+
             model.Classification = _classificationEditorModelBuilder
                 .Build();
             model.Classification.ClassificationId = meeting.Classification.Id;
@@ -651,6 +681,18 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(GetRepository<DocumentOwner>().Get(), "Id", "Name");
+        }
+
+        /// <summary>
+        /// Method for getting and returning the None <see cref="Releasability"/>.
+        /// </summary>
+        /// <returns>The None <see cref="Releasability"/>.</returns>
+        private Releasability GetNoneReleasability()
+        {
+            return GetRepository<Releasability>()
+                .UnderlyingDbSet()
+                .Where(x => x.Name == Releasability.NoneName)
+                .SingleOrDefault();
         }
     }
 }
