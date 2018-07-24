@@ -1,6 +1,4 @@
-﻿@using Nato.Cms.App.Web.Models.Classifications
-@using Nato.Cms.Domain.Models.Enums;
-@using Nato.Cms.App.Web.Extensions
+﻿@using Nato.Cms.Domain.Models;
 @model Nato.Cms.App.Web.Models.Meetings.MeetingViewModel
 
 @{
@@ -92,4 +90,15 @@
     var postData = {
         id: '@Model.Id'
     };
+
+    $(document).ready(function () {
+        addEventHandlers();
+    });
+
+    function addEventHandlers() {
+        if ($('.classification-dropdown').find(":selected").text() === '@Classification.PublicName') {
+            $('.releasability-dropdown option:contains(None)').prop('selected', true);
+            $('.releasability-dropdown').attr('disabled', 'disabled');
+        }
+    }
 </script>
