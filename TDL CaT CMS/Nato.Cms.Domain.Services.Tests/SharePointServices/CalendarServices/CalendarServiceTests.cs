@@ -7,6 +7,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
@@ -33,6 +35,11 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         private Mock<ICalendarEvent> _calendarEvent;
 
         /// <summary>
+        /// Mock <see cref="UnitOfWork"/> for use in tests.
+        /// </summary>
+        private Mock<UnitOfWork> _mockUnitOfWork = new Mock<UnitOfWork>();
+
+        /// <summary>
         /// Setups the testing environment.
         /// </summary>
         [TestInitialize]
@@ -56,7 +63,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             try
             {
-                var sharePointCalendarService = new CalendarService(null, UnitOfWorkMocker.MockUnitOfWork().Object);
+                var sharePointCalendarService = new CalendarService(
+                    null,
+                    UnitOfWorkMocker.MockUnitOfWork().Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -73,7 +82,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             try
             {
-                var sharePointCalendarService = new CalendarService(MockObject.Get<ICalendarHandler>(), null);
+                var sharePointCalendarService = new CalendarService(
+                    MockObject.Get<ICalendarHandler>(),
+                    null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -89,7 +100,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void GetMeetingEvents_ReturnsMeetings()
         {
-            var calendarService = new CalendarService(MockObject.Get<ICalendarHandler>(), UnitOfWorkMocker.MockUnitOfWork().Object);
+            var calendarService = new CalendarService(
+                MockObject.Get<ICalendarHandler>(),
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             var meetingEvents = calendarService.GetCalendarEvents(UserModels.GetValidUser(), DateTime.UtcNow.AddYears(-10), DateTime.UtcNow.AddYears(10));
 
@@ -110,7 +123,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void CreateEvent_GivenNull_ThrowsArgumentNullException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             try
             {
@@ -130,7 +145,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void CreateEvent_GivenInvalidTime_ThrowsModelInvalidException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             _calendarEvent.Setup(mockEvent => mockEvent.StartTime).Returns(DateTimeOffset.UtcNow);
             _calendarEvent.Setup(mockEvent => mockEvent.EndTime).Returns(DateTimeOffset.UtcNow.AddHours(-1));
@@ -153,7 +170,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void CreateEvent_GivenInvalidScope_ThrowsModelInvalidException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             _calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Meeting);
 
@@ -175,7 +194,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void CreateEvent_GivenValidModel_CreatesEvent()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             service.CreateCalendarEvent(_calendarEvent.Object);
 
@@ -190,7 +211,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void CreateEvent_GivenAllDay_AllowsStartAndEndTimeSame()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             _calendarEvent.Setup(mockEvent => mockEvent.IsAllDay).Returns(true);
             _calendarEvent.Setup(mockEvent => mockEvent.StartTime).Returns(DateTime.UtcNow.Date);
@@ -209,7 +232,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void CreateEvent_GivenAllDayAndStartDateAfterEndDate_ThrowsModelInvalidException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             _calendarEvent.Setup(mockEvent => mockEvent.IsAllDay).Returns(true);
             _calendarEvent.Setup(mockEvent => mockEvent.StartTime).Returns(DateTime.UtcNow.AddDays(1).Date);
@@ -233,7 +258,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void GetCalendarEvents_GivenUserIsNato_ReturnsHandlerEvents()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var expectedEvents = _calendarHandler.Object.GetEvents(DateTime.UtcNow, DateTime.UtcNow, It.IsAny<bool>());
             var user = UserModels.GetValidUser();
             user.Status = Statuses.NATO;
@@ -254,7 +281,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         public void GetCalendarEvent_GivenEventScopeNato_GetsCalendarEvent()
         {
             const int eventId = 1;
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var user = UserModels.GetValidUser();
             user.Status = Statuses.NATO;
 
@@ -273,7 +302,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         {
             const int eventId = 1;
             const int userId = 1;
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var user = UserModels.GetValidUser(userId, new List<Account>());
 
             try
@@ -293,7 +324,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void UpdateEvent_GivenNull_ThrowsArgumentNullException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             try
             {
@@ -313,7 +346,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void UpdateEvent_GivenMeetingScope_ThrowsCalendarAccessDeniedException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
             calendarEvent.Setup(mockEvent => mockEvent.EventScope).Returns(CalendarEventScope.Meeting);
 
@@ -335,7 +370,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void DeleteCalendarEvent_GivenNullEvent_ThrowsArgumentNullException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var user = UserModels.GetValidUser();
 
             try
@@ -355,7 +392,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void DeleteCalendarEvent_GivenNullUser_ThrowsArgumentNullException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
 
             try
@@ -376,7 +415,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void DeleteCalendarEvent_GivenUserCannotEdit_ThrowsCalendarAccessDeniedException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var user = UserModels.GetValidUser();
             var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
             calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(false);
@@ -399,7 +440,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void DeleteCalendarEvent_GivenUserCanEditAndMeetingScope_ThrowsCalendarAccessDeniedException()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var user = UserModels.GetValidUser();
             var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
             calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(true);
@@ -422,7 +465,9 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices
         [TestMethod]
         public void DeleteCalendarEvent_GivenValidEvent_DeleteEventCalled()
         {
-            var service = new CalendarService(_calendarHandler.Object, UnitOfWorkMocker.MockUnitOfWork().Object);
+            var service = new CalendarService(
+                _calendarHandler.Object,
+                UnitOfWorkMocker.MockUnitOfWork().Object);
             var user = UserModels.GetValidUser();
             var calendarEvent = CalendarEventModels.GetMockValidCalendarEvent(1);
             calendarEvent.Setup(mockEvent => mockEvent.UserCanModify(It.IsAny<User>())).Returns(true);
