@@ -69,16 +69,7 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
         /// <returns>Built view model.</returns>
         public DocumentNumberChangeViewModel Build()
         {
-            if (_revisionChanging == null)
-            {
-                throw new ArgumentNullException(nameof(SetRevisionChanging));
-            }
-
-            if (_meeting == null)
-            {
-                throw new ArgumentNullException(nameof(SetMeeting));
-            }
-
+            Validate();
             return new DocumentNumberChangeViewModel
             {
                 DocumentId = _revisionChanging.Document.Id,
@@ -134,6 +125,22 @@ namespace Nato.Cms.App.Web.Models.CloseMeeting
             }
 
             return newDocumentNumber;
+        }
+
+        /// <summary>
+        /// Ensures that the builder has valid data to build with.
+        /// </summary>
+        private void Validate()
+        {
+            if (_meeting == null)
+            {
+                throw new ArgumentNullException($"{nameof(SetMeeting)}, not called or given null.");
+            }
+
+            if (_revisionChanging == null)
+            {
+                throw new ArgumentNullException($"{nameof(SetRevisionChanging)}, not called or given null.");
+            }
         }
     }
 }
