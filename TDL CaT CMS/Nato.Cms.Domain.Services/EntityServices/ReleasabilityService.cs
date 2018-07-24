@@ -80,21 +80,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Method for determining if the <see cref="Releasability"/> given is the None <see cref="Releasability"/>.
         /// </summary>
-        /// <param name="releasability">The <see cref="Releasability"/> to check.</param>
+        /// <param name="releasabilityToCheck">The <see cref="Releasability"/> to check.</param>
         /// <returns>True or false.</returns>
-        private bool IsNoneReleasability(Releasability releasability)
+        private bool IsNoneReleasability(Releasability releasabilityToCheck)
         {
-            var returnResult = false;
             var noneReleasability = GetAll()
-                .Where(x => x.Name == Releasability.NoneReleasabilityName)
-                .SingleOrDefault();
+                .Where(releasability => releasability.Name == Releasability.NoneReleasabilityName)
+                .Single();
 
-            if (releasability == noneReleasability)
-            {
-                returnResult = true;
-            }
-
-            return returnResult;
+            return releasabilityToCheck == noneReleasability;
         }
 
         /// <summary>
