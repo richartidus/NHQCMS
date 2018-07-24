@@ -279,9 +279,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A collection of <see cref="DocumentNumberChangeViewModel"/> view-models.</returns>
         private IEnumerable<DocumentNumberChangeViewModel> GetDocumentNumberChangeViewModel(Meeting meeting)
         {
-            var nextMeeting = GetGroupsNextMeeting(meeting.Id);
             var viewModelBuilder = new DocumentNumberChangeViewModelBuilder(UnitOfWork)
-                .SetMeeting(nextMeeting ?? meeting);
+                .SetMeeting(GetGroupsNextMeeting(meeting.Id));
 
             var returnValue = GetRepository<Revision>()
                 .UnderlyingDbSet()

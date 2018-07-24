@@ -1,13 +1,15 @@
 ﻿@using Nato.Cms.Domain.Models
+@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.StandardImsDocumentViewModel
-
 <h2>Document Details</h2>
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+</div>
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
     </div>
     <div class="panel-body">
-
         <div class="form-horizontal">
             <div class="form-group">
 
@@ -86,7 +88,20 @@
             </div>
         </div>
     </div>
+    @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
+    {
+        <div class="panel-footer">
+            @Ajax.ModalLink(
+                "Close Comment Period / Silence Procedure",
+                $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
+                "CloseCommentPeriodOrSilenceProcedureModal",
+                "Documents",
+                new { id = Model.Id },
+                new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
+        </div>
+    }
 </div>
+@Scripts.Render("~/bundles/jqueryval")
 
 @if (Model.Draft != null)
 {
