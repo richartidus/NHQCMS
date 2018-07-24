@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Exceptions;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
@@ -50,10 +51,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     .ToList();
 
                 // Ensures the message is always in the correct context.
-                var message = $"The {document.Group.Name} Document: {document.DocumentNumber} has passed its For Comments / Silence Procedure end date. You can close it at any time.";
+                var message = $"The {document.Group.Name} Document: {document.DocumentNumber} has passed its Comment Period / Silence Procedure end date. You can close it at any time.";
                 if (document.EndOfCommentOrSilence > DateTime.UtcNow)
                 {
-                    message = $"The {document.Group.Name} Document: {document.DocumentNumber} is nearing the For Comments / Silence Procedure end date. You can close it at any time.";
+                    message = $"The {document.Group.Name} Document: {document.DocumentNumber} is nearing the Comment Period / Silence Procedure end date. You can close it at any time.";
                 }
 
                 // Notify each action officer.
@@ -76,12 +77,42 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for closing a Comment Period / Silence Procedure.
+        /// </summary>
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the Comment Period / Silence Procedure for.</param>
+        public void CloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument)
+        {
+            if (imsDocument.ActionType != ImsDocumentActionType.None)
+            {
+                imsDocument.EndOfCommentOrSilence = DateTime.UtcNow;
+                imsDocument.ActionOfficersNotified = true;
+                imsDocument.ActionType = ImsDocumentActionType.None;
+                Save(imsDocument);
+            }
+            else
+            {
+                throw new InvalidDocumentStateException("Cannot close Comment Period / Silence Procedure because the document doesn't have one in progress.");
+            }
+        }
+
+        /// <summary>
+        /// Method to determine whether the current <see cref="User"/> is an action officer.
+        /// </summary>
+        /// <param name="document">The document to check.</param>
+        /// <param name="currentUser">The current <see cref="User"/> to check.</param>
+        /// <returns>True or false.</returns>
+        public bool IsActionOfficer(ImsDocument document, User currentUser)
+        {
+            return document.ActionOfficers.Contains(currentUser);
+        }
+
+        /// <summary>
         /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.
         /// </summary>
         /// <remarks>
         /// Recurring hangfire job (ran minutely).
         /// </remarks>
-        public void SilenceProcedureOrForCommentsCheck()
+        public void CommentPeriodOrSilenceProcedureCheck()
         {
             NotifyActionOfficers(GetDocumentsPassedEndDate());
         }

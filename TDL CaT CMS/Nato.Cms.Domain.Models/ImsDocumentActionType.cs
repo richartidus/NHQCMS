@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Models
         [Display(Name = "Under Silence")]
         UnderSilence = 1,
 
-        [Display(Name = "For Comments")]
-        ForComments = 2,
+        [Display(Name = "Comment Period")]
+        CommentPeriod = 2,
     }
 }

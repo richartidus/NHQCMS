@@ -295,12 +295,14 @@
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
     <Compile Include="Filters\Authorization\Collaboration\RequireCollaborationOriginatorAttribute.cs" />
     <Compile Include="Filters\Authorization\Collaboration\RequireCollaborationWithStatusAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireActionOfficerAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingInStateAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireNatoUserAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireSuperUserHangfireFilter.cs" />
     <Compile Include="Filters\Authorization\RequireUserCanRetractWorkflowAttribute.cs" />
+    <Compile Include="Filters\DocumentResolver\ImsDocumentResolver.cs" />
     <Compile Include="Filters\GroupResolver\ActionItemResponseResolver.cs" />
     <Compile Include="Filters\GroupResolver\BaseReferenceResolver.cs" />
     <Compile Include="Filters\GroupResolver\RevisionVotingPeriodLinkResolver.cs" />
@@ -370,6 +372,7 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322ReferenceDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\CloseCommentPeriodOrSilenceProcedureConfirmationViewModel.cs" />
     <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
@@ -680,6 +683,7 @@
     <Content Include="Views\Collaboration\Messages\_NoCollaborationMessagesPanelPartial.cshtml" />
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\MeetingAttendance\_FirstOrLastMeetingModal.cshtml" />
+    <Content Include="Views\Documents\_CloseCommentPeriodOrSilenceProcedureConfirmationModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

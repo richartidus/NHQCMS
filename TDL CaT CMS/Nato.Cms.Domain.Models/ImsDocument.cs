@@ -160,7 +160,7 @@ namespace Nato.Cms.Domain.Models
             var actionType = string.Empty;
             switch (ActionType)
             {
-                case ImsDocumentActionType.ForComments:
+                case ImsDocumentActionType.CommentPeriod:
                     actionType = "Comments period";
                     break;
                 case ImsDocumentActionType.UnderSilence:

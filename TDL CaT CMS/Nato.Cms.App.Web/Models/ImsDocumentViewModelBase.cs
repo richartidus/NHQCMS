@@ -57,5 +57,10 @@ namespace Nato.Cms.App.Web.Models
         /// The extension documents of the current Ac322 Document
         /// </summary>
         public bool IsCheckedOutToUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can end the Comment Period / Silence Procedure.
+        /// </summary>
+        public bool CanCloseCommentPeriodOrSilenceProcedure { get; set; }
     }
 }
