@@ -62,7 +62,6 @@ namespace Nato.Cms.App.Web.Tests.Models
 
             _user = UserModels.GetValidUser();
             _classificationService = new Mock<IClassificationService>();
-            _classificationService.Setup(x => x.GetPublicClassification()).Returns(ClassificationModels.GetPublicClassification());
             _releasabilityEditorModelBuilder = ReleasabilityEditorModelBuilderMocker.GetMockedBuilder();
             _classificationEditorModelBuilder = ClassificationEditorModelBuilderMocker.GetMockedBuilder();
         }

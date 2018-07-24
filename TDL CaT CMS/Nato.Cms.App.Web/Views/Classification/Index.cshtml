@@ -1,4 +1,5 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.ClassificationViewModel>
+﻿@using Nato.Cms.Domain.Models;
+@model IEnumerable<Nato.Cms.App.Web.Models.ClassificationViewModel>
 
 @{
     ViewBag.Title = "Classification Management";
@@ -25,7 +26,6 @@
         The highest Classification is the most restrictive, while the lowest is the least restrictive.
         Members of a Classification can access their Classification and all Classifications below their Classification.
     </div>
-
     <table class="table table-hover table-middle">
         <thead>
             <tr>
@@ -38,7 +38,14 @@
             @foreach (var item in Model)
             {
                 <tr data-classification-id="@item.Id">
-                    <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                    @if (item.CanUpdate)
+                    {
+                        <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                    }
+                    else
+                    {
+                        <td>@item.Name</td>
+                    }
                     <td class="text-right">
                         <div class="btn-group reorder-group">
                             @if (item.Id == Model.First().Id)
@@ -67,8 +74,15 @@
                                 </button>
                             }
                         </div>
+                        @if (item.CanArchive)
+                        {
+                            @Html.ActionLink("Archive", "Archive", new { id = item.Id }, new { @class = "btn btn-sm btn-default" })
+                        }
+                        else
+                        {
+                            <button class="btn btn-sm btn-default" disabled>Archive</button>
+                        }
 
-                        @Html.ActionLink("Archive", "Archive", new { id = item.Id }, new { @class = "btn btn-sm btn-default" })
                     </td>
                 </tr>
             }
