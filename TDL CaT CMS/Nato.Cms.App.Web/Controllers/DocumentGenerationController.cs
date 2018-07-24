@@ -1379,31 +1379,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return details;
         }
-
-        /// <summary>
-        /// Method for getting the <see cref="Classification"/> editor model.
-        /// </summary>
-        /// <returns>A <see cref="ClassificationEditorModel"/>.</returns>
-        private ClassificationEditorModel GetClassificationEditorModel()
-        {
-            var returnModel = ClassificationEditorModelBuilder
-                .Build();
-
-            return returnModel;
-        }
-
-        /// <summary>
-        /// Method for getting the <see cref="Classification"/> editor model.
-        /// </summary>
-        /// <param name="selectedId">The Id of the selected value.</param>
-        /// <returns>A <see cref="ClassificationEditorModel"/>.</returns>
-        private ClassificationEditorModel GetClassificationEditorModel(int selectedId)
-        {
-            var returnModel = ClassificationEditorModelBuilder
-                .SetSelectedClassification(selectedId)
-                .Build();
-
-            return returnModel;
-        }
     }
 }
