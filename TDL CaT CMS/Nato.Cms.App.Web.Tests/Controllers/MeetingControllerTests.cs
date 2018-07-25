@@ -159,6 +159,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
                 MockObject.Get<IMeetingService>(),
                 MockObject.Get<IClassificationService>(),
+                MockObject.Get<IReleasabilityService>(),
                 _classificationEditorModelBuilder);
             var view = controller.Index(1) as ViewResult;
 
@@ -184,6 +185,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
                 MockObject.Get<IMeetingService>(),
                 MockObject.Get<IClassificationService>(),
+                MockObject.Get<IReleasabilityService>(),
                 _classificationEditorModelBuilder);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
@@ -342,6 +344,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
                 MockObject.Get<IMeetingService>(),
                 MockObject.Get<IClassificationService>(),
+                MockObject.Get<IReleasabilityService>(),
                 _classificationEditorModelBuilder);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref meetingController);

@@ -175,10 +175,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (model.Releasability.ReleasabilityId == null)
                 {
-                    releasability = UnitOfWork.GetRepository<Releasability>()
-                        .UnderlyingDbSet()
-                        .Where(x => x.Name == Releasability.NoneName)
-                        .SingleOrDefault();
+                    releasability = _releasabilityService.GetNoneReleasability();
                 }
                 else
                 {
@@ -989,10 +986,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (model.Releasability.ReleasabilityId == null)
                 {
-                    releasability = UnitOfWork.GetRepository<Releasability>()
-                        .UnderlyingDbSet()
-                        .Where(x => x.Name == Releasability.NoneName)
-                        .SingleOrDefault();
+                    releasability = _releasabilityService.GetNoneReleasability();
                 }
                 else
                 {
