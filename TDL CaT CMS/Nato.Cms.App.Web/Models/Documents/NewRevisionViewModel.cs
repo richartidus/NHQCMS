@@ -26,7 +26,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Classification of the new revision.
         /// </summary>
-        [DisplayName("Classification")]
         [Required]
         public ClassificationEditorModel Classification { get; set; }
 

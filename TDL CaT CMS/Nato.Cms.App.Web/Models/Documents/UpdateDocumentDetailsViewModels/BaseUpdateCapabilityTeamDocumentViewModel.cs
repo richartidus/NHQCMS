@@ -41,7 +41,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// Gets or sets the <see cref="Classification"/> entities available for selection.
         /// </summary>
         [Required]
-        [DisplayName("Classification")]
         public ClassificationEditorModel Classification { get; set; }
     }
 }
