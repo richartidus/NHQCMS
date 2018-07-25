@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 namespace Nato.Cms.App.Web.Models.Editors.ClassificationEditor
 {
     /// <summary>
-    /// Builder for building a <see cref="ClassificationEditorModel"/>
+    /// Builder for building a <see cref="ClassificationEditorModel"/>.
     /// </summary>
     public class ClassificationEditorModelBuilder
     {

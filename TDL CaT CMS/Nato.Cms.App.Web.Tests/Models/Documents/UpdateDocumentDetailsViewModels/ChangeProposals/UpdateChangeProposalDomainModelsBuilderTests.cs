@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModel
         private UpdateChangeProposalDetailsViewModel _viewModel;
 
         /// <summary>
-        /// Mock service for use in tests.
+        /// Mock releasability service for use in tests.
         /// </summary>
         private Mock<IReleasabilityService> _releasabilityService;
 

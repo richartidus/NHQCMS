@@ -2,7 +2,7 @@
 function ReleasabilityEditor(editor, modalEditor) {
     /// <summary>Functions needed for the Releasability editors.</summary>
 
-    /// <field name="_self" type="Object">jQuery object of the current instance.</field>
+    /// <field name="_self" type="Object">Object of the current instance.</field>
     var _self = this;
 
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
@@ -26,10 +26,12 @@ function ReleasabilityEditor(editor, modalEditor) {
 
     this.addEventHandlers = function () {
         /// <summary>Attaches event handlers to the editor.</summary>
+
         $(_editor).find('.releasability-dropdown').change(this.updateOriginatorsChoiceVisibility);
 
         $(document).on('publicClassificationSelected', $(document), function () {
-            /// <summary>Sets the selected value to 'None' and disables the dropdown</summary>
+            /// <summary>Sets the selected value to 'None' and disables the dropdown.</summary>
+
             $('.releasability-dropdown option:contains(None)').prop('selected', true);
             $('.releasability-dropdown').attr('disabled', 'disabled');
             _self.updateOriginatorsChoiceVisibility();
@@ -37,6 +39,7 @@ function ReleasabilityEditor(editor, modalEditor) {
 
         $(document).on('publicClassificationNotSelected', $(document), function () {
             /// <summary>Removed the selected property and enables the drop down again.</summary>
+
             $('.releasability-dropdown').removeAttr('disabled', 'disabled');
             $('.releasability-dropdown option:contains(None)').removeAttr('selected', 'selected');
         });

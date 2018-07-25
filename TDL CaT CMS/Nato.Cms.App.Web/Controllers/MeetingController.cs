@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IClassificationService _classificationService;
 
         /// <summary>
-        /// Builder for building a <see cref="ClassificationEditorModel"/>
+        /// Builder for building a <see cref="ClassificationEditorModel"/>.
         /// </summary>
         private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
 

@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
-        /// <param name="classificationEditorModelBuilder">Builder to create a <see cref="ClassificationEditorModel"/></param>
+        /// <param name="classificationEditorModelBuilder">Builder to create a <see cref="ClassificationEditorModel"/>.</param>
         public DocumentUpdateController(
             ILogger logger,
             UnitOfWork unitOfWork,
