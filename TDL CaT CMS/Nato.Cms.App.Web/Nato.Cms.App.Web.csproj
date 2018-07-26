@@ -259,6 +259,8 @@
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
     <Compile Include="Builders\Calendar\ViewMeetingCalendarEventViewModelBuilder.cs" />
     <Compile Include="Builders\Collaborations\CollaborationHistoryItemViewModelBuilder.cs" />
+    <Compile Include="Builders\Comment\DocumentActionCommentDomainModelBuilder.cs" />
+    <Compile Include="Builders\Comment\DocumentActionCommentViewModelBuilder.cs" />
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
     <Compile Include="Builders\Meeting\MeetingAttendeeDomainModelBuilder.cs" />
@@ -273,6 +275,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\CommentController.cs" />
     <Compile Include="Controllers\MultinationalOrganisationController.cs" />
     <Compile Include="Controllers\RecordActionCommentController.cs" />
     <Compile Include="Controllers\DistributionListController.cs" />
@@ -348,6 +351,7 @@
     <Compile Include="Models\Collaborations\AddCollaboratorsViewModel.cs" />
     <Compile Include="Models\Collaborations\CollaborationHistoryItemViewModel.cs" />
     <Compile Include="Models\Collaborations\ExtendCollaborationViewModel.cs" />
+    <Compile Include="Models\Comment\CommentViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemArchiveViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\UpdateConfigurationItemDomainModelBuilder.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemDomainModelBuilder.cs" />
@@ -374,6 +378,7 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\CloseCommentPeriodOrSilenceProcedureConfirmationViewModel.cs" />
+    <Compile Include="Models\Comment\DocumentActionCommentViewModel.cs" />
     <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
@@ -685,6 +690,9 @@
     <Content Include="Views\Collaboration\_NoActiveCollaborationHistoryPanelPartial.cshtml" />
     <Content Include="Views\MeetingAttendance\_FirstOrLastMeetingModal.cshtml" />
     <Content Include="Views\Documents\_CloseCommentPeriodOrSilenceProcedureConfirmationModal.cshtml" />
+    <Content Include="Views\Comment\_Comment.cshtml" />
+    <Content Include="Views\Comment\_CommentModal.cshtml" />
+    <Content Include="Views\Comment\_CommentContainer.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
