@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
@@ -40,6 +41,12 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                     .UnderlyingDbSet()
                     .Where(x => x.Name == Releasability.NoneName)
                     .SingleOrDefault();
+            }
+
+            if (entityToSave.Classification.Name != Classification.PublicName
+                && entityToSave.Releasability == null)
+            {
+                throw new ModelInvalidException("Releasability", "Cannot be null.");
             }
 
             base.Save(entityToSave);
