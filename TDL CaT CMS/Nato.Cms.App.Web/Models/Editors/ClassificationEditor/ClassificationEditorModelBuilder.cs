@@ -67,7 +67,6 @@ namespace Nato.Cms.App.Web.Models.Editors.ClassificationEditor
         private void GetClassifications()
         {
             var classifications = _classificationService.GetAll()
-                .ToList()
                 .OrderBy(x => x.Position);
             if (_selectedClassification == null)
             {
