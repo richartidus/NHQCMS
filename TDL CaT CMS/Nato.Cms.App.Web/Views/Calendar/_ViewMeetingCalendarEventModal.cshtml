@@ -5,7 +5,14 @@
             @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
                 <p class="form-control-static">
-                    @Html.ActionLink(Model.Title, "Index", "MeetingAttendance", new { id = Model.MeetingId}, null)
+                    @if (Model.CanViewMeeting)
+                    {
+                        @Html.ActionLink(Model.Title, "Index", "MeetingAttendance", new { id = Model.MeetingId }, null)
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(model => model.Title)
+                    }
                 </p>
             </div>
         </div>

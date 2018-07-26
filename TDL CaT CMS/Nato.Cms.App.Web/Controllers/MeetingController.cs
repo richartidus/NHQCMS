@@ -52,7 +52,12 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IClassificationService _classificationService;
 
         /// <summary>
-        /// Builder for building a <see cref="ClassificationEditorModel"/>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
+        /// Builder for building a <see cref="ClassificationEditorModel"/>.
         /// </summary>
         private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
 
@@ -64,6 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasabilityEditorModelBuilder">Builder for building a <see cref="Releasability"/> editor.</param>
         /// <param name="meetingService">Service for interacting with <see cref="Meeting"/> entities.</param>
         /// <param name="classificationService">Service for interacting with <see cref="Classification"/> entities.</param>
+        /// <param name="releasabilityService">Service for interacting with <see cref="Releasability"/> entities.</param>
         /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
         public MeetingController(
             ILogger logger,
@@ -71,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             IMeetingService meetingService,
             IClassificationService classificationService,
+            IReleasabilityService releasabilityService,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
         {
@@ -80,6 +87,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(meetingService));
             _classificationService = classificationService
                 ?? throw new ArgumentNullException(nameof(classificationService));
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService));
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
             _classificationEditorModelBuilder = classificationEditorModelBuilder
@@ -325,7 +334,7 @@ namespace Nato.Cms.App.Web.Controllers
                     meetingToUpdate.Number = model.Number;
                     if (model.Releasability.ReleasabilityId == null)
                     {
-                        meetingToUpdate.Releasability = GetNoneReleasability();
+                        meetingToUpdate.Releasability = _releasabilityService.GetNoneReleasability();
                     }
                     else
                     {
@@ -681,18 +690,6 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList BuildAvailableHostsSelectList()
         {
             return new SelectList(GetRepository<DocumentOwner>().Get(), "Id", "Name");
-        }
-
-        /// <summary>
-        /// Method for getting and returning the None <see cref="Releasability"/>.
-        /// </summary>
-        /// <returns>The None <see cref="Releasability"/>.</returns>
-        private Releasability GetNoneReleasability()
-        {
-            return GetRepository<Releasability>()
-                .UnderlyingDbSet()
-                .Where(x => x.Name == Releasability.NoneName)
-                .SingleOrDefault();
         }
     }
 }

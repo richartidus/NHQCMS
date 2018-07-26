@@ -39,7 +39,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// The classification of the new working paper.
         /// </summary>
         [Required]
-        [DisplayName("Classification")]
         public ClassificationEditorModel Classification { get; set; }
 
         /// <summary>

@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Build view model for the generate AC/322 view
         /// </summary>
-        /// <returns>The model being built</returns>
+        /// <returns>The model being built.</returns>
         public override NewNhqc3sDocumentViewModel Build()
         {
             SetupViewModel();

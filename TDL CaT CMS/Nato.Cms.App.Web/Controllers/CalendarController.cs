@@ -1,12 +1,16 @@
 ﻿using System;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Builders.Calendar;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Calendar;
+using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
@@ -29,24 +33,40 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ICalendarService _calendarService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Meeting"/> entities.
+        /// </summary>
+        private readonly IMeetingService _meetingService;
+
+        /// <summary>
         /// Factory for the construction of partial views for a <see cref="ICalendarEvent"/>.
         /// </summary>
         private readonly CalendarEventPartialViewFactory _viewFactory;
 
         /// <summary>
+        /// Builder for building a <see cref="ViewMeetingCalendarEventViewModel"/>.
+        /// </summary>
+        private ViewMeetingCalendarEventViewModelBuilder _viewMeetingCalendarEventViewModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CalendarController"/> class.
         /// </summary>
         /// <param name="calendarService">Calendar service for interaction with SharePoint calendars.</param>
+        /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public CalendarController(
             ICalendarService calendarService,
+            IMeetingService meetingService,
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-            _calendarService = calendarService;
+            _calendarService = calendarService
+                ?? throw new ArgumentNullException(nameof(calendarService), "Cannot be null.");
+            _meetingService = meetingService
+                ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null.");
             _viewFactory = new CalendarEventPartialViewFactory(unitOfWork, new MeetingAttendeeService(unitOfWork));
+            _viewMeetingCalendarEventViewModelBuilder = new ViewMeetingCalendarEventViewModelBuilder();
         }
 
         /// <summary>
@@ -102,10 +122,28 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult CalendarEventDetailsModal(int eventId, CalendarEventScope eventScope)
         {
-            var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
-            var viewModel = _viewFactory.GetViewEventView(calendarEvent, GetCurrentUser());
+            var meetingViewModel = default(ViewMeetingCalendarEventViewModel);
+            var calendarViewModel = default(ViewDto);
+            var currentUser = GetCurrentUser();
+            var returnResult = default(PartialViewResult);
 
-            return PartialView(viewModel.ViewName, viewModel.Model);
+            if (eventScope == CalendarEventScope.Meeting)
+            {
+                var meeting = _meetingService.Get(eventId);
+                meetingViewModel = _viewMeetingCalendarEventViewModelBuilder
+                    .SetCurrentUser(currentUser)
+                    .SetMeeting(meeting)
+                    .Build();
+                returnResult = PartialView("_ViewMeetingCalendarEventModal", meetingViewModel);
+            }
+            else
+            {
+                var calendarEvent = _calendarService.GetCalendarEvent(eventId, eventScope, GetCurrentUser());
+                calendarViewModel = _viewFactory.GetViewEventView(calendarEvent, GetCurrentUser());
+                returnResult = PartialView(calendarViewModel.ViewName, calendarViewModel.Model);
+            }
+
+            return returnResult;
         }
 
         /// <summary>

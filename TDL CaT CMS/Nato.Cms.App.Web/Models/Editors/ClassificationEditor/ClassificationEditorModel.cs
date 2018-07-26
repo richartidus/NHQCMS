@@ -6,7 +6,7 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.App.Web.Models.Editors.ClassificationEditor
 {
     /// <summary>
-    /// Model for the <see cref="Classification"/> editor tmeplate.
+    /// Model for the <see cref="Classification"/> editor template.
     /// </summary>
     public class ClassificationEditorModel
     {
@@ -27,14 +27,14 @@ namespace Nato.Cms.App.Web.Models.Editors.ClassificationEditor
         }
 
         /// <summary>
-        /// Gets or sets the Id fo the <see cref="Classification"/>.
+        /// Gets or sets the Id for the <see cref="Classification"/>.
         /// </summary>
         [Required]
         [DisplayName("Classification")]
         public int? ClassificationId { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="Classification"/>s to populate the <see cref="SelectList"/>
+        /// Gets or sets the <see cref="Classification"/>s to populate the <see cref="SelectList"/>.
         /// </summary>
         public SelectList Classifications { get; set; }
     }

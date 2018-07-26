@@ -13,7 +13,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Classification of the new comment sheet.
         /// </summary>
-        [DisplayName("Classification")]
         [Required]
         public ClassificationEditorModel Classification { get; set; }
 

@@ -12,7 +12,7 @@
     @Html.ValidationMessageFor(model => model.ClassificationId)
 </div>
 
-@{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml", new PublicClassificationConfirmationModalViewModel(ClassificationSubject.Document)); }
+@{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml"); }
 
 <script type="text/javascript">
     function onClassificationChange() {

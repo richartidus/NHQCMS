@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Editors
         public void Build_SetSelectedClassification_SetsSelectedClassification()
         {
             var builder = new ClassificationEditorModelBuilder(_classificationService);
-            var expectedOutcome = 7;
+            const int expectedOutcome = 7;
 
             var output = builder
                 .SetSelectedClassification(expectedOutcome)

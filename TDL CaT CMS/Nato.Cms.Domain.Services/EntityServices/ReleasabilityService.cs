@@ -70,6 +70,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 modelErrors.Add(string.Empty, "A Community or Nation must be selected.");
             }
+
+            if (IsNoneReleasability(releasability))
+            {
+                modelErrors.Add(nameof(releasability.Name), $"The Releasability '{Releasability.NoneReleasabilityName}' cannot be modified.");
+            }
         }
 
         /// <summary>
@@ -82,6 +87,20 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return Repository
                 .Get(repoReleasability => repoReleasability.Id != releasability.Id, true)
                 .Any(repoReleasability => string.Equals(repoReleasability.Name, releasability.Name, System.StringComparison.CurrentCultureIgnoreCase));
+        }
+
+        /// <summary>
+        /// Method for determining if the <see cref="Releasability"/> given is the None <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="releasabilityToCheck">The <see cref="Releasability"/> to check.</param>
+        /// <returns>True or false.</returns>
+        private bool IsNoneReleasability(Releasability releasabilityToCheck)
+        {
+            var noneReleasability = GetAll()
+                .Where(releasability => releasability.Name == Releasability.NoneReleasabilityName)
+                .Single();
+
+            return releasabilityToCheck == noneReleasability;
         }
 
         /// <summary>

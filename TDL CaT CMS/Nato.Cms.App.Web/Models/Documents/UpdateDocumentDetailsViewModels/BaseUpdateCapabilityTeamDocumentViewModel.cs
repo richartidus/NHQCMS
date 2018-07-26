@@ -1,5 +1,4 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
@@ -41,7 +40,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// Gets or sets the <see cref="Classification"/> entities available for selection.
         /// </summary>
         [Required]
-        [DisplayName("Classification")]
         public ClassificationEditorModel Classification { get; set; }
     }
 }

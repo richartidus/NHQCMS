@@ -97,16 +97,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
-        /// Service to use to handle <see cref="Classification"/> entities.
-        /// </summary>
-        private readonly IClassificationService _classificationService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="Releasability"/> entities.
-        /// </summary>
-        private readonly IReleasabilityService _releasabilityService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -119,7 +109,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="collaborationMailSender">Service to use to send collaboration mails.</param>
         /// <param name="collaborationService">Service to use to handle <see cref="DocumentCollaboration"/> entities.</param>
-        /// <param name="classificationService">Service to use to handle <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/></param>
         /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
@@ -134,7 +123,6 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             ICollaborationMailSender collaborationMailSender,
             IDocumentCollaborationService collaborationService,
-            IClassificationService classificationService,
             IReleasabilityService releasabilityService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
@@ -158,10 +146,6 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
-            _classificationService = classificationService
-                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
-            _releasabilityService = releasabilityService
-                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");

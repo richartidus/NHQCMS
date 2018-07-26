@@ -88,7 +88,6 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// Gets or sets the Id of the <see cref="Classification"/> of the <see cref="Meeting"/>
         /// </summary>
         [Required]
-        [Display(Name = "Classification")]
         public ClassificationEditorModel Classification { get; set; }
 
         /// <summary>
