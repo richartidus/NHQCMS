@@ -37,6 +37,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// Initializes a new instance of the <see cref="NewMcmDocumentViewModelToDetailsModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         public NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork unitOfWork, IReleasabilityService releasabilityService)
         {
             _unitOfWork = unitOfWork
