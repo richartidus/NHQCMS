@@ -49,27 +49,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
 
             var paper = UnitOfWork.GetRepository<Paper>().Get(_paperViewModel.DocumentId);
             var revision = paper.Revisions.FirstOrDefault(paperRevision => paperRevision.Id == _paperViewModel.RevisionId);
-            var releasability = default(Releasability);
-
-            if (_paperViewModel.Releasability.ReleasabilityId == null)
-            {
-                releasability = UnitOfWork.GetRepository<Releasability>()
-                    .UnderlyingDbSet()
-                    .Where(x => x.Name == Releasability.NoneName)
-                    .SingleOrDefault();
-            }
-            else
-            {
-                releasability = ReleasabilityMembersHelper
-                .DetermineReleasabilityFromViewModel(_paperViewModel.Releasability.ReleasabilityId.Value, _paperViewModel.Releasability.OriginatorsChoiceMembers);
-            }
 
             if (paper.OnlyContainsDrafts)
             {
                 paper.Title = _paperViewModel.Title;
             }
 
-            revision.Releasability = releasability;
+            revision.Releasability = ReleasabilityMembersHelper
+                .DetermineReleasabilityFromViewModel(_paperViewModel.Releasability.ReleasabilityId.Value, _paperViewModel.Releasability.OriginatorsChoiceMembers);
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_paperViewModel.Classification.ClassificationId.Value);
 
             return paper;
