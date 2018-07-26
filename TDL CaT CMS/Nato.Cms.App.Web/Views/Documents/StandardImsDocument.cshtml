@@ -88,9 +88,9 @@
             </div>
         </div>
     </div>
-    @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
-    {
-        <div class="panel-footer">
+    <div class="panel-footer">
+        @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
+        {
             @Ajax.ModalLink(
                 "Close Comment Period / Silence Procedure",
                 $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
@@ -98,8 +98,17 @@
                 "Documents",
                 new { id = Model.Id },
                 new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
-        </div>
-    }
+        }
+
+        @Ajax.ModalLink(
+            "Comments",
+            "Comments",
+            "CommentModal",
+            "Comment",
+            new { documentId = Model.Id },
+            new { @class = "btn btn-default"})
+
+    </div>
 </div>
 @Scripts.Render("~/bundles/jqueryval")
 
