@@ -64,8 +64,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ClassificationEditor
         /// <summary>
         /// Method for getting all of the <see cref="Classification"/>s.
         /// </summary>
-        /// <returns>This builder.</returns>
-        private ClassificationEditorModelBuilder GetClassifications()
+        private void GetClassifications()
         {
             var classifications = _classificationService.GetAll()
                 .ToList()
@@ -78,8 +77,6 @@ namespace Nato.Cms.App.Web.Models.Editors.ClassificationEditor
             {
                 _classifications = new SelectList(classifications, nameof(Classification.Id), nameof(Classification.Name), _selectedClassification);
             }
-
-            return this;
         }
     }
 }
