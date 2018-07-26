@@ -289,7 +289,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", ResolverIdSource.MeetingId)]
         public override ActionResult Update(MeetingViewModel model)
         {
-            ActionResult view;
+            ActionResult view = default(ActionResult);
 
             if (ModelState.IsValid)
             {
@@ -346,6 +346,11 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         view = ChangeVotingDates(model);
                     }
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
                 }
                 catch (Exception ex)
                 {
