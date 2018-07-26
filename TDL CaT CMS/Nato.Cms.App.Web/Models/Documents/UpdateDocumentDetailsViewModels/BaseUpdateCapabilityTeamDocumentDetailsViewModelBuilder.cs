@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
                     .SetModelBuilding(viewModel.Releasability)
                     .Build();
             }
-            else if (BaseDocument.Releasability.Name != Releasability.NoneName)
+            else
             {
                 viewModel.Releasability = _releasabilityEditorModelBuilder
                     .SetEditorUser(_currentUser)
