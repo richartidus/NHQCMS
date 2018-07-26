@@ -99,6 +99,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>ID of the generated document.</returns>
         public int GenerateNewInformationPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -123,6 +125,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the generated document.</returns>
         public int GenerateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -141,6 +145,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <remarks>No SharePoint document is created</remarks>
         public int CreateNewWorkingPaper(DocumentModel newDocumentDetails)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -187,6 +193,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the new Paper</returns>
         public int GenerateNewWorkingPaper(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -211,6 +219,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <remarks>No document is produce in SharePoint</remarks>
         public int CreateNewInformationPaper(DocumentModel newDocumentDetails)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -232,6 +242,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Id of the new document.</returns>
         public int CreateNewGeneralDocument(NewGeneralDocumentModel newDocumentDetails)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -299,6 +311,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>General Document, created from the <see cref="NewGeneralDocumentModel"/></returns>
         private GeneralDocument BuildGeneralDocumentModel(NewGeneralDocumentModel newDocumentDetails)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -389,6 +403,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Configured generator.</returns>
         private PaperNumberGenerator CreatePaperNumberGenerator(Meeting meeting, DocumentOwner originator, PaperDocumentType paperType)
         {
+            Validate(meeting.Classification, meeting.Releasability);
+
             if (meeting.Classification.Name == Classification.PublicName)
             {
                 meeting.Releasability = GetNoneReleasability();
@@ -410,6 +426,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Document number.</returns>
         private string CreateGeneralDocumentNumber(NewGeneralDocumentModel documentDetails)
         {
+            Validate(documentDetails.Classification, documentDetails.Releasability);
+
             if (documentDetails.Classification.Name == Classification.PublicName)
             {
                 documentDetails.Releasability = GetNoneReleasability();
@@ -446,6 +464,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             string contentTypeId)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -497,6 +517,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             string contentTypeId)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             _documentModel = newDocumentDetails;
 
             if (_documentModel.Classification.Name == Classification.PublicName)
@@ -571,6 +593,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ChangeProposalModel changeProposalDetails,
             ClientContext sharePointContext)
         {
+            Validate(changeProposalDetails.Classification, changeProposalDetails.Releasability);
+
             if (changeProposalDetails.Classification.Name == Classification.PublicName)
             {
                 changeProposalDetails.Releasability = GetNoneReleasability();
@@ -609,6 +633,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated change proposal.</returns>
         public ChangeProposal GenerateChangeProposal(ChangeProposalModel changeProposalDetails)
         {
+            Validate(changeProposalDetails.Classification, changeProposalDetails.Releasability);
+
             if (changeProposalDetails.Classification.Name == Classification.PublicName)
             {
                 changeProposalDetails.Releasability = GetNoneReleasability();
@@ -696,6 +722,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             bool createTemplate)
         {
+            Validate(classification, releasability);
+
             if (classification.Name == Classification.PublicName)
             {
                 releasability = GetNoneReleasability();
@@ -736,6 +764,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             string contentTypeId,
             bool createTemplate)
         {
+            Validate(classification, releasability);
+
             if (classification.Name == Classification.PublicName)
             {
                 releasability = GetNoneReleasability();
@@ -792,6 +822,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             bool createTemplate)
         {
+            Validate(classification, releasability);
+
             if (classification.Name == Classification.PublicName)
             {
                 releasability = GetNoneReleasability();
@@ -833,6 +865,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             string contentTypeId,
             bool createTemplate)
         {
+            Validate(classification, releasability);
+
             if (classification.Name == Classification.PublicName)
             {
                 releasability = GetNoneReleasability();
@@ -878,6 +912,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated document.</returns>
         public Ac322Document GenerateNewAc322Document(NewAc322Details details, ClientContext sharePointContext)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -932,6 +968,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New AC322 document</returns>
         public Ac322Document GenerateNewAc322Document(NewAc322Details details)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -989,6 +1027,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New IMSTAM document.</returns>
         public ImstamDocument GenerateNewImstamDocument(NewImsDetails details)
         {
+            Validate(details.Classification, details.Releasability);
+
             var documentNumberGenerator = new ImstamDocumentNumberGenerator(_unitOfWork)
             {
                 Year = details.Year
@@ -1050,6 +1090,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated document.</returns>
         public ImstamDocument GenerateNewImstamDocument(NewImsDetails details, ClientContext sharePointContext)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1094,6 +1136,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             User currentUser)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1117,6 +1161,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             User currentUser)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1176,6 +1222,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             NewAc322ExtensionDetails details,
             ClientContext sharePointContext)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1270,6 +1318,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New AC322 Extension revision</returns>
         public Ac322Document GenerateNewAc322Extension(NewAc322ExtensionDetails details)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1292,6 +1342,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated IMS document.</returns>
         public ImsDocument GenerateNewExternalImsDocument(NewExternalImsDocumentDetails details)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1322,6 +1374,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Newly created MCM document.</returns>
         public McmDocument GenerateNewMcmDocument(NewMcmDocumentDetails details)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1356,6 +1410,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Newly created MCM document.</returns>
         public McmDocument GenerateNewMcmDocument(NewMcmDocumentDetails details, ClientContext sharePointContext)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1392,6 +1448,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New IMS document</returns>
         private ImsDocument CreateExternalDocumentFromDetails(NewExternalImsDocumentDetails details)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1435,6 +1493,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             NewExternalImsDocumentDetails details,
             ClientContext sharePointContext)
         {
+            Validate(details.Classification, details.Releasability);
+
             var imsDocument = GenerateNewExternalImsDocument(details);
 
             var revision = imsDocument.GetUnpublishedRevision();
@@ -1500,6 +1560,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>New NHQC3S document</returns>
         public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1552,6 +1614,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Newly generated document</returns>
         public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details, ClientContext sharePointContext)
         {
+            Validate(details.Classification, details.Releasability);
+
             var nhqc3sDocument = GenerateNewNhqc3sDocument(details);
 
             var revision = nhqc3sDocument.GetUnpublishedRevision();
@@ -1602,6 +1666,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Created AC/322 document.</returns>
         public Ac322Document ConstructAc322Extension(NewAc322ExtensionDetails details, Ac322Document baseDocument)
         {
+            Validate(details.Classification, details.Releasability);
+
             if (details.Classification.Name == Classification.PublicName)
             {
                 details.Releasability = GetNoneReleasability();
@@ -1662,6 +1728,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Database ID of the generated presentation.</returns>
         public int GenerateNewPresentation(DocumentModel newDocumentDetails, ClientContext sharePointContext)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             if (newDocumentDetails.Classification.Name == Classification.PublicName)
             {
                 newDocumentDetails.Releasability = GetNoneReleasability();
@@ -1685,6 +1753,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <remarks>No document is produced in SharePoint.</remarks>
         public int CreateNewPresentation(DocumentModel newDocumentDetails)
         {
+            Validate(newDocumentDetails.Classification, newDocumentDetails.Releasability);
+
             _documentModel = newDocumentDetails;
 
             if (_documentModel.Classification.Name == Classification.PublicName)
@@ -1706,6 +1776,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Releasability GetNoneReleasability()
         {
             return _releasabilityService.GetNoneReleasability();
+        }
+
+        /// <summary>
+        /// Method for validating the documents before they get saved to the database.
+        /// </summary>
+        /// <param name="classification">The classification to validate.</param>
+        /// <param name="releasability">The releasability to validate.</param>
+        private void Validate(Classification classification, Releasability releasability)
+        {
+            if (classification.Name != Classification.PublicName
+                && releasability == null)
+            {
+                throw new ModelInvalidException("Releasability", "Cannot be null.");
+            }
         }
     }
 }
