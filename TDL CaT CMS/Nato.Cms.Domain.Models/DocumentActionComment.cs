@@ -3,7 +3,7 @@
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Represents a DocumentActionComment in the system.
+    /// Represents a <see cref="DocumentActionComment"/> in the system.
     /// </summary>
     public class DocumentActionComment : DataStoreEntityBase
     {
@@ -20,22 +20,31 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="ImsDocument"/> that the comment is for.
+        /// Initializes a new instance of the <see cref="DocumentActionComment"/> class.
+        /// </summary>
+        /// <param name="id">The Id to set.</param>
+        public DocumentActionComment(int id)
+            : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/> is for.
         /// </summary>
         public virtual ImsDocument Document { get; set; }
 
         /// <summary>
-        /// Gets or sets the body of the comment.
+        /// Gets or sets the body of the <see cref="DocumentActionComment"/>.
         /// </summary>
         public string Comment { get; set; }
 
         /// <summary>
-        /// Gets or sets the Date and time that the comment was posted.
+        /// Gets or sets the Date and time that the <see cref="DocumentActionComment"/> was posted.
         /// </summary>
         public DateTime TimeSubmitted { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="User"/> that posted the comment.
+        /// Gets or sets the <see cref="User"/> that posted the <see cref="DocumentActionComment"/>.
         /// </summary>
         public virtual User Author { get; set; }
     }
