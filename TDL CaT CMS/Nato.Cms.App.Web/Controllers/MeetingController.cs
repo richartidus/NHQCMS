@@ -333,7 +333,7 @@ namespace Nato.Cms.App.Web.Controllers
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
                     meetingToUpdate.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                        model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
                     meetingToUpdate.Classification = classification;
 
@@ -467,7 +467,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Location = model.Location,
                 Status = model.MeetingState,
                 Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value,
+                    model.Releasability.ReleasabilityId,
                     model.Releasability.OriginatorsChoiceMembers),
                 Classification = classification
             };

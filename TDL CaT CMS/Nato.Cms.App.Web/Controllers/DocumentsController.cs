@@ -616,7 +616,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value);
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
                 var commentSheetId = _documentsService.RaiseCommentSheet(
                     changeProposal,
@@ -731,7 +731,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value);
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
                 var commentSheetId = _documentsService.RaiseMultiLinkCommentSheet(
                     changeProposalGroup,
@@ -850,7 +850,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value);
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
                 var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService);
                 documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser());

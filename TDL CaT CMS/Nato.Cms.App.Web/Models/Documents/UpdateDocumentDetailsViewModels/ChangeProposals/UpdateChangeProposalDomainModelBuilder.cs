@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
             constructedChangeProposal.NatoEffectiveDate = _changeProposalViewModel.Ned;
             revision.Releasability = ReleasabilityMembersHelper
-                .DetermineReleasabilityFromViewModel(_changeProposalViewModel.Releasability.ReleasabilityId.Value, _changeProposalViewModel.Releasability.OriginatorsChoiceMembers);
+                .DetermineReleasabilityFromViewModel(_changeProposalViewModel.Releasability.ReleasabilityId, _changeProposalViewModel.Releasability.OriginatorsChoiceMembers);
 
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_changeProposalViewModel.Classification.ClassificationId.Value);
 

@@ -245,7 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    viewModel.Releasability.ReleasabilityId.Value,
+                    viewModel.Releasability.ReleasabilityId,
                     viewModel.Releasability.OriginatorsChoiceMembers);
                 var documentOwner = _documentOwnerService.Get(viewModel.DocumentOwnerId);
 
@@ -307,7 +307,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    viewModel.Releasability.ReleasabilityId.Value,
+                    viewModel.Releasability.ReleasabilityId,
                     viewModel.Releasability.OriginatorsChoiceMembers);
                 var documentOwner = _documentOwnerService.Get(viewModel.DocumentOwnerId);
 

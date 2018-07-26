@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title,
@@ -274,7 +274,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
+                        model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title,
@@ -335,7 +335,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(viewModel.Classification.ClassificationId.Value),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        viewModel.Releasability.ReleasabilityId.Value, viewModel.Releasability.OriginatorsChoiceMembers),
+                        viewModel.Releasability.ReleasabilityId, viewModel.Releasability.OriginatorsChoiceMembers),
                     Author = GetCurrentUser(),
                     Title = viewModel.Title,
                     TemplateType = viewModel.TemplateType,
@@ -408,7 +408,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
+                        model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
                     Meeting = currentMeeting,
                     Author = currentUser,
                     Title = model.Title,
@@ -947,7 +947,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
+                        model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title
@@ -1105,7 +1105,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Year = model.Year,
                 Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
                 Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
+                        model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
                 Title = model.Title,
                 ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),
                 EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
@@ -1137,7 +1137,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Year = document.Year,
                 Classification = document.Classification,
                 Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
                 Title = model.Title,
                 TargetSubstructure = document.Group,
                 CapabilityTeam = document.CapabilityTeam,
