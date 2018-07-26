@@ -171,25 +171,12 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
-                var releasability = default(Releasability);
-
-                if (model.Releasability.ReleasabilityId == null)
-                {
-                    releasability = UnitOfWork.GetRepository<Releasability>()
-                        .UnderlyingDbSet()
-                        .Where(x => x.Name == Releasability.NoneName)
-                        .SingleOrDefault();
-                }
-                else
-                {
-                    releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
-                }
 
                 var workingPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
-                    Releasability = releasability,
+                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title,
@@ -282,21 +269,12 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
-                var releasability = default(Releasability);
-                if (model.Releasability.ReleasabilityId == null)
-                {
-                    releasability = _releasabilityService.GetNoneReleasability();
-                }
-                else
-                {
-                    releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
-                }
 
                 var informationPaperModel = new DocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
-                    Releasability = releasability,
+                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title,
@@ -349,26 +327,15 @@ namespace Nato.Cms.App.Web.Controllers
                     GroupId = viewModel.GroupId
                 });
             Response.StatusCode = 400;
-
             viewModel.AddModelStateErrors(ModelState);
-            var releasability = default(Releasability);
-            if (viewModel.Releasability.ReleasabilityId == null)
-            {
-                releasability = _releasabilityService.GetNoneReleasability();
-            }
-            else
-            {
-                releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        viewModel.Releasability.ReleasabilityId.Value, viewModel.Releasability.OriginatorsChoiceMembers);
-            }
-
 
             if (ModelState.IsValid)
             {
                 var generalDocumentModel = new NewGeneralDocumentModel
                 {
                     Classification = GetRepository<Classification>().Get(viewModel.Classification.ClassificationId.Value),
-                    Releasability = releasability,
+                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                        viewModel.Releasability.ReleasabilityId.Value, viewModel.Releasability.OriginatorsChoiceMembers),
                     Author = GetCurrentUser(),
                     Title = viewModel.Title,
                     TemplateType = viewModel.TemplateType,
@@ -430,17 +397,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
-                var releasability = default(Releasability);
-                if (model.Releasability.ReleasabilityId == null)
-                {
-                    releasability = _releasabilityService.GetNoneReleasability();
-                }
-                else
-                {
-                    releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
-                }
-
                 var currentMeeting = configurationItem.Group.CurrentMeeting;
                 var existingMultiLink = default(MultiDocumentGroup);
                 if (model.ExistingMultilinkId != null)
@@ -451,7 +407,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var changeProposalModel = new ChangeProposalModel
                 {
                     Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
-                    Releasability = releasability,
+                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                     Meeting = currentMeeting,
                     Author = currentUser,
                     Title = model.Title,
@@ -985,25 +942,12 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
                 var group = GetRepository<Group>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
-                var releasability = default(Releasability);
-
-                if (model.Releasability.ReleasabilityId == null)
-                {
-                    releasability = UnitOfWork.GetRepository<Releasability>()
-                        .UnderlyingDbSet()
-                        .Where(x => x.Name == Releasability.NoneName)
-                        .SingleOrDefault();
-                }
-                else
-                {
-                    releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
-                }
 
                 var presentationModel = new PresentationModel
                 {
                     Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
-                    Releasability = releasability,
+                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                     Author = currentUser,
                     Meeting = currentMeeting,
                     Title = model.Title
@@ -1156,23 +1100,12 @@ namespace Nato.Cms.App.Web.Controllers
         private T CreateNewImsDetailsFromModel<T>(NewImsDocumentViewModel model)
             where T : NewImsDetails, new()
         {
-            var releasabilityToSet = default(Releasability);
-
-            if (model.Releasability.ReleasabilityId == null)
-            {
-                releasabilityToSet = _releasabilityService.GetNoneReleasability();
-            }
-            else
-            {
-                releasabilityToSet = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
-            }
-
             var details = new T()
             {
                 Year = model.Year,
                 Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
-                Releasability = releasabilityToSet,
+                Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
                 Title = model.Title,
                 ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),
                 EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
@@ -1378,32 +1311,6 @@ namespace Nato.Cms.App.Web.Controllers
             details.DocumentNumber = model.DocumentNumber;
 
             return details;
-        }
-
-        /// <summary>
-        /// Method for getting the <see cref="Classification"/> editor model.
-        /// </summary>
-        /// <returns>A <see cref="ClassificationEditorModel"/>.</returns>
-        private ClassificationEditorModel GetClassificationEditorModel()
-        {
-            var returnModel = ClassificationEditorModelBuilder
-                .Build();
-
-            return returnModel;
-        }
-
-        /// <summary>
-        /// Method for getting the <see cref="Classification"/> editor model.
-        /// </summary>
-        /// <param name="selectedId">The Id of the selected value.</param>
-        /// <returns>A <see cref="ClassificationEditorModel"/>.</returns>
-        private ClassificationEditorModel GetClassificationEditorModel(int selectedId)
-        {
-            var returnModel = ClassificationEditorModelBuilder
-                .SetSelectedClassification(selectedId)
-                .Build();
-
-            return returnModel;
         }
     }
 }
