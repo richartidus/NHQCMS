@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.Helpers
             switch (releasabilityId)
             {
                 case null:
-                    releasability = GetNoneReleasability();
+                    releasability = null;
                     break;
 
                 case ReleasabilityService.OriginatorsChoiceId:
