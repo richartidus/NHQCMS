@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .Single();
 
             // Adding all Nations and Communities to 'None'.
-            releasabilityNone.OriginatorsChoice = true;
+            //releasabilityNone.OriginatorsChoice = true;
             releasabilityNone.Nations = new List<Nation>();
             releasabilityNone.Nations.AddRange(allNations);
             releasabilityNone.Communities = new List<Community>();
