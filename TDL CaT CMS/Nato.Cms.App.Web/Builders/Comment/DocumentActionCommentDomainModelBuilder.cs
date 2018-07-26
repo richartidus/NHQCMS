@@ -1,0 +1,109 @@
+﻿using System;
+using Nato.Cms.App.Web.Models.Comment;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+
+namespace Nato.Cms.App.Web.Builders.Comment
+{
+    /// <summary>
+    /// Builder for building a <see cref="DocumentActionComment"/>.
+    /// </summary>
+    public class DocumentActionCommentDomainModelBuilder
+    {
+        /// <summary>
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
+
+        /// <summary>
+        /// The <see cref="CommentViewModel"/> to build the <see cref="DocumentActionComment"/> with.
+        /// </summary>
+        private CommentViewModel _viewModel;
+
+        /// <summary>
+        /// The author of the <see cref="DocumentActionComment"/>.
+        /// </summary>
+        private User _author;
+
+        /// <summary>
+        /// The <see cref="DocumentActionComment"/> to build.
+        /// </summary>
+        private DocumentActionComment _domainModel;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentActionCommentDomainModelBuilder"/> class.
+        /// </summary>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
+        public DocumentActionCommentDomainModelBuilder(IImsDocumentService imsDocumentService)
+        {
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
+        }
+
+        /// <summary>
+        /// Builds the <see cref="DocumentActionComment"/>.
+        /// </summary>
+        /// <returns>The <see cref="DocumentActionComment"/>.</returns>
+        public DocumentActionComment Build()
+        {
+            Validate();
+
+            _domainModel = new DocumentActionComment()
+            {
+                Document = GetDocumentForComment(),
+                Comment = _viewModel.Comment,
+                TimeSubmitted = DateTime.UtcNow,
+                Author = _author
+            };
+
+            return _domainModel;
+        }
+
+        /// <summary>
+        /// Method for setting the <see cref="CommentViewModel"/> to build the <see cref="DocumentActionComment"/> with.
+        /// </summary>
+        /// <param name="viewModel">The <see cref="CommentViewModel"/> to build the <see cref="DocumentActionComment"/> with.</param>
+        /// <returns>This builder.</returns>
+        public DocumentActionCommentDomainModelBuilder SetViewModel(CommentViewModel viewModel)
+        {
+            _viewModel = viewModel;
+            return this;
+        }
+
+        /// <summary>
+        /// Method for setting the author of the <see cref="DocumentActionComment"/>.
+        /// </summary>
+        /// <param name="user">The author of the <see cref="DocumentActionComment"/>.</param>
+        /// <returns>This builder.</returns>
+        public DocumentActionCommentDomainModelBuilder SetAuthor(User user)
+        {
+            _author = user;
+            return this;
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/> is for.
+        /// </summary>
+        /// <returns>The <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/> is for.</returns>
+        private ImsDocument GetDocumentForComment()
+        {
+            return _imsDocumentService.Get(_viewModel.DocumentId.Value);
+        }
+
+        /// <summary>
+        /// Ensures that the builder is in a valid state before building the <see cref="DocumentActionComment"/>.
+        /// </summary>
+        private void Validate()
+        {
+            if (_viewModel == null)
+            {
+                throw new ArgumentNullException(nameof(_viewModel), "Cannot be null.");
+            }
+
+            if (_author == null)
+            {
+                throw new ArgumentNullException(nameof(_author), "Cannot be null.");
+            }
+        }
+    }
+}
