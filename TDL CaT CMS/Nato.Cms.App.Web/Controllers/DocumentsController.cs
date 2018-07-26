@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -643,6 +644,11 @@ namespace Nato.Cms.App.Web.Controllers
                 ModelState.AddModelError(string.Empty, exception.Message);
                 result = View("NewComment", model);
             }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
+            }
 
             return result;
         }
@@ -758,6 +764,11 @@ namespace Nato.Cms.App.Web.Controllers
                 ModelState.AddModelError(string.Empty, exception.Message);
                 result = View("NewMultiLinkComment", model);
             }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
+            }
 
             return result;
         }
@@ -870,6 +881,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 PopulateNewRevisionViewModelCommonFields(model, documentBeingRevised);
                 result = View("NewRevision", model);
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
             }
 
             return result;
