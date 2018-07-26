@@ -332,15 +332,8 @@ namespace Nato.Cms.App.Web.Controllers
                         : null;
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
-                    if (model.Releasability.ReleasabilityId == null)
-                    {
-                        meetingToUpdate.Releasability = _releasabilityService.GetNoneReleasability();
-                    }
-                    else
-                    {
-                        meetingToUpdate.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    meetingToUpdate.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
                         model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
-                    }
 
                     meetingToUpdate.Classification = classification;
 
@@ -465,21 +458,6 @@ namespace Nato.Cms.App.Web.Controllers
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
             var group = GetRepository<Group>().Get(model.GroupId);
-            var releasability = default(Releasability);
-
-            if (model.Releasability.ReleasabilityId == null)
-            {
-                releasability = GetRepository<Releasability>()
-                    .UnderlyingDbSet()
-                    .Where(x => x.Name == Releasability.NoneName)
-                    .SingleOrDefault();
-            }
-            else
-            {
-                releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                model.Releasability.ReleasabilityId.Value,
-                model.Releasability.OriginatorsChoiceMembers);
-            }
 
             var classification = _classificationService.Get(model.Classification.ClassificationId.Value);
 
@@ -488,7 +466,9 @@ namespace Nato.Cms.App.Web.Controllers
                 Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
                 Location = model.Location,
                 Status = model.MeetingState,
-                Releasability = releasability,
+                Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    model.Releasability.ReleasabilityId.Value,
+                    model.Releasability.OriginatorsChoiceMembers),
                 Classification = classification
             };
             return newMeeting;
