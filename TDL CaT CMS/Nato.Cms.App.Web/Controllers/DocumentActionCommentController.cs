@@ -25,11 +25,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentActionCommentService _documentActionCommentService;
 
         /// <summary>
-        /// Factory for getting permission service.
-        /// </summary>
-        private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
-
-        /// <summary>
         /// Service for interaction with <see cref="Notification"/> entities.
         /// </summary>
         private readonly INotificationService _notificationService;
@@ -58,17 +53,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
-        /// <param name="permissionChecker">Permission checker.</param>
-        /// <param name="documentRevisionService">Service for interaction with <see cref="Revision"/> entities.</param>
         public DocumentActionCommentController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentActionCommentService documentActionCommentService,
             IImsDocumentService imsDocumentService,
             INotificationService notificationService,
-            IUserService userService,
-            IPermissionChecker permissionChecker,
-            IDocumentRevisionService documentRevisionService)
+            IUserService userService)
             : base(logger, unitOfWork)
         {
             _documentActionCommentService = documentActionCommentService
@@ -77,7 +68,6 @@ namespace Nato.Cms.App.Web.Controllers
             _documentActionCommentDomainModelBuilder = new DocumentActionCommentDomainModelBuilder(imsDocumentService);
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
-            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, documentRevisionService);
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null.");
         }
