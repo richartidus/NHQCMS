@@ -118,7 +118,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
             var users = _userService
                 .GetValidUsers()
                 .Where(user => user.Id != comment.Author.Id)
-                .ToList();
+                .ToList()
+                .Where(user => user.IsNatoSupportStaff());
 
             var usersToNotify = new List<User>();
 
