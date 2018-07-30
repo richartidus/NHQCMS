@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models.Comment;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -104,28 +105,10 @@ namespace Nato.Cms.App.Web.Builders.Comment
             {
                 DocumentId = _documentId,
                 DocumentComments = _documentComments,
-                OpenForComments = GetDocumentCommentStatus()
+                OpenForComments = _imsDocument.IsOpenForComments()
             };
 
             return _viewModel;
-        }
-
-        /// <summary>
-        /// Method for determining if the <see cref="ImsDocument"/> is open for <see cref="DocumentActionComment"/>.
-        /// </summary>
-        /// <returns>True or false.</returns>
-        private bool GetDocumentCommentStatus()
-        {
-            var returnResult = false;
-            GetDocument();
-
-            if (_imsDocument.ActionType != ImsDocumentActionType.None
-                && _imsDocument.EndOfCommentOrSilence > DateTime.UtcNow)
-            {
-                returnResult = true;
-            }
-
-            return returnResult;
         }
 
         /// <summary>
