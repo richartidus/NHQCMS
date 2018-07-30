@@ -294,6 +294,7 @@
     <Compile Include="Extensions\AjaxModalSizeExtensions.cs" />
     <Compile Include="Extensions\ICalendarEventExtensions.cs" />
     <Compile Include="Extensions\HtmlHelperExtensions.cs" />
+    <Compile Include="Extensions\ImsDocumentExtensions.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
