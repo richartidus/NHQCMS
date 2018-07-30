@@ -161,13 +161,13 @@
     <Compile Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.Designer.cs">
       <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201807131349489_AddDocumentActionComment.cs" />
-    <Compile Include="Migrations\201807131349489_AddDocumentActionComment.Designer.cs">
-      <DependentUpon>201807131349489_AddDocumentActionComment.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201807060816249_AddActionOfficersNotifiedToImsDocument.cs" />
     <Compile Include="Migrations\201807060816249_AddActionOfficersNotifiedToImsDocument.Designer.cs">
       <DependentUpon>201807060816249_AddActionOfficersNotifiedToImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201807300809094_AddDocumentActionComment.cs" />
+    <Compile Include="Migrations\201807300809094_AddDocumentActionComment.Designer.cs">
+      <DependentUpon>201807300809094_AddDocumentActionComment.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -363,11 +363,11 @@
     <EmbeddedResource Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.resx">
       <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201807131349489_AddDocumentActionComment.resx">
-      <DependentUpon>201807131349489_AddDocumentActionComment.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201807060816249_AddActionOfficersNotifiedToImsDocument.resx">
       <DependentUpon>201807060816249_AddActionOfficersNotifiedToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201807300809094_AddDocumentActionComment.resx">
+      <DependentUpon>201807300809094_AddDocumentActionComment.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
