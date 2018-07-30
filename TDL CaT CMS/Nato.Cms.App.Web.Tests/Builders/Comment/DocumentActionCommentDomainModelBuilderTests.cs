@@ -120,7 +120,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Comment
             return new CommentViewModel()
             {
                 Comment = null,
-                DocumentComments = DocumentActionCommentModels.GetDocumentActionCommentViewModels(5),
+                DocumentComments = DocumentActionCommentViewModelModels.GetDocumentActionCommentViewModels(5),
                 DocumentId = 848
             };
         }
