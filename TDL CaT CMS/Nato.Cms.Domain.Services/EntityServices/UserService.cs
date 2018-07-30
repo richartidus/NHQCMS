@@ -41,8 +41,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 .SelectMany(user => user.Accounts)
                 .Where(account => account.Approved)
                 .Select(account => account.User)
-                .Distinct()
-                .Where(user => user.IsNatoSupportStaff());
+                .Distinct();
         }
 
         /// <summary>
