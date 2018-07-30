@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Builders.Comment;
 using Nato.Cms.App.Web.Models.Comment;
@@ -12,7 +10,6 @@ using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
-using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -123,7 +120,6 @@ namespace Nato.Cms.App.Web.Controllers
                         .SetAuthor(GetCurrentUser())
                         .Build();
                     _documentActionCommentService.Save(domainModel);
-                    NotifyNewComment(domainModel);
                 }
                 catch (ModelInvalidException ex)
                 {
@@ -132,69 +128,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
-        }
-
-        /// <summary>
-        /// Method for notifying all of the <see cref="User"/>s who can view the <see cref="ImsDocument"/> that there is a new <see cref="DocumentActionComment"/>.
-        /// </summary>
-        /// <param name="comment">The <see cref="DocumentActionComment"/> to notify the <see cref="User"/>s about.</param>
-        private void NotifyNewComment(DocumentActionComment comment)
-        {
-            var usersToNotify = GetUsersToNotify(comment);
-
-            var notificationMessage = string.Format(
-                "{0} has posted a comment on document: {1}-{2}.",
-                comment.Author.DisplayName,
-                comment.Document.DocumentNumber,
-                comment.Document.Title);
-
-            foreach (var user in usersToNotify)
-            {
-                _notificationService
-                    .SendNotification(
-                    user,
-                    comment.Document.Group,
-                    Notification.Categories.Information,
-                    notificationMessage,
-                    "Documents",
-                    "Document",
-                    comment.Document.Id);
-            }
-        }
-
-        /// <summary>
-        /// Method for getting all the of <see cref="User"/>s to notify of the new <see cref="DocumentActionComment"/>.
-        /// </summary>
-        /// <param name="comment">The <see cref="DocumentActionComment"/> to notify <see cref="User"/>s of.</param>
-        /// <returns>A list of <see cref="User"/>s to notify.</returns>
-        /// <remarks>
-        /// Using the same permission checking logic as document viewing permissions.
-        /// </remarks>
-        private List<User> GetUsersToNotify(DocumentActionComment comment)
-        {
-            // Get all users with at least 1 account (excluding the comment author).
-            var users = _userService.
-                GetValidUsers()
-                .Where(user => user.Id != comment.Author.Id)
-                .ToList();
-
-            var usersToNotify = new List<User>();
-
-            foreach (var user in users)
-            {
-                var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(comment.Document, user);
-                try
-                {
-                    documentPermissionService.RequireViewDocumentPermission(comment.Document);
-                    usersToNotify.Add(user);
-                }
-                catch (MissingPermissionException)
-                {
-                    // Caught if user cannot view document.
-                }
-            }
-
-            return usersToNotify;
         }
     }
 }
