@@ -6,10 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -33,6 +30,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service for interaction with <see cref="IUserService"/> entities.
         /// </summary>
         private readonly IUserService _userService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="IImsDocumentService"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
 
         /// <summary>
         /// <see cref="DocumentActionCommentViewModelBuilder"/> for building <see cref="DocumentActionCommentViewModel"/>s.
@@ -65,6 +67,8 @@ namespace Nato.Cms.App.Web.Controllers
             _documentActionCommentService = documentActionCommentService
                 ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null.");
             _documentActionCommentViewModelBuilder = new DocumentActionCommentViewModelBuilder(documentActionCommentService, imsDocumentService);
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
             _documentActionCommentDomainModelBuilder = new DocumentActionCommentDomainModelBuilder(imsDocumentService);
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
@@ -101,6 +105,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
 
+            ValidateViewModel(model);
+
             if (ModelState.IsValid)
             {
                 try
@@ -111,13 +117,32 @@ namespace Nato.Cms.App.Web.Controllers
                         .Build();
                     _documentActionCommentService.Save(domainModel);
                 }
-                catch (ModelInvalidException ex)
+                catch (ModelInvalidException)
                 {
                     Response.StatusCode = 400;
                 }
             }
 
             return returnResult;
+        }
+
+        /// <summary>
+        /// Method for validating every comment before it gets posted.
+        /// </summary>
+        /// <param name="viewModel">The viewModel to validate.</param>
+        private void ValidateViewModel(CommentViewModel viewModel)
+        {
+            var documentToValidate = _imsDocumentService.Get(viewModel.DocumentId.Value);
+
+            if (documentToValidate.EndOfCommentOrSilence <= DateTime.UtcNow)
+            {
+                throw new ModelInvalidException("Comment Period / Silence Procedure", "The document has passed its Comment Period / Silence Procedure end date.");
+            }
+
+            if (documentToValidate.GetType() != typeof(ImsDocument))
+            {
+                throw new ModelInvalidException("Document", "Invalid document type.");
+            }
         }
     }
 }
