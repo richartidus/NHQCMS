@@ -275,7 +275,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
-    <Compile Include="Controllers\CommentController.cs" />
+    <Compile Include="Controllers\DocumentActionCommentController.cs" />
     <Compile Include="Controllers\MultinationalOrganisationController.cs" />
     <Compile Include="Controllers\RecordActionCommentController.cs" />
     <Compile Include="Controllers\DistributionListController.cs" />

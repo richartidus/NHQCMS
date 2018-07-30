@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for working with <see cref="DocumentActionComment"/>.
     /// </summary>
-    public class CommentController : CmsController
+    public class DocumentActionCommentController : CmsController
     {
         /// <summary>
         /// Service for interaction with <see cref="DocumentActionComment"/> entities.
@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
         private DocumentActionCommentDomainModelBuilder _documentActionCommentDomainModelBuilder;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CommentController"/> class.
+        /// Initializes a new instance of the <see cref="DocumentActionCommentController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">The pipeline to the database.</param>
@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
         /// <param name="permissionChecker">Permission checker.</param>
         /// <param name="documentRevisionService">Service for interaction with <see cref="Revision"/> entities.</param>
-        public CommentController(
+        public DocumentActionCommentController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentActionCommentService documentActionCommentService,
