@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
@@ -35,20 +37,21 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="unitOfWork">The pipeline to the database.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
-        /// <param name="documentPermissionServiceFactory">Factory for generating a permission service.</param>
+        /// <param name="permissionChecker">Permission checker.</param>
+        /// <param name="documentRevisionService">Service for interaction with <see cref="Revision"/> entities.</param>
         public DocumentActionCommentService(
             UnitOfWork unitOfWork,
             INotificationService notificationService,
             IUserService userService,
-            DocumentPermissionServiceFactory documentPermissionServiceFactory)
+            IPermissionChecker permissionChecker,
+            IDocumentRevisionService documentRevisionService)
             : base(unitOfWork)
         {
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null.");
-            _documentPermissionServiceFactory = documentPermissionServiceFactory
-                ?? throw new ArgumentNullException(nameof(documentPermissionServiceFactory), "Cannot be null.");
+            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, documentRevisionService);
         }
 
         /// <summary>
