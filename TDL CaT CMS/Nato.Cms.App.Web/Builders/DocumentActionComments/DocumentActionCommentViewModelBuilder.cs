@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Extensions;
-using Nato.Cms.App.Web.Models.Comment;
+using Nato.Cms.App.Web.Models.DocumentActionComments;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
-namespace Nato.Cms.App.Web.Builders.Comment
+namespace Nato.Cms.App.Web.Builders.DocumentActionComments
 {
     /// <summary>
     /// Builder for building a <see cref="DocumentActionCommentViewModel"/>.
@@ -34,16 +34,6 @@ namespace Nato.Cms.App.Web.Builders.Comment
         private ImsDocument _imsDocument;
 
         /// <summary>
-        /// The <see cref="List{DocumentActionCommentViewModel}"/> to build and return.
-        /// </summary>
-        private List<DocumentActionCommentViewModel> _documentComments;
-
-        /// <summary>
-        /// The Id of the <see cref="ImsDocument"/> to set on the <see cref="CommentViewModel"/>.
-        /// </summary>
-        private int _documentId;
-
-        /// <summary>
         /// The <see cref="CommentViewModel"/> to build and return.
         /// </summary>
         private CommentViewModel _viewModel;
@@ -66,12 +56,11 @@ namespace Nato.Cms.App.Web.Builders.Comment
         /// <summary>
         /// Method for getting all the <see cref="DocumentActionComment"/>s for the given <see cref="ImsDocument"/> Id.
         /// </summary>
-        /// <param name="documentId">The Id of the <see cref="ImsDocument"/> to get all the <see cref="DocumentActionComment"/> for.</param>
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to get all the <see cref="DocumentActionComment"/> for.</param>
         /// <returns>This builder.</returns>
-        public DocumentActionCommentViewModelBuilder GetComments(int documentId)
+        public DocumentActionCommentViewModelBuilder SetDocument(ImsDocument imsDocument)
         {
-            _documentId = documentId;
-            _documentActionComments = _documentActionCommentService.GetComments(documentId);
+            _imsDocument = imsDocument;
             return this;
         }
 
@@ -82,29 +71,23 @@ namespace Nato.Cms.App.Web.Builders.Comment
         public CommentViewModel Build()
         {
             Validate();
-            var commentViewModelBuffer = default(DocumentActionCommentViewModel);
-            _documentComments = new List<DocumentActionCommentViewModel>();
-
-            foreach (var comment in _documentActionComments)
-            {
-                commentViewModelBuffer = new DocumentActionCommentViewModel
+            GetComments();
+            var documentComments = _documentActionComments
+                .Select(comment => new DocumentActionCommentViewModel
                 {
                     Id = comment.Id,
                     DocumentId = comment.Document.Id,
                     Comment = comment.Comment,
                     Author = comment.Author,
                     TimeSubmitted = comment.TimeSubmitted
-                };
-
-                _documentComments.Add(commentViewModelBuffer);
-            }
-
-            _documentComments.OrderBy(x => x.TimeSubmitted);
+                })
+                .OrderBy(comment => comment.TimeSubmitted)
+                .ToList();
 
             _viewModel = new CommentViewModel()
             {
-                DocumentId = _documentId,
-                DocumentComments = _documentComments,
+                DocumentId = _imsDocument.Id,
+                DocumentComments = documentComments,
                 OpenForComments = _imsDocument.IsOpenForComments()
             };
 
@@ -112,12 +95,12 @@ namespace Nato.Cms.App.Web.Builders.Comment
         }
 
         /// <summary>
-        /// Method for getting the <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/>s will be in the context of.
+        /// Method for getting all the <see cref="DocumentActionComment"/>s.
         /// </summary>
         /// <returns>This builder.</returns>
-        private DocumentActionCommentViewModelBuilder GetDocument()
+        private DocumentActionCommentViewModelBuilder GetComments()
         {
-            _imsDocument = _imsDocumentService.Get(_documentId);
+            _documentActionComments = _documentActionCommentService.GetComments(_imsDocument.Id);
             return this;
         }
 
@@ -126,9 +109,9 @@ namespace Nato.Cms.App.Web.Builders.Comment
         /// </summary>
         private void Validate()
         {
-            if (_documentActionComments == null)
+            if (_imsDocument == null)
             {
-                throw new ArgumentNullException(nameof(_documentActionComments), "Cannot be null.");
+                throw new ArgumentNullException(nameof(_imsDocument), "Cannot be null.");
             }
         }
     }

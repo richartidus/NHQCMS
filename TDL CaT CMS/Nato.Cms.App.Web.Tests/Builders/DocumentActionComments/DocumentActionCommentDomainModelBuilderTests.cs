@@ -1,13 +1,13 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Builders.Comment;
-using Nato.Cms.App.Web.Models.Comment;
+using Nato.Cms.App.Web.Builders.DocumentActionComments;
+using Nato.Cms.App.Web.Models.DocumentActionComments;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
-namespace Nato.Cms.App.Web.Tests.Builders.Comment
+namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
 {
     /// <summary>
     /// Tests for <see cref="DocumentActionCommentDomainModelBuilder"/>.

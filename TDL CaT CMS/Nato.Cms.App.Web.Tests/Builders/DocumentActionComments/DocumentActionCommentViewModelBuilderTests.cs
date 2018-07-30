@@ -1,13 +1,12 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Builders.Comment;
-using Nato.Cms.App.Web.Models.Comment;
+using Nato.Cms.App.Web.Builders.DocumentActionComments;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
-namespace Nato.Cms.App.Web.Tests.Builders.Comment
+namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
 {
     /// <summary>
     /// Tests for the <see cref="DocumentActionCommentViewModelBuilder"/>.
@@ -109,14 +108,14 @@ namespace Nato.Cms.App.Web.Tests.Builders.Comment
         [TestMethod]
         public void Build_GivenValidParameters_ReturnsBuiltViewModel()
         {
-            const int documentId = 848;
+            var document = DocumentModels.GetValidImsmDocument();
 
             _builderToTest = new DocumentActionCommentViewModelBuilder(_documentActionCommentService.Object, _imsDocumentService.Object);
             var viewModel = _builderToTest
-                .GetComments(documentId)
+                .SetDocument(document)
                 .Build();
 
-            Assert.AreEqual(documentId, viewModel.DocumentId);
+            Assert.AreEqual(document.Id, viewModel.DocumentId);
             Assert.AreEqual(_commentsCount, viewModel.DocumentComments.Count);
             Assert.AreEqual(null, viewModel.Comment);
         }

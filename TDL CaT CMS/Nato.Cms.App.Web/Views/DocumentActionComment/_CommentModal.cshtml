@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.Comment.CommentViewModel
+﻿@model Nato.Cms.App.Web.Models.DocumentActionComments.CommentViewModel
 @{
     const string formId = "commentModalForm";
 
@@ -14,7 +14,7 @@
     @Html.ValidationSummary(true, "Unable to post comment.", new { @class = "alert alert-danger" }, "strong")
     @{ Html.RenderPartial("_CommentContainer", Model.DocumentComments); }
 </div>
-@using (Ajax.BeginForm("AddComment", "Comment", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("AddComment", "DocumentActionComment", ajaxOptions, new { id = formId }))
 {
 <div class="modal-footer">
     @Html.HiddenFor(model => model.DocumentId)
@@ -53,7 +53,7 @@
         /// <summary>Reloads the modal on success to get the newly added comment.</summary>
         $.ajax({
             beforeSend: function () { ajaxModalHelpers.onBegin($.ajaxSettings.xhr(), "Comments", ""); },
-            url: '@Url.Action("CommentModal", "Comment")',
+            url: '@Url.Action("CommentModal", "DocumentActionComment")',
             data: { documentId : @Model.DocumentId }
         }).error(function (data) {
             ajaxModalHelpers.onFailure(data);

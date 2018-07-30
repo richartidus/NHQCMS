@@ -1,9 +1,9 @@
 ﻿using System;
-using Nato.Cms.App.Web.Models.Comment;
+using Nato.Cms.App.Web.Models.DocumentActionComments;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
-namespace Nato.Cms.App.Web.Builders.Comment
+namespace Nato.Cms.App.Web.Builders.DocumentActionComments
 {
     /// <summary>
     /// Builder for building a <see cref="DocumentActionComment"/>.
@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Builders.Comment
         /// <returns>The <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/> is for.</returns>
         private ImsDocument GetDocumentForComment()
         {
-            return _imsDocumentService.Get(_viewModel.DocumentId.Value);
+            return _imsDocumentService.Get(_viewModel.DocumentId.Value) as ImsDocument;
         }
 
         /// <summary>
