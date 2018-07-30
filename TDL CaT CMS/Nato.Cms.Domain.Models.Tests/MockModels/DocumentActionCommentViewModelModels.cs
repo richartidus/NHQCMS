@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Nato.Cms.App.Web.Models.Comment;
+using Nato.Cms.App.Web.Models.DocumentActionComments;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
