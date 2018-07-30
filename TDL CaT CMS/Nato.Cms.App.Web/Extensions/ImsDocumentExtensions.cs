@@ -17,10 +17,17 @@ namespace Nato.Cms.App.Web.Extensions
         {
             var returnResult = false;
 
-            if (imsDocument.ActionType != ImsDocumentActionType.None
-                && imsDocument.EndOfCommentOrSilence > DateTime.UtcNow)
+            if (imsDocument != null)
             {
-                returnResult = true;
+                if (imsDocument.ActionType != ImsDocumentActionType.None
+                && imsDocument.EndOfCommentOrSilence > DateTime.UtcNow)
+                {
+                    returnResult = true;
+                }
+            }
+            else
+            {
+                throw new ArgumentNullException(nameof(imsDocument), "Cannot be null");
             }
 
             return returnResult;
