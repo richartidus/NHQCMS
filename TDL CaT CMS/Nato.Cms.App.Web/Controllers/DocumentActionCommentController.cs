@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Builders.Comment;
-using Nato.Cms.App.Web.Models.Comment;
+using Nato.Cms.App.Web.Builders.DocumentActionComments;
+using Nato.Cms.App.Web.Models.DocumentActionComments;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
@@ -85,9 +85,10 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult CommentModal(int documentId)
         {
             var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(documentId);
 
             var viewModel = _documentActionCommentViewModelBuilder
-                .GetComments(documentId)
+                .SetDocument(document)
                 .Build();
 
             returnResult = PartialView("_CommentModal", viewModel);
@@ -137,11 +138,6 @@ namespace Nato.Cms.App.Web.Controllers
             if (documentToValidate.EndOfCommentOrSilence <= DateTime.UtcNow)
             {
                 throw new ModelInvalidException("Comment Period / Silence Procedure", "The document has passed its Comment Period / Silence Procedure end date.");
-            }
-
-            if (documentToValidate.GetType() != typeof(ImsDocument))
-            {
-                throw new ModelInvalidException("Document", "Invalid document type.");
             }
         }
     }
