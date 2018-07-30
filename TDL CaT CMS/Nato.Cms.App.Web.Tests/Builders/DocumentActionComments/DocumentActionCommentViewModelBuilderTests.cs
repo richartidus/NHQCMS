@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
         /// Ensures that when calling build without calling GetComments, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void Build_WithoutCallingGetComments_ThrowsArgumentNullException()
+        public void Build_WithoutCallingSetDocument_ThrowsArgumentNullException()
         {
             try
             {
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("_documentActionComments", ex.ParamName);
+                Assert.AreEqual("_imsDocument", ex.ParamName);
             }
         }
 
