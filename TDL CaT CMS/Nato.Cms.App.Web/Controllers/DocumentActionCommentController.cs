@@ -166,18 +166,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// Method for getting all the of <see cref="User"/>s to notify of the new <see cref="DocumentActionComment"/>.
         /// </summary>
         /// <param name="comment">The <see cref="DocumentActionComment"/> to notify <see cref="User"/>s of.</param>
-        /// <returns>A <see cref="List{User}"/> to notify.</returns>
+        /// <returns>A list of <see cref="User"/>s to notify.</returns>
         /// <remarks>
         /// Using the same permission checking logic as document viewing permissions.
         /// </remarks>
         private List<User> GetUsersToNotify(DocumentActionComment comment)
         {
             // Get all users with at least 1 account (excluding the comment author).
-            var users = _userService.GetAll()
-                .Where(x => x.Accounts.Count >= 1
-                && x.Id != comment.Author.Id)
-                .ToList()
-                .Where(x => x.IsNatoSupportStaff());
+            var users = _userService.
+                GetValidUsers()
+                .Where(user => user.Id != comment.Author.Id)
+                .ToList();
 
             var usersToNotify = new List<User>();
 
