@@ -32,16 +32,16 @@ function ReleasabilityEditor(editor, modalEditor) {
         $(document).on('publicClassificationSelected', $(document), function () {
             /// <summary>Sets the selected value to 'None' and disables the dropdown.</summary>
 
-            $('.releasability-dropdown option:contains(None)').prop('selected', true);
-            $('.releasability-dropdown').attr('disabled', 'disabled');
+            $(_editor).find('.releasability-dropdown option:contains(None)').prop('selected', true);
+            $(_editor).find('.releasability-dropdown').attr('disabled', 'disabled');
             _self.updateOriginatorsChoiceVisibility();
         });
 
         $(document).on('publicClassificationNotSelected', $(document), function () {
             /// <summary>Removed the selected property and enables the drop down again.</summary>
 
-            $('.releasability-dropdown').removeAttr('disabled', 'disabled');
-            $('.releasability-dropdown option:contains(None)').removeAttr('selected', 'selected');
+            $(_editor).find('.releasability-dropdown').removeAttr('disabled', 'disabled');
+            $(_editor).find('.releasability-dropdown option:contains(None)').removeAttr('selected', 'selected');
         });
     }
 
