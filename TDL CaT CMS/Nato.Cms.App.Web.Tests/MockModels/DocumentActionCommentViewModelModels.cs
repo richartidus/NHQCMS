@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using Nato.Cms.App.Web.Models.DocumentActionComments;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
-namespace Nato.Cms.Domain.Models.Tests.MockModels
+namespace Nato.Cms.App.Web.Tests.MockModels
 {
     /// <summary>
     /// Class for generating <see cref="DocumentActionCommentViewModel"/>s for use in tests.
     /// </summary>
-    public class DocumentActionCommentViewModelModels
+    public static class DocumentActionCommentViewModelModels
     {
         /// <summary>
         /// Gets a valid <see cref="DocumentActionCommentViewModel"/> for use in tests.

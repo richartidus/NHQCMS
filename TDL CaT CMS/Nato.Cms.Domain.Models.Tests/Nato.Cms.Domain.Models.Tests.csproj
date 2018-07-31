@@ -15,7 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.App.Web\Nato.Cms.App.Web.csproj" />
     <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj" />
   </ItemGroup>
 
