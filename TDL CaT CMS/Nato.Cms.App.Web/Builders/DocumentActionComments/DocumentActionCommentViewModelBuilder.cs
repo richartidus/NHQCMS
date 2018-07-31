@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
                     Id = comment.Id,
                     DocumentId = comment.Document.Id,
                     Comment = comment.Comment,
-                    Author = comment.Author,
+                    Author = comment.Author.DisplayName,
                     TimeSubmitted = comment.TimeSubmitted
                 })
                 .OrderBy(comment => comment.TimeSubmitted)

@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Models.DocumentActionComments
         /// <summary>
         /// Gets or sets the Author of the comment.
         /// </summary>
-        public User Author { get; set; }
+        public string Author { get; set; }
 
         /// <summary>
         /// Gets or sets the time that the comment was submitted.
