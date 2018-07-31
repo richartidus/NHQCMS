@@ -9,13 +9,6 @@ namespace Nato.Cms.App.Web.Models.DocumentActionComments
     public class DocumentActionCommentViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DocumentActionCommentViewModel"/> class.
-        /// </summary>
-        public DocumentActionCommentViewModel()
-        {
-        }
-
-        /// <summary>
         /// Gets or sets the Id of the <see cref="DocumentActionComment"/>.
         /// </summary>
         public int Id { get; set; }
