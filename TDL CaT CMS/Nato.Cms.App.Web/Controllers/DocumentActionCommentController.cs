@@ -5,7 +5,6 @@ using Nato.Cms.App.Web.Models.DocumentActionComments;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
@@ -20,16 +19,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service for interaction with <see cref="DocumentActionComment"/> entities.
         /// </summary>
         private readonly IDocumentActionCommentService _documentActionCommentService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="Notification"/> entities.
-        /// </summary>
-        private readonly INotificationService _notificationService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="IUserService"/> entities.
-        /// </summary>
-        private readonly IUserService _userService;
 
         /// <summary>
         /// Service for interaction with <see cref="IImsDocumentService"/> entities.
@@ -53,15 +42,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">The pipeline to the database.</param>
         /// <param name="documentActionCommentService">Service for interaction with <see cref="DocumentActionComment"/> entities.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
-        /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
-        /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
         public DocumentActionCommentController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDocumentActionCommentService documentActionCommentService,
-            IImsDocumentService imsDocumentService,
-            INotificationService notificationService,
-            IUserService userService)
+            IImsDocumentService imsDocumentService)
             : base(logger, unitOfWork)
         {
             _documentActionCommentService = documentActionCommentService
@@ -70,10 +55,6 @@ namespace Nato.Cms.App.Web.Controllers
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
             _documentActionCommentDomainModelBuilder = new DocumentActionCommentDomainModelBuilder(imsDocumentService);
-            _notificationService = notificationService
-                ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
-            _userService = userService
-                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null.");
         }
 
         /// <summary>
