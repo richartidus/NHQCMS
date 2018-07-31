@@ -9,16 +9,6 @@ namespace Nato.Cms.App.Web.Models.DocumentActionComments
     public class DocumentActionCommentViewModel
     {
         /// <summary>
-        /// Gets or sets the Id of the <see cref="DocumentActionComment"/>.
-        /// </summary>
-        public int Id { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Id of the <see cref="ImsDocument"/>.
-        /// </summary>
-        public int DocumentId { get; set; }
-
-        /// <summary>
         /// Gets or sets the Comment.
         /// </summary>
         public string Comment { get; set; }

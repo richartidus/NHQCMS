@@ -38,8 +38,6 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
             var documentComments = _imsDocument.DocumentComments
                 .Select(comment => new DocumentActionCommentViewModel
                 {
-                    Id = comment.Id,
-                    DocumentId = comment.Document.Id,
                     Comment = comment.Comment,
                     Author = comment.Author.DisplayName,
                     TimeSubmitted = comment.TimeSubmitted

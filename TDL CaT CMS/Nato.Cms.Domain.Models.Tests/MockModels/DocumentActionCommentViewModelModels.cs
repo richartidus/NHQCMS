@@ -19,7 +19,6 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             {
                 Author = UserModels.GetValidUser().DisplayName,
                 Comment = "Test comment.",
-                DocumentId = 848,
                 TimeSubmitted = DateTime.UtcNow.AddDays(-1)
             };
 
