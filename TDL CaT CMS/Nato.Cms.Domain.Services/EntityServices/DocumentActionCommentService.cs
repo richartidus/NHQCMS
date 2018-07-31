@@ -85,16 +85,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             var usersToNotify = GetUsersToNotify(comment);
 
-            var notificationMessage = string.Format(
-                "{0} has posted a comment on document: {1}-{2}.",
-                comment.Author.DisplayName,
-                comment.Document.DocumentNumber,
-                comment.Document.Title);
+            var notificationMessage = $"{comment.Author.DisplayName} has posted a comment on document: " +
+                $"{comment.Document.DocumentNumber}-{comment.Document.Title}.";
 
             foreach (var user in usersToNotify)
             {
-                _notificationService
-                    .SendNotification(
+                _notificationService.SendNotification(
                     user,
                     comment.Document.Group,
                     Notification.Categories.Information,
