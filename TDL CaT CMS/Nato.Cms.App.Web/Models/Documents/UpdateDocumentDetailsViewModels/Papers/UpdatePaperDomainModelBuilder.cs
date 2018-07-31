@@ -55,9 +55,20 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
                 paper.Title = _paperViewModel.Title;
             }
 
-            revision.Releasability = ReleasabilityMembersHelper
-                .DetermineReleasabilityFromViewModel(_paperViewModel.Releasability.ReleasabilityId, _paperViewModel.Releasability.OriginatorsChoiceMembers);
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_paperViewModel.Classification.ClassificationId.Value);
+            if (revision.Classification.Name == Classification.PublicName
+                && _paperViewModel.Releasability.ReleasabilityId == null)
+            {
+                revision.Releasability = UnitOfWork.GetRepository<Releasability>()
+                    .UnderlyingDbSet()
+                    .Where(x => x.Name == Releasability.NoneName)
+                    .SingleOrDefault();
+            }
+            else
+            {
+                revision.Releasability = ReleasabilityMembersHelper
+                .DetermineReleasabilityFromViewModel(_paperViewModel.Releasability.ReleasabilityId, _paperViewModel.Releasability.OriginatorsChoiceMembers);
+            }
 
             return paper;
         }
