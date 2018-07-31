@@ -31,17 +31,11 @@ namespace Nato.Cms.App.Web.Models.DocumentActionComments
         /// <summary>
         /// Gets or sets the time that the comment was submitted.
         /// </summary>
-        public DateTime TimeSubmitted { get; set; }
+        public DateTimeOffset TimeSubmitted { get; set; }
 
         /// <summary>
         /// Gets a string version of the <see cref="TimeSubmitted"/> to convert to Zulu time.
         /// </summary>
-        public string TimeSubmittedString
-        {
-            get
-            {
-                return (TimeSubmitted.ToString() + "Z");
-            }
-        }
+        public string TimeSubmittedString => $"{TimeSubmitted.UtcDateTime:dd/MM/yyyy HH:mm:ss}Z";
     }
 }
