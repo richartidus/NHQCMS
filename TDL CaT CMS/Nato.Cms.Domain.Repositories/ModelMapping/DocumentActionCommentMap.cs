@@ -17,6 +17,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(x => x.Comment).IsRequired();
             Property(x => x.TimeSubmitted).IsRequired();
+
+            HasRequired(x => x.Document);
+            HasRequired(x => x.Author);
         }
     }
 }
