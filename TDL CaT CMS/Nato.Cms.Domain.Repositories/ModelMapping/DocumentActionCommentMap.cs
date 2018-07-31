@@ -15,7 +15,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         {
             ToTable(nameof(DocumentActionComment));
 
-            Property(x => x.Comment).IsRequired();
+            Property(x => x.Comment)
+                .IsRequired()
+                .HasMaxLength(DocumentActionComment.MaximumCommentLength);
             Property(x => x.TimeSubmitted).IsRequired();
 
             HasRequired(x => x.Document);
