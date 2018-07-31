@@ -72,6 +72,11 @@ namespace Nato.Cms.Domain.Models
         public string Remarks { get; set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="DocumentActionComment"/>s of the document.
+        /// </summary>
+        public virtual ICollection<DocumentActionComment> DocumentComments { get; set; }
+
+        /// <summary>
         /// Gets or sets the action type for the document.
         /// </summary>
         public ImsDocumentActionType ActionType { get; set; }

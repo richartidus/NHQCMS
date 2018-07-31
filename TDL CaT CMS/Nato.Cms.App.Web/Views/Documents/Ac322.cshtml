@@ -145,6 +145,14 @@
                   new { id = Model.Id },
                   new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
         }
+
+        @Ajax.ModalLink(
+            "Comments",
+            "Comments",
+            "CommentModal",
+            "DocumentActionComment",
+            new { documentId = Model.Id },
+            new { @class = "btn btn-default"})
     </div>
 }
 </div>
