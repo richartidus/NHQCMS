@@ -65,18 +65,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Gets the <see cref="DocumentActionComment"/>s for the given <see cref="ImsDocument"/> Id.
-        /// </summary>
-        /// <param name="documentId">The Id of the <see cref="ImsDocument"/> to get all the <see cref="DocumentActionComment"/>s from.</param>
-        /// <returns>The <see cref="DocumentActionComment"/>s for the given <see cref="ImsDocument"/>.</returns>
-        public List<DocumentActionComment> GetComments(int documentId)
-        {
-            return GetAll()
-                .Where(x => x.Document.Id == documentId)
-                .ToList();
-        }
-
-        /// <summary>
         /// Method for notifying all of the <see cref="User"/>s who can view the <see cref="ImsDocument"/> that there is a new <see cref="DocumentActionComment"/>.
         /// </summary>
         /// <param name="comment">The <see cref="DocumentActionComment"/> to notify the <see cref="User"/>s about.</param>
