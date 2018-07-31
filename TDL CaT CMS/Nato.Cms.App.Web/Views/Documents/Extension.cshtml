@@ -261,10 +261,18 @@
 
         $("#@Html.IdFor(model => model.ActionType)").change(onActionTypeChange);
 
+        addEventHandlers();
         onActionTypeChange();
         onDocumentDetailsChange();
         $("#error").hide();
 
     });
+
+    function addEventHandlers() {
+        if ($('.classification-dropdown').find(":selected").text() === '@Classification.PublicName') {
+            $('.releasability-dropdown option:contains(None)').prop('selected', true);
+            $('.releasability-dropdown').attr('disabled', 'disabled');
+        }
+    }
 
 </script>
