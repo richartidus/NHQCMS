@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         /// <returns>The <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/> is for.</returns>
         private ImsDocument GetDocumentForComment()
         {
-            return _imsDocumentService.Get(_viewModel.DocumentId.Value) as ImsDocument;
+            return _imsDocumentService.Get(_viewModel.DocumentId.Value);
         }
 
         /// <summary>
