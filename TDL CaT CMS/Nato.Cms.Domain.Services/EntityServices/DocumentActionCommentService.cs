@@ -60,8 +60,21 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="entityToSave">The <see cref="DocumentActionComment"/> to save to the database.</param>
         public override void Save(DocumentActionComment entityToSave)
         {
-            base.Save(entityToSave);
-            NotifyNewComment(entityToSave);
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    base.Save(entityToSave);
+                    NotifyNewComment(entityToSave);
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
         }
 
         /// <summary>
