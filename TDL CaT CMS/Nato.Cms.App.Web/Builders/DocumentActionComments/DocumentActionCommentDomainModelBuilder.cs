@@ -36,23 +36,6 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         }
 
         /// <summary>
-        /// Builds the <see cref="DocumentActionComment"/>.
-        /// </summary>
-        /// <returns>The <see cref="DocumentActionComment"/>.</returns>
-        public DocumentActionComment Build()
-        {
-            Validate();
-
-            return new DocumentActionComment()
-            {
-                Document = GetDocumentForComment(),
-                Comment = _viewModel.Comment,
-                TimeSubmitted = DateTime.UtcNow,
-                Author = _author
-            };
-        }
-
-        /// <summary>
         /// Method for setting the <see cref="CommentViewModel"/> to build the <see cref="DocumentActionComment"/> with.
         /// </summary>
         /// <param name="viewModel">The <see cref="CommentViewModel"/> to build the <see cref="DocumentActionComment"/> with.</param>
@@ -72,6 +55,23 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         {
             _author = user;
             return this;
+        }
+
+        /// <summary>
+        /// Builds the <see cref="DocumentActionComment"/>.
+        /// </summary>
+        /// <returns>The <see cref="DocumentActionComment"/>.</returns>
+        public DocumentActionComment Build()
+        {
+            Validate();
+
+            return new DocumentActionComment()
+            {
+                Document = GetDocumentForComment(),
+                Comment = _viewModel.Comment,
+                TimeSubmitted = DateTime.UtcNow,
+                Author = _author
+            };
         }
 
         /// <summary>
