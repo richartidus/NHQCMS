@@ -18,7 +18,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             Property(x => x.Comment)
                 .IsRequired()
                 .HasMaxLength(DocumentActionComment.MaximumCommentLength);
-            Property(x => x.TimeSubmitted).IsRequired();
 
             HasRequired(x => x.Document);
             HasRequired(x => x.Author);
