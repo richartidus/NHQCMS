@@ -19,6 +19,9 @@
     @Html.HiddenFor(model => model.RevisionId)
 
     <div class="modal-body">
+        <div class="row-fluid">
+            @{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationInline.cshtml"); }
+        </div>
         @Html.ValidationSummary(false, "Error updating document details.", new { @class = "alert alert-danger" }, "strong")
         @if (Model.IsFirstRevision)
         {
