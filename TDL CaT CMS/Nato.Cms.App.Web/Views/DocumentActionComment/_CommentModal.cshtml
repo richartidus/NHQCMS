@@ -10,29 +10,29 @@
     };
 }
 
-<div class="modal-body">
-    @Html.ValidationSummary(true, "Unable to post comment.", new { @class = "alert alert-danger" }, "strong")
-    @{ Html.RenderPartial("_CommentContainer", Model.DocumentComments); }
-</div>
 @using (Ajax.BeginForm("AddComment", "DocumentActionComment", ajaxOptions, new { id = formId }))
 {
-<div class="modal-footer">
-    @Html.HiddenFor(model => model.DocumentId)
-    @if (Model.OpenForComments)
-    {
-        <div class="input-group">
-            @Html.TextBoxFor(model => model.Comment, new { @class = "comment-textbox form-control", @placeholder = "Comment...", @autocomplete = "off" })
-            <div class="input-group-btn">
-                <button class="btn btn-primary" type="submit"><span class="glyphicon glyphicon-send"></span>&nbsp;Send</button>
-                <button class="btn btn-default" data-dismiss="modal">Close</button>
+    <div class="modal-body">
+        @Html.ValidationSummary(true, "Unable to post comment.", new { @class = "alert alert-danger" }, "strong")
+        @{ Html.RenderPartial("_CommentContainer", Model.DocumentComments); }
+    </div>
+    <div class="modal-footer">
+        @Html.HiddenFor(model => model.DocumentId)
+        @if (Model.OpenForComments)
+        {
+            <div class="input-group">
+                @Html.TextBoxFor(model => model.Comment, new { @class = "comment-textbox form-control", @placeholder = "Comment...", @autocomplete = "off" })
+                <div class="input-group-btn">
+                    <button class="btn btn-primary" type="submit"><span class="glyphicon glyphicon-send"></span>&nbsp;Send</button>
+                    <button class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
             </div>
-        </div>
-    }
-    else
-    {
-        <button class="btn btn-default" data-dismiss="modal">Close</button>
-    }
-</div>
+        }
+        else
+        {
+            <button class="btn btn-default" data-dismiss="modal">Close</button>
+        }
+    </div>
 }
 
 @Scripts.Render("~/bundles/jqueryval")
@@ -40,7 +40,7 @@
 <script type="text/javascript">
     $(document).ready(function () {
         /// <summary>Focuses on the textbox on load.</summary>
-        $(".comment-textbox").focus();
+        $('#@formId').find('.comment-textbox').focus();
     });
 
     function onBeginFormAjax() {
