@@ -53,16 +53,3 @@
     @Html.LabelFor(model => model.Releasability)
     @Html.EditorFor(model => model.Releasability)
 </div>
-
-<script type="text/javascript">
-    $(document).ready(function () {
-        addEventHandlers();
-    });
-
-    function addEventHandlers() {
-        if ($('.classification-dropdown').find(":selected").text() === '@Classification.PublicName') {
-            $('.releasability-dropdown option:contains(None)').prop('selected', true);
-            $('.releasability-dropdown').attr('disabled', 'disabled');
-        }
-    }
-</script>
