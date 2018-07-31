@@ -1,6 +1,6 @@
 ﻿'use strict';
 function ReleasabilityEditor(editor, modalEditor) {
-    /// <summary>Functions needed for the Releasability editors.</summary>
+    /// Functions needed for the Releasability editors.
 
     /// <field name="_self" type="Object">Object of the current instance.</field>
     var _self = this;
@@ -12,25 +12,25 @@ function ReleasabilityEditor(editor, modalEditor) {
     var _modalEditor = modalEditor;
 
     this.initialiseEditor = function () {
-        /// <summary>Initialises initial values and adds event handlers.</summary>
+        /// Initialises initial values and adds event handlers.
 
         this.setInitialValues();
         this.addEventHandlers();
     }
 
     this.setInitialValues = function () {
-        /// <summary>Shows / hides Originators Choice options depending on initial editor values.</summary>
+        /// Shows / hides Originators Choice options depending on initial editor values.
 
         this.updateOriginatorsChoiceVisibility();
     }
 
     this.addEventHandlers = function () {
-        /// <summary>Attaches event handlers to the editor.</summary>
+        /// Attaches event handlers to the editor.
 
         $(_editor).find('.releasability-dropdown').change(this.updateOriginatorsChoiceVisibility);
 
         $(document).on('publicClassificationSelected', $(document), function () {
-            /// <summary>Sets the selected value to 'None' and disables the dropdown.</summary>
+            /// Sets the selected value to 'None' and disables the dropdown.
 
             $(_editor).find('.releasability-dropdown option:contains(None)').prop('selected', true);
             $(_editor).find('.releasability-dropdown').attr('disabled', 'disabled');
@@ -38,7 +38,7 @@ function ReleasabilityEditor(editor, modalEditor) {
         });
 
         $(document).on('publicClassificationNotSelected', $(document), function () {
-            /// <summary>Removed the selected property and enables the drop down again.</summary>
+            /// Removed the selected property and enables the drop down again.
 
             $(_editor).find('.releasability-dropdown').removeAttr('disabled', 'disabled');
             $(_editor).find('.releasability-dropdown option:contains(None)').removeAttr('selected', 'selected');
@@ -46,7 +46,7 @@ function ReleasabilityEditor(editor, modalEditor) {
     }
 
     this.updateOriginatorsChoiceVisibility = function () {
-        /// <summary>Shows/hides Originators Choice options depending on selected Releasability.</summary>
+        /// Shows/hides Originators Choice options depending on selected Releasability.
 
         var originatorsChoiceSelected = $(_editor).find('.releasability-dropdown').val() === '-1';
 
@@ -64,7 +64,7 @@ function ReleasabilityEditor(editor, modalEditor) {
 }
 
 ReleasabilityEditor.initialise = function (container, modalEditor) {
-    /// <summary>Initialises the provided Releasability editor.</summary>
+    /// Initialises the provided Releasability editor.
     /// <param name="container" type="Object">jQuery object of the editor container.</param>
     /// <param name="modalEditor" type="Boolean">True if originators choice options appear in a modal. False if inline.</param>
     /// <returns type="Object">The created editor JS object.</returns>
