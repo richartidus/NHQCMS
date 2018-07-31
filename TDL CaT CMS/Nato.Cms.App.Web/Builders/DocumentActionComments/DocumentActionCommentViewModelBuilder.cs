@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models.DocumentActionComments;
@@ -24,19 +23,9 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         private readonly IImsDocumentService _imsDocumentService;
 
         /// <summary>
-        /// The <see cref="List{DocumentActionComment}"/> to build the view model with.
-        /// </summary>
-        private List<DocumentActionComment> _documentActionComments;
-
-        /// <summary>
         /// The <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/>s are in context of.
         /// </summary>
         private ImsDocument _imsDocument;
-
-        /// <summary>
-        /// The <see cref="CommentViewModel"/> to build and return.
-        /// </summary>
-        private CommentViewModel _viewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentActionCommentViewModelBuilder"/> class.
@@ -71,8 +60,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         public CommentViewModel Build()
         {
             Validate();
-            GetComments();
-            var documentComments = _documentActionComments
+            var documentComments = _imsDocument.DocumentComments
                 .Select(comment => new DocumentActionCommentViewModel
                 {
                     Id = comment.Id,
@@ -84,24 +72,14 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
                 .OrderBy(comment => comment.TimeSubmitted)
                 .ToList();
 
-            _viewModel = new CommentViewModel()
+            var viewModel = new CommentViewModel()
             {
                 DocumentId = _imsDocument.Id,
                 DocumentComments = documentComments,
                 OpenForComments = _imsDocument.IsOpenForComments()
             };
 
-            return _viewModel;
-        }
-
-        /// <summary>
-        /// Method for getting all the <see cref="DocumentActionComment"/>s.
-        /// </summary>
-        /// <returns>This builder.</returns>
-        private DocumentActionCommentViewModelBuilder GetComments()
-        {
-            _documentActionComments = _documentActionCommentService.GetComments(_imsDocument.Id);
-            return this;
+            return viewModel;
         }
 
         /// <summary>
