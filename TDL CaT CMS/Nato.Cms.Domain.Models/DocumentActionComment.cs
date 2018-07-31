@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the Date and time that the <see cref="DocumentActionComment"/> was posted.
         /// </summary>
-        public DateTime TimeSubmitted { get; set; }
+        public DateTimeOffset TimeSubmitted { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="User"/> that posted the <see cref="DocumentActionComment"/>.
