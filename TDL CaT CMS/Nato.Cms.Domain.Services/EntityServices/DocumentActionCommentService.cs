@@ -116,6 +116,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private List<User> GetUsersToNotify(DocumentActionComment comment)
         {
             // Get all users with at least 1 account (excluding the comment author).
+            // Also filter to only SupportStaff because only IMS documents can be commented on.
             var users = _userService
                 .GetValidUsers()
                 .Where(user => user.Id != comment.Author.Id)
