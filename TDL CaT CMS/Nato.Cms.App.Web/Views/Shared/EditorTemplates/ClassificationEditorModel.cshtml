@@ -11,13 +11,13 @@
 </div>
 
 <script type="text/javascript">
+    var _editor;
+
+    $(document).ready(function () {
+        _editor = ClassificationEditor.initialise($('#@editorHtmlId'), '@Classification.PublicName');
+    });
+
     function onClassificationChange() {
-        if ($('.classification-dropdown').find(":selected").text() === '@Classification.PublicName') {
-            $(document).trigger('publicClassificationSelected');
-            $('#publicClassificationConfirmationModal').modal('show');
-        }
-        else if ($('.classification-dropdown').find(":selected").text() !== '@Classification.PublicName') {
-            $(document).trigger('publicClassificationNotSelected');
-        }
-    };
+        _editor.onClassificationChange();
+    }
 </script>
