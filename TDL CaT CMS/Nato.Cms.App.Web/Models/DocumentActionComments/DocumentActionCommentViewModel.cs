@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Models.DocumentActionComments
         public DateTime TimeSubmitted { get; set; }
 
         /// <summary>
-        /// Gets a string version of the TimeSubmitted to convert to Zulu time.
+        /// Gets a string version of the <see cref="TimeSubmitted"/> to convert to Zulu time.
         /// </summary>
         public string TimeSubmittedString
         {
