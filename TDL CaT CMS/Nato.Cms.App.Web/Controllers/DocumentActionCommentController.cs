@@ -84,16 +84,13 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult CommentModal(int documentId)
         {
-            var returnResult = default(ActionResult);
             var document = _imsDocumentService.Get(documentId);
 
             var viewModel = _documentActionCommentViewModelBuilder
                 .SetDocument(document)
                 .Build();
 
-            returnResult = PartialView("_CommentModal", viewModel);
-
-            return returnResult;
+            return PartialView("_CommentModal", viewModel);
         }
 
         /// <summary>
