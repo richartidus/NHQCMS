@@ -93,11 +93,7 @@ namespace Nato.Cms.Domain.Models
             get
             {
                 var displayName = Name;
-                if (Name == NoneName)
-                {
-                    displayName = NoneName;
-                }
-                else if (OriginatorsChoice)
+                if (OriginatorsChoice)
                 {
                     displayName = GetOriginatorsChoiceDisplayName();
                 }
