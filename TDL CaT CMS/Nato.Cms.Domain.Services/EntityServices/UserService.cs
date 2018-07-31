@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return GetAll()
                 .SelectMany(user => user.Accounts)
-                .Where(account => account.Approved)
+                .Where(account => account.Status == AccountStatus.Activated)
                 .Select(account => account.User)
                 .Distinct();
         }
