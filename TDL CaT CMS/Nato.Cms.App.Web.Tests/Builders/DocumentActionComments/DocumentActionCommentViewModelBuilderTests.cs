@@ -2,6 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Builders.DocumentActionComments;
+using Nato.Cms.App.Web.Models.DocumentActionComments;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -14,11 +15,6 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
     [TestClass]
     public class DocumentActionCommentViewModelBuilderTests
     {
-        /// <summary>
-        /// Constant for the number of <see cref="DocumentActionComment"/>s to get.
-        /// </summary>
-        private const int _commentsCount = 5;
-
         /// <summary>
         /// Service for interaction with <see cref="DocumentActionComment"/> entities.
         /// </summary>
@@ -42,7 +38,6 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
         {
             _documentActionCommentService = new Mock<IDocumentActionCommentService>();
             _imsDocumentService = new Mock<IImsDocumentService>();
-            _documentActionCommentService.Setup(x => x.GetComments(It.IsAny<int>())).Returns(DocumentActionCommentModels.GetValidComments(_commentsCount));
             var returnDocument = DocumentModels.GetValidImsmDocument();
             returnDocument.ActionType = ImsDocumentActionType.CommentPeriod;
             returnDocument.EndOfCommentOrSilence = DateTime.UtcNow.AddDays(5);
@@ -109,6 +104,8 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
         public void Build_GivenValidParameters_ReturnsBuiltViewModel()
         {
             var document = DocumentModels.GetValidImsmDocument();
+            const int commentCount = 5;
+            document.DocumentComments = DocumentActionCommentModels.GetValidComments(commentCount);
 
             _builderToTest = new DocumentActionCommentViewModelBuilder(_documentActionCommentService.Object, _imsDocumentService.Object);
             var viewModel = _builderToTest
@@ -116,7 +113,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
                 .Build();
 
             Assert.AreEqual(document.Id, viewModel.DocumentId);
-            Assert.AreEqual(_commentsCount, viewModel.DocumentComments.Count);
+            Assert.AreEqual(commentCount, viewModel.DocumentComments.Count);
             Assert.AreEqual(null, viewModel.Comment);
         }
     }
