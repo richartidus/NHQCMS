@@ -26,11 +26,6 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         private User _author;
 
         /// <summary>
-        /// The <see cref="DocumentActionComment"/> to build.
-        /// </summary>
-        private DocumentActionComment _domainModel;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentActionCommentDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
@@ -48,15 +43,13 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         {
             Validate();
 
-            _domainModel = new DocumentActionComment()
+            return new DocumentActionComment()
             {
                 Document = GetDocumentForComment(),
                 Comment = _viewModel.Comment,
                 TimeSubmitted = DateTime.UtcNow,
                 Author = _author
             };
-
-            return _domainModel;
         }
 
         /// <summary>
