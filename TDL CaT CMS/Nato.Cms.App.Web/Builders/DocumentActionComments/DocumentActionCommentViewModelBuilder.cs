@@ -3,7 +3,6 @@ using System.Linq;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models.DocumentActionComments;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Builders.DocumentActionComments
 {
@@ -13,34 +12,9 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
     public class DocumentActionCommentViewModelBuilder
     {
         /// <summary>
-        /// Service for interaction with <see cref="DocumentActionComment"/> entities.
-        /// </summary>
-        private readonly IDocumentActionCommentService _documentActionCommentService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="ImsDocument"/> entities.
-        /// </summary>
-        private readonly IImsDocumentService _imsDocumentService;
-
-        /// <summary>
         /// The <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/>s are in context of.
         /// </summary>
         private ImsDocument _imsDocument;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DocumentActionCommentViewModelBuilder"/> class.
-        /// </summary>
-        /// <param name="documentActionCommentService">Service for interaction with <see cref="DocumentActionComment"/> entities.</param>
-        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
-        public DocumentActionCommentViewModelBuilder(
-            IDocumentActionCommentService documentActionCommentService,
-            IImsDocumentService imsDocumentService)
-        {
-            _documentActionCommentService = documentActionCommentService
-                ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null.");
-            _imsDocumentService = imsDocumentService
-                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
-        }
 
         /// <summary>
         /// Method for getting all the <see cref="DocumentActionComment"/>s for the given <see cref="ImsDocument"/> Id.
@@ -60,6 +34,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         public CommentViewModel Build()
         {
             Validate();
+
             var documentComments = _imsDocument.DocumentComments
                 .Select(comment => new DocumentActionCommentViewModel
                 {

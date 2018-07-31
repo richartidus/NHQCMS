@@ -45,40 +45,6 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
         }
 
         /// <summary>
-        /// Ensures that when given null, it throws an <see cref="ArgumentNullException"/>
-        /// </summary>
-        [TestMethod]
-        public void InitializeBuilder_GivenNullDocumentActionCommentService_ThrowsArgumentNullException()
-        {
-            try
-            {
-                _builderToTest = new DocumentActionCommentViewModelBuilder(null, _imsDocumentService.Object);
-                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("documentActionCommentService", ex.ParamName);
-            }
-        }
-
-        /// <summary>
-        /// Ensures that when given null, it throws an <see cref="ArgumentNullException"/>
-        /// </summary>
-        [TestMethod]
-        public void InitializeBuilder_GivenImsDocumentService_ThrowsArgumentNullException()
-        {
-            try
-            {
-                _builderToTest = new DocumentActionCommentViewModelBuilder(_documentActionCommentService.Object, null);
-                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("imsDocumentService", ex.ParamName);
-            }
-        }
-
-        /// <summary>
         /// Ensures that when calling build without calling GetComments, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
@@ -86,7 +52,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
         {
             try
             {
-                _builderToTest = new DocumentActionCommentViewModelBuilder(_documentActionCommentService.Object, _imsDocumentService.Object);
+                _builderToTest = new DocumentActionCommentViewModelBuilder();
                 _builderToTest
                     .Build();
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
@@ -107,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
             const int commentCount = 5;
             document.DocumentComments = DocumentActionCommentModels.GetValidComments(commentCount);
 
-            _builderToTest = new DocumentActionCommentViewModelBuilder(_documentActionCommentService.Object, _imsDocumentService.Object);
+            _builderToTest = new DocumentActionCommentViewModelBuilder();
             var viewModel = _builderToTest
                 .SetDocument(document)
                 .Build();

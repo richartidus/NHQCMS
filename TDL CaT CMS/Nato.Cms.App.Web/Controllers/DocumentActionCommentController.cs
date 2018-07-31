@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _documentActionCommentService = documentActionCommentService
                 ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null.");
-            _documentActionCommentViewModelBuilder = new DocumentActionCommentViewModelBuilder(documentActionCommentService, imsDocumentService);
+            _documentActionCommentViewModelBuilder = new DocumentActionCommentViewModelBuilder();
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
             _documentActionCommentDomainModelBuilder = new DocumentActionCommentDomainModelBuilder(imsDocumentService);
