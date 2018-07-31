@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.DocumentActionComments
         /// <summary>
         /// Gets or sets the comments of the <see cref="ImsDocument"/>.
         /// </summary>
-        public List<DocumentActionCommentViewModel> DocumentComments { get; set; }
+        public IEnumerable<DocumentActionCommentViewModel> DocumentComments { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the <see cref="ImsDocument"/> is open to comments.

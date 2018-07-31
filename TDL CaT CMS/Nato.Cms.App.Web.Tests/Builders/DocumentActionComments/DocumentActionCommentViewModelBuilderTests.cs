@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Builders.DocumentActionComments;
@@ -79,7 +80,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
                 .Build();
 
             Assert.AreEqual(document.Id, viewModel.DocumentId);
-            Assert.AreEqual(commentCount, viewModel.DocumentComments.Count);
+            Assert.AreEqual(commentCount, viewModel.DocumentComments.Count());
             Assert.AreEqual(null, viewModel.Comment);
         }
     }
