@@ -26,16 +26,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IImsDocumentService _imsDocumentService;
 
         /// <summary>
-        /// <see cref="DocumentActionCommentViewModelBuilder"/> for building <see cref="DocumentActionCommentViewModel"/>s.
-        /// </summary>
-        private readonly DocumentActionCommentViewModelBuilder _documentActionCommentViewModelBuilder;
-
-        /// <summary>
-        /// <see cref="DocumentActionCommentDomainModelBuilder"/> for building a <see cref="DocumentActionComment"/>.
-        /// </summary>
-        private readonly DocumentActionCommentDomainModelBuilder _documentActionCommentDomainModelBuilder;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentActionCommentController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -51,10 +41,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _documentActionCommentService = documentActionCommentService
                 ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null.");
-            _documentActionCommentViewModelBuilder = new DocumentActionCommentViewModelBuilder();
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
-            _documentActionCommentDomainModelBuilder = new DocumentActionCommentDomainModelBuilder(imsDocumentService);
         }
 
         /// <summary>
@@ -67,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var document = _imsDocumentService.Get(documentId);
 
-            var viewModel = _documentActionCommentViewModelBuilder
+            var viewModel = new DocumentActionCommentViewModelBuilder()
                 .SetDocument(document)
                 .Build();
 
@@ -90,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var domainModel = _documentActionCommentDomainModelBuilder
+                    var domainModel = new DocumentActionCommentDomainModelBuilder(_imsDocumentService)
                         .SetViewModel(model)
                         .SetAuthor(GetCurrentUser())
                         .Build();
