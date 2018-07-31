@@ -42,8 +42,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
                     Author = comment.Author.DisplayName,
                     TimeSubmitted = comment.TimeSubmitted
                 })
-                .OrderBy(comment => comment.TimeSubmitted)
-                .ToList();
+                .OrderBy(comment => comment.TimeSubmitted);
 
             var viewModel = new CommentViewModel()
             {
