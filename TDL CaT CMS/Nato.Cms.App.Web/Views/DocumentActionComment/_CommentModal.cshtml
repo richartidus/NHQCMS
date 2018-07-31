@@ -17,6 +17,7 @@
         @{ Html.RenderPartial("_CommentContainer", Model.DocumentComments); }
     </div>
     <div class="modal-footer">
+        @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.DocumentId)
         @if (Model.OpenForComments)
         {

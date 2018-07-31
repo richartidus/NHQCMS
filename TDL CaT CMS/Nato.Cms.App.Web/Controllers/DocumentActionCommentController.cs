@@ -81,6 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The <see cref="CommentViewModel"/> to build the <see cref="DocumentActionComment"/> with.</param>
         /// <returns>Default <see cref="ActionResult"/>.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult AddComment(CommentViewModel model)
         {
             var returnResult = default(ActionResult);
