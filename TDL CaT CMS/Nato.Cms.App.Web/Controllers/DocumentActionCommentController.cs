@@ -39,12 +39,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// <see cref="DocumentActionCommentViewModelBuilder"/> for building <see cref="DocumentActionCommentViewModel"/>s.
         /// </summary>
-        private DocumentActionCommentViewModelBuilder _documentActionCommentViewModelBuilder;
+        private readonly DocumentActionCommentViewModelBuilder _documentActionCommentViewModelBuilder;
 
         /// <summary>
         /// <see cref="DocumentActionCommentDomainModelBuilder"/> for building a <see cref="DocumentActionComment"/>.
         /// </summary>
-        private DocumentActionCommentDomainModelBuilder _documentActionCommentDomainModelBuilder;
+        private readonly DocumentActionCommentDomainModelBuilder _documentActionCommentDomainModelBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentActionCommentController"/> class.
