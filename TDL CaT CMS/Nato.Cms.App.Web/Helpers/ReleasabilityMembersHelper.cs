@@ -144,18 +144,6 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Method for getting the 'None' <see cref="Releasability"/>.
-        /// </summary>
-        /// <returns>The 'None' <see cref="Releasability"/>.</returns>
-        private Releasability GetNoneReleasability()
-        {
-            return _releasabilityRepository
-                .UnderlyingDbSet()
-                .Where(x => x.Name == Releasability.NoneName)
-                .SingleOrDefault();
-        }
-
-        /// <summary>
         /// Checks if a nation is included in any of the passed communities.
         /// </summary>
         /// <param name="communities">List of communities to look for a nation within.</param>
