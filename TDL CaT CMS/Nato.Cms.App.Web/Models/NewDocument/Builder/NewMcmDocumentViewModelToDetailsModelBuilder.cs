@@ -38,7 +38,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
-        public NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork unitOfWork, IReleasabilityService releasabilityService)
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
+        public NewMcmDocumentViewModelToDetailsModelBuilder(
+            UnitOfWork unitOfWork,
+            IReleasabilityService releasabilityService)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
@@ -146,6 +149,19 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
             if (!_viewModel.FrenchTranslationRequired.HasValue)
             {
                 throw new BuilderException("View model parameter is null.", nameof(_viewModel.FrenchTranslationRequired));
+            }
+
+            if (_viewModel.Releasability.ReleasabilityId == null)
+            {
+                var publicId = _unitOfWork.GetRepository<Classification>()
+                    .UnderlyingDbSet()
+                    .Single(x => x.Name == Classification.PublicName)
+                    .Id;
+
+                if (_viewModel.Classification.ClassificationId != publicId)
+                {
+                    throw new BuilderException("View model parameter is null.", nameof(_viewModel.Releasability.ReleasabilityId));
+                }
             }
         }
     }
