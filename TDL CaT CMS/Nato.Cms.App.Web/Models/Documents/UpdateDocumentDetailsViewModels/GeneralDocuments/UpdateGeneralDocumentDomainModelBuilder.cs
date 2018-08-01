@@ -56,19 +56,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
             }
 
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_generalDocumentViewModel.Classification.ClassificationId.Value);
-            if (_generalDocumentViewModel.Releasability.ReleasabilityId == null
-                && revision.Classification.Name == Classification.PublicName)
-            {
-                revision.Releasability = UnitOfWork.GetRepository<Releasability>()
-                    .UnderlyingDbSet()
-                    .Where(x => x.Name == Releasability.NoneName)
-                    .SingleOrDefault();
-            }
-            else
-            {
-                revision.Releasability = ReleasabilityMembersHelper
-                .DetermineReleasabilityFromViewModel(_generalDocumentViewModel.Releasability.ReleasabilityId, _generalDocumentViewModel.Releasability.OriginatorsChoiceMembers);
-            }
+            revision.Releasability = ReleasabilityMembersHelper
+            .DetermineReleasabilityFromViewModel(_generalDocumentViewModel.Releasability.ReleasabilityId, _generalDocumentViewModel.Releasability.OriginatorsChoiceMembers);
 
             return generalDocument;
         }

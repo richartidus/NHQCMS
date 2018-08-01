@@ -489,19 +489,10 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = UnitOfWork.GetRepository<Meeting>().Get(model.Id);
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
-            if (model.Releasability == null || model.Releasability.ReleasabilityId == null)
-            {
-                model.Releasability = _releasabilityEditorModelBuilder
-                .SetEditorUser(GetCurrentUser())
-                .Build();
-            }
-            else
-            {
-                model.Releasability = _releasabilityEditorModelBuilder
-                .SetEditorUser(GetCurrentUser())
-                .SetSelectedReleasability(meeting.Releasability)
-                .Build();
-            }
+            model.Releasability = _releasabilityEditorModelBuilder
+            .SetEditorUser(GetCurrentUser())
+            .SetSelectedReleasability(meeting.Releasability)
+            .Build();
 
             model.Classification = _classificationEditorModelBuilder
                 .Build();

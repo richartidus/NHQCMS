@@ -99,21 +99,11 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             viewModel.Classification = _classificationEditorModelBuilder
                 .SetSelectedClassification(BaseDocument.Classification.Id)
                 .Build();
-            if (BaseDocument.Releasability.Name == Releasability.NoneName)
-            {
-                viewModel.Releasability = _releasabilityEditorModelBuilder
-                    .SetEditorUser(_currentUser)
-                    .SetModelBuilding(viewModel.Releasability)
-                    .Build();
-            }
-            else
-            {
-                viewModel.Releasability = _releasabilityEditorModelBuilder
-                    .SetEditorUser(_currentUser)
-                    .SetModelBuilding(viewModel.Releasability)
-                    .SetSelectedReleasability(BaseDocument.Releasability)
-                    .Build();
-            }
+            viewModel.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(_currentUser)
+                .SetModelBuilding(viewModel.Releasability)
+                .SetSelectedReleasability(BaseDocument.Releasability)
+                .Build();
         }
     }
 }

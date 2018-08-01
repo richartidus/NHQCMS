@@ -84,10 +84,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    if (classification.Name == Classification.PublicName)
-                    {
-                        releasability = _releasabilityService.GetNoneReleasability();
-                    }
                     var newRevision = document.NewRevision(classification, releasability);
                     documentRepository.Save(document);
 
@@ -135,11 +131,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    if (classification.Name == Classification.PublicName)
-                    {
-                        releasability = _releasabilityService.GetNoneReleasability();
-                    }
-
                     var newRevision = document.NewRevision(currentMeeting, classification, releasability);
                     documentRepository.Save(document);
 

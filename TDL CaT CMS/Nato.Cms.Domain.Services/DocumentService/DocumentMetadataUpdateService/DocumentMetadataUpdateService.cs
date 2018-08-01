@@ -93,12 +93,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
         /// <param name="user">User performing the action.</param>
         protected virtual void Validate(T document, User user)
         {
-            if (document.Classification.Name != Classification.PublicName
-                && document.Releasability == null)
-            {
-                throw new ModelInvalidException("Releasability", "Cannot be null.");
-            }
-
             ValidateCanEditMetadata(document, user);
         }
 
