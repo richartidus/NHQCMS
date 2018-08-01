@@ -16,13 +16,34 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
     public class NationService : DocumentOwnerService<Nation>, INationService
     {
         /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="NationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for access to the database.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public NationService(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        public NationService(
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService,
+            IReleasabilityService releasabilityService)
             : base(unitOfWork, sharePointWebService)
         {
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+        }
+
+        /// <summary>
+        /// Overriding the save method so that any new nations can be added to the none releasability.
+        /// </summary>
+        /// <param name="entityToSave">The entity to save.</param>
+        public override void Save(Nation entityToSave)
+        {
+            base.Save(entityToSave);
+            _releasabilityService.UpdateNoneReleasabilityNewNation(entityToSave);
         }
 
         /// <summary>
