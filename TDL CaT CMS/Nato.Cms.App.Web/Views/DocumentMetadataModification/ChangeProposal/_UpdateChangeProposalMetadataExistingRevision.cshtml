@@ -1,6 +1,9 @@
 ﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals.UpdateChangeProposalDetailsViewModel
 @Html.HiddenFor(model => model.ConfigurationItemId)
 @Html.HiddenFor(model => model.Title)
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationInline.cshtml"); }
+</div>
 <div class="checkbox">
     <label>
         @Html.CheckBoxFor(model => model.Cir)
