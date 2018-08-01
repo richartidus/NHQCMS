@@ -38,6 +38,36 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for adding a <see cref="Nation"/> to the None <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="nation">The <see cref="Nation"/> to add to the None <see cref="Releasability"/>.</param>
+        public void UpdateNoneReleasabilityNewNation(Nation nation)
+        {
+            var none = GetNoneReleasability();
+            var nations = new List<Nation>();
+            nations.AddRange(none.AllNations);
+            nations.Add(nation);
+            nations.Distinct();
+            none.Nations = nations;
+            Save(none);
+        }
+
+        /// <summary>
+        /// Mehtod for adding a new <see cref="Community"/> to the None <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="community">The <see cref="Community"/> to add to the <see cref="Releasability"/>.</param>
+        public void UpdateNoneReleasabilityNewCommunity(Community community)
+        {
+            var none = GetNoneReleasability();
+            var communities = new List<Community>();
+            communities.AddRange(none.Communities);
+            communities.Add(community);
+            communities.Distinct();
+            none.Communities = communities;
+            Save(none);
+        }
+
+        /// <summary>
         /// Method for getting the 'None' <see cref="Releasability"/>.
         /// </summary>
         /// <returns>The 'None' <see cref="Releasability"/>.</returns>
