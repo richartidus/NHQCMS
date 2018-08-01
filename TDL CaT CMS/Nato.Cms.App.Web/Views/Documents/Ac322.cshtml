@@ -14,12 +14,14 @@
         }
     </div>
 </div>
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+</div>
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
     </div>
     <div class="panel-body">
-
         <div class="form-horizontal">
             <div class="form-group">
 
@@ -125,16 +127,34 @@
             </div>
         </div>
     </div>
+@if ((Model.CanEditMetaData && Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo)) || Model.CanCloseCommentPeriodOrSilenceProcedure)
+{
+    <div class="panel-footer">
+        @if (Model.CanEditMetaData && Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
+        {
+            @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
+        }
 
-    @if (Model.CanEditMetaData)
-    {
-        <div class="panel-footer">
-            @if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
-            {
-                @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
-            }
-        </div>
-    }
+        @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
+        {
+            @Ajax.ModalLink(
+                  "Close Comment Period / Silence Procedure",
+                  $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
+                  "CloseCommentPeriodOrSilenceProcedureModal",
+                  "Documents",
+                  new { id = Model.Id },
+                  new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
+        }
+
+        @Ajax.ModalLink(
+            "Comments",
+            "Comments",
+            "CommentModal",
+            "DocumentActionComment",
+            new { documentId = Model.Id },
+            new { @class = "btn btn-default"})
+    </div>
+}
 </div>
 
 <div id="ac322ReferencePanel" class="panel panel-primary">

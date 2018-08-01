@@ -1,0 +1,31 @@
+﻿using System;
+using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.App.Web.Models.DocumentActionComments
+{
+    /// <summary>
+    /// View model for viewing a <see cref="DocumentActionComment"/>.
+    /// </summary>
+    public class DocumentActionCommentViewModel
+    {
+        /// <summary>
+        /// Gets or sets the Comment.
+        /// </summary>
+        public string Comment { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Author of the comment.
+        /// </summary>
+        public string Author { get; set; }
+
+        /// <summary>
+        /// Gets or sets the time that the comment was submitted.
+        /// </summary>
+        public DateTimeOffset TimeSubmitted { get; set; }
+
+        /// <summary>
+        /// Gets a string version of the <see cref="TimeSubmitted"/> to convert to Zulu time.
+        /// </summary>
+        public string TimeSubmittedString => $"{TimeSubmitted.UtcDateTime:dd/MM/yyyy HH:mm:ss}Z";
+    }
+}

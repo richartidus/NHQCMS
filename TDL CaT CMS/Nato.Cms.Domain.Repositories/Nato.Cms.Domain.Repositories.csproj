@@ -161,6 +161,14 @@
     <Compile Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.Designer.cs">
       <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201807060816249_AddActionOfficersNotifiedToImsDocument.cs" />
+    <Compile Include="Migrations\201807060816249_AddActionOfficersNotifiedToImsDocument.Designer.cs">
+      <DependentUpon>201807060816249_AddActionOfficersNotifiedToImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201807311356455_AddDocumentActionComment.cs" />
+    <Compile Include="Migrations\201807311356455_AddDocumentActionComment.Designer.cs">
+      <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -172,6 +180,7 @@
     <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
     <Compile Include="Migrations\Seeders\SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder.cs" />
+    <Compile Include="Migrations\Seeders\SetActionOfficersNotifiedToTrueSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetMeetingAttendeeSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeCreatePermissionSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeSeeder.cs" />
@@ -190,6 +199,7 @@
     <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
+    <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
     <Compile Include="ModelMapping\GeneralDocumentMap.cs" />
     <Compile Include="ModelMapping\MeetingAttendeeMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
@@ -358,6 +368,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201806261409547_AddFirstOrLastMeetingToMeetingAttendees.resx">
       <DependentUpon>201806261409547_AddFirstOrLastMeetingToMeetingAttendees.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201807060816249_AddActionOfficersNotifiedToImsDocument.resx">
+      <DependentUpon>201807060816249_AddActionOfficersNotifiedToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201807311356455_AddDocumentActionComment.resx">
+      <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

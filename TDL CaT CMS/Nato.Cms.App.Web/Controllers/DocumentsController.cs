@@ -12,6 +12,7 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -103,6 +104,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -118,6 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/></param>
         /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -131,7 +138,8 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentCollaborationService collaborationService,
             IReleasabilityService releasabilityService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
-            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            ClassificationEditorModelBuilder classificationEditorModelBuilder,
+            IImsDocumentService imsDocumentService)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -152,6 +160,8 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService));
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
@@ -296,6 +306,42 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for loading the confirmation modal to close a Comment Period / Silence Procedure.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="ImsDocument"/> to end the Comment Period / Silence Procedure for.</param>
+        /// <returns>The confirmation modal.</returns>
+        [HttpGet]
+        [RequireActionOfficer("id", ResolverIdSource.DocumentId)]
+        public ActionResult CloseCommentPeriodOrSilenceProcedureModal(int id)
+        {
+            return PartialView(
+                "_CloseCommentPeriodOrSilenceProcedureConfirmationModal",
+                new CloseCommentPeriodOrSilenceProcedureConfirmationViewModel(id));
+        }
+
+        /// <summary>
+        /// Method for closing a Comment Period /Silence procedure.
+        /// </summary>
+        /// <param name="id">The Id of the document to close the Comment Period / Silence Procedure for.</param>
+        /// <returns>View with the document's Comment Period / Silence Procedure.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireActionOfficer("id", ResolverIdSource.DocumentId)]
+        public ActionResult CloseCommentPeriodOrSilenceProcedure(int id)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(id);
+            var actionType = EnumHelper.GetValueDisplayName<ImsDocumentActionType>(document.ActionType);
+
+            _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
+            TempData["Message"] = new ProcessViewModelMessage(
+                MessageType.Success,
+                $"Successfully ended {actionType} for Document: {document.DocumentNumber}.");
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Display document details.
         /// </summary>
         /// <param name="id">Database ID of the document to show details of.</param>
@@ -305,8 +351,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
             var requestedDocument = GetRepository<Document>().Get(id);
+            var currentUser = GetCurrentUser();
 
-            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, GetCurrentUser());
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, currentUser);
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
@@ -314,18 +361,16 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = builder.Build(
                 _documentRevisionService,
                 _collaborationService,
+                _imsDocumentService,
                 requestedDocument,
-                GetCurrentUser(),
+                currentUser,
                 UnitOfWork);
+
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
-                var model = (ImsDocumentViewModelBase)viewModel;
-
-                var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());
-                model.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
-                result = View(builder.ViewName, model);
+                result = View(builder.ViewName, viewModel as ImsDocumentViewModelBase);
             }
             else
             {
