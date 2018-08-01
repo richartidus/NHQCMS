@@ -1,5 +1,5 @@
 ﻿'use strict';
-function ReleasabilityEditor(editor, modalEditor) {
+function ReleasabilityEditor(editor, modalEditor, noneName) {
     /// Functions needed for the Releasability editors.
 
     /// <field name="_self" type="Object">Object of the current instance.</field>
@@ -7,6 +7,9 @@ function ReleasabilityEditor(editor, modalEditor) {
 
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
     var _editor = editor;
+
+    /// <field name="_noneName" type="String">The name of the None releasability.</field>
+    var _noneName = noneName;
 
     /// <field name="_modalEditor" type="Boolean">True if originators choice options appear in a modal. False if inline.</field>
     var _modalEditor = modalEditor;
@@ -43,6 +46,15 @@ function ReleasabilityEditor(editor, modalEditor) {
             $(_editor).find('.releasability-dropdown').removeAttr('disabled', 'disabled');
             $(_editor).find('.releasability-dropdown option:contains(None)').removeAttr('selected', 'selected');
         });
+
+        $('form').submit(function (sender) {
+            if ($(sender.target).valid()) {
+                if ($('.releasability-dropdown').find(":selected").text() === _noneName) {
+                    $(".releasability-dropdown").removeAttr("disabled");
+                    $(".releasability-dropdown").attr("readonly", "readonly");
+                }
+            }
+        });
     }
 
     this.updateOriginatorsChoiceVisibility = function () {
@@ -63,13 +75,13 @@ function ReleasabilityEditor(editor, modalEditor) {
     }
 }
 
-ReleasabilityEditor.initialise = function (container, modalEditor) {
+ReleasabilityEditor.initialise = function (container, modalEditor, noneName) {
     /// Initialises the provided Releasability editor.
     /// <param name="container" type="Object">jQuery object of the editor container.</param>
     /// <param name="modalEditor" type="Boolean">True if originators choice options appear in a modal. False if inline.</param>
     /// <returns type="Object">The created editor JS object.</returns>
 
-    var editorJsInstance = new ReleasabilityEditor(container, modalEditor);
+    var editorJsInstance = new ReleasabilityEditor(container, modalEditor, noneName);
     editorJsInstance.initialiseEditor();
 
     return editorJsInstance;
