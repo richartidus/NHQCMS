@@ -1,4 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers.UpdatePaperDetailsViewModel
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationInline.cshtml"); }
+</div>
 <div class="form-group">
     @Html.LabelFor(model => model.Title)
     @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
@@ -6,9 +9,8 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ClassificationId)
-    @Html.DropDownListFor(model => Model.ClassificationId, Model.Classifications, new { @class = "form-control" })
-    @Html.ValidationMessageFor(model => model.ClassificationId)
+    @Html.LabelFor(model => model.Classification)
+    @Html.EditorFor(model => Model.Classification)
 </div>
-
+@Html.LabelFor(model => model.Releasability)
 @Html.EditorFor(model => model.Releasability)

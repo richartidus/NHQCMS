@@ -12,6 +12,11 @@ namespace Nato.Cms.Domain.Models
     public class Releasability : DataStoreEntityBase
     {
         /// <summary>
+        /// Constant string for the name of the 'None' releasability.
+        /// </summary>
+        public const string NoneName = "None";
+
+        /// <summary>
         /// Maximum allowed length for <see cref="Name"/>.
         /// </summary>
         public const int NameMaxLength = 60;
@@ -88,7 +93,6 @@ namespace Nato.Cms.Domain.Models
             get
             {
                 var displayName = Name;
-
                 if (OriginatorsChoice)
                 {
                     displayName = GetOriginatorsChoiceDisplayName();

@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -8,11 +7,12 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Nations;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -24,6 +24,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     [TestClass]
     public class NationControllerTests
     {
+        /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<INationService> _nationService;
+
         /// <summary>
         /// Number of times the save method of the sample nation repository has been called
         /// </summary>
@@ -37,6 +42,23 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestInitialize]
         public void InitialiseTests()
         {
+            var communities = new List<Community>()
+            {
+                CommunityModels.GetValidCommunity()
+            };
+
+            var returnedNations = new List<Nation>()
+            {
+                NationModels.GetValidNation(1),
+                NationModels.GetValidNation(2),
+                NationModels.GetValidNation(3),
+                NationModels.GetValidNation(4),
+                NationModels.GetValidNation(5)
+            };
+
+            _nationService = new Mock<INationService>();
+            _nationService.Setup(x => x.Get(It.IsAny<int>(), false)).Returns(returnedNations.First());
+            _nationService.Setup(x => x.GetAll(false)).Returns(returnedNations.AsQueryable());
             mockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
             mockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockCommunitySetup().Object);
             PrepareSampleNationRepository();
@@ -100,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var returnedAction = controller.New(viewModel);
 
-            Assert.AreEqual(1, m_SampleNationRepositoryCallCount);
+            _nationService.Verify(x => x.Create(It.IsAny<Nation>()), Times.Once());
             Assert.IsNotNull(returnedAction as RedirectToRouteResult);
         }
 
@@ -135,33 +157,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void IndexAction_Test()
         {
-            var mockNationRepo = new Mock<GenericRepository<Nation>>();
-
-            var nato = new Community("North Atlantic Treaty Organisation", "NATO");
-            var communities = new List<Community>()
-            {
-                nato
-            };
-
-            mockNationRepo.Setup(m => m.Get(false)).Returns(
-                    new List<Nation>()
-                    {
-                        new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US", Communities = communities },
-                        new Nation("United Kingdom") { Abbreviation = "GBR", ShortAbbreviation = "UK", Communities = communities },
-                        new Nation("Germany") { Abbreviation = "DEU", ShortAbbreviation = "DE", Communities = communities },
-                        new Nation("France") { Abbreviation = "FRA", ShortAbbreviation = "FR", Communities = communities },
-                        new Nation("Belgium") { Abbreviation = "BEL", ShortAbbreviation = "BE", Communities = communities },
-                        new Nation("Spain") { Abbreviation = "ESP", ShortAbbreviation = "ES", Communities = communities },
-                        new Nation("Italy") { Abbreviation = "ITA", ShortAbbreviation = "IT", Communities = communities }
-                    });
-            mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
             var controller = NewNationController(mockRepositoryFacade.Object);
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
             var model = view.Model as IEnumerable<NationViewModel>;
             Assert.IsNotNull(model);
-            Assert.AreEqual(7, model.Count());
+            Assert.AreEqual(5, model.Count());
         }
 
         /// <summary>
@@ -185,11 +187,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                     }
                 }
             };
+
             var controller = NewNationController(mockRepositoryFacade.Object);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
-            Assert.AreEqual(1, m_SampleNationRepositoryCallCount);
+            _nationService.Verify(service => service.Update(It.IsAny<Nation>(), It.IsAny<string>()), Times.Once());
             Assert.IsNotNull(result);
         }
 
@@ -226,10 +229,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void UpdateNationExceptionThrown_Test()
         {
             var mockNationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(new[] { NationModels.GetValidNation() });
-
-            mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
-                .Throws<Exception>();
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
+
+            _nationService
+                .Setup(service => service.Update(It.IsAny<Nation>(), It.IsAny<string>()))
+                .Throws<ModelInvalidException>();
+
             var viewModel = new NationViewModel()
             {
                 Id = 1,
@@ -250,111 +255,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Tests that attempting to save a new Nation saves the communities correctly.
-        /// </summary>
-        [TestMethod]
-        public void New_GivenViewModel_SavesCommunitiesCorrectly()
-        {
-            var savedNation = default(Nation);
-            var existingNations = new List<Nation>()
-            {
-                NationModels.GetValidNation()
-            };
-
-            var nationRepo = RepositoryMockingHelpers
-                .GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(existingNations);
-            nationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>(nation => savedNation = nation);
-            nationRepo.Setup(nationRepository => nationRepository.BeginTransaction()).Returns(new Mock<ITransaction>().Object);
-
-            var selectedCommunity = new Community("Example Community", "ECA", 1);
-
-            mockRepositoryFacade.RegisterMockRepository(nationRepo.Object);
-            var communitiesList = new List<CheckableListTableViewModel>()
-            {
-                new CheckableListTableViewModel()
-                {
-                    Id = selectedCommunity.Id,
-                    Checked = true,
-                    Forced = false,
-                    Label = "Example Community"
-                },
-                new CheckableListTableViewModel()
-                {
-                    Id = 2,
-                    Checked = false,
-                    Forced = false,
-                    Label = "Not Selected Community"
-                }
-            };
-
-            var nationViewModel = new NationViewModel()
-            {
-                Name = "Test Nation GBR",
-                Abbreviation = "TNG",
-                ShortAbbreviation = "TN",
-                Communities = communitiesList
-            };
-
-            var controller = NewNationController(mockRepositoryFacade.Object);
-
-            var returnResult = controller.New(nationViewModel);
-
-            Assert.IsTrue(savedNation.Communities.Count == 1);
-            Assert.AreEqual(selectedCommunity.Id, savedNation.Communities.First().Id);
-        }
-
-        /// <summary>
-        /// Tests that having no selected community generates a model error on calling
-        /// of the <see cref="NationController.New(NationViewModel)"/> method.
-        /// </summary>
-        [TestMethod]
-        public void New_GivenNoSelectedCommunity_AddsModelError()
-        {
-            var controller = NewNationController(mockRepositoryFacade.Object);
-            var viewModel = new NationViewModel()
-            {
-                Name = "Test Name",
-                Abbreviation = "TES",
-                ShortAbbreviation = "SA",
-                Communities = new List<CheckableListTableViewModel>()
-                {
-                    new CheckableListTableViewModel(),
-                    new CheckableListTableViewModel(),
-                    new CheckableListTableViewModel()
-                }
-            };
-            var result = controller.New(viewModel);
-            var error = controller.ViewData.ModelState[nameof(viewModel.Communities)];
-            Assert.AreEqual("A nation must have at least one Community associated.", error.Errors[0].ErrorMessage);
-        }
-
-        /// <summary>
-        /// Tests that have no selected community generates a model error on calling of the
-        /// <see cref="NationController.Update(NationViewModel)"/> method.
-        /// </summary>
-        [TestMethod]
-        public void Update_GivenNoSelectedCommunity_AddsModelError()
-        {
-            var controller = NewNationController(mockRepositoryFacade.Object);
-            var viewModel = new NationViewModel()
-            {
-                Id = 1,
-                Name = "Test Nation",
-                Abbreviation = "TES",
-                ShortAbbreviation = "TS",
-                Communities = new List<CheckableListTableViewModel>()
-                {
-                    new CheckableListTableViewModel(),
-                    new CheckableListTableViewModel(),
-                    new CheckableListTableViewModel()
-                }
-            };
-            var result = controller.Update(viewModel);
-            var error = controller.ViewData.ModelState[nameof(viewModel.Communities)];
-            Assert.AreEqual("A nation must have at least one Community associated.", error.Errors[0].ErrorMessage);
-        }
-
-        /// <summary>
         /// Prepares the sample nation repository for use in a test
         /// </summary>
         private void PrepareSampleNationRepository()
@@ -371,24 +271,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Prepares the sample community repository for use in a tests
-        /// </summary>
-        private void PrepareSampleCommunityRepository()
-        {
-            // var mockCommunityRepo = new Mock<ICommunityRepository>();
-            // mockCommunityRepo.Setup(m => m.Get(false)).Returns
-            // (
-            // new List<Community>()
-            // {
-            // new Community("NATO"),
-            // new Community("EAPC"),
-            // new Community("PfP")
-            // }
-            // );
-            // mockRepositoryFacade.CommunityRepository = mockCommunityRepo.Object;
-        }
-
-        /// <summary>
         /// Create and return a new <see cref="NationController"/>.
         /// </summary>
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> that the Nation Controller is constructed of.</param>
@@ -398,7 +280,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             return new NationController(
                 It.IsAny<ILogger>(),
                 unitOfWork,
-                new Mock<ISharePointWebService>().Object);
+                _nationService.Object);
         }
     }
 }

@@ -6,7 +6,8 @@ namespace Nato.Cms.Domain.Models
     /// <summary>
     /// Model for Classifications
     /// </summary>
-    public class Classification : DataStoreEntityBase, IPositionalEntity
+    public class Classification
+        : DataStoreEntityBase, IPositionalEntity
     {
         /// <summary>
         /// Gets the name of the Public Classification.

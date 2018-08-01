@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -33,26 +34,24 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">The unit of work the factory will use</param>
         /// <param name="currentUser">The user attempting to view the create extension view page</param>
+        /// <param name="sourceGroup">The group that the document is being published to.</param>
         /// <param name="document">The base document that the ac322 document extension derives from</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/>.</param>
         public NewAc322ExtensionViewModelFactory(
             UnitOfWork unitOfWork,
             User currentUser,
             Group sourceGroup,
             Ac322Document document,
             IImsHeaderLogoFileService imsHeaderLogoService,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
-            if (document == null)
-            {
-                throw new ArgumentNullException("document", "Document cannot be null.");
-            }
-
             _imsHeaderLogoService = new ImsHeaderLogoService(unitOfWork, imsHeaderLogoService);
 
-            _BaseAc322Document = document;
+            _BaseAc322Document = document ?? throw new ArgumentNullException(nameof(document), "Document cannot be null.");
         }
 
         public override NewAc322ExtensionViewModel Build()
@@ -61,7 +60,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 UnitOfWork,
                 CurrentUser,
                 SourceGroup,
-                ReleasabilityEditorModelBuilder);
+                ReleasabilityEditorModelBuilder,
+                ClassificationEditorModelBuilder);
             ViewModelBeingBuilt = documentViewFactory.Build();
             ViewModelBeingBuilt.Ac322DocumentId = _BaseAc322Document.Id;
             ViewModelBeingBuilt.ActionType = _BaseAc322Document.ActionType;
@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             ViewModelBeingBuilt.ActionOfficers.SelectedValuesString = string.Join(";", _BaseAc322Document.ActionOfficers.Select(user => user.Id));
             ViewModelBeingBuilt.ActionSheetRequired = _BaseAc322Document.ActionSheetRequired;
             ViewModelBeingBuilt.Addressee = _BaseAc322Document.Addressee;
-            ViewModelBeingBuilt.ClassificationId = _BaseAc322Document.Classification.Id;
+            ViewModelBeingBuilt.Classification.ClassificationId = _BaseAc322Document.Classification.Id;
             ViewModelBeingBuilt.EndOfCommentOrSilence = _BaseAc322Document.EndOfCommentOrSilence.HasValue
                 ? _BaseAc322Document.EndOfCommentOrSilence.Value.Date
                 : default(DateTime);

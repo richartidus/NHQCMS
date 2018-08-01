@@ -1,4 +1,5 @@
-﻿using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+﻿using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
@@ -21,11 +22,22 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="sourceGroup">The group that the view model is for.</param>
         /// <param name="currentUser">User the view is for.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
-        public NewGeneralDocumentViewModelBuilder(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/>.</param>
+        public NewGeneralDocumentViewModelBuilder(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group sourceGroup,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
             _baseFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewGeneralDocumentViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
+                new NewCapabilityTeamDocumentViewModelFactory<NewGeneralDocumentViewModel>(
+                    UnitOfWork,
+                    CurrentUser,
+                    SourceGroup,
+                    ReleasabilityEditorModelBuilder,
+                    ClassificationEditorModelBuilder);
         }
 
         /// <summary>

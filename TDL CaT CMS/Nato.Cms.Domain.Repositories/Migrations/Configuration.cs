@@ -68,6 +68,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Converts old implementations of MeetingAttendees to the new implementation of MeetingAttendees.
             new SetMeetingAttendeeSeeder(context).Seed();
+
+            // Set 'None' releasability to include all Nations and Communities.
+            new SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder(context).Seed();
         }
     }
 }

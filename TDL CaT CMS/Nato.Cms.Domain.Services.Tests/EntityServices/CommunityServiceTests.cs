@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.EntityServices
@@ -19,19 +20,50 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
     public class CommunityServiceTests
     {
         /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IReleasabilityService> _releasabilityService;
+
+        /// <summary>
+        /// Initializes the tests.
+        /// </summary>
+        [TestInitialize]
+        public void Initialize()
+        {
+            _releasabilityService = new Mock<IReleasabilityService>();
+        }
+
+        /// <summary>
         ///  Ensures that providing null to the constructor throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void CommunityService_GivenNull_ThrowsArgumentNullException()
+        public void CommunityService_GivenNullUnitOfWork_ThrowsArgumentNullException()
         {
             try
             {
-                var communityService = new CommunityService(null);
+                var communityService = new CommunityService(null, _releasabilityService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("unitOfWork", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        ///  Ensures that providing null to the constructor throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void CommunityService_GivenNullReleasabilityService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var communityService = new CommunityService(GetTestUnitOfWork().Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("releasabilityService", ex.ParamName);
             }
         }
 
@@ -44,7 +76,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var mockUnitOfWork = GetTestUnitOfWork();
             var communityToSave = new Community("Unique Community", "ABC", 4);
-            var service = new CommunityService(mockUnitOfWork.Object);
+            var service = new CommunityService(mockUnitOfWork.Object, _releasabilityService.Object);
 
             try
             {
@@ -66,7 +98,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var mockUnitOfWork = GetTestUnitOfWork();
             var communityToSave = new Community("Unique Community", "aBc", 4);
-            var service = new CommunityService(mockUnitOfWork.Object);
+            var service = new CommunityService(mockUnitOfWork.Object, _releasabilityService.Object);
 
             try
             {
@@ -88,7 +120,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var mockUnitOfWork = GetTestUnitOfWork();
             var communityToSave = new Community("Example Community 1", "CBA", 4);
-            var service = new CommunityService(mockUnitOfWork.Object);
+            var service = new CommunityService(mockUnitOfWork.Object, _releasabilityService.Object);
 
             try
             {
@@ -110,7 +142,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var mockUnitOfWork = GetTestUnitOfWork();
             var communityToSave = new Community("eXampLe ComMUnity 2", "CBA", 4);
-            var service = new CommunityService(mockUnitOfWork.Object);
+            var service = new CommunityService(mockUnitOfWork.Object, _releasabilityService.Object);
 
             try
             {
@@ -133,7 +165,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             var savedCommunity = default(Community);
             var mockUnitOfWork = GetTestUnitOfWork();
             var communityToSave = new Community("Example Unique Community", "EUC", 4);
-            var service = new CommunityService(mockUnitOfWork.Object);
+            var service = new CommunityService(mockUnitOfWork.Object, _releasabilityService.Object);
 
             mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Community>()
                 .Save(It.IsAny<Community>()))
@@ -152,7 +184,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void Save_GivenNUll_ThrowsModelInvalidException()
         {
             var mockUnitOfWork = GetTestUnitOfWork();
-            var service = new CommunityService(mockUnitOfWork.Object);
+            var service = new CommunityService(mockUnitOfWork.Object, _releasabilityService.Object);
 
             try
             {
