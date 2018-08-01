@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.Domain.Models;
-@model Nato.Cms.App.Web.Models.Meetings.MeetingViewModel
+﻿@model Nato.Cms.App.Web.Models.Meetings.MeetingViewModel
 
 @{
     ViewBag.Title = "New Meeting";
@@ -72,7 +71,7 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Create" class="btn btn-primary" />
+                    <input type="submit" value="Create" class="btn btn-primary"/>
                 </div>
             </div>
         </div>
@@ -86,7 +85,7 @@
 
 @Scripts.Render("~/bundles/jqueryval")
 
-<script type="text/javascript">
+<script>
     var postData = {
         id: '@Model.Id'
     };
