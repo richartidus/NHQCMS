@@ -33,8 +33,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>List of releasabilities that should be used in views.</returns>
         public IQueryable<Releasability> GetSelectableReleasabilities()
         {
-            return GetAll().Where(releasability => releasability.OriginatorsChoice == false
-            || releasability.Name == "None");
+            return GetAll().Where(releasability => releasability.OriginatorsChoice == false);
         }
 
         /// <summary>
