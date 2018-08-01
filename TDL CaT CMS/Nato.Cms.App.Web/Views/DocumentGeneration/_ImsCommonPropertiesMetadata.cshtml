@@ -1,7 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
 
 @Html.HiddenFor(model => model.SourceSubstructureId)
-@Html.ValidationSummary(false)
+
 <div class="form-group">
     @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
@@ -100,8 +100,6 @@
         @Html.ValidationMessageFor(model => model.Remarks)
     </div>
 </div>
-
-@{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationModal.cshtml"); }
 
 @Scripts.Render("~/bundles/jqueryval")
 
