@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -6,7 +7,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -20,19 +21,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interaction with <see cref="Community"/> entities.
         /// </summary>
-        private readonly CommunityService _communityService;
+        private readonly ICommunityService _communityService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CommunityController"/> class.
         /// </summary>
         /// <param name="logger">Logger used to log information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="communityService">Service for interaction with <see cref="Community"/> entities.</param>
         public CommunityController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ICommunityService communityService)
             : base(logger, unitOfWork)
         {
-            _communityService = new CommunityService(unitOfWork);
+            _communityService = communityService
+                ?? throw new ArgumentNullException(nameof(communityService), "Cannot be null.");
         }
 
         /// <summary>
