@@ -42,15 +42,18 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .Where(r => r.Name == "None")
                 .Single();
 
-            // Adding all Nations and Communities to 'None'.
-            //releasabilityNone.OriginatorsChoice = true;
-            releasabilityNone.Nations = new List<Nation>();
-            releasabilityNone.Nations.AddRange(allNations);
-            releasabilityNone.Communities = new List<Community>();
-            releasabilityNone.Communities.AddRange(allCommunities);
+            if (releasabilityNone.AllNations.Count() != allNations.Count
+                && releasabilityNone.Communities.Count() != allCommunities.Count)
+            {
+                // Adding all Nations and Communities to 'None'.
+                releasabilityNone.Nations = new List<Nation>();
+                releasabilityNone.Nations.AddRange(allNations);
+                releasabilityNone.Communities = new List<Community>();
+                releasabilityNone.Communities.AddRange(allCommunities);
 
-            // Commit changes.
-            DbContext.SaveChanges();
+                // Commit changes.
+                DbContext.SaveChanges();
+            }
         }
     }
 }
