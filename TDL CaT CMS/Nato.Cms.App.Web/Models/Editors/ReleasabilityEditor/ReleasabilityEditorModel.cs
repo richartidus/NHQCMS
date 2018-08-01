@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.Domain.Models;
@@ -14,6 +15,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         /// <summary>
         /// Gets or sets the selected <see cref="Releasability"/>.
         /// </summary>
+        [Required]
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
 
