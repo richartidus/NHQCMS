@@ -134,6 +134,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.DocumentMetadataUpdateS
                 _unitOfWork.Object, _documentRevisionService.Object, _permissionChecker.Object);
             var changeProposal = new Mock<ChangeProposal>();
             var revision = RevisionModels.GetValidRevision();
+            revision.Classification = ClassificationModels.GetValidClassification();
             changeProposal.Setup(document => document.Revisions).Returns(new List<Revision>() { revision });
             changeProposal.Setup(document => document.ConfigurationItem).Returns(ConfigurationItemModels.GetValidConfigurationItem());
             changeProposal.Setup(document => document.Group).Returns(revision.Meeting.Group);

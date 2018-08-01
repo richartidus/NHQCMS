@@ -1,0 +1,23 @@
+﻿@using Nato.Cms.Domain.Models;
+@model Nato.Cms.App.Web.Models.Editors.ClassificationEditor.ClassificationEditorModel
+@{
+    // Unique ID for use in view and JS; used to identify the editor instance.
+    var editorHtmlId = $"{Html.IdForModel()}-editor";
+}
+
+<div id="@editorHtmlId">
+    @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "classification-dropdown form-control", @id = "classificationDropDown", @onchange = "onClassificationChange()" })
+    @Html.ValidationMessageFor(model => model.ClassificationId)
+</div>
+
+<script type="text/javascript">
+    var _editor;
+
+    $(document).on('releasabilityEditorInitialised', $(document), function () {
+        _editor = ClassificationEditor.initialise($('#@editorHtmlId'), '@Classification.PublicName');
+    });
+
+    function onClassificationChange() {
+        _editor.onClassificationChange();
+    }
+</script>

@@ -37,6 +37,47 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for adding a <see cref="Nation"/> to the None <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="nation">The <see cref="Nation"/> to add to the None <see cref="Releasability"/>.</param>
+        public void UpdateNoneReleasabilityNewNation(Nation nation)
+        {
+            var none = GetNoneReleasability();
+            var nations = new List<Nation>();
+            nations.AddRange(none.AllNations);
+            nations.Add(nation);
+            nations.Distinct();
+            none.Nations = nations;
+            Save(none);
+        }
+
+        /// <summary>
+        /// Mehtod for adding a new <see cref="Community"/> to the None <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="community">The <see cref="Community"/> to add to the <see cref="Releasability"/>.</param>
+        public void UpdateNoneReleasabilityNewCommunity(Community community)
+        {
+            var none = GetNoneReleasability();
+            var communities = new List<Community>();
+            communities.AddRange(none.Communities);
+            communities.Add(community);
+            communities.Distinct();
+            none.Communities = communities;
+            Save(none);
+        }
+
+        /// <summary>
+        /// Method for getting the 'None' <see cref="Releasability"/>.
+        /// </summary>
+        /// <returns>The 'None' <see cref="Releasability"/>.</returns>
+        public Releasability GetNoneReleasability()
+        {
+            return GetAll()
+                .Where(releasability => releasability.Name == Releasability.NoneName)
+                .Single();
+        }
+
+        /// <summary>
         /// Ensures that a <see cref="Releasability"/> is in a valid state to be committed to a data store.
         /// </summary>
         /// <param name="releasability">The <see cref="Releasability"/> to validate.</param>
@@ -58,6 +99,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 modelErrors.Add(string.Empty, "A Community or Nation must be selected.");
             }
+
+            if (IsNoneReleasability(releasability))
+            {
+                modelErrors.Add(nameof(releasability.Name), $"The Releasability '{Releasability.NoneReleasabilityName}' cannot be modified.");
+            }
         }
 
         /// <summary>
@@ -70,6 +116,20 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return Repository
                 .Get(repoReleasability => repoReleasability.Id != releasability.Id, true)
                 .Any(repoReleasability => string.Equals(repoReleasability.Name, releasability.Name, System.StringComparison.CurrentCultureIgnoreCase));
+        }
+
+        /// <summary>
+        /// Method for determining if the <see cref="Releasability"/> given is the None <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="releasabilityToCheck">The <see cref="Releasability"/> to check.</param>
+        /// <returns>True or false.</returns>
+        private bool IsNoneReleasability(Releasability releasabilityToCheck)
+        {
+            var noneReleasability = GetAll()
+                .Where(releasability => releasability.Name == Releasability.NoneReleasabilityName)
+                .Single();
+
+            return releasabilityToCheck == noneReleasability;
         }
 
         /// <summary>

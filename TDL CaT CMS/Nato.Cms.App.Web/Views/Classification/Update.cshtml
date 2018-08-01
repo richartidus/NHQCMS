@@ -11,7 +11,7 @@
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            @Html.ValidationSummary(true)
+            @Html.ValidationSummary(false, "Unable to update the classification.", new { @class = "alert alert-danger" }, "strong")
             @Html.HiddenFor(model => model.Id)
 
             <div class="form-group">
@@ -24,7 +24,7 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-3">
-                    <input type="submit" value="Update" class="btn btn-primary"/>
+                    <input type="submit" value="Update" class="btn btn-primary" />
                 </div>
             </div>
         </div>

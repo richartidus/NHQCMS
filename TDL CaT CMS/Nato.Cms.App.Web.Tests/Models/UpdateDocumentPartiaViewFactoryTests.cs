@@ -3,11 +3,13 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Models
@@ -34,6 +36,16 @@ namespace Nato.Cms.App.Web.Tests.Models
         private ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
+        /// Builder to build a <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        private ClassificationEditorModelBuilder _classificationEditorModelBuilder;
+
+        /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IClassificationService> _classificationService;
+
+        /// <summary>
         /// Setup the enviornment for the tests.
         /// </summary>
         [TestInitialize]
@@ -49,7 +61,9 @@ namespace Nato.Cms.App.Web.Tests.Models
             _unitOfWork.RegisterMockRepository(releasabilityRepo.Object);
 
             _user = UserModels.GetValidUser();
+            _classificationService = new Mock<IClassificationService>();
             _releasabilityEditorModelBuilder = ReleasabilityEditorModelBuilderMocker.GetMockedBuilder();
+            _classificationEditorModelBuilder = ClassificationEditorModelBuilderMocker.GetMockedBuilder();
         }
 
         /// <summary>
@@ -60,7 +74,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             try
             {
-                var factory = new UpdateDocumentPartialViewFactory(null, MockObject.Get<User>(), _releasabilityEditorModelBuilder);
+                var factory = new UpdateDocumentPartialViewFactory(null, MockObject.Get<User>(), _classificationService.Object, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -77,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             try
             {
-                var factory = new UpdateDocumentPartialViewFactory(MockObject.Get<UnitOfWork>(), null, _releasabilityEditorModelBuilder);
+                var factory = new UpdateDocumentPartialViewFactory(MockObject.Get<UnitOfWork>(), null, _classificationService.Object, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -93,7 +107,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         [TestMethod]
         public void GetViewForDocument_GivenNull_ThrowsArgumentNullException()
         {
-            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _releasabilityEditorModelBuilder);
+            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _classificationService.Object, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             try
             {
                 factory.GetViewForDocument(null);
@@ -115,7 +129,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             const string partialViewName = "_UpdateChangeProposalMetadata.cshtml";
 
-            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _releasabilityEditorModelBuilder);
+            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _classificationService.Object,  _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var changeProposal = DocumentModels.GetValidChangeProposal();
             var view = factory.GetViewForDocument(changeProposal);
 
@@ -130,7 +144,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         [TestMethod]
         public void GetViewForDocument_GivenChangeProposal_ReturnsChangeProposalModel()
         {
-            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _releasabilityEditorModelBuilder);
+            var factory = new UpdateDocumentPartialViewFactory(_unitOfWork.Object, _user, _classificationService.Object, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var changeProposal = DocumentModels.GetValidChangeProposal();
             var view = factory.GetViewForDocument(changeProposal);
 

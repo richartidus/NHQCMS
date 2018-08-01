@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
@@ -25,6 +26,7 @@ using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
@@ -58,6 +60,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IImsHeaderLogoFileService _imsHeaderLogoService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
@@ -65,14 +72,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/>.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            IReleasabilityService releasabilityService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -81,16 +92,27 @@ namespace Nato.Cms.App.Web.Controllers
                 logger,
                 _imsHeaderLogoService,
                 groupLogoService,
-                documentRevisionService);
+                documentRevisionService,
+                releasabilityService);
             _groupService = new GroupService(unitOfWork);
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
-            ReleasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            ReleasabilityEditorModelBuilder = releasabilityEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            ClassificationEditorModelBuilder = classificationEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder));
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
         /// <summary>
         /// Gets the builder for <see cref="ReleasabilityEditorModel"/>.
         /// </summary>
         protected ReleasabilityEditorModelBuilder ReleasabilityEditorModelBuilder { get; }
+
+        /// <summary>
+        /// Gets the builder for <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        protected ClassificationEditorModelBuilder ClassificationEditorModelBuilder { get; }
 
         /// <summary>
         /// Index for document generation, gets user to select the group they wish to generate a document for.
@@ -146,34 +168,49 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var currentUser = GetCurrentUser();
-                var group = GetRepository<Group>().Get(model.GroupId);
-                var currentMeeting = group.CurrentMeeting;
-
-                var workingPaperModel = new DocumentModel
+                try
                 {
-                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
-                    Author = currentUser,
-                    Meeting = currentMeeting,
-                    Title = model.Title,
-                    TemplateType = model.TemplateType
-                };
+                    var currentUser = GetCurrentUser();
+                    var group = GetRepository<Group>().Get(model.GroupId);
+                    var currentMeeting = group.CurrentMeeting;
 
-                var newDocumentId = default(int);
-                if (model.CreateTemplate)
-                {
-                    newDocumentId = _documentsService.GenerateNewWorkingPaper(
-                        workingPaperModel,
-                        GetSharePointContext());
+                    var workingPaperModel = new DocumentModel
+                    {
+                        Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
+                        Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                        model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
+                        Author = currentUser,
+                        Meeting = currentMeeting,
+                        Title = model.Title,
+                        TemplateType = model.TemplateType
+                    };
+
+                    var newDocumentId = default(int);
+                    if (model.CreateTemplate)
+                    {
+                        newDocumentId = _documentsService.GenerateNewWorkingPaper(
+                            workingPaperModel,
+                            GetSharePointContext());
+                    }
+                    else
+                    {
+                        newDocumentId = _documentsService.CreateNewWorkingPaper(workingPaperModel);
+                    }
+
+                    result = PartialView("_RedirectToDocumentPartial", newDocumentId);
                 }
-                else
+                catch (ModelInvalidException ex)
                 {
-                    newDocumentId = _documentsService.CreateNewWorkingPaper(workingPaperModel);
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    result =
+                    GetNewDocumentPartial(
+                        new NewDocumentPartialViewRequest()
+                        {
+                            DocumentTypeId = GetRepository<PaperDocumentType>().GetWorkingPaperType().Id,
+                            GroupId = model.GroupId
+                        });
                 }
-
-                result = PartialView("_RedirectToDocumentPartial", newDocumentId);
             }
             else
             {
@@ -244,34 +281,49 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var currentUser = GetCurrentUser();
-                var group = GetRepository<Group>().Get(model.GroupId);
-                var currentMeeting = group.CurrentMeeting;
-
-                var informationPaperModel = new DocumentModel
+                try
                 {
-                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
-                    Author = currentUser,
-                    Meeting = currentMeeting,
-                    Title = model.Title,
-                    TemplateType = model.TemplateType
-                };
+                    var currentUser = GetCurrentUser();
+                    var group = GetRepository<Group>().Get(model.GroupId);
+                    var currentMeeting = group.CurrentMeeting;
 
-                var newDocumentId = default(int);
-                if (model.CreateTemplate)
-                {
-                    newDocumentId = _documentsService.GenerateNewInformationPaper(
-                        informationPaperModel,
-                        GetSharePointContext());
+                    var informationPaperModel = new DocumentModel
+                    {
+                        Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
+                        Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                            model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
+                        Author = currentUser,
+                        Meeting = currentMeeting,
+                        Title = model.Title,
+                        TemplateType = model.TemplateType
+                    };
+
+                    var newDocumentId = default(int);
+                    if (model.CreateTemplate)
+                    {
+                        newDocumentId = _documentsService.GenerateNewInformationPaper(
+                            informationPaperModel,
+                            GetSharePointContext());
+                    }
+                    else
+                    {
+                        newDocumentId = _documentsService.CreateNewInformationPaper(informationPaperModel);
+                    }
+
+                    result = PartialView("_RedirectToDocumentPartial", newDocumentId);
                 }
-                else
+                catch (ModelInvalidException ex)
                 {
-                    newDocumentId = _documentsService.CreateNewInformationPaper(informationPaperModel);
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    result =
+                    GetNewDocumentPartial(
+                        new NewDocumentPartialViewRequest()
+                        {
+                            DocumentTypeId = GetRepository<PaperDocumentType>().GetInformationPaperType().Id,
+                            GroupId = model.GroupId
+                        });
                 }
-
-                result = PartialView("_RedirectToDocumentPartial", newDocumentId);
             }
             else
             {
@@ -305,16 +357,15 @@ namespace Nato.Cms.App.Web.Controllers
                     GroupId = viewModel.GroupId
                 });
             Response.StatusCode = 400;
-
             viewModel.AddModelStateErrors(ModelState);
 
             if (ModelState.IsValid)
             {
                 var generalDocumentModel = new NewGeneralDocumentModel
                 {
-                    Classification = GetRepository<Classification>().Get(viewModel.ClassificationId),
+                    Classification = GetRepository<Classification>().Get(viewModel.Classification.ClassificationId.Value),
                     Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        viewModel.Releasability.ReleasabilityId.Value, viewModel.Releasability.OriginatorsChoiceMembers),
+                        viewModel.Releasability.ReleasabilityId, viewModel.Releasability.OriginatorsChoiceMembers),
                     Author = GetCurrentUser(),
                     Title = viewModel.Title,
                     TemplateType = viewModel.TemplateType,
@@ -373,48 +424,60 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     throw new NullReferenceException("Type is required.");
                 }
-
-                var currentUser = GetCurrentUser();
-                var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
-
-                var currentMeeting = configurationItem.Group.CurrentMeeting;
-                var existingMultiLink = default(MultiDocumentGroup);
-                if (model.ExistingMultilinkId != null)
+                try
                 {
-                    existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
+                    var currentUser = GetCurrentUser();
+                    var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
+                    var currentMeeting = configurationItem.Group.CurrentMeeting;
+                    var existingMultiLink = default(MultiDocumentGroup);
+                    if (model.ExistingMultilinkId != null)
+                    {
+                        existingMultiLink = GetRepository<MultiDocumentGroup>().Get((int)model.ExistingMultilinkId);
+                    }
+
+                    var changeProposalModel = new ChangeProposalModel
+                    {
+                        Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
+                        Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                            model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
+                        Meeting = currentMeeting,
+                        Author = currentUser,
+                        Title = model.Title,
+                        ConfigurationItem = configurationItem,
+                        CoordinatedImplementation = model.Cir,
+                        Ned = model.Ned,
+                        NationalCode = model.NationalCode,
+                        MultiDocumentGroup = existingMultiLink,
+                        ChangeProposalType = model.Type.Value,
+                        TargetEdition = GetRepository<ConfigurationItemEdition>().Get(model.ConfigurationItemEditionId)
+                    };
+
+                    var newDocumentId = default(int);
+                    if (model.CreateTemplate)
+                    {
+                        newDocumentId =
+                            _documentsService.GenerateNewChangeProposal(
+                                changeProposalModel,
+                                GetSharePointContext()).Id;
+                    }
+                    else
+                    {
+                        newDocumentId = _documentsService.GenerateChangeProposal(changeProposalModel).Id;
+                    }
+
+                    result = PartialView("_RedirectToDocumentPartial", newDocumentId);
                 }
-
-                var changeProposalModel = new ChangeProposalModel
+                catch (ModelInvalidException ex)
                 {
-                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
-                    Meeting = currentMeeting,
-                    Author = currentUser,
-                    Title = model.Title,
-                    ConfigurationItem = configurationItem,
-                    CoordinatedImplementation = model.Cir,
-                    Ned = model.Ned,
-                    NationalCode = model.NationalCode,
-                    MultiDocumentGroup = existingMultiLink,
-                    ChangeProposalType = model.Type.Value,
-                    TargetEdition = GetRepository<ConfigurationItemEdition>().Get(model.ConfigurationItemEditionId)
-                };
-
-                var newDocumentId = default(int);
-                if (model.CreateTemplate)
-                {
-                    newDocumentId =
-                        _documentsService.GenerateNewChangeProposal(
-                            changeProposalModel,
-                            GetSharePointContext()).Id;
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    result = GetNewDocumentPartial(
+                    new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = GetRepository<CapabilityTeamDocumentType>().GetChangeProposalType().Id,
+                        GroupId = model.GroupId
+                    });
                 }
-                else
-                {
-                    newDocumentId = _documentsService.GenerateChangeProposal(changeProposalModel).Id;
-                }
-
-                result = PartialView("_RedirectToDocumentPartial", newDocumentId);
             }
             else
             {
@@ -480,6 +543,11 @@ namespace Nato.Cms.App.Web.Controllers
                 ViewData["ErrorMessage"] = ex.Message;
                 result = View("ErrorAlert");
             }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
+            }
 
             return result;
         }
@@ -498,20 +566,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var details = CreateNewAc322DocumentDetailsFromModel(model);
-
-                var newDocument = default(Ac322Document);
-                if (model.CreateTemplate)
+                try
                 {
-                    newDocument = _documentsService.GenerateNewAc322Document(details, GetSharePointContext());
-                }
-                else
-                {
-                    newDocument = _documentsService.GenerateNewAc322Document(details);
-                }
+                    var details = CreateNewAc322DocumentDetailsFromModel(model);
 
-                // create the document and create redirect action
-                result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+                    var newDocument = default(Ac322Document);
+                    if (model.CreateTemplate)
+                    {
+                        newDocument = _documentsService.GenerateNewAc322Document(details, GetSharePointContext());
+                    }
+                    else
+                    {
+                        newDocument = _documentsService.GenerateNewAc322Document(details);
+                    }
+
+                    // create the document and create redirect action
+                    result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    result = GetNewDocumentPartial(
+                    new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = GetRepository<ImsDocumentType>().GetAc322DocumentType().Id,
+                        GroupId = model.SourceSubstructureId
+                    });
+                }
             }
             else
             {
@@ -540,20 +622,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var details = CreateNewImsDetailsFromModel<NewImsDetails>(model);
-
-                var newDocument = default(ImstamDocument);
-                if (model.CreateTemplate)
+                try
                 {
-                    newDocument = _documentsService.GenerateNewImstamDocument(details, GetSharePointContext());
-                }
-                else
-                {
-                    newDocument = _documentsService.GenerateNewImstamDocument(details);
-                }
+                    var details = CreateNewImsDetailsFromModel<NewImsDetails>(model);
 
-                // create the document and create redirect action
-                result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+                    var newDocument = default(ImstamDocument);
+                    if (model.CreateTemplate)
+                    {
+                        newDocument = _documentsService.GenerateNewImstamDocument(details, GetSharePointContext());
+                    }
+                    else
+                    {
+                        newDocument = _documentsService.GenerateNewImstamDocument(details);
+                    }
+
+                    // create the document and create redirect action
+                    result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    result = GetNewDocumentPartial(
+                    new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = GetRepository<ImsDocumentType>().GetImstamDocumentType().Id,
+                        GroupId = model.SourceSubstructureId
+                    });
+                }
             }
             else
             {
@@ -582,20 +678,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var details = CreateNewNhqc3sDetailsFromModel(model);
-
-                var newDocument = default(Nhqc3sDocument);
-                if (model.CreateTemplate)
+                try
                 {
-                    newDocument = _documentsService.GenerateNewNhqc3sDocument(details, GetSharePointContext());
-                }
-                else
-                {
-                    newDocument = _documentsService.GenerateNewNhqc3sDocument(details);
-                }
+                    var details = CreateNewNhqc3sDetailsFromModel(model);
 
-                // create the document and create redirect action
-                result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+                    var newDocument = default(Nhqc3sDocument);
+                    if (model.CreateTemplate)
+                    {
+                        newDocument = _documentsService.GenerateNewNhqc3sDocument(details, GetSharePointContext());
+                    }
+                    else
+                    {
+                        newDocument = _documentsService.GenerateNewNhqc3sDocument(details);
+                    }
+
+                    // create the document and create redirect action
+                    result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    result = GetNewDocumentPartial(
+                    new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = GetRepository<ImsDocumentType>().GetNhqc3sDocumentType().Id,
+                        GroupId = model.SourceSubstructureId
+                    });
+                }
             }
             else
             {
@@ -828,20 +938,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var details = CreateNewExternalImsDocumentDetails(model);
-
-                var newDocument = default(ImsDocument);
-                if (model.CreateTemplate)
+                try
                 {
-                    newDocument = _documentsService.GenerateNewExternalImsDocument(details, GetSharePointContext());
-                }
-                else
-                {
-                    newDocument = _documentsService.GenerateNewExternalImsDocument(details);
-                }
+                    var details = CreateNewExternalImsDocumentDetails(model);
 
-                // create the document and create redirect action
-                result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+                    var newDocument = default(ImsDocument);
+                    if (model.CreateTemplate)
+                    {
+                        newDocument = _documentsService.GenerateNewExternalImsDocument(details, GetSharePointContext());
+                    }
+                    else
+                    {
+                        newDocument = _documentsService.GenerateNewExternalImsDocument(details);
+                    }
+
+                    // create the document and create redirect action
+                    result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    result = GetNewDocumentPartial(
+                    new NewDocumentPartialViewRequest()
+                    {
+                        DocumentTypeId = DetermineDocumentTypeIdFromEnum(model),
+                        GroupId = model.SourceSubstructureId
+                    });
+                }
             }
             else
             {
@@ -878,7 +1002,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelStateException();
                 }
 
-                var builder = new NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork)
+                var builder = new NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork, _releasabilityService)
                     .SetCreatedBy(GetCurrentUser())
                     .SetViewModel(model)
                     .Build();
@@ -894,6 +1018,11 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
             }
             catch (Exception exception)
             {
@@ -919,33 +1048,47 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var currentUser = GetCurrentUser();
-                var group = GetRepository<Group>().Get(model.GroupId);
-                var currentMeeting = group.CurrentMeeting;
-
-                var presentationModel = new PresentationModel
+                try
                 {
-                    Classification = GetRepository<Classification>().Get(model.ClassificationId),
-                    Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                        model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
-                    Author = currentUser,
-                    Meeting = currentMeeting,
-                    Title = model.Title
-                };
+                    var currentUser = GetCurrentUser();
+                    var group = GetRepository<Group>().Get(model.GroupId);
+                    var currentMeeting = group.CurrentMeeting;
 
-                var newDocumentId = default(int);
-                if (model.CreateTemplate)
-                {
-                    newDocumentId = _documentsService.GenerateNewPresentation(
-                        presentationModel,
-                        GetSharePointContext());
+                    var presentationModel = new PresentationModel
+                    {
+                        Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
+                        Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                            model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
+                        Author = currentUser,
+                        Meeting = currentMeeting,
+                        Title = model.Title
+                    };
+
+                    var newDocumentId = default(int);
+                    if (model.CreateTemplate)
+                    {
+                        newDocumentId = _documentsService.GenerateNewPresentation(
+                            presentationModel,
+                            GetSharePointContext());
+                    }
+                    else
+                    {
+                        newDocumentId = _documentsService.CreateNewPresentation(presentationModel);
+                    }
+
+                    result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
                 }
-                else
+                catch (ModelInvalidException ex)
                 {
-                    newDocumentId = _documentsService.CreateNewPresentation(presentationModel);
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    result = GetNewDocumentPartial(
+                    new NewDocumentPartialViewRequest
+                    {
+                        DocumentTypeId = GetRepository<PaperDocumentType>().GetPresentationType().Id,
+                        GroupId = model.GroupId
+                    });
                 }
-
-                result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
             }
             else
             {
@@ -1083,9 +1226,9 @@ namespace Nato.Cms.App.Web.Controllers
             var details = new T()
             {
                 Year = model.Year,
-                Classification = GetRepository<Classification>().Get(model.ClassificationId),
+                Classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value),
                 Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
+                        model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
                 Title = model.Title,
                 ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),
                 EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
@@ -1117,7 +1260,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Year = document.Year,
                 Classification = document.Classification,
                 Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers),
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers),
                 Title = model.Title,
                 TargetSubstructure = document.Group,
                 CapabilityTeam = document.CapabilityTeam,
@@ -1246,7 +1389,8 @@ namespace Nato.Cms.App.Web.Controllers
                 GetCurrentUser(),
                 _imsHeaderLogoService,
                 group,
-                ReleasabilityEditorModelBuilder);
+                ReleasabilityEditorModelBuilder,
+                ClassificationEditorModelBuilder);
             var viewConfiguration = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType);
             RequireCurrentUserHasGroupPermission(group, viewConfiguration.Permission);
 

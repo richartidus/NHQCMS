@@ -4,6 +4,9 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -16,6 +19,20 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     public class CommunityControllerTests
     {
         /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<ICommunityService> _communityService;
+
+        /// <summary>
+        /// Intializes the tests.
+        /// </summary>
+        [TestInitialize]
+        public void Initialize()
+        {
+            _communityService = new Mock<ICommunityService>();
+        }
+
+        /// <summary>
         /// Ensure the correct view is loaded for Index
         /// </summary>
         [TestMethod]
@@ -25,7 +42,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object);
+                mockContext.Object,
+                _communityService.Object);
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -42,7 +60,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object);
+                mockContext.Object,
+                _communityService.Object);
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -55,35 +74,19 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void NewActionModelSaving_Test()
         {
-            var testViewModels = new[]
-            {
-                new CommunityViewModel { Name = "New Community", Abbreviation = "NCB" },
-                new CommunityViewModel { Name = "New Community 2", Abbreviation = "NCA" }
-            };
+            // Arrange
+            var testViewModel = new CommunityViewModel { Name = "New Community", Abbreviation = "NCB" };
+            var mockContext = UnitOfWorkMocker.MockUnitOfWork();
 
-            var mockContext = UnitOfWorkMocker.MockCommunitySetup();
-
-            // Will hold the object passed to repository.Save()
-            var passedObject = default(Community);
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-
-            // When m_repository.Save is called using a Community object, run the callback.
-            // Callback captures parameter passed to m_repository.Save and stores it in local variable.
-            mockContext.Setup(repository => repository.Save(It.IsAny<Community>()))
-                .Callback<Community>(passedToMethod => passedObject = passedToMethod);
-
-            mockFacade.RegisterMockRepository(mockContext.Object);
-
+            // Act
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object);
-            foreach (var model in testViewModels)
-            {
-                controller.New(model);
+                mockContext.Object,
+                _communityService.Object);
 
-                Assert.AreEqual(default(int), passedObject.Id);
-                Assert.AreEqual(model.Name, passedObject.Name);
-            }
+            // Assert
+            controller.New(testViewModel);
+            _communityService.Verify(communityService => communityService.Save(It.IsAny<Community>()));
         }
 
         /// <summary>
@@ -94,13 +97,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new CommunityViewModel { Name = "Existing Community", Abbreviation = "NCB", Id = 1 },
-                new CommunityViewModel { Name = "Existing Community 2", Abbreviation = "NCA", Id = 2 }
+                new CommunityViewModel { Name = "North Atlantic Treaty Organisation", Abbreviation = "NCB", Id = 1 },
+                new CommunityViewModel { Name = "North Atlantic Treaty Organisation", Abbreviation = "NCA", Id = 1 }
             };
 
             var mockRepository = UnitOfWorkMocker.MockCommunitySetup();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var passedObject = default(Community);
+            var passedObject = CommunityModels.GetValidCommunity();
 
             // Will hold the object passed to repository.Save()
 
@@ -109,9 +112,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockRepository.Setup(repository => repository.Save(It.IsAny<Community>()))
                 .Callback<Community>(passedToMethod => passedObject = passedToMethod);
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+            _communityService.Setup(service => service.Get(It.IsAny<int>(), false)).Returns(CommunityModels.GetValidCommunity());
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _communityService.Object);
             foreach (var model in testViewModels)
             {
                 controller.Update(model);

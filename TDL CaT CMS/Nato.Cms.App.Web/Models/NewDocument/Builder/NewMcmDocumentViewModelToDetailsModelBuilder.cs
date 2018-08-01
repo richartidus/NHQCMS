@@ -1,8 +1,10 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.NewDocument.Builder
 {
@@ -15,6 +17,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// Unit of work to use for data access.
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
         /// User creating the new document.
@@ -30,9 +37,15 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// Initializes a new instance of the <see cref="NewMcmDocumentViewModelToDetailsModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork unitOfWork)
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        public NewMcmDocumentViewModelToDetailsModelBuilder(
+            UnitOfWork unitOfWork,
+            IReleasabilityService releasabilityService)
         {
-            _unitOfWork = unitOfWork;
+            _unitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
         /// <summary>
@@ -65,8 +78,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         {
             Validate();
 
-            var classification = _unitOfWork.GetRepository<Classification>().Get(_viewModel.ClassificationId);
-            var releasability = _unitOfWork.GetRepository<Releasability>().Get(_viewModel.Releasability.ReleasabilityId.Value);
+            var classification = _unitOfWork.GetRepository<Classification>().Get(_viewModel.Classification.ClassificationId.Value);
+            var releasability = _releasabilityService.Get(_viewModel.Releasability.ReleasabilityId.Value);
+
             var actionOfficers = _unitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
 
             return new NewMcmDocumentDetails
@@ -113,11 +127,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 throw new BuilderException($"{nameof(SetViewModel)} has not been called.", nameof(_viewModel));
             }
 
-            if (!_viewModel.Releasability.ReleasabilityId.HasValue)
-            {
-                throw new BuilderException("View model parameter is null.", nameof(_viewModel.Releasability.ReleasabilityId));
-            }
-
             if (!_viewModel.ActionOfficers.SelectedValues.Any())
             {
                 throw new BuilderException("View model parameter is null.", nameof(_viewModel.ActionOfficers.SelectedValues));
@@ -131,6 +140,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
             if (!_viewModel.FrenchTranslationRequired.HasValue)
             {
                 throw new BuilderException("View model parameter is null.", nameof(_viewModel.FrenchTranslationRequired));
+            }
+
+            if (_viewModel.Releasability.ReleasabilityId == null)
+            {
+                throw new BuilderException("View model parameter is null.", nameof(_viewModel.Releasability.ReleasabilityId));
             }
         }
     }

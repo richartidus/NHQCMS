@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.App.Web.Models.NewDocument;
@@ -21,6 +22,7 @@ using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Services.DocumentService.MeetingDocumentAssociation.Models;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -63,20 +65,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="documentOwnerService">DocumentOwnerService to provide access to <see cref="DocumentOwner"/></param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
         public MeetingDocumentAssociationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
+            IReleasabilityService releasabilityService,
             DocumentOwnerService<DocumentOwner> documentOwnerService,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService, releasabilityEditorModelBuilder)
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService, releasabilityService, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
             _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
-            _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService);
+            _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService, releasabilityService);
             _documentRevisionService = documentRevisionService;
             _documentOwnerService = documentOwnerService;
         }
@@ -132,7 +138,12 @@ namespace Nato.Cms.App.Web.Controllers
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
             var group = GetRepository<Group>().Get(request.GroupId);
 
-            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(UnitOfWork, GetCurrentUser(), _documentOwnerService, ReleasabilityEditorModelBuilder);
+            var partialViewFactory = new MeetingDocumentAssociationPartialViewFactory(
+                UnitOfWork,
+                GetCurrentUser(),
+                _documentOwnerService,
+                ReleasabilityEditorModelBuilder,
+                ClassificationEditorModelBuilder);
             var viewConfiguration = partialViewFactory.GetPartialViewForDocumentType(documentType, group);
 
             return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
@@ -234,12 +245,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    viewModel.Releasability.ReleasabilityId.Value,
+                    viewModel.Releasability.ReleasabilityId,
                     viewModel.Releasability.OriginatorsChoiceMembers);
                 var documentOwner = _documentOwnerService.Get(viewModel.DocumentOwnerId);
 
                 var paperModel = new PaperDocumentAssociationModelBuilder(UnitOfWork)
-                    .WithClassificationId(viewModel.ClassificationId)
+                    .WithClassificationId(viewModel.Classification.ClassificationId.Value)
                     .WithReleasability(releasability)
                     .WithAuthor(GetCurrentUser())
                     .WithDocumentOwner(documentOwner)
@@ -296,12 +307,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var service = new MeetingDocumentAssociationService(UnitOfWork, _documentService, _documentRevisionService, GetSharePointContext());
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    viewModel.Releasability.ReleasabilityId.Value,
+                    viewModel.Releasability.ReleasabilityId,
                     viewModel.Releasability.OriginatorsChoiceMembers);
                 var documentOwner = _documentOwnerService.Get(viewModel.DocumentOwnerId);
 
                 var changeProposalModel = new ChangeProposalDocumentAssociationModelBuilder(UnitOfWork)
-                    .WithClassificationId(viewModel.ClassificationId)
+                    .WithClassificationId(viewModel.Classification.ClassificationId.Value)
                     .WithReleasability(releasability)
                     .WithMeetingId(viewModel.AssociationDetails.MeetingId.Value)
                     .WithAuthor(GetCurrentUser())

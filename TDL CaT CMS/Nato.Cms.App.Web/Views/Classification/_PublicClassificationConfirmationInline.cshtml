@@ -1,0 +1,24 @@
+﻿<div id="publicClassificationAlert" style="display:none">
+    <div class="alert alert-warning" role="alert">
+        <span class="glyphicon glyphicon-warning-sign"></span>
+        You have selected Public classification, please be aware that this means <strong>anyone</strong> can view this.
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        addEventHandlers();
+    });
+
+    function addEventHandlers() {
+        $(document).on('publicClassificationSelected', $(document), function () {
+            /// Shows the alert.
+            $('#publicClassificationAlert').show();
+        });
+
+        $(document).on('publicClassificationNotSelected', $(document), function () {
+            /// Hides the alert.
+            $('#publicClassificationAlert').hide();
+        });
+    }
+</script>

@@ -10,7 +10,7 @@
     <p>Are you sure you want to archive this Classification?</p>
     @using (Html.BeginForm())
     {
-        @Html.ValidationSummary(true)
+        @Html.ValidationSummary(false, "Unable to archive the classification.", new { @class = "alert alert-danger" }, "strong")
         @Html.AntiForgeryToken()
         @Html.HiddenFor(item => item.Id)
 

@@ -1,7 +1,9 @@
-﻿using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+﻿using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers
 {
@@ -15,9 +17,16 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="user">User that is creating the view model.</param>
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
-        public UpdatePaperDetailsViewModelBuilder(UnitOfWork unitOfWork, User user, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, user, releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder to create <see cref="ClassificationEditorModel"/>.</param>
+        public UpdatePaperDetailsViewModelBuilder(
+            UnitOfWork unitOfWork,
+            User user,
+            IClassificationService classificationService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, user, classificationService, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
         }
 

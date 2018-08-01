@@ -7,6 +7,7 @@ using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.App.Web.Tests.Helpers;
@@ -50,6 +51,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// </summary>
         private ReleasabilityEditorModel _releasabilityEditorModel;
 
+        /// <summary>
+        /// Builder for building a <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        private ClassificationEditorModelBuilder _classificationEditorModelBuilder;
+
         [TestInitialize]
         public void InitaliseTests()
         {
@@ -66,6 +72,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .SetEditorUser(UserModels.GetValidUser())
                 .SetSelectedReleasability(ReleasabilityModels.GetValidReleasability())
                 .Build();
+            _classificationEditorModelBuilder = ClassificationEditorModelBuilderMocker.GetMockedBuilder();
         }
 
         /// <summary>
@@ -105,7 +112,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Start = DateTime.Parse("13/10/2014"),
                 End = DateTime.Parse("17/10/2014"),
                 Releasability = _releasabilityEditorModel,
-                ClassificationId = 1
+                Classification = new ClassificationEditorModel(1)
             };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
@@ -151,7 +158,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockRepositoryFacade.Object,
                 ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
                 MockObject.Get<IMeetingService>(),
-                MockObject.Get<IClassificationService>());
+                MockObject.Get<IClassificationService>(),
+                MockObject.Get<IReleasabilityService>(),
+                _classificationEditorModelBuilder);
             var view = controller.Index(1) as ViewResult;
 
             Assert.IsNotNull(view);
@@ -175,7 +184,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockRepositoryFacade.Object,
                 ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
                 MockObject.Get<IMeetingService>(),
-                MockObject.Get<IClassificationService>());
+                MockObject.Get<IClassificationService>(),
+                MockObject.Get<IReleasabilityService>(),
+                _classificationEditorModelBuilder);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);
@@ -200,7 +211,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 End = DateTime.Parse("17/10/2014"),
                 Id = 1,
                 Releasability = _releasabilityEditorModel,
-                ClassificationId = 1
+                Classification = new ClassificationEditorModel(1)
             };
 
             var controller = MeetingControllerFactory(mockMeetingRepo);
@@ -224,7 +235,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 End = DateTime.Parse("20/10/2011"),
                 Location = "Spain",
                 Id = 1,
-                ClassificationId = 1
+                Classification = new ClassificationEditorModel(1)
             };
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
             var controller = MeetingControllerFactory(mockMeetingRepo);
@@ -251,7 +262,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 End = DateTime.Parse("20/10/2011"),
                 Location = "Spain",
                 Id = 1,
-                ClassificationId = 1
+                Classification = new ClassificationEditorModel(1)
             };
 
             var mockMeetingRepo = new Mock<GenericRepository<Meeting>>();
@@ -332,7 +343,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockRepositoryFacade.Object,
                 ReleasabilityEditorModelBuilderMocker.GetMockedBuilder(),
                 MockObject.Get<IMeetingService>(),
-                MockObject.Get<IClassificationService>());
+                MockObject.Get<IClassificationService>(),
+                MockObject.Get<IReleasabilityService>(),
+                _classificationEditorModelBuilder);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref meetingController);
 
