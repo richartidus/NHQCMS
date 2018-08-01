@@ -13,7 +13,7 @@
 <script type="text/javascript">
     var _editor;
 
-    $(document).ready(function () {
+    $(document).on('releasabilityEditorInitialised', $(document), function () {
         _editor = ClassificationEditor.initialise($('#@editorHtmlId'), '@Classification.PublicName');
     });
 
