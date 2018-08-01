@@ -3,6 +3,7 @@
     // Unique ID for use in view and JS; used to identify the editor instance.
     var editorHtmlId = $"{Html.IdForModel()}-editor";
 }
+
 <div id="@editorHtmlId">
     <div class="form-group">
         @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control" })
@@ -16,7 +17,7 @@
 </div>
 
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
         ReleasabilityEditor.initialise($("#@editorHtmlId"), false);
     });
 </script>
