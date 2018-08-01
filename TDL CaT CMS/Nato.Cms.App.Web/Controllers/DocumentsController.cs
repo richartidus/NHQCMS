@@ -98,6 +98,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -152,6 +157,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
             _classificationEditorModelBuilder = classificationEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
         /// <summary>
@@ -863,7 +870,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
                     model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
-                var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService);
+                var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService, _releasabilityService);
                 documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
