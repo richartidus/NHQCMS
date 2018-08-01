@@ -44,5 +44,6 @@
     $(document).ready(function() {
         // Once DOM is ready initialise the JS for the editor.
         ReleasabilityEditor.initialise($("#@editorHtmlId"), true);
+        $(document).trigger('releasabilityEditorInitialised');
     });
 </script>
