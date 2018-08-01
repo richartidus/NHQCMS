@@ -3,6 +3,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -23,14 +24,25 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentRevisioner"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
-        public DocumentRevisioner(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService)
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        public DocumentRevisioner(
+            UnitOfWork unitOfWork,
+            IDocumentRevisionService documentRevisionService,
+            IReleasabilityService releasabilityService)
         {
             _unitOfWork = unitOfWork;
             _documentRevisionService = documentRevisionService;
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
         /// <summary>
@@ -72,6 +84,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
+                    if (classification.Name == Classification.PublicName)
+                    {
+                        releasability = _releasabilityService.GetNoneReleasability();
+                    }
                     var newRevision = document.NewRevision(classification, releasability);
                     documentRepository.Save(document);
 
@@ -119,6 +135,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
+                    if (classification.Name == Classification.PublicName)
+                    {
+                        releasability = _releasabilityService.GetNoneReleasability();
+                    }
+
                     var newRevision = document.NewRevision(currentMeeting, classification, releasability);
                     documentRepository.Save(document);
 
