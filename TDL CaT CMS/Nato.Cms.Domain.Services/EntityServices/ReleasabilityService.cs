@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public Releasability GetNoneReleasability()
         {
             return GetAll()
-                .Where(x => x.Name == Releasability.NoneName)
+                .Where(releasability => releasability.Name == Releasability.NoneName)
                 .SingleOrDefault();
         }
 
