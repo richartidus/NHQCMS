@@ -1,5 +1,10 @@
 ﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments.UpdateGeneralDocumentDetailsViewModel
 @Html.HiddenFor(model => model.Title)
+
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationInline.cshtml"); }
+</div>
+
 <div class="form-group">
     @Html.LabelFor(model => model.Classification)
     @Html.EditorFor(model => Model.Classification)
