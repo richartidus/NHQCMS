@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             // Gets the 'None' releasability.
             var releasabilityNone = DbContext
                 .Set<Releasability>()
-                .Where(r => r.Name == "None")
+                .Where(r => r.Name == Releasability.NoneName)
                 .Single();
 
             if (releasabilityNone.AllNations.Count() != allNations.Count
