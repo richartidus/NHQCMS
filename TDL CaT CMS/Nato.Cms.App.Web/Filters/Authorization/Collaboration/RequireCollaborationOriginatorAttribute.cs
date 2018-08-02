@@ -5,8 +5,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Logging;
 using Ninject;
 
@@ -43,7 +42,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization.Collaboration
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
             var logger = kernel.Get<ILogger>();
-            var mailSender = kernel.Get<ICollaborationMailSender>();
+            var collaborationService = kernel.Get<IDocumentCollaborationService>();
 
             // Fetch the current user.
             var currentUser = unitOfWork.GetRepository<User>()
@@ -56,7 +55,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization.Collaboration
             {
                 // Fetch the collaboration and determine whether the current user is involved.
                 var collaboration = unitOfWork.GetRepository<DocumentCollaboration>().Get(collaborationIdToResolve);
-                var collaborationService = new DocumentCollaborationService(unitOfWork, mailSender, logger);
                 if (collaborationService.IsOriginator(collaboration, currentUser) == false)
                 {
                     var errorAlert = new ErrorAlertView

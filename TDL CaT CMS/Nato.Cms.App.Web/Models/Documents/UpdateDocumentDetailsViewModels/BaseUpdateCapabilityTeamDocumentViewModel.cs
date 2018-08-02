@@ -1,6 +1,5 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 
@@ -35,19 +34,12 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// <summary>
         /// Gets or sets the selected <see cref="Releasability"/>.
         /// </summary>
-        [Required]
         public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="Classification"/> entities available for selection.
         /// </summary>
-        public SelectList Classifications { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Id of the selected.
-        /// </summary>
         [Required]
-        [DisplayName("Classification")]
-        public int ClassificationId { get; set; }
+        public ClassificationEditorModel Classification { get; set; }
     }
 }

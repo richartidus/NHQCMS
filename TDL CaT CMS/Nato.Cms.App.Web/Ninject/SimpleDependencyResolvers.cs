@@ -9,6 +9,9 @@ using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 using Nato.Cms.Domain.Services.MeetingServices;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -39,7 +42,14 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IUserService>().To<UserService>();
             Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
             Bind<IAdditionalAccountRoleService>().To<AdditionalAccountRoleService>();
+            Bind<IAccountService>().To<AccountService>();
+            Bind<IMeetingAttendeeService>().To<MeetingAttendeeService>();
             Bind<IMeetingService>().To<MeetingService>();
+            Bind<IGroupService>().To<GroupService>();
+            Bind<IClassificationService>().To<ClassificationService>();
+            Bind<IImsDocumentService>().To<ImsDocumentService>();
+            Bind<IDocumentActionCommentService>().To<DocumentActionCommentService>();
+            Bind<IPermissionChecker>().To<PermissionChecker>();
         }
     }
 }

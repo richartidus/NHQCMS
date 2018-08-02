@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddClassificationAndReleasabilityToAction : IMigrationMetadata
+    public sealed partial class AddDocumentActionComment : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddClassificationAndReleasabilityToAction));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddDocumentActionComment));
         
         string IMigrationMetadata.Id
         {
-            get { return "201806221043346_AddClassificationAndReleasabilityToAction"; }
+            get { return "201807311356455_AddDocumentActionComment"; }
         }
         
         string IMigrationMetadata.Source

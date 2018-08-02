@@ -1,9 +1,9 @@
 ﻿using System;
-using System.Linq;
-using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
 {
@@ -23,12 +23,29 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Classification"/> entities.
+        /// </summary>
+        private readonly IClassificationService _classificationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The current user that is building the view model.</param>
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
-        public BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder(UnitOfWork unitOfWork, User currentUser, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder to build a <see cref="ClassificationEditorModel"/>.</param>
+        public BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            IClassificationService classificationService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
         {
             if (unitOfWork == null)
             {
@@ -41,7 +58,12 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             }
 
             _currentUser = currentUser;
-            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            _classificationService = classificationService
+                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            _classificationEditorModelBuilder = classificationEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder));
             UnitOfWork = unitOfWork;
         }
 
@@ -69,32 +91,19 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             if (BaseViewModel == null)
             {
                 viewModel.Title = BaseDocument.Title;
-                viewModel.ClassificationId = BaseDocument.Classification.Id;
             }
 
             viewModel.DocumentId = BaseDocument.Id;
             viewModel.RevisionId = BaseDocument.GetLatestCreatedRevision().Id;
             viewModel.IsFirstRevision = BaseDocument.Revisions.Count == 1;
-            viewModel.Classifications = GetClassificationsSelectList();
+            viewModel.Classification = _classificationEditorModelBuilder
+                .SetSelectedClassification(BaseDocument.Classification.Id)
+                .Build();
             viewModel.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(_currentUser)
                 .SetModelBuilding(viewModel.Releasability)
                 .SetSelectedReleasability(BaseDocument.Releasability)
                 .Build();
-        }
-
-        /// <summary>
-        /// Gets a SelectList of classifications ordered by name.
-        /// </summary>
-        /// <returns>SelectList of classifications ordered by name.</returns>
-        protected SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(
-                UnitOfWork.GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Name),
-                "Id",
-                "Name");
-            return classificationsList;
         }
     }
 }

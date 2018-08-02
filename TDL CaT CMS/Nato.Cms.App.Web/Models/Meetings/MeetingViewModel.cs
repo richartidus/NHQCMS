@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -80,9 +81,14 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// <summary>
         /// Gets or sets the releasability for the meeting.
         /// </summary>
-        [Required]
         [DisplayName("Releasability")]
         public ReleasabilityEditorModel Releasability { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="Classification"/> of the <see cref="Meeting"/>
+        /// </summary>
+        [Required]
+        public ClassificationEditorModel Classification { get; set; }
 
         /// <summary>
         /// Gets or sets the model containing action drop-down options for the meeting list page.

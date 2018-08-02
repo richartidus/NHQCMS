@@ -144,5 +144,16 @@ namespace Nato.Cms.Domain.Models.Tests
 
             CollectionAssert.Contains(releasability.AllNations.ToList(), expectedNation);
         }
+
+        /// <summary>
+        /// Ensures that when using DisplayName when the <see cref="Releasability"/> is 'None', it returns the name of the 'None' <see cref="Releasability"/> instead of all the nations and SC's.
+        /// </summary>
+        [TestMethod]
+        public void NoneReleasability_GetDisplayName_ReturnsNoneReleasabilityName()
+        {
+            var releasability = new Releasability(Releasability.NoneName);
+
+            Assert.AreEqual(releasability.DisplayName, Releasability.NoneName);
+        }
     }
 }

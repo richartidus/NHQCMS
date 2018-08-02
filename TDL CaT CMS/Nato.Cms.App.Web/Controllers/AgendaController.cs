@@ -136,8 +136,8 @@ namespace Nato.Cms.App.Web.Controllers
             _agendaActionService = new AgendaActionService(unitOfWork);
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
             _releasabilityService = new ReleasabilityService(unitOfWork);
-            _nationService = new NationService(unitOfWork, sharePointWebService);
-            _communityService = new CommunityService(unitOfWork);
+            _nationService = new NationService(unitOfWork, sharePointWebService, _releasabilityService);
+            _communityService = new CommunityService(unitOfWork, _releasabilityService);
             _releasabilityMembersViewModelBuilder = new ReleasabilityMembersViewModelBuilder(_communityService, _nationService);
             _releasabilityEditorModelBuilder = new ReleasabilityEditorModelBuilder(_releasabilityService, _releasabilityMembersViewModelBuilder);
             _updateAgendaActionItemDomainModelBuilder = new UpdateAgendaActionItemDomainModelBuilder(unitOfWork, sharePointWebService);

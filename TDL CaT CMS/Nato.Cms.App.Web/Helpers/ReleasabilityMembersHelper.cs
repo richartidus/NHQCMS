@@ -115,23 +115,29 @@ namespace Nato.Cms.App.Web.Helpers
         /// selected communities and nations. If Originators Choice is not selected, the selected releasability is
         /// returned.
         /// </remarks>
-        public Releasability DetermineReleasabilityFromViewModel(int releasabilityId, ReleasabilityMembersViewModel members)
+        public Releasability DetermineReleasabilityFromViewModel(int? releasabilityId, ReleasabilityMembersViewModel members)
         {
             var releasability = default(Releasability);
 
             // Check if the provided releasability was Originators Choice. If it was create and use a generated
             // Originators Choice releasability instead.
-            if (releasabilityId == ReleasabilityService.OriginatorsChoiceId)
+            switch (releasabilityId)
             {
-                var generatedOriginatorsChoiceReleasability =
-                    ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(members);
-                _releasabilityRepository.Save(generatedOriginatorsChoiceReleasability);
-                releasability = generatedOriginatorsChoiceReleasability;
-            }
-            else
-            {
-                // Get the provided releasability from the DB.
-                releasability = _releasabilityRepository.Get(releasabilityId);
+                case null:
+                    releasability = null;
+                    break;
+
+                case ReleasabilityService.OriginatorsChoiceId:
+                    var generatedOriginatorsChoiceReleasability =
+                        ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(members);
+                    _releasabilityRepository.Save(generatedOriginatorsChoiceReleasability);
+                    releasability = generatedOriginatorsChoiceReleasability;
+                    break;
+
+                default:
+                    // Get the provided releasability from the DB.
+                    releasability = _releasabilityRepository.Get(releasabilityId.Value);
+                    break;
             }
 
             return releasability;

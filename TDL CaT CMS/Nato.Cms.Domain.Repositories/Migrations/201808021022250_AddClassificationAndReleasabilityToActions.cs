@@ -3,7 +3,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class AddClassificationAndReleasabilityToAction : DbMigration
+    public partial class AddClassificationAndReleasabilityToActions : DbMigration
     {
         public override void Up()
         {

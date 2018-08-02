@@ -90,6 +90,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new ConfigurationItemMap());
             modelBuilder.Configurations.Add(new ConfigurationItemEditionMap());
             modelBuilder.Configurations.Add(new MeetingMap());
+            modelBuilder.Configurations.Add(new MeetingAttendeeMap());
             modelBuilder.Configurations.Add(new DocumentNumberComponentOrderingMap());
             modelBuilder.Configurations.Add(new DocumentMap());
             modelBuilder.Configurations.Add(new NatoRankTitleMap());
@@ -138,6 +139,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new CollaborationMessageMap());
             modelBuilder.Configurations.Add(new OfficeSymbolMap());
             modelBuilder.Configurations.Add(new GeneralDocumentMap());
+            modelBuilder.Configurations.Add(new DocumentActionCommentMap());
 
             // AC/322 Document Mappings
             modelBuilder.Configurations.Add(new Ac322DocumentMap());

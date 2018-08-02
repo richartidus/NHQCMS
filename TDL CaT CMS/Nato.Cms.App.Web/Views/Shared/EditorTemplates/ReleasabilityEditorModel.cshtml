@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor.ReleasabilityEditorModel
+﻿@using Nato.Cms.Domain.Models
+@model Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor.ReleasabilityEditorModel
 @{
     // Unique ID for use in view and JS; used to identify the editor instance.
     var editorHtmlId = $"{Html.IdForModel()}-editor";
@@ -6,7 +7,6 @@
 
 <div id="@editorHtmlId">
     <div class="form-group">
-        @Html.LabelFor(model => model.ReleasabilityId)
         @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "releasability-dropdown form-control" })
         @Html.ValidationMessageFor(model => model.ReleasabilityId)
     </div>
@@ -19,6 +19,8 @@
 
 <script type="text/javascript">
     $(document).ready(function() {
-        ReleasabilityEditor.initialise($("#@editorHtmlId"), false);
+        // Once DOM is ready initialise the JS for the editor.
+        ReleasabilityEditor.initialise($("#@editorHtmlId"), true, '@Releasability.NoneName');
+        $(document).trigger('releasabilityEditorInitialised');
     });
 </script>

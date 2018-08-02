@@ -1,0 +1,36 @@
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
+{
+    /// <summary>
+    /// Interface service for interaction with <see cref="ImsDocument"/> entities.
+    /// </summary>
+    public interface IImsDocumentService : IBaseDbEntityService<ImsDocument>
+    {
+        /// <summary>
+        /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.
+        /// </summary>
+        void CommentPeriodOrSilenceProcedureCheck();
+
+        /// <summary>
+        /// Method for checking if an <see cref="ImsDocument"/> has passed it's Silence Procedure or For Comments Procedure.
+        /// </summary>
+        /// <param name="documents">The <see cref="ImsDocument"/> to notify the action officers for.</param>
+        void NotifyActionOfficers(IEnumerable<ImsDocument> documents);
+
+        /// <summary>
+        /// Method to determine whether the current <see cref="User"/> is an action officer.
+        /// </summary>
+        /// <param name="document">The document to check.</param>
+        /// <param name="currentUser">The current <see cref="User"/> to check.</param>
+        /// <returns>True or false.</returns>
+        bool IsActionOfficer(ImsDocument document, User currentUser);
+
+        /// <summary>
+        /// Method for closing a Comment Period / Silence Procedure.
+        /// </summary>
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the Comment Period / Silence Procedure for.</param>
+        void CloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument);
+    }
+}

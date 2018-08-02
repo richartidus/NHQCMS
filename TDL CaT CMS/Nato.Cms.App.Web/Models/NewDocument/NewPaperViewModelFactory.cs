@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -17,9 +18,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
+        /// <param name="sourceGroup">The group that the document is being published to.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
-        public NewPaperViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/></param>
+        public NewPaperViewModelFactory(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group sourceGroup,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
         }
 
@@ -48,7 +56,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private NewPaperViewModel BuildPaperViewModel()
         {
             var capabilityTeamDocumentViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewPaperViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
+                new NewCapabilityTeamDocumentViewModelFactory<NewPaperViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder, ClassificationEditorModelBuilder);
 
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();
             return viewModel;

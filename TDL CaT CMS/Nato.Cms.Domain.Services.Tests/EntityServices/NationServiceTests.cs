@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -35,6 +36,11 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         /// Repository containing the  <see cref="Nation"/> entities.
         /// </summary>
         private Mock<GenericRepository<Nation>> _nationRepo;
+
+        /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IReleasabilityService> _releasabilityService;
 
         /// <summary>
         /// Constructs the enviornment for testing.
@@ -88,6 +94,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 .GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(nations);
             _mockUnitOfWork.RegisterMockRepository(_mockDocumentOwnerRepo.Object);
             _mockUnitOfWork.RegisterMockRepository(_nationRepo.Object);
+            _releasabilityService = new Mock<IReleasabilityService>();
         }
 
         /// <summary>
@@ -98,7 +105,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void Save_GivenNameThatExists_ThrowsModelInvalidException()
         {
             var nationToSave = new Nation("Test Nation A");
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
 
             try
             {
@@ -122,7 +129,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             {
                 Abbreviation = "TEA"
             };
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
 
             try
             {
@@ -146,7 +153,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             {
                 ShortAbbreviation = "TA"
             };
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
 
             try
             {
@@ -170,7 +177,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             {
                 Communities = new List<Community>()
             };
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
 
             try
             {
@@ -197,7 +204,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             _nationRepo.Setup(repo => repo.Save(nationToSave))
                 .Callback<Nation>(nation => savedNation = nation);
 
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
             nationService.Save(nationToSave);
 
             Assert.AreEqual(nationToSave, savedNation);
@@ -219,7 +226,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 }
             };
 
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
             nationService.Save(nationToSave);
 
             _nationRepo.Verify(repo => repo.Save(nationToSave), Times.Once);

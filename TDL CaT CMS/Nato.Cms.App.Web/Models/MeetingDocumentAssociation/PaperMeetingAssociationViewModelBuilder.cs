@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Common.Exceptions;
@@ -30,13 +31,15 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
         /// <param name="group">Group that the view model is for.</param>
         /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/></param>
         public PaperMeetingAssociationViewModelBuilder(
             UnitOfWork unitOfWork,
             User currentUser,
             Group group,
             DocumentOwnerService<DocumentOwner> documentOwnerService,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, currentUser, group, releasabilityEditorModelBuilder)
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, group, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
             _documentOwnerService = documentOwnerService;
         }
@@ -61,7 +64,12 @@ namespace Nato.Cms.App.Web.Models.MeetingDocumentAssociation
             Validate();
 
             var capabilityTeamDocumentViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
+                new NewCapabilityTeamDocumentViewModelFactory<PaperMeetingAssociationViewModel>(
+                    UnitOfWork,
+                    CurrentUser,
+                    SourceGroup,
+                    ReleasabilityEditorModelBuilder,
+                    ClassificationEditorModelBuilder);
 
             // Retrieve the base capability team build of the view model.
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();

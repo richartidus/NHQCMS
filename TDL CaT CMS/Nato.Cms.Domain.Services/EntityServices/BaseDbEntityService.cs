@@ -101,7 +101,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </summary>
         /// <param name="entityToArchive">The entity to archive.</param>
         /// <param name="archive">True to archive, false to unarchive.</param>
-        public void Archive(T entityToArchive, bool archive = true)
+        public virtual void Archive(T entityToArchive, bool archive = true)
         {
             Repository.Archive(entityToArchive, archive);
         }

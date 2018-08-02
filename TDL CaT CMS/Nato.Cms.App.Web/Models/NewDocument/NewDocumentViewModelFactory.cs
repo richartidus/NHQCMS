@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+﻿using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -18,9 +17,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
+        /// <param name="sourceGroup">The group that the document is for.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
-        public NewDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/></param>
+        public NewDocumentViewModelFactory(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group sourceGroup,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
         }
 
@@ -34,39 +40,17 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 .SetEditorUser(CurrentUser)
                 .Build();
 
+            var classificationBuilder = ClassificationEditorModelBuilder
+                .Build();
+
             ViewModelBeingBuilt = new T
             {
-                Classifications = GetClassificationsSelectList(),
+                Classification = classificationBuilder,
                 Releasability = releasabilityBuilder,
                 GroupId = SourceGroup.Id
             };
 
             return ViewModelBeingBuilt;
-        }
-
-        /// <summary>
-        /// Gets a SelectList of classifications ordered by name.
-        /// </summary>
-        /// <returns>SelectList of classifications ordered by name.</returns>
-        private SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(
-                GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Name),
-                "Id",
-                "Name");
-            return classificationsList;
-        }
-
-        /// <summary>
-        /// Get a repository
-        /// </summary>
-        /// <typeparam name="TEntity">Entity type repository to be used with</typeparam>
-        /// <returns>Generic repository</returns>
-        private GenericRepository<TEntity> GetRepository<TEntity>()
-            where TEntity : DataStoreEntityBase
-        {
-            return UnitOfWork.GetRepository<TEntity>();
         }
     }
 }

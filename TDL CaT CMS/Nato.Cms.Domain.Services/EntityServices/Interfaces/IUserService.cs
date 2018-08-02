@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -32,5 +33,11 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
         /// <returns>Query with filter.</returns>
         IQueryable<User> SearchUsersInGroup(Group group, string searchTerms);
+
+        /// <summary>
+        /// Method for returning a valid list of <see cref="User"/>s.
+        /// </summary>
+        /// <returns>A valid list of <see cref="User"/>s</returns>
+        IQueryable<User> GetValidUsers();
     }
 }

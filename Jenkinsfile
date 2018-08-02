@@ -214,6 +214,8 @@ pipeline {
                         writeFile file: 'DeployToComputer.ps1', text: """
                             param([string]\$Computer, [string]\$Username, [string]\$Password)
 
+                            \$ErrorActionPreference = "Stop"
+
                             # Setup remote credentials.
                             \$administratorUsername = \$Username
                             \$administratorPassword = ConvertTo-SecureString \$Password -AsPlainText -Force
@@ -275,6 +277,8 @@ pipeline {
 
                         writeFile file: 'DeployToComputer.ps1', text: """
                             param([string]\$Computer, [string]\$Username, [string]\$Password)
+
+                            \$ErrorActionPreference = "Stop"
 
                             # Setup remote credentials.
                             \$administratorUsername = \$Username
