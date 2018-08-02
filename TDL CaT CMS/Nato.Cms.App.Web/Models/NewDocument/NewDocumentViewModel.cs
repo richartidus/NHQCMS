@@ -50,8 +50,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// The Title of the new working paper.
         /// </summary>
         [Required]
-        [MaxLength(200, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
-        public string Title
+        [MaxLength(100, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
+        public virtual string Title
         {
             get { return m_title; }
             set { m_title = value.Trim(); }

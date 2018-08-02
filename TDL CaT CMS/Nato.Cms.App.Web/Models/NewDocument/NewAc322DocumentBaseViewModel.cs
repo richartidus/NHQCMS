@@ -21,5 +21,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// List of SubTypes
         /// </summary>
         public SelectList SubTypes { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Title of the document
+        /// </summary>
+        [Required]
+        [MaxLength(200, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
+        public override string Title
+        {
+            get => base.Title;
+            set => base.Title = value;
+        }
     }
 }
