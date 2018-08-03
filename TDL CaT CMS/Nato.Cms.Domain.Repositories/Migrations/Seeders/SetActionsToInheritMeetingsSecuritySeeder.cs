@@ -1,0 +1,42 @@
+﻿using System.Data.Entity;
+using System.Linq;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
+
+namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
+{
+    /// <summary>
+    /// Seeder for setting all Actions to use their Meeting's Classification And Releasability.
+    /// </summary>
+    internal class SetActionsToInheritMeetingsSecurity : BaseSeeder
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SetActionsToInheritMeetingsSecurity"/> class.
+        /// </summary>
+        /// <param name="dbContext">Database context to check.</param>
+        public SetActionsToInheritMeetingsSecurity(DbContext dbContext)
+            : base(dbContext)
+        {
+        }
+
+        /// <summary>
+        /// Perform the actions of the seeder.
+        /// </summary>
+        public override void Seed()
+        {
+            var allBaseActions = DbContext
+                .Set<BaseAction>()
+                .ToList();
+
+            foreach (var action in allBaseActions)
+            {
+                if (action.Classification == null
+                    && action.Releasability == null)
+                {
+                    action.InheritMeetingsSecurity = true;
+                }
+            }
+
+            DbContext.SaveChanges();
+        }
+    }
+}

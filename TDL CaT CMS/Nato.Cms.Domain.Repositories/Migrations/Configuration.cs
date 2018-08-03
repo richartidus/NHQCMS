@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             new SetActionOfficersNotifiedToTrueSeeder(context).Seed();
 
             // Sets all base actions to inherit Releasability and Classification from Meeting.
-            new SetActionsToInheritMeetingsSecurity(context).Seed();
+            new SetActionsToInheritMeetingsSecuritySeeder(context).Seed();
         }
     }
 }
