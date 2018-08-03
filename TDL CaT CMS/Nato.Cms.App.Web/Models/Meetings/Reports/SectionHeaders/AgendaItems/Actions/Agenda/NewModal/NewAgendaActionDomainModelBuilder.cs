@@ -1,8 +1,12 @@
 ﻿using System;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal
 {
@@ -17,6 +21,16 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         private readonly AgendaAgendaItemService _agendaAgendaItemService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Classification"/> entities.
+        /// </summary>
+        private readonly IClassificationService _classificationService;
+
+        /// <summary>
+        /// Helper for determining the <see cref="Releasability"/> from the view model.
+        /// </summary>
+        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
+
+        /// <summary>
         /// View model to populate the domain model from.
         /// </summary>
         private NewAgendaActionViewModel _viewModel;
@@ -25,7 +39,12 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Initializes a new instance of the <see cref="NewAgendaActionDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public NewAgendaActionDomainModelBuilder(UnitOfWork unitOfWork)
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
+        /// <param name="releasabilityMembersHelper">Helper for determining the <see cref="Releasability"/> from the view model.</param>
+        public NewAgendaActionDomainModelBuilder(
+            UnitOfWork unitOfWork,
+            IClassificationService classificationService,
+            ReleasabilityMembersHelper releasabilityMembersHelper)
         {
             if (unitOfWork == null)
             {
@@ -33,6 +52,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             }
 
             _agendaAgendaItemService = new AgendaAgendaItemService(unitOfWork);
+            _classificationService = classificationService
+                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
+            _releasabilityMembersHelper = releasabilityMembersHelper
+                ?? throw new ArgumentNullException(nameof(releasabilityMembersHelper), "Cannot be null.");
         }
 
         /// <summary>
@@ -57,13 +80,27 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             // Get the AgendaAgendaItem that the action will be raised against.
             var agendaAgendaItemRaisingAgainst = _agendaAgendaItemService.Get(_viewModel.AgendaItemId);
 
-            return new AgendaAction
+            var agendaAction = new AgendaAction
             {
                 AgendaAgendaItem = agendaAgendaItemRaisingAgainst,
                 Position = agendaAgendaItemRaisingAgainst.GetNextActionPosition(),
                 Description = _viewModel.Description,
                 MeetingRaisedAt = agendaAgendaItemRaisingAgainst.AgendaSectionHeader.Agenda.Meeting
             };
+
+            if (_viewModel.UseMeetingsSecurityClassification)
+            {
+                agendaAction.InheritMeetingsSecurity = true;
+            }
+            else
+            {
+                agendaAction.InheritMeetingsSecurity = false;
+                agendaAction.Classification = _classificationService.Get(_viewModel.Classification.ClassificationId.Value);
+                agendaAction.Releasability = _releasabilityMembersHelper
+                .DetermineReleasabilityFromViewModel(_viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
+            }
+
+            return agendaAction;
         }
 
         /// <summary>
