@@ -1,10 +1,16 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal
@@ -20,11 +26,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         /// <see cref="UnitOfWork"/> is provided.
         /// </summary>
         [TestMethod]
-        public void Constructor_NullUnitOfWork_Throws()
+        public void Constructor_NullParameters_Throws()
         {
             try
             {
-                new UpdateAgendaActionDomainModelBuilder(null);
+                new UpdateAgendaActionDomainModelBuilder(null, null, null, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -63,6 +69,14 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var expectedEntity = AgendaActionModels.GetValidAgendaAction();
             var viewModel = new UpdateAgendaActionViewModel(expectedEntity);
             var builder = GetValidBuilder();
+            viewModel.Classification = new ClassificationEditorModel
+            {
+                ClassificationId = 1
+            };
+            viewModel.Releasability = new ReleasabilityEditorModel
+            {
+                ReleasabilityId = 1
+            };
 
             var domainModel = builder
                 .SetViewModel(viewModel)
@@ -81,6 +95,14 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             {
                 Description = "Expected description."
             };
+            viewModel.Classification = new ClassificationEditorModel
+            {
+                ClassificationId = 1
+            };
+            viewModel.Releasability = new ReleasabilityEditorModel
+            {
+                ReleasabilityId = 1
+            };
 
             var domainModel = GetValidBuilder()
                 .SetViewModel(viewModel)
@@ -97,8 +119,13 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockAgendaActionSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockReleasabilitySetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockCommunitySetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
 
-            return new UpdateAgendaActionDomainModelBuilder(mockUnitOfWork.Object);
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(mockUnitOfWork.Object);
+
+            return new UpdateAgendaActionDomainModelBuilder(mockUnitOfWork.Object, new Mock<IClassificationService>().Object, releasabilityMembersHelper, new Mock<AgendaAgendaItemService>(mockUnitOfWork.Object).Object);
         }
     }
 }
