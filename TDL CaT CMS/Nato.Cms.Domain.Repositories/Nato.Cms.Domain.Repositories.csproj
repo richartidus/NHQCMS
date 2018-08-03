@@ -169,9 +169,9 @@
     <Compile Include="Migrations\201807311356455_AddDocumentActionComment.Designer.cs">
       <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201808021022250_AddClassificationAndReleasabilityToActions.cs" />
-    <Compile Include="Migrations\201808021022250_AddClassificationAndReleasabilityToActions.Designer.cs">
-      <DependentUpon>201808021022250_AddClassificationAndReleasabilityToActions.cs</DependentUpon>
+    <Compile Include="Migrations\201808030910139_AddClassificationAndReleasabilityToActions.cs" />
+    <Compile Include="Migrations\201808030910139_AddClassificationAndReleasabilityToActions.Designer.cs">
+      <DependentUpon>201808030910139_AddClassificationAndReleasabilityToActions.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -183,6 +183,7 @@
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
     <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
+    <Compile Include="Migrations\Seeders\SetActionsToInheritMeetingsSecurity.cs" />
     <Compile Include="Migrations\Seeders\SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionOfficersNotifiedToTrueSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetMeetingAttendeeSeeder.cs" />
@@ -379,8 +380,8 @@
     <EmbeddedResource Include="Migrations\201807311356455_AddDocumentActionComment.resx">
       <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201808021022250_AddClassificationAndReleasabilityToActions.resx">
-      <DependentUpon>201808021022250_AddClassificationAndReleasabilityToActions.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201808030910139_AddClassificationAndReleasabilityToActions.resx">
+      <DependentUpon>201808030910139_AddClassificationAndReleasabilityToActions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
