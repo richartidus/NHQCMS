@@ -7,6 +7,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     {
         public override void Up()
         {
+            AddColumn("dbo.BaseAction", "InheritMeetingsSecurity", c => c.Boolean(nullable: false));
             AddColumn("dbo.BaseAction", "Classification_Id", c => c.Int());
             AddColumn("dbo.BaseAction", "Releasability_Id", c => c.Int());
             CreateIndex("dbo.BaseAction", "Classification_Id");
@@ -23,6 +24,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.BaseAction", new[] { "Classification_Id" });
             DropColumn("dbo.BaseAction", "Releasability_Id");
             DropColumn("dbo.BaseAction", "Classification_Id");
+            DropColumn("dbo.BaseAction", "InheritMeetingsSecurity");
         }
     }
 }

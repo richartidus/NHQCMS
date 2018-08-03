@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201808021022250_AddClassificationAndReleasabilityToActions"; }
+            get { return "201808030910139_AddClassificationAndReleasabilityToActions"; }
         }
         
         string IMigrationMetadata.Source
