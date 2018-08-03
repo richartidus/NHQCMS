@@ -17,6 +17,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         {
             State = recordAction.State;
             Status = recordAction.Status;
+            if (!recordAction.InheritMeetingsSecurity)
+            {
+                UsingExplicitSecurity = true;
+            }
         }
 
         /// <summary>
