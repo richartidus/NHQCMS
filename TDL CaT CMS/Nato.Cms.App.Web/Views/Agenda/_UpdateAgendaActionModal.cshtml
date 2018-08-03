@@ -15,36 +15,44 @@
 
 @using (Ajax.BeginForm("UpdateAgendaActionModal", null, ajaxOptions, new { id = formId }))
 {
-<div class="modal-body">
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.Id)
-    <div class="row-fluid">
-        <div class="form-group">
-            @Html.LabelFor(model => model.Description)
-            @Html.TextBoxFor(model => model.Description, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.Description)
-        </div>
-    </div>
-    <div class="row-fluid">
-        <div class="form-group">
-            <input type="checkbox" id="triggerHiddenContent" checked="checked"> Use Meeting's Classification and Releasability
-        </div>
-    </div>
-    <div id="explicitProperties" style="display:none">
-        <hr />
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
         <div class="row-fluid">
-            <div class="form-group">
-                @Html.LabelFor(model => model.ClassificationId)
-                @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, new { @class = "form-control", @id = "ClassificationDropDown" })
-            </div>
+            @{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationInline.cshtml"); }
         </div>
         <div class="row-fluid">
             <div class="form-group">
-                @Html.EditorFor(model => model.Releasability)
+                @Html.LabelFor(model => model.Description)
+                @Html.TextBoxFor(model => model.Description, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Description)
+            </div>
+        </div>
+        <div class="row-fluid">
+            <div class="checkbox">
+                <label>
+                    @Html.CheckBoxFor(model => model.UseMeetingsSecurityClassification, new { @id = "triggerHiddenContent" })
+                    @Html.LabelFor(model => model.UseMeetingsSecurityClassification)
+                </label>
+                @Html.ValidationMessageFor(model => model.UseMeetingsSecurityClassification)
+            </div>
+        </div>
+        <div id="explicitProperties" style="display:none">
+            <hr />
+            <div class="row-fluid">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Classification)
+                    @Html.EditorFor(model => model.Classification)
+                </div>
+            </div>
+            <div class="row-fluid">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Releasability)
+                    @Html.EditorFor(model => model.Releasability)
+                </div>
             </div>
         </div>
     </div>
-</div>
     <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
         <button type="submit" class="btn btn-primary">Update</button>
@@ -58,6 +66,10 @@
 
             // Place cursor in the Description box ready for use to input.
             $('#@Html.IdFor(model => model.Description)').focus();
+
+            if ($('#triggerHiddenContent').is(":not(:checked)")) {
+                $('#explicitProperties').toggle();
+            }
         });
 
         function documentFilter(trigger, target) {
