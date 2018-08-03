@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
     /// <summary>
     /// Seeder for setting all Actions to use their Meeting's Classification And Releasability.
     /// </summary>
-    internal class SetActionsToInheritMeetingsSecurity : BaseSeeder
+    internal class SetActionsToInheritMeetingsSecuritySeeder : BaseSeeder
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SetActionsToInheritMeetingsSecurity"/> class.
+        /// Initializes a new instance of the <see cref="SetActionsToInheritMeetingsSecuritySeeder"/> class.
         /// </summary>
         /// <param name="dbContext">Database context to check.</param>
-        public SetActionsToInheritMeetingsSecurity(DbContext dbContext)
+        public SetActionsToInheritMeetingsSecuritySeeder(DbContext dbContext)
             : base(dbContext)
         {
         }
