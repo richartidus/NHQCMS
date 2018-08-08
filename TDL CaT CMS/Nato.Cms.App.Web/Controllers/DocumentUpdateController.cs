@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
@@ -12,6 +14,7 @@ using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -75,7 +78,8 @@ namespace Nato.Cms.App.Web.Controllers
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
         {
-            _documentRevisionService = documentRevisionService;
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
             _classificationService = classificationService
                 ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
             _releasabilityService = releasabilityService
@@ -226,6 +230,53 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for getting and returning the Update modal to update Ac322 metadata.
+        /// </summary>
+        /// <param name="id">The Id of the document to update.</param>
+        /// <returns>The update modal.</returns>
+        [HttpGet]
+        public PartialViewResult UpdateAc322MetadataModal(int id)
+        {
+            var returnResult = default(PartialViewResult);
+
+            var documentToUpdate = UnitOfWork.GetRepository<Ac322Document>()
+                .UnderlyingDbSet()
+                .Single(document => document.Id == id);
+
+            var updateAc322MetadataViewModel = new UpdateAc322MetadataViewModel(documentToUpdate);
+
+            updateAc322MetadataViewModel.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(GetCurrentUser())
+                .SetSelectedReleasability(documentToUpdate.Releasability)
+                .Build();
+
+            updateAc322MetadataViewModel.Classification = _classificationEditorModelBuilder
+                .SetSelectedClassification(documentToUpdate.Classification.Id)
+                .Build();
+
+            var actionOfficers = UnitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
+                .Select(
+                    user =>
+                        new
+                        {
+                            Id = user.Id,
+                            DisplayName =
+                                string.Format(
+                                    "{0} {1} {2}, {3}",
+                                    user.NatoRankTitle.Name,
+                                    user.FirstName,
+                                    user.LastName,
+                                    user.Nationality.Abbreviation)
+                        });
+
+            updateAc322MetadataViewModel.ActionOfficers.AvailableChoices = new SelectList(actionOfficers, "Id", "DisplayName");
+
+            returnResult = PartialView("../Ac322/_UpdateAc322MetadataModal", updateAc322MetadataViewModel);
+
+            return returnResult;
         }
     }
 }
