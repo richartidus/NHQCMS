@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -19,6 +20,11 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// Helper for determining the <see cref="Releasability"/> from the view model.
+        /// </summary>
+        private ReleasabilityMembersHelper _releasabilityMembersHelper;
+
+        /// <summary>
         /// The view model to build the domain model with.
         /// </summary>
         private UpdateAc322MetadataViewModel _viewModel;
@@ -27,10 +33,12 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// Initializes a new instance of the <see cref="UpdateAc322MetadataDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
-        public UpdateAc322MetadataDomainModelBuilder(UnitOfWork unitOfWork)
+        public UpdateAc322MetadataDomainModelBuilder(
+            UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
+            _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
         /// <summary>
@@ -56,36 +64,44 @@ namespace Nato.Cms.App.Web.Builders.Ac322
             documentToUpdate.Revisions.First().Classification = _unitOfWork.GetRepository<Classification>()
                 .UnderlyingDbSet()
                 .Single(x => x.Id == _viewModel.Classification.ClassificationId.Value);
-            documentToUpdate.Revisions.First().Releasability = _unitOfWork.GetRepository<Releasability>()
-                .UnderlyingDbSet()
-                .Single(x => x.Id == _viewModel.Releasability.ReleasabilityId.Value);
+            if (documentToUpdate.Classification.Name == Classification.PublicName)
+            {
+                documentToUpdate.Revisions.First().Releasability = _unitOfWork.GetRepository<Releasability>()
+                    .UnderlyingDbSet()
+                    .Single(x => x.Name == Releasability.NoneName);
+            }
+            else
+            {
+                documentToUpdate.Revisions.First().Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    _viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
+            }
+
             documentToUpdate.ActionSheetRequired = _viewModel.ActionSheetRequired;
             documentToUpdate.FrenchTranslationRequired = _viewModel.FrenchTranslationRequired;
             documentToUpdate.ActionType = _viewModel.ActionType;
-            if (_viewModel.EndOfCommentOrSilence != null
+
+            if (_viewModel.ActionType != ImsDocumentActionType.None)
+            {
+                if (_viewModel.EndOfCommentOrSilence != null
                 && _viewModel.Time != null)
+                {
+                    var endDate = _viewModel.EndOfCommentOrSilence.Value;
+                    var endTime = TimeSpan.Parse(_viewModel.Time);
+                    endDate = endDate.Add(endTime);
+                    documentToUpdate.EndOfCommentOrSilence = endDate;
+                }
+            }
+            else
             {
-                var hours = int.Parse(_viewModel.Time.Substring(0, 1));
-                var minutes = int.Parse(_viewModel.Time.Substring(3, 1));
-                documentToUpdate.EndOfCommentOrSilence = new DateTime(
-                    _viewModel.EndOfCommentOrSilence.Value.Year,
-                    _viewModel.EndOfCommentOrSilence.Value.Month,
-                    _viewModel.EndOfCommentOrSilence.Value.Day,
-                    hours,
-                    minutes,
-                    0);
+                documentToUpdate.EndOfCommentOrSilence = null;
             }
 
-            var actionOfficers = new List<User>();
-            foreach (var actionOfficer in _viewModel.ActionOfficers.SelectedValues)
+            if (_viewModel.ActionOfficers.SelectedValuesString != null)
             {
-                actionOfficers.Add(_unitOfWork.GetRepository<User>()
-                    .UnderlyingDbSet()
-                    .Single(x => x.Id == actionOfficer));
+                var updatedActionOfficers = _unitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
+                documentToUpdate.ActionOfficers = updatedActionOfficers;
             }
 
-            documentToUpdate.ActionOfficers = new List<User>();
-            documentToUpdate.ActionOfficers = actionOfficers;
             documentToUpdate.Addressee = _viewModel.Addressee;
             documentToUpdate.Remarks = _viewModel.Remarks;
 
