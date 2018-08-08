@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Builders.Ac322;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -28,6 +29,11 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentUpdateController : CmsController
     {
+        /// <summary>
+        /// The pipeline to the database.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
         /// <summary>
         /// Document revision service.
         /// </summary>
@@ -59,6 +65,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentUpdateController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -66,6 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder to create a <see cref="ClassificationEditorModel"/>.</param>
         public DocumentUpdateController(
@@ -74,16 +86,21 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
+            IImsDocumentService imsDocumentService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
         {
+            _unitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
             _classificationService = classificationService
                 ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
@@ -275,6 +292,36 @@ namespace Nato.Cms.App.Web.Controllers
             updateAc322MetadataViewModel.ActionOfficers.AvailableChoices = new SelectList(actionOfficers, "Id", "DisplayName");
 
             returnResult = PartialView("../Ac322/_UpdateAc322MetadataModal", updateAc322MetadataViewModel);
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for updating the metadata of an <see cref="Ac322Document"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to update the document with.</param>
+        /// <returns>Default action result.</returns>
+        [HttpPost]
+        public ActionResult UpdateAc322Metadata(UpdateAc322MetadataViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var builder = new UpdateAc322MetadataDomainModelBuilder(_unitOfWork);
+                    var domainModel = builder
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _imsDocumentService.Save(domainModel);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                }
+            }
 
             return returnResult;
         }
