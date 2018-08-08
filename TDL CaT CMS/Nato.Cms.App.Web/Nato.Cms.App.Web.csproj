@@ -256,6 +256,7 @@
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Builders\Ac322\UpdateAc322MetadataViewModelBuilder.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
     <Compile Include="Builders\Calendar\ViewMeetingCalendarEventViewModelBuilder.cs" />
     <Compile Include="Builders\Collaborations\CollaborationHistoryItemViewModelBuilder.cs" />
@@ -329,6 +330,7 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322EnclosureDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModel.cs" />
     <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModelBuilder.cs" />
+    <Compile Include="Models\Ac322\UpdateAc322MetadataViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
@@ -388,6 +390,7 @@
     <Compile Include="Models\Editors\ClassificationEditor\ClassificationEditorModel.cs" />
     <Compile Include="Models\Editors\ClassificationEditor\ClassificationEditorModelBuilder.cs" />
     <Compile Include="Models\Editors\Collaborators\CollaboratorsListViewModel.cs" />
+    <Compile Include="Models\Editors\MultipleChoiceSelectListModelWithSelectedValues.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModelBuilder.cs" />
     <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModelBuilder.cs" />
@@ -636,10 +639,12 @@
     <Compile Include="Extensions\ClassificationExtensions.cs" />
     <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ClassificationEditor.js" />
+    <Content Include="Scripts\Editors\MultipleChoiceSelectListEditorWithSelectedValues.js" />
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
+    <Content Include="Views\Ac322\_UpdateAc322MetadataModal.cshtml" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
@@ -701,6 +706,7 @@
     <Content Include="Views\DocumentActionComment\_Comment.cshtml" />
     <Content Include="Views\DocumentActionComment\_CommentModal.cshtml" />
     <Content Include="Views\DocumentActionComment\_CommentContainer.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MultipleChoiceSelectListModelWithSelectedValues.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
