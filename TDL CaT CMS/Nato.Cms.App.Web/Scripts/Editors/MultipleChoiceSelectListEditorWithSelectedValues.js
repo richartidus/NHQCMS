@@ -95,7 +95,7 @@ function MultipleChoiceSelectListEditorWithSelectedValues(editor, selectedValues
 
         if (userId) {
             // Remove user from array and serialize.
-            _selectedValuesInput = $.grep(_selectedValuesInput, function (value) { return value != userId });
+            _selectedValuesInput = $.grep(_selectedValuesInput, function (value) { return value !== userId });
             _selectedItemsString.val(_selectedValuesInput.join(';'));
 
             // Update the display list.
