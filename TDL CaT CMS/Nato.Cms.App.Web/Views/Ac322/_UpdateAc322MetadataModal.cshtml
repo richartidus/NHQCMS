@@ -15,25 +15,25 @@
     <div class="modal-body">
         @Html.ValidationSummary(false, "Error updating document details.", new { @class = "alert alert-danger" }, "strong")
         <div class="form-group">
-            @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.Title, new { @class = "control-label" })
             @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Title)
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Classification, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.Classification, new { @class = "control-label" })
             @Html.EditorFor(model => model.Classification)
             @Html.ValidationMessageFor(model => model.Classification)
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Releasability, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.Releasability, new { @class = "control-label" })
             @Html.EditorFor(model => model.Releasability)
             @Html.ValidationMessageFor(model => model.Releasability)
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "control-label" })
             @Html.DropDownListFor(model => model.ActionSheetRequired,
                 new SelectList(
                     new[]
@@ -46,7 +46,7 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "control-label" })
             @Html.DropDownListFor(model => model.FrenchTranslationRequired,
                 new SelectList(
                     new[]
@@ -59,37 +59,37 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ActionType, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.ActionType, new { @class = "control-label" })
             @Html.EnumDropDownListFor(model => model.ActionType, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ActionType)
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "control-label" })
             @Html.EditorFor(model => model.EndOfCommentOrSilence, new { htmlAttributes = new { @class = "form-control" } })
             @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Time, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.Time, new { @class = "control-label" })
             @Html.TextBoxFor(model => model.Time, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Time)
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ActionOfficers, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.ActionOfficers, new { @class = "control-label" })
             @Html.EditorFor(model => model.ActionOfficers, "MultipleChoiceSelectListModelWithSelectedValues")
             @Html.ValidationMessageFor(model => model.ActionOfficers)
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Addressee, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.Addressee, new { @class = "control-label" })
             @Html.TextBoxFor(model => model.Addressee, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Addressee)
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-3 control-label" })
+            @Html.LabelFor(model => model.Remarks, new { @class = "control-label" })
             @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Remarks)
         </div>
