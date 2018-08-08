@@ -36,8 +36,19 @@ namespace Nato.Cms.App.Web.Models.Ac322
             {
                 Time = document.EndOfCommentOrSilence.Value.TimeOfDay.ToString();
             }
+
             Addressee = document.Addressee;
             ActionOfficers.SelectedUsers = document.ActionOfficers.ToList();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UpdateAc322MetadataViewModel"/> class.
+        /// </summary>
+        /// <remarks>
+        /// Required by EF for model binding.
+        /// </remarks>
+        public UpdateAc322MetadataViewModel()
+        {
         }
 
         /// <summary>
