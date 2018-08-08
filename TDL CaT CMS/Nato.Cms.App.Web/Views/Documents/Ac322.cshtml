@@ -138,7 +138,8 @@
                 "UpdateAc322MetadataModal",
                 "DocumentUpdate",
                 new { id = Model.Id },
-                new { @class = "btn btn-default" })
+                new { @class = "btn btn-default" },
+                AjaxModalSize.Large)
 
             if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
             {
