@@ -256,6 +256,7 @@
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Builders\Ac322\UpdateAc322MetadataDomainModelBuilder.cs" />
     <Compile Include="Builders\Ac322\UpdateAc322MetadataViewModelBuilder.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
     <Compile Include="Builders\Calendar\ViewMeetingCalendarEventViewModelBuilder.cs" />
