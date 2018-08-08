@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
             {
                 Time = document.EndOfCommentOrSilence.Value.TimeOfDay.ToString();
             }
-
+            Addressee = document.Addressee;
             ActionOfficers.SelectedUsers = document.ActionOfficers.ToList();
         }
 
