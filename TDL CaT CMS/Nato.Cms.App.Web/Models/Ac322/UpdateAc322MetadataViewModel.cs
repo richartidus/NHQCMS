@@ -54,7 +54,8 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// <summary>
         /// Gets or sets the Id of the document.
         /// </summary>
-        public int Id { get; set; }
+        [Required]
+        public int? Id { get; set; }
 
         /// <summary>
         /// Gets or sets the Title of the document
@@ -117,7 +118,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         public MultipleChoiceSelectListModelWithSelectedValues ActionOfficers { get; set; } = new MultipleChoiceSelectListModelWithSelectedValues();
 
         /// <summary>
-        /// Addressee of the document
+        /// Gets or sets the Addressee of the document
         /// </summary>
         [DisplayName("SSDL or Addressee")]
         public string Addressee { get; set; }
