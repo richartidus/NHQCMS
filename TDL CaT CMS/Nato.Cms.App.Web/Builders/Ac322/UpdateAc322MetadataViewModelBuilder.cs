@@ -4,6 +4,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
@@ -50,19 +51,19 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// Initializes a new instance of the <see cref="UpdateAc322MetadataViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
-        /// <param name="classificationEditorModelbuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
-        /// <param name="releasabilityEditorModelbuilder">Builder for building a <see cref="ReleasabilityEditorModel"/>.</param>
+        /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
+        /// <param name="releasabilityEditorModelBuilder">Builder for building a <see cref="ReleasabilityEditorModel"/>.</param>
         public UpdateAc322MetadataViewModelBuilder(
             UnitOfWork unitOfWork,
-            ClassificationEditorModelBuilder classificationEditorModelbuilder,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelbuilder)
+            ClassificationEditorModelBuilder classificationEditorModelBuilder,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
-            _classificationEditorModelBuilder = classificationEditorModelbuilder
-                ?? throw new ArgumentNullException(nameof(classificationEditorModelbuilder), "Cannot be null.");
-            _releasabilityEditorModelBuilder = releasabilityEditorModelbuilder
-                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelbuilder), "Cannot be null.");
+            _classificationEditorModelBuilder = classificationEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
         }
 
         /// <summary>
@@ -111,7 +112,8 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// <summary>
         /// Populates the available action offices into the select list
         /// </summary>
-        private void PopulateAvailableActionOfficers()
+        /// <returns>This builder.</returns>
+        private UpdateAc322MetadataViewModelBuilder PopulateAvailableActionOfficers()
         {
             var actionOfficers = _unitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
                 .Select(
@@ -129,6 +131,8 @@ namespace Nato.Cms.App.Web.Builders.Ac322
                         });
 
             _modelBeingBuilt.ActionOfficers.AvailableChoices = new SelectList(actionOfficers, "Id", "DisplayName");
+
+            return this;
         }
 
         /// <summary>
@@ -138,12 +142,12 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         {
             if (_user == null)
             {
-                throw new ArgumentNullException(nameof(SetCurrentUser), "Not called.");
+                throw new BuilderException("SetCurrentUser not called.", nameof(_user));
             }
 
             if (_domainModel == null)
             {
-                throw new ArgumentNullException(nameof(SetDocument), "Not called.");
+                throw new BuilderException("SetDocument not called.", nameof(_domainModel));
             }
         }
     }
