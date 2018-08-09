@@ -57,11 +57,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     handler => handler.Title,
                     GetMetadataSourcePriority(SyncTitleMetadataSourcePriority(), prioritizeCms));
 
-                SyncMetadataProperty(
-                    assignedClassification,
-                    classification => classification.Name,
-                    handler => handler.Classification,
-                    GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
+                SetMetadataProperty(
+                    GetClassification(),
+                    MetadataHandler,
+                    handler => handler.Classification);
 
                 SetMetadataProperty(
                     Revision.ApprovedDate ?? DateTime.UtcNow,
@@ -103,6 +102,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             }
 
             return releasability;
+        }
+
+        /// <summary>
+        /// Gets the classification string to display in headers
+        /// </summary>
+        /// <returns>String to display in headers.</returns>
+        protected string GetClassification()
+        {
+            var classification = string.Empty;
+
+            if (!ClassificationIsPublic(Revision))
+            {
+                classification = Revision.Classification.Name;
+            }
+            else
+            {
+                classification = "‪‪ ";
+            }
+
+            return classification;
         }
 
         /// <summary>
@@ -256,6 +275,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             return string.Equals(
                 revision.Releasability.DisplayName,
                 Releasability.NoneReleasabilityName,
+                StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Chackes if a revisions classification is the "Public" classification.
+        /// </summary>
+        /// <param name="revision">The revision to check the classification of.</param>
+        /// <returns>true if the classification is public, otherwise false.</returns>
+        private static bool ClassificationIsPublic(Revision revision)
+        {
+            return string.Equals(
+                revision.Classification.Name,
+                Classification.PublicName,
                 StringComparison.OrdinalIgnoreCase);
         }
     }
