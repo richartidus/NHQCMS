@@ -263,33 +263,15 @@ namespace Nato.Cms.App.Web.Controllers
                 .UnderlyingDbSet()
                 .Single(document => document.Id == id);
 
-            var updateAc322MetadataViewModel = new UpdateAc322MetadataViewModel(documentToUpdate);
+            var builder = new UpdateAc322MetadataViewModelBuilder(
+                _unitOfWork,
+                _classificationEditorModelBuilder,
+                _releasabilityEditorModelBuilder);
 
-            updateAc322MetadataViewModel.Releasability = _releasabilityEditorModelBuilder
-                .SetEditorUser(GetCurrentUser())
-                .SetSelectedReleasability(documentToUpdate.Releasability)
+            var updateAc322MetadataViewModel = builder
+                .SetCurrentUser(GetCurrentUser())
+                .SetDocument(documentToUpdate)
                 .Build();
-
-            updateAc322MetadataViewModel.Classification = _classificationEditorModelBuilder
-                .SetSelectedClassification(documentToUpdate.Classification.Id)
-                .Build();
-
-            var actionOfficers = UnitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
-                .Select(
-                    user =>
-                        new
-                        {
-                            Id = user.Id,
-                            DisplayName =
-                                string.Format(
-                                    "{0} {1} {2}, {3}",
-                                    user.NatoRankTitle.Name,
-                                    user.FirstName,
-                                    user.LastName,
-                                    user.Nationality.Abbreviation)
-                        });
-
-            updateAc322MetadataViewModel.ActionOfficers.AvailableChoices = new SelectList(actionOfficers, "Id", "DisplayName");
 
             returnResult = PartialView("../Ac322/_UpdateAc322MetadataModal", updateAc322MetadataViewModel);
 
