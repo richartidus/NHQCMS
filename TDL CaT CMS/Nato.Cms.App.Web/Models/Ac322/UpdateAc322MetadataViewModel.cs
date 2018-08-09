@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
             EndOfCommentOrSilence = document.EndOfCommentOrSilence;
             if (document.EndOfCommentOrSilence != null)
             {
-                Time = document.EndOfCommentOrSilence.Value.TimeOfDay.ToString();
+                Time = document.EndOfCommentOrSilence.Value.TimeOfDay.ToString().Substring(0, 5);
             }
 
             Addressee = document.Addressee;
