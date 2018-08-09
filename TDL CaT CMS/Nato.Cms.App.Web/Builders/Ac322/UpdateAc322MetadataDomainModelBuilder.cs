@@ -173,7 +173,7 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         {
             if (_viewModel == null)
             {
-                throw new BuilderException("View model is null.", "The view model has not been set.");
+                throw new BuilderException("View model is null.", "_viewModel");
             }
         }
     }
