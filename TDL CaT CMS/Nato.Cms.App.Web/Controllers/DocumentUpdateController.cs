@@ -318,9 +318,16 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (ModelInvalidException ex)
                 {
+                    returnResult = RedirectToAction("UpdateAc322MetadataModal", viewModel.Id);
                     ModelState.AddModelErrors(ex.ModelErrors);
                     Response.StatusCode = 400;
                 }
+            }
+            else
+            {
+                returnResult = RedirectToAction("UpdateAc322MetadataModal", viewModel.Id);
+                ModelState.AddModelError("Document", "Unable to update document metadata.");
+                Response.StatusCode = 400;
             }
 
             return returnResult;
