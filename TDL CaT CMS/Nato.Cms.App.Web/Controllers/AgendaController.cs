@@ -1091,7 +1091,10 @@ namespace Nato.Cms.App.Web.Controllers
                             Position = agendaAction.Position,
                             Description = agendaAction.Description,
                             CarriedOverFrom = agendaAction,
-                            MeetingRaisedAt = agendaAction.MeetingRaisedAt
+                            MeetingRaisedAt = agendaAction.MeetingRaisedAt,
+                            InheritMeetingsSecurity = agendaAction.InheritMeetingsSecurity,
+                            Classification = agendaAction.Classification,
+                            Releasability = agendaAction.Releasability
                         };
                         GetRepository<RecordAction>().Save(recordAction);
 
