@@ -323,6 +323,7 @@
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Filters\Validation\EnsureMinimumElementsAttribute.cs" />
+    <Compile Include="Filters\Validation\MaxLengthNoInheritAttribute.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322AnnexDomainModelBuilder.cs" />
