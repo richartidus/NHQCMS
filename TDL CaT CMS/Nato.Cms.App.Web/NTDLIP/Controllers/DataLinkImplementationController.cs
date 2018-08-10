@@ -208,7 +208,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult AddDataLinkImplementationModal(DataLinkImplementationListItemViewModel model)
+        public ActionResult AddDataLinkImplementation(DataLinkImplementationListItemViewModel model)
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
@@ -218,6 +218,12 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 ProvideFeedback(
                     MessageType.Error,
                     "End Year cannot be before Start Year");
+                var viewModelBuilder = new DataLinkImplementationViewModelBuilder(_dataLinkService, _priorityService);
+                var viewModel = viewModelBuilder
+                    .SetPlatform(_platformService.Get(model.PlatformId.Value))
+                    .Build();
+
+                returnResult = PartialView(_pathToAddModal, viewModel);
             }
             else
             {
