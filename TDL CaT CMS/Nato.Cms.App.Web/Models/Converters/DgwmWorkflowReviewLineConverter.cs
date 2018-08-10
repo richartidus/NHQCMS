@@ -165,7 +165,8 @@ namespace Nato.Cms.App.Web.Models.Converters
         public DgwmWorkflowReviewLine ToDomainModel(DgwmWorkflowReviewLineViewModel model)
         {
             var reviewLine = default(DgwmWorkflowReviewLine);
-            if (!ReviewLineIsNew(model))
+            if (!ReviewLineIsNew(model)
+                && model.ReviewerID.HasValue)
             {
                 reviewLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
             }
