@@ -27,16 +27,15 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .Set<BaseAction>()
                 .ToList();
 
-            foreach (var action in allBaseActions)
+            if (allBaseActions.Any(x => x.InheritMeetingsSecurity == false))
             {
-                if (action.Classification == null
-                    && action.Releasability == null)
+                foreach (var action in allBaseActions)
                 {
                     action.InheritMeetingsSecurity = true;
                 }
-            }
 
-            DbContext.SaveChanges();
+                DbContext.SaveChanges();
+            }
         }
     }
 }
