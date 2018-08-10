@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
@@ -38,13 +39,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// The classification of the new working paper.
         /// </summary>
         [Required]
-        [DisplayName("Classification")]
-        public int ClassificationId { get; set; }
+        public ClassificationEditorModel Classification { get; set; }
 
         /// <summary>
         /// The releasability of the new working paper.
         /// </summary>
-        [Required]
         public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
@@ -64,11 +63,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [Required]
         [DisplayName("Template")]
         public bool CreateTemplate { get; set; }
-
-        /// <summary>
-        /// Drop down list of Classifications.
-        /// </summary>
-        public SelectList Classifications { get; set; }
 
         /// <summary>
         /// The type of template to use.

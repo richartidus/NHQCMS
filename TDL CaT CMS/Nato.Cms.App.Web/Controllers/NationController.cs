@@ -6,8 +6,7 @@ using Nato.Cms.App.Web.Models.Nations;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
-using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -31,23 +30,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interacting with <see cref="Nation"/> entities.
         /// </summary>
-        private readonly NationService _nationService;
+        private readonly INationService _nationService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NationController"/> class.
         /// </summary>
         /// <param name="logger">Logger to log information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        /// <param name="nationService">Service for interaction with <see cref="Nation"/> entities.</param>
         public NationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            ISharePointWebService sharePointWebService)
+            INationService nationService)
             : base(logger, unitOfWork)
         {
             _nationViewModelBuilder = new NationViewModelBuilder(unitOfWork);
             _nationDomainModelBuilder = new NationDomainModelBuilder(unitOfWork);
-            _nationService = new NationService(unitOfWork, sharePointWebService);
+            _nationService = nationService;
         }
 
         /// <summary>
@@ -57,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var nations = _nationService.Get()
+            var nations = _nationService.GetAll()
                 .Select(nation => _nationViewModelBuilder.WithDomainModel(nation).Build())
                 .OrderBy(nation => nation.Name);
 

@@ -1,4 +1,5 @@
 ﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -20,16 +21,23 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
+        /// <param name="sourceGroup">The group that the document is being published to.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
-        public NewNhqc3sDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
+        public NewNhqc3sDocumentViewModelFactory(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group sourceGroup,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
         }
 
         /// <summary>
         /// Build view model for the generate AC/322 view
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The model being built.</returns>
         public override NewNhqc3sDocumentViewModel Build()
         {
             SetupViewModel();
@@ -47,7 +55,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 UnitOfWork,
                 CurrentUser,
                 SourceGroup,
-                ReleasabilityEditorModelBuilder);
+                ReleasabilityEditorModelBuilder,
+                ClassificationEditorModelBuilder);
 
             var viewModel = documentViewFactory.Build();
 

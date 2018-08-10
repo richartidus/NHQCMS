@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor.ReleasabilityEditorModel
+﻿@using Nato.Cms.Domain.Models
+@model Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor.ReleasabilityEditorModel
 @{
     // Unique ID for use in view and JS; used to identify the editor instance.
     var editorHtmlId = $"{Html.IdForModel()}-editor";
@@ -43,6 +44,7 @@
 <script type="text/javascript">
     $(document).ready(function() {
         // Once DOM is ready initialise the JS for the editor.
-        ReleasabilityEditor.initialise($("#@editorHtmlId"), true);
+        ReleasabilityEditor.initialise($("#@editorHtmlId"), true, '@Releasability.NoneName');
+        $(document).trigger('releasabilityEditorInitialised');
     });
 </script>

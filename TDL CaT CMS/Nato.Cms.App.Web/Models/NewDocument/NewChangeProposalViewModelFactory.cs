@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -18,8 +19,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="sourceGroup">The group that the view model is for.</param>
         /// <param name="currentUser">User the view is for.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
-        public NewChangeProposalViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/>.</param>
+        public NewChangeProposalViewModelFactory(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group sourceGroup,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
         }
 
@@ -30,7 +37,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public override NewChangeProposalViewModel Build()
         {
             var capabilityTeamViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(UnitOfWork, CurrentUser, SourceGroup, ReleasabilityEditorModelBuilder);
+                new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(
+                    UnitOfWork,
+                    CurrentUser,
+                    SourceGroup,
+                    ReleasabilityEditorModelBuilder,
+                    ClassificationEditorModelBuilder);
 
             var viewModel = capabilityTeamViewModelFactory.Build();
 

@@ -14,10 +14,9 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-3 control-label" })
+    @Html.LabelFor(model => model.Classification, new { @class = "col-sm-3 control-label" })
     <div class="col-sm-9">
-        @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.ClassificationId)
+        @Html.EditorFor(model => model.Classification, "ClassificationEditorModelModal")
     </div>
 </div>
 

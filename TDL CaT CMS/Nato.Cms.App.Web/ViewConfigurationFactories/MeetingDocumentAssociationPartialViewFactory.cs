@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.MeetingDocumentAssociation;
 using Nato.Cms.Domain.Models;
@@ -59,22 +60,30 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentAssociationPartialViewFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The user creating a new document.</param>
         /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/>.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
+        /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/>.</param>
         public MeetingDocumentAssociationPartialViewFactory(
             UnitOfWork unitOfWork,
             User currentUser,
             DocumentOwnerService<DocumentOwner> documentOwnerService,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _documentOwnerService = documentOwnerService;
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder;
+            _classificationEditorModelBuilder = classificationEditorModelBuilder;
         }
 
         /// <summary>
@@ -117,7 +126,13 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var paperDocumentType = GetPaperDocumentType(documentType);
             var viewName = GetPaperViewName(documentType);
 
-            var viewModel = new PaperMeetingAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _documentOwnerService, _releasabilityEditorModelBuilder)
+            var viewModel = new PaperMeetingAssociationViewModelBuilder(
+                _unitOfWork,
+                _currentUser,
+                group,
+                _documentOwnerService,
+                _releasabilityEditorModelBuilder,
+                _classificationEditorModelBuilder)
                 .WithPaperType(paperDocumentType)
                 .Build();
 
@@ -131,7 +146,13 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>The <see cref="ViewDto"/> for a <see cref="ChangeProposal"/></returns>
         private ViewDto GetChangeProposalView(Group group)
         {
-            var viewDto = new ChangeProposalAssociationViewModelBuilder(_unitOfWork, _currentUser, group, _documentOwnerService, _releasabilityEditorModelBuilder)
+            var viewDto = new ChangeProposalAssociationViewModelBuilder(
+                _unitOfWork,
+                _currentUser,
+                group,
+                _documentOwnerService,
+                _releasabilityEditorModelBuilder,
+                _classificationEditorModelBuilder)
                 .Build();
 
             return new ViewDto(ChangeProposalPartial, viewDto);

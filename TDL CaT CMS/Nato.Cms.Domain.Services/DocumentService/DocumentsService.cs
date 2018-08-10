@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Logging;
@@ -56,6 +57,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Document model the service is currently working on.
         /// </summary>
         private DocumentModel _documentModel;
@@ -68,18 +74,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         public DocumentsService(
             UnitOfWork unitOfWork,
             ILogger logger,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            IReleasabilityService releasabilityService)
         {
             _unitOfWork = unitOfWork;
             _logger = logger;
             _imsHeaderLogoService = imsHeaderLogoService;
             _groupLogoService = groupLogoService;
             _documentRevisionService = documentRevisionService;
+            _releasabilityService = releasabilityService;
         }
 
         /// <summary>
@@ -434,7 +443,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             string contentTypeId)
         {
             _documentModel = newDocumentDetails;
-
             var paper = BuildDomainModel(type);
             var revision = paper.GetUnpublishedRevision();
 
@@ -884,7 +892,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 Year = details.Year
             };
-
             var imstamDocumentType = GetRepository<ImsDocumentType>().GetImstamDocumentType();
 
             var documentNumber = documentNumberGenerator.GetNumber();
@@ -1279,7 +1286,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var imsDocument = GenerateNewExternalImsDocument(details);
 
             var revision = imsDocument.GetUnpublishedRevision();
-
             var contentTypeId = GetImsContentTypeId(imsDocument.Type);
             var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision, _imsHeaderLogoService);
 
@@ -1504,6 +1510,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Paper>().Save(paper);
 
             return paper.Id;
+        }
+
+        /// <summary>
+        /// Gets the 'None' <see cref="Releasability"/>.
+        /// </summary>
+        /// <returns>The 'None' <see cref="Releasability"/>.</returns>
+        public Releasability GetNoneReleasability()
+        {
+            return _releasabilityService.GetNoneReleasability();
         }
     }
 }

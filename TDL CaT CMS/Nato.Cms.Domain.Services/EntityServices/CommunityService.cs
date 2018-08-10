@@ -13,12 +13,32 @@ namespace Nato.Cms.Domain.Services.EntityServices
     public class CommunityService : BaseDbEntityService<Community>, ICommunityService
     {
         /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CommunityService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        public CommunityService(UnitOfWork unitOfWork)
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        public CommunityService(
+            UnitOfWork unitOfWork,
+            IReleasabilityService releasabilityService)
             : base(unitOfWork)
         {
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+        }
+
+        /// <summary>
+        /// Overriding save method to save all new <see cref="Community"/>s to the None <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="entityToSave">The <see cref="Community"/> to save.</param>
+        public override void Save(Community entityToSave)
+        {
+            base.Save(entityToSave);
+            _releasabilityService.UpdateNoneReleasabilityNewCommunity(entityToSave);
         }
 
         /// <summary>

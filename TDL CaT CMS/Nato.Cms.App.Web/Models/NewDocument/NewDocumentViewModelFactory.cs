@@ -1,4 +1,4 @@
-﻿using Nato.Cms.App.Web.Extensions;
+﻿using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -17,9 +17,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
+        /// <param name="sourceGroup">The group that the document is for.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
-        public NewDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup, ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
-            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder)
+        /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/></param>
+        public NewDocumentViewModelFactory(
+            UnitOfWork unitOfWork,
+            User currentUser,
+            Group sourceGroup,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, sourceGroup, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
         }
 
@@ -33,9 +40,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 .SetEditorUser(CurrentUser)
                 .Build();
 
+            var classificationBuilder = ClassificationEditorModelBuilder
+                .Build();
+
             ViewModelBeingBuilt = new T
             {
-                Classifications = UnitOfWork.GetRepository<Classification>().Get().ToSelectList(),
+                Classification = classificationBuilder,
                 Releasability = releasabilityBuilder,
                 GroupId = SourceGroup.Id
             };

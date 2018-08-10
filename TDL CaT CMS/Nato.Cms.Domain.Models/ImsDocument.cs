@@ -52,6 +52,11 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<User> ActionOfficers { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the Action officers for this document have been notified of the Silence Procedure or For Comments reaching it's end date.
+        /// </summary>
+        public bool ActionOfficersNotified { get; set; }
+
+        /// <summary>
         /// Gets or sets the date and time when comment or silence is due
         /// </summary>
         public DateTime? EndOfCommentOrSilence { get; set; }
@@ -65,6 +70,11 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the remarks made by the originator
         /// </summary>
         public string Remarks { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="DocumentActionComment"/>s of the document.
+        /// </summary>
+        public virtual ICollection<DocumentActionComment> DocumentComments { get; set; }
 
         /// <summary>
         /// Gets or sets the action type for the document.
@@ -155,7 +165,7 @@ namespace Nato.Cms.Domain.Models
             var actionType = string.Empty;
             switch (ActionType)
             {
-                case ImsDocumentActionType.ForComments:
+                case ImsDocumentActionType.CommentPeriod:
                     actionType = "Comments period";
                     break;
                 case ImsDocumentActionType.UnderSilence:

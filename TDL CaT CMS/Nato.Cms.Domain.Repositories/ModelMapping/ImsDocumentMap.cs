@@ -17,6 +17,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                     map.MapRightKey("ActionOfficer_Id");
                     map.ToTable($"{nameof(ImsDocument)}{nameof(ImsDocument.ActionOfficers)}");
                 });
+            HasMany(imsDocument => imsDocument.DocumentComments);
         }
     }
 }

@@ -9,8 +9,10 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -50,6 +52,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Builder for <see cref="ReleasabilityEditorModel"/>.
         /// </summary>
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
 
         /// <summary>
         /// Service to check the permissions between the current user and a document.
@@ -92,9 +99,14 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
-        /// Service to use to handle <see cref="Classification"/> entities.
+        /// Service for interaction with <see cref="Releasability"/> entities.
         /// </summary>
-        private readonly IClassificationService _classificationService;
+        private readonly IReleasabilityService _releasabilityService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
@@ -109,8 +121,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="collaborationMailSender">Service to use to send collaboration mails.</param>
         /// <param name="collaborationService">Service to use to handle <see cref="DocumentCollaboration"/> entities.</param>
-        /// <param name="classificationService">Service to use to handle <see cref="Classification"/> entities.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/></param>
+        /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -122,8 +136,10 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             ICollaborationMailSender collaborationMailSender,
             IDocumentCollaborationService collaborationService,
-            IClassificationService classificationService,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            IReleasabilityService releasabilityService,
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            ClassificationEditorModelBuilder classificationEditorModelBuilder,
+            IImsDocumentService imsDocumentService)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -133,7 +149,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger,
                 imsHeaderLogoService,
                 groupLogoService,
-                documentRevisionService);
+                documentRevisionService,
+                releasabilityService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
                 PermissionChecker,
@@ -141,10 +158,17 @@ namespace Nato.Cms.App.Web.Controllers
             _collaborationMailBuilder = collaborationMailSender;
             _collaborationService = collaborationService;
             _imsHeaderLogoService = imsHeaderLogoService;
-            _documentRevisionService = documentRevisionService;
-            _classificationService = classificationService ?? throw new ArgumentNullException(nameof(classificationService));
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService));
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
-            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
+            _classificationEditorModelBuilder = classificationEditorModelBuilder
+                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
         /// <summary>
@@ -282,6 +306,42 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for loading the confirmation modal to close a Comment Period / Silence Procedure.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="ImsDocument"/> to end the Comment Period / Silence Procedure for.</param>
+        /// <returns>The confirmation modal.</returns>
+        [HttpGet]
+        [RequireActionOfficer("id", ResolverIdSource.DocumentId)]
+        public ActionResult CloseCommentPeriodOrSilenceProcedureModal(int id)
+        {
+            return PartialView(
+                "_CloseCommentPeriodOrSilenceProcedureConfirmationModal",
+                new CloseCommentPeriodOrSilenceProcedureConfirmationViewModel(id));
+        }
+
+        /// <summary>
+        /// Method for closing a Comment Period /Silence procedure.
+        /// </summary>
+        /// <param name="id">The Id of the document to close the Comment Period / Silence Procedure for.</param>
+        /// <returns>View with the document's Comment Period / Silence Procedure.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireActionOfficer("id", ResolverIdSource.DocumentId)]
+        public ActionResult CloseCommentPeriodOrSilenceProcedure(int id)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(id);
+            var actionType = EnumHelper.GetValueDisplayName<ImsDocumentActionType>(document.ActionType);
+
+            _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
+            TempData["Message"] = new ProcessViewModelMessage(
+                MessageType.Success,
+                $"Successfully ended {actionType} for Document: {document.DocumentNumber}.");
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Display document details.
         /// </summary>
         /// <param name="id">Database ID of the document to show details of.</param>
@@ -291,8 +351,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
             var requestedDocument = GetRepository<Document>().Get(id);
+            var currentUser = GetCurrentUser();
 
-            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, GetCurrentUser());
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, currentUser);
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
@@ -300,18 +361,16 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = builder.Build(
                 _documentRevisionService,
                 _collaborationService,
+                _imsDocumentService,
                 requestedDocument,
-                GetCurrentUser(),
+                currentUser,
                 UnitOfWork);
+
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
-                var model = (ImsDocumentViewModelBase)viewModel;
-
-                var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());
-                model.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
-                result = View(builder.ViewName, model);
+                result = View(builder.ViewName, viewModel as ImsDocumentViewModelBase);
             }
             else
             {
@@ -505,7 +564,8 @@ namespace Nato.Cms.App.Web.Controllers
                     document.Group,
                     document,
                     _imsHeaderLogoService,
-                    _releasabilityEditorModelBuilder);
+                    _releasabilityEditorModelBuilder,
+                    _classificationEditorModelBuilder);
                 var viewModel = viewModelFactory.Build();
                 return View("Extension", viewModel);
             }
@@ -556,7 +616,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new NewCommentViewModel
                 {
                     DocumentId = changeProposal.Id,
-                    ClassificationId = changeProposal.Classification.Id,
+                    Classification = new ClassificationEditorModel(changeProposal.Classification.Id),
                     CreateTemplate = true
                 };
                 PopulateNewCommentViewModelFields(viewModel, changeProposal);
@@ -607,9 +667,9 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelStateException();
                 }
 
-                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value);
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
                 var commentSheetId = _documentsService.RaiseCommentSheet(
                     changeProposal,
@@ -635,6 +695,11 @@ namespace Nato.Cms.App.Web.Controllers
                 PopulateNewCommentViewModelFields(model, changeProposal);
                 ModelState.AddModelError(string.Empty, exception.Message);
                 result = View("NewComment", model);
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
             }
 
             return result;
@@ -670,7 +735,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     MultiLinkGroupId = changeProposalGroup.Id,
                     MultiLinkGroupNumber = changeProposalGroup.DocumentNumberPrefix,
-                    ClassificationId = changeProposalGroup.ChangeProposals.First().Classification.Id,
+                    Classification = new ClassificationEditorModel(changeProposalGroup.ChangeProposals.First().Classification.Id),
                     CreateTemplate = true
                 };
                 PopulateNewMultiLinkCommentViewModelFields(viewModel, changeProposalGroup);
@@ -722,9 +787,9 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelStateException();
                 }
 
-                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value);
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
                 var commentSheetId = _documentsService.RaiseMultiLinkCommentSheet(
                     changeProposalGroup,
@@ -750,6 +815,11 @@ namespace Nato.Cms.App.Web.Controllers
                 PopulateNewMultiLinkCommentViewModelFields(model, changeProposalGroup);
                 ModelState.AddModelError(string.Empty, exception.Message);
                 result = View("NewMultiLinkComment", model);
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
             }
 
             return result;
@@ -781,7 +851,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new NewRevisionViewModel
                 {
                     DocumentId = documentBeingRevised.Id,
-                    ClassificationId = documentBeingRevised.Classification.Id,
+                    Classification = new ClassificationEditorModel(documentBeingRevised.Classification.Id)
                 };
                 PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
 
@@ -841,11 +911,11 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelStateException();
                 }
 
-                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var classification = GetRepository<Classification>().Get(model.Classification.ClassificationId.Value);
                 var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    model.Releasability.ReleasabilityId.Value, model.Releasability.OriginatorsChoiceMembers);
+                    model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
-                var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService);
+                var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService, _releasabilityService);
                 documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
@@ -863,6 +933,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 PopulateNewRevisionViewModelCommonFields(model, documentBeingRevised);
                 result = View("NewRevision", model);
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
             }
 
             return result;
@@ -1210,7 +1285,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="document">Document to get releasability from.</param>
         private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model, Document document)
         {
-            model.Classifications = _classificationService.GetAll().ToSelectList();
+            model.Classification = _classificationEditorModelBuilder
+                .Build();
             model.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(GetCurrentUser())
                 .SetSelectedReleasability(document.Releasability)
@@ -1254,7 +1330,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentName;
-            model.Classifications = _classificationService.GetAll().ToSelectList();
+            model.Classification = _classificationEditorModelBuilder
+                .Build();
             model.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(GetCurrentUser())
                 .SetSelectedReleasability(document.Releasability)

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 
 namespace Nato.Cms.App.Web.Models.Documents
@@ -25,14 +25,8 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Classification of the new revision.
         /// </summary>
-        [DisplayName("Classification")]
         [Required]
-        public int ClassificationId { get; set; }
-
-        /// <summary>
-        /// SelectList of Classifications.
-        /// </summary>
-        public SelectList Classifications { get; set; }
+        public ClassificationEditorModel Classification { get; set; }
 
         /// <summary>
         /// Gets or sets the releasability information for the new revision.

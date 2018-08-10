@@ -17,18 +17,10 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// <param name="releasabilityHelper">Releasability Helper to retrieve a <see cref="Releasability"/> from the view model.</param>
         public BaseUpdateCapabilityDocumentDomainModelBuilder(UnitOfWork unitOfWork, ReleasabilityMembersHelper releasabilityHelper)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
-            }
-
-            if (releasabilityHelper == null)
-            {
-                throw new ArgumentNullException(nameof(releasabilityHelper), "Releasability Helper cannot be null.");
-            }
-
-            UnitOfWork = unitOfWork;
-            ReleasabilityMembersHelper = releasabilityHelper;
+            UnitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
+            ReleasabilityMembersHelper = releasabilityHelper
+                ?? throw new ArgumentNullException(nameof(releasabilityHelper), "Releasability Helper cannot be null.");
         }
 
         /// <summary>

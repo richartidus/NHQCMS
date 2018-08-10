@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.App.Web.Helpers
-@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments.UpdateGeneralDocumentDetailsViewModel
+﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments.UpdateGeneralDocumentDetailsViewModel
 @{
     // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event binding.
     const string formId = "updateGeneralDocumentDetailsForm";
@@ -19,6 +18,9 @@
     @Html.HiddenFor(model => model.RevisionId)
 
     <div class="modal-body">
+        <div class="row-fluid">
+            @{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationInline.cshtml"); }
+        </div>
         @Html.ValidationSummary(false, "Error updating document details.", new { @class = "alert alert-danger" }, "strong")
         @if (Model.IsFirstRevision)
         {

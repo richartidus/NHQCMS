@@ -32,6 +32,19 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for returning a valid list of <see cref="User"/>s.
+        /// </summary>
+        /// <returns>A valid list of <see cref="User"/>s</returns>
+        public IQueryable<User> GetValidUsers()
+        {
+            return GetAll()
+                .SelectMany(user => user.Accounts)
+                .Where(account => account.Status == AccountStatus.Activated)
+                .Select(account => account.User)
+                .Distinct();
+        }
+
+        /// <summary>
         /// Produces a query to search the <see cref="User.DisplayName"/> property of active <see cref="User"/>s with
         /// the <see cref="Statuses.NATO"/> status.
         /// </summary>
