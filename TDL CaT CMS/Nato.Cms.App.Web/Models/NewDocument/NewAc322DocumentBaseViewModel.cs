@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Validation;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -26,11 +27,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Gets or sets the Title of the document
         /// </summary>
         [Required]
-        [MaxLength(200, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
-        public override string Title
-        {
-            get => base.Title;
-            set => base.Title = value;
-        }
+        [MaxLengthNoInherit(200, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
+        public override string Title { get; set; }
     }
 }
