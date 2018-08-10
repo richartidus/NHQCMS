@@ -101,8 +101,8 @@
 
         function onBeginFormAjax() {
             /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
-
-
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
         }
 
         function onFailureFormAjax(responseDetails) {
@@ -113,8 +113,8 @@
 
         function onSuccessFormAjax() {
             /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
-
             $('#ajaxModal').modal('hide');
+            location.reload();
         }
 
         function SetupEventHandlers() {
