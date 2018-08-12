@@ -159,7 +159,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [ValidateAjaxAntiForgeryToken]
         public ActionResult UpdateDataLinkImplementationModal(DataLinkImplementationListItemViewModel model)
         {
-            var returnResult = PartialView(_pathToEditModal, model);
+            var returnResult = default(ActionResult);
             Response.StatusCode = 400;
 
             if (ModelState.IsValid)
@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                 ProvideFeedback(
                     MessageType.Success,
                     "Successfully updated data link implementation.");
-                returnResult = default(PartialViewResult);
+                returnResult = ModifyableDataLinkImplementationsListModal(model.PlatformId.Value);
             }
             else
             {
@@ -237,6 +237,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
                     ProvideFeedback(
                         MessageType.Success,
                         "Successfully added new data link implementation.");
+
+                    returnResult = ModifyableDataLinkImplementationsListModal(model.PlatformId.Value);
                 }
                 else
                 {

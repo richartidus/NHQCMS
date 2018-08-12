@@ -91,16 +91,10 @@
         $('#@formId').replaceWith(responseDetails.responseText);
     }
 
-    function onSuccessFormAjax() {
-        /// <summary>Closes the modal and returns the user to `_ModifyableDataLinkImplementationModal`.</summary>
-         $.ajax({
-                beforeSend: function () { ajaxModalHelpers.onBegin($.ajaxSettings.xhr(), "Edit Data Links", ""); },
-                url: '@Url.Action("ModifyableDataLinkImplementationsListModal", "DataLinkImplementation")',
-                data: { platformId: @Model.PlatformId }
-            }).error(function (data) {
-                ajaxModalHelpers.onFailure(data);
-            }).success(function (data) {
-                ajaxModalHelpers.replaceResponse(data);
-            });
+    function onSuccessFormAjax(data) {
+        /// <summary>Replaces the modal with the server response.</summary>
+
+        ajaxModalHelpers.setTitle('Edit Data Links');
+        ajaxModalHelpers.replaceResponse(data);
     }
 </script>
