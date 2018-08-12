@@ -150,15 +150,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Provides feedback to the user based on parameters.
+        /// Stores feedback for the user based on parameters.
         /// </summary>
-        /// <param name="messageType">The type of message that wil be displayed.</param>
+        /// <param name="messageType">The type of message that will be displayed.</param>
         /// <param name="message">The message body.</param>
+        /// <remarks>
+        /// This feedback will be stored in TempData and can be displayed on the next returned view by using:
+        /// @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+        /// in the view.
+        /// </remarks>
         protected void ProvideFeedback(MessageType messageType, string message)
         {
             TempData["Message"] = new ProcessViewModelMessage(
-                    messageType,
-                    message);
+                messageType,
+                message);
         }
 
         /// <summary>
