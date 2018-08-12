@@ -49,7 +49,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             try
             {
                 var associatedDocument = Revision.Document;
-                var assignedClassification = Revision.Classification;
 
                 SyncMetadataProperty(
                     associatedDocument,
@@ -57,11 +56,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     handler => handler.Title,
                     GetMetadataSourcePriority(SyncTitleMetadataSourcePriority(), prioritizeCms));
 
-                SyncMetadataProperty(
-                    assignedClassification,
-                    classification => classification.Name,
-                    handler => handler.Classification,
-                    GetMetadataSourcePriority(MetadataSourcePriority.AlwaysCmsDataStoreProperty, prioritizeCms));
+                SetMetadataProperty(
+                    GetClassification(),
+                    MetadataHandler,
+                    handler => handler.Classification);
 
                 SetMetadataProperty(
                     Revision.ApprovedDate ?? DateTime.UtcNow,
@@ -103,6 +101,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             }
 
             return releasability;
+        }
+
+        /// <summary>
+        /// Gets the classification string to display in headers.
+        /// </summary>
+        /// <returns>String to display in headers.</returns>
+        protected string GetClassification()
+        {
+            // Default to showing the name of the Classification.
+            var classification = Revision.Classification.Name;
+
+            if (ClassificationIsPublic(Revision))
+            {
+                // The Public classification is not shown in documents, so show nothing.
+                // Because the SharePoint Content Type for documents requires the Classification field to be populated,
+                // set it to a white-space character to work around the required validation.
+                classification = "‪‪ ";
+            }
+
+            return classification;
         }
 
         /// <summary>
@@ -256,6 +274,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             return string.Equals(
                 revision.Releasability.DisplayName,
                 Releasability.NoneReleasabilityName,
+                StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Checks if a revisions classification is the "Public" classification.
+        /// </summary>
+        /// <param name="revision">The revision to check the classification of.</param>
+        /// <returns>True if the classification is Public, otherwise false.</returns>
+        private static bool ClassificationIsPublic(Revision revision)
+        {
+            return string.Equals(
+                revision.Classification.Name,
+                Classification.PublicName,
                 StringComparison.OrdinalIgnoreCase);
         }
     }
