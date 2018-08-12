@@ -3,17 +3,23 @@ using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.Domain.Models.Tests.NTDLIP
 {
+    /// <summary>
+    /// Unit tests for <see cref="DataLinkImplementationPriority"/>.
+    /// </summary>
     [TestClass]
     public class DataLinkImplementationPriorityTests
     {
+        /// <summary>
+        /// Ensures that when given a valid name, the name gets set.
+        /// </summary>
         [TestMethod]
-        public void NewPriorityTest()
+        public void CreateNewModel_WithValidName_SetName()
         {
-            const string name = "test";
+            string priorityName = "PriorityName";
+            DataLinkImplementationPriority dataLinkImplementationPriority = new DataLinkImplementationPriority(
+                priorityName);
 
-            DataLinkImplementationPriority dataLinkImplementationPriority = new DataLinkImplementationPriority(name, 1);
-
-            Assert.AreEqual(name, dataLinkImplementationPriority.Name);
+            Assert.AreEqual(dataLinkImplementationPriority.Name, priorityName);
         }
     }
 }

@@ -21,7 +21,7 @@ var ajaxModalHelpers = {
         this.resetContentStructure();
 
         // Update the title of the modal.
-        $('#ajaxModal .modal-title').text(modalTitle);
+        this.setTitle(modalTitle);
 
         // Reset and apply CSS classes to the dialog.
         $('#ajaxModal .modal-dialog').attr('class', 'modal-dialog');
@@ -81,5 +81,12 @@ var ajaxModalHelpers = {
         /// <summary>Shows the ajax modal.</summary>
 
         $("#ajaxModal").modal('show');
+    },
+
+    setTitle: function (modalTitle) {
+        /// <summary>Sets the title of the AJAX modal.</summary>
+        /// <param name="modalTitle" type="string">Title for the AJAX modal.</param>
+
+        $('#ajaxModal .modal-title').text(modalTitle);
     }
 }

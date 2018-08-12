@@ -1,23 +1,45 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.Domain.Models.Tests.NTDLIP
 {
+    /// <summary>
+    /// Unit tests for <see cref="DataLink"/>.
+    /// </summary>
     [TestClass]
     public class DataLinkTests
     {
+        /// <summary>
+        /// Ensures that new <see cref="DataLink"/> get properly set when given valid parameters.
+        /// </summary>
         [TestMethod]
-        public void TestNewDataLink()
+        public void CreateNewModel_WithValidName_SetName()
         {
-            DataLinkCategory cat = new DataLinkCategory("test", 1);
-            const string name = "test";
+            string dataLinkName = "DataLinkName";
+            var dataLinkCategory = new Mock<DataLinkCategory>();
 
-            DataLink dataLink1 = new DataLink(name, null, 1);
-            DataLink dataLink2 = new DataLink(name, cat, 2);
+            DataLink dataLink = new DataLink(
+                dataLinkName,
+                dataLinkCategory.Object);
 
-            Assert.AreEqual(name, dataLink1.Name);
-            Assert.IsNull(dataLink1.Category);
-            Assert.IsNotNull(dataLink2.Category);
+            Assert.AreEqual(dataLinkName, dataLink.Name);
+        }
+
+        /// <summary>
+        /// Ensures that new <see cref="DataLink"/> get properly set when given valid parameters.
+        /// </summary>
+        [TestMethod]
+        public void CreateNewModel_WithValidDataLinkCategory_SetDataLinkCategory()
+        {
+            string dataLinkName = "DataLinkName";
+            var dataLinkCategory = new Mock<DataLinkCategory>();
+
+            DataLink dataLink = new DataLink(
+                dataLinkName,
+                dataLinkCategory.Object);
+
+            Assert.AreEqual(dataLinkCategory.Object, dataLink.Category);
         }
     }
 }
