@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         }
 
         /// <summary>
-        /// Gets the classification string to display in headers
+        /// Gets the classification string to display in headers.
         /// </summary>
         /// <returns>String to display in headers.</returns>
         protected string GetClassification()
@@ -278,10 +278,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         }
 
         /// <summary>
-        /// Chackes if a revisions classification is the "Public" classification.
+        /// Checks if a revisions classification is the "Public" classification.
         /// </summary>
         /// <param name="revision">The revision to check the classification of.</param>
-        /// <returns>true if the classification is public, otherwise false.</returns>
+        /// <returns>True if the classification is Public, otherwise false.</returns>
         private static bool ClassificationIsPublic(Revision revision)
         {
             return string.Equals(
