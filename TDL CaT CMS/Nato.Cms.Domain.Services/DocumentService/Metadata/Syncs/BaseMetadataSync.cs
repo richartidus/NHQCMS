@@ -49,7 +49,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             try
             {
                 var associatedDocument = Revision.Document;
-                var assignedClassification = Revision.Classification;
 
                 SyncMetadataProperty(
                     associatedDocument,
