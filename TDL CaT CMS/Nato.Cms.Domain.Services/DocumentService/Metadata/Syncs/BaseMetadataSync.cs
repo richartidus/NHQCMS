@@ -109,14 +109,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
         /// <returns>String to display in headers.</returns>
         protected string GetClassification()
         {
-            var classification = string.Empty;
+            // Default to showing the name of the Classification.
+            var classification = Revision.Classification.Name;
 
-            if (!ClassificationIsPublic(Revision))
+            if (ClassificationIsPublic(Revision))
             {
-                classification = Revision.Classification.Name;
-            }
-            else
-            {
+                // The Public classification is not shown in documents, so show nothing.
+                // Because the SharePoint Content Type for documents requires the Classification field to be populated,
+                // set it to a white-space character to work around the required validation.
                 classification = "‪‪ ";
             }
 
