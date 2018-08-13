@@ -8,14 +8,7 @@ namespace Nato.Cms.Domain.Models.NTDLIP
     public class DataLink : DataStoreEntityBase
     {
         /// <summary>
-        /// Constructor for EF
-        /// </summary>
-        protected DataLink()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="DataLink"/> class.
         /// </summary>
         /// <param name="name">Name of the DataLink</param>
         /// <param name="category">Category of the Data Link</param>
@@ -28,17 +21,24 @@ namespace Nato.Cms.Domain.Models.NTDLIP
         }
 
         /// <summary>
-        /// Name of the Data Link
+        /// Initializes a new instance of the <see cref="DataLink"/> class.
+        /// </summary>
+        protected DataLink()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the name of the <see cref="DataLink"/>.
         /// </summary>
         public string Name { get; set; }
 
         /// <summary>
-        /// DataLink category
+        /// Gets or sets the Category of the <see cref="DataLink"/>.
         /// </summary>
         public DataLinkCategory Category { get; set; }
 
         /// <summary>
-        /// Id used by EF
+        /// Gets or sets CategoryId of the <see cref="DataLink"/>.
         /// </summary>
         [ForeignKey("Category")]
         public int? CategoryId { get; set; }

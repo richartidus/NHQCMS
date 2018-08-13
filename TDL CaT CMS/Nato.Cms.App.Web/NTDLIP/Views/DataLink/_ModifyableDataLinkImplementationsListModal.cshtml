@@ -1,0 +1,54 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.DataLinkImplementationListItemViewModel>
+<div class="modal-body">
+    <div class="row-fluid">
+        <div class="form-group">
+            @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+        </div>
+    </div>
+    @if (Model.Any())
+    { 
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Priority</th>
+                <th>Start Year</th>
+                <th>End Year</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ModelListItem in Model)
+            {
+                <tr>
+                    <td>@ModelListItem.Name</td>
+                    <td>@ModelListItem.Priority</td>
+                    <td>@ModelListItem.StartYear</td>
+                    <td>@ModelListItem.EndYear</td>
+                    <td>
+                        <div class="pull-right">
+                            @Ajax.ModalLink(
+                              "Modify",
+                              $"Modify Data Link {ModelListItem.Name}",
+                              "UpdateDataLinkImplementationModal",
+                              "DataLinkImplementation",
+                              new { dataLinkImplementationId = ModelListItem.Id},
+                              new { @class = "btn btn-primary btn-block" })
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    }
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+        "Add Data Link",
+        "Add Data Link",
+        "AddDataLinkImplementationModal",
+        "DataLinkImplementation",
+        new { platformId = Model.First().PlatformId },
+        new { @class = "btn btn-primary" })
+</div>

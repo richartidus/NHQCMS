@@ -1,0 +1,25 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.NTDLIP.Models.DataLinkImplementationListItemViewModel
+<div class="modal-body">
+    <div class="row-fluid">
+        <div class="form-group">
+            <div class="alert alert-info">
+                <span class="glyphicon glyphicon-info-sign"></span>
+                <strong>This Platform does not have any DataLink Implementations to show.</strong> 
+                <ul>
+                    <li><span>Click 'Add' to add a DataLink Implementation.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+        "Add Data Link",
+        "Add Data Link",
+        "AddDataLinkImplementationModal",
+        "DataLinkImplementation",
+        new { platformId = Model.PlatformId },
+        new { @class = "btn btn-primary" },
+        AjaxModalSize.Small)
+</div>

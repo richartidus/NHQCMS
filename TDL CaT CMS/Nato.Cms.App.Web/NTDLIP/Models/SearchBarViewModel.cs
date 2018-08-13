@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
@@ -15,7 +16,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public SelectList Nations { get; set; }
 
         /// <summary>
-        /// Gets or sets the Data Links for drop down list.
+        /// Gets or sets the <see cref="DataLink"/>s for drop down list.
         /// </summary>
         public SelectList DataLinks { get; set; }
 
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int? NationId { get; set; }
 
         /// <summary>
-        /// Gets or sets the Id of the data link to use.
+        /// Gets or sets the Id of the <see cref="DataLink"/> to use.
         /// </summary>
         [DisplayName("Data Link")]
         public int? DataLinkId { get; set; }
@@ -48,13 +49,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public string SearchText { get; set; }
 
         /// <summary>
-        /// Gets or sets the service date from date, to select only data links with a service date
+        /// Gets or sets the service date from date, to select only <see cref="DataLink"/>s with a service date
         /// from the year specified.
         /// </summary>
         public int? DataLinkServiceFrom { get; set; }
 
         /// <summary>
-        /// Gets or sets the service date to date, to select only data links with a service date less
+        /// Gets or sets the service date to date, to select only <see cref="DataLink"/>s with a service date less
         /// than the year specified.
         /// </summary>
         public int? DataLinkServiceTo { get; set; }

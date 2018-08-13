@@ -40,6 +40,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<Service>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLinkCategory>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLinkImplementationPriority>>().Object);
+            mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLinkImplementationDetail>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DataLink>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<DocumentOwner>>().Object);
             mockUnitOfWork.RegisterMockRepository(new Mock<GenericRepository<PlatformRole>>().Object);
@@ -133,6 +134,33 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
                 new List<Account> { AccountModels.GetValidAccount() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{DataLinkImplementationDetail}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<DataLinkImplementationDetail>> MockDataLinkImplementationDetailSetup()
+        {
+            Platform platform = new Platform(
+                "Platform",
+                MockDocumentOwnerSetup().Object.Get().First(),
+                MockServiceSetup().Object.Get().First());
+            var platformRepo = new Mock<GenericRepository<Platform>>();
+            platformRepo.Setup(p => p.Get(1)).Returns(platform);
+
+            DataLinkImplementationPriority priority = new DataLinkImplementationPriority(
+                "Very high priority");
+            var priorityRepo = new Mock<GenericRepository<DataLinkImplementationPriority>>();
+            priorityRepo.Setup(p => p.Get(1)).Returns(priority);
+
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DataLinkImplementationDetail>,
+                DataLinkImplementationDetail>( new List<DataLinkImplementationDetail>
+                { DataLinkImplementationDetailModels.GetValidDataLinkImplementationDetail(
+                    platform,
+                    MockDataLinkSetup().Object.Get().First(),
+                    priority)
+                });
         }
 
         /// <summary>

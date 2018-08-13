@@ -1,163 +1,92 @@
-﻿@model Nato.Cms.App.Web.NTDLIP.Models.PlatformDetailsViewModel
+﻿@model Nato.Cms.App.Web.NTDLIP.Models.UpdatePlatformModalViewModel
+@{
+    const string formId = "platformDetailsViewForm";
 
-@using (Html.BeginForm(string.Empty, string.Empty, FormMethod.Post, new { @class = "form-horizontal" }))
-{
-    @Html.AntiForgeryToken()
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Nation, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.Nation, new { @class = "form-control", id = "Nation", @readonly = "readonly" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Name, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", id = "Name", @readonly = "readonly" })
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Service, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.Service, new { @class = "form-control", id = "Service", @readonly = "readonly" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Version, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.Version, new { @class = "form-control", id = "Version", @readonly = "readonly" })
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.RoleName, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.RoleName, new { @class = "form-control", id = "RoleName", @readonly = "readonly" })
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextAreaFor(m => m.Comment, new { @rows = "6", @class = "form-control", @style = "resize: none;", @readonly = "readonly" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.RetirementYear, new { @readonly = "readonly", @class = "form-control", @id = "RetirementYear" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.SourceReleaseDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.TextBoxFor(m => m.SourceReleaseDate, new { @readonly = "readonly", @class = "form-control", @id = "SourceReleaseDate" })
-                </div>
-            </div>
-        </div>
-    </div>
-}
-@using (Html.BeginForm(string.Empty, string.Empty, FormMethod.Post, new { @class = "form-horizontal" }))
-{
-    <div class="row">
-        <div class="modal-header" style="margin-bottom: 15px;">
-            <h4>Link Details</h4>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    @Html.ListBoxFor(m => m.DataLinks, Model.DataLinks.Select(m => new SelectListItem()
-                    {
-                        Text = m.DataLinkName,
-                        Value = m.DataLinkID.ToString()
-                    }), new { @class = "form-control input-lg", id = "DataLinks" })
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.Priority, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="Priority" class="form-control" type="text" readonly="readonly"/>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.StartDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="StartYear" class="form-control" type="text" readonly="readonly"/>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                @Html.LabelFor(m => m.DataLinks.FirstOrDefault().ImplementationDetail.EndDate, new { @class = "col-sm-3 control-label" })
-                <div class="col-sm-9">
-                    <input id="EndYear" class="form-control" type="text" readonly="readonly"/>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-
-            </div>
-        </div>
-    </div>
-}
-<script type="text/javascript">
-
-    function PopulateDataLink(dataLinkId) {
-
-        $.ajax({
-            url: '@Url.Action("GetModelDataLinkReadOnly", "Platform")',
-            datatype: 'json',
-            type: "POST",
-            data: { dataLinkId: dataLinkId, platformId: @Model.ID },
-            success: function(postdata) {
-                PopulateDataLinkFields(postdata);
-            },
-            error: function(error) { alert(error.responseText) }
-        });
-
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
     };
-
-    function PopulateDataLinkFields(data) {
-        $('#Priority').val(data['Priority']);
-        $('#StartYear').val(data['StartYear']);
-        $('#EndYear').val(data['EndYear']);
-    }
-
-    $('#DataLinks').change(function() {
-            PopulateDataLink(this.value);
-        }
-    );
-
-</script>
-
-
-
-
+}
+@using (Ajax.BeginForm("platformDetailsView", null, ajaxOptions, new { @class = formId }))
+{
+<div class="modal-body">
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Name)
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Name, new { @class = "form-control", @readonly = "readonly" })
+                </p>
+                @Html.ValidationMessageFor(model => model.Name)
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nation)
+                <p class="form-control-static">@Html.DisplayFor(model => model.Nation, new { @class = "form-control", @readonly = "readonly" })</p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ServiceId)
+                @Html.DropDownListFor(model => model.ServiceId, Model.AvailableServices, string.Empty, new { @class = "form-control", @readonly = "readonly", @disabled = "disabled"})
+                @Html.ValidationMessageFor(model => model.ServiceId)
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.RoleId)
+                @Html.DropDownListFor(model => model.RoleId, Model.AvailableRoles, string.Empty, new { @class = "form-control", @readonly = "readonly", @disabled = "disabled" })
+                @Html.ValidationMessageFor(model => model.RoleId)
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Version)
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Version, new { @class = "form-control", @readonly = "readonly" })
+                </p>
+                @Html.ValidationMessageFor(model => model.Version)
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(model => model.ReleaseDate)
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.ReleaseDate, new { @class = "form-control", @readonly = "readonly" })
+                    </p>
+                @Html.ValidationMessageFor(model => model.ReleaseDate)
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(model => model.RetirementYear)
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.RetirementYear, new { @class = "form-control", @readonly = "readonly" })
+                </p>
+                @Html.ValidationMessageFor(model => model.RetirementYear)
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Comment)
+                <p class="form-control-static">
+                    @Html.DisplayFor(model => model.Comment, new { @class = "form-control resize-vertical", @rows = "4", @readonly = "readonly" })
+                </p>
+                @Html.ValidationMessageFor(model => model.Comment)
+            </div>
+        </div>
+    </div>
+</div>
+}
 
