@@ -1,19 +1,14 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 
 namespace Nato.Cms.App.Web.Filters.Validation
 {
     /// <summary>
-    /// Validates the length of a property.
+    /// Same as <see cref="MaxLengthAttribute"/>, but disables inheritance to properties in child classes.
     /// </summary>
-    [SuppressMessage("Microsoft.Performance", "CA1813:AvoidUnsealedAttributes", Justification = "We want users to be able to extend this class")]
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field | AttributeTargets.Parameter, AllowMultiple = false, Inherited = false)]
-    public class MaxLengthNoInheritAttribute : ValidationAttribute
+    public class MaxLengthNoInheritAttribute : MaxLengthAttribute
     {
-        private const int MaxAllowableLength = -1;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="MaxLengthNoInheritAttribute"/> class.
         /// </summary>
@@ -22,8 +17,8 @@ namespace Nato.Cms.App.Web.Filters.Validation
         /// Value must be greater than zero.
         /// </param>
         public MaxLengthNoInheritAttribute(int length)
+            : base(length)
         {
-            Length = length;
         }
 
         /// <summary>
@@ -32,59 +27,6 @@ namespace Nato.Cms.App.Web.Filters.Validation
         /// </summary>
         public MaxLengthNoInheritAttribute()
         {
-            Length = MaxAllowableLength;
-        }
-
-        /// <summary>
-        /// Gets the maximum allowable length of the array/string data.
-        /// </summary>
-        public int Length { get; private set; }
-
-        /// <summary>
-        /// Determines whether a specified object is valid. (Overrides <see cref = "ValidationAttribute.IsValid(object)" />)
-        /// </summary>
-        /// <remarks>
-        /// This method returns <c>true</c> if the <paramref name = "value" /> is null.  
-        /// It is assumed the <see cref = "RequiredAttribute" /> is used if the value may not be null.
-        /// </remarks>
-        /// <param name = "value">The object to validate.</param>
-        /// <returns><c>true</c> if the value is null or less than or equal to the specified maximum length, otherwise <c>false</c></returns>
-        /// <exception cref = "InvalidOperationException">Length is zero or less than negative one.</exception>
-        public override bool IsValid(object value)
-        {
-            var length = 0;
-
-            // Automatically pass if value is null. RequiredAttribute should be used to assert a value is not null.
-            if (value == null)
-            {
-                return true;
-            }
-            else
-            {
-                var str = value as string;
-                if (str != null)
-                {
-                    length = str.Length;
-                }
-                else
-                {
-                    // We expect a cast exception if a non-{string|array} property was passed in.
-                    length = ((Array)value).Length;
-                }
-            }
-
-            return Length == MaxAllowableLength || length <= Length;
-        }
-
-        /// <summary>
-        /// Applies formatting to a specified error message. (Overrides <see cref = "ValidationAttribute.FormatErrorMessage" />)
-        /// </summary>
-        /// <param name = "name">The name to include in the formatted string.</param>
-        /// <returns>A localized string to describe the maximum acceptable length.</returns>
-        public override string FormatErrorMessage(string name)
-        {
-            // An error occurred, so we know the value is greater than the maximum if it was specified
-            return string.Format(CultureInfo.CurrentCulture, ErrorMessageString, name, Length);
         }
     }
 }
