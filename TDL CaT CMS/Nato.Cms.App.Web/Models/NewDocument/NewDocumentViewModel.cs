@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Validation;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -50,8 +51,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// The Title of the new working paper.
         /// </summary>
         [Required]
-        [MaxLength(100, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
-        public string Title
+        [MaxLengthNoInherit(100, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
+        public virtual string Title
         {
             get { return m_title; }
             set { m_title = value.Trim(); }
