@@ -372,6 +372,7 @@
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialItemViewModel.cs" />
+    <Compile Include="Models\DocumentReview\PublishDocumentAnywayViewModel.cs" />
     <Compile Include="Models\DocumentReview\RetractReviewViewModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Ac322\DeleteAc322DocumentAttachmentViewModel.cs" />
@@ -718,6 +719,7 @@
     <Content Include="Views\DocumentActionComment\_Comment.cshtml" />
     <Content Include="Views\DocumentActionComment\_CommentModal.cshtml" />
     <Content Include="Views\DocumentActionComment\_CommentContainer.cshtml" />
+    <Content Include="Views\DocumentReview\_PublishDocumentAnywayConfirmationModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
