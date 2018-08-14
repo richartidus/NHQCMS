@@ -92,6 +92,11 @@ namespace Nato.Cms.Domain.Models
         public string Addressee { get; set; }
 
         /// <summary>
+        /// Gets or sets the publishing state of the document.
+        /// </summary>
+        public DocumentPublishState DocumentState { get; set; }
+
+        /// <summary>
         /// Factory method that creates a new revision of the document
         /// </summary>
         /// <param name="classification">Classification of the revision</param>
