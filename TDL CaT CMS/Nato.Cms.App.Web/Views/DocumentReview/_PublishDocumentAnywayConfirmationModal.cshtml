@@ -1,0 +1,45 @@
+﻿@model Nato.Cms.App.Web.Models.DocumentReview.PublishDocumentAnywayViewModel
+@{
+    const string formId = "publishDocumentAnywayConfirmationModalForm";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+@using (Ajax.BeginForm("PublishDocumentAnyway", "DocumentReview", ajaxOptions, new { id = formId }))
+{
+    @Html.HiddenFor(model => model.Id)
+    <div class="modal-body">
+        <div class="row-fluid">
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-alert"></span>
+                <strong>This document is still in its Comment Period / Silence Procedure.</strong>
+                <p>Publishing the document will close the Comment Period / Silence Procedure.</p>
+                <p>are you sure you wish to continue?</p>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Publish Anyway</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+    </div>
+}
+
+<script type="text/javascript">
+    function onBeginFormAjax() {
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onSuccessFormAjax(data) {
+        $('#ajax').modal('hide');
+        location.reload();
+    } 
+
+    function onFailureFormAjax(responseDetails) {
+        $('#@formId').replaceWith(responseDetails.responseText);
+    }
+</script>
