@@ -144,6 +144,7 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// <param name="updatedActionOfficers">The updated list of action officers.</param>
         private void ResolveActionOfficers(List<User> updatedActionOfficers)
         {
+            _documentToUpdate.ActionOfficers = new List<User>();
             _documentToUpdate.ActionOfficers.Clear();
 
             for (int i = 0; i < updatedActionOfficers.Count; i++)
