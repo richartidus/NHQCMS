@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Builders.Ac322;
 using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.App.Web.Models.Editors;
@@ -12,6 +13,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Builders.Ac322
@@ -28,6 +30,16 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         private UpdateAc322MetadataDomainModelBuilder _builderToTest;
 
         /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IClassificationService> _mockClassificationService;
+
+        /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IReleasabilityService> _mockReleasabilityService;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
@@ -35,7 +47,10 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         {
             // Mocking Ac322Document Repository.
             var sampleDocument = DocumentModels.GetValidAc322DocumentModel();
-            sampleDocument.Revisions.Add(RevisionModels.GetValidRevision());
+            if (!sampleDocument.Revisions.Any())
+            {
+                sampleDocument.Revisions.Add(RevisionModels.GetValidRevision());
+            }
 
             var mockDocumentRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Ac322Document>, Ac322Document>(new[] { sampleDocument });
 
@@ -65,19 +80,26 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             mockUnitOfWork.RegisterMockRepository(mockClassificationRepository.Object);
             mockUnitOfWork.RegisterMockRepository(mockUserRepository.Object);
 
+            // Initializing the mock services.
+            _mockClassificationService = new Mock<IClassificationService>();
+            _mockReleasabilityService = new Mock<IReleasabilityService>();
+
+            _mockReleasabilityService.Setup(x => x.GetNoneReleasability()).Returns(new Releasability("None", 1));
+            _mockClassificationService.Setup(x => x.Get(It.IsAny<int>(), false)).Returns(ClassificationModels.GetValidClassification());
+
             // Creating a new instance of the builder and passing in the mock unit of work with the mocked repositories.
-            _builderToTest = new UpdateAc322MetadataDomainModelBuilder(mockUnitOfWork.Object);
+            _builderToTest = new UpdateAc322MetadataDomainModelBuilder(mockUnitOfWork.Object, _mockClassificationService.Object, _mockReleasabilityService.Object);
         }
 
         /// <summary>
         /// Ensures that when creating a new instance of the <see cref="UpdateAc322MetadataDomainModelBuilder"/> and giving it null parameters, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstanceBuilder_GivenNullUnitOfWork_ThrowsArgumentNullException()
+        public void InstanceBuilder_GivenNullParams_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new UpdateAc322MetadataDomainModelBuilder(null);
+                var builder = new UpdateAc322MetadataDomainModelBuilder(null, null, null);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -135,6 +157,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             };
 
             viewModel.ActionOfficers.SelectedUsers = actionOfficers;
+            viewModel.ActionOfficers.SelectedValuesString = "1;2";
 
             viewModel.Classification = new ClassificationEditorModel()
             {
@@ -148,7 +171,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
 
             // Act.
             var domainModel = _builderToTest
-                .SetViewModel(viewModel)
+                .WithViewModel(viewModel)
                 .Build();
 
             // Assert.
