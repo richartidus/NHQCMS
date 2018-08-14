@@ -32,6 +32,11 @@ namespace Nato.Cms.App.Web.Models.Ac322
             FrenchTranslationRequired = document.FrenchTranslationRequired;
             ActionType = document.ActionType;
             EndOfCommentOrSilence = document.EndOfCommentOrSilence;
+            SelectListOptions = new Dictionary<bool, string>()
+            {
+                { false, "Not Required" },
+                { true, "Required" }
+            };
             if (document.EndOfCommentOrSilence != null)
             {
                 Time = document.EndOfCommentOrSilence.Value.TimeOfDay.ToString().Substring(0, 5);
@@ -127,5 +132,10 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// Gets or sets the remarks of the document.
         /// </summary>
         public string Remarks { get; set; }
+
+        /// <summary>
+        /// Gets or sets the options for the Action Sheet Required and French Translation Required properties.
+        /// </summary>
+        public IDictionary<bool, string> SelectListOptions { get; set; }
     }
 }
