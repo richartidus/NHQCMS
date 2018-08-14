@@ -653,7 +653,7 @@
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
-    <Content Include="Views\Ac322\_UpdateAc322MetadataModal.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Ac322\_UpdateAc322MetadataModal.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_DataLinkImplementationsListModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_ModifyableDataLinkImplementationsListModal.cshtml" />

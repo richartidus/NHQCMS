@@ -273,7 +273,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetDocument(documentToUpdate)
                 .Build();
 
-            returnResult = PartialView("../Ac322/_UpdateAc322MetadataModal", updateAc322MetadataViewModel);
+            returnResult = PartialView("../DocumentMetadataModification/Ac322/_UpdateAc322MetadataModal", updateAc322MetadataViewModel);
 
             return returnResult;
         }
