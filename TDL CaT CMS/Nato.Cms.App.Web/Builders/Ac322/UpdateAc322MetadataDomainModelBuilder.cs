@@ -85,15 +85,16 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         {
             Validate();
             GetDocumentToUpdate();
+            var revision = _documentToUpdate.Revisions.First();
             _documentToUpdate.Title = _viewModel.Title;
-            _documentToUpdate.Revisions.First().Classification = _classificationService.Get(_viewModel.Classification.ClassificationId.Value);
+            revision.Classification = _classificationService.Get(_viewModel.Classification.ClassificationId.Value);
             if (_documentToUpdate.Classification.Name == Classification.PublicName)
             {
-                _documentToUpdate.Revisions.First().Releasability = _releasabilityService.GetNoneReleasability();
+                revision.Releasability = _releasabilityService.GetNoneReleasability();
             }
             else
             {
-                _documentToUpdate.Revisions.First().Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                revision.Releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
                     _viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
             }
 
