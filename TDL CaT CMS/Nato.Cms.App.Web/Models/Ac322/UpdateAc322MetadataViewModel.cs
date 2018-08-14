@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
@@ -31,11 +32,13 @@ namespace Nato.Cms.App.Web.Models.Ac322
             FrenchTranslationRequired = document.FrenchTranslationRequired;
             ActionType = document.ActionType;
             EndOfCommentOrSilence = document.EndOfCommentOrSilence;
-            SelectListOptions = new Dictionary<bool, string>()
+
+            SelectListOptions = new[]
             {
-                { false, "Not Required" },
-                { true, "Required" }
+                new SelectListItem { Text = "Not Required", Value = false.ToString() },
+                new SelectListItem { Text = "Required", Value = true.ToString() }
             };
+
             if (document.EndOfCommentOrSilence != null)
             {
                 Time = document.EndOfCommentOrSilence.Value.TimeOfDay.ToString().Substring(0, 5);
@@ -110,6 +113,6 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// <summary>
         /// Gets or sets the options for the Action Sheet Required and French Translation Required properties.
         /// </summary>
-        public IDictionary<bool, string> SelectListOptions { get; set; }
+        public IEnumerable<SelectListItem> SelectListOptions { get; set; }
     }
 }

@@ -38,13 +38,13 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "control-label" })
-            @Html.DropDownListFor(model => model.ActionSheetRequired, new SelectList(Model.SelectListOptions, "Key", "Value"), new { @class = "form-control" })
+            @Html.DropDownListFor(model => model.ActionSheetRequired, Model.SelectListOptions, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ActionSheetRequired)
         </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "control-label" })
-            @Html.DropDownListFor(model => model.FrenchTranslationRequired, new SelectList(Model.SelectListOptions, "Key", "Value"), new { @class = "form-control" })
+            @Html.DropDownListFor(model => model.FrenchTranslationRequired, Model.SelectListOptions, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.FrenchTranslationRequired)
         </div>
 
