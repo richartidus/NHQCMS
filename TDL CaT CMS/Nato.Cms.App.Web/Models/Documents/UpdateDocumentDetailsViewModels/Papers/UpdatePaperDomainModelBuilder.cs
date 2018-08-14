@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
     /// <summary>
     /// Builder for constructing <see cref="Paper"/> entities, from a <see cref="UpdatePaperDetailsViewModel"/>.
     /// </summary>
-    public class UpdatePaperDomainModelBuilder : BaseUpdateCapabilityDocumentDomainModelBuilder
+    public class UpdatePaperDomainModelBuilder : BaseUpdateDocumentDomainModelBuilder
     {
         /// <summary>
         /// View model to construct the domain model with.
