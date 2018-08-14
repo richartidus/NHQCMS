@@ -206,6 +206,13 @@
         /// <field name="ac322EnclosureAjaxPanel" type="Object">AjaxPanel for the AC/322 Enclosures panel.</field>
         var ac322EnclosureAjaxPanel;
 
+        $(document).on('updateSuccess', "form", function () {
+            /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
+
+            inputHelpers.setButtonProcessingState($("#updateMetadata"), true);
+            window.location.reload();
+        });
+
         $(document).ready(function () {
             // Initialise AjaxPanels.
             ac322ReferenceAjaxPanel = new AjaxPanel($('#ac322ReferencePanel'), 'References', '@Url.Action("Ac322ReferencePanel", "Ac322")');
