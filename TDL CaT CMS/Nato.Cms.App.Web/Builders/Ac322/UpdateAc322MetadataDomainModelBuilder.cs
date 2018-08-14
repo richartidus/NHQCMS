@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         {
             Validate();
             GetDocumentToUpdate();
-            var revision = _documentToUpdate.Revisions.First();
+            var revision = _documentToUpdate.Revisions.Single();
             _documentToUpdate.Title = _viewModel.Title;
             revision.Classification = _classificationService.Get(_viewModel.Classification.ClassificationId.Value);
             if (_documentToUpdate.Classification.Name == Classification.PublicName)
