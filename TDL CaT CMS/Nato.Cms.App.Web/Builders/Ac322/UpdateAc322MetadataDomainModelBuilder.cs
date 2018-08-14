@@ -117,8 +117,7 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// Resolves the action officers in the <see cref="Ac322Document"/>.
         /// </summary>
         /// <param name="updatedActionOfficers">The updated list of action officers.</param>
-        /// <returns>This builder.</returns>
-        private UpdateAc322MetadataDomainModelBuilder ResolveActionOfficers(List<User> updatedActionOfficers)
+        private void ResolveActionOfficers(List<User> updatedActionOfficers)
         {
             // Buffer to temporarily store the users to remove from action officers.
             var removeBuffer = new List<User>();
@@ -146,8 +145,6 @@ namespace Nato.Cms.App.Web.Builders.Ac322
                     _documentToUpdate.ActionOfficers.Add((updatedActionOfficers.ElementAt(i)));
                 }
             }
-
-            return this;
         }
 
         /// <summary>
