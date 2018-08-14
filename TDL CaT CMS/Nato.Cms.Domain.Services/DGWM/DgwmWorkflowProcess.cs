@@ -12,6 +12,10 @@ namespace Nato.Cms.Domain.Services.DGWM
     /// </summary>
     public class WorkflowInvalidOperationException : Exception
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WorkflowInvalidOperationException"/> class.
+        /// </summary>
+        /// <param name="message">The message to attach to the exception.</param>
         public WorkflowInvalidOperationException(string message)
             : base(message)
         {
@@ -24,6 +28,7 @@ namespace Nato.Cms.Domain.Services.DGWM
     public class DgwmWorkflowProcess
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="DgwmWorkflowProcess"/> class.
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
         /// <param name="document">Document to start the review process for</param>
@@ -44,6 +49,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="DgwmWorkflowProcess"/> class.
         /// Creates a new Workflow Process wrapper, providing it an existing workflow object
         /// </summary>
         /// <param name="workflow">Constructed workflow to build</param>
@@ -58,7 +64,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// The workflow that is being used for the current document
+        /// Gets the workflow that is being used for the current document
         /// </summary>
         public DgwmWorkflow Workflow { get; private set; }
 
