@@ -135,9 +135,9 @@ namespace Nato.Cms.Domain.Models
         public string DocumentName => Document.RevisionDocumentName(RevisionNumber);
 
         /// <summary>
-        /// Gets the status of the revision.
+        /// Gets or sets the status of the revision.
         /// </summary>
-        public RevisionStatus Status { get; private set; }
+        public RevisionStatus Status { get; set; }
 
         /// <summary>
         /// Gets or sets the draft <see cref="File"/> for the revision.
