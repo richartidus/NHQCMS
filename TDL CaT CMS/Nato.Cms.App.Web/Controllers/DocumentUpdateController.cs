@@ -30,11 +30,6 @@ namespace Nato.Cms.App.Web.Controllers
     public class DocumentUpdateController : CmsController
     {
         /// <summary>
-        /// The pipeline to the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
         /// Document revision service.
         /// </summary>
         private readonly IDocumentRevisionService _documentRevisionService;
@@ -91,8 +86,6 @@ namespace Nato.Cms.App.Web.Controllers
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
         {
-            _unitOfWork = unitOfWork
-                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
             _classificationService = classificationService
@@ -264,7 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Single(document => document.Id == id);
 
             var builder = new UpdateAc322MetadataViewModelBuilder(
-                _unitOfWork,
+                UnitOfWork,
                 _classificationEditorModelBuilder,
                 _releasabilityEditorModelBuilder);
 
@@ -292,7 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var builder = new UpdateAc322MetadataDomainModelBuilder(_unitOfWork);
+                    var builder = new UpdateAc322MetadataDomainModelBuilder(UnitOfWork);
                     var domainModel = builder
                         .SetViewModel(viewModel)
                         .Build();
