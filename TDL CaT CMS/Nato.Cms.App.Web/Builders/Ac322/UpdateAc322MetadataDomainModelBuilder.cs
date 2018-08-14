@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.Common.Exceptions;
@@ -101,10 +102,14 @@ namespace Nato.Cms.App.Web.Builders.Ac322
                 _documentToUpdate.EndOfCommentOrSilence = null;
             }
 
-            if (_viewModel.ActionOfficers.SelectedValuesString != null)
+            if (!_viewModel.ActionOfficers.SelectedValuesString.IsNullOrWhiteSpace())
             {
                 var updatedActionOfficers = _unitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
                 ResolveActionOfficers(updatedActionOfficers);
+            }
+            else
+            {
+                throw new ArgumentNullException(nameof(_viewModel.ActionOfficers), "Cannot be null.");
             }
 
             _documentToUpdate.Addressee = _viewModel.Addressee;
