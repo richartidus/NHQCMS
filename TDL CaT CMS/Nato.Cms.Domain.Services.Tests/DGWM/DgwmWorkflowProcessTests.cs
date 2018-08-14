@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
     public class DgwmWorkflowProcessTests
     {
         /// <summary>
-        /// Test that providing a null object to the constructor throws an argument null exception
+        /// Test that providing a null object to the constructor throws a null reference exception.
         /// </summary>
         [TestMethod]
         public void TestConstructorWorkflowProcessNullDocument()
@@ -29,9 +29,9 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
                 var workflow = new DgwmWorkflowProcess(doc, UserModels.GetValidUser());
                 Assert.Fail(); // If the test has got this far, the argument null exception was not thrown. Fail.
             }
-            catch (ArgumentNullException ex)
+            catch (NullReferenceException ex)
             {
-                Assert.AreEqual("document", ex.ParamName);
+                Assert.AreEqual("Object reference not set to an instance of an object.", ex.Message);
             }
         }
 
