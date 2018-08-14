@@ -119,25 +119,8 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// <param name="updatedActionOfficers">The updated list of action officers.</param>
         private void ResolveActionOfficers(List<User> updatedActionOfficers)
         {
-            // Buffer to temporarily store the users to remove from action officers.
-            var removeBuffer = new List<User>();
+            _documentToUpdate.ActionOfficers.Clear();
 
-            // Adds all the action officers to remove into the buffer.
-            for (int i = 0; i < _documentToUpdate.ActionOfficers.Count; i++)
-            {
-                if (!updatedActionOfficers.Contains(_documentToUpdate.ActionOfficers.ElementAt(i)))
-                {
-                    removeBuffer.Add(_documentToUpdate.ActionOfficers.ElementAt(i));
-                }
-            }
-
-            // Removes action officers from the document
-            foreach (var itemToRemove in removeBuffer)
-            {
-                _documentToUpdate.ActionOfficers.Remove(itemToRemove);
-            }
-
-            // Adds actionOfficers to list.
             for (int i = 0; i < updatedActionOfficers.Count; i++)
             {
                 if (!_documentToUpdate.ActionOfficers.Contains(updatedActionOfficers.ElementAt(i)))
