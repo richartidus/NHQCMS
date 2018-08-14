@@ -289,7 +289,7 @@ namespace Nato.Cms.App.Web.Controllers
                         _classificationService,
                         _releasabilityService);
                     var domainModel = builder
-                        .SetViewModel(viewModel)
+                        .WithViewModel(viewModel)
                         .Build();
                     _imsDocumentService.Save(domainModel);
                 }

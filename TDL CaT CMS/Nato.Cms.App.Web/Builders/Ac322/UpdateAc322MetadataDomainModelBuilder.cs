@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// </summary>
         /// <param name="viewModel">The view model to set.</param>
         /// <returns>This builder.</returns>
-        public UpdateAc322MetadataDomainModelBuilder SetViewModel(UpdateAc322MetadataViewModel viewModel)
+        public UpdateAc322MetadataDomainModelBuilder WithViewModel(UpdateAc322MetadataViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;
