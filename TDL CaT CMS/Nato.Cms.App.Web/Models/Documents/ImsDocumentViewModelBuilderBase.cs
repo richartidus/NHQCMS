@@ -41,13 +41,13 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 ImsViewModel.EndOfCommentOrSilence =
                     ImsDocument.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
+                ImsViewModel.EndOfCommentOrSilenceDate = ImsDocument.EndOfCommentOrSilence.Value;
             }
 
             var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(ImsDocument.GetLatestCreatedRevision());
             ImsViewModel.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == User.Id;
 
-            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure();
-
+            ImsViewModel.DocumentState = ImsDocument.DocumentState;
             ImsViewModel.ActionSheetRequired = ImsDocument.ActionSheetRequired;
             ImsViewModel.FrenchTranslationRequired = ImsDocument.FrenchTranslationRequired;
             ImsViewModel.Remarks = ImsDocument.Remarks;
@@ -72,6 +72,13 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
+            if (ImsViewModel.Draft != null)
+            {
+                ImsViewModel.Draft.CanPublish = ImsViewModel.CanEditMetaData
+                    && (ImsDocument.DocumentState == DocumentPublishState.PublishedForComments
+                    || ImsDocument.DocumentState == DocumentPublishState.AwaitingPublishing);
+            }
+
             AddAdditionalConcretePropertiesToViewModel();
         }
 
@@ -85,9 +92,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Document"/> the view model is for.
         /// </summary>
-        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
+        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Document"/> the view model is for.</returns>
         protected override DocumentOwner GetDocumentOwner()
         {
             return User.GetUserOwner();
@@ -97,16 +104,5 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Opportunity for inheritors to add additional properties common to that IMS document type
         /// </summary>
         protected abstract void AddAdditionalConcretePropertiesToViewModel();
-
-        /// <summary>
-        /// Method for finding out if the given <see cref="User"/> is an action officer for the <see cref="Document"/>,
-        /// and that the document is in a valid state to close a period.
-        /// </summary>
-        /// <returns>True or false.</returns>
-        protected bool CanCloseCommentPeriodOrSilenceProcedure()
-        {
-            return ImsDocument.ActionType != ImsDocumentActionType.None
-                && ImsDocument.ActionOfficers.Contains(User);
-        }
     }
 }
