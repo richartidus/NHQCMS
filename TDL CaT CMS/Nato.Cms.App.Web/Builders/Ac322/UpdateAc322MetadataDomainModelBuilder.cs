@@ -118,9 +118,6 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// </summary>
         /// <param name="updatedActionOfficers">The updated list of action officers.</param>
         /// <returns>This builder.</returns>
-        /// <remarks>
-        /// TODO: Will need refactoring as this is a temporary fix to an issue with EF.
-        /// </remarks>
         private UpdateAc322MetadataDomainModelBuilder ResolveActionOfficers(List<User> updatedActionOfficers)
         {
             // Buffer to temporarily store the users to remove from action officers.
