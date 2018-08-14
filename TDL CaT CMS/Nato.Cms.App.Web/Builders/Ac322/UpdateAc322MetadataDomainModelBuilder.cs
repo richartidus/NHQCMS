@@ -156,14 +156,11 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// <summary>
         /// Method for getting and returning the <see cref="Ac322Document"/> to update.
         /// </summary>
-        /// <returns>This Builder.</returns>
-        private UpdateAc322MetadataDomainModelBuilder GetDocumentToUpdate()
+        private void GetDocumentToUpdate()
         {
             _documentToUpdate = _unitOfWork.GetRepository<Ac322Document>()
                 .UnderlyingDbSet()
                 .Single(ac322Document => ac322Document.Id == _viewModel.DocumentId);
-
-            return this;
         }
 
         /// <summary>
