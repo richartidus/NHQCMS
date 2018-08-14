@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         {
             _documentToUpdate = _unitOfWork.GetRepository<Ac322Document>()
                 .UnderlyingDbSet()
-                .Single(x => x.Id == _viewModel.Id);
+                .Single(ac322Document => ac322Document.Id == _viewModel.DocumentId);
 
             return this;
         }
