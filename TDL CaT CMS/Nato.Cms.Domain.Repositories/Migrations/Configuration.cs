@@ -71,9 +71,12 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Set 'None' releasability to include all Nations and Communities.
             new SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder(context).Seed();
-            
+
             // Sets ActionOfficersNotified to true by default.
             new SetActionOfficersNotifiedToTrueSeeder(context).Seed();
+
+            // Sets the values for DocumentPublishState.
+            new SetDocumentPublishStateOnImsDocumentsSeeder(context).Seed();
         }
     }
 }
