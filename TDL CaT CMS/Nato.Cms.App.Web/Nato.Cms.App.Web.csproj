@@ -244,6 +244,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Builders\Ac322\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\SharedAssemblyInfo.cs">
@@ -256,8 +257,8 @@
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="Builders\Ac322\UpdateAc322MetadataDomainModelBuilder.cs" />
-    <Compile Include="Builders\Ac322\UpdateAc322MetadataViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322MetadataDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322MetadataViewModelBuilder.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
     <Compile Include="Builders\Calendar\ViewMeetingCalendarEventViewModelBuilder.cs" />
     <Compile Include="Builders\Collaborations\CollaborationHistoryItemViewModelBuilder.cs" />
@@ -385,6 +386,7 @@
     <Compile Include="Models\DocumentActionComments\DocumentActionCommentViewModel.cs" />
     <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
@@ -397,7 +399,6 @@
     <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModelBuilder.cs" />
     <Compile Include="Models\GeneralDocumentViewModel.cs" />
     <Compile Include="Models\Documents\GeneralDocumentViewModelBuilder.cs" />
-    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateDocumentViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelBuilder.cs" />
