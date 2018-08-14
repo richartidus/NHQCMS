@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
 
             var viewModel = new UpdateAc322MetadataViewModel()
             {
-                Id = 1,
+                DocumentId = 1,
                 Title = "Ac322 Document",
                 ActionSheetRequired = false,
                 FrenchTranslationRequired = false,
@@ -152,7 +152,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
                 .Build();
 
             // Assert.
-            Assert.AreEqual(viewModel.Id, domainModel.Id);
+            Assert.AreEqual(viewModel.DocumentId, domainModel.Id);
             Assert.AreEqual(viewModel.Title, domainModel.Title);
             Assert.AreEqual(viewModel.ActionSheetRequired, domainModel.ActionSheetRequired);
             Assert.AreEqual(viewModel.FrenchTranslationRequired, domainModel.FrenchTranslationRequired);
