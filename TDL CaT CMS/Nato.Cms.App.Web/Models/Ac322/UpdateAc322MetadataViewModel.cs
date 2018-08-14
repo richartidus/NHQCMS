@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels;
 using Nato.Cms.App.Web.Models.Editors;
-using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Ac322
@@ -13,7 +12,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
     /// <summary>
     /// View model for updating the metadata of AC322 documents.
     /// </summary>
-    public class UpdateAc322MetadataViewModel
+    public class UpdateAc322MetadataViewModel : BaseUpdateDocumentViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateAc322MetadataViewModel"/> class.
@@ -26,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
                 throw new ArgumentNullException(nameof(document), "Cannot be null.");
             }
 
-            Id = document.Id;
+            DocumentId = document.Id;
             Title = document.Title;
             ActionSheetRequired = document.ActionSheetRequired;
             FrenchTranslationRequired = document.FrenchTranslationRequired;
@@ -55,31 +54,6 @@ namespace Nato.Cms.App.Web.Models.Ac322
         public UpdateAc322MetadataViewModel()
         {
         }
-
-        /// <summary>
-        /// Gets or sets the Id of the document.
-        /// </summary>
-        [Required]
-        public int? Id { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Title of the document
-        /// </summary>
-        [Required]
-        [MaxLength(200, ErrorMessage = "Error, The {0} field cannot exceed {1} characters.")]
-        public string Title { get; set; }
-
-        /// <summary>
-        /// Gets or sets the <see cref="Classification"/> of the document.
-        /// </summary>
-        [Required]
-        public ClassificationEditorModel Classification { get; set; }
-
-        /// <summary>
-        /// Gets or sets the <see cref="Releasability"/> of the document.
-        /// </summary>
-        [Required]
-        public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the ActionSheet is required for the document.

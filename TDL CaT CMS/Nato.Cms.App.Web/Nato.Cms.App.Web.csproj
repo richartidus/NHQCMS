@@ -399,7 +399,7 @@
     <Compile Include="Models\Documents\GeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder.cs" />
-    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateCapabilityTeamDocumentViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateDocumentViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\ChangeProposals\UpdateChangeProposalDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Papers\UpdatePaperDetailsViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Papers\UpdatePaperDetailsViewModelBuilder.cs" />

@@ -80,13 +80,13 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// <summary>
         /// Gets or sets the view model that is currently being built.
         /// </summary>
-        protected BaseUpdateCapabilityTeamDocumentViewModel BaseViewModel { get; set; }
+        protected BaseUpdateDocumentViewModel BaseViewModel { get; set; }
 
         /// <summary>
         /// Append properties to an existing view model.
         /// </summary>
         /// <param name="viewModel">View model to append properties to.</param>
-        protected void ConstructViewModel(BaseUpdateCapabilityTeamDocumentViewModel viewModel)
+        protected void ConstructViewModel(BaseUpdateDocumentViewModel viewModel)
         {
             if (BaseViewModel == null)
             {

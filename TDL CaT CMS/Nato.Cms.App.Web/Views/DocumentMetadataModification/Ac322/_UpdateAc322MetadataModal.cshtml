@@ -12,7 +12,7 @@
 @using (Ajax.BeginForm("UpdateAc322Metadata", null, ajaxOptions, new { id = formId }))
 {
     @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.DocumentId)
     <div class="modal-body">
         @Html.ValidationSummary(false, "Error updating document details.", new { @class = "alert alert-danger" }, "strong")
         <div class="row-fluid">
