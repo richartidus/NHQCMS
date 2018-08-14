@@ -209,6 +209,18 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckedOut);
             }
+            else
+            {
+                var document = _imsDocumentService.Get(Document.Id);
+                if (document.DocumentState == DocumentPublishState.PublishedForComments)
+                {
+                    draftViewModel.RevisionStatus = RevisionStatus.ApprovedForComments;
+                }
+                else if (document.DocumentState == DocumentPublishState.AwaitingPublishing)
+                {
+                    draftViewModel.RevisionStatus = RevisionStatus.AwaitingPublishing;
+                }
+            }
 
             ViewModel.Draft = draftViewModel;
         }
