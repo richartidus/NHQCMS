@@ -284,7 +284,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var builder = new UpdateAc322MetadataDomainModelBuilder(UnitOfWork);
+                    var builder = new UpdateAc322MetadataDomainModelBuilder(
+                        UnitOfWork,
+                        _classificationService,
+                        _releasabilityService);
                     var domainModel = builder
                         .SetViewModel(viewModel)
                         .Build();

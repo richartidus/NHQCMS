@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Builders.Ac322
 {
@@ -19,6 +20,16 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// The pipeline to the database.
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Classification"/> entities.
+        /// </summary>
+        private readonly IClassificationService _classificationService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
         /// Helper for determining the <see cref="Releasability"/> from the view model.
@@ -39,12 +50,20 @@ namespace Nato.Cms.App.Web.Builders.Ac322
         /// Initializes a new instance of the <see cref="UpdateAc322MetadataDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         public UpdateAc322MetadataDomainModelBuilder(
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IClassificationService classificationService,
+            IReleasabilityService releasabilityService)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
+            _classificationService = classificationService
+                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
         /// <summary>
@@ -67,14 +86,10 @@ namespace Nato.Cms.App.Web.Builders.Ac322
             Validate();
             GetDocumentToUpdate();
             _documentToUpdate.Title = _viewModel.Title;
-            _documentToUpdate.Revisions.First().Classification = _unitOfWork.GetRepository<Classification>()
-                .UnderlyingDbSet()
-                .Single(x => x.Id == _viewModel.Classification.ClassificationId.Value);
+            _documentToUpdate.Revisions.First().Classification = _classificationService.Get(_viewModel.Classification.ClassificationId.Value);
             if (_documentToUpdate.Classification.Name == Classification.PublicName)
             {
-                _documentToUpdate.Revisions.First().Releasability = _unitOfWork.GetRepository<Releasability>()
-                    .UnderlyingDbSet()
-                    .Single(x => x.Name == Releasability.NoneName);
+                _documentToUpdate.Revisions.First().Releasability = _releasabilityService.GetNoneReleasability();
             }
             else
             {
