@@ -96,6 +96,10 @@ namespace Nato.Cms.App.Web.Builders.Ac322
                     endDate = endDate.Add(endTime);
                     _documentToUpdate.EndOfCommentOrSilence = endDate;
                 }
+                else
+                {
+                    throw new ArgumentNullException("End Date & Time", "You must specify an End Date and Time for Comment Periods / Silence Procedures.");
+                }
             }
             else
             {
