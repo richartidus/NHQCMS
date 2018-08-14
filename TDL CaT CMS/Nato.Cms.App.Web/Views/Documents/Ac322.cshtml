@@ -138,12 +138,19 @@
                 "UpdateAc322MetadataModal",
                 "DocumentUpdate",
                 new { id = Model.Id },
-                new { @class = "btn btn-default" },
+                new { @class = "btn btn-default", @id = "updateMetadata" },
                 AjaxModalSize.Large)
+
+            @* Span tag to add spacing between these buttons *@
+            <span></span> 
 
             if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
             {
-                @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
+                @Ajax.ModalLink(
+                    "Change Header Logo",
+                    "Change Header Logo",
+                    "ChangeAc322HeaderLogoModal",
+                    "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
             }
         }
 
