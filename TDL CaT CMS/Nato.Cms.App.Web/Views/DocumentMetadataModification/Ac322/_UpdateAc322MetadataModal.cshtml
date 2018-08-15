@@ -9,7 +9,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm("UpdateAc322Metadata", null, ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("UpdateAc322Details", null, ajaxOptions, new { id = formId }))
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.DocumentId)
@@ -57,7 +57,7 @@
         <div class="timePropertiesForCommentActions" style="display:none;">
             <div class="form-group">
                 @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "control-label" })
-                @Html.EditorFor(model => model.EndOfCommentOrSilence, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.EndOfCommentOrSilence, new { htmlAttributes = new { @class = "form-control", @id = "endOfCommentOrSilence" } })
                 @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
             </div>
 
@@ -70,7 +70,7 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.ActionOfficers, new { @class = "control-label" })
-            @Html.EditorFor(model => model.ActionOfficers, "MultipleChoiceSelectListModelWithSelectedValues")
+            @Html.EditorFor(model => model.ActionOfficers)
             @Html.ValidationMessageFor(model => model.ActionOfficers)
         </div>
 
@@ -96,6 +96,11 @@
     $(document).ready(function () {
         /// <summary>Shows the date and time properties if the action type is not none.</summary>
         actionTypeChange();
+
+        /// Forces the DatePicker to be contained in the date time fields as it was attaching itself to other elements
+        $('#endOfCommentOrSilence').datepicker({
+            container: '#timePropertiesForCommentActions'
+        });
     });
 
     function actionTypeChange() {
