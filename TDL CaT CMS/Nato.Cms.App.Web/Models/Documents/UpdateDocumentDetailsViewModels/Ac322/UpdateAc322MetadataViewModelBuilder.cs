@@ -99,8 +99,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
                         .Build(),
                     Releasability = _releasabilityEditorModelBuilder
                         .SetEditorUser(_currentUser)
-                        //.SetModelBuilding(_modelBeingBuilt.Releasability)
-                        .SetSelectedReleasability(viewModel.Releasability.ReleasabilityId)
+                        .SetSelectedReleasability(viewModel.Releasability.ReleasabilityId.Value)
                         .Build()
                 };
                 _modelBeingBuilt.ActionOfficers.SelectedUsers = UnitOfWork.GetRepository<User>().Get(user => viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
