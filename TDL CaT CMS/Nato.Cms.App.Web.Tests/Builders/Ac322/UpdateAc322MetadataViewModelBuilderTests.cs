@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Builders.Ac322;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
@@ -42,12 +40,17 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         private ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IClassificationService> _classificationService;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
         public void Initialize()
         {
-            var classificationService = new Mock<IClassificationService>();
+            _classificationService = new Mock<IClassificationService>();
             var releasabilityService = new Mock<IReleasabilityService>();
             var nationService = new Mock<INationService>();
             var communityService = new Mock<ICommunityService>();
@@ -78,8 +81,8 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
                 CommunityModels.GetValidCommunity()
             };
 
-            classificationService.Setup(x => x.Get()).Returns(classifications);
-            classificationService.Setup(x => x.GetAll(false)).Returns(classifications.AsQueryable());
+            _classificationService.Setup(x => x.Get()).Returns(classifications);
+            _classificationService.Setup(x => x.GetAll(false)).Returns(classifications.AsQueryable());
             releasabilityService.Setup(x => x.Get()).Returns(releasabilities);
             releasabilityService.Setup(x => x.GetAll(false)).Returns(releasabilities.AsQueryable());
             nationService.Setup(x => x.Get()).Returns(nations);
@@ -87,7 +90,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             communityService.Setup(x => x.Get()).Returns(communities);
             communityService.Setup(x => x.GetAll(false)).Returns(communities.AsQueryable());
 
-            _classificationEditorModelBuilder = new ClassificationEditorModelBuilder(classificationService.Object);
+            _classificationEditorModelBuilder = new ClassificationEditorModelBuilder(_classificationService.Object);
             var releasabilityMembersViewModelBuilder = new ReleasabilityMembersViewModelBuilder(
                 communityService.Object,
                 nationService.Object);
@@ -114,8 +117,10 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
 
             _builderToTest = new UpdateAc322MetadataViewModelBuilder(
                 mockUnitOfWork.Object,
+                UserModels.GetValidUser(50),
                 _classificationEditorModelBuilder,
-                _releasabilityEditorModelBuilder);
+                _releasabilityEditorModelBuilder,
+                _classificationService.Object);
         }
 
         /// <summary>
@@ -128,8 +133,10 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             {
                 var builder = new UpdateAc322MetadataViewModelBuilder(
                     null,
+                    UserModels.GetValidUser(50),
                     _classificationEditorModelBuilder,
-                    _releasabilityEditorModelBuilder);
+                    _releasabilityEditorModelBuilder,
+                    _classificationService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -148,8 +155,10 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             {
                 var builder = new UpdateAc322MetadataViewModelBuilder(
                     new Mock<UnitOfWork>().Object,
+                    UserModels.GetValidUser(50),
                     null,
-                    _releasabilityEditorModelBuilder);
+                    _releasabilityEditorModelBuilder,
+                    _classificationService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -168,8 +177,10 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             {
                 var builder = new UpdateAc322MetadataViewModelBuilder(
                     new Mock<UnitOfWork>().Object,
+                    UserModels.GetValidUser(50),
                     _classificationEditorModelBuilder,
-                    null);
+                    null,
+                    _classificationService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -187,7 +198,6 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             try
             {
                 _builderToTest
-                    .SetCurrentUser(UserModels.GetValidUserWithAccount())
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)}, not thrown.");
             }
@@ -206,7 +216,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             try
             {
                 _builderToTest
-                    .SetDocument(DocumentModels.GetValidAc322DocumentModel())
+                    .WithDocument(DocumentModels.GetValidAc322DocumentModel())
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)}, not thrown.");
             }
@@ -253,8 +263,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             domainModel.Addressee = "Addressee";
 
             var viewModel = _builderToTest
-                .SetDocument(domainModel)
-                .SetCurrentUser(UserModels.GetValidUser())
+                .WithDocument(domainModel)
                 .Build();
 
             Assert.AreEqual(domainModel.Title, viewModel.Title);
