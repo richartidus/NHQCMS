@@ -242,42 +242,12 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting and returning the Update modal to update Ac322 metadata.
-        /// </summary>
-        /// <param name="id">The Id of the document to update.</param>
-        /// <returns>The update modal.</returns>
-        [HttpGet]
-        public PartialViewResult UpdateAc322MetadataModal(int id)
-        {
-            var returnResult = default(PartialViewResult);
-
-            var documentToUpdate = UnitOfWork.GetRepository<Ac322Document>()
-                .UnderlyingDbSet()
-                .Single(document => document.Id == id);
-
-            var builder = new UpdateAc322MetadataViewModelBuilder(
-                UnitOfWork,
-                GetCurrentUser(),
-                _classificationEditorModelBuilder,
-                _releasabilityEditorModelBuilder,
-                _classificationService);
-
-            var updateAc322MetadataViewModel = builder
-                .WithDocument(documentToUpdate)
-                .Build();
-
-            returnResult = PartialView("../DocumentMetadataModification/Ac322/_UpdateAc322MetadataModal", updateAc322MetadataViewModel);
-
-            return returnResult;
-        }
-
-        /// <summary>
         /// Method for updating the metadata of an <see cref="Ac322Document"/>.
         /// </summary>
         /// <param name="viewModel">The view model to update the document with.</param>
         /// <returns>Default action result.</returns>
         [HttpPost]
-        public ActionResult UpdateAc322Metadata(UpdateAc322MetadataViewModel viewModel)
+        public ActionResult UpdateAc322Details(UpdateAc322MetadataViewModel viewModel)
         {
             var returnResult = default(ActionResult);
 
