@@ -4,24 +4,18 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
-using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322
 {
     /// <summary>
     /// Builder for building a <see cref="UpdateAc322MetadataViewModel"/>.
     /// </summary>
-    public class UpdateAc322MetadataViewModelBuilder
+    public class UpdateAc322MetadataViewModelBuilder : BaseUpdateDocumentDetailsViewModelBuilder
     {
-
-        /// <summary>
-        /// The pipeline to the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
         /// <summary>
         /// Builder for building a <see cref="ClassificationEditorModel"/>.
         /// </summary>
@@ -33,37 +27,37 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
-        /// The domain model to build the view model with.
-        /// </summary>
-        private Ac322Document _domainModel;
-
-        /// <summary>
-        /// The current user. Required to build the <see cref="ReleasabilityEditorModel"/>.
-        /// </summary>
-        private User _user;
-
-        /// <summary>
         /// The view model being built.
         /// </summary>
         private UpdateAc322MetadataViewModel _modelBeingBuilt;
 
         /// <summary>
+        /// The current user.
+        /// </summary>
+        private User _currentUser;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UpdateAc322MetadataViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
+        /// <param name="currentUser">The current user.</param>
         /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for building a <see cref="ReleasabilityEditorModel"/>.</param>
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         public UpdateAc322MetadataViewModelBuilder(
             UnitOfWork unitOfWork,
+            User currentUser,
             ClassificationEditorModelBuilder classificationEditorModelBuilder,
-            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder)
+            ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
+            IClassificationService classificationService)
+            : base(unitOfWork, currentUser, classificationService, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
-            _unitOfWork = unitOfWork
-                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
             _classificationEditorModelBuilder = classificationEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
+            _currentUser = currentUser
+                ?? throw new ArgumentNullException(nameof(currentUser), "Cannot be null.");
         }
 
         /// <summary>
@@ -71,21 +65,20 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
         /// </summary>
         /// <param name="ac322Document">The domain model to build the view model with.</param>
         /// <returns>This builder.</returns>
-        public UpdateAc322MetadataViewModelBuilder SetDocument(Ac322Document ac322Document)
+        public UpdateAc322MetadataViewModelBuilder WithDocument(Ac322Document ac322Document)
         {
-            _domainModel = ac322Document;
+            BaseDocument = ac322Document as Ac322Document;
             return this;
         }
 
         /// <summary>
-        /// Method for setting the current user.
+        /// Method for setting the view model to get selected values from.
         /// </summary>
-        /// <param name="user">The current user to set.</param>
-        /// <remarks>Required to build the <see cref="ReleasabilityEditorModel"/>.</remarks>
+        /// <param name="viewModel">The view model to get the selected values from</param>
         /// <returns>This builder.</returns>
-        public UpdateAc322MetadataViewModelBuilder SetCurrentUser(User user)
+        public UpdateAc322MetadataViewModelBuilder WithViewModel(UpdateAc322MetadataViewModel viewModel)
         {
-            _user = user;
+            BaseViewModel = viewModel as UpdateAc322MetadataViewModel;
             return this;
         }
 
@@ -95,16 +88,30 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
         /// <returns>The view model.</returns>
         public UpdateAc322MetadataViewModel Build()
         {
-            Validate();
-            _modelBeingBuilt = new UpdateAc322MetadataViewModel(_domainModel);
+            if (BaseDocument == null
+                && BaseViewModel != null)
+            {
+                var viewModel = BaseViewModel as UpdateAc322MetadataViewModel;
+                _modelBeingBuilt = new UpdateAc322MetadataViewModel(viewModel)
+                {
+                    Classification = _classificationEditorModelBuilder
+                        .SetSelectedClassification(viewModel.Classification.ClassificationId.Value)
+                        .Build(),
+                    Releasability = _releasabilityEditorModelBuilder
+                        .SetEditorUser(_currentUser)
+                        //.SetModelBuilding(_modelBeingBuilt.Releasability)
+                        .SetSelectedReleasability(viewModel.Releasability.ReleasabilityId)
+                        .Build()
+                };
+                _modelBeingBuilt.ActionOfficers.SelectedUsers = UnitOfWork.GetRepository<User>().Get(user => viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
+            }
+            else
+            {
+                _modelBeingBuilt = new UpdateAc322MetadataViewModel(BaseDocument as Ac322Document);
+                ConstructViewModel(_modelBeingBuilt);
+            }
+
             PopulateAvailableActionOfficers();
-            _modelBeingBuilt.Classification = _classificationEditorModelBuilder
-                .SetSelectedClassification(_domainModel.Classification.Id)
-                .Build();
-            _modelBeingBuilt.Releasability = _releasabilityEditorModelBuilder
-                .SetEditorUser(_user)
-                .SetSelectedReleasability(_domainModel.Releasability)
-                .Build();
 
             return _modelBeingBuilt;
         }
@@ -115,7 +122,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
         /// <returns>This builder.</returns>
         private UpdateAc322MetadataViewModelBuilder PopulateAvailableActionOfficers()
         {
-            var actionOfficers = _unitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
+            var actionOfficers = UnitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
                 .Select(
                     user =>
                         new
@@ -133,22 +140,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
             _modelBeingBuilt.ActionOfficers.AvailableChoices = new SelectList(actionOfficers, "Id", "DisplayName");
 
             return this;
-        }
-
-        /// <summary>
-        /// Method for validating all the member variables and ensuring that the builder is in a valid state to build.
-        /// </summary>
-        private void Validate()
-        {
-            if (_user == null)
-            {
-                throw new BuilderException("SetCurrentUser not called.", nameof(_user));
-            }
-
-            if (_domainModel == null)
-            {
-                throw new BuilderException("SetDocument not called.", nameof(_domainModel));
-            }
         }
     }
 }
