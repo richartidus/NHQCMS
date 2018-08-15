@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
                         .SetSelectedReleasability(viewModel.Releasability.ReleasabilityId.Value)
                         .Build()
                 };
-                _modelBeingBuilt.ActionOfficers.SelectedUsers = UnitOfWork.GetRepository<User>().Get(user => viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
+                _modelBeingBuilt.ActionOfficers.SelectedItems = UnitOfWork.GetRepository<User>().Get(user => viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).Select(officer => officer.Id).ToList();
             }
             else
             {
