@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Validation;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
@@ -51,6 +52,35 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateAc322MetadataViewModel"/> class.
         /// </summary>
+        /// <param name="viewModel">The view model to get the property values from.</param>
+        public UpdateAc322MetadataViewModel(UpdateAc322MetadataViewModel viewModel)
+        {
+            if (viewModel == null)
+            {
+                throw new ArgumentNullException(nameof(viewModel), "Cannot be null.");
+            }
+
+            DocumentId = viewModel.DocumentId;
+            Title = viewModel.Title;
+            ActionSheetRequired = viewModel.ActionSheetRequired;
+            FrenchTranslationRequired = viewModel.FrenchTranslationRequired;
+            ActionType = viewModel.ActionType;
+            EndOfCommentOrSilence = viewModel.EndOfCommentOrSilence;
+            Time = viewModel.Time;
+            Addressee = viewModel.Addressee;
+            ActionOfficers.SelectedValuesString = viewModel.ActionOfficers.SelectedValuesString;
+            Remarks = viewModel.Remarks;
+
+            SelectListOptions = new[]
+            {
+                new SelectListItem { Text = "Not Required", Value = false.ToString() },
+                new SelectListItem { Text = "Required", Value = true.ToString() }
+            };
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UpdateAc322MetadataViewModel"/> class.
+        /// </summary>
         /// <remarks>
         /// Required by EF for model binding.
         /// </remarks>
@@ -82,6 +112,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// <summary>
         /// Gets or sets the Date when comment or silence is due
         /// </summary>
+        [RequiredIf("ActionType", ImsDocumentActionType.None, IsInverted = true, ErrorMessage = "You must specify an end date for the Comment Period / Silence Procedure.")]
         [DisplayName("End of Comment/Silence")]
         [DataType(DataType.Date)]
         public DateTime? EndOfCommentOrSilence { get; set; }
@@ -89,6 +120,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// <summary>
         /// Gets or sets the Time when the comment or silence is due
         /// </summary>
+        [RequiredIf("ActionType", ImsDocumentActionType.None, IsInverted = true, ErrorMessage = "You must specify an end time for the Comment Period / Silence Procedure.")]
         [DisplayName("Time (hh:mm)")]
         [RegularExpression("^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$", ErrorMessage = "Time not in the format hh:mm")]
         public string Time { get; set; }
