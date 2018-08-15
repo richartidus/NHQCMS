@@ -4,7 +4,6 @@ using System.Linq;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Ac322;
-using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
