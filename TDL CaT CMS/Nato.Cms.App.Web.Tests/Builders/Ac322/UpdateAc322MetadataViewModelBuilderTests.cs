@@ -7,7 +7,6 @@ using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
-using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -190,39 +189,20 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         }
 
         /// <summary>
-        /// Ensures that when calling the Build() method without setting the document, it throws a <see cref="BuilderException"/>.
+        /// Ensures that when calling the Build() method without setting the document, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void Build_WithoutSettingDocument_ThrowsBuilderException()
+        public void Build_WithoutSettingDocument_ThrowsArgumentNullException()
         {
             try
             {
                 _builderToTest
                     .Build();
-                Assert.Fail($"{nameof(BuilderException)}, not thrown.");
+                Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
-            catch (BuilderException ex)
+            catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("_domainModel", ex.ParamName);
-            }
-        }
-
-        /// <summary>
-        /// Ensures that when calling the Build() method without setting the current user, it throws a <see cref="BuilderException"/>.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithoutSettingCurrentUser_ThrowsBuilderException()
-        {
-            try
-            {
-                _builderToTest
-                    .WithDocument(DocumentModels.GetValidAc322DocumentModel())
-                    .Build();
-                Assert.Fail($"{nameof(BuilderException)}, not thrown.");
-            }
-            catch (BuilderException ex)
-            {
-                Assert.AreEqual("_user", ex.ParamName);
+                Assert.AreEqual("document", ex.ParamName);
             }
         }
 
@@ -269,7 +249,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             Assert.AreEqual(domainModel.Title, viewModel.Title);
             Assert.AreEqual(domainModel.ActionSheetRequired, viewModel.ActionSheetRequired);
             Assert.AreEqual(domainModel.FrenchTranslationRequired, viewModel.FrenchTranslationRequired);
-            Assert.AreEqual(domainModel.ActionOfficers.Count, viewModel.ActionOfficers.SelectedUsers.Count);
+            Assert.AreEqual(domainModel.ActionOfficers.Count, viewModel.ActionOfficers.SelectedItems.Count);
             Assert.AreEqual(domainModel.ActionType, viewModel.ActionType);
             Assert.AreEqual(domainModel.EndOfCommentOrSilence.Value.Year, viewModel.EndOfCommentOrSilence.Value.Year);
             Assert.AreEqual(domainModel.EndOfCommentOrSilence.Value.Month, viewModel.EndOfCommentOrSilence.Value.Month);

@@ -99,12 +99,12 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         {
             try
             {
-                var builder = new UpdateAc322MetadataDomainModelBuilder(null, null, null);
+                var builder = new UpdateAc322MetadataDomainModelBuilder(UnitOfWorkMocker.MockUnitOfWork().Object, null, null);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("unitOfWork", ex.ParamName);
+                Assert.AreEqual("classificationService", ex.ParamName);
             }
         }
 
@@ -152,11 +152,11 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
                     1),
                 Time = "16:20",
                 Addressee = "Mr John Smith, DEU",
-                ActionOfficers = new MultipleChoiceSelectListModelWithSelectedValues(),
+                ActionOfficers = new MultipleChoiceSelectListModel(),
                 Remarks = "Test Remarks"
             };
 
-            viewModel.ActionOfficers.SelectedUsers = actionOfficers;
+            viewModel.ActionOfficers.SelectedItems = actionOfficers.Select(x => x.Id).ToList();
             viewModel.ActionOfficers.SelectedValuesString = "1;2";
 
             viewModel.Classification = new ClassificationEditorModel()
