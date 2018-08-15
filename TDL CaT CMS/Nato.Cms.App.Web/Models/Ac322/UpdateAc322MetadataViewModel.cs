@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
             }
 
             Addressee = document.Addressee;
-            ActionOfficers.SelectedUsers = document.ActionOfficers.ToList();
+            ActionOfficers.SelectedItems = document.ActionOfficers.Select(officer => officer.Id).ToList();
         }
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// Gets or sets the selectable action officers.
         /// </summary>
         [DisplayName("Action Officers")]
-        public MultipleChoiceSelectListModelWithSelectedValues ActionOfficers { get; set; } = new MultipleChoiceSelectListModelWithSelectedValues();
+        public MultipleChoiceSelectListModel ActionOfficers { get; set; } = new MultipleChoiceSelectListModel();
 
         /// <summary>
         /// Gets or sets the Addressee of the document
