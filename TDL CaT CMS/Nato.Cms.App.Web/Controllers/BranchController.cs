@@ -116,10 +116,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the Update modal for updating a <see cref="Branch"/>.
+        /// Method for getting the Update page for updating a <see cref="Branch"/>.
         /// </summary>
         /// <param name="id">The Id of the <see cref="Branch"/> to update.</param>
-        /// <returns>The Update modal.</returns>
+        /// <returns>The Update page.</returns>
         [HttpGet]
         [RequireSuperUser]
         public ActionResult Update(int id)
@@ -197,10 +197,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the Archive modal.
+        /// Method for getting the Archive page.
         /// </summary>
         /// <param name="id">The Id of the <see cref="Branch"/> to archive.</param>
-        /// <returns>The archive modal.</returns>
+        /// <returns>The archive page.</returns>
         [HttpGet]
         [RequireSuperUser]
         public ActionResult Archive(int id)
@@ -248,10 +248,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the Reinstate modal for reinstating a <see cref="Branch"/>.
+        /// Method for getting the Reinstate page for reinstating a <see cref="Branch"/>.
         /// </summary>
         /// <param name="id">The Id of the <see cref="Branch"/> to reinstate.</param>
-        /// <returns>The reinstate modal</returns>
+        /// <returns>The reinstate page</returns>
         [HttpGet]
         [RequireSuperUser]
         public ActionResult Reinstate(int id)
