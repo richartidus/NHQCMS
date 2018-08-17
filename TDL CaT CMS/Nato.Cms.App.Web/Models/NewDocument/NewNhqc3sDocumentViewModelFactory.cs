@@ -3,6 +3,7 @@ using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -77,7 +78,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateBranches()
         {
             var targetSubstructures =
-                UnitOfWork.GetRepository<Branch>()
+                UnitOfWork.GetRepository<BranchEntity>()
                     .Get();
 
             m_viewModelBeingBuilt.Branches = new SelectList(targetSubstructures, "Id", "Name");
