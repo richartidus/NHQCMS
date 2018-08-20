@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.Branch
                 var returnString = string.Empty;
                 if (BranchHead == null)
                 {
-                    returnString = "To be determined";
+                    returnString = "(To be determined)";
                 }
                 else
                 {
