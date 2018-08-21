@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.DGWMWorkflow
