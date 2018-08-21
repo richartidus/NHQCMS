@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -29,6 +31,10 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
             ReviewLineState = reviewLineState;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DgwmWorkflowReviewLine"/> class.
+        /// </summary>
+        /// <param name="id">The Id of the review line</param>
         public DgwmWorkflowReviewLine(int id)
             : base(id)
         {
@@ -48,32 +54,32 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         public virtual DgwmWorkflow Workflow { get; set; }
 
         /// <summary>
-        /// User who is currently reviewing the document
+        /// Gets or sets the user who is currently reviewing the document.
         /// </summary>
         public virtual User Reviewer { get; set; }
 
         /// <summary>
-        /// Boolean value indicating that the reviewer cannot be changed for the line
+        /// Gets or sets a value indicating whether that the reviewer cannot be changed for the line.
         /// </summary>
         public bool Readonly { get; set; }
 
         /// <summary>
-        /// Type of reviewer
+        /// Gets or sets the type of reviewer.
         /// </summary>
         public DgwmReviewerType ReviewerType { get; set; }
 
         /// <summary>
-        /// Current state of the Review Line
+        /// Gets or sets the current state of the Review Line.
         /// </summary>
         public DgwmWorkflowReviewLineState ReviewLineState { get; set; }
 
         /// <summary>
-        /// A list of comments against the Review Line
+        /// Gets or sets a list of comments against the Review Line.
         /// </summary>
         public virtual List<DgwmWorkflowComment> Comments { get; set; }
 
         /// <summary>
-        /// Order of the Review Line in the current workflow process
+        /// Gets or sets the order of the Review Line in the current workflow process.
         /// </summary>
         public int Order { get; set; }
 

@@ -169,6 +169,10 @@
     <Compile Include="Migrations\201807311356455_AddDocumentActionComment.Designer.cs">
       <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201808211540338_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201808211540338_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.Designer.cs">
+      <DependentUpon>201808211540338_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -197,6 +201,7 @@
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
+    <Compile Include="ModelMapping\DgwmWorkflowPreviousActionMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
@@ -374,6 +379,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201807311356455_AddDocumentActionComment.resx">
       <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808211540338_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.resx">
+      <DependentUpon>201808211540338_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
