@@ -16,12 +16,8 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         /// <param name="reviewLine">The review line to build the model with.</param>
         public DgwmWorkflowPreviousReviewAction(DgwmWorkflowReviewLine reviewLine)
         {
-            if (reviewLine == null)
-            {
-                throw new ArgumentNullException(nameof(reviewLine), "Cannot be null.");
-            }
-
-            PreviousReviewLine = reviewLine;
+            PreviousReviewLine = reviewLine
+                ?? throw new ArgumentNullException(nameof(reviewLine), "Cannot be null.");
             Reviewer = reviewLine.Reviewer;
             Workflow = reviewLine.Workflow;
             ReviewAction = reviewLine.ReviewLineState;
