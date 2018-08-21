@@ -374,6 +374,7 @@
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialItemViewModel.cs" />
     <Compile Include="Models\DocumentReview\RetractReviewViewModel.cs" />
+    <Compile Include="Models\DocumentReview\SequenceContextModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
     <Compile Include="Models\Ac322\DeleteAc322DocumentAttachmentViewModel.cs" />
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322ReferenceDomainModelBuilder.cs" />

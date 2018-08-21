@@ -74,6 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
                 else
                 {
                     var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
+                    viewModel.SequenceContext = BuildSequenceContext(viewModel);
                     returnResult = View(viewModel);
                 }
             }
@@ -220,8 +221,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Post action for the editing of review lines. User will be
         /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
+        /// <param name="viewModel">The view model to edit the review lines for.</param>
+        /// <returns>View.</returns>
         [ValidateAntiForgeryToken]
         [HttpPost]
         public ActionResult EditReviewLines(DgwmWorkflowProcessViewModel viewModel)
@@ -414,6 +415,11 @@ namespace Nato.Cms.App.Web.Controllers
                 domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
             {
                 var currentLine = domainModel.GetCurrentViewLine();
+                if (currentLine.Order != 1)
+                {
+                    domainModel.Workflow.PreviousReview = new DgwmWorkflowPreviousReviewAction(
+                        domainModel.Workflow.ReviewerLines.Single(line => line.Order == (currentLine.Order - 1)));
+                }
 
                 if (!string.IsNullOrEmpty(viewModel.Comment))
                 {
@@ -665,6 +671,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser());
                     newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
                     newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
+                    newWorkflow.Workflow.SequenceState = ReviewSequenceState.DefaultSequence;
                     repo.Save(newWorkflow.Workflow);
                     document.GetUnpublishedRevision().SetToUnderReview();
                     GetRepository<Revision>().Save(document.GetUnpublishedRevision());
@@ -1139,6 +1146,44 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.ReviewLines.FirstOrDefault(
                     m => m.ReviewerType != DgwmReviewerType.Originator && m.ReviewerID != null);
             return activeReviewer;
+        }
+
+        /// <summary>
+        /// Method for building and returning the <see cref="SequenceContextModel"/> object within the workflow process view model.
+        /// </summary>
+        /// <param name="model">The model that the context is being built for.</param>
+        /// <returns>A built <see cref="SequenceContextModel"/>.</returns>
+        private SequenceContextModel BuildSequenceContext(DgwmWorkflowProcessViewModel model)
+        {
+            var returnResult = new SequenceContextModel();
+
+            if (model.ReviewLines.Any(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Rejected))
+            {
+                returnResult.RejectionInSequence = true;
+                var currentReviewLine = model.ReviewLines
+                    .Where(line => line.ReviewLineID == model.ReviewingLineId)
+                    .Single();
+
+                if (currentReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction
+                    || currentReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                {
+                    returnResult.ReviewersToStartProcess = model
+                        .ReviewLines
+                        .Where(line => line.ReviewLineState != DgwmWorkflowReviewLineState.Rejected
+                        && line.ReviewLineState != DgwmWorkflowReviewLineState.NotRequired
+                        && line != currentReviewLine
+                        && line.ReviewerID.HasValue)
+                        .Select(line => line.ReviewerID.Value)
+                        .ToList();
+                }
+
+                if (model.ReviewLines.Single(line => line.Order == (currentReviewLine.Order + 1)).ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
+                {
+                    returnResult.NextReviewerRejector = true;
+                }
+            }
+
+            return returnResult;
         }
 
         /// <summary>
