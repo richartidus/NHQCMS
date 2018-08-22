@@ -170,6 +170,7 @@ namespace Nato.Cms.Domain.Services.DGWM
             var deputyDirector = globalRoles.FirstOrDefault(r => r.Role == GlobalRole.DeputyDirector);
             var director = globalRoles.FirstOrDefault(r => r.Role == GlobalRole.Director);
             var nationalViceChair = globalRoles.FirstOrDefault(r => r.Role == GlobalRole.NationalCoViceChairman);
+            var dgims = globalRoles.FirstOrDefault(r => r.Role == GlobalRole.DGIMS);
 
             if (deputyDirector == null)
             {
@@ -186,6 +187,11 @@ namespace Nato.Cms.Domain.Services.DGWM
                 throw new ArgumentException("No National Co Vice Chairman Global Role associated.");
             }
 
+            if (dgims == null)
+            {
+                throw new ArgumentException("No DGIMS Global Role associated.");
+            }
+
             GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Reviewer = deputyDirector.User;
             GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Readonly = true;
 
@@ -194,6 +200,9 @@ namespace Nato.Cms.Domain.Services.DGWM
 
             GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Reviewer = nationalViceChair.User;
             GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Readonly = true;
+
+            GetReviewLineOfReviewType(DgwmReviewerType.DGIMS).Reviewer = deputyDirector.User;
+            GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Readonly = true;
         }
 
         /// <summary>
