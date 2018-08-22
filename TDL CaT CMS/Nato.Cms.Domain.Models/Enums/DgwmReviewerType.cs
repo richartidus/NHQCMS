@@ -38,6 +38,8 @@ namespace Nato.Cms.Domain.Models.Enums
         Director = 10,
 
         [Display(Name = "iHub Publishing")]
-        IHubPublishing = 11
+        IHubPublishing = 11,
+
+        DGIMS = 12
     }
 }
