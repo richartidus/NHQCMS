@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <summary>
         /// Private member variable for the unit of work, responsible for database interaction
         /// </summary>
-        private UnitOfWork m_unitOfWork;
+        private UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DgwmWorkflowReviewLineConverter"/> class.
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 throw new ArgumentNullException("unitOfWork", "Unit of work cannot be null");
             }
 
-            m_unitOfWork = unitOfWork;
+            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>Domain model, derived from a view model</returns>
         public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel, bool isActiveReviewer)
         {
-            var reviewerUsers = m_unitOfWork.GetRepository<User>().Get()
+            var reviewerUsers = _unitOfWork.GetRepository<User>().Get()
                 .Where(m => m.IsNatoSupportStaff())
                 .Select(
                     u => new
@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             if (viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
             {
                 var iHubPublishingReviewers =
-                    m_unitOfWork.GetRepository<CmsGlobalRole>()
+                    _unitOfWork.GetRepository<CmsGlobalRole>()
                         .Get(roles => roles.Role == GlobalRole.iHubPublishing)
                         .Select(r => r.User);
                 viewModel.iHubPublishingReviewerNames = new List<string>();
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             var reviewLine = default(DgwmWorkflowReviewLine);
             if (!ReviewLineIsNew(model))
             {
-                reviewLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
+                reviewLine = _unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
             }
             else
             {
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Models.Converters
 
             if (model.ReviewerID.HasValue)
             {
-                var reviewer = m_unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
+                var reviewer = _unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
                 reviewLine.Reviewer = reviewer;
             }
 
