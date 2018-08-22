@@ -1,0 +1,45 @@
+﻿@model Nato.Cms.App.Web.Models.Branch.UpdateBranchViewModel
+@{
+    ViewBag.Title = "Update Branch";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "Unable to update branch.", new { @class = "alert alert-danger" }, "strong")
+            <div class="row-fluid">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.Name)
+                        @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Name)
+                    </div>
+                </div>
+            </div>
+            <div class="row-fluid">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        @Html.LabelFor(model => model.HeadOfBranchId)
+                        @Html.DropDownListFor(model => model.HeadOfBranchId, Model.AvailableHeads, string.Empty, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.HeadOfBranchId)
+                    </div>
+                </div>
+            </div>
+            <div class="row-fluid">&nbsp;</div>
+            <div class="form-group">
+                <div class="col-md-3">
+                    <input type="submit" value="Update" class="btn btn-primary pull-right" />
+                    @Html.ActionLink("Back to List", "Index")
+                </div>
+            </div>
+        </div>
+    }
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+    }
+</div>
