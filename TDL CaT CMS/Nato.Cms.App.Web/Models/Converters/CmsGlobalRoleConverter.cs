@@ -4,8 +4,16 @@ using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
+    /// <summary>
+    /// Converter from the provided model to a <see cref="CmsGlobalRole"/>.
+    /// </summary>
     public class CmsGlobalRoleConverter
     {
+        /// <summary>
+        /// Converts a <see cref="CmsGlobalRoleManageViewModel"/> to a <see cref="CmsGlobalRole"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to convert.</param>
+        /// <returns>The <see cref="CmsGlobalRoleManageViewModel"/>, converted from a <see cref="CmsGlobalRoleManageViewModel"/>.</returns>
         public List<CmsGlobalRole> ToDomainModel(CmsGlobalRoleManageViewModel viewModel)
         {
             var roles = new List<CmsGlobalRole>();
@@ -29,6 +37,14 @@ namespace Nato.Cms.App.Web.Models.Converters
                 UserId = viewModel.ChairmanId
             };
             roles.Add(chairmanRole);
+
+            var dgimsRole = new CmsGlobalRole(viewModel.DgimsUserRoleId)
+            {
+                Role = GlobalRole.DGIMS,
+                UserId = viewModel.DgimsId
+            };
+            roles.Add(dgimsRole);
+
             return roles;
         }
     }
