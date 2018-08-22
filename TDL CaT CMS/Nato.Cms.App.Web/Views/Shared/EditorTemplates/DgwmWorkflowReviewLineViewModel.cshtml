@@ -45,6 +45,10 @@
         {
             switch (Model.ReviewerType)
             {
+                case DgwmReviewerType.DGIMS:
+                    @Html.DropDownListFor(m => m.ReviewerID, Model.Dgims, string.Empty, new { @class ="form-control reviewer "})
+                    break;
+
                 case DgwmReviewerType.Director:
                     @Html.DropDownListFor(m => m.ReviewerID, Model.Director, string.Empty, new { @class = "form-control reviewer" })
                     break;
