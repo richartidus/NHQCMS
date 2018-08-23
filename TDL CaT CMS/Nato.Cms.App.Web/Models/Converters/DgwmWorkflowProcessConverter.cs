@@ -69,7 +69,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 IsActiveReviewer = isActiveReviewer,
                 IsPreviousReviewer = CheckIfPreviousReviewer(domainModel),
                 ReviewingLineId = currentViewLine?.Id,
-                State = domainModel.Workflow.State
+                State = domainModel.Workflow.State,
+                SequenceState = domainModel.Workflow.SequenceState
             };
             viewModel.ReturnReviewers = GetReturnReviewersSelectList(viewModel.ReviewLines, currentViewLine);
 
