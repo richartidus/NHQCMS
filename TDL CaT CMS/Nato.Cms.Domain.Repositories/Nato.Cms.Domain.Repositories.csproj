@@ -169,6 +169,10 @@
     <Compile Include="Migrations\201807311356455_AddDocumentActionComment.Designer.cs">
       <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201808161538399_AddBranchHeadToBranch.cs" />
+    <Compile Include="Migrations\201808161538399_AddBranchHeadToBranch.Designer.cs">
+      <DependentUpon>201808161538399_AddBranchHeadToBranch.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs" />
     <Compile Include="Migrations\201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.Designer.cs">
       <DependentUpon>201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs</DependentUpon>
@@ -379,6 +383,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201807311356455_AddDocumentActionComment.resx">
       <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808161538399_AddBranchHeadToBranch.resx">
+      <DependentUpon>201808161538399_AddBranchHeadToBranch.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.resx">
       <DependentUpon>201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs</DependentUpon>

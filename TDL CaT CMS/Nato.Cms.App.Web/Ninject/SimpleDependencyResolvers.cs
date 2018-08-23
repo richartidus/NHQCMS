@@ -57,6 +57,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IImsDocumentService>().To<ImsDocumentService>();
             Bind<IDocumentActionCommentService>().To<DocumentActionCommentService>();
             Bind<IPermissionChecker>().To<PermissionChecker>();
+            Bind<IBranchService>().To<BranchService>();
         }
     }
 }
