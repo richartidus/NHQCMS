@@ -1,5 +1,6 @@
 ﻿using System.Data.Entity;
 using System.Data.Entity.ModelConfiguration.Conventions;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments;
@@ -37,6 +38,7 @@ namespace Nato.Cms.Domain.Repositories
         {
             SetUpDatabaseEntityMaps(modelBuilder);
             SetUpDatabaseConventions(modelBuilder);
+            SetUpDgwmRelationships(modelBuilder);
         }
 
         /// <summary>
@@ -127,6 +129,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new CmsGlobalRoleMap());
             modelBuilder.Configurations.Add(new ImsDocumentMap());
             modelBuilder.Configurations.Add(new DgwmWorfklowMap());
+            modelBuilder.Configurations.Add(new DgwmWorkflowPreviousActionMap());
             modelBuilder.Configurations.Add(new ImsHeaderLogoMap());
             modelBuilder.Configurations.Add(new ImstamDocumentMap());
             modelBuilder.Configurations.Add(new BranchModelMap());
@@ -140,7 +143,6 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new OfficeSymbolMap());
             modelBuilder.Configurations.Add(new GeneralDocumentMap());
             modelBuilder.Configurations.Add(new DocumentActionCommentMap());
-            modelBuilder.Configurations.Add(new DgwmWorkflowPreviousActionMap());
 
             // AC/322 Document Mappings
             modelBuilder.Configurations.Add(new Ac322DocumentMap());
@@ -163,6 +165,17 @@ namespace Nato.Cms.Domain.Repositories
         {
             modelBuilder.Conventions.Add(new DateConvention());
             modelBuilder.Conventions.Remove(new PluralizingEntitySetNameConvention());
+        }
+
+        /// <summary>
+        /// Setup the relationships between the new <see cref="DgwmWorkflowPreviousReviewAction"/> entity and <see cref="DgwmWorkflow"/>.
+        /// </summary>
+        /// <param name="modelBuilder">Model builder modify the relationships.</param>
+        private void SetUpDgwmRelationships(DbModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<DgwmWorkflow>()
+                .HasOptional(workflow => workflow.PreviousReview)
+                .WithRequired(previous => previous.Workflow);
         }
     }
 }
