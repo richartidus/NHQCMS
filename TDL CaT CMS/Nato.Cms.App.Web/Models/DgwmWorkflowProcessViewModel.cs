@@ -119,6 +119,11 @@ namespace Nato.Cms.App.Web.Models
         public int? SelectReviewerId { get; set; }
 
         /// <summary>
+        /// Gets or sets the selected review line to start the review process from.
+        /// </summary>
+        public int? SelectedReviewLineId { get; set; }
+
+        /// <summary>
         /// Gets or sets the decision made.
         /// </summary>
         public string Decision { get; set; }
@@ -138,5 +143,18 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the sequence context.
         /// </summary>
         public SequenceContextModel SequenceContext { get; set; }
+
+        /// <summary>
+        /// Gets or sets the state of the sequence.
+        /// </summary>
+        public ReviewSequenceState SequenceState { get; set; }
+
+        /// <summary>
+        /// Gets or sets the action type of the review.
+        /// </summary>
+        /// <remarks>
+        /// Used as a reply action for a rejectee.
+        /// </remarks>
+        public ReviewActionType ActionType { get; set; }
     }
 }
