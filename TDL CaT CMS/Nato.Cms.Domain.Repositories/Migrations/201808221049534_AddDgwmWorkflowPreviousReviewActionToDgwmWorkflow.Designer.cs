@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201808211540338_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow"; }
+            get { return "201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow"; }
         }
         
         string IMigrationMetadata.Source
