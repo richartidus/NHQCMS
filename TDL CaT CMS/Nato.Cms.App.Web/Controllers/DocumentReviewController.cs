@@ -415,12 +415,6 @@ namespace Nato.Cms.App.Web.Controllers
                 domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
             {
                 var currentLine = domainModel.GetCurrentViewLine();
-                if (currentLine.Order != 1)
-                {
-                    domainModel.Workflow.PreviousReview = new DgwmWorkflowPreviousReviewAction(
-                        domainModel.Workflow.ReviewerLines.Single(line => line.Order == (currentLine.Order - 1)));
-                }
-
                 if (!string.IsNullOrEmpty(viewModel.Comment))
                 {
                     viewModel.Comment = viewModel.Comment + " [" + viewModel.Decision + "]";
@@ -924,7 +918,37 @@ namespace Nato.Cms.App.Web.Controllers
             var returnModel = default(DgwmWorkflowProcessViewModel);
             try
             {
-                domainModel.ProgressWorkflow();
+                if (domainModel.Workflow.SequenceState == ReviewSequenceState.RejectedToPoint)
+                {
+                    domainModel.Workflow.SequenceState = ReviewSequenceState.DefaultSequence;
+                }
+
+                if (domainModel.ActionType == ReviewActionType.SendToRejector)
+                {
+                    var nextReviewerId = domainModel
+                        .Workflow
+                        .ReviewerLines
+                        .OrderBy(line => line.Order)
+                        .First(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
+                        .Id;
+                    domainModel.StartReviewSequenceFromSelectedReviewer(nextReviewerId);
+                }
+                else if (domainModel.ActionType == ReviewActionType.StartReviewSequenceFromSelectedReviewer)
+                {
+                    if (domainModel.SelectedReviewer.HasValue)
+                    {
+                        domainModel.StartReviewSequenceFromSelectedReviewer(domainModel.SelectedReviewer.Value);
+                    }
+                    else
+                    {
+                        throw new ArgumentNullException("Selected Reviewer", "Please select the next review to start the review process from.");
+                    }
+                }
+                else if (domainModel.ActionType == ReviewActionType.SendToNextReviewer)
+                {
+                    domainModel.ProgressWorkflow();
+                }
+
                 repo.Save(domainModel.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
                 returnModel.Message = new ProcessViewModelMessage(
@@ -971,6 +995,7 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         domainModel.RegressWorkflow(reviewLineId.Value);
+                        domainModel.Workflow.SequenceState = ReviewSequenceState.RejectedToPoint;
                         GetRepository<DgwmWorkflow>().Save(domainModel.Workflow);
                         returnModel = ConvertToProcessViewModel(domainModel, false, false);
                         returnModel.Message = new ProcessViewModelMessage(MessageType.Success, "Successfully rejected.");
@@ -1159,25 +1184,33 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (model.ReviewLines.Any(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Rejected))
             {
+                returnResult.PreviouslyRejected = model.SequenceState == ReviewSequenceState.RejectedToPoint;
                 returnResult.RejectionInSequence = true;
                 var currentReviewLine = model.ReviewLines
                     .Where(line => line.ReviewLineID == model.ReviewingLineId)
                     .Single();
-
+                var reviewersToStartProcess = new List<DgwmWorkflowReviewLineViewModel>();
                 if (currentReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction
                     || currentReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
                 {
-                    returnResult.ReviewersToStartProcess = model
+                    var firstRejector = model
                         .ReviewLines
-                        .Where(line => line.ReviewLineState != DgwmWorkflowReviewLineState.Rejected
-                        && line.ReviewLineState != DgwmWorkflowReviewLineState.NotRequired
+                        .First(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Rejected);
+
+                    reviewersToStartProcess = model
+                        .ReviewLines
+                        .Where(line => line.ReviewLineState != DgwmWorkflowReviewLineState.NotRequired
+                        && line.ReviewLineState != DgwmWorkflowReviewLineState.Rejected
                         && line != currentReviewLine
+                        && line.Order <= firstRejector.Order
                         && line.ReviewerID.HasValue)
-                        .Select(line => line.ReviewerID.Value)
+                        .OrderBy(line => line.Order)
                         .ToList();
+
+                    returnResult.Reviewers = new SelectList(reviewersToStartProcess.AsEnumerable(), "ReviewLineID", "ReviewerDisplayName");
                 }
 
-                if (model.ReviewLines.Single(line => line.Order == (currentReviewLine.Order + 1)).ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
+                if (model.ReviewLines.SingleOrDefault(line => line.Order == (currentReviewLine.Order + 1)).ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
                 {
                     returnResult.NextReviewerRejector = true;
                 }
