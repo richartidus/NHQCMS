@@ -9,8 +9,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         {
             ToTable(nameof(DgwmWorkflowPreviousReviewAction));
             HasKey(previous => previous.Id);
-            HasRequired(previous => previous.Workflow).WithOptional(workflow => workflow.PreviousReview);
-            HasRequired(previous => previous.PreviousReviewLine);
         }
     }
 }
