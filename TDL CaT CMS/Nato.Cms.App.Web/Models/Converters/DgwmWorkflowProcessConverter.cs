@@ -106,6 +106,27 @@ namespace Nato.Cms.App.Web.Models.Converters
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
             var workflowProcess = new DgwmWorkflowProcess(workflow);
             workflowProcess.AmmendReviewerLines(reviewLines);
+            if (workflowProcess.Workflow.PreviousReview == null
+                && workflowProcess.GetCurrentViewLine() != null)
+            {
+                workflowProcess.Workflow.PreviousReview = new DgwmWorkflowPreviousReviewAction(
+                workflowProcess
+                .GetCurrentViewLine());
+            }
+            else if (workflowProcess.Workflow.PreviousReview != null
+                && workflowProcess.GetCurrentViewLine() != null)
+            {
+                workflowProcess.Workflow.PreviousReview.SetPreviousReviewAction(
+                    workflowProcess
+                    .GetCurrentViewLine());
+            }
+
+            workflowProcess.ActionType = viewModel.ActionType;
+            if (viewModel.SelectedReviewLineId.HasValue)
+            {
+                workflowProcess.SelectedReviewer = viewModel.SelectedReviewLineId.Value;
+            }
+
             return workflowProcess;
         }
 
