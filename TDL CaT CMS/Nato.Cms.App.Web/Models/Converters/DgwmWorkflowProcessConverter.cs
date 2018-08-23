@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var returnReviewers = reviewLines
                 .Where(rl => currentViewLine != null && rl.ReviewerID != null && rl.Order < currentViewLine.Order)
-                .OrderByDescending(r => r.Order)
+                .OrderBy(r => r.Order)
                 .Select(
                     rl => new
                     {
@@ -174,7 +174,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                                 EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)),
                         Id = rl.ReviewLineID
                     });
-            var selectlist = new SelectList(returnReviewers.OrderBy(u => u.FullName), "Id", "FullName");
+            var selectlist = new SelectList(returnReviewers, "Id", "FullName");
 
             if (selectlist.Any())
             {
