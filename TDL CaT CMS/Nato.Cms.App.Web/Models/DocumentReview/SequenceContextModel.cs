@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models.DocumentReview
 {
@@ -25,7 +22,8 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
             get
             {
                 return RejectionInSequence == true
-                    && NextReviewerRejector == false;
+                    && NextReviewerRejector == false
+                    && PreviouslyRejected == true;
             }
         }
 
@@ -40,8 +38,13 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
         public bool RejectionInSequence { get; set; }
 
         /// <summary>
-        /// Gets or sets the reviewers that the current reviewer can choose to start the review process from.
+        /// Gets or sets a value indicating whether the previous review action was a rejection.
         /// </summary>
-        public List<int> ReviewersToStartProcess { get; set; }
+        public bool PreviouslyRejected { get; set; }
+
+        /// <summary>
+        /// Gets or sets a <see cref="SelectList"/> of users that the current reviewer can choose to start the review process from.
+        /// </summary>
+        public SelectList Reviewers { get; set; }
     }
 }
