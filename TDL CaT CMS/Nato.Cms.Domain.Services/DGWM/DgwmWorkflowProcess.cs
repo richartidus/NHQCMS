@@ -5,7 +5,6 @@ using MoreLinq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.EqualityComparers;
 
 namespace Nato.Cms.Domain.Services.DGWM
 {
