@@ -65,6 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
+                UpdateCmsRoles(workflowProcess);
                 if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
                     && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
                     && workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
@@ -1139,6 +1140,53 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.ReviewLines.FirstOrDefault(
                     m => m.ReviewerType != DgwmReviewerType.Originator && m.ReviewerID != null);
             return activeReviewer;
+        }
+
+        /// <summary>
+        /// Method for checking to see if the CmsRoles have been updated, if so, Update the reviewers
+        /// </summary>
+        /// <param name="workflowProcess">The workflow process to update the reviewers for.</param>
+        /// <returns>Updated workflow process.</returns>
+        private DgwmWorkflowProcess UpdateCmsRoles(DgwmWorkflowProcess workflowProcess)
+        {
+            var returnResult = default(DgwmWorkflowProcess);
+
+            var reviewLinesToUpdate = workflowProcess.Workflow.ReviewerLines;
+
+            var globalCmsRoleUsers = UnitOfWork.GetRepository<CmsGlobalRole>()
+                .UnderlyingDbSet()
+                .Where(role => role.Role != GlobalRole.iHubPublishing)
+                .ToList();
+
+            if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.DeputyDirector).Reviewer != null)
+            {
+                if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.DeputyDirector).Reviewer.Id != globalCmsRoleUsers.Single(role => role.Role == GlobalRole.DeputyDirector).User.Id)
+                {
+                    reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.DeputyDirector).Reviewer = globalCmsRoleUsers.Single(role => role.Role == GlobalRole.DeputyDirector).User;
+                }
+            }
+
+            if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.NationalCoViceChairman).Reviewer != null)
+            {
+                if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.NationalCoViceChairman).Reviewer.Id != globalCmsRoleUsers.Single(role => role.Role == GlobalRole.NationalCoViceChairman).User.Id)
+                {
+                    reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.NationalCoViceChairman).Reviewer = globalCmsRoleUsers.Single(role => role.Role == GlobalRole.NationalCoViceChairman).User;
+                }
+            }
+
+            if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.Director).Reviewer != null)
+            {
+                if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.Director).Reviewer.Id != globalCmsRoleUsers.Single(role => role.Role == GlobalRole.Director).User.Id)
+                {
+                    reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.Director).Reviewer = globalCmsRoleUsers.Single(role => role.Role == GlobalRole.Director).User;
+                }
+            }
+
+            workflowProcess.Workflow.ReviewerLines = reviewLinesToUpdate;
+
+            UnitOfWork.GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
+
+            return returnResult;
         }
 
         /// <summary>
