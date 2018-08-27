@@ -201,7 +201,7 @@ namespace Nato.Cms.Domain.Services.DGWM
             GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Reviewer = nationalViceChair.User;
             GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Readonly = true;
 
-            GetReviewLineOfReviewType(DgwmReviewerType.DGIMS).Reviewer = deputyDirector.User;
+            GetReviewLineOfReviewType(DgwmReviewerType.DGIMS).Reviewer = dgims.User;
             GetReviewLineOfReviewType(DgwmReviewerType.DeputyDirector).Readonly = true;
         }
 
