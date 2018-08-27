@@ -1112,51 +1112,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the document to get the draft revision of.</param>
         /// <returns>Stream containing the draft document, or error view on failure.</returns>
         [HttpGet]
-        public ActionResult ViewDraftIms(int id)
-        {
-            var result = default(ActionResult);
-
-            try
-            {
-                var requestedDocument = default(ImsDocument);
-                requestedDocument = GetRepository<ImsDocument>().Get(id);
-
-                var revision = requestedDocument.Revisions.First();
-                var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, GetCurrentUser());
-                if (!documentPermissionService.CanViewDraft(requestedDocument))
-                {
-                    throw new MissingPermissionException(
-                        "User does not have permission to view draft of document ID: " + id);
-                }
-
-                var documentStream = _documentRevisionService.DraftFileStream(revision, GetCurrentUser());
-
-                result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
-                {
-                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName)
-                };
-            }
-            catch (EntityNotFoundException)
-            {
-                result = HttpNotFound($"View draft - revision with document number {id} could not be found.");
-            }
-            catch (ReleasabilityException exception)
-            {
-                Logger.Warn($"View draft - could not open revision with document number {id}. Releasability server error: {exception.Message}");
-
-                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Downloads a draft revision of a document.
-        /// </summary>
-        /// <param name="id">ID of the document to get the draft revision of.</param>
-        /// <returns>Stream containing the draft document, or error view on failure.</returns>
-        [HttpGet]
         public ActionResult ViewDraft(int id)
         {
             var result = default(ActionResult);
