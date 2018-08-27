@@ -184,12 +184,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 .Select(
                     role => new
                     {
-                        FullName =
-                            string.Format(
-                                "{0} {1}, {2}",
-                                role.User.FirstName,
-                                role.User.LastName,
-                                role.User.Nationality.Abbreviation),
+                        FullName = role.User.DisplayName,
                         Id = role.UserId
                     });
 
