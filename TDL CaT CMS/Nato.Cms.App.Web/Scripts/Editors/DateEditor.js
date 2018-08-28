@@ -9,6 +9,7 @@ DateEditor.initialise = function (editorTextBox) {
 
     editorTextBox.datetimepicker({
         format: 'DD/MM/YYYY',
-        allowInputToggle: true
+        allowInputToggle: true,
+        widgetParent: $('#date-time-picker-editor')
     });
 }
