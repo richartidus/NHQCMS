@@ -1189,7 +1189,6 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentReviewLine = model.ReviewLines
                     .Single(line => line.ReviewLineID == model.ReviewingLineId);
 
-                var reviewersToStartProcess = new List<DgwmWorkflowReviewLineViewModel>();
                 if (currentReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction
                     || currentReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
                 {
@@ -1197,7 +1196,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .ReviewLines
                         .First(line => line.ReviewLineState == DgwmWorkflowReviewLineState.Rejected);
 
-                    reviewersToStartProcess = model
+                    var reviewersToStartProcess = model
                         .ReviewLines
                         .Where(line => line.ReviewLineState != DgwmWorkflowReviewLineState.NotRequired
                         && line.ReviewLineState != DgwmWorkflowReviewLineState.Rejected
