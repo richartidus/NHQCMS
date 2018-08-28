@@ -86,7 +86,7 @@
             <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributor</button>
         }
 
-        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#myModal">Review</button>
+        <button type="button" class="btn btn-success" data-toggle="modal" id="reviewButton" data-target="#myModal">Review</button>
     }
     else if (Model.IsPreviousReviewer && Model.State != DgwmWorkflowState.Closed)
     {
@@ -167,7 +167,7 @@
                         
                         @if (Model.SequenceContext.CanChooseStartPoint)
                         {
-                            <div class="row-fluid">
+                            <div class="row-fluid" id="reviewActionDropdown">
                                 <div class="form-group">
                                     <label class="control-label col-sm-3">Review Action:</label>
                                     <div class="col-sm-9">
@@ -257,6 +257,12 @@
         });
     });
 
+    function setReviewButtonToProcessing() {
+        /// <summary>Sets the button state to 'processing...'.</summary>
+        var reviewButton = $('#reviewButton');
+        inputHelpers.setButtonProcessingState(reviewButton, true);
+    }
+
     $("#reviewChoice").on('change', onReviewDecisionChange);
 
     function onReviewDecisionChange() {
@@ -268,10 +274,12 @@
             if ('@Json.Encode(Model.SequenceContext.CanChooseStartPoint)' === 'true') {
                 $("#nextReviewerPanel").hide();
                 $("#approvalAfterRejectionAlert").hide();
+                $("#reviewActionDropdown").hide();
             }
         } else if (selectedVal && (selectedVal === "Approved" || selectedVal === "Published")) {
             $("#rejectedPanel").hide();
             if ('@Json.Encode(Model.SequenceContext.CanChooseStartPoint)' === 'true') {
+                $("#reviewActionDropdown").show();
                 if ($('.action-type-dropdown').find(":selected").text() === "Send to next reviewer") {
                     $("#nextReviewerPanel").hide();
                     $("#approvalAfterRejectionAlert").hide();
@@ -309,6 +317,8 @@
                 window.location.reload();
             }
         });
+
+        setReviewButtonToProcessing();
 
     });
 
