@@ -243,7 +243,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             domainModel.Addressee = "Addressee";
 
             var viewModel = _builderToTest
-                .WithDocument(domainModel)
+                .WithAc322Document(domainModel)
                 .Build();
 
             Assert.AreEqual(domainModel.Title, viewModel.Title);
