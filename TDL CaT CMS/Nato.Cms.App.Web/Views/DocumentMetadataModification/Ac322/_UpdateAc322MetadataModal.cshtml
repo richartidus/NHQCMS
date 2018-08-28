@@ -26,13 +26,13 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.Classification, new { @class = "control-label" })
-            @Html.EditorFor(model => model.Classification)
+            @Html.EditorFor(model => model.Classification, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Classification)
         </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.Releasability, new { @class = "control-label" })
-            @Html.EditorFor(model => model.Releasability)
+            @Html.EditorFor(model => model.Releasability, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Releasability)
         </div>
 
@@ -50,28 +50,26 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.ActionType, new { @class = "control-label" })
-            @Html.EnumDropDownListFor(model => model.ActionType, new { @class = "form-control", @onchange = "actionTypeChange()", @id = "actionTypeDropDown" })
+            @Html.EnumDropDownListFor(model => model.ActionType, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ActionType)
         </div>
 
-        <div class="timePropertiesForCommentActions" style="display:none;">
-            <div class="form-group">
-                @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "control-label" })
-                @Html.EditorFor(model => model.EndOfCommentOrSilence, new { htmlAttributes = new { @class = "form-control", @id = "endOfCommentOrSilence" } })
-                @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
-            </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "control-label" })
+            @Html.EditorFor(model => model.EndOfCommentOrSilence, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+            @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
+        </div>
 
-            <div class="form-group">
-                @Html.LabelFor(model => model.Time, new { @class = "control-label" })
-                @Html.TextBoxFor(model => model.Time, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Time)
-            </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Time, new { @class = "control-label" })
+            @Html.TextBoxFor(model => model.Time, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Time)
         </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.ActionOfficers, new { @class = "control-label" })
-            @Html.EditorFor(model => model.ActionOfficers)
-            @Html.ValidationMessageFor(model => model.ActionOfficers)
+            @Html.EditorFor(model => model.ActionOfficers, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ActionOfficers.SelectedValuesString)
         </div>
 
         <div class="form-group">
@@ -91,25 +89,30 @@
         <button type="submit" class="btn btn-primary" role="button">Update</button>
     </div>
 }
-
+@Scripts.Render("~/bundles/jqueryval")
 <script type="text/javascript">
     $(document).ready(function () {
         /// <summary>Shows the date and time properties if the action type is not none.</summary>
-        actionTypeChange();
-
-        /// Forces the DatePicker to be contained in the date time fields as it was attaching itself to other elements
-        $('#endOfCommentOrSilence').datepicker({
-            container: '#timePropertiesForCommentActions'
-        });
+        assignEventHandlers();
+        DetermineDisplayActionControls();
     });
 
-    function actionTypeChange() {
-        /// <summary>Shows/hides the date and time properties depending on the action type.</summary>
-        if ($('#actionTypeDropDown').find(':selected').text() !== 'None') {
-            $('.timePropertiesForCommentActions').show();
+    function DetermineDisplayActionControls() {
+        ///<summary>Determines the visibility of controls related to the action tyep select box.</summary>
+
+        if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
         } else {
-            $('.timePropertiesForCommentActions').hide();
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
         }
+    }
+
+    function assignEventHandlers() {
+        /// <summary>Assigned event handlers to inputs and buttons.</summary>
+
+        $("#@Html.IdFor(model => model.ActionType)").change(DetermineDisplayActionControls);
     }
 
     function onBeginFormAjax() {
