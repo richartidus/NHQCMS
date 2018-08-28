@@ -177,7 +177,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         private ViewDto GetAc322PartialView(Ac322Document ac322Document)
         {
             var builder = new UpdateAc322MetadataViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder, _classificationService);
-            var viewModel = builder.WithDocument(ac322Document).Build();
+            var viewModel = builder.WithAc322Document(ac322Document).Build();
 
             return new ViewDto(Ac322UpdateViewName, viewModel);
         }
