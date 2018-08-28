@@ -209,7 +209,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationService,  _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
+            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), model);
             Response.StatusCode = 400;
@@ -246,51 +246,41 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">The view model to update the document with.</param>
         /// <returns>Default action result.</returns>
         [HttpPost]
-        public ActionResult UpdateAc322Details(UpdateAc322MetadataViewModel viewModel)
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateAc322Details(UpdateAc322MetadataViewModel viewModel)
         {
-            var returnResult = default(ActionResult);
+            var model = viewModel;
+            var viewModelBuilder = new UpdateAc322MetadataViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder, _classificationService);
+            var ac322ToUpdate = UnitOfWork.GetRepository<Ac322Document>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
+            Response.StatusCode = 400;
 
-            var viewModelBuilder = new UpdateAc322MetadataViewModelBuilder(
-                UnitOfWork,
-                GetCurrentUser(),
-                _classificationEditorModelBuilder,
-                _releasabilityEditorModelBuilder,
-                _classificationService);
-
-            if (ModelState.IsValid)
+            try
             {
-                try
+                if (ModelState.IsValid)
                 {
-                    var builder = new UpdateAc322MetadataDomainModelBuilder(
-                        UnitOfWork,
-                        _classificationService,
-                        _releasabilityService);
-                    var domainModel = builder
-                        .WithViewModel(viewModel)
+                    var ac322UpdateService = new Ac322MetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newAc322 = new UpdateAc322MetadataDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService)
+                        .WithViewModel(model)
                         .Build();
-                    _imsDocumentService.Save(domainModel);
+                    ac322UpdateService.UpdateMetadata(newAc322, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
                 }
-                catch (ModelInvalidException ex)
+                else
                 {
-                    viewModel = viewModelBuilder
-                        .WithViewModel(viewModel)
-                        .Build();
-                    returnResult = PartialView("../DocumentMetadataModification/Ac322/_UpdateAc322MetadataModal", viewModel);
-                    ModelState.AddModelErrors(ex.ModelErrors);
-                    Response.StatusCode = 400;
+                    model = viewModelBuilder.WithAc322Document(ac322ToUpdate).WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
                 }
             }
-            else
+            catch (ModelInvalidException exception)
             {
-                viewModel = viewModelBuilder
-                        .WithViewModel(viewModel)
-                        .Build();
-                returnResult = PartialView("../DocumentMetadataModification/Ac322/_UpdateAc322MetadataModal", viewModel);
-                ModelState.AddModelError("Document", "Unable to update document metadata.");
-                Response.StatusCode = 400;
+                model = viewModelBuilder.WithAc322Document(ac322ToUpdate).WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
+                ModelState.AddModelErrors(exception.ModelErrors);
             }
 
-            return returnResult;
+            return result;
         }
     }
 }
