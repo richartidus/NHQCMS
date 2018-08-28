@@ -8,13 +8,6 @@ namespace Nato.Cms.App.Web.Models.DocumentReview
     public class SequenceContextModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SequenceContextModel"/> class.
-        /// </summary>
-        public SequenceContextModel()
-        {
-        }
-
-        /// <summary>
         /// Gets a value indicating whether the current user can choose the starting position for the review process.
         /// </summary>
         public bool CanChooseStartPoint
