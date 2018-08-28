@@ -13,6 +13,6 @@
         /// <summary>
         /// To progress the review via the options "Choose sequence start" or "Send back to rejector".
         /// </summary>
-        RejectedToPoint = 2
+        RejectedToPoint = 1
     }
 }
