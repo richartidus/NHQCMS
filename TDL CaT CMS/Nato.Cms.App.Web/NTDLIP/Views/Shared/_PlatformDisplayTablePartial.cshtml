@@ -1,4 +1,5 @@
-﻿@using Nato.Cms.App.Web.NTDLIP.Models
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.NTDLIP.Models
 @model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.PlatformDisplayTableViewModel>
 
 <div class="col-md-10">
@@ -49,7 +50,44 @@
                     @Html.DisplayFor(m => platform.RetirementYear)
                 </td>
                 <td>
-                    <button class="btn btn-primary" value="@platform.PlatformId" id="detailsButton">Details</button>
+                    @if (platform.CanEdit == true)
+                    {
+                        @Ajax.ModalLink(
+                             "Details",
+                             $"Modify: {platform.Platform}",
+                             "UpdatePlatformModal",
+                             "Platform",
+                             new { platformId = platform.PlatformId },
+                             new { @class = "btn btn-primary btn-block" },
+                             AjaxModalSize.Large)
+
+                        @Ajax.ModalLink(
+                             "Data Links",
+                             $"Modify Data Links for {platform.Platform}",
+                             "ModifyableDataLinkImplementationsListModal",
+                             "DataLinkImplementation",
+                             new { platformId = platform.PlatformId },
+                             new { @class = "btn btn-default btn-block" })
+                    }
+                    else if (platform.CanEdit == false)
+                    {
+                        @Ajax.ModalLink(
+                             "Details",
+                             $"Details: {platform.Platform}",
+                             "platformDetailsView",
+                             "Platform",
+                             new { platformId = platform.PlatformId },
+                             new { @class = "btn btn-primary btn-block" },
+                             AjaxModalSize.Large)
+
+                        @Ajax.ModalLink(
+                             "Data Links",
+                             $"Data Links for {platform.Platform}",
+                             "DataLinkImplementationsListModal",
+                             "DataLinkImplementation",
+                             new { platformId = platform.PlatformId },
+                             new { @class = "btn btn-default btn-block" })
+                    }
                 </td>
             </tr>
         }

@@ -5,18 +5,23 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.NTDLIP.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
     /// <summary>
-    /// Controller for the management  of data links
+    /// Controller for the management of <see cref="DataLink"/>.
     /// </summary>
     public class DataLinkController : CmsController
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataLinkController"/> class.
+        /// </summary>
+        /// <param name="logger">The <see cref="ILogger"/> for the <see cref="DataLinkController"/>.</param>
+        /// <param name="unitOfWork">The <see cref="UnitOfWork"/> for the <see cref="DataLinkController"/>.</param>
         public DataLinkController(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -25,19 +30,19 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns view for managing of data links
+        /// Returns view for managing of <see cref="DataLink"/>s.
         /// </summary>
-        /// <returns>View for managing data links</returns>
+        /// <returns>View for managing <see cref="DataLink"/>s.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         public ActionResult Manage()
         {
             var dataLinkRepository = GetRepository<DataLink>();
-            var DataLinks = dataLinkRepository.Get();
+            var dataLinks = dataLinkRepository.Get();
             var dataViewModels = new List<DataLinkViewModel>();
 
-            foreach (var dataLink in DataLinks)
+            foreach (var dataLink in dataLinks)
             {
                 var viewModel = ConvertDataLinkToViewModel(dataLink);
                 dataViewModels.Add(viewModel);
@@ -49,10 +54,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Returns a view for the editing of a single data link
+        /// Returns a view for the editing of a single <see cref="DataLink"/>.
         /// </summary>
-        /// <param name="dataLinkId">Id of the data link to be edited</param>
-        /// <returns></returns>
+        /// <param name="dataLinkId">Id of the <see cref="DataLink"/> to be edited.</param>
+        /// <returns>A view with a model.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [TdlCatGroupSideBar]
@@ -65,6 +70,11 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             return View("../../NTDLIP/Views/DataLink/Edit", viewModel);
         }
 
+        /// <summary>
+        /// The method for modifying a <see cref="DataLink"/>.
+        /// </summary>
+        /// <param name="model">The model to pass through.</param>
+        /// <returns>The <see cref="Manage"/> view.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
@@ -84,10 +94,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return the DeleteConfirmation view for a data link
+        /// Return the DeleteConfirmation view for a <see cref="DataLink"/>.
         /// </summary>
-        /// <param name="dataLinkId">Data link to display confirmation page for</param>
-        /// <returns>Delete view for data link</returns>
+        /// <param name="dataLinkId"><see cref="DataLink"/> to display confirmation page for.</param>
+        /// <returns>Delete view for <see cref="DataLink"/>.</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
@@ -100,10 +110,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Deletes Data link and redirects the user to the 'Manage' view
+        /// Deletes <see cref="DataLink"/> and redirects the user to the <see cref="Manage"/> view.
         /// </summary>
-        /// <param name="model">Model containing data required to delete data link</param>
-        /// <returns>Manage view</returns>
+        /// <param name="model">Model containing data required to delete <see cref="DataLink"/>.</param>
+        /// <returns>Manage view.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
@@ -111,14 +121,14 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         public ActionResult Delete(DataLinkViewModel model)
         {
             var dataLinkRepo = GetRepository<DataLink>();
-            dataLinkRepo.Delete(model.DataLinkID);
+            dataLinkRepo.Delete(model.DataLinkId);
             return RedirectToAction("Manage");
         }
 
         /// <summary>
-        /// Returns view for the adding of a new data link
+        /// Returns view for the adding of a new <see cref="DataLink"/>.
         /// </summary>
-        /// <returns>View for the adding of a new data link</returns>
+        /// <returns>View for the adding of a new <see cref="DataLink"/>.</returns>
         [HttpGet]
         [RequireInTdlCatWithPermission(Permission.NtdlipDataLinkManagement)]
         [TdlCatGroupSideBar]
@@ -129,10 +139,10 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Save a new data link to the database
+        /// Save a new <see cref="DataLink"/> to the database.
         /// </summary>
-        /// <param name="model">Model to save to the database</param>
-        /// <returns></returns>
+        /// <param name="model">Model to save to the database.</param>
+        /// <returns>A view.</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
@@ -154,28 +164,28 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Convert a data link view model to a domain model
+        /// Convert a <see cref="DataLinkViewModel"/> to a <see cref="DataLinkImplementationDetail"/>.
         /// </summary>
-        /// <param name="model">View model to retrieve data from</param>
-        /// <returns>Domain data link model</returns>
+        /// <param name="model"><see cref="DataLinkViewModel"/> to retrieve data from.</param>
+        /// <returns><see cref="DataLinkImplementationDetail"/>.</returns>
         private DataLink ConvertDataLinkViewToDomainModel(DataLinkViewModel model)
         {
-            var category = GetRepository<DataLinkCategory>().Get(model.CategoryID);
-            var domainModel = new DataLink(model.DataLinkName, category, model.DataLinkID);
+            var category = GetRepository<DataLinkCategory>().Get(model.CategoryId);
+            var domainModel = new DataLink(model.DataLinkName, category, model.DataLinkId);
             domainModel.CategoryId = category.Id;
             return domainModel;
         }
 
         /// <summary>
-        /// Converts a Data Link to a view model to be displayed within the view
+        /// Converts a <see cref="DataLink"/> to a <see cref="DataLinkViewModel"/> to be displayed within the view.
         /// </summary>
-        /// <param name="dataLink">Data link to convert to a view model</param>
-        /// <returns>Data link view model</returns>
+        /// <param name="dataLink"><see cref="DataLink"/> to convert to a <see cref="DataLinkViewModel"/>.</param>
+        /// <returns><see cref="DataLinkViewModel"/>.</returns>
         private DataLinkViewModel ConvertDataLinkToViewModel(DataLink dataLink)
         {
             var viewModel = new DataLinkViewModel()
             {
-                DataLinkID = dataLink.Id,
+                DataLinkId = dataLink.Id,
                 DataLinkName = dataLink.Name
             };
 
@@ -183,7 +193,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             {
                 var categoryId = Convert.ToInt32(dataLink.CategoryId);
                 var category = GetRepository<DataLinkCategory>().Get(categoryId);
-                viewModel.CategoryID = category.Id;
+                viewModel.CategoryId = category.Id;
                 viewModel.CategoryName = category.Name;
             }
             else
@@ -195,9 +205,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a new Data Link View Model
+        /// Return a new <see cref="DataLinkViewModel"/>.
         /// </summary>
-        /// <returns>A new Data Link view Model</returns>
+        /// <returns>A new <see cref="DataLinkViewModel"/>.</returns>
         private DataLinkViewModel NewDataLinkViewModel()
         {
             var model = new DataLinkViewModel();
@@ -206,9 +216,9 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a new select list of categories
+        /// Return a new <see cref="SelectList"/> of categories.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A <see cref="SelectList"/>.</returns>
         private SelectList CreateCategoriesList()
         {
             var categories = GetRepository<DataLinkCategory>().Get();
