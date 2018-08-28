@@ -23,6 +23,6 @@ namespace Nato.Cms.Domain.Models.Enums
         /// For when the Rejectee chooses to send the review back to the Rejector.
         /// </summary>
         [Display(Name = "Send back to rejector")]
-        SendToRejector = 3
+        SendToRejector = 2
     }
 }
