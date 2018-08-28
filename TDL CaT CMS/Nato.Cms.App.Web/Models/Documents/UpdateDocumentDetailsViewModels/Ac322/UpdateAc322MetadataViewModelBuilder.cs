@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
         /// </summary>
         /// <param name="ac322Document">The domain model to build the view model with.</param>
         /// <returns>This builder.</returns>
-        public UpdateAc322MetadataViewModelBuilder WithDocument(Ac322Document ac322Document)
+        public UpdateAc322MetadataViewModelBuilder WithAc322Document(Ac322Document ac322Document)
         {
             BaseDocument = ac322Document as Ac322Document;
             return this;
@@ -107,6 +107,13 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
             else
             {
                 _modelBeingBuilt = new UpdateAc322MetadataViewModel(BaseDocument as Ac322Document);
+                _modelBeingBuilt.Classification = _classificationEditorModelBuilder
+                        .SetSelectedClassification(BaseDocument.Classification.Id)
+                        .Build();
+                _modelBeingBuilt.Releasability = _releasabilityEditorModelBuilder
+                        .SetEditorUser(_currentUser)
+                        .SetSelectedReleasability(BaseDocument.Releasability.Id)
+                        .Build();
                 ConstructViewModel(_modelBeingBuilt);
             }
 
