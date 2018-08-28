@@ -941,7 +941,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        throw new ArgumentNullException("Selected Reviewer", "Please select the next review to start the review process from.");
+                        throw new ArgumentNullException(nameof(DgwmWorkflowProcess.SelectedReviewer), "Please select the next review to start the review process from.");
                     }
                 }
                 else if (domainModel.ActionType == ReviewActionType.SendToNextReviewer)
