@@ -1187,8 +1187,8 @@ namespace Nato.Cms.App.Web.Controllers
                 returnResult.PreviouslyRejected = model.SequenceState == ReviewSequenceState.RejectedToPoint;
                 returnResult.RejectionInSequence = true;
                 var currentReviewLine = model.ReviewLines
-                    .Where(line => line.ReviewLineID == model.ReviewingLineId)
-                    .Single();
+                    .Single(line => line.ReviewLineID == model.ReviewingLineId);
+
                 var reviewersToStartProcess = new List<DgwmWorkflowReviewLineViewModel>();
                 if (currentReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.PendingAction
                     || currentReviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
