@@ -4,10 +4,10 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -143,12 +143,9 @@ namespace Nato.Cms.App.Web.Models.Converters
             var isPreviousReviewer = false;
             var previousReviewLine = process.GetCurrentViewLine()?.GetPreviousExcludingNotRequired();
 
-            if (previousReviewLine != null && previousReviewLine.Reviewer != null)
+            if (previousReviewLine?.Reviewer?.Id == _currentUser.Id)
             {
-                if (previousReviewLine.Reviewer.Id == _currentUser.Id)
-                {
-                    isPreviousReviewer = true;
-                }
+                isPreviousReviewer = true;
             }
 
             return isPreviousReviewer;
