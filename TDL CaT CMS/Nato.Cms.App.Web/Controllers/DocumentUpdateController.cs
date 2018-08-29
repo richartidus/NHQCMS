@@ -58,11 +58,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
-        /// Service for interaction with <see cref="ImsDocument"/> entities.
-        /// </summary>
-        private readonly IImsDocumentService _imsDocumentService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentUpdateController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -70,7 +65,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
-        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder to create a <see cref="ClassificationEditorModel"/>.</param>
         public DocumentUpdateController(
@@ -79,7 +73,6 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
-            IImsDocumentService imsDocumentService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
@@ -90,8 +83,6 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
-            _imsDocumentService = imsDocumentService
-                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
