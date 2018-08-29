@@ -2,11 +2,9 @@
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal
@@ -20,11 +18,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Service to use when working with <see cref="AgendaAction"/> entities.
         /// </summary>
         private readonly AgendaActionService _agendaActionService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="AgendaAgendaItem"/> entities.
-        /// </summary>
-        private readonly AgendaAgendaItemService _agendaAgendaItemService;
 
         /// <summary>
         /// Service for interaction with <see cref="Classification"/> entities.
@@ -52,12 +45,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityMembersHelper">Helper for determining the <see cref="Releasability"/> from the view model.</param>
-        /// <param name="agendaAgendaItemService">Service for interaction with <see cref="AgendaAgendaItem"/> entities.</param>
         public UpdateAgendaActionDomainModelBuilder(
             UnitOfWork unitOfWork,
             IClassificationService classificationService,
-            ReleasabilityMembersHelper releasabilityMembersHelper,
-            AgendaAgendaItemService agendaAgendaItemService)
+            ReleasabilityMembersHelper releasabilityMembersHelper)
         {
             if (unitOfWork == null)
             {
@@ -69,8 +60,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
             _releasabilityMembersHelper = releasabilityMembersHelper
                 ?? throw new ArgumentNullException(nameof(releasabilityMembersHelper), "Cannot be null.");
-            _agendaAgendaItemService = agendaAgendaItemService
-                ?? throw new ArgumentNullException(nameof(agendaAgendaItemService), "Cannot be null.");
         }
 
         /// <summary>
