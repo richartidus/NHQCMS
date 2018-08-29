@@ -913,7 +913,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var updatingAgendaAction = new UpdateAgendaActionDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityMembersHelper, _agendaAgendaItemService)
+                var updatingAgendaAction = new UpdateAgendaActionDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityMembersHelper)
                     .SetViewModel(viewModel)
                     .Build();
                 _agendaActionService.Save(updatingAgendaAction);

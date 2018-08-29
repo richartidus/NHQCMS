@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             try
             {
-                new UpdateAgendaActionDomainModelBuilder(null, null, null, null);
+                new UpdateAgendaActionDomainModelBuilder(null, null, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(mockUnitOfWork.Object);
 
-            return new UpdateAgendaActionDomainModelBuilder(mockUnitOfWork.Object, new Mock<IClassificationService>().Object, releasabilityMembersHelper, new Mock<AgendaAgendaItemService>(mockUnitOfWork.Object).Object);
+            return new UpdateAgendaActionDomainModelBuilder(mockUnitOfWork.Object, new Mock<IClassificationService>().Object, releasabilityMembersHelper);
         }
     }
 }
