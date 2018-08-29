@@ -148,7 +148,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
-        /// <param name="releasabilityMembersHelper">Helper for determining the <see cref="Releasability"/> from the view model.</param>
         public AgendaController(
             ILogger logger,
             UnitOfWork unitOfWork,
