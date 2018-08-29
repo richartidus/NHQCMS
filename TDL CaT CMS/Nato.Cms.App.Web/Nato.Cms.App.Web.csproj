@@ -456,6 +456,7 @@
     <Compile Include="Models\MeetingDocument\Reports\Record\RecordReferencePreviewViewModel.cs" />
     <Compile Include="Models\MeetingDocument\Reports\Record\RecordSectionHeaderPreviewViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\NewModal\NewAgendaActionViewModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\Actions\Agenda\UpdateModal\UpdateAgendaActionViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\RecordSectionHeaderPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\NewModal\NewRecordSectionHeaderDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Record\NewModal\NewRecordSectionHeaderViewModel.cs" />

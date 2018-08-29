@@ -877,22 +877,16 @@ namespace Nato.Cms.App.Web.Controllers
             var releasability = agendaAction.Releasability
                 ?? meeting.Releasability;
 
-            var viewModel = new UpdateAgendaActionViewModel(agendaAction);
+            var builder = new UpdateAgendaActionViewModelBuilder(
+                _releasabilityEditorModelBuilder,
+                _classificationEditorModelBuilder,
+                GetCurrentUser());
 
-            viewModel.Releasability = _releasabilityEditorModelBuilder
-                .SetEditorUser(GetCurrentUser())
+            var viewModel = builder
+                .WithAgendaAction(agendaAction)
+                .SetSelectedClassification(classification)
                 .SetSelectedReleasability(releasability)
                 .Build();
-
-            viewModel.Classification = _classificationEditorModelBuilder
-                .SetSelectedClassification(classification.Id)
-                .Build();
-
-            if (agendaAction.Classification == null
-                && agendaAction.Releasability == null)
-            {
-                viewModel.UseMeetingsSecurityClassification = true;
-            }
 
             return PartialView("_UpdateAgendaActionModal", viewModel);
         }
