@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
@@ -39,33 +40,25 @@ namespace Nato.Cms.Domain.Services.DGWM
             {
                 var reviewLinesToUpdate = workflow.ReviewerLines;
 
-                if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.DeputyDirector).Reviewer != null)
-                {
-                    if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.DeputyDirector).Reviewer.Id != globalCmsRoleUsers.Single(role => role.Role == GlobalRole.DeputyDirector).User.Id)
-                    {
-                        reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.DeputyDirector).Reviewer = globalCmsRoleUsers.Single(role => role.Role == GlobalRole.DeputyDirector).User;
-                    }
-                }
-
-                if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.NationalCoViceChairman).Reviewer != null)
-                {
-                    if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.NationalCoViceChairman).Reviewer.Id != globalCmsRoleUsers.Single(role => role.Role == GlobalRole.NationalCoViceChairman).User.Id)
-                    {
-                        reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.NationalCoViceChairman).Reviewer = globalCmsRoleUsers.Single(role => role.Role == GlobalRole.NationalCoViceChairman).User;
-                    }
-                }
-
-                if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.Director).Reviewer != null)
-                {
-                    if (reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.Director).Reviewer.Id != globalCmsRoleUsers.Single(role => role.Role == GlobalRole.Director).User.Id)
-                    {
-                        reviewLinesToUpdate.Single(line => line.ReviewerType == DgwmReviewerType.Director).Reviewer = globalCmsRoleUsers.Single(role => role.Role == GlobalRole.Director).User;
-                    }
-                }
+                UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.DeputyDirector, GlobalRole.DeputyDirector);
+                UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.NationalCoViceChairman, GlobalRole.NationalCoViceChairman);
+                UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Director, GlobalRole.Director);
 
                 workflow.ReviewerLines = reviewLinesToUpdate;
 
                 Save(workflow);
+            }
+        }
+
+        private void UpdateReviewGlobalRoles(
+            List<CmsGlobalRole> globalCmsRoleUsers,
+            ICollection<DgwmWorkflowReviewLine> reviewLinesToUpdate,
+            DgwmReviewerType reviewerType,
+            GlobalRole globalRole)
+        {
+            if (reviewLinesToUpdate.Single(line => line.ReviewerType == reviewerType).Reviewer?.Id != globalCmsRoleUsers.Single(role => role.Role == globalRole).User.Id)
+            {
+                reviewLinesToUpdate.Single(line => line.ReviewerType == reviewerType).Reviewer = globalCmsRoleUsers.Single(role => role.Role == globalRole).User;
             }
         }
     }
