@@ -1,5 +1,7 @@
 ﻿using Nato.Cms.App.Web.Services;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Domain.Services.DGWM.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.FileStates;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -50,6 +52,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IImsDocumentService>().To<ImsDocumentService>();
             Bind<IDocumentActionCommentService>().To<DocumentActionCommentService>();
             Bind<IPermissionChecker>().To<PermissionChecker>();
+            Bind<IDgwmWorkflowService>().To<DgwmWorkflowService>();
         }
     }
 }
