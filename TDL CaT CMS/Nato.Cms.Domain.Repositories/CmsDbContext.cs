@@ -1,5 +1,6 @@
 ﻿using System.Data.Entity;
 using System.Data.Entity.ModelConfiguration.Conventions;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments;
