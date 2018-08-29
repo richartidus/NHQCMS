@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.EntityServices.NTDLIP;
 using Nato.Cms.Domain.Services.GroupServices.AdditionalRolesService;
 using Nato.Cms.Domain.Services.MeetingServices;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
@@ -46,12 +47,19 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IAdditionalAccountRoleService>().To<AdditionalAccountRoleService>();
             Bind<IAccountService>().To<AccountService>();
             Bind<IMeetingAttendeeService>().To<MeetingAttendeeService>();
+            Bind<IPlatformService>().To<PlatformService>();
+            Bind<IPlatformRoleService>().To<PlatformRoleService>();
+            Bind<IServiceService>().To<ServiceService>();
+            Bind<IDataLinkService>().To<DataLinkService>();
+            Bind<IPriorityService>().To<PriorityService>();
+            Bind<IDataLinkImplementationService>().To<DataLinkImplementationService>();
             Bind<IMeetingService>().To<MeetingService>();
             Bind<IGroupService>().To<GroupService>();
             Bind<IClassificationService>().To<ClassificationService>();
             Bind<IImsDocumentService>().To<ImsDocumentService>();
             Bind<IDocumentActionCommentService>().To<DocumentActionCommentService>();
             Bind<IPermissionChecker>().To<PermissionChecker>();
+            Bind<IBranchService>().To<BranchService>();
             Bind<IDgwmWorkflowService>().To<DgwmWorkflowService>();
         }
     }

@@ -99,15 +99,7 @@
 
             return window.location.hash.substring(1);
         }
-
-        $('button').click(function() {
-            if (this.id === "detailsButton") {
-                var postData = { platformId: this.value };
-                GetDetailsView(postData);
-            }
-
-        });
-
+ 
         function GetDetailsView(postData) {
             $.ajax({
                 url: '@Url.Action("ViewDetails", "Platform")',

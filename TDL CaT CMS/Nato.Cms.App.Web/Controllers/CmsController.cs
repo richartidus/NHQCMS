@@ -3,16 +3,17 @@ using System.Linq.Expressions;
 using System.Net;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Domain.Models.Extensions;
-using Nato.Cms.Domain.Repositories.Extensions;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using Group = Nato.Cms.Domain.Models.Group;
 
@@ -146,6 +147,23 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var fieldName = GetFieldName(property);
             ModelState.AddModelError(fieldName, message);
+        }
+
+        /// <summary>
+        /// Stores feedback for the user based on parameters.
+        /// </summary>
+        /// <param name="messageType">The type of message that will be displayed.</param>
+        /// <param name="message">The message body.</param>
+        /// <remarks>
+        /// This feedback will be stored in TempData and can be displayed on the next returned view by using:
+        /// @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+        /// in the view.
+        /// </remarks>
+        protected void ProvideFeedback(MessageType messageType, string message)
+        {
+            TempData["Message"] = new ProcessViewModelMessage(
+                messageType,
+                message);
         }
 
         /// <summary>

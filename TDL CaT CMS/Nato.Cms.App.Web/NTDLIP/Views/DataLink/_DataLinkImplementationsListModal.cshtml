@@ -1,0 +1,26 @@
+﻿@using Nato.Cms.App.Web.NTDLIP.Models
+@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.DataLinkListItemViewModel>
+<div class="modal-body">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Priority</th>
+                <th>Start Year</th>
+                <th>End Year</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Datalink in Model)
+            {
+                <tr>
+                    <td>@Datalink.Name</td>
+                    <td>@Datalink.Priority</td>
+                    <td>@Datalink.StartYear</td>
+                    <td>@Datalink.EndYear</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
