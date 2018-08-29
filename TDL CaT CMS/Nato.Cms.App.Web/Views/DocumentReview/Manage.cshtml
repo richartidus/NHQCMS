@@ -14,35 +14,35 @@
         @Html.HiddenFor(m => m.WorkFlowId)
         <table class="table table-responsive table-bordered sortable-table">
             <thead>
-            <tr>
-                <td>
-                    <b>Review Position</b>
-                </td>
-                <td>
-                    <b>Reviewer</b>
-                </td>
-                <td>
-                    <b>Current Status</b>
-                </td>
-                <td>
-                    <b>Comment</b>
-                </td>
-            </tr>
+                <tr>
+                    <td>
+                        <b>Review Position</b>
+                    </td>
+                    <td>
+                        <b>Reviewer</b>
+                    </td>
+                    <td>
+                        <b>Current Status</b>
+                    </td>
+                    <td>
+                        <b>Comment</b>
+                    </td>
+                </tr>
             </thead>
             <tbody>
-            @if (Model.IsEditing)
-            {
-                @Html.EditorFor(m => m.ReviewLines)
-            }
-            else
-            {
-                @Html.DisplayFor(m => m.ReviewLines)
-            }
+                @if (Model.IsEditing)
+                {
+                    @Html.EditorFor(m => m.ReviewLines)
+                }
+                else
+                {
+                    @Html.DisplayFor(m => m.ReviewLines)
+                }
             </tbody>
         </table>
     }
     <div class="alert alert-info" role="alert">
-        Current State: <b>@Html.DisplayFor(m => Model.State)</b><br/>
+        Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
         @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
         {
             <p>
@@ -92,20 +92,17 @@
     else if (Model.IsPreviousReviewer && Model.State != DgwmWorkflowState.Closed)
     {
         @Ajax.ModalLink(
-    "Retract",
-    "Retract Review",
-    "RetractReviewModal",
-    "DocumentReview",
-    new { workflowToRetractInId = Model.WorkFlowId },
-    new { @class = "btn btn-default" })
+            "Retract",
+            "Retract Review",
+            "RetractReviewModal",
+            "DocumentReview",
+            new { workflowToRetractInId = Model.WorkFlowId },
+            new { @class = "btn btn-default" })
     }
 
+    <!-- Submit Review Modal -->
     <div id="myModal" class="modal fade" role="dialog">
         <div class="modal-dialog">
-
-
-
-            <!-- Modal content-->
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
@@ -165,7 +162,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         @if (Model.SequenceContext.CanChooseStartPoint)
                         {
                             <div class="row-fluid" id="reviewActionDropdown">
@@ -176,7 +173,6 @@
                                     </div>
                                 </div>
                             </div>
-                        
 
                             <div class="row-fluid" id="nextReviewerPanel">
                                 <div class="form-group">
@@ -187,21 +183,21 @@
                                 </div>
                             </div>
                         }
-                            <div class="row-fluid">
-                                <div class="form-group" id="rejectedPanel" hidden>
-                                    <label for="rejectReviewers" class="control-label col-sm-3">Reject To:</label>
-                                    <div class="col-sm-9">
-                                        @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
-                                    </div>
+                        <div class="row-fluid">
+                            <div class="form-group" id="rejectedPanel" hidden>
+                                <label for="rejectReviewers" class="control-label col-sm-3">Reject To:</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(m => Model.ReturnReviewers, Model.ReturnReviewers, null, new { @class = "form-control", @id = "rejectionReviewers" })
                                 </div>
                             </div>
+                        </div>
                         <div class="row-fluid">
                             <div class="form-group">
                                 <label for="comment" class="control-label col-sm-3">
                                     @Html.DisplayNameFor(model => model.Comment):
                                 </label>
                                 <div class="col-sm-9">
-                                    @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput form-control", autofocus = string.Empty })
+                                    @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput resize-verticle form-control", autofocus = string.Empty })
                                 </div>
                             </div>
                         </div>
@@ -212,20 +208,18 @@
                     <button id="SubmitReviewDecision" type="button" data-dismiss="modal" class="btn btn-primary">Save</button>
                 </div>
             </div>
-
-
-
-
         </div>
     </div>
-
 </div>
+
+<!-- Add Comment Modal -->
 <div class="modal fade" id="addComment">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span></button>
+                    <span aria-hidden="true">&times;</span>
+                </button>
                 <h4 class="modal-title">Add Comment</h4>
             </div>
             <div class="modal-body" id="addCommentBody">
@@ -235,9 +229,9 @@
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                 <button type="button" id="submitComment" class="btn btn-primary">Add</button>
             </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
+        </div>
+    </div>
+</div>
 
 @{ Html.RenderPartial("_AddContributerModal"); }
 <script>
