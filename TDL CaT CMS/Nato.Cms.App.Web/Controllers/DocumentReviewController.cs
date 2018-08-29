@@ -74,7 +74,6 @@ namespace Nato.Cms.App.Web.Controllers
                 else
                 {
                     var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
-                    viewModel.SequenceContext = BuildSequenceContext(viewModel);
                     returnResult = View(viewModel);
                 }
             }
@@ -1077,6 +1076,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 lastEditableReviewLine.AllowDecreaseOrder = false;
             }
+
+            viewModel.SequenceContext = BuildSequenceContext(viewModel);
 
             return viewModel;
         }
