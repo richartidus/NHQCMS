@@ -37,9 +37,7 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders;
@@ -47,7 +45,6 @@ using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.Ag
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
-using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
@@ -106,34 +103,14 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
 
         /// <summary>
-        /// Builder for building individual members of the <see cref="ReleasabilityEditorModel"/>.
-        /// </summary>
-        private readonly ReleasabilityMembersViewModelBuilder _releasabilityMembersViewModelBuilder;
-
-        /// <summary>
         /// Members helper for determining the <see cref="Releasability"/> from the view model.
         /// </summary>
         private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
         /// <summary>
-        /// Service for interaction with <see cref="Releasability"/> entities.
-        /// </summary>
-        private readonly IReleasabilityService _releasabilityService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="Nation"/> entities.
-        /// </summary>
-        private readonly INationService _nationService;
-
-        /// <summary>
         /// Service for interaction with <see cref="Classification"/> entities.
         /// </summary>
         private readonly IClassificationService _classificationService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="Community"/> entities.
-        /// </summary>
-        private readonly ICommunityService _communityService;
 
         /// <summary>
         /// Service for interaction with <see cref="Meeting"/> entities.
@@ -147,13 +124,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
+        /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
+        /// <param name="releasabilityMembersViewModelBuilder">Builder for building the Releasability members view model.</param>
         public AgendaController(
             ILogger logger,
             UnitOfWork unitOfWork,
             ISharePointWebService sharePointWebService,
             IClassificationService classificationService,
-            IMeetingService meetingService)
+            IReleasabilityService releasabilityService,
+            IMeetingService meetingService,
+            ReleasabilityMembersViewModelBuilder releasabilityMembersViewModelBuilder)
             : base(logger, unitOfWork)
         {
             _agendaService = new AgendaService(unitOfWork);
@@ -162,15 +143,11 @@ namespace Nato.Cms.App.Web.Controllers
             _agendaReferenceService = new AgendaReferenceService(unitOfWork);
             _agendaActionService = new AgendaActionService(unitOfWork);
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
-            _releasabilityService = new ReleasabilityService(unitOfWork);
-            _nationService = new NationService(unitOfWork, sharePointWebService, _releasabilityService);
-            _communityService = new CommunityService(unitOfWork, _releasabilityService);
-            _releasabilityMembersViewModelBuilder = new ReleasabilityMembersViewModelBuilder(_communityService, _nationService);
-            _releasabilityEditorModelBuilder = new ReleasabilityEditorModelBuilder(_releasabilityService, _releasabilityMembersViewModelBuilder);
+            _releasabilityEditorModelBuilder = new ReleasabilityEditorModelBuilder(releasabilityService, releasabilityMembersViewModelBuilder);
             _updateAgendaActionItemDomainModelBuilder = new UpdateAgendaActionItemDomainModelBuilder(unitOfWork, sharePointWebService);
+            _classificationService = classificationService;
             _classificationEditorModelBuilder = new ClassificationEditorModelBuilder(classificationService);
             _meetingService = meetingService;
-            _classificationService = classificationService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
