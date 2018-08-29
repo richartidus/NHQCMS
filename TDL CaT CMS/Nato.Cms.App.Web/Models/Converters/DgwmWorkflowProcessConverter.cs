@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -106,21 +106,6 @@ namespace Nato.Cms.App.Web.Models.Converters
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
             var workflowProcess = new DgwmWorkflowProcess(workflow);
             workflowProcess.AmmendReviewerLines(reviewLines);
-            if (workflowProcess.Workflow.PreviousReview == null
-                && workflowProcess.GetCurrentViewLine() != null)
-            {
-                workflowProcess.Workflow.PreviousReview = new DgwmWorkflowPreviousReviewAction(
-                workflowProcess
-                .GetCurrentViewLine());
-            }
-            else if (workflowProcess.Workflow.PreviousReview != null
-                && workflowProcess.GetCurrentViewLine() != null)
-            {
-                workflowProcess.Workflow.PreviousReview.SetPreviousReviewAction(
-                    workflowProcess
-                    .GetCurrentViewLine());
-            }
-
             workflowProcess.ActionType = viewModel.ActionType;
             if (viewModel.SelectedReviewLineId.HasValue)
             {

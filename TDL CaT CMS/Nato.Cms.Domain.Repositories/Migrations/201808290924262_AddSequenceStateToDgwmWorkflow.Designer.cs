@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow : IMigrationMetadata
+    public sealed partial class AddSequenceStateToDgwmWorkflow : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddSequenceStateToDgwmWorkflow));
         
         string IMigrationMetadata.Id
         {
-            get { return "201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow"; }
+            get { return "201808290924262_AddSequenceStateToDgwmWorkflow"; }
         }
         
         string IMigrationMetadata.Source

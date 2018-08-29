@@ -61,11 +61,6 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         public virtual ICollection<DgwmWorkflowReviewLine> ReviewerLines { get; set; }
 
         /// <summary>
-        /// Gets or sets the previous review action.
-        /// </summary>
-        public virtual DgwmWorkflowPreviousReviewAction PreviousReview { get; set; }
-
-        /// <summary>
         /// Increase a reviewer's order in the list of reviewer lines.
         /// </summary>
         /// <param name="orderNumber">Order Number of the user to increase order for.</param>

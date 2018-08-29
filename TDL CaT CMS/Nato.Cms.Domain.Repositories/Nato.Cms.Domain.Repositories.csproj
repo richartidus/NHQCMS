@@ -173,9 +173,9 @@
     <Compile Include="Migrations\201808161538399_AddBranchHeadToBranch.Designer.cs">
       <DependentUpon>201808161538399_AddBranchHeadToBranch.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs" />
-    <Compile Include="Migrations\201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.Designer.cs">
-      <DependentUpon>201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs</DependentUpon>
+    <Compile Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.Designer.cs">
+      <DependentUpon>201808290924262_AddSequenceStateToDgwmWorkflow.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -205,7 +205,6 @@
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
-    <Compile Include="ModelMapping\DgwmWorkflowPreviousActionMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
@@ -387,8 +386,8 @@
     <EmbeddedResource Include="Migrations\201808161538399_AddBranchHeadToBranch.resx">
       <DependentUpon>201808161538399_AddBranchHeadToBranch.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.resx">
-      <DependentUpon>201808221049534_AddDgwmWorkflowPreviousReviewActionToDgwmWorkflow.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.resx">
+      <DependentUpon>201808290924262_AddSequenceStateToDgwmWorkflow.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
