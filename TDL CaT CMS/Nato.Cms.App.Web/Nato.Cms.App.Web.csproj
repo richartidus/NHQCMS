@@ -332,7 +332,7 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322EnclosureDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModel.cs" />
     <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModelBuilder.cs" />
-    <Compile Include="Models\Ac322\UpdateAc322MetadataViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322MetadataViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />

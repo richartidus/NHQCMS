@@ -5,11 +5,10 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Validation;
-using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Ac322
+namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322
 {
     /// <summary>
     /// View model for updating the metadata of AC322 documents.
