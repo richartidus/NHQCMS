@@ -1,13 +1,18 @@
 ﻿@model DateTime?
+@{
+    // Unique ID for use in view and JS; used to identify the date time picker instance.
+    var dateTimePickerHtmlId = string.Format("{0}-modal", Html.IdForModel());
+}
 @* This editor is for date input fields.
     It can be used by adding [DataType(DataType.Date)] to the view model property, and by using @Html.EditorFor in views. *@
-<div id="date-time-picker-editor" class="date-time-picker-styling">
+<div id="@dateTimePickerHtmlId" class="date-time-picker-styling">
     @Html.TextBoxFor(model => model, "{0:dd/MM/yyyy}", ViewData["htmlAttributes"])
 </div>
 <script>
     $(document).ready(function () {
         // Once DOM is ready, initialise the date picker for this editor instance.
         var dateEditor = $('#@Html.IdForModel()');
-        DateEditor.initialise(dateEditor);
+        var container = $('#@dateTimePickerHtmlId');
+        DateEditor.initialise(dateEditor, container);
     });
 </script>
