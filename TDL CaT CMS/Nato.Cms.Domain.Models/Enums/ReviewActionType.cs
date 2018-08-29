@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Enums.EnumStrings;
 
 namespace Nato.Cms.Domain.Models.Enums
 {
@@ -10,19 +11,19 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// For when the Rejectee chooses to send to the next reviewer (Default option).
         /// </summary>
-        [Display(Name = "Send to next reviewer")]
+        [Display(Name = ReviewActionTypeStrings.SendToNextReviewer)]
         SendToNextReviewer = 0,
 
         /// <summary>
         /// For when the Rejectee chooses to start the review sequence from a selected reviewer.
         /// </summary>
-        [Display(Name = "Start review process from selected reviewer")]
+        [Display(Name = ReviewActionTypeStrings.StartReviewSequenceFromSelectedReviewer)]
         StartReviewSequenceFromSelectedReviewer = 1,
 
         /// <summary>
         /// For when the Rejectee chooses to send the review back to the Rejector.
         /// </summary>
-        [Display(Name = "Send back to rejector")]
+        [Display(Name = ReviewActionTypeStrings.SendToRejector)]
         SendToRejector = 2
     }
 }

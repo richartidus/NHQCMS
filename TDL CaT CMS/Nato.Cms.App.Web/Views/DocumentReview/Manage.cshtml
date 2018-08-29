@@ -1,6 +1,7 @@
 ﻿@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.App.Web.Models
 @using Nato.Cms.Domain.Models.Enums
+@using Nato.Cms.Domain.Models.Enums.EnumStrings
 @model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
 @{
     ViewBag.Title = "Document Review Workflow";
@@ -280,13 +281,13 @@
             $("#rejectedPanel").hide();
             if ('@Json.Encode(Model.SequenceContext.CanChooseStartPoint)' === 'true') {
                 $("#reviewActionDropdown").show();
-                if ($('.action-type-dropdown').find(":selected").text() === "Send to next reviewer") {
+                if ($('.action-type-dropdown').find(":selected").text() === "@ReviewActionTypeStrings.SendToNextReviewer") {
                     $("#nextReviewerPanel").hide();
                     $("#approvalAfterRejectionAlert").hide();
-                } else if ($('.action-type-dropdown').find(":selected").text() === "Start review process from selected reviewer") {
+                } else if ($('.action-type-dropdown').find(":selected").text() === "@ReviewActionTypeStrings.StartReviewSequenceFromSelectedReviewer") {
                     $("#nextReviewerPanel").show();
                     $("#approvalAfterRejectionAlert").show();
-                } else if ($('.action-type-dropdown').find(":selected").text() === "Send back to rejector") {
+                } else if ($('.action-type-dropdown').find(":selected").text() === "@ReviewActionTypeStrings.SendToRejector") {
                     $("#nextReviewerPanel").hide();
                     $("#approvalAfterRejectionAlert").hide();
                 }
