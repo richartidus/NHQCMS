@@ -39,8 +39,7 @@
                 @Html.ValidationMessageFor(model => model.UseMeetingsSecurityClassification)
             </div>
         </div>
-        <div id="explicitProperties" style="display:none">
-            <hr />
+        <div class="explicit-properties" style="display:none;">
             <div class="row-fluid">
                 <div class="form-group">
                     @Html.LabelFor(model => model.Classification)
@@ -69,18 +68,8 @@
 
             // Place cursor in the Description box ready for use to input.
             $('#@Html.IdFor(model => model.Description)').focus();
-
-            if ($('#triggerHiddenContent').is(":not(:checked)")) {
-                $('#explicitProperties').toggle();
-            }
+            assignEventHandlers();
         });
-
-        function documentFilter(trigger, target) {
-            $(trigger).on('change', function () {
-                $(target).toggle();
-            });
-        }
-        documentFilter("#triggerHiddenContent", "#explicitProperties");
 
         function onBeginFormAjax() {
             /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
@@ -101,6 +90,25 @@
             $('#ajaxModal').modal('hide');
             $('#reportEditor').trigger('report:actionChange', @Model.RecordAgendaItemId);
             $('#reportEditor').trigger('report:reportChange');
+        }
+
+        function DetermineDisplayActionControls(eventTrigger) {
+            ///<summary>Determines the visibility of controls related to the Use Meetings Security check box.</summary>
+
+            if (eventTrigger.target.checked) {
+                // TODO: Replace with InputHelpers.
+                $('.explicit-properties').hide();
+            } else {
+                // TODO: Replace with InputHelpers.
+                $('.explicit-properties').show();
+            }
+        }
+
+        function assignEventHandlers() {
+            /// <summary>Assigned event handlers to inputs and buttons.</summary>
+            $('#triggerHiddenContent').click(function (e) {
+                DetermineDisplayActionControls(e);
+            });
         }
     </script>
 }
