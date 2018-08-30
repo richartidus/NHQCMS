@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
         /// <summary>
         /// Ensures the constructor of <see cref="NewAgendaActionDomainModelBuilder"/> throws if a null
-        /// <see cref="UnitOfWork"/> is provided.
+        /// <see cref="IClassificationService"/> is provided.
         /// </summary>
         [TestMethod]
         public void Constructor_NullClassificationService_Throws()
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
         /// <summary>
         /// Ensures the constructor of <see cref="NewAgendaActionDomainModelBuilder"/> throws if a null
-        /// <see cref="UnitOfWork"/> is provided.
+        /// <see cref="ReleasabilityMembersHelper"/> is provided.
         /// </summary>
         [TestMethod]
         public void Constructor_NullReleasabilityMembersHelper_Throws()
