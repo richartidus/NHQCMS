@@ -838,22 +838,15 @@ namespace Nato.Cms.App.Web.Controllers
             var releasability = recordAction.Releasability
                 ?? meeting.Releasability;
 
-            var viewModel = new UpdateRecordActionViewModel(recordAction);
+            var builder = new UpdateRecordActionViewModelBuilder(
+                _releasabilityEditorModelBuilder,
+                _classificationEditorModelBuilder,
+                GetCurrentUser());
 
-            viewModel.Classification = _classificationEditorModelBuilder
-                .SetSelectedClassification(classification.Id)
-                .Build();
-
-            viewModel.Releasability = _releasabilityEditorModelBuilder
-                .SetEditorUser(GetCurrentUser())
-                .SetSelectedReleasability(releasability)
-                .Build();
-
-            if (recordAction.Classification == null
-                && recordAction.Releasability == null)
-            {
-                viewModel.UseMeetingsSecurityClassification = true;
-            }
+            var viewModel = builder
+                .WithRecordAction(recordAction)
+                .SetSelectedClassification(classification)
+                .SetSelectedReleasability(releasability);
 
             return PartialView("_UpdateRecordActionModal", viewModel);
         }
