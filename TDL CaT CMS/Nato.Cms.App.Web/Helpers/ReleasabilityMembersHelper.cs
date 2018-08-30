@@ -42,16 +42,6 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReleasabilityMembersHelper"/> class.
-        /// </summary>
-        /// <remarks>
-        /// Parameterless constructor needed by EF.
-        /// </remarks>
-        public ReleasabilityMembersHelper()
-        {
-        }
-
-        /// <summary>
         /// Converts a ReleasabilityMembersViewModel to an originators choice Releasability.
         /// </summary>
         /// <param name="viewModel">The members to convert to a generated originators choice releasability.</param>
