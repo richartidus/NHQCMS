@@ -103,14 +103,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             var viewModel = GetValidViewModel();
             var builder = GetBuilderWithMocks();
-            viewModel.Classification = new ClassificationEditorModel
-            {
-                ClassificationId = 1
-            };
-            viewModel.Releasability = new ReleasabilityEditorModel
-            {
-                ReleasabilityId = 1
-            };
 
             var agendaAction = builder
                 .SetViewModel(viewModel)
@@ -132,14 +124,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             // Create the view model and ensure the agenda item created above is used.
             var viewModel = GetValidViewModel();
             viewModel.AgendaItemId = agendaItem.Id;
-            viewModel.Classification = new ClassificationEditorModel
-            {
-                ClassificationId = 1
-            };
-            viewModel.Releasability = new ReleasabilityEditorModel
-            {
-                ReleasabilityId = 1
-            };
 
             // Build the domain model.
             var builder = GetBuilderWithMocks();
@@ -161,14 +145,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
 
             var viewModel = GetValidViewModel();
             viewModel.AgendaItemId = expectedAgendaItem.Id;
-            viewModel.Classification = new ClassificationEditorModel
-            {
-                ClassificationId = 1
-            };
-            viewModel.Releasability = new ReleasabilityEditorModel
-            {
-                ReleasabilityId = 1
-            };
 
             var builder = GetBuilderWithMocks();
 
@@ -188,7 +164,15 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             return new NewAgendaActionViewModel
             {
                 AgendaItemId = AgendaAgendaItemModels.GetValidAgendaAgendaItem().Id,
-                Description = "Test Action"
+                Description = "Test Action",
+                Releasability = new ReleasabilityEditorModel
+                {
+                    ReleasabilityId = 1
+                },
+                Classification = new ClassificationEditorModel
+                {
+                    ClassificationId = 1
+                }
             };
         }
 
