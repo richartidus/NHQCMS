@@ -29,7 +29,8 @@ namespace Nato.Cms.Domain.Services.DGWM
         public void UpdateGlobalCmsRoles()
         {
             var workflows = GetAll()
-                .Where(workflow => workflow.State != DgwmWorkflowState.Closed);
+                .Where(workflow => workflow.State != DgwmWorkflowState.Closed)
+                .ToList();
 
             var globalCmsRoleUsers = UnitOfWork.GetRepository<CmsGlobalRole>()
                 .UnderlyingDbSet()
