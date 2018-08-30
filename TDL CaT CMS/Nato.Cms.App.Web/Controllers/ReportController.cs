@@ -896,18 +896,15 @@ namespace Nato.Cms.App.Web.Controllers
             var recordAgenda = _recordAgendaItemService.Get(recordAgendaItemId);
             var meeting = _meetingService.Get(recordAgenda.RecordSectionHeader.Record.Meeting.Id);
 
-            var viewModel = new NewRecordActionViewModel(recordAgenda);
+            var builder = new NewRecordActionViewModelBuilder(
+                _releasabilityEditorModelBuilder,
+                _classificationEditorModelBuilder,
+                GetCurrentUser());
 
-            viewModel.Classification = _classificationEditorModelBuilder
-                .SetSelectedClassification(meeting.Classification.Id)
-                .Build();
-
-            viewModel.Releasability = _releasabilityEditorModelBuilder
-                .SetEditorUser(GetCurrentUser())
-                .SetSelectedReleasability(meeting.Releasability)
-                .Build();
-
-            viewModel.UseMeetingsSecurityClassification = true;
+            var viewModel = builder
+                .WithRecordAgendaItem(recordAgenda)
+                .SetSelectedClassification(meeting.Classification)
+                .SetSelectedReleasability(meeting.Releasability);
 
             return PartialView("_NewRecordActionModal", viewModel);
         }
