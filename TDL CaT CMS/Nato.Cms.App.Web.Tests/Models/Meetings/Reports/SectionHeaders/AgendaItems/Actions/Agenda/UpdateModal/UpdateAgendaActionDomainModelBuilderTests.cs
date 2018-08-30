@@ -102,16 +102,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Build_Valid_GetsCorrectEntity()
         {
             var expectedEntity = AgendaActionModels.GetValidAgendaAction();
-            var viewModel = new UpdateAgendaActionViewModel(expectedEntity);
+            var viewModel = GetValidViewModel(expectedEntity);
             var builder = GetValidBuilder();
-            viewModel.Classification = new ClassificationEditorModel
-            {
-                ClassificationId = 1
-            };
-            viewModel.Releasability = new ReleasabilityEditorModel
-            {
-                ReleasabilityId = 1
-            };
 
             var domainModel = builder
                 .SetViewModel(viewModel)
@@ -126,18 +118,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         [TestMethod]
         public void Build_Valid_SetsDescription()
         {
-            var viewModel = new UpdateAgendaActionViewModel(AgendaActionModels.GetValidAgendaAction())
-            {
-                Description = "Expected description."
-            };
-            viewModel.Classification = new ClassificationEditorModel
-            {
-                ClassificationId = 1
-            };
-            viewModel.Releasability = new ReleasabilityEditorModel
-            {
-                ReleasabilityId = 1
-            };
+            var viewModel = GetValidViewModel(AgendaActionModels.GetValidAgendaAction());
 
             var domainModel = GetValidBuilder()
                 .SetViewModel(viewModel)
@@ -161,6 +142,27 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(mockUnitOfWork.Object);
 
             return new UpdateAgendaActionDomainModelBuilder(mockUnitOfWork.Object, new Mock<IClassificationService>().Object, releasabilityMembersHelper);
+        }
+
+        /// <summary>
+        /// Method for getting a valid view model for use in tests.
+        /// </summary>
+        /// <param name="agendaAction">The agenda action to build the view model with.</param>
+        /// <returns>A valid view model.</returns>
+        private static UpdateAgendaActionViewModel GetValidViewModel(AgendaAction agendaAction)
+        {
+            return new UpdateAgendaActionViewModel(agendaAction)
+            {
+                Description = "Test description",
+                Releasability = new ReleasabilityEditorModel
+                {
+                    ReleasabilityId = 1
+                },
+                Classification = new ClassificationEditorModel
+                {
+                    ClassificationId = 1
+                }
+            };
         }
     }
 }
