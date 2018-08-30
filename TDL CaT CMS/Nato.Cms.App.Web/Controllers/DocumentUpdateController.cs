@@ -260,12 +260,14 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    model = viewModelBuilder.WithAc322Document(ac322ToUpdate).WithViewModel(viewModel).Build();
+                    model = viewModelBuilder.WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
                 }
             }
             catch (ModelInvalidException exception)
             {
-                model = viewModelBuilder.WithAc322Document(ac322ToUpdate).WithViewModel(viewModel).Build();
+                model = viewModelBuilder.WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 
