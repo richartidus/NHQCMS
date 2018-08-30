@@ -1,18 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -31,16 +26,52 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         /// <see cref="UnitOfWork"/> is provided.
         /// </summary>
         [TestMethod]
-        public void Constructor_NullParameters_Throws()
+        public void Constructor_NullUnitOfWork_Throws()
         {
             try
             {
-                new NewAgendaActionDomainModelBuilder(null, null, null);
+                new NewAgendaActionDomainModelBuilder(null, new Mock<IClassificationService>().Object, new ReleasabilityMembersHelper(new Mock<UnitOfWork>().Object));
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
             {
                 Assert.AreEqual("unitOfWork", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="NewAgendaActionDomainModelBuilder"/> throws if a null
+        /// <see cref="UnitOfWork"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullClassificationService_Throws()
+        {
+            try
+            {
+                new NewAgendaActionDomainModelBuilder(new Mock<UnitOfWork>().Object, null, new ReleasabilityMembersHelper(new Mock<UnitOfWork>().Object));
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("classificationService", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="NewAgendaActionDomainModelBuilder"/> throws if a null
+        /// <see cref="UnitOfWork"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullReleasabilityMembersHelper_Throws()
+        {
+            try
+            {
+                new NewAgendaActionDomainModelBuilder(new Mock<UnitOfWork>().Object, new Mock<IClassificationService>().Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("releasabilityMembersHelper", exception.ParamName);
             }
         }
 
