@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .Set<BaseAction>()
                 .ToList();
 
-            if (allBaseActions.Any(x => x.InheritMeetingsSecurity == false))
+            if (allBaseActions.Any(action => action.InheritMeetingsSecurity == false))
             {
                 foreach (var action in allBaseActions)
                 {
