@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             Position = action.Position;
             Description = action.Description;
             RelatedToActionItem = relatedToActionItem;
-            if (!action.InheritMeetingsSecurity)
+            if (action.InheritMeetingsSecurity == false)
             {
                 UsingExplicitSecurity = true;
             }
