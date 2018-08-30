@@ -84,8 +84,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
 
             BuildClassificationAndReleasabilityModels();
 
-            if (_agendaAction.Classification == null
-                && _agendaAction.Releasability == null)
+            if (_agendaAction?.Classification == null
+                && _agendaAction?.Releasability == null)
             {
                 _viewModelBuilding.UseMeetingsSecurityClassification = true;
             }
