@@ -33,8 +33,8 @@
         <div class="row-fluid">
             <div class="checkbox">
                 <label>
-                    @Html.CheckBoxFor(model => model.UseMeetingsSecurityClassification, new { @id = "triggerHiddenContent" })
-                    @Html.LabelFor(model => model.UseMeetingsSecurityClassification)
+                    @Html.CheckBoxFor(model => model.UseMeetingsSecurityClassification)
+                    @Html.DisplayNameFor(model => model.UseMeetingsSecurityClassification)
                 </label>
                 @Html.ValidationMessageFor(model => model.UseMeetingsSecurityClassification)
             </div>
@@ -96,17 +96,15 @@
             ///<summary>Determines the visibility of controls related to the Use Meetings Security check box.</summary>
 
             if (eventTrigger.target.checked) {
-                // TODO: Replace with InputHelpers.
                 $('.explicit-properties').hide();
             } else {
-                // TODO: Replace with InputHelpers.
                 $('.explicit-properties').show();
             }
         }
 
         function assignEventHandlers() {
             /// <summary>Assigned event handlers to inputs and buttons.</summary>
-            $('#triggerHiddenContent').click(function (e) {
+            $('#@Html.IdFor(model => model.UseMeetingsSecurityClassification)').click(function (e) {
                 DetermineDisplayActionControls(e);
             });
         }
