@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.Ac322;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
@@ -102,7 +102,10 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
                         .SetSelectedReleasability(viewModel.Releasability.ReleasabilityId.Value)
                         .Build()
                 };
-                _modelBeingBuilt.ActionOfficers.SelectedItems = UnitOfWork.GetRepository<User>().Get(user => viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).Select(officer => officer.Id).ToList();
+                if (viewModel.ActionOfficers.SelectedValuesString.IsNullOrWhiteSpace() == false)
+                {
+                    _modelBeingBuilt.ActionOfficers.SelectedItems = UnitOfWork.GetRepository<User>().Get(user => viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).Select(officer => officer.Id).ToList();
+                }
             }
             else
             {
