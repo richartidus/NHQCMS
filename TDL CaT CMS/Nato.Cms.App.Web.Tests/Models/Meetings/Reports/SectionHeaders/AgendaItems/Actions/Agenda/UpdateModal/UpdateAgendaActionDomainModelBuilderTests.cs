@@ -25,16 +25,52 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         /// <see cref="UnitOfWork"/> is provided.
         /// </summary>
         [TestMethod]
-        public void Constructor_NullParameters_Throws()
+        public void Constructor_NullUnitOfWork_Throws()
         {
             try
             {
-                new UpdateAgendaActionDomainModelBuilder(null, null, null);
+                new UpdateAgendaActionDomainModelBuilder(null, new Mock<IClassificationService>().Object, new ReleasabilityMembersHelper(new Mock<UnitOfWork>().Object));
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
             {
                 Assert.AreEqual("unitOfWork", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="UpdateAgendaActionDomainModelBuilder"/> throws if a null
+        /// <see cref="IClassificationService"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullClassificationService_Throws()
+        {
+            try
+            {
+                new UpdateAgendaActionDomainModelBuilder(new Mock<UnitOfWork>().Object, null, new ReleasabilityMembersHelper(new Mock<UnitOfWork>().Object));
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("classificationService", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="UpdateAgendaActionDomainModelBuilder"/> throws if a null
+        /// <see cref="ReleasabilityMembersHelper"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullReleasabilityMembersHelper_Throws()
+        {
+            try
+            {
+                new UpdateAgendaActionDomainModelBuilder(new Mock<UnitOfWork>().Object, new Mock<IClassificationService>().Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("releasabilityMembersHelper", exception.ParamName);
             }
         }
 
