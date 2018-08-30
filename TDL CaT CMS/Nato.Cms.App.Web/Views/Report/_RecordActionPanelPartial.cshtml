@@ -30,7 +30,7 @@ else
                 <tr data-action-id="@recordAction.Id">
                     <td>@Html.DisplayFor(model => recordAction.Position)</td>
                     <td>@Html.DisplayFor(model => recordAction.Description) &nbsp;
-                        @if (recordAction.UsingExplicitSecurity)
+                        @if (recordAction.UseMeetingsSecurityClassification)
                         {
                             <a href="#" data-toggle="tooltip" title="This action has explicit Classification and Releasability to the Meeting.">
                                 <span class="glyphicon glyphicon-lock"></span>

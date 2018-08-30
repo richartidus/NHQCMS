@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             RelatedToActionItem = relatedToActionItem;
             if (action.InheritMeetingsSecurity == false)
             {
-                UsingExplicitSecurity = true;
+                UseMeetingsSecurityClassification = true;
             }
         }
 
@@ -54,6 +54,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets or sets a value indicating whether the action is inheriting the meetings classification and releasability or using explicitly set values.
         /// </summary>
-        public bool UsingExplicitSecurity { get; set; }
+        public bool UseMeetingsSecurityClassification { get; set; }
     }
 }

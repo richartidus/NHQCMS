@@ -28,7 +28,7 @@ else
                 <tr data-action-id="@agendaAction.Id">
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaAction.Position)</td>
                     <td>@Html.DisplayFor(model => agendaAction.Description) &nbsp;
-                        @if (agendaAction.UsingExplicitSecurity)
+                        @if (agendaAction.UseMeetingsSecurityClassification)
                         {
                             <a href="#" data-toggle="tooltip" title="This action has explicit Classification and Releasability to the Meeting.">
                                 <span class="glyphicon glyphicon-lock"></span>
