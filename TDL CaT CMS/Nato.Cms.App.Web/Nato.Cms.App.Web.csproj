@@ -277,6 +277,7 @@
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DocumentActionCommentController.cs" />
+    <Compile Include="Controllers\DocumentsUnderCommentPeriodSearchController.cs" />
     <Compile Include="Controllers\MultinationalOrganisationController.cs" />
     <Compile Include="Controllers\RecordActionCommentController.cs" />
     <Compile Include="Controllers\DistributionListController.cs" />
@@ -731,6 +732,8 @@
     <Content Include="Views\Branch\Update.cshtml" />
     <Content Include="Views\Branch\Archive.cshtml" />
     <Content Include="Views\Branch\Reinstate.cshtml" />
+    <Content Include="Views\DocumentsUnderCommentPeriodSearch\DocumentsUnderCommentOrSilence.cshtml" />
+    <Content Include="Views\DocumentsUnderCommentPeriodSearch\_DocumentsUnderCommentOrSilencePartial.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
