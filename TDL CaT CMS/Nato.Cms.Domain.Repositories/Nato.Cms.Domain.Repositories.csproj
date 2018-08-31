@@ -173,6 +173,10 @@
     <Compile Include="Migrations\201808161538399_AddBranchHeadToBranch.Designer.cs">
       <DependentUpon>201808161538399_AddBranchHeadToBranch.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.Designer.cs">
+      <DependentUpon>201808290924262_AddSequenceStateToDgwmWorkflow.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201808131033572_AddDocumentPublishStateToImsDocument.cs" />
     <Compile Include="Migrations\201808131033572_AddDocumentPublishStateToImsDocument.Designer.cs">
       <DependentUpon>201808131033572_AddDocumentPublishStateToImsDocument.cs</DependentUpon>
@@ -389,6 +393,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201808161538399_AddBranchHeadToBranch.resx">
       <DependentUpon>201808161538399_AddBranchHeadToBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.resx">
+      <DependentUpon>201808290924262_AddSequenceStateToDgwmWorkflow.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

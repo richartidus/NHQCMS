@@ -64,6 +64,16 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
+        /// Gets or sets an enum for the action type chosen by a rejectee.
+        /// </summary>
+        public ReviewActionType ActionType { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected reviewer to start the review process from.
+        /// </summary>
+        public int? SelectedReviewer { get; set; }
+
+        /// <summary>
         /// Gets the workflow that is being used for the current document
         /// </summary>
         public DgwmWorkflow Workflow { get; private set; }
@@ -281,6 +291,41 @@ namespace Nato.Cms.Domain.Services.DGWM
                     Workflow.ReviewerLines.OrderBy(m => m.Order).FirstOrDefault(
                         rl => rl.Order > currentLine.Order
                               && rl.Reviewer != null);
+                if (nextLine != null)
+                {
+                    ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                    AssignActiveReviewer(nextLine.Id);
+                }
+                else
+                {
+                    var iHubPublishing =
+                        Workflow.ReviewerLines.FirstOrDefault(rl => rl.ReviewerType == DgwmReviewerType.IHubPublishing);
+                    if (iHubPublishing != null)
+                    {
+                        ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                        AssignActiveReviewer(iHubPublishing.Id);
+                        ChangeState(DgwmWorkflowState.iHubPublishing);
+                    }
+                }
+            }
+            else
+            {
+                ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
+                ChangeState(DgwmWorkflowState.Closed);
+            }
+        }
+
+        /// <summary>
+        /// Progress the workflow to the next available reviewer. If no reviewers exit, close the workflow
+        /// </summary>
+        /// <param name="reviewLineId">The Id of the review line to start the review process from.</param>
+        public void StartReviewSequenceFromSelectedReviewer(int reviewLineId)
+        {
+            var currentLine = GetCurrentViewLine();
+            if (currentLine.ReviewerType != DgwmReviewerType.IHubPublishing)
+            {
+                var nextLine =
+                    Workflow.ReviewerLines.SingleOrDefault(line => line.Id == reviewLineId);
                 if (nextLine != null)
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);

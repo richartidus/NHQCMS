@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -69,7 +69,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 IsActiveReviewer = isActiveReviewer,
                 IsPreviousReviewer = CheckIfPreviousReviewer(domainModel),
                 ReviewingLineId = currentViewLine?.Id,
-                State = domainModel.Workflow.State
+                State = domainModel.Workflow.State,
+                SequenceState = domainModel.Workflow.SequenceState
             };
             viewModel.ReturnReviewers = GetReturnReviewersSelectList(viewModel.ReviewLines, currentViewLine);
 
@@ -105,6 +106,12 @@ namespace Nato.Cms.App.Web.Models.Converters
             var workflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId);
             var workflowProcess = new DgwmWorkflowProcess(workflow);
             workflowProcess.AmmendReviewerLines(reviewLines);
+            workflowProcess.ActionType = viewModel.ActionType;
+            if (viewModel.SelectedReviewLineId.HasValue)
+            {
+                workflowProcess.SelectedReviewer = viewModel.SelectedReviewLineId.Value;
+            }
+
             return workflowProcess;
         }
 
@@ -163,7 +170,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             var returnReviewers = reviewLines
                 .Where(rl => currentViewLine != null && rl.ReviewerID != null && rl.Order < currentViewLine.Order)
-                .OrderByDescending(r => r.Order)
+                .OrderBy(r => r.Order)
                 .Select(
                     rl => new
                     {
@@ -174,7 +181,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                                 EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)),
                         Id = rl.ReviewLineID
                     });
-            var selectlist = new SelectList(returnReviewers.OrderBy(u => u.FullName), "Id", "FullName");
+            var selectlist = new SelectList(returnReviewers, "Id", "FullName");
 
             if (selectlist.Any())
             {

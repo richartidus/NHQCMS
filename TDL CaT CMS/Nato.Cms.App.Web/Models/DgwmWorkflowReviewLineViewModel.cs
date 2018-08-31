@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Web.Mvc;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
@@ -25,6 +26,19 @@ namespace Nato.Cms.App.Web.Models
         /// The name of the reviewer that is reviewing the line
         /// </summary>
         public string ReviewerName { get; set; }
+
+        /// <summary>
+        /// Gets the display string containing the reviewer name and the reviewer type.
+        /// </summary>
+        public string ReviewerDisplayName
+        {
+            get
+            {
+                return ReviewerName
+                        + ", "
+                        + EnumHelper.GetValueDisplayName<DgwmReviewerType>(ReviewerType);
+            }
+        }
 
         /// <summary>
         /// The type of reviewer that is reviewing the line
