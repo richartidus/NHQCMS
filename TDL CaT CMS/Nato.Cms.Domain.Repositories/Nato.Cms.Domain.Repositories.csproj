@@ -177,6 +177,10 @@
     <Compile Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.Designer.cs">
       <DependentUpon>201808290924262_AddSequenceStateToDgwmWorkflow.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201808311442266_AddRowVersionToBaseAction.cs" />
+    <Compile Include="Migrations\201808311442266_AddRowVersionToBaseAction.Designer.cs">
+      <DependentUpon>201808311442266_AddRowVersionToBaseAction.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -388,6 +392,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.resx">
       <DependentUpon>201808290924262_AddSequenceStateToDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808311442266_AddRowVersionToBaseAction.resx">
+      <DependentUpon>201808311442266_AddRowVersionToBaseAction.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

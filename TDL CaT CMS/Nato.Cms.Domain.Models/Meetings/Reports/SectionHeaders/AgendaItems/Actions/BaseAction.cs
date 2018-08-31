@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Interfaces;
 
@@ -101,5 +102,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                 _description = trimValue;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the row version used by EF for concurrency checks.
+        /// </summary>
+        [Timestamp]
+        public byte[] RowVersion { get; set; }
     }
 }
