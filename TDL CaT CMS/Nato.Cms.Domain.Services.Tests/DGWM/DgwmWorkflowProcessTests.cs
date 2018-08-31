@@ -210,11 +210,24 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
                 UserModels.GetValidUser());
             var globalRoles = new List<CmsGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector, User = UserModels.GetValidUser() },
-                new CmsGlobalRole(92349234) { Role = GlobalRole.Director, User = UserModels.GetValidUser() },
-                new CmsGlobalRole(29349234)
+                new CmsGlobalRole(1)
+                {
+                    Role = GlobalRole.DeputyDirector,
+                    User = UserModels.GetValidUser()
+                },
+                new CmsGlobalRole(2)
+                {
+                    Role = GlobalRole.Director,
+                    User = UserModels.GetValidUser()
+                },
+                new CmsGlobalRole(3)
                 {
                     Role = GlobalRole.NationalCoViceChairman,
+                    User = UserModels.GetValidUser()
+                },
+                new CmsGlobalRole(4)
+                {
+                    Role = GlobalRole.DGIMS,
                     User = UserModels.GetValidUser()
                 }
             };
@@ -231,7 +244,8 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
             Assert.IsTrue(
                 documentWorkflowProcess.Workflow.ReviewerLines
                     .Any(
-                        r => r.ReviewerType == DgwmReviewerType.Director && r.Reviewer.Id == UserModels.GetValidUser().Id));
+                        r => r.ReviewerType == DgwmReviewerType.Director &&
+                        r.Reviewer.Id == UserModels.GetValidUser().Id));
 
             documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
             Assert.IsTrue(
@@ -239,6 +253,14 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
                     .Any(
                         r =>
                             r.ReviewerType == DgwmReviewerType.NationalCoViceChairman &&
+                            r.Reviewer.Id == UserModels.GetValidUser().Id));
+
+            documentWorkflowProcess.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
+            Assert.IsTrue(
+                documentWorkflowProcess.Workflow.ReviewerLines
+                    .Any(
+                        r =>
+                            r.ReviewerType == DgwmReviewerType.DGIMS &&
                             r.Reviewer.Id == UserModels.GetValidUser().Id));
         }
 
