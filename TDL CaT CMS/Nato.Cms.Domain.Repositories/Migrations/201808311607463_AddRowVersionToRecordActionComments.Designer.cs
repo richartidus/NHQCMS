@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddRowVersionToBaseAction : IMigrationMetadata
+    public sealed partial class AddRowVersionToRecordActionComments : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddRowVersionToBaseAction));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddRowVersionToRecordActionComments));
         
         string IMigrationMetadata.Id
         {
-            get { return "201808311442266_AddRowVersionToBaseAction"; }
+            get { return "201808311607463_AddRowVersionToRecordActionComments"; }
         }
         
         string IMigrationMetadata.Source
