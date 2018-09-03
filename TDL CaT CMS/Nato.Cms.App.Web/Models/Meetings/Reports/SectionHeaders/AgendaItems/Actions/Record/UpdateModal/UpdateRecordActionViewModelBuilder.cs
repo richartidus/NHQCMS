@@ -84,16 +84,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
 
             BuildClassificationAndReleasabilityModels();
 
-            if (_recordAction?.Classification == null
-                && _recordAction?.Releasability == null)
-            {
-                _viewModelBuilding.UseMeetingsSecurityClassification = true;
-            }
-            else
-            {
-                _viewModelBuilding.UseMeetingsSecurityClassification = false;
-            }
-
             return _viewModelBuilding;
         }
 

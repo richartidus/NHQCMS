@@ -82,7 +82,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 _viewModelBuilding = new NewAgendaActionViewModel(_agendaAgendaItem);
             }
 
-            _viewModelBuilding.UseMeetingsSecurityClassification = true;
             BuildClassificationAndReleasabilityModels();
 
             return _viewModelBuilding;

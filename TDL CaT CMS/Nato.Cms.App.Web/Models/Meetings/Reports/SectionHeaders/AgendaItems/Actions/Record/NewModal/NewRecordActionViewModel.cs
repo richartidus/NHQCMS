@@ -66,6 +66,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets or sets a value indicating whether the <see cref="AgendaAction"/> uses the <see cref="Meeting"/>'s <see cref="Classification"/> and <see cref="Releasability"/>.
         /// </summary>
         [DisplayName("Use Meeting's Classification and Releasability")]
-        public bool UseMeetingsSecurityClassification { get; set; }
+        public bool UseMeetingsSecurityClassification { get; set; } = true;
     }
 }
