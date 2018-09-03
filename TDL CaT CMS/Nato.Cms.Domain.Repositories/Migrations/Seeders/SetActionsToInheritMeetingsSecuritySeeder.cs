@@ -27,7 +27,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .Set<BaseAction>()
                 .ToList();
 
-            if (allBaseActions.Any(action => action.InheritMeetingsSecurity == false))
+            // Only run seeder if there are no actions with a specific classification / releasability set.
+            if (allBaseActions.Any(action => action.Classification != null || action.Releasability != null) == false)
             {
                 foreach (var action in allBaseActions)
                 {
