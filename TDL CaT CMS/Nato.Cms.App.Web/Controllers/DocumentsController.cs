@@ -1398,5 +1398,32 @@ namespace Nato.Cms.App.Web.Controllers
 
             return returnValue;
         }
+
+        /// <summary>
+        /// Method for converting documents under a comment period or silence procedure to view models.
+        /// </summary>
+        /// <param name="imsDocuments">The documents to convert to view models.</param>
+        /// <returns>View models.</returns>
+        private IEnumerable<DocumentUnderCommentOrSilenceDisplayViewModel> ConvertToViewModel(List<ImsDocument> imsDocuments)
+        {
+            var currentUser = GetCurrentUser();
+            var returnResult = new List<DocumentUnderCommentOrSilenceDisplayViewModel>();
+            foreach (var document in imsDocuments)
+            {
+                try
+                {
+                    var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, currentUser);
+                    documentPermissionService.RequireViewDocumentPermission(document);
+                    returnResult.Add(new DocumentUnderCommentOrSilenceDisplayViewModel(document));
+                }
+                catch (MissingPermissionException)
+                {
+                    // Don't add the document to the result.
+                }
+            }
+
+            return returnResult
+                .AsEnumerable();
+        }
     }
 }
