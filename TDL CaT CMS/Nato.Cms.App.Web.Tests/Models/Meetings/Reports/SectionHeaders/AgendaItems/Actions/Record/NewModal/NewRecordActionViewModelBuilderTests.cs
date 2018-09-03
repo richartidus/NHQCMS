@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.NewModal;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -176,43 +177,19 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         public void Build_WithAgendaAgendaItem_ReturnsBuiltViewModel()
         {
             var recordAgendaItem = new RecordAgendaItem(5);
+
+            // Builder uses meeting from header to get default classification / releasability. Set-up mock here.
+            var mockSectionHeader = new Mock<RecordSectionHeader>();
+            mockSectionHeader.Setup(sectionHeader => sectionHeader.Record.Meeting.Classification).Returns(ClassificationModels.GetValidClassification());
+            mockSectionHeader.Setup(sectionHeader => sectionHeader.Record.Meeting.Releasability).Returns(ReleasabilityModels.GetValidReleasability());
+
+            recordAgendaItem.RecordSectionHeader = mockSectionHeader.Object;
+
             var viewModel = _builderToTest
                 .WithRecordAgendaItem(recordAgendaItem)
                 .Build();
 
             Assert.AreEqual(recordAgendaItem.Id, viewModel.RecordAgendaItemId);
-        }
-
-        /// <summary>
-        /// Ensures that when calling build and correctly setting a selected <see cref="Classification"/>, it returns a build view model with that Classification selected.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithSelectedClassification_ReturnsViewModelWithSelectedClassification()
-        {
-            var classification = new Classification("NATO Restricted", 5);
-            var viewModel = _builderToTest
-                .SetSelectedClassification(classification)
-                .Build();
-
-            var selectedClassification = viewModel.Classification.Classifications.SelectedValue as int?;
-
-            Assert.AreEqual(classification.Id, selectedClassification);
-        }
-
-        /// <summary>
-        /// Ensures that when calling build and correctly setting a selected <see cref="Releasability"/>, it returns a build view model with that Releasability selected.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithSelectedReleasability_ReturnsViewModelWithSelectedReleasability()
-        {
-            var releasability = new Releasability("NATO Restricted", 5);
-            var viewModel = _builderToTest
-                .SetSelectedReleasability(releasability)
-                .Build();
-
-            var selectedReleasability = viewModel.Releasability.ReleasabilityId.Value;
-
-            Assert.AreEqual(releasability.Id, selectedReleasability);
         }
     }
 }

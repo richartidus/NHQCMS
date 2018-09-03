@@ -70,8 +70,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<IClassificationService>(),
                 MockObject.Get<IReleasabilityService>(),
                 MockObject.Get<INationService>(),
-                MockObject.Get<ICommunityService>(),
-                MockObject.Get<IMeetingService>());
+                MockObject.Get<ICommunityService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
             var expected =
@@ -99,8 +98,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<IClassificationService>(),
                 MockObject.Get<IReleasabilityService>(),
                 MockObject.Get<INationService>(),
-                MockObject.Get<ICommunityService>(),
-                MockObject.Get<IMeetingService>());
+                MockObject.Get<ICommunityService>());
 
             var actual = json.Serialize(controller.GetReportSectionHeaders(reportViewModel).Data);
 
@@ -129,8 +127,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<IClassificationService>(),
                 MockObject.Get<IReleasabilityService>(),
                 MockObject.Get<INationService>(),
-                MockObject.Get<ICommunityService>(),
-                MockObject.Get<IMeetingService>());
+                MockObject.Get<ICommunityService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -159,8 +156,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<IClassificationService>(),
                 MockObject.Get<IReleasabilityService>(),
                 MockObject.Get<INationService>(),
-                MockObject.Get<ICommunityService>(),
-                MockObject.Get<IMeetingService>());
+                MockObject.Get<ICommunityService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -189,8 +185,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<IClassificationService>(),
                 MockObject.Get<IReleasabilityService>(),
                 MockObject.Get<INationService>(),
-                MockObject.Get<ICommunityService>(),
-                MockObject.Get<IMeetingService>());
+                MockObject.Get<ICommunityService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 
@@ -226,8 +221,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<IClassificationService>(),
                 MockObject.Get<IReleasabilityService>(),
                 MockObject.Get<INationService>(),
-                MockObject.Get<ICommunityService>(),
-                MockObject.Get<IMeetingService>());
+                MockObject.Get<ICommunityService>());
 
             var actual = json.Serialize(controller.SaveReportSectionHeader(reportSectionHeaderViewModel).Data);
 

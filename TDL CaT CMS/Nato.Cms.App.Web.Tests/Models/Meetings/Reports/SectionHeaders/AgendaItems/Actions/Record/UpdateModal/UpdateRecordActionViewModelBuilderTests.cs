@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.UpdateModal;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -176,11 +177,21 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         [TestMethod]
         public void Build_WithRecordAction_ReturnsBuiltViewModel()
         {
+            // Builder uses meeting from header to get default classification / releasability. Set-up mock here.
+            var mockSectionHeader = new Mock<RecordSectionHeader>();
+            mockSectionHeader.Setup(sectionHeader => sectionHeader.Record.Meeting.Classification).Returns(ClassificationModels.GetValidClassification());
+            mockSectionHeader.Setup(sectionHeader => sectionHeader.Record.Meeting.Releasability).Returns(ReleasabilityModels.GetValidReleasability());
+
+            var agendaItem = new RecordAgendaItem(1)
+            {
+                RecordSectionHeader = mockSectionHeader.Object
+            };
+
             var recordAction = new RecordAction(5)
             {
                 Description = "Agenda",
                 State = AgendaItemElementState.Open,
-                RecordAgendaItem = new RecordAgendaItem(5)
+                RecordAgendaItem = agendaItem
             };
             var viewModel = _builderToTest
                 .WithRecordAction(recordAction)
@@ -190,38 +201,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             Assert.AreEqual(recordAction.Description, viewModel.Description);
             Assert.AreEqual(recordAction.State, viewModel.State);
             Assert.AreEqual(recordAction.RecordAgendaItem.Id, viewModel.RecordAgendaItemId);
-        }
-
-        /// <summary>
-        /// Ensures that when calling build and correctly setting a selected <see cref="Classification"/>, it returns a build view model with that Classification selected.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithSelectedClassification_ReturnsViewModelWithSelectedClassification()
-        {
-            var classification = new Classification("NATO Restricted", 5);
-            var viewModel = _builderToTest
-                .SetSelectedClassification(classification)
-                .Build();
-
-            var selectedClassification = viewModel.Classification.Classifications.SelectedValue as int?;
-
-            Assert.AreEqual(classification.Id, selectedClassification);
-        }
-
-        /// <summary>
-        /// Ensures that when calling build and correctly setting a selected <see cref="Releasability"/>, it returns a build view model with that Releasability selected.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithSelectedReleasability_ReturnsViewModelWithSelectedReleasability()
-        {
-            var releasability = new Releasability("NATO Restricted", 5);
-            var viewModel = _builderToTest
-                .SetSelectedReleasability(releasability)
-                .Build();
-
-            var selectedReleasability = viewModel.Releasability.ReleasabilityId.Value;
-
-            Assert.AreEqual(releasability.Id, selectedReleasability);
         }
     }
 }

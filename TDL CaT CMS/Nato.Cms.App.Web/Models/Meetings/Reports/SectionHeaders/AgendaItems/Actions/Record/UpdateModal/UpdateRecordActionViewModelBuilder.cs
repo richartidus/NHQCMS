@@ -22,6 +22,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
 
         /// <summary>
+        /// The current user.
+        /// </summary>
+        private readonly User _currentUser;
+
+        /// <summary>
         /// The <see cref="AgendaAction"/> to build the view model with.
         /// </summary>
         private RecordAction _recordAction;
@@ -30,21 +35,6 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// The view model that is currently being built.
         /// </summary>
         private UpdateRecordActionViewModel _viewModelBuilding;
-
-        /// <summary>
-        /// The classification to set as the preselected classification.
-        /// </summary>
-        private Classification _preselectedClassification;
-
-        /// <summary>
-        /// The releasability to set as the preselected releasability.
-        /// </summary>
-        private Releasability _preselectedReleasability;
-
-        /// <summary>
-        /// The current user.
-        /// </summary>
-        private User _currentUser;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateRecordActionViewModelBuilder"/> class.
@@ -101,61 +91,24 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
-        /// Method for setting the selected Releasability.
-        /// </summary>
-        /// <param name="releasability">The releasability to set as the preselected releasability.</param>
-        /// <returns>This builder.</returns>
-        public UpdateRecordActionViewModelBuilder SetSelectedReleasability(Releasability releasability)
-        {
-            _preselectedReleasability = releasability
-                ?? throw new ArgumentNullException(nameof(releasability), "Cannot be null");
-
-            return this;
-        }
-
-        /// <summary>
-        /// Method for setting the selected Classification.
-        /// </summary>
-        /// <param name="classification">The classification to set as the preselected classification.</param>
-        /// <returns>This builder.</returns>
-        public UpdateRecordActionViewModelBuilder SetSelectedClassification(Classification classification)
-        {
-            _preselectedClassification = classification
-                ?? throw new ArgumentNullException(nameof(classification), "Cannot be null");
-
-            return this;
-        }
-
-        /// <summary>
         /// Method for building the Classification and Releasability Editor Models.
         /// </summary>
         private void BuildClassificationAndReleasabilityModels()
         {
-            if (_preselectedReleasability != null)
-            {
-                _viewModelBuilding.Releasability = _releasabilityEditorModelBuilder
-                    .SetEditorUser(_currentUser)
-                    .SetSelectedReleasability(_preselectedReleasability)
-                    .Build();
-            }
-            else
-            {
-                _viewModelBuilding.Releasability = _releasabilityEditorModelBuilder
-                    .SetEditorUser(_currentUser)
-                    .Build();
-            }
+            // Inherit the Meeting's Releasability if not set.
+            var selectedReleasability = _recordAction.Releasability
+                ?? _recordAction.Meeting.Releasability;
+            _viewModelBuilding.Releasability = _releasabilityEditorModelBuilder
+                .SetEditorUser(_currentUser)
+                .SetSelectedReleasability(selectedReleasability)
+                .Build();
 
-            if (_preselectedClassification != null)
-            {
-                _viewModelBuilding.Classification = _classificationEditorModelBuilder
-                    .SetSelectedClassification(_preselectedClassification.Id)
-                    .Build();
-            }
-            else
-            {
-                _viewModelBuilding.Classification = _classificationEditorModelBuilder
-                    .Build();
-            }
+            // Inherit the Meeting's Classification if not set.
+            var selectedClassification = _recordAction.Classification
+                ?? _recordAction.Meeting.Classification;
+            _viewModelBuilding.Classification = _classificationEditorModelBuilder
+                .SetSelectedClassification(selectedClassification.Id)
+                .Build();
         }
     }
 }

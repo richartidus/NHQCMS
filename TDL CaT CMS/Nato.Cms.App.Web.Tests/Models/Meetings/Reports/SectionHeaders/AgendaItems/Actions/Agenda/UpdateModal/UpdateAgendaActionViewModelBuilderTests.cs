@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.UpdateModal;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -176,10 +177,20 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         [TestMethod]
         public void Build_WithAgendaAction_ReturnsBuiltViewModel()
         {
+            // Builder uses meeting from header to get default classification / releasability. Set-up mock here.
+            var mockSectionHeader = new Mock<AgendaSectionHeader>();
+            mockSectionHeader.Setup(sectionHeader => sectionHeader.Agenda.Meeting.Classification).Returns(ClassificationModels.GetValidClassification());
+            mockSectionHeader.Setup(sectionHeader => sectionHeader.Agenda.Meeting.Releasability).Returns(ReleasabilityModels.GetValidReleasability());
+
+            var agendaItem = new AgendaAgendaItem(1)
+            {
+                AgendaSectionHeader = mockSectionHeader.Object
+            };
+
             var agendaAction = new AgendaAction(5)
             {
                 Description = "Agenda",
-                AgendaAgendaItem = new AgendaAgendaItem(1)
+                AgendaAgendaItem = agendaItem
             };
             var viewModel = _builderToTest
                 .WithAgendaAction(agendaAction)
@@ -188,38 +199,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             Assert.AreEqual(agendaAction.Id, viewModel.Id);
             Assert.AreEqual(agendaAction.Description, viewModel.Description);
             Assert.AreEqual(agendaAction.AgendaAgendaItem.Id, viewModel.AgendaAgendaItemId);
-        }
-
-        /// <summary>
-        /// Ensures that when calling build and correctly setting a selected <see cref="Classification"/>, it returns a build view model with that Classification selected.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithSelectedClassification_ReturnsViewModelWithSelectedClassification()
-        {
-            var classification = new Classification("NATO Restricted", 5);
-            var viewModel = _builderToTest
-                .SetSelectedClassification(classification)
-                .Build();
-
-            var selectedClassification = viewModel.Classification.Classifications.SelectedValue as int?;
-
-            Assert.AreEqual(classification.Id, selectedClassification);
-        }
-
-        /// <summary>
-        /// Ensures that when calling build and correctly setting a selected <see cref="Releasability"/>, it returns a build view model with that Releasability selected.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithSelectedReleasability_ReturnsViewModelWithSelectedReleasability()
-        {
-            var releasability = new Releasability("NATO Restricted", 5);
-            var viewModel = _builderToTest
-                .SetSelectedReleasability(releasability)
-                .Build();
-
-            var selectedReleasability = viewModel.Releasability.ReleasabilityId.Value;
-
-            Assert.AreEqual(releasability.Id, selectedReleasability);
         }
     }
 }

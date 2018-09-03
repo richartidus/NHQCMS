@@ -45,7 +45,6 @@ using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.Ag
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
-using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
@@ -113,11 +112,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IClassificationService _classificationService;
 
         /// <summary>
-        /// Service for interaction with <see cref="Meeting"/> entities.
-        /// </summary>
-        private readonly IMeetingService _meetingService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="AgendaController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -125,7 +119,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
-        /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         /// <param name="releasabilityMembersViewModelBuilder">Builder for building the Releasability members view model.</param>
         public AgendaController(
             ILogger logger,
@@ -133,7 +126,6 @@ namespace Nato.Cms.App.Web.Controllers
             ISharePointWebService sharePointWebService,
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
-            IMeetingService meetingService,
             ReleasabilityMembersViewModelBuilder releasabilityMembersViewModelBuilder)
             : base(logger, unitOfWork)
         {
@@ -147,7 +139,6 @@ namespace Nato.Cms.App.Web.Controllers
             _updateAgendaActionItemDomainModelBuilder = new UpdateAgendaActionItemDomainModelBuilder(unitOfWork, sharePointWebService);
             _classificationService = classificationService;
             _classificationEditorModelBuilder = new ClassificationEditorModelBuilder(classificationService);
-            _meetingService = meetingService;
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
         }
 
@@ -810,7 +801,6 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult NewAgendaActionModal(int agendaItemId)
         {
             var agendaItem = _agendaAgendaItemService.Get(agendaItemId);
-            var meeting = _meetingService.Get(agendaItem.AgendaSectionHeader.Agenda.Meeting.Id);
 
             var builder = new NewAgendaActionViewModelBuilder(
                 _releasabilityEditorModelBuilder,
@@ -819,8 +809,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = builder
                 .WithAgendaAgendaItem(agendaItem)
-                .SetSelectedClassification(meeting.Classification)
-                .SetSelectedReleasability(meeting.Releasability)
                 .Build();
 
             return PartialView("_NewAgendaActionModal", viewModel);
@@ -867,15 +855,6 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateAgendaActionModal(int id)
         {
             var agendaAction = _agendaActionService.Get(id);
-            var meeting = _meetingService.Get(agendaAction.Meeting.Id);
-
-            // Inherit the Meeting's Classification if not set.
-            var classification = agendaAction.Classification
-                ?? meeting.Classification;
-
-            // Inherit the Meeting's Releasability if not set.
-            var releasability = agendaAction.Releasability
-                ?? meeting.Releasability;
 
             var builder = new UpdateAgendaActionViewModelBuilder(
                 _releasabilityEditorModelBuilder,
@@ -884,8 +863,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = builder
                 .WithAgendaAction(agendaAction)
-                .SetSelectedClassification(classification)
-                .SetSelectedReleasability(releasability)
                 .Build();
 
             return PartialView("_UpdateAgendaActionModal", viewModel);

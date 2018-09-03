@@ -109,11 +109,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
 
         /// <summary>
-        /// Service for interacting with <see cref="Meeting"/> entities.
-        /// </summary>
-        private readonly IMeetingService _meetingService;
-
-        /// <summary>
         /// Service for interaction with <see cref="Classification"/> entities.
         /// </summary>
         private readonly IClassificationService _classificationService;
@@ -133,7 +128,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="nationService">Service for interaction with <see cref="Nation"/> entities.</param>
         /// <param name="communityService">Service for interaction with <see cref="Community"/> entities.</param>
-        /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         public ReportController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -141,8 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
             INationService nationService,
-            ICommunityService communityService,
-            IMeetingService meetingService)
+            ICommunityService communityService)
             : base(logger, unitOfWork)
         {
             _recordService = new RecordService(unitOfWork);
@@ -156,8 +149,6 @@ namespace Nato.Cms.App.Web.Controllers
             var releasabilityMembersViewModelBuilder = new ReleasabilityMembersViewModelBuilder(communityService, nationService);
             _releasabilityEditorModelBuilder = new ReleasabilityEditorModelBuilder(releasabilityService, releasabilityMembersViewModelBuilder);
             _classificationEditorModelBuilder = new ClassificationEditorModelBuilder(classificationService);
-            _meetingService = meetingService
-                ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null.");
             _classificationService = classificationService
                 ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
@@ -828,15 +819,6 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateRecordActionModal(int id)
         {
             var recordAction = _recordActionService.Get(id);
-            var meeting = _meetingService.Get(recordAction.Meeting.Id);
-
-            // Inherit the Meeting's Classification if not set.
-            var classification = recordAction.Classification
-                ?? meeting.Classification;
-
-            // Inherit the Meeting's Releasability if not set.
-            var releasability = recordAction.Releasability
-                ?? meeting.Releasability;
 
             var builder = new UpdateRecordActionViewModelBuilder(
                 _releasabilityEditorModelBuilder,
@@ -845,8 +827,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = builder
                 .WithRecordAction(recordAction)
-                .SetSelectedClassification(classification)
-                .SetSelectedReleasability(releasability)
                 .Build();
 
             return PartialView("_UpdateRecordActionModal", viewModel);
@@ -895,7 +875,6 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult NewRecordActionModal(int recordAgendaItemId)
         {
             var recordAgenda = _recordAgendaItemService.Get(recordAgendaItemId);
-            var meeting = _meetingService.Get(recordAgenda.RecordSectionHeader.Record.Meeting.Id);
 
             var builder = new NewRecordActionViewModelBuilder(
                 _releasabilityEditorModelBuilder,
@@ -904,8 +883,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = builder
                 .WithRecordAgendaItem(recordAgenda)
-                .SetSelectedClassification(meeting.Classification)
-                .SetSelectedReleasability(meeting.Releasability)
                 .Build();
 
             return PartialView("_NewRecordActionModal", viewModel);
