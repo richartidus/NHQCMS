@@ -12,6 +12,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
+
 @using (Ajax.BeginForm("UpdateRecordActionModal", null, ajaxOptions, new { id = formId }))
 {
     <div class="modal-body">
@@ -93,6 +94,7 @@
             /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
 
             $('#ajaxModal').modal('hide');
+
             $('#reportEditor').trigger('report:actionChange', @Model.RecordAgendaItemId);
             $('#reportEditor').trigger('report:reportChange');
         }
