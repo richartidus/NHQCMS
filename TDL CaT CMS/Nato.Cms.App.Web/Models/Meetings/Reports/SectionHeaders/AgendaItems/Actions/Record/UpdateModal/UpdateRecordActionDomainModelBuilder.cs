@@ -89,6 +89,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             {
                 _recordAction.InheritMeetingsSecurity = true;
 
+                // Needed to set the navigational property to null.
                 var classification = _recordAction.Classification;
                 var releasability = _recordAction.Releasability;
 
