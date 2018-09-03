@@ -846,7 +846,8 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = builder
                 .WithRecordAction(recordAction)
                 .SetSelectedClassification(classification)
-                .SetSelectedReleasability(releasability);
+                .SetSelectedReleasability(releasability)
+                .Build();
 
             return PartialView("_UpdateRecordActionModal", viewModel);
         }
@@ -904,7 +905,8 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = builder
                 .WithRecordAgendaItem(recordAgenda)
                 .SetSelectedClassification(meeting.Classification)
-                .SetSelectedReleasability(meeting.Releasability);
+                .SetSelectedReleasability(meeting.Releasability)
+                .Build();
 
             return PartialView("_NewRecordActionModal", viewModel);
         }
