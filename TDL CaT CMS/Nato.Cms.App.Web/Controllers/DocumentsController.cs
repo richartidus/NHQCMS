@@ -536,6 +536,26 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for getting a view page with all the documents under a comment period or silence procedure.
+        /// </summary>
+        /// <returns>A view page of all the documents under a comment period or silence procedure.</returns>
+        [HttpGet]
+        [RequireNatoUser]
+        [TdlCatGroupSideBar]
+        public ActionResult DocumentsUnderCommentOrSilence()
+        {
+            var documents = _imsDocumentService.GetAll()
+                .Where(document => document.ActionType != ImsDocumentActionType.None &&
+                document.EndOfCommentOrSilence != null)
+                .ToList();
+
+            var viewModel = new DocumentsUnderCommentPeriodOrSilenceProcedureViewModel();
+            viewModel.TableModels = ConvertToViewModel(documents);
+
+            return View("UnderCommentsOrSilence/Index", viewModel);
+        }
+
+        /// <summary>
         /// Returns a view for creating an extension for a document
         /// </summary>
         /// <param name="id">Id of the document to create an extension for</param>
