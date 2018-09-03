@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
     /// <summary>
     /// Builder for constructing <see cref="GeneralDocument"/> entities, from a <see cref="UpdateGeneralDocumentDetailsViewModel"/>.
     /// </summary>
-    public class UpdateGeneralDocumentDomainModelBuilder : BaseUpdateCapabilityDocumentDomainModelBuilder
+    public class UpdateGeneralDocumentDomainModelBuilder : BaseUpdateDocumentDomainModelBuilder
     {
         /// <summary>
         /// View model to construct the domain model with.

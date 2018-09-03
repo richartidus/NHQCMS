@@ -5,7 +5,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
     /// <summary>
     /// Represents the view model for updating a <see cref="Paper"/>.
     /// </summary>
-    public class UpdatePaperDetailsViewModel : BaseUpdateCapabilityTeamDocumentViewModel
+    public class UpdatePaperDetailsViewModel : BaseUpdateDocumentViewModel
     {
     }
 }

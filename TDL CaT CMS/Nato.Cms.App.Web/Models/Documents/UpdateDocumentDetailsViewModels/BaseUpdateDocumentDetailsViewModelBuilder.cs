@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
     /// <summary>
     /// The base builder for updating a <see cref="CapabilityTeamDocument"/>.
     /// </summary>
-    public abstract class BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
+    public abstract class BaseUpdateDocumentDetailsViewModelBuilder
     {
         /// <summary>
         /// The current user.
@@ -33,14 +33,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         private readonly IClassificationService _classificationService;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="BaseUpdateDocumentDetailsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The current user that is building the view model.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder to build a <see cref="ClassificationEditorModel"/>.</param>
-        public BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder(
+        public BaseUpdateDocumentDetailsViewModelBuilder(
             UnitOfWork unitOfWork,
             User currentUser,
             IClassificationService classificationService,
@@ -80,13 +80,13 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// <summary>
         /// Gets or sets the view model that is currently being built.
         /// </summary>
-        protected BaseUpdateCapabilityTeamDocumentViewModel BaseViewModel { get; set; }
+        protected BaseUpdateDocumentViewModel BaseViewModel { get; set; }
 
         /// <summary>
         /// Append properties to an existing view model.
         /// </summary>
         /// <param name="viewModel">View model to append properties to.</param>
-        protected void ConstructViewModel(BaseUpdateCapabilityTeamDocumentViewModel viewModel)
+        protected void ConstructViewModel(BaseUpdateDocumentViewModel viewModel)
         {
             if (BaseViewModel == null)
             {

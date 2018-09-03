@@ -130,9 +130,28 @@
 @if ((Model.CanEditMetaData && Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo)) || Model.CanCloseCommentPeriodOrSilenceProcedure)
 {
     <div class="panel-footer">
-        @if (Model.CanEditMetaData && Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
+        @if (Model.CanEditMetaData)
         {
-            @Ajax.ModalLink("Change Header Logo", "Change Header Logo", "ChangeAc322HeaderLogoModal", "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
+            @Ajax.ModalLink(
+                "Update Metadata",
+                "Update Metadata",
+                "UpdateDocumentDetailsModal",
+                "DocumentUpdate",
+                new { id = Model.Id },
+                new { @class = "btn btn-default", @id = "updateMetadata" },
+                AjaxModalSize.Large)
+
+            @* Span tag to add spacing between these buttons *@
+            <span></span> 
+
+            if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
+            {
+                @Ajax.ModalLink(
+                    "Change Header Logo",
+                    "Change Header Logo",
+                    "ChangeAc322HeaderLogoModal",
+                    "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
+            }
         }
 
         @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
@@ -193,6 +212,13 @@
 
         /// <field name="ac322EnclosureAjaxPanel" type="Object">AjaxPanel for the AC/322 Enclosures panel.</field>
         var ac322EnclosureAjaxPanel;
+
+        $(document).on('updateSuccess', "form", function () {
+            /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
+
+            inputHelpers.setButtonProcessingState($("#updateMetadata"), true);
+            window.location.reload();
+        });
 
         $(document).ready(function () {
             // Initialise AjaxPanels.

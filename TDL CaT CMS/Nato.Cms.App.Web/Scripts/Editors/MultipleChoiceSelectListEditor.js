@@ -1,7 +1,11 @@
 ﻿'use strict';
-function MultipleChoiceSelectListEditor(editor) {
+function MultipleChoiceSelectListEditor(editor, selectedItems) {
     /// <summary>Functions needed for the MultipleChoiceSelectListModel editors.</summary>
     /// <param name="editor">The editor to enable JavaScript on.</param>
+    /// <param name="selectedValues">(Optional) selected values to set.</param>
+
+    /// <field name="_self" type="Object">List of items to preselect.</field>
+    var _selectedItems = selectedItems;
 
     /// <field name="_self" type="Object">Reference to this object for use in event callbacks.</field>
     var _self = this;
@@ -26,6 +30,7 @@ function MultipleChoiceSelectListEditor(editor) {
 
         this.setInitialValues();
         this.addEventHandlers();
+        this.setSelectedValues();
     }
 
     this.setInitialValues = function () {
@@ -70,6 +75,17 @@ function MultipleChoiceSelectListEditor(editor) {
         }
     }
 
+    this.setSelectedValues = function () {
+        /// <summary>Adds selected values passed into the main class.</summary>
+        if (_selectedItems !== null) {
+            _selectedItems.forEach(function (item) {
+                $(_editor).find('.multipleChoice-dropdown').val(item).trigger("chosen:updated");
+                _self.addSelection();
+            });
+            _self.updateSelectedList();
+        }
+    }
+
     this.removeSelection = function () {
         /// <summary>Removes a value from the selected list.</summary>
         /// <remarks>This is an event handler. $(this) represents the object that triggered the event.</remarks>
@@ -78,7 +94,7 @@ function MultipleChoiceSelectListEditor(editor) {
 
         if (userId) {
             // Remove user from array and serialize.
-            _selectedValuesInput = $.grep(_selectedValuesInput, function (value) { return value != userId });
+            _selectedValuesInput = $.grep(_selectedValuesInput, function (value) { return value !== userId });
             _selectedItemsString.val(_selectedValuesInput.join(';'));
 
             // Update the display list.
@@ -113,12 +129,12 @@ function MultipleChoiceSelectListEditor(editor) {
     }
 }
 
-MultipleChoiceSelectListEditor.initialise = function (container) {
+MultipleChoiceSelectListEditor.initialise = function (container, selectedItems) {
     /// <summary>Initialises a MultipleChoiceSelectListEditor editor.</summary>
     /// <param name="container" type="Object">jQuery object of the editor container.</param>
     /// <returns type="Object">The created editor JS object.</returns>
 
-    var editorJsInstance = new MultipleChoiceSelectListEditor(container);
+    var editorJsInstance = new MultipleChoiceSelectListEditor(container, selectedItems);
     editorJsInstance.initialiseEditor();
 
     return editorJsInstance;
