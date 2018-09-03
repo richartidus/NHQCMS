@@ -1,0 +1,62 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model IEnumerable<Nato.Cms.App.Web.Models.Documents.DocumentUnderCommentOrSilenceDisplayViewModel>
+
+<div class="col-md-12">
+    <table class="table table-bordered table-striped sortable-table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(m => m.DocumentNumber)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.Title)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.ActionType)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.EndOfCommentPeriodOrSilenceProcedure)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.ActionOfficers)
+                </th>
+                <th class="dt-no-sort"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var document in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.ActionLink($"{document.DocumentNumber}", "Document", "Documents", new { documentId = document.DocumentId }, null)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => document.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => document.ActionType)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => document.EndOfCommentPeriodOrSilenceProcedure)
+                    </td>
+                    <td>
+                        @foreach (var actionOfficer in document.ActionOfficers)
+                        {
+                            @Html.DisplayFor(m => actionOfficer)<br />
+                        }
+                    </td>
+                    <td>
+                        @Ajax.ModalLink(
+                            "Comments",
+                            "Comments",
+                            "CommentModal",
+                            "DocumentActionComment",
+                            new { id = document.DocumentId },
+                            new { @class = "btn btn-default"})
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
