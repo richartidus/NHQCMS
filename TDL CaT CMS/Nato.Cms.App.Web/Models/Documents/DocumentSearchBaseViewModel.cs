@@ -50,17 +50,5 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets or sets the Title of the Document.
         /// </summary>
         public string Title { get; set; }
-
-        /// <summary>
-        /// Gets or sets the action type of the document.
-        /// </summary>
-        [DisplayName("Action Type")]
-        public ImsDocumentActionType ActionType { get; set; }
-
-        /// <summary>
-        /// Gets or sets the end date of the comment period or silence procedure of the document.
-        /// </summary>
-        [DisplayName("End of Comment Period / Silence Procedure")]
-        public DateTime? EndOfCommentPeriodOrSilenceProcedure { get; set; }
     }
 }

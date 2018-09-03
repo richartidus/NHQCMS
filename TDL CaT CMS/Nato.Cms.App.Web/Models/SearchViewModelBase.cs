@@ -51,11 +51,6 @@ namespace Nato.Cms.App.Web.Models
         public SelectList Originators { get; set; }
 
         /// <summary>
-        /// Gets or sets the action type.
-        /// </summary>
-        public ImsDocumentActionType ActionType { get; set; }
-
-        /// <summary>
         /// Gets or sets the search results.
         /// </summary>
         public IEnumerable<TSearchHitResult> Results
