@@ -53,13 +53,11 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// <summary>
         /// Gets or sets the <see cref="Classification"/> of the model.
         /// </summary>
-        [Required]
         public ClassificationEditorModel Classification { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="Releasability"/> of model.
         /// </summary>
-        [Required]
         public ReleasabilityEditorModel Releasability { get; set; }
 
         /// <summary>
