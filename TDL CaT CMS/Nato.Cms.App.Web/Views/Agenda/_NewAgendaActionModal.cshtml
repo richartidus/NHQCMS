@@ -36,7 +36,7 @@
                 @Html.ValidationMessageFor(model => model.UseMeetingsSecurityClassification)
             </div>
         </div>
-        <div class="explicit-properties" style="display:none;">
+        <div class="explicit-properties">
             <div class="row-fluid">
                 <div class="form-group">
                     @Html.LabelFor(model => model.Classification)
@@ -62,9 +62,14 @@
         $(document).ready(function () {
             /// <summary>Initialises JS once the DOM is ready.</summary>
 
+            // Setup event handlers.
+            assignEventHandlers();
+
+            // Check to see if meeting security options should be hidden / shown.
+            DetermineDisplayActionControls();
+
             // Place cursor in the Description box ready for use to input.
             $('#@Html.IdFor(model => model.Description)').focus();
-            assignEventHandlers();
         });
 
         function onBeginFormAjax() {
@@ -89,10 +94,10 @@
             $('#reportEditor').trigger('report:reportChange');
         }
 
-        function DetermineDisplayActionControls(eventTrigger) {
-            ///<summary>Determines the visibility of controls related to the Use Meetings Security check box.</summary>
+        function DetermineDisplayActionControls() {
+            /// <summary>Determines the visibility of controls related to the Use Meetings Security check box.</summary>
 
-            if (eventTrigger.target.checked) {
+            if (inputHelpers.getCheckboxAsBool($('#@Html.IdFor(model => model.UseMeetingsSecurityClassification)'))) {
                 $('.explicit-properties').hide();
             } else {
                 $('.explicit-properties').show();
@@ -101,9 +106,8 @@
 
         function assignEventHandlers() {
             /// <summary>Assigned event handlers to inputs and buttons.</summary>
-            $('#@Html.IdFor(model => model.UseMeetingsSecurityClassification)').click(function (e) {
-                DetermineDisplayActionControls(e);
-            });
+
+            $('#@Html.IdFor(model => model.UseMeetingsSecurityClassification)').click(DetermineDisplayActionControls);
         }
     </script>
 }
