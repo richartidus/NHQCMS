@@ -97,7 +97,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public void DraftDelete(Revision revision, User userPerformingAction)
         {
             // Make sure the revision is in the draft, or under review state.
-            if (revision.Status != RevisionStatus.Draft ||
+            if (revision.Status != RevisionStatus.Draft &&
                 revision.Status != RevisionStatus.UnderReview)
             {
                 throw new ModelInvalidException("Revision is not in Draft status.", nameof(Revision));
@@ -114,6 +114,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
+                    // If document is under review, delete the workflow.
+                    if (revision.Status == RevisionStatus.UnderReview)
+                    {
+                        var workflow = _unitOfWork.GetRepository<DgwmWorkflow>()
+                            .UnderlyingDbSet()
+                            .SingleOrDefault(document => document.Document.Id == revision.Document.Id);
+
+                        if (workflow != null)
+                        {
+                            _unitOfWork.GetRepository<DgwmWorkflow>().Delete(workflow.Id);
+                        }
+                    }
+
                     var hasOnlyDraftRevision = revision.Document.OnlyContainsDrafts;
 
                     // Remove any associated collaborations from the database.
@@ -143,19 +156,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     if (sharePointFile != null)
                     {
                         _sharePointFileHandler.DeleteFile(sharePointFile);
-                    }
-
-                    // If document is under review, delete the workflow.
-                    if (revision.Status == RevisionStatus.UnderReview)
-                    {
-                        var workflow = _unitOfWork.GetRepository<DgwmWorkflow>()
-                            .UnderlyingDbSet()
-                            .SingleOrDefault(document => document.Document.Id == revision.Document.Id);
-
-                        if (workflow != null)
-                        {
-                            _unitOfWork.GetRepository<DgwmWorkflow>().Delete(workflow.Id);
-                        }
                     }
 
                     transaction.Commit();
