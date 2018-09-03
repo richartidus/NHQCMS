@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
                 _agendaAction.InheritMeetingsSecurity = false;
                 _agendaAction.Classification = _classificationService.Get(_viewModel.Classification.ClassificationId.Value);
                 _agendaAction.Releasability = _releasabilityMembersHelper
-                .DetermineReleasabilityFromViewModel(_viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
+                    .DetermineReleasabilityFromViewModel(_viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
             }
 
             return _agendaAction;
