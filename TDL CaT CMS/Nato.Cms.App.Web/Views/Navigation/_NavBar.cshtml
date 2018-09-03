@@ -27,6 +27,7 @@
 
                     <ul class="dropdown-menu scrollable-menu" role="menu">
                         <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
+                        <li>@Html.ActionLink("Comment Periods / Silence Procedures", "DocumentsUnderCommentOrSilence", "Documents", null, null)</li>
                         <li>@Html.ActionLink("Draft Submissions", "DraftSubmissions", "Submissions", null, null)</li>
                         @if (Model.CurrentUserIsNatoHqStaff)
                         {
