@@ -42,7 +42,7 @@
                 {
                     <tr>
                         <td>
-                            @Html.ActionLink($"{document.DocumentNumber}", "Document", "Documents", new { documentId = document.DocumentId }, null)
+                            @Html.ActionLink($"{document.DocumentNumber}", "Document", "Documents", new { id = document.DocumentId }, null)
                         </td>
                         <td>
                             @Html.DisplayFor(m => document.Title)
