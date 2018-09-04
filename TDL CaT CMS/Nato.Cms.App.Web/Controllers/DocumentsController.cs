@@ -545,8 +545,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documents = _imsDocumentService.GetAllUnderSilence();
 
-            var viewModel = new DocumentsUnderCommentPeriodOrSilenceProcedureViewModel();
-            viewModel.TableModels = ConvertToViewModel(documents);
+            var viewModel = ConvertToViewModel(documents);
 
             return View("UnderCommentsOrSilence/Index", viewModel);
         }

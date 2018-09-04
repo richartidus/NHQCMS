@@ -387,7 +387,6 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\CloseCommentPeriodOrSilenceProcedureConfirmationViewModel.cs" />
     <Compile Include="Models\DocumentActionComments\DocumentActionCommentViewModel.cs" />
-    <Compile Include="Models\Documents\DocumentsUnderCommentPeriodOrSilenceProcedureViewModel.cs" />
     <Compile Include="Models\Documents\DocumentUnderCommentOrSilenceDisplayViewModel.cs" />
     <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
