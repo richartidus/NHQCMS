@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// Converts a <see cref="CmsGlobalRoleManageViewModel"/> to a list of <see cref="CmsGlobalRole"/>s.
         /// </summary>
         /// <param name="viewModel">The view model to convert.</param>
-        /// <returns>The <see cref="CmsGlobalRoleManageViewModel"/>, converted from a <see cref="CmsGlobalRoleManageViewModel"/>.</returns>
+        /// <returns>The list of <see cref="CmsGlobalRole"/>s, converted from a <see cref="CmsGlobalRoleManageViewModel"/>.</returns>
         public List<CmsGlobalRole> ToDomainModel(CmsGlobalRoleManageViewModel viewModel)
         {
             var roles = new List<CmsGlobalRole>();
