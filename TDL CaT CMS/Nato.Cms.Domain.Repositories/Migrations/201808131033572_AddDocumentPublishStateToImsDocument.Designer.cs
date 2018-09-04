@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201809041102142_AddDocumentPublishStateToImsDocument"; }
+            get { return "201808131033572_AddDocumentPublishStateToImsDocument"; }
         }
         
         string IMigrationMetadata.Source
