@@ -13,6 +13,7 @@ using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService;
@@ -58,6 +59,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentUpdateController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -65,6 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder to create a <see cref="ClassificationEditorModel"/>.</param>
         public DocumentUpdateController(
@@ -73,6 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
+            IImsDocumentService imsDocumentService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
@@ -88,6 +96,8 @@ namespace Nato.Cms.App.Web.Controllers
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
             _classificationEditorModelBuilder = classificationEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
         }
 
         /// <summary>
@@ -250,6 +260,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (ModelState.IsValid)
                 {
+                    ValidateActionType(ac322ToUpdate, viewModel);
+
                     var ac322UpdateService = new Ac322MetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
                     var newAc322 = new UpdateAc322MetadataDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService)
                         .WithViewModel(model)
@@ -272,6 +284,27 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for validating the action type.
+        /// </summary>
+        /// <param name="imsDocument">The document to validate.</param>
+        /// <param name="viewModel">The view model to validate.</param>
+        private void ValidateActionType(ImsDocument imsDocument, UpdateAc322MetadataViewModel viewModel)
+        {
+            if (imsDocument.ActionType != ImsDocumentActionType.None &&
+                viewModel.ActionType == ImsDocumentActionType.None)
+            {
+                _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(imsDocument);
+            }
+            else if (imsDocument.ActionType == ImsDocumentActionType.None &&
+                viewModel.ActionType != ImsDocumentActionType.None &&
+                imsDocument.DocumentState == DocumentPublishState.AwaitingPublishing)
+            {
+                imsDocument.DocumentState = DocumentPublishState.PublishedForComments;
+                _imsDocumentService.Save(imsDocument);
+            }
         }
     }
 }
