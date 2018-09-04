@@ -541,7 +541,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A view page of all the documents under a comment period or silence procedure.</returns>
         [HttpGet]
         [RequireNatoUser]
-        [TdlCatGroupSideBar]
         public ActionResult DocumentsUnderCommentOrSilence()
         {
             var documents = _imsDocumentService.GetAllUnderSilence();
