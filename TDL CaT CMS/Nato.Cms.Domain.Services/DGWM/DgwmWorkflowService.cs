@@ -51,15 +51,23 @@ namespace Nato.Cms.Domain.Services.DGWM
             }
         }
 
+        /// <summary>
+        /// Method for updating the global cms roles for workflows.
+        /// </summary>
+        /// <param name="globalCmsRoleUsers">The global role users.</param>
+        /// <param name="reviewLinesToUpdate">The review lines to update.</param>
+        /// <param name="reviewerType">The reviewer type.</param>
+        /// <param name="globalRole">The global role.</param>
         private void UpdateReviewGlobalRoles(
             List<CmsGlobalRole> globalCmsRoleUsers,
             ICollection<DgwmWorkflowReviewLine> reviewLinesToUpdate,
             DgwmReviewerType reviewerType,
             GlobalRole globalRole)
         {
-            if (reviewLinesToUpdate.Single(line => line.ReviewerType == reviewerType).Reviewer?.Id != globalCmsRoleUsers.Single(role => role.Role == globalRole).User.Id)
+            if (reviewLinesToUpdate.Single(line => line.ReviewerType == reviewerType).Reviewer?.Id != globalCmsRoleUsers.Single(role => role.Role == globalRole).UserId.Value)
             {
-                reviewLinesToUpdate.Single(line => line.ReviewerType == reviewerType).Reviewer = globalCmsRoleUsers.Single(role => role.Role == globalRole).User;
+                var user = UnitOfWork.GetRepository<User>().Get(globalCmsRoleUsers.Single(role => role.Role == globalRole).UserId.Value);
+                reviewLinesToUpdate.Single(line => line.ReviewerType == reviewerType).Reviewer = user;
             }
         }
     }
