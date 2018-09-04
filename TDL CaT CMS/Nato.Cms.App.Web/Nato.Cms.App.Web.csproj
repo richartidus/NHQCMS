@@ -388,6 +388,7 @@
     <Compile Include="Models\Documents\CloseCommentPeriodOrSilenceProcedureConfirmationViewModel.cs" />
     <Compile Include="Models\DocumentActionComments\DocumentActionCommentViewModel.cs" />
     <Compile Include="Models\Documents\DocumentUnderCommentOrSilenceDisplayViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentUnderCommentOrSilenceDisplayViewModelBuilder.cs" />
     <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
