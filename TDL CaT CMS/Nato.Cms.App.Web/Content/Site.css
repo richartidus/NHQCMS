@@ -478,6 +478,10 @@ input[type=file] {
     margin-left: 5px;
 }
 
+.date-time-picker-styling {
+    position: relative;
+}
+
 /* Report management styles */
 .managing-label {
     margin: 0 5px;

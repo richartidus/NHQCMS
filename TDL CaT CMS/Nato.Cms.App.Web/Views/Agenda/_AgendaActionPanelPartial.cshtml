@@ -27,7 +27,14 @@ else
             {
                 <tr data-action-id="@agendaAction.Id">
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaAction.Position)</td>
-                    <td>@Html.DisplayFor(model => agendaAction.Description)</td>
+                    <td>@Html.DisplayFor(model => agendaAction.Description) &nbsp;
+                        @if (agendaAction.UseMeetingsSecurityClassification)
+                        {
+                            <a href="#" data-toggle="tooltip" title="This action has explicit Classification and Releasability to the Meeting.">
+                                <span class="glyphicon glyphicon-lock"></span>
+                            </a>
+                        }
+                    </td>
                     <td class="text-right" style="width: 275px;">
                         <div class="btn-group reorder-group">
                             @if (agendaAction.Id == Model.AgendaActions.First().Id)
@@ -102,7 +109,7 @@ else
 <script>
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
-
+        $('[data-toggle="tooltip"]').tooltip(); 
         $("#actionPanel .reorder-btn").click(onAgendaActionReorderButtonClick);
     });
 

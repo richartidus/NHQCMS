@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
     /// <summary>
     /// Builder for constructing a <see cref="UpdateChangeProposalDetailsViewModel"/>.
     /// </summary>
-    public class UpdateChangeProposalDetailsViewModelBuilder : BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
+    public class UpdateChangeProposalDetailsViewModelBuilder : BaseUpdateDocumentDetailsViewModelBuilder
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateChangeProposalDetailsViewModelBuilder"/> class.

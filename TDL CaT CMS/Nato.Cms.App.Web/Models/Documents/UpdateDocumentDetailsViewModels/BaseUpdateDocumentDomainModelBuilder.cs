@@ -8,14 +8,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
     /// <summary>
     /// Base class for constructing a <see cref="CapabilityTeamDocument"/>.
     /// </summary>
-    public abstract class BaseUpdateCapabilityDocumentDomainModelBuilder
+    public abstract class BaseUpdateDocumentDomainModelBuilder
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="BaseUpdateCapabilityDocumentDomainModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="BaseUpdateDocumentDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="releasabilityHelper">Releasability Helper to retrieve a <see cref="Releasability"/> from the view model.</param>
-        public BaseUpdateCapabilityDocumentDomainModelBuilder(UnitOfWork unitOfWork, ReleasabilityMembersHelper releasabilityHelper)
+        public BaseUpdateDocumentDomainModelBuilder(UnitOfWork unitOfWork, ReleasabilityMembersHelper releasabilityHelper)
         {
             UnitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");

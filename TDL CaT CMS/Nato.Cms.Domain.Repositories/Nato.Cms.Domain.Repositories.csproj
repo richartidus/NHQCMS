@@ -169,6 +169,10 @@
     <Compile Include="Migrations\201807311356455_AddDocumentActionComment.Designer.cs">
       <DependentUpon>201807311356455_AddDocumentActionComment.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201808030910139_AddClassificationAndReleasabilityToActions.cs" />
+    <Compile Include="Migrations\201808030910139_AddClassificationAndReleasabilityToActions.Designer.cs">
+      <DependentUpon>201808030910139_AddClassificationAndReleasabilityToActions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201808161538399_AddBranchHeadToBranch.cs" />
     <Compile Include="Migrations\201808161538399_AddBranchHeadToBranch.Designer.cs">
       <DependentUpon>201808161538399_AddBranchHeadToBranch.cs</DependentUpon>
@@ -191,6 +195,7 @@
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
     <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
+    <Compile Include="Migrations\Seeders\SetActionsToInheritMeetingsSecuritySeeder.cs" />
     <Compile Include="Migrations\Seeders\SetDocumentPublishStateOnImsDocumentsSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionOfficersNotifiedToTrueSeeder.cs" />
@@ -390,6 +395,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201808131033572_AddDocumentPublishStateToImsDocument.resx">
       <DependentUpon>201808131033572_AddDocumentPublishStateToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808030910139_AddClassificationAndReleasabilityToActions.resx">
+      <DependentUpon>201808030910139_AddClassificationAndReleasabilityToActions.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201808161538399_AddBranchHeadToBranch.resx">
       <DependentUpon>201808161538399_AddBranchHeadToBranch.cs</DependentUpon>

@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
     /// <summary>
     /// View model representing the updating of a <see cref="ChangeProposal"/> document.
     /// </summary>
-    public class UpdateChangeProposalDetailsViewModel : BaseUpdateCapabilityTeamDocumentViewModel
+    public class UpdateChangeProposalDetailsViewModel : BaseUpdateDocumentViewModel
     {
         /// <summary>
         /// Gets or sets a value indicating whether the document is CIR.
