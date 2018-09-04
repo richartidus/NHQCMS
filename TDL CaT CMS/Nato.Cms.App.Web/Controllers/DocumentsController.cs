@@ -1422,8 +1422,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            return returnResult
-                .AsEnumerable();
+            return returnResult;
         }
     }
 }
