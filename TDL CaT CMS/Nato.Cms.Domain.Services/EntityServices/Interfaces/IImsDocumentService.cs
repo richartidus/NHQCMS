@@ -32,5 +32,11 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// </summary>
         /// <param name="imsDocument">The <see cref="ImsDocument"/> to close the Comment Period / Silence Procedure for.</param>
         void CloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument);
+
+        /// <summary>
+        /// Method for getting all the documents under a comment period or silence procedure.
+        /// </summary>
+        /// <returns>Documents under a comment period or silence procedure.</returns>
+        List<ImsDocument> GetAllUnderSilence();
     }
 }

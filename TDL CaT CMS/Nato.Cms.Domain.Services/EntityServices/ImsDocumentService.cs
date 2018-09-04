@@ -118,6 +118,18 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for getting all the documents under a comment period or silence procedure.
+        /// </summary>
+        /// <returns>Documents under a comment period or silence procedure.</returns>
+        public List<ImsDocument> GetAllUnderSilence()
+        {
+            return GetAll()
+                .Where(document => document.ActionType != ImsDocumentActionType.None &&
+                document.EndOfCommentOrSilence != null)
+                .ToList();
+        }
+
+        /// <summary>
         /// Gets all the <see cref="ImsDocument"/>s that have recently passed their end date.
         /// </summary>
         /// <returns>An <see cref="IEnumerable{T}"/> of <see cref="ImsDocument"/>.</returns>

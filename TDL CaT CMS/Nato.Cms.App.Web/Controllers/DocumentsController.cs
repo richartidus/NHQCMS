@@ -544,10 +544,7 @@ namespace Nato.Cms.App.Web.Controllers
         [TdlCatGroupSideBar]
         public ActionResult DocumentsUnderCommentOrSilence()
         {
-            var documents = _imsDocumentService.GetAll()
-                .Where(document => document.ActionType != ImsDocumentActionType.None &&
-                document.EndOfCommentOrSilence != null)
-                .ToList();
+            var documents = _imsDocumentService.GetAllUnderSilence();
 
             var viewModel = new DocumentsUnderCommentPeriodOrSilenceProcedureViewModel();
             viewModel.TableModels = ConvertToViewModel(documents);
