@@ -1,8 +1,11 @@
 ﻿using System;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.NewModal
@@ -18,6 +21,16 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         private readonly RecordAgendaItemService _recordAgendaItemService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Classification"/> entities.
+        /// </summary>
+        private readonly IClassificationService _classificationService;
+
+        /// <summary>
+        /// Helper for determining the <see cref="Releasability"/> from the view model.
+        /// </summary>
+        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
+
+        /// <summary>
         /// View model to populate the domain model from.
         /// </summary>
         private NewRecordActionViewModel _viewModel;
@@ -26,7 +39,12 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Initializes a new instance of the <see cref="NewRecordActionDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public NewRecordActionDomainModelBuilder(UnitOfWork unitOfWork)
+        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
+        /// <param name="releasabilityMembersHelper">Helper for determining the <see cref="Releasability"/> from the view model.</param>
+        public NewRecordActionDomainModelBuilder(
+            UnitOfWork unitOfWork,
+            IClassificationService classificationService,
+            ReleasabilityMembersHelper releasabilityMembersHelper)
         {
             if (unitOfWork == null)
             {
@@ -34,6 +52,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             }
 
             _recordAgendaItemService = new RecordAgendaItemService(unitOfWork);
+            _classificationService = classificationService
+                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
+            _releasabilityMembersHelper = releasabilityMembersHelper
+                ?? throw new ArgumentNullException(nameof(releasabilityMembersHelper), "Cannot be null.");
         }
 
         /// <summary>
@@ -58,13 +80,27 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             // Get the RecordAgendaItem that the action will be raised against.
             var recordAgendaItemRaisingAgainst = _recordAgendaItemService.Get(_viewModel.RecordAgendaItemId);
 
-            return new RecordAction
+            var recordAction = new RecordAction
             {
                 RecordAgendaItem = recordAgendaItemRaisingAgainst,
                 Position = recordAgendaItemRaisingAgainst.GetNextActionPosition(),
                 Description = _viewModel.Description,
                 MeetingRaisedAt = recordAgendaItemRaisingAgainst.RecordSectionHeader.Record.Meeting
             };
+
+            if (_viewModel.UseMeetingsSecurityClassification)
+            {
+                recordAction.InheritMeetingsSecurity = true;
+            }
+            else
+            {
+                recordAction.InheritMeetingsSecurity = false;
+                recordAction.Classification = _classificationService.Get(_viewModel.Classification.ClassificationId.Value);
+                recordAction.Releasability = _releasabilityMembersHelper
+                    .DetermineReleasabilityFromViewModel(_viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
+            }
+
+            return recordAction;
         }
 
         /// <summary>

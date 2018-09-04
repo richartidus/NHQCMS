@@ -1,11 +1,16 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
+using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Agenda.NewModal
@@ -25,12 +30,48 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             try
             {
-                new NewAgendaActionDomainModelBuilder(null);
+                new NewAgendaActionDomainModelBuilder(null, new Mock<IClassificationService>().Object, new ReleasabilityMembersHelper(new Mock<UnitOfWork>().Object));
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
             {
                 Assert.AreEqual("unitOfWork", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="NewAgendaActionDomainModelBuilder"/> throws if a null
+        /// <see cref="IClassificationService"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullClassificationService_Throws()
+        {
+            try
+            {
+                new NewAgendaActionDomainModelBuilder(new Mock<UnitOfWork>().Object, null, new ReleasabilityMembersHelper(new Mock<UnitOfWork>().Object));
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("classificationService", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures the constructor of <see cref="NewAgendaActionDomainModelBuilder"/> throws if a null
+        /// <see cref="ReleasabilityMembersHelper"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullReleasabilityMembersHelper_Throws()
+        {
+            try
+            {
+                new NewAgendaActionDomainModelBuilder(new Mock<UnitOfWork>().Object, new Mock<IClassificationService>().Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("releasabilityMembersHelper", exception.ParamName);
             }
         }
 
@@ -123,7 +164,15 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             return new NewAgendaActionViewModel
             {
                 AgendaItemId = AgendaAgendaItemModels.GetValidAgendaAgendaItem().Id,
-                Description = "Test Action"
+                Description = "Test Action",
+                Releasability = new ReleasabilityEditorModel
+                {
+                    ReleasabilityId = 1
+                },
+                Classification = new ClassificationEditorModel
+                {
+                    ClassificationId = 1
+                }
             };
         }
 
@@ -135,8 +184,13 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockAgendaAgendaItemSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockReleasabilitySetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockCommunitySetup().Object);
 
-            return new NewAgendaActionDomainModelBuilder(mockUnitOfWork.Object);
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(mockUnitOfWork.Object);
+
+            return new NewAgendaActionDomainModelBuilder(mockUnitOfWork.Object, new Mock<IClassificationService>().Object, releasabilityMembersHelper);
         }
     }
 }
