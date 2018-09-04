@@ -25,7 +25,11 @@ namespace Nato.Cms.App.Web.Models.Documents
             DocumentId = imsDocument.Id;
             DocumentNumber = imsDocument.DocumentNumber;
             Title = imsDocument.Title;
-            EndOfCommentPeriodOrSilenceProcedure = imsDocument.EndOfCommentOrSilence.Value;
+            if (imsDocument.EndOfCommentOrSilence.HasValue)
+            {
+                EndOfCommentPeriodOrSilenceProcedure = imsDocument.EndOfCommentOrSilence.Value;
+            }
+
             ActionType = imsDocument.ActionType;
             ActionOfficers = imsDocument
                 .ActionOfficers
