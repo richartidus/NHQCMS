@@ -227,7 +227,7 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
                 },
                 new CmsGlobalRole(4)
                 {
-                    Role = GlobalRole.DGIMS,
+                    Role = GlobalRole.Dgims,
                     User = UserModels.GetValidUser()
                 }
             };
@@ -260,7 +260,7 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
                 documentWorkflowProcess.Workflow.ReviewerLines
                     .Any(
                         r =>
-                            r.ReviewerType == DgwmReviewerType.DGIMS &&
+                            r.ReviewerType == DgwmReviewerType.Dgims &&
                             r.Reviewer.Id == UserModels.GetValidUser().Id));
         }
 

@@ -152,9 +152,9 @@ namespace Nato.Cms.App.Web.Controllers
                 DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles),
                 IHubUsers = RetrieveIHubUsers(globalRoles),
                 Users = GetUsersSelectList(),
-                DgimsUserRoleId = RetrieveUserRoleId(GlobalRole.DGIMS, globalRoles),
-                DgimsId = RetrieveIdForRole(GlobalRole.DGIMS, globalRoles)
-        };
+                DgimsUserRoleId = RetrieveUserRoleId(GlobalRole.Dgims, globalRoles),
+                DgimsId = RetrieveIdForRole(GlobalRole.Dgims, globalRoles)
+            };
 
             return manageViewModel;
         }

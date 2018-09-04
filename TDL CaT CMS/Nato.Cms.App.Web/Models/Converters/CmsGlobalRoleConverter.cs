@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.Converters
 
             var dgimsRole = new CmsGlobalRole(viewModel.DgimsUserRoleId)
             {
-                Role = GlobalRole.DGIMS,
+                Role = GlobalRole.Dgims,
                 UserId = viewModel.DgimsId
             };
             roles.Add(dgimsRole);

@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Director = GetGlobalRoleUserSelectList(GlobalRole.Director),
                 DeputyDirector = GetGlobalRoleUserSelectList(GlobalRole.DeputyDirector),
                 NationalCoViceChairman = GetGlobalRoleUserSelectList(GlobalRole.NationalCoViceChairman),
-                Dgims = GetGlobalRoleUserSelectList(GlobalRole.DGIMS),
+                Dgims = GetGlobalRoleUserSelectList(GlobalRole.Dgims),
                 AllowIncreaseOrder = true,
                 AllowDecreaseOrder = true,
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments,

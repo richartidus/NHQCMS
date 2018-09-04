@@ -32,6 +32,6 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Allows one user to have the role
         /// </summary>
         [Display(Name = "DGIMS")]
-        DGIMS = 4
+        Dgims = 4
     }
 }

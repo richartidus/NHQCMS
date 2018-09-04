@@ -79,6 +79,7 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// The DGIMS DGWM Reviewer type.
         /// </summary>
-        DGIMS = 12
+        [Display(Name = "DGIMS")]
+        Dgims = 12
     }
 }
