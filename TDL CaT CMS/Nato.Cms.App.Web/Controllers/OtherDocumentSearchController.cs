@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the name of the main view of the searching.
         /// </summary>
-        protected override string ResultsParialViewName => "_OtherDocumentsPartial";
+        protected override string ResultsPartialViewName => "_OtherDocumentsPartial";
 
         /// <summary>
         /// Builds specification to search for documents in database.

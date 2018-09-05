@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
             get { return "ChangeProposals"; }
         }
 
-        protected override string ResultsParialViewName
+        protected override string ResultsPartialViewName
         {
             get { return "_ChangeProposalResultsPartial"; }
         }

@@ -392,6 +392,8 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322DocumentAttachmentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\CloseCommentPeriodOrSilenceProcedureConfirmationViewModel.cs" />
     <Compile Include="Models\DocumentActionComments\DocumentActionCommentViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentUnderCommentOrSilenceDisplayViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentUnderCommentOrSilenceDisplayViewModelBuilder.cs" />
     <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateDocumentDetailsViewModelBuilder.cs" />
@@ -742,6 +744,7 @@
     <Content Include="Views\Branch\Update.cshtml" />
     <Content Include="Views\Branch\Archive.cshtml" />
     <Content Include="Views\Branch\Reinstate.cshtml" />
+    <Content Include="Views\Documents\DocumentsUnderCommentOrSilence.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
