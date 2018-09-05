@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -79,7 +80,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>A list of documents.</returns>
         private IEnumerable<ImsDocument> GetDocuments()
         {
-            return _imsDocumentService.GetAllUnderSilence();
+            return _imsDocumentService
+                .GetAllUnderSilence()
+                .ToList(); // Need to ToList because permission checks have their own queries.
         }
     }
 }

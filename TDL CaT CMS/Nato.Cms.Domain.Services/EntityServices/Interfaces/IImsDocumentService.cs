@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
@@ -37,6 +38,6 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// Method for getting all the documents under a comment period or silence procedure.
         /// </summary>
         /// <returns>Documents under a comment period or silence procedure.</returns>
-        List<ImsDocument> GetAllUnderSilence();
+        IQueryable<ImsDocument> GetAllUnderSilence();
     }
 }

@@ -121,12 +121,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Method for getting all the documents under a comment period or silence procedure.
         /// </summary>
         /// <returns>Documents under a comment period or silence procedure.</returns>
-        public List<ImsDocument> GetAllUnderSilence()
+        public IQueryable<ImsDocument> GetAllUnderSilence()
         {
-            return GetAll()
-                .Where(document => document.ActionType != ImsDocumentActionType.None &&
-                document.EndOfCommentOrSilence != null)
-                .ToList();
+            return GetAll().Where(document =>
+                document.ActionType != ImsDocumentActionType.None &&
+                document.EndOfCommentOrSilence != null);
         }
 
         /// <summary>
