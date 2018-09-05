@@ -15,64 +15,62 @@
 </div>
 
 <div class="row-fluid">
-    <div class="col-md-12">
-        <table class="table table-hover table-middle sortable-table">
-            <thead>
+    <table class="table table-hover table-middle sortable-table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(m => m.DocumentNumber)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.Title)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.ActionType)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.EndOfCommentPeriodOrSilenceProcedure)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.ActionOfficers)
+                </th>
+                <th class="dt-no-sort"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var document in Model)
+            {
                 <tr>
-                    <th>
-                        @Html.DisplayNameFor(m => m.DocumentNumber)
-                    </th>
-                    <th>
-                        @Html.DisplayNameFor(m => m.Title)
-                    </th>
-                    <th>
-                        @Html.DisplayNameFor(m => m.ActionType)
-                    </th>
-                    <th>
-                        @Html.DisplayNameFor(m => m.EndOfCommentPeriodOrSilenceProcedure)
-                    </th>
-                    <th>
-                        @Html.DisplayNameFor(m => m.ActionOfficers)
-                    </th>
-                    <th class="dt-no-sort"></th>
+                    <td>
+                        @Html.ActionLink($"{document.DocumentNumber}", "Document", "Documents", new { id = document.DocumentId }, null)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => document.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => document.ActionType)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => document.EndOfCommentPeriodOrSilenceProcedure)
+                    </td>
+                    <td>
+                        @foreach (var actionOfficer in document.ActionOfficers)
+                        {
+                            @Html.DisplayFor(m => actionOfficer)<br />
+                        }
+                    </td>
+                    <td class="text-right">
+                        @Ajax.ModalLink(
+                            "Comments",
+                            "Comments",
+                            "CommentModal",
+                            "DocumentActionComment",
+                            new { documentId = document.DocumentId },
+                            new { @class = "btn btn-default btn-sm"})
+                    </td>
                 </tr>
-            </thead>
-            <tbody>
-                @foreach (var document in Model)
-                {
-                    <tr>
-                        <td>
-                            @Html.ActionLink($"{document.DocumentNumber}", "Document", "Documents", new { id = document.DocumentId }, null)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => document.Title)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => document.ActionType)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => document.EndOfCommentPeriodOrSilenceProcedure)
-                        </td>
-                        <td>
-                            @foreach (var actionOfficer in document.ActionOfficers)
-                            {
-                                @Html.DisplayFor(m => actionOfficer)<br />
-                            }
-                        </td>
-                        <td class="text-right">
-                            @Ajax.ModalLink(
-                                "Comments",
-                                "Comments",
-                                "CommentModal",
-                                "DocumentActionComment",
-                                new { documentId = document.DocumentId },
-                                new { @class = "btn btn-default btn-sm"})
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+            }
+        </tbody>
+    </table>
 </div>
 
 @section scripts{
