@@ -59,14 +59,14 @@
                                 @Html.DisplayFor(m => actionOfficer)<br />
                             }
                         </td>
-                        <td>
+                        <td class="text-right">
                             @Ajax.ModalLink(
                                 "Comments",
                                 "Comments",
                                 "CommentModal",
                                 "DocumentActionComment",
                                 new { documentId = document.DocumentId },
-                                new { @class = "btn btn-default"})
+                                new { @class = "btn btn-default btn-sm"})
                         </td>
                     </tr>
                 }
