@@ -548,7 +548,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = builder
                 .Build();
 
-            return View("UnderCommentsOrSilence/Index", viewModel);
+            return View(viewModel);
         }
 
         /// <summary>
