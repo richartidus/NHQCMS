@@ -37,17 +37,22 @@ namespace Nato.Cms.Domain.Services.DGWM
                 .Where(role => role.Role != GlobalRole.iHubPublishing)
                 .ToList();
 
-            foreach (var workflow in workflows)
+            using (var transaction = Repository.BeginTransaction())
             {
-                var reviewLinesToUpdate = workflow.ReviewerLines;
+                foreach (var workflow in workflows)
+                {
+                    var reviewLinesToUpdate = workflow.ReviewerLines;
 
-                UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.DeputyDirector, GlobalRole.DeputyDirector);
-                UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.NationalCoViceChairman, GlobalRole.NationalCoViceChairman);
-                UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Director, GlobalRole.Director);
+                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.DeputyDirector, GlobalRole.DeputyDirector);
+                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.NationalCoViceChairman, GlobalRole.NationalCoViceChairman);
+                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Director, GlobalRole.Director);
 
-                workflow.ReviewerLines = reviewLinesToUpdate;
+                    workflow.ReviewerLines = reviewLinesToUpdate;
 
-                Save(workflow);
+                    Save(workflow);
+                }
+
+                transaction.Commit();
             }
         }
 
