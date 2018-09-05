@@ -85,6 +85,9 @@
                     paging: true,
                     displayLength: 100,
                     searching: true,
+                    columnDefs: [
+                        { "targets": "dt-no-sort", "orderable": false }
+                    ],
                     deferRender: true,
                     order: [3, "asc"]
                 }
