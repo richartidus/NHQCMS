@@ -47,13 +47,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Method for building and returning the viewmodel.
+        /// Method for building and returning the view model.
         /// </summary>
         /// <returns>A build view model.</returns>
         public IEnumerable<DocumentUnderCommentOrSilenceDisplayViewModel> Build()
         {
             var imsDocuments = GetDocuments();
             var returnResult = new List<DocumentUnderCommentOrSilenceDisplayViewModel>();
+
+            // Check each document to ensure user has permission to view.
             foreach (var document in imsDocuments)
             {
                 try
