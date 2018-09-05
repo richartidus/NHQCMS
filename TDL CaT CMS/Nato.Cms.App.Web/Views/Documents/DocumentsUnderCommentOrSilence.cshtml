@@ -15,7 +15,7 @@
 </div>
 
 <div class="row-fluid">
-    <table class="table table-hover table-middle sortable-table">
+    <table id="resultsTable" class="table table-hover table-middle">
         <thead>
             <tr>
                 <th>
@@ -75,4 +75,21 @@
 
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            $.fn.dataTable.moment("DD/MM/YYYY HH:mm:ssZ");
+
+            $("#resultsTable").DataTable({
+                    paging: true,
+                    displayLength: 100,
+                    searching: true,
+                    deferRender: true,
+                    order: [3, "asc"]
+                }
+            );
+
+        });
+    </script>
 }

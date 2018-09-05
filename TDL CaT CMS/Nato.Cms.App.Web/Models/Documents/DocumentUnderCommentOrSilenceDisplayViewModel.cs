@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 
@@ -56,6 +57,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets or sets the end date of the comment period or silence procedure.
         /// </summary>
         [DisplayName("End of Comment Period / Silence Procedure")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm:ss}Z")]
         public DateTime EndOfCommentPeriodOrSilenceProcedure { get; set; }
 
         /// <summary>
