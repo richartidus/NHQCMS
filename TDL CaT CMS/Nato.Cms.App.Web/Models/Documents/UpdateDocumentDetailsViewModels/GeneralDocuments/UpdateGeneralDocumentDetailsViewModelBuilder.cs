@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
     /// <summary>
     /// Builder for creating a <see cref="UpdateGeneralDocumentDetailsViewModel"/>.
     /// </summary>
-    public class UpdateGeneralDocumentDetailsViewModelBuilder : BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
+    public class UpdateGeneralDocumentDetailsViewModelBuilder : BaseUpdateDocumentDetailsViewModelBuilder
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateGeneralDocumentDetailsViewModelBuilder"/> class.

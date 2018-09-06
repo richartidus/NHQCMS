@@ -8,10 +8,11 @@
         /// <summary>
         /// Gets a community considered valid in tests.
         /// </summary>
+        /// <param name="id">Optional Id to set.</param>
         /// <returns>Valid community.</returns>
-        public static Community GetValidCommunity()
+        public static Community GetValidCommunity(int id = 1)
         {
-            var community = new Community("North Atlantic Treaty Organisation", "NATO", 1)
+            var community = new Community("North Atlantic Treaty Organisation", "NATO", id)
             {
                 IsNatoCommunity = true
             };

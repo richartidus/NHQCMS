@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
@@ -21,6 +22,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The view name for updating the metadata of a <see cref="ChangeProposal"/>.
         /// </summary>
         private const string ChangeProposalUpdateViewName = "~/Views/DocumentMetadataModification/ChangeProposal/_UpdateChangeProposalMetadata.cshtml";
+
+        /// <summary>
+        /// the view name for updating the metadata of a <see cref="Ac322Document"/>.
+        /// </summary>
+        private const string Ac322UpdateViewName = "~/Views/DocumentMetadataModification/Ac322/_UpdateAc322MetadataModal.cshtml";
 
         /// <summary>
         /// The view name for updating the metadata of a <see cref="ChangeProposal"/>.
@@ -108,6 +114,9 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             switch (document.PaperType)
             {
+                case PaperType.AC322:
+                    viewName = Ac322UpdateViewName;
+                    break;
                 case PaperType.ChangeProposal:
                     viewName = ChangeProposalUpdateViewName;
                     break;
@@ -141,6 +150,9 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             switch (document.PaperType)
             {
+                case PaperType.AC322:
+                    partialViewToReturn = GetAc322PartialView(document as Ac322Document);
+                    break;
                 case PaperType.ChangeProposal:
                     partialViewToReturn = GetChangeProposalPartialView(document as ChangeProposal);
                     break;
@@ -155,6 +167,19 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
 
             return partialViewToReturn;
+        }
+
+        /// <summary>
+        /// Retrieves the partial view result for a <see cref="Ac322Document"/>.
+        /// </summary>
+        /// <param name="ac322Document">Ac322 to retrieve the partial view for.</param>
+        /// <returns>The partial view for a <see cref="Ac322Document"/>.</returns>
+        private ViewDto GetAc322PartialView(Ac322Document ac322Document)
+        {
+            var builder = new UpdateAc322MetadataViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder, _classificationService);
+            var viewModel = builder.WithAc322Document(ac322Document).Build();
+
+            return new ViewDto(Ac322UpdateViewName, viewModel);
         }
 
         /// <summary>

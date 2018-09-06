@@ -4,7 +4,9 @@ using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
@@ -75,7 +77,8 @@ namespace Nato.Cms.App.Web.Controllers
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
         {
-            _documentRevisionService = documentRevisionService;
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
             _classificationService = classificationService
                 ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
             _releasabilityService = releasabilityService
@@ -197,7 +200,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationService,  _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
+            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), model);
             Response.StatusCode = 400;
@@ -222,6 +225,49 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 model = viewModelBuilder.WithChangeProposal(changeProposalToUpdate).WithViewModel(viewModel).Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Method for updating the metadata of an <see cref="Ac322Document"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to update the document with.</param>
+        /// <returns>Default action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateAc322Details(UpdateAc322MetadataViewModel viewModel)
+        {
+            var model = viewModel;
+            var viewModelBuilder = new UpdateAc322MetadataViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder, _classificationService);
+            var ac322ToUpdate = UnitOfWork.GetRepository<Ac322Document>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var ac322UpdateService = new Ac322MetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newAc322 = new UpdateAc322MetadataDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService)
+                        .WithViewModel(model)
+                        .Build();
+                    ac322UpdateService.UpdateMetadata(newAc322, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    model = viewModelBuilder.WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                model = viewModelBuilder.WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 

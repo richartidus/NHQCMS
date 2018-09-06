@@ -8,7 +8,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
     /// <summary>
     /// Represents the base view model updating a <see cref="CapabilityTeamDocument"/>.
     /// </summary>
-    public abstract class BaseUpdateCapabilityTeamDocumentViewModel
+    public abstract class BaseUpdateDocumentViewModel
     {
         /// <summary>
         /// Gets or sets the Id of the <see cref="Document"/> that the view model represents.
@@ -24,6 +24,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// Gets or sets the title of the <see cref="CapabilityTeamDocument"/> that the view model represents.
         /// </summary>
         [Required]
+        [MaxLength(100, ErrorMessage = "The {0} field cannot exceed {1} characters.")]
         public string Title { get; set; }
 
         /// <summary>

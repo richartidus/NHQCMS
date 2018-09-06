@@ -93,6 +93,17 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
         }
 
         /// <summary>
+        /// Sets the <see cref="Releasability"/> that should be selected.
+        /// </summary>
+        /// <param name="id">The Id of the Releasability to select by default.</param>
+        /// <returns>Updated builder.</returns>
+        public ReleasabilityEditorModelBuilder SetSelectedReleasability(int id)
+        {
+            _selectedReleasability = _releasabilityService.Get(id);
+            return this;
+        }
+
+        /// <summary>
         /// Builds a <see cref="ReleasabilityEditorModel"/>.
         /// </summary>
         /// <returns>Built <see cref="ReleasabilityEditorModel"/>.</returns>

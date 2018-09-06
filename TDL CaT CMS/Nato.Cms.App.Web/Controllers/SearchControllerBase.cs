@@ -3,21 +3,29 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Base class from which document search controllers can inherit from
+    /// Base class from which document search controllers can inherit from.
     /// </summary>
+    /// <typeparam name="TViewModel">The view model type.</typeparam>
+    /// <typeparam name="TSearchHit">The Search hit type.</typeparam>
+    /// <typeparam name="TDocument">The Document type to search.</typeparam>
     public abstract class SearchControllerBase<TViewModel, TSearchHit, TDocument> : CmsController
         where TViewModel : SearchViewModelBase<TSearchHit>, new()
         where TDocument : Document
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SearchControllerBase{TViewModel, TSearchHit, TDocument}"/> class.
+        /// </summary>
+        /// <param name="logger">The logger to log exceptions.</param>
+        /// <param name="unitOfWork">The pipeline to the database.</param>
         protected SearchControllerBase(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -26,29 +34,30 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Group the document search is being initiated for
+        /// Gets or sets the group the document search is being initiated for.
         /// </summary>
         protected Group Group { get; set; }
 
         /// <summary>
-        /// The view model that will be returned
+        /// Gets or sets the view model that will be returned.
         /// </summary>
         protected TViewModel ViewModel { get; set; }
 
         /// <summary>
-        /// Name of the view returned by the controller
+        /// Gets the name of the view returned by the controller.
         /// </summary>
         protected abstract string MainSearchViewName { get; }
 
         /// <summary>
-        /// Name of the partial view that will display the results
+        /// Gets the name of the partial view that will display the results.
         /// </summary>
-        protected abstract string ResultsParialViewName { get; }
+        protected abstract string ResultsPartialViewName { get; }
 
         /// <summary>
-        ///
+        /// Method for returning the main view.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="groupId">The Id of the group to perform permission checks and build the view model.</param>
+        /// <returns>The main view.</returns>
         [GroupSideBar("groupId")]
         public ActionResult Search(int groupId)
         {
@@ -59,9 +68,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        ///
+        /// Method for getting the results of the search.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="criteria">The criteria to search for.</param>
+        /// <returns>The search results of the search performed.</returns>
         public virtual JsonResult GetResults(TViewModel criteria)
         {
             PermissionCheck(criteria.GroupId);
@@ -102,40 +112,42 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Opportunity for inheritors of this class to populate properties specific to that controllers view model
+        /// Opportunity for inheritors of this class to populate properties specific to that controllers view model.
         /// </summary>
         protected abstract void PopulateConcreteViewModelSpecificProperties();
 
         /// <summary>
-        /// Opportunity for child classes to provide a list of properties of the document it wants to eager load
+        /// Opportunity for child classes to provide a list of properties of the document it wants to eager load.
         /// </summary>
-        /// <returns>Comma delimited list of properties to eager load</returns>
+        /// <returns>Comma delimited list of properties to eager load.</returns>
         protected abstract string GetDocumentPropertiesToEagerLoad();
 
         /// <summary>
-        /// Convert the domain model returned in search to the view model for displaying
+        /// Convert the domain model returned in search to the view model for displaying.
         /// </summary>
-        /// <param name="document"></param>
-        /// <returns></returns>
-        /// <remarks>Return string.empty if you don't wish to include any properties</remarks>
+        /// <param name="document">The document type to convert.</param>
+        /// <returns>Search hit view model.</returns>
+        /// <remarks>Return string.empty if you don't wish to include any properties.</remarks>
         protected abstract TSearchHit ConvertToSearchHitViewModel(TDocument document);
 
         /// <summary>
-        /// Opportunity for the base class to sort the results retrieved before sending
+        /// Opportunity for the base class to sort the results retrieved before sending.
         /// </summary>
-        /// <param name="results"></param>
+        /// <param name="results">The results to sort.</param>
+        /// <returns>Sorted documents.</returns>
         protected abstract IEnumerable<TDocument> SortResults(IEnumerable<TDocument> results);
 
         /// <summary>
         /// Method that runs before actions run.
         /// Should have permission attributes or code that checks the user has permission for the type of search.
         /// </summary>
+        /// <param name="groupId">The Id of the group to perform the permission check.</param>
         protected abstract void PermissionCheck(int groupId);
 
         /// <summary>
-        /// Builds the specification from the view model
+        /// Builds the specification from the view model.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A built search specification.</returns>
         protected SpecificationBuilder<TDocument> BuildSearchSpecificationFromViewModel()
         {
             var specificationBuilder = new SpecificationBuilder<TDocument>();
@@ -146,11 +158,16 @@ namespace Nato.Cms.App.Web.Controllers
             return specificationBuilder;
         }
 
+        /// <summary>
+        /// Method for adding concrete specifications to the builder.
+        /// </summary>
+        /// <param name="specificationBuilder">The builder to add concrete specifications to.</param>
         protected abstract void AddConcreteSpecificationsToBuilder(SpecificationBuilder<TDocument> specificationBuilder);
 
         /// <summary>
-        /// Builds the view model to be returned
+        /// Builds the view model to be returned.
         /// </summary>
+        /// <param name="groupId">The Id of the group to build the view model with.</param>
         private void BuildViewModel(int groupId)
         {
             var group = GetRepository<Group>().Get(groupId);
@@ -160,7 +177,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populates the originators select list
+        /// Populates the originators select list.
         /// </summary>
         private void PopulateOriginatorSelectList()
         {
@@ -172,7 +189,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populates the select lists common to all search view models
+        /// Populates the select lists common to all search view models.
         /// </summary>
         private void PopulateSearchViewModelSelectLists()
         {
@@ -181,7 +198,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populates the meeting select list
+        /// Populates the meeting select list.
         /// </summary>
         private void PopulateMeetingSelectList()
         {
@@ -194,9 +211,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Adds specification criteria common to all searches to the builder
+        /// Adds specification criteria common to all searches to the builder.
         /// </summary>
-        /// <param name="specificationBuilder"></param>
+        /// <param name="specificationBuilder">The builder to add common specifications to.</param>
         private void AddCommonSpecificationsToBuilder(SpecificationBuilder<TDocument> specificationBuilder)
         {
             if (!string.IsNullOrEmpty(ViewModel.Title))

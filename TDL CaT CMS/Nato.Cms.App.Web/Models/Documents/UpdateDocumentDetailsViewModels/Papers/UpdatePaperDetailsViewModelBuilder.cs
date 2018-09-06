@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
     /// <summary>
     /// Builder for creating a <see cref="UpdatePaperDetailsViewModel"/>.
     /// </summary>
-    public class UpdatePaperDetailsViewModelBuilder : BaseUpdateCapabilityTeamDocumentDetailsViewModelBuilder
+    public class UpdatePaperDetailsViewModelBuilder : BaseUpdateDocumentDetailsViewModelBuilder
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdatePaperDetailsViewModelBuilder"/> class.

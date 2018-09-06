@@ -29,7 +29,14 @@ else
             {
                 <tr data-action-id="@recordAction.Id">
                     <td>@Html.DisplayFor(model => recordAction.Position)</td>
-                    <td>@Html.DisplayFor(model => recordAction.Description)</td>
+                    <td>@Html.DisplayFor(model => recordAction.Description) &nbsp;
+                        @if (recordAction.UseMeetingsSecurityClassification)
+                        {
+                            <a href="#" data-toggle="tooltip" title="This action has explicit Classification and Releasability to the Meeting.">
+                                <span class="glyphicon glyphicon-lock"></span>
+                            </a>
+                        }
+                    </td>
                     <td>
                         @Html.EnumDropDownListFor(
                             model => recordAction.Status,
@@ -103,7 +110,7 @@ else
 <script>
     $(document).ready(function () {
         /// <summary>Bind event handlers for the panel.</summary>
-
+        $('[data-toggle="tooltip"]').tooltip(); 
         $(".recordActionStatusDropdown").change(onRecordActionStatusDropdownChange);
         $('#actionPanel .reorder-btn').click(onRecordActionReorderButtonClick);
     });
