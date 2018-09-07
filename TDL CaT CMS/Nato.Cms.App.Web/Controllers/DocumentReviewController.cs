@@ -624,7 +624,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnResult = GenerateErrorView(
                     "Global Roles Not Configured",
-                    "Global CMS Roles have not been configured. Please make sure that the Director, Deputy Director and National Co Vice Chairman roles have users associated.");
+                    "Global CMS Roles have not been configured. Please make sure that the Global Roles have users associated.");
             }
             else if (DocumentCheckedOutToUser(document))
             {

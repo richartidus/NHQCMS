@@ -144,19 +144,17 @@ namespace Nato.Cms.App.Web.Controllers
             var globalRoles = GetRepository<CmsGlobalRole>().Get();
             var manageViewModel = new CmsGlobalRoleManageViewModel()
             {
+                DeputyDirectoryUserRoleId = RetrieveUserRoleId(GlobalRole.DeputyDirector, globalRoles),
+                DeputyDirectorId = RetrieveIdForRole(GlobalRole.DeputyDirector, globalRoles),
+                ChairmanUserRoleId = RetrieveUserRoleId(GlobalRole.NationalCoViceChairman, globalRoles),
+                ChairmanId = RetrieveIdForRole(GlobalRole.NationalCoViceChairman, globalRoles),
+                DirectorUserRoleId = RetrieveUserRoleId(GlobalRole.Director, globalRoles),
+                DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles),
+                IHubUsers = RetrieveIHubUsers(globalRoles),
+                Users = GetUsersSelectList(),
+                DgimsUserRoleId = RetrieveUserRoleId(GlobalRole.Dgims, globalRoles),
+                DgimsId = RetrieveIdForRole(GlobalRole.Dgims, globalRoles)
             };
-            manageViewModel.DeputyDirectoryUserRoleId = RetrieveUserRoleId(GlobalRole.DeputyDirector, globalRoles);
-            manageViewModel.DeputyDirectorId = RetrieveIdForRole(GlobalRole.DeputyDirector, globalRoles);
-
-            manageViewModel.ChairmanUserRoleId = RetrieveUserRoleId(GlobalRole.NationalCoViceChairman, globalRoles);
-            manageViewModel.ChairmanId = RetrieveIdForRole(GlobalRole.NationalCoViceChairman, globalRoles);
-
-            manageViewModel.DirectorUserRoleId = RetrieveUserRoleId(GlobalRole.Director, globalRoles);
-            manageViewModel.DirectorUserId = RetrieveIdForRole(GlobalRole.Director, globalRoles);
-
-            manageViewModel.IHubUsers = RetrieveIHubUsers(globalRoles);
-
-            manageViewModel.Users = GetUsersSelectList();
 
             return manageViewModel;
         }
