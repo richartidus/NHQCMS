@@ -164,6 +164,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
                 new DgwmWorkflowReviewLine(DgwmReviewerType.BranchHead),
                 new DgwmWorkflowReviewLine(DgwmReviewerType.C3BSecretary),
                 new DgwmWorkflowReviewLine(DgwmReviewerType.GroupChairman),
+                new DgwmWorkflowReviewLine(DgwmReviewerType.Dgims),
                 new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector),
                 new DgwmWorkflowReviewLine(DgwmReviewerType.NationalCoViceChairman),
                 new DgwmWorkflowReviewLine(DgwmReviewerType.Director),

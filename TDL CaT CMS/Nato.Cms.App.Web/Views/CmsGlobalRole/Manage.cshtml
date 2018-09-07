@@ -71,6 +71,24 @@
                 </td>
             </tr>
             <tr>
+                <td>DGIMS</td>
+                <td>
+                    <div class="row">
+                        <div class="col-md-6">
+                            @Html.HiddenFor(m => m.DgimsUserRoleId)
+                            @if (Model.DgimsId == 0 || Model.DgimsId == null)
+                            {
+                                @Html.DropDownListFor(m => m.DgimsId, Model.Users, string.Empty, new { @class = "form-control" })
+                            }
+                            else
+                            {
+                                @Html.DropDownListFor(m => m.DgimsId, Model.Users, new { @class = "form-control" })
+                            }
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
                 <td>
                     iHub Publishing
                 </td>

@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the name of the main reults view of a search operation.
         /// </summary>
-        protected override string ResultsParialViewName
+        protected override string ResultsPartialViewName
         {
             get { return "_MeetingDocumentsPartial"; }
         }

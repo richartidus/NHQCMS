@@ -378,7 +378,10 @@ namespace Nato.Cms.App.Web.Controllers
                                 Position = nextPosition++,
                                 Description = recordAction.Description,
                                 CarriedOverFrom = recordAction,
-                                MeetingRaisedAt = recordAction.MeetingRaisedAt
+                                MeetingRaisedAt = recordAction.MeetingRaisedAt,
+                                InheritMeetingsSecurity = recordAction.InheritMeetingsSecurity,
+                                Classification = recordAction.Classification,
+                                Releasability = recordAction.Releasability
                             };
                             GetRepository<AgendaAction>().Save(agendaAction);
 
@@ -403,7 +406,10 @@ namespace Nato.Cms.App.Web.Controllers
                                 AgendaAgendaItem = agendaAgendaItem,
                                 Position = nextPosition++,
                                 Description = $"Note the status of {nextMeeting.Group.Name} Action Item {recordActionItem.FormattedNumber}",
-                                MeetingRaisedAt = agendaAgendaItem.AgendaSectionHeader.Agenda.Meeting
+                                MeetingRaisedAt = agendaAgendaItem.AgendaSectionHeader.Agenda.Meeting,
+                                InheritMeetingsSecurity = recordActionItem.RecordAction.InheritMeetingsSecurity,
+                                Classification = recordActionItem.RecordAction.Classification,
+                                Releasability = recordActionItem.RecordAction.Releasability
                             };
                             GetRepository<AgendaAction>().Save(agendaAction);
 

@@ -536,6 +536,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for getting a view page with all the documents under a comment period or silence procedure.
+        /// </summary>
+        /// <returns>A view page of all the documents under a comment period or silence procedure.</returns>
+        [HttpGet]
+        [RequireNatoUser]
+        public ActionResult DocumentsUnderCommentOrSilence()
+        {
+            var builder = new DocumentUnderCommentOrSilenceDisplayViewModelBuilder(_documentPermissionServiceFactory, _imsDocumentService, GetCurrentUser());
+
+            var viewModel = builder
+                .Build();
+
+            return View(viewModel);
+        }
+
+        /// <summary>
         /// Returns a view for creating an extension for a document
         /// </summary>
         /// <param name="id">Id of the document to create an extension for</param>
