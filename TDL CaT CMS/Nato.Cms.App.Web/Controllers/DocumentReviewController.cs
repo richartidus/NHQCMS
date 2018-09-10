@@ -903,7 +903,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     // Document is under silence / comment period. Update status but don't actually publish.
                     // This allows originators to be able to choose when to publish the document.
-                    document.GetUnpublishedRevision().Status = RevisionStatus.ApprovedForComments;
+                    document.GetUnpublishedRevision().SetToApprovedForComments();
                     GetRepository<ImsDocument>().Save(document);
                 }
 

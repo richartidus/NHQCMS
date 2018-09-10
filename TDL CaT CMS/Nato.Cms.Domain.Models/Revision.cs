@@ -135,9 +135,9 @@ namespace Nato.Cms.Domain.Models
         public string DocumentName => Document.RevisionDocumentName(RevisionNumber);
 
         /// <summary>
-        /// Gets or sets the status of the revision.
+        /// Gets the status of the revision.
         /// </summary>
-        public RevisionStatus Status { get; set; }
+        public RevisionStatus Status { get; private set; }
 
         /// <summary>
         /// Gets or sets the draft <see cref="File"/> for the revision.
@@ -261,6 +261,14 @@ namespace Nato.Cms.Domain.Models
         {
             Status = RevisionStatus.Approved;
             ApprovedDate = approvedDate;
+        }
+
+        /// <summary>
+        /// Sets the status of the revision to <see cref="RevisionStatus.ApprovedForComments"/>.
+        /// </summary>
+        public void SetToApprovedForComments()
+        {
+            Status = RevisionStatus.ApprovedForComments;
         }
 
         /// <summary>
