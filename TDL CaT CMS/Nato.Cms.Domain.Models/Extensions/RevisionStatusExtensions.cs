@@ -19,7 +19,8 @@ namespace Nato.Cms.Domain.Models.Extensions
                 RevisionStatus.Draft,
                 RevisionStatus.ApprovalPending,
                 RevisionStatus.UnderCollaboration,
-                RevisionStatus.UnderReview
+                RevisionStatus.UnderReview,
+                RevisionStatus.ApprovedForComments
             };
 
             return draftStatuses.Contains(status);
