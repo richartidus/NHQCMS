@@ -185,6 +185,10 @@
     <Compile Include="Migrations\201808131033572_AddDocumentPublishStateToImsDocument.Designer.cs">
       <DependentUpon>201808131033572_AddDocumentPublishStateToImsDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201808311607463_AddRowVersionToRecordActionComments.cs" />
+    <Compile Include="Migrations\201808311607463_AddRowVersionToRecordActionComments.Designer.cs">
+      <DependentUpon>201808311607463_AddRowVersionToRecordActionComments.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -193,6 +197,7 @@
     <Compile Include="Migrations\Seeders\AddAdditionalAccountRolesSeeder.cs" />
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
+    <Compile Include="Migrations\Seeders\FixRecordActionCommentPositionsSeeder.cs" />
     <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
     <Compile Include="Migrations\Seeders\SetActionsToInheritMeetingsSecuritySeeder.cs" />
@@ -404,6 +409,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201808290924262_AddSequenceStateToDgwmWorkflow.resx">
       <DependentUpon>201808290924262_AddSequenceStateToDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201808311607463_AddRowVersionToRecordActionComments.resx">
+      <DependentUpon>201808311607463_AddRowVersionToRecordActionComments.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

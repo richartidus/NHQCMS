@@ -71,6 +71,11 @@ namespace Nato.Cms.App.Web.Models
         public SelectList NationalCoViceChairman { get; set; }
 
         /// <summary>
+        /// A select list of the DGIMS user.
+        /// </summary>
+        public SelectList Dgims { get; set; }
+
+        /// <summary>
         /// A boolean value as to whether the view should allow editing of the line
         /// </summary>
         public bool EditReviewer { get; set; }

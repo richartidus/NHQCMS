@@ -75,6 +75,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             // Sets ActionOfficersNotified to true by default.
             new SetActionOfficersNotifiedToTrueSeeder(context).Seed();
 
+            // Fixes duplicate positions on RecordActionComments.
+            new FixRecordActionCommentPositionsSeeder(context).Seed();
+
             // Sets the values for DocumentPublishState.
             new SetDocumentPublishStateOnImsDocumentsSeeder(context).Seed();
 

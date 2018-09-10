@@ -128,15 +128,22 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult CommentRecordActionModal(CommentRecordActionViewModel viewModel)
         {
             var actionToComment = _recordActionService.Get(viewModel.RecordActionId);
+            Logger.Debug($"Will add comment to {nameof(RecordAction)} '{actionToComment.Id}'");
+
             var result = ManageModal(actionToComment.Id);
 
             try
             {
+                var nextCommentPosition = actionToComment.GetNextCommentPosition();
+                Logger.Debug($"Adding comment with position of '{nextCommentPosition}'");
+
                 actionToComment.Comments.Add(new RecordActionComment
                 {
                     Comment = viewModel.Comment,
-                    Position = actionToComment.GetNextCommentPosition()
+                    Position = nextCommentPosition
                 });
+
+                Logger.Info($"Saving comment with position of '{nextCommentPosition}' to {nameof(RecordAction)} '{actionToComment.Id}'");
                 _recordActionService.Save(actionToComment);
             }
             catch (ModelInvalidException exception)

@@ -26,6 +26,12 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Allows multiple users to have the role
         /// </summary>
         [Display(Name = "iHub Publishing")]
-        iHubPublishing = 3
+        iHubPublishing = 3,
+
+        /// <summary>
+        /// Allows one user to have the role
+        /// </summary>
+        [Display(Name = "DGIMS")]
+        Dgims = 4
     }
 }
