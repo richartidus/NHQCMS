@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
@@ -72,12 +73,13 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets a value indicating whether the current <see cref="User"/> can end the Comment Period / Silence Procedure.
         /// </summary>
+        /// <remarks>Silence / comment period cannot be closed if the document has been approved, as the publish button does the same.</remarks>
         public bool CanCloseCommentPeriodOrSilenceProcedure
         {
             get
             {
                 return CanEditMetaData
-                    && DocumentState == DocumentPublishState.PublishedForComments
+                    && Draft?.RevisionStatus != RevisionStatus.ApprovedForComments
                     && EndOfCommentOrSilenceDate > DateTime.UtcNow;
             }
         }

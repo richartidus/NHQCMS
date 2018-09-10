@@ -1,0 +1,62 @@
+﻿@model Nato.Cms.App.Web.Models.Documents.PublishDraftViewModel
+@{
+    const string formId = "publishDraftModal";
+
+    var ajax = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax",
+        HttpMethod = "post"
+    };
+}
+
+@using (Ajax.BeginForm("PublishDraftForDocument", new { id = Model.DocumentId }, ajax, new { id = formId }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.DocumentId)
+    <div class="modal-body">
+        <div class="alert alert-warning">
+            <span class="glyphicon glyphicon-alert"></span>
+            <strong>Warning!</strong> This document is still under a Silence Procedure / Comment Period. Publishing the document will close the Silence Procedure / Comment Period.
+        </div>
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-2" />
+                <col class="col-xs-6" />
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.DocumentNumber)</td>
+                    <td>@Html.DisplayTextFor(model => model.DocumentNumber)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-warning">Publish Anyway</button>
+    </div>
+}
+
+<script>
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+        $("#@formId").replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax(responseDetails) {
+        /// <summary>Closes the modal and reloads the action item panel on successful response.</summary>
+
+        $("#@formId").replaceWith(responseDetails);
+        $('#@formId').trigger('revisionPublished');
+    }
+</script>

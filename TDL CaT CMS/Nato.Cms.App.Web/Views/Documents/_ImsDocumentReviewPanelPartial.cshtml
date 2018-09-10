@@ -21,6 +21,10 @@
                     {
                         <span>No review is in progress for this document. To start the review, the current collaboration phase must have finished.</span>
                     }
+                    else if (Model.Draft.RevisionStatus == RevisionStatus.ApprovedForComments)
+                    {
+                        <span>The review process for this document has already been completed and approved for publishing. Use the Publish button in the Draft Revision panel above to publish the document.</span>
+                    }
                     else
                     {
                         <span>No review is in progress for this document. To begin a new review, click the Start Review button below.</span>
@@ -47,7 +51,7 @@
         <div class="panel-footer">
             @if (Model.Workflow == null)
             {
-                if (!Model.IsCheckedOutToUser && Model.Draft.RevisionStatus != RevisionStatus.UnderCollaboration)
+                if (!Model.IsCheckedOutToUser && Model.Draft.RevisionStatus != RevisionStatus.UnderCollaboration && Model.Draft.RevisionStatus != RevisionStatus.ApprovedForComments)
                 {
                     @Html.ActionLink("Start Review", "Start", "DocumentReview", new { @id = Model.Id }, new { @class = "btn btn-default" })
                 }

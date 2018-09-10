@@ -122,7 +122,4 @@
     Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
 }
 
-@if (Model.DocumentState == Nato.Cms.Domain.Models.Enums.DocumentPublishState.Unpublished)
-{
-    Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model);
-}
+@{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
