@@ -15,7 +15,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 

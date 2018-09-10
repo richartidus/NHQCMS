@@ -382,7 +382,6 @@
     <Compile Include="Models\DistributionLists\PeoplePickerViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialViewModel.cs" />
     <Compile Include="Models\Ac322\Ac322DocumentAttachmentPartialItemViewModel.cs" />
-    <Compile Include="Models\DocumentReview\PublishDocumentAnywayViewModel.cs" />
     <Compile Include="Models\DocumentReview\RetractReviewViewModel.cs" />
     <Compile Include="Models\DocumentReview\SequenceContextModel.cs" />
     <Compile Include="Models\Documents\CapabilityTeamOptionViewModel.cs" />
