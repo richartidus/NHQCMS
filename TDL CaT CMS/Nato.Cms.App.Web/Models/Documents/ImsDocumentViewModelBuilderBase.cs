@@ -98,26 +98,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         protected abstract void AddAdditionalConcretePropertiesToViewModel();
 
-        protected override bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
-        {
-            var documentStatusValid = draftRevision.Status == RevisionStatus.ApprovedForComments;
-            var userValid = false;
-            try
-            {
-                userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id;
-            }
-            catch (GroupAccountNotFoundException)
-            {
-                userValid = Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
-                    .Any(collaborator => collaborator.User.Id == User.Id);
-            }
-            catch (NotSupportedException)
-            {
-            }
-
-            return documentStatusValid && userValid;
-        }
-
+        /// <summary>
+        /// Get draft buttons for a document which is not currently being collaborated on.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get the buttons of.</param>
+        /// <returns>Buttons to show if the document is not being collaborated on.</returns>
         protected override DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
         {
             var buttonsToShow = DocumentDraftButtons.None;
@@ -135,6 +120,32 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
 
             return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Determines whether the user can publish the document
+        /// </summary>
+        /// <param name="draftRevision">Revision that will be </param>
+        /// <param name="fileCheckedOut">Whether the file is checked out.</param>
+        /// <returns>Result of query</returns>
+        protected override bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
+        {
+            var documentStatusValid = draftRevision.Status == RevisionStatus.ApprovedForComments && fileCheckedOut == false;
+            var userValid = false;
+            try
+            {
+                userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id;
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                userValid = Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
+                    .Any(collaborator => collaborator.User.Id == User.Id);
+            }
+            catch (NotSupportedException)
+            {
+            }
+
+            return documentStatusValid && userValid;
         }
     }
 }
