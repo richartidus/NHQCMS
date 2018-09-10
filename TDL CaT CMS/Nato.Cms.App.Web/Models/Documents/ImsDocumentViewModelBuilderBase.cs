@@ -42,9 +42,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (ImsDocument.EndOfCommentOrSilence != null)
             {
-                ImsViewModel.EndOfCommentOrSilence =
-                    ImsDocument.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
-                ImsViewModel.EndOfCommentOrSilenceDate = ImsDocument.EndOfCommentOrSilence.Value;
+                ImsViewModel.EndOfCommentOrSilence = ImsDocument.EndOfCommentOrSilence.Value;
             }
 
             var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(ImsDocument.GetLatestCreatedRevision());
