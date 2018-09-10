@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets a value indicating whether the current <see cref="User"/> can end the Comment Period / Silence Procedure.
         /// </summary>
-        /// <remarks>Silence / comment period cannot be closed if the document has been approved, as the publish button does the same.</remarks>
+        /// <remarks>Silence / comment period cannot be closed if the document has been ApprovedForComments, as the publish button does the same.</remarks>
         public bool CanCloseCommentPeriodOrSilenceProcedure
         {
             get
