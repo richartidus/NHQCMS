@@ -37,32 +37,23 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
-        /// Service for interaction with <see cref="ImsDocument"/> entities.
-        /// </summary>
-        private readonly IImsDocumentService _imsDocumentService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="notificationService">Service to use for creating notifications</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
-        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         public DocumentReviewController(
             ILogger logger,
             UnitOfWork unitOfWork,
             INotificationService notificationService,
-            IDocumentRevisionService documentRevisionService,
-            IImsDocumentService imsDocumentService)
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
-            _imsDocumentService = imsDocumentService
-                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
         }
 
         /// <summary>
@@ -621,67 +612,6 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
             ModelState.Clear();
             return PartialView("DisplayTemplates/_EditReviewLines", viewModel);
-        }
-
-        /// <summary>
-        /// Method for getting the confirmation modal for publishing a document.
-        /// </summary>
-        /// <param name="id">The Id of the Document to publish.</param>
-        /// <returns>The confirmation modal.</returns>
-        public ActionResult PublishDocumentAnywayModal(int id)
-        {
-            var returnResult = PartialView("_PublishDocumentAnywayConfirmationModal", new PublishDocumentAnywayViewModel(id));
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Method for publishing the document despite the ongoing Comment Period / Silence Procedure.
-        /// </summary>
-        /// <param name="model">The view model to get the document Id from.</param>
-        /// <returns>An <see cref="ActionResult"/>.</returns>
-        public ActionResult PublishDocumentAnyway(PublishDocumentAnywayViewModel model)
-        {
-            var returnResult = default(ActionResult);
-
-            var workflow = UnitOfWork.GetRepository<DgwmWorkflow>()
-                .UnderlyingDbSet()
-                .Single(x => x.Document.Id == model.Id);
-            var document = _imsDocumentService.Get(model.Id);
-
-            document.ActionType = ImsDocumentActionType.None;
-            document.EndOfCommentOrSilence = null;
-            _imsDocumentService.Save(document);
-            var workflowProcess = new DgwmWorkflowProcess(workflow);
-            Publish(workflow.Id, workflowProcess);
-
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Method for publishing the document.
-        /// </summary>
-        /// <param name="documentId">The Id of the document to publish.</param>
-        /// <returns>An <see cref="ActionResult"/>.</returns>
-        public ActionResult PublishDocument(int documentId)
-        {
-            var returnResult = default(ActionResult);
-
-            var workflow = UnitOfWork.GetRepository<DgwmWorkflow>()
-                .UnderlyingDbSet()
-                .Single(x => x.Document.Id == documentId);
-            var document = _imsDocumentService.Get(documentId);
-
-            document.ActionType = ImsDocumentActionType.None;
-            document.EndOfCommentOrSilence = null;
-            _imsDocumentService.Save(document);
-            var workflowProcess = new DgwmWorkflowProcess(workflow);
-            Publish(workflow.Id, workflowProcess);
-            returnResult = RedirectToAction("Document", "Documents", new { id = documentId });
-            TempData["Message"] = new ProcessViewModelMessage(
-                MessageType.Success,
-                $"Successfully published Document: {document.DocumentNumber}.");
-
-            return returnResult;
         }
 
         /// <summary>

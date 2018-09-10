@@ -259,8 +259,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    ValidateActionType(ac322ToUpdate, viewModel);
-
                     var ac322UpdateService = new Ac322MetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
                     var newAc322 = new UpdateAc322MetadataDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService)
                         .WithViewModel(model)
@@ -283,27 +281,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Method for validating the action type.
-        /// </summary>
-        /// <param name="imsDocument">The document to validate.</param>
-        /// <param name="viewModel">The view model to validate.</param>
-        private void ValidateActionType(ImsDocument imsDocument, UpdateAc322MetadataViewModel viewModel)
-        {
-            if (imsDocument.ActionType != ImsDocumentActionType.None &&
-                viewModel.ActionType == ImsDocumentActionType.None)
-            {
-                _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(imsDocument);
-            }
-            else if (imsDocument.ActionType == ImsDocumentActionType.None &&
-                viewModel.ActionType != ImsDocumentActionType.None &&
-                imsDocument.DocumentState == DocumentPublishState.AwaitingPublishing)
-            {
-                imsDocument.DocumentState = DocumentPublishState.PublishedForComments;
-                _imsDocumentService.Save(imsDocument);
-            }
         }
     }
 }

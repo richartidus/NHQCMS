@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -83,11 +81,6 @@ namespace Nato.Cms.App.Web.Models
                     && EndOfCommentOrSilenceDate > DateTime.UtcNow;
             }
         }
-
-        /// <summary>
-        /// Gets or sets what state the document is in.
-        /// </summary>
-        public DocumentPublishState DocumentState { get; set; }
 
         /// <summary>
         /// Gets or sets the end date of the comment period / silence procedure in date type rather than string.

@@ -88,7 +88,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 imsDocument.EndOfCommentOrSilence = DateTime.UtcNow;
                 imsDocument.ActionOfficersNotified = true;
                 imsDocument.ActionType = ImsDocumentActionType.None;
-                imsDocument.DocumentState = DocumentPublishState.AwaitingPublishing;
                 Save(imsDocument);
             }
             else

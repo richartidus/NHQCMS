@@ -737,7 +737,6 @@
     <Content Include="Views\DocumentActionComment\_Comment.cshtml" />
     <Content Include="Views\DocumentActionComment\_CommentModal.cshtml" />
     <Content Include="Views\DocumentActionComment\_CommentContainer.cshtml" />
-    <Content Include="Views\DocumentReview\_PublishDocumentAnywayConfirmationModal.cshtml" />
     <Content Include="Views\Branch\Index.cshtml" />
     <Content Include="Views\Branch\Archived.cshtml" />
     <Content Include="Views\Branch\New.cshtml" />

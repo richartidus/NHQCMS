@@ -63,9 +63,6 @@
                             case RevisionStatus.ApprovedForComments:
                                 <p class="form-control-static">Under Comment Period / Silence Procedure</p>
                                 break;
-                            case RevisionStatus.AwaitingPublishing:
-                                <p class="form-control-static">Awaiting Publishing</p>
-                                break;
                         }
                     </div>
                 </div>
@@ -204,29 +201,6 @@
                 "Collaboration",
                 new { id = Model.CollaborationId },
                 new { @class = "btn btn-warning" })
-        }
-        @if (Model.CanPublish)
-        {
-            if (Model.RevisionStatus == RevisionStatus.ApprovedForComments)
-            {
-                @Ajax.ModalLink(
-                    "Publish Anyway",
-                    $"Publish {Model.DocumentNumber}?",
-                    "PublishDocumentAnywayModal",
-                    "DocumentReview",
-                    new { id = Model.DocumentId },
-                    new { @class = "btn btn-primary"})
-            }
-            else if (Model.RevisionStatus == RevisionStatus.AwaitingPublishing)
-            {
-                @Html.ActionLink(
-                    "Publish",
-                    "PublishDocument",
-                    "DocumentReview",
-                    new { documentId = Model.DocumentId },
-                    new { @class = "btn btn-primary"})
-            }
-
         }
     </div>
 </div>
