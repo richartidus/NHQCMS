@@ -78,9 +78,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             // Fixes duplicate positions on RecordActionComments.
             new FixRecordActionCommentPositionsSeeder(context).Seed();
 
-            // Sets the values for DocumentPublishState.
-            new SetDocumentPublishStateOnImsDocumentsSeeder(context).Seed();
-
             // Sets all base actions to inherit Releasability and Classification from Meeting.
             new SetActionsToInheritMeetingsSecuritySeeder(context).Seed();
         }
