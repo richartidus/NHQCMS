@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Service to use when checking if a user has permissions on a document.
         /// </summary>
-        protected IDocumentPermissionService _documentPermissionService;
+        private IDocumentPermissionService _documentPermissionService;
 
         /// <summary>
         /// Service to use when a document has a collaboration associated to it.
