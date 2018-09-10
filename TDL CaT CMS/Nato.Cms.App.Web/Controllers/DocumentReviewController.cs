@@ -620,11 +620,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult returnResult;
 
-            if (NoGlobalRoles())
+            if (GlobalRolesNotConfigured())
             {
                 returnResult = GenerateErrorView(
                     "Global Roles Not Configured",
-                    "Global CMS Roles have not been configured. Please make sure that the Global Roles have users associated.");
+                    "Global CMS Roles have not been fully configured. Please make sure that all Global Roles have users associated.");
             }
             else if (DocumentCheckedOutToUser(document))
             {
@@ -708,13 +708,43 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Query function that determines if there are global roles in the system
+        /// Query function that determines if all global roles are configured in the system
         /// </summary>
         /// <returns>Result of query</returns>
-        private bool NoGlobalRoles()
+        private bool GlobalRolesNotConfigured()
         {
-            var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
-            return !globalRoles.Any();
+            var rolesNotConfigured = false;
+
+            var globalRoles = GetRepository<CmsGlobalRole>().Get();
+
+            // Check to ensure only one user exists for each role.
+            if (globalRoles.SingleOrDefault(globalRole => globalRole.Role == GlobalRole.DeputyDirector) == null)
+            {
+                rolesNotConfigured = true;
+            }
+
+            if (globalRoles.SingleOrDefault(globalRole => globalRole.Role == GlobalRole.Dgims) == null)
+            {
+                rolesNotConfigured = true;
+            }
+
+            if (globalRoles.SingleOrDefault(globalRole => globalRole.Role == GlobalRole.Director) == null)
+            {
+                rolesNotConfigured = true;
+            }
+
+            if (globalRoles.SingleOrDefault(globalRole => globalRole.Role == GlobalRole.NationalCoViceChairman) == null)
+            {
+                rolesNotConfigured = true;
+            }
+
+            // iHub Publishing can have many users, so check for any instead of checking for single.
+            if (globalRoles.Any(globalRole => globalRole.Role == GlobalRole.iHubPublishing) == false)
+            {
+                rolesNotConfigured = true;
+            }
+
+            return rolesNotConfigured;
         }
 
         /// <summary>
