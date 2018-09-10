@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Models
         public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
-        /// Gets or sets the end date of the comment period / silence procedure in date type rather than string.
+        /// Gets or sets the end date of the comment period / silence procedure.
         /// </summary>
         [DisplayName("End of Comment/Silence")]
         [DisplayFormat(DataFormatString = "{0:dd MMM yyyy hh:mm}")]
