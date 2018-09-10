@@ -35,6 +35,13 @@ namespace Nato.Cms.App.Web.Models
         public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
+        /// Gets or sets the end date of the comment period / silence procedure in date type rather than string.
+        /// </summary>
+        [DisplayName("End of Comment/Silence")]
+        [DisplayFormat(DataFormatString = "{0:dd MMM yyyy hh:mm}")]
+        public DateTime EndOfCommentOrSilence { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether an action sheet is required.
         /// </summary>
         [DisplayName("Action Sheet")]
@@ -76,11 +83,5 @@ namespace Nato.Cms.App.Web.Models
                     && EndOfCommentOrSilence > DateTime.UtcNow;
             }
         }
-
-        /// <summary>
-        /// Gets or sets the end date of the comment period / silence procedure in date type rather than string.
-        /// </summary>
-        [DisplayFormat(DataFormatString = "{0:dd MMM yyyy hh:mm}")]
-        public DateTime EndOfCommentOrSilence { get; set; }
     }
 }
