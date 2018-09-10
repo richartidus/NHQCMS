@@ -97,10 +97,5 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets or sets the Id of the <see cref="DocumentCollaboration"/>.
         /// </summary>
         public int CollaborationId { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the user can publish the document.
-        /// </summary>
-        public bool CanPublish { get; set; }
     }
 }

@@ -288,7 +288,7 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public override Permission PublishRejectPermission
         {
-            get { throw new NotSupportedException("DGWM Documents don't support this permission"); }
+            get { return Permission.CheckOutInDgwmDraft; }
         }
 
         #endregion

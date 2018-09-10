@@ -1,10 +1,13 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -104,5 +107,44 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Opportunity for inheritors to add additional properties common to that IMS document type
         /// </summary>
         protected abstract void AddAdditionalConcretePropertiesToViewModel();
+
+        protected override bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
+        {
+            var documentStatusValid = draftRevision.Status == RevisionStatus.ApprovedForComments;
+            var userValid = false;
+            try
+            {
+                userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id;
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                userValid = Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
+                    .Any(collaborator => collaborator.User.Id == User.Id);
+            }
+            catch (NotSupportedException)
+            {
+            }
+
+            return documentStatusValid && userValid;
+        }
+
+        protected override DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            if (draftRevision.Status == RevisionStatus.ApprovedForComments && ImsDocument.ActionType != ImsDocumentActionType.None)
+            {
+                if (ImsDocument.EndOfCommentOrSilence > DateTime.UtcNow)
+                {
+                    buttonsToShow |= DocumentDraftButtons.PublishAnyway;
+                }
+                else
+                {
+                    buttonsToShow |= DocumentDraftButtons.Publish;
+                }
+            }
+
+            return buttonsToShow;
+        }
     }
 }

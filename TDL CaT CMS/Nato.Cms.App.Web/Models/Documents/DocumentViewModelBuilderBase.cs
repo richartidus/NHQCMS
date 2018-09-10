@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Service to use when checking if a user has permissions on a document.
         /// </summary>
-        private IDocumentPermissionService _documentPermissionService;
+        protected IDocumentPermissionService _documentPermissionService;
 
         /// <summary>
         /// Service to use when a document has a collaboration associated to it.
@@ -205,22 +205,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 draftViewModel.CheckedOutTo = checkedOutUser.FullName;
             }
 
-            if (!(Document is ImsDocument))
-            {
-                draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckedOut);
-            }
-            else
-            {
-                var document = _imsDocumentService.Get(Document.Id);
-                if (document.DocumentState == DocumentPublishState.PublishedForComments)
-                {
-                    draftViewModel.RevisionStatus = RevisionStatus.ApprovedForComments;
-                }
-                else if (document.DocumentState == DocumentPublishState.AwaitingPublishing)
-                {
-                    draftViewModel.RevisionStatus = RevisionStatus.AwaitingPublishing;
-                }
-            }
+            draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckedOut);
 
             ViewModel.Draft = draftViewModel;
         }
@@ -343,7 +328,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         /// <param name="draftRevision">The draft revision to get the buttons of.</param>
         /// <returns>Buttons to show if the document is not being collaborated on.</returns>
-        private DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
+        protected virtual DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
         {
             var buttonsToShow = DocumentDraftButtons.None;
 
@@ -521,7 +506,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="draftRevision">Revision that will be </param>
         /// <param name="fileCheckedOut">Whether the file is checked out.</param>
         /// <returns>Result of query</returns>
-        private bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
+        protected virtual bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
         {
             var documentStatusValid = draftRevision.Status == RevisionStatus.Draft && fileCheckedOut == false;
             var userValid = false;

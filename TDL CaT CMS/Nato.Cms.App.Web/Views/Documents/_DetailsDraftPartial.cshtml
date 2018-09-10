@@ -120,6 +120,17 @@
                 new { @class = "btn btn-default" },
                 AjaxModalSize.Medium)
         }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.PublishAnyway))
+        {
+            @Ajax.ModalLink(
+                "Publish Anyway",
+                "Publish",
+                "PublishDraftModal",
+                "Documents",
+                new { id = Model.DocumentId },
+                new { @class = "btn btn-warning" },
+                AjaxModalSize.Medium)
+        }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
         {
             @Html.ActionLink("Request Publish", "RequestPublish", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
