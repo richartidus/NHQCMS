@@ -32,7 +32,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
             {
                 documentWorkflow = new Ac322DocumentWorkflow(unitOfWork, (Ac322Document)document, documentRevisionService);
             }
-            else if (documentType == typeof(ImsDocument))
+
+            // Any document based on ImsDocument should use the IMS workflow, so check the base type instead.
+            else if (documentType.BaseType == typeof(ImsDocument))
             {
                 documentWorkflow = new ImsDocumentWorkflow(unitOfWork, (ImsDocument)document, documentRevisionService);
             }
