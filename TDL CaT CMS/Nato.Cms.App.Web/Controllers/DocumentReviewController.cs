@@ -894,9 +894,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = domainModel.Workflow.Document;
 
-                if (document.ActionType == ImsDocumentActionType.None)
+                if (document.ActionType == ImsDocumentActionType.None || (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence < DateTime.UtcNow))
                 {
-                    // Document is not under silence / comment period. Immediately publish.
+                    // Document is not under silence / comment period, or period has passed. Immediately publish.
                     documentWorkflowFactory.Publish(GetCurrentUser());
                 }
                 else
