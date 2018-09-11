@@ -240,8 +240,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 // Hide delete draft if under active collaboration or active review.
                 var draftRevision = Document.GetUnpublishedRevision();
-                if (draftRevision.Status != RevisionStatus.UnderCollaboration
-                    && draftRevision.Status != RevisionStatus.UnderReview)
+                if (draftRevision.Status.IsDeletable())
                 {
                     buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Delete);
                 }
