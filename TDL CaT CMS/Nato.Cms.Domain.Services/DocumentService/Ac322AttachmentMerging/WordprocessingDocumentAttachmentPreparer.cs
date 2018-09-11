@@ -425,11 +425,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentAnnex))
             {
-                documentType = "Annex";
+                documentType = "ANNEX";
             }
             else if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
             {
-                documentType = "Enclosure";
+                documentType = "ENCLOSURE";
             }
             else
             {
