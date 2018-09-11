@@ -300,9 +300,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                 new Run(
                     new RunProperties(
                         new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
-                    new Text($"{GetHeaderDocumentType()} {_ac322DocumentAttachment.Position} to")),
                         new FontSize { Val = "24" },
                         new FontSizeComplexScript { Val = "24" }),
+                    new Text($"{GetHeaderDocumentType()} {_ac322DocumentAttachment.Position}")),
                 new Run(
                     new RunProperties(
                         new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
