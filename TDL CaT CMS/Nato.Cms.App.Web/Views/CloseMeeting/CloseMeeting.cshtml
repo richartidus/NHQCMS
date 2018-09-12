@@ -160,31 +160,42 @@
             The following documents are currently in draft.
             These draft documents will be migrated to the new meeting when the current meeting is closed.
         </p>
-
-        <table class="table table-condensed table-striped sortable-table">
-            <thead>
-                <tr>
-                    <th>Current Document Number</th>
-                    <th>New Document Number</th>
-                    <th>Type</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var documentNumberChange in Model.DocumentNumberChanges)
-                {
+        @if (Model.DocumentNumberChanges != null)
+        {
+            <table class="table table-condensed table-striped sortable-table">
+                <thead>
                     <tr>
-                        <td>@Html.ActionLink(
-                           documentNumberChange.CurrentDocumentNumber,
-                           "Document",
-                           "Documents",
-                           new { id = documentNumberChange.DocumentId },
-                           null)</td>
+                        <th>Current Document Number</th>
+                        <th>New Document Number</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var documentNumberChange in Model.DocumentNumberChanges)
+                    {
+                        <tr>
+                            <td>
+                                @Html.ActionLink(
+                            documentNumberChange.CurrentDocumentNumber,
+                            "Document",
+                            "Documents",
+                            new { id = documentNumberChange.DocumentId },
+                            null)
+                        </td>
                         <td>@documentNumberChange.NewDocumentNumber</td>
                         <td>@documentNumberChange.DocumentType</td>
                     </tr>
                 }
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-warning" role="alert">
+                <span class="glyphicon glyphicon-warning-sign"></span>
+                Cannot migrate documents until next meeting has been planned.
+            </div>
+        }
     </div>
 </div>
 
