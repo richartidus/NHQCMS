@@ -186,27 +186,31 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new CloseMeetingViewModel();
             var meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id);
+                viewModel.Meeting = meeting;
+                viewModel.MeetingId = meeting.Id;
+                viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
+                viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
+                viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
+                viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
+                viewModel.ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting);
 
-            viewModel.Meeting = meeting;
-            viewModel.MeetingId = meeting.Id;
-            viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
-            viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
-            viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
-            viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
-            viewModel.ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting);
-
-            // Populate list of drafts that will be migrated when the meeting is closed.
-            viewModel.DocumentNumberChanges = GetDocumentNumberChangeViewModel(meeting);
-
-            if (viewModel.ANewMeetingHasBeenOpened)
+            var nextMeeting = GetGroupsNextMeeting(meeting.Id);
+            if (nextMeeting != null)
             {
-                var nextMeeting = GetGroupsNextMeeting(meeting.Id);
+                // Populate list of drafts that will be migrated when the meeting is closed.
+                viewModel.DocumentNumberChanges = GetDocumentNumberChangeViewModel(meeting);
 
-                var votingDateHelper = new MeetingDatesHelper(nextMeeting);
-                var meetingDates = votingDateHelper.GetDefaultDates();
-                viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
-                viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
-
+                if (viewModel.ANewMeetingHasBeenOpened)
+                {
+                    var votingDateHelper = new MeetingDatesHelper(nextMeeting);
+                    var meetingDates = votingDateHelper.GetDefaultDates();
+                    viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
+                    viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
+                }
+            }
+            else
+            {
+                viewModel.ANewMeetingHasBeenOpened = false;
             }
 
             return View(viewModel);
