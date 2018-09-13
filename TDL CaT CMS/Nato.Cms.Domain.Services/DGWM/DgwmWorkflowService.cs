@@ -46,6 +46,7 @@ namespace Nato.Cms.Domain.Services.DGWM
                     UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.DeputyDirector, GlobalRole.DeputyDirector);
                     UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.NationalCoViceChairman, GlobalRole.NationalCoViceChairman);
                     UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Director, GlobalRole.Director);
+                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Dgims, GlobalRole.Dgims);
 
                     workflow.ReviewerLines = reviewLinesToUpdate;
 
