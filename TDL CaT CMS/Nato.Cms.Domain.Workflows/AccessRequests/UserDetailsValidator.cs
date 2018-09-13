@@ -46,6 +46,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorGroupRequired = "Group is required.";
 
         /// <summary>
+        /// Error shown when a user tries to request access to NHQC3S as a Non-Nato user.
+        /// </summary>
+        public const string ErrorNonNatoRequestingNHQC3S = "Cannot request access to NHQC3S as a Non-Nato user.";
+
+        /// <summary>
         /// Error shown when user type is required but missing.
         /// </summary>
         public const string ErrorUserTypeRequired = "User type is required.";
