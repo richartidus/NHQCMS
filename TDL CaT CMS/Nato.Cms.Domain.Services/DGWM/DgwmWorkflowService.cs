@@ -70,10 +70,10 @@ namespace Nato.Cms.Domain.Services.DGWM
             DgwmReviewerType reviewerType,
             GlobalRole globalRole)
         {
-            var reviewLineForRole = reviewLinesToUpdate.Single(line => line.ReviewerType == reviewerType);
+            var reviewLineForRole = reviewLinesToUpdate.SingleOrDefault(line => line.ReviewerType == reviewerType);
 
             // Reviewers can be removed from roles, so only update if the line has a reviewer assigned.
-            if (reviewLineForRole.Reviewer != null)
+            if (reviewLineForRole?.Reviewer != null)
             {
                 var user = UnitOfWork.GetRepository<User>().Get(globalCmsRoleUsers.Single(role => role.Role == globalRole).UserId.Value);
                 reviewLineForRole.Reviewer = user;
