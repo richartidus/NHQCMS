@@ -124,8 +124,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         public DgwmWorkflowReviewLine ToDomainModel(DgwmWorkflowReviewLineViewModel model)
         {
             var reviewLine = default(DgwmWorkflowReviewLine);
-            if (!ReviewLineIsNew(model)
-                && model.ReviewerID.HasValue)
+            if (!ReviewLineIsNew(model))
             {
                 reviewLine = _unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
             }
@@ -138,6 +137,12 @@ namespace Nato.Cms.App.Web.Models.Converters
             {
                 var reviewer = _unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
                 reviewLine.Reviewer = reviewer;
+            }
+            else
+            {
+                // No reviewer has been selected, making this an optional line.
+                // Remove the reviewer from the domain model of the line.
+                reviewLine.Reviewer = null;
             }
 
             reviewLine.Order = model.Order;
