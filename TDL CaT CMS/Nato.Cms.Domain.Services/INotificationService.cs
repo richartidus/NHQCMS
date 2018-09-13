@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Common.Mail;
+﻿using System.Collections.Generic;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
@@ -45,5 +46,11 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
         IMailHandler GetEmailHandler();
+
+        /// <summary>
+        /// Marks the <see cref="Notification"/> passed in as read.
+        /// </summary>
+        /// <param name="unreadNotification">The <see cref="Notification"/> to mark as read.</param>
+        void MarkAsRead(Notification unreadNotification);
     }
 }
