@@ -155,17 +155,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 Result.AddFieldError(nameof(IAccessRequestViewModel.GroupId), ErrorGroupRequired);
             }
-
-            // Get the NHQC3S group to compare.
-            var nhqc3sGroup = UnitOfWork.GetRepository<Group>()
-                .UnderlyingDbSet()
-                .Single(group => group.Name == "NHQC3S");
-
-            if (_accessRequest.Status != Statuses.NATO &&
-                _accessRequest.GroupId == nhqc3sGroup.Id)
-            {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.GroupId), ErrorNonNatoRequestingNHQC3S);
-            }
         }
 
         /// <summary>
