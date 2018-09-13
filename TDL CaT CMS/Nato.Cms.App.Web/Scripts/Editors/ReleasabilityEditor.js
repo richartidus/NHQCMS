@@ -48,11 +48,9 @@ function ReleasabilityEditor(editor, modalEditor, noneName) {
         });
 
         $('form').submit(function (sender) {
-            if ($(sender.target).valid()) {
-                if ($('.releasability-dropdown').find(":selected").text() === _noneName) {
-                    $(".releasability-dropdown").removeAttr("disabled");
-                    $(".releasability-dropdown").attr("readonly", "readonly");
-                }
+            if ($('.releasability-dropdown').find(":selected").text() === _noneName) {
+                $(".releasability-dropdown").removeAttr("disabled");
+                $(".releasability-dropdown").attr("readonly", "readonly");
             }
         });
     }

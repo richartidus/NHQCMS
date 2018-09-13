@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Interfaces;
 
@@ -42,6 +43,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
+        /// Gets or sets the <see cref="Classification"/> of the <see cref="BaseAction"/>.
+        /// </summary>
+        public virtual Classification Classification { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Releasability"/> of the <see cref="BaseAction"/>.
+        /// </summary>
+        public virtual Releasability Releasability { get; set; }
+
+        /// <summary>
         /// Gets or sets the position of the Action within the <see cref="AgendaAgendaItem"/>.
         /// </summary>
         public int Position
@@ -68,6 +79,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Gets the positional context (agenda item) the action belongs to.
         /// </summary>
         public abstract IDataStoreEntity PositionContext { get; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the action will inherit the <see cref="Meeting"/>'s <see cref="Classification"/> and <see cref="Releasability"/>.
+        /// </summary>
+        public bool InheritMeetingsSecurity { get; set; }
 
         /// <summary>
         /// Gets or sets the description of the action.
@@ -101,5 +117,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                 _description = trimValue;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the row version used by EF for concurrency checks.
+        /// </summary>
+        [Timestamp]
+        public byte[] RowVersion { get; set; }
     }
 }

@@ -25,5 +25,10 @@ namespace Nato.Cms.App.Web.Models.Editors
         /// Gets or sets a list of available choices.
         /// </summary>
         public SelectList AvailableChoices { get; set; }
+
+        /// <summary>
+        /// Gets or sets the preselected items for the MultipleChoiceSelectList.
+        /// </summary>
+        public List<int> SelectedItems { get; set; }
     }
 }

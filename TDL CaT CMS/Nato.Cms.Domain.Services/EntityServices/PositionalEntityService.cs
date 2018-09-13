@@ -52,8 +52,13 @@ namespace Nato.Cms.Domain.Services.EntityServices
             entityB.Position = initialPositionEntityA;
 
             // Save the changes to the data store.
-            Save(entityA);
-            Save(entityB);
+            using (var transaction = Repository.BeginTransaction())
+            {
+                Save(entityA);
+                Save(entityB);
+
+                transaction.Commit();
+            }
         }
     }
 }

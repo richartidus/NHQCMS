@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <summary>
         /// Private member variable for the unit of work, responsible for database interaction
         /// </summary>
-        private UnitOfWork m_unitOfWork;
+        private UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DgwmWorkflowReviewLineConverter"/> class.
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 throw new ArgumentNullException("unitOfWork", "Unit of work cannot be null");
             }
 
-            m_unitOfWork = unitOfWork;
+            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -42,55 +42,13 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>Domain model, derived from a view model</returns>
         public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel, bool isActiveReviewer)
         {
-            var reviewerUsers = m_unitOfWork.GetRepository<User>().Get()
+            var reviewerUsers = _unitOfWork.GetRepository<User>().Get()
                 .Where(m => m.IsNatoSupportStaff())
                 .Select(
                     u => new
                     {
                         FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
                         Id = u.Id
-                    });
-
-            var directorUser = m_unitOfWork.GetRepository<CmsGlobalRole>()
-                .Get(m => m.Role == GlobalRole.Director)
-                .Select(
-                    r => new
-                    {
-                        FullName =
-                            string.Format(
-                                "{0} {1}, {2}",
-                                r.User.FirstName,
-                                r.User.LastName,
-                                r.User.Nationality.Abbreviation),
-                        Id = r.UserId
-                    });
-
-            var deputyDirectorUser = m_unitOfWork.GetRepository<CmsGlobalRole>()
-                .Get(m => m.Role == GlobalRole.DeputyDirector)
-                .Select(
-                    r => new
-                    {
-                        FullName =
-                            string.Format(
-                                "{0} {1}, {2}",
-                                r.User.FirstName,
-                                r.User.LastName,
-                                r.User.Nationality.Abbreviation),
-                        Id = r.UserId
-                    });
-
-            var nationalViceChairmanUser = m_unitOfWork.GetRepository<CmsGlobalRole>()
-                .Get(m => m.Role == GlobalRole.NationalCoViceChairman)
-                .Select(
-                    r => new
-                    {
-                        FullName =
-                            string.Format(
-                                "{0} {1}, {2}",
-                                r.User.FirstName,
-                                r.User.LastName,
-                                r.User.Nationality.Abbreviation),
-                        Id = r.UserId
                     });
 
             var viewModel = new DgwmWorkflowReviewLineViewModel()
@@ -103,9 +61,10 @@ namespace Nato.Cms.App.Web.Models.Converters
                     domainModel.Reviewer == null ? string.Empty : UserHelper.GetFullUserName(domainModel.Reviewer),
                 ReviewerID = domainModel.Reviewer?.Id,
                 Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
-                Director = new SelectList(directorUser, "Id", "Fullname"),
-                DeputyDirector = new SelectList(deputyDirectorUser, "Id", "Fullname"),
-                NationalCoViceChairman = new SelectList(nationalViceChairmanUser, "Id", "Fullname"),
+                Director = GetGlobalRoleUserSelectList(GlobalRole.Director),
+                DeputyDirector = GetGlobalRoleUserSelectList(GlobalRole.DeputyDirector),
+                NationalCoViceChairman = GetGlobalRoleUserSelectList(GlobalRole.NationalCoViceChairman),
+                Dgims = GetGlobalRoleUserSelectList(GlobalRole.Dgims),
                 AllowIncreaseOrder = true,
                 AllowDecreaseOrder = true,
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments,
@@ -115,7 +74,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             if (viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
             {
                 var iHubPublishingReviewers =
-                    m_unitOfWork.GetRepository<CmsGlobalRole>()
+                    _unitOfWork.GetRepository<CmsGlobalRole>()
                         .Get(roles => roles.Role == GlobalRole.iHubPublishing)
                         .Select(r => r.User);
                 viewModel.iHubPublishingReviewerNames = new List<string>();
@@ -168,7 +127,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             if (!ReviewLineIsNew(model)
                 && model.ReviewerID.HasValue)
             {
-                reviewLine = m_unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
+                reviewLine = _unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
             }
             else
             {
@@ -177,7 +136,7 @@ namespace Nato.Cms.App.Web.Models.Converters
 
             if (model.ReviewerID.HasValue)
             {
-                var reviewer = m_unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
+                var reviewer = _unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
                 reviewLine.Reviewer = reviewer;
             }
 
@@ -212,6 +171,25 @@ namespace Nato.Cms.App.Web.Models.Converters
             }
 
             return reviewLineState;
+        }
+
+        /// <summary>
+        /// Retrieve a <see cref="SelectList"/> populated with the corresponding <see cref="CmsGlobalRole"/>.
+        /// </summary>
+        /// <param name="globalRole">The <see cref="GlobalRole"/> type to retrieve.</param>
+        /// <returns>A <see cref="SelectList"/> populated with the corresponding <see cref="CmsGlobalRole"/>.</returns>
+        private SelectList GetGlobalRoleUserSelectList(GlobalRole globalRole)
+        {
+            var user = _unitOfWork.GetRepository<CmsGlobalRole>()
+                .Get(m => m.Role == globalRole)
+                .Select(
+                    role => new
+                    {
+                        FullName = role.User.DisplayName,
+                        Id = role.UserId
+                    });
+
+            return new SelectList(user, "Id", "Fullname");
         }
     }
 }

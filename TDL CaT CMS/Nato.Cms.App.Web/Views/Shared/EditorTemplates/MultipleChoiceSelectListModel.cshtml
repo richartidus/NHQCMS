@@ -7,7 +7,7 @@
 <div id="@editorHtmlId">
     <div class="row">
         <div class="col-md-10">
-            @Html.DropDownList(string.Empty, Model.AvailableChoices, string.Empty, new { @class = "form-control", style = "display:inline-block; margin-right:15px;", Name = string.Empty })
+            @Html.DropDownList(string.Empty, Model.AvailableChoices, string.Empty, new { @class = "multipleChoice-dropdown form-control", style = "display:inline-block; margin-right:15px;", Name = string.Empty })
         </div>
         <div class="col-md-2">
             <button type="button" class="btn btn-primary add-button"><i class="fa fa-plus"></i></button>
@@ -21,6 +21,6 @@
 
 <script>
     $(document).ready(function() {
-        MultipleChoiceSelectListEditor.initialise($("#@editorHtmlId"));
+        MultipleChoiceSelectListEditor.initialise($("#@editorHtmlId"), @Html.Raw(Json.Encode(Model.SelectedItems)));
     });
 </script>

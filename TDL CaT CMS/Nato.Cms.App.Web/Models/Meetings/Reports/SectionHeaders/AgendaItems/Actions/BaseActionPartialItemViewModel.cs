@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
             Position = action.Position;
             Description = action.Description;
             RelatedToActionItem = relatedToActionItem;
+            UseMeetingsSecurityClassification = action.InheritMeetingsSecurity == false;
         }
 
         /// <summary>
@@ -46,5 +47,10 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// Gets a value indicating whether the <see cref="BaseAction"/> is related to a <see cref="BaseActionItem"/>.
         /// </summary>
         public bool RelatedToActionItem { get; private set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the action is inheriting the meetings classification and releasability or using explicitly set values.
+        /// </summary>
+        public bool UseMeetingsSecurityClassification { get; set; }
     }
 }
