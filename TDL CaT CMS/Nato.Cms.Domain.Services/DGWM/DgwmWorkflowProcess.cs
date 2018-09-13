@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using MoreLinq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
@@ -389,7 +388,6 @@ namespace Nato.Cms.Domain.Services.DGWM
                 throw new ArgumentNullException("reviewLines", "A review line cannot be null.");
             }
 
-            Workflow.ReviewerLines.Clear();
             Workflow.ReviewerLines = dgwmWorkflowReviewLines.ToList();
         }
 
