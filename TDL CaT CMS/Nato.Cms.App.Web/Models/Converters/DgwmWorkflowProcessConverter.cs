@@ -150,7 +150,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             var isPreviousReviewer = false;
             var previousReviewLine = process.GetCurrentViewLine()?.GetPreviousExcludingNotRequired();
 
-            if (previousReviewLine != null && previousReviewLine.Reviewer.Id == _currentUser.Id)
+            if (previousReviewLine?.Reviewer?.Id == _currentUser.Id)
             {
                 isPreviousReviewer = true;
             }

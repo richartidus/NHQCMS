@@ -458,7 +458,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            TempData["Message"] = returnModel.Message;
+            TempData["Message"] = returnModel?.Message;
         }
 
         /// <summary>

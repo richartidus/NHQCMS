@@ -138,6 +138,12 @@ namespace Nato.Cms.App.Web.Models.Converters
                 var reviewer = _unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
                 reviewLine.Reviewer = reviewer;
             }
+            else
+            {
+                // No reviewer has been selected, making this an optional line.
+                // Remove the reviewer from the domain model of the line.
+                reviewLine.Reviewer = null;
+            }
 
             reviewLine.Order = model.Order;
             reviewLine.ReviewerType = model.ReviewerType;
