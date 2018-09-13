@@ -9,6 +9,7 @@
     <div class="pull-right btn-toolbar">
         <div class="btn-group">
             <button type="button" class="btn btn-default" data-toggle="modal" data-target="#markAllAsReadModal">Mark All as Read</button>
+            <button type="button" class="btn btn-default" id="markSelectedAsRead">Mark Selected as Read</button>
             <button type="button" class="btn btn-danger" id="deleteItemsBtn">Delete</button>
         </div>
     </div>
@@ -30,7 +31,7 @@
         <table class="table table-hover table-middle sortable-table" id="notificationsTable">
             <thead>
                 <tr>
-                    <th class="dt-no-sort"><input type="checkbox" class="select-checkbox-all" value="1" /></th>
+                    <th class="dt-no-sort"><input type="checkbox" class="select-checkbox-all" value="1" onchange="onNotificationCheckBoxChange()" />&nbsp; Select All</th>
                     <th class="dt-no-sort"></th>
                     <th>@Html.DisplayNameFor(model => model.Time)</th>
                     <th>@Html.DisplayNameFor(model => model.Message)</th>
@@ -60,7 +61,7 @@
 
                     <tr>
                         <td>
-                            <input class="select-checkbox" data-notification-id="@notification.Id" type="checkbox" />
+                            <input class="select-checkbox" data-notification-id="@notification.Id" type="checkbox" onchange="onNotificationCheckBoxChange()" />
                         </td>
                         <td>
                             <span title="@categoryTitle Category" class="glyphicon @categoryIconClass"></span>
@@ -121,7 +122,18 @@
 
             SetupDataTable();
             BindEventHandlers();
+            onNotificationCheckBoxChange();
         });
+
+        function onNotificationCheckBoxChange() {
+            /// <summary>Disables and enables the 'Mark Selected as Read' depending on which checkboxes are checked.</summary>
+
+            if ($('.page-content input:checkbox:checked').length > 0) {
+                $('#markSelectedAsRead').removeAttr('disabled', 'disabled');
+            } else {
+                $('#markSelectedAsRead').attr('disabled', 'disabled');
+            }
+        }
 
         function SetupDataTable() {
             /// <summary>Setup the data table within the page.</summary>
@@ -146,7 +158,31 @@
             /// <summary>Bind all of the event handlers for the page.</summary>
 
             $("#deleteItemsBtn").click(DeleteItemsConfirmModal);
+            $('#markSelectedAsRead').click(MarkSelectedAsReadModal);
             $(document).on("notificationsDeleted", function () { window.location.reload(); });
+            $(document).on("selectedNotificationsMarkedAsRead", function () { window.location.reload(); });
+        }
+
+        function MarkSelectedAsReadModal() {
+            /// <summary>Show the Mark Selected as Read confirmation modal.</summary>
+
+            // Retrieve the form data.
+            var formData = dataTable.$(".select-checkbox:checked").map(function () {
+                return $(this).data("notificationId");
+            }).get();
+
+            // Options for the ajax request.
+            var options = {
+                beforeSend: function () { ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Mark Selected Notifications as Read"); },
+                url: '@Url.Action("MarkSelectedNotificationsAsReadModal", "Notification")',
+                data: { ids: formData },
+                type: "POST"
+            }
+
+            // Send the ajax request.
+            $.ajax(options)
+              .error(ajaxModalHelpers.onFailure)
+              .success(ajaxModalHelpers.replaceResponse);
         }
 
         function DeleteItemsConfirmModal() {
