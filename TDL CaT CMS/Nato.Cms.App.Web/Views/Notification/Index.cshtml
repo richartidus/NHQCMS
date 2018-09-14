@@ -31,7 +31,7 @@
         <table class="table table-hover table-middle sortable-table" id="notificationsTable">
             <thead>
                 <tr>
-                    <th class="dt-no-sort"><input type="checkbox" class="select-checkbox-all" value="1" onchange="onNotificationCheckBoxChange()" />&nbsp; Select All</th>
+                    <th class="dt-no-sort"><input type="checkbox" class="select-checkbox-all" value="1" />&nbsp; Select All</th>
                     <th class="dt-no-sort"></th>
                     <th>@Html.DisplayNameFor(model => model.Time)</th>
                     <th>@Html.DisplayNameFor(model => model.Message)</th>
@@ -61,7 +61,7 @@
 
                     <tr>
                         <td>
-                            <input class="select-checkbox" data-notification-id="@notification.Id" type="checkbox" onchange="onNotificationCheckBoxChange()" />
+                            <input class="select-checkbox" data-notification-id="@notification.Id" type="checkbox" />
                         </td>
                         <td>
                             <span title="@categoryTitle Category" class="glyphicon @categoryIconClass"></span>
@@ -122,18 +122,7 @@
 
             SetupDataTable();
             BindEventHandlers();
-            onNotificationCheckBoxChange();
         });
-
-        function onNotificationCheckBoxChange() {
-            /// <summary>Disables and enables the 'Mark Selected as Read' depending on which checkboxes are checked.</summary>
-
-            if ($('.page-content input:checkbox:checked').length > 0) {
-                $('#markSelectedAsRead').removeAttr('disabled', 'disabled');
-            } else {
-                $('#markSelectedAsRead').attr('disabled', 'disabled');
-            }
-        }
 
         function SetupDataTable() {
             /// <summary>Setup the data table within the page.</summary>
