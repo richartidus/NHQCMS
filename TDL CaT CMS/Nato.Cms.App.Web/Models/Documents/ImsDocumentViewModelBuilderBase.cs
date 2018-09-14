@@ -141,9 +141,6 @@ namespace Nato.Cms.App.Web.Models.Documents
                 userValid = Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
                     .Any(collaborator => collaborator.User.Id == User.Id);
             }
-            catch (NotSupportedException)
-            {
-            }
 
             return documentStatusValid && userValid;
         }
