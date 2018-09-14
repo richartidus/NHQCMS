@@ -170,7 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (notifications.All(notification => notification.Read))
             {
-                TempData["Message"] = new ProcessViewModelMessage(MessageType.Error, $"{notifications.Count()} Notification(s) already marked as read.");
+                TempData["Message"] = new ProcessViewModelMessage(MessageType.Error, $"{notifications.Count} Notification(s) already marked as read.");
             }
             else
             {
@@ -184,7 +184,7 @@ namespace Nato.Cms.App.Web.Controllers
                 // Create a temporary feedback message for when the page is reloaded.
                 if (notifications.Any())
                 {
-                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, $"{notifications.Count()} Notification(s) successfully marked as read.");
+                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, $"{notifications.Count} Notification(s) successfully marked as read.");
                 }
             }
 
