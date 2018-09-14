@@ -49,8 +49,10 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
-            _notificationService = notificationService;
-            _documentRevisionService = documentRevisionService;
+            _notificationService = notificationService
+                ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
         }
 
         /// <summary>
@@ -890,7 +892,21 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                documentWorkflowFactory.Publish(GetCurrentUser());
+                var document = domainModel.Workflow.Document;
+
+                if (document.ActionType == ImsDocumentActionType.None || (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence < DateTime.UtcNow))
+                {
+                    // Document is not under silence / comment period, or period has passed. Immediately publish.
+                    documentWorkflowFactory.Publish(GetCurrentUser());
+                }
+                else
+                {
+                    // Document is under silence / comment period. Update status but don't actually publish.
+                    // This allows originators to be able to choose when to publish the document.
+                    document.GetUnpublishedRevision().SetToApprovedForComments();
+                    GetRepository<ImsDocument>().Save(document);
+                }
+
                 workflowProcess.ProgressWorkflow();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);

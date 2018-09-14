@@ -59,6 +59,11 @@ namespace Nato.Cms.Domain.Workflows.Documents
 
             UnitOfWork.GetRepository<Revision>().Save(revisionToPublish);
 
+            // Ensure any Silence / Comment Period has been closed.
+            Document.ActionType = ImsDocumentActionType.None;
+            Document.EndOfCommentOrSilence = null;
+            UnitOfWork.GetRepository<ImsDocument>().Save(Document);
+
             return revisionToPublish;
         }
     }

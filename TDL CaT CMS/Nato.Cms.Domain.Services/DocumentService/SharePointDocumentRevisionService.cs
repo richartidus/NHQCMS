@@ -96,9 +96,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public void DraftDelete(Revision revision, User userPerformingAction)
         {
             // Make sure the revision is in the draft state.
-            if (revision.Status != RevisionStatus.Draft)
+            if (revision.Status.IsDeletable() == false)
             {
-                throw new ModelInvalidException("Revision is not in Draft status.", nameof(Revision));
+                throw new ModelInvalidException("Revision is not in deletable status.", nameof(Revision));
             }
 
             // If we have a draft file, fetch the SharePoint file details associated to it.

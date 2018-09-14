@@ -286,9 +286,10 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// The permission required to publish or reject a draft revision.
         /// </summary>
+        /// <remarks>Any user who can edit an IMS draft can also click the Publish button, so use Check Out/In permission.</remarks>
         public override Permission PublishRejectPermission
         {
-            get { throw new NotSupportedException("DGWM Documents don't support this permission"); }
+            get { return Permission.CheckOutInDgwmDraft; }
         }
 
         #endregion
