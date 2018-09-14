@@ -4,11 +4,11 @@ using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models.Ac322;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
@@ -58,6 +58,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentUpdateController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -65,6 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder to create a <see cref="ClassificationEditorModel"/>.</param>
         public DocumentUpdateController(
@@ -73,6 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
+            IImsDocumentService imsDocumentService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
             : base(logger, unitOfWork)
@@ -83,6 +90,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null.");
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
@@ -200,7 +209,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult UpdateChangeProposalDetails(UpdateChangeProposalDetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
+            var viewModelBuilder = new UpdateChangeProposalDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var changeProposalToUpdate = UnitOfWork.GetRepository<ChangeProposal>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(changeProposalToUpdate), model);
             Response.StatusCode = 400;
@@ -238,10 +247,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Default action result.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult UpdateAc322Details(UpdateAc322MetadataViewModel viewModel)
+        public PartialViewResult UpdateAc322Details(UpdateAc322DetailsViewModel viewModel)
         {
             var model = viewModel;
-            var viewModelBuilder = new UpdateAc322MetadataViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder, _classificationService);
+            var viewModelBuilder = new UpdateAc322DetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
             var ac322ToUpdate = UnitOfWork.GetRepository<Ac322Document>().Get(model.DocumentId);
             var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
             Response.StatusCode = 400;
@@ -251,7 +260,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (ModelState.IsValid)
                 {
                     var ac322UpdateService = new Ac322MetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
-                    var newAc322 = new UpdateAc322MetadataDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService)
+                    var newAc322 = new UpdateAc322DetailsDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService, _imsDocumentService)
                         .WithViewModel(model)
                         .Build();
                     ac322UpdateService.UpdateMetadata(newAc322, GetCurrentUser());
@@ -268,6 +277,49 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 model = viewModelBuilder.WithViewModel(viewModel).Build();
                 result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(ac322ToUpdate), model);
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Method for updating the metadata of an <see cref="Nhqc3sDocument"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to update the document with.</param>
+        /// <returns>Default action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateNHQC3SDetails(UpdateNhqc3sDetailsViewModel viewModel)
+        {
+            var model = viewModel;
+            var viewModelBuilder = new UpdateNhqc3sDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var nhqc3sToUpdate = UnitOfWork.GetRepository<Nhqc3sDocument>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(nhqc3sToUpdate), model);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var nhqc3sUpdateService = new Nhqc3sMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newNhqc3s = new UpdateNhqc3sDetailsDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService, _imsDocumentService)
+                        .WithViewModel(model)
+                        .Build();
+                    nhqc3sUpdateService.UpdateMetadata(newNhqc3s, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    model = viewModelBuilder.WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(nhqc3sToUpdate), model);
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                model = viewModelBuilder.WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(nhqc3sToUpdate), model);
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 
