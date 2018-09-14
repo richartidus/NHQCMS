@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Determines whether the user can publish the document
         /// </summary>
-        /// <param name="draftRevision">Revision that will be </param>
+        /// <param name="draftRevision">Revision that will be published.</param>
         /// <param name="fileCheckedOut">Whether the file is checked out.</param>
         /// <returns>Result of query</returns>
         protected override bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
