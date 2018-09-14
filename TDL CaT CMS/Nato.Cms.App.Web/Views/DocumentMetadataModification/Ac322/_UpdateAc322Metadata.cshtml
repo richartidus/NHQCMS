@@ -1,6 +1,6 @@
-﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322.UpdateAc322MetadataViewModel
+﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322.UpdateAc322DetailsViewModel
 @{
-    const string formId = "updateAc322MetadataModalForm";
+    const string formId = "updateAc322MetadataForm";
 
     var ajaxOptions = new AjaxOptions
     {
@@ -98,7 +98,7 @@
     });
 
     function DetermineDisplayActionControls() {
-        ///<summary>Determines the visibility of controls related to the action tyep select box.</summary>
+        ///<summary>Determines the visibility of controls related to the action type select box.</summary>
 
         if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
             inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
