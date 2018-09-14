@@ -206,6 +206,16 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Marks the <see cref="Notification"/> passed in as read.
+        /// </summary>
+        /// <param name="unreadNotification">The <see cref="Notification"/> to mark as read.</param>
+        public void MarkAsRead(Notification unreadNotification)
+        {
+            unreadNotification.Read = true;
+            Save(unreadNotification);
+        }
+
+        /// <summary>
         /// Gets the collaborators associated with a revision if there is an active collaboration.
         /// </summary>
         /// <param name="draftRevision">The draft revision to get collaborators of.</param>

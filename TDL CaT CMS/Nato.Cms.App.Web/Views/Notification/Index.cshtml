@@ -9,6 +9,7 @@
     <div class="pull-right btn-toolbar">
         <div class="btn-group">
             <button type="button" class="btn btn-default" data-toggle="modal" data-target="#markAllAsReadModal">Mark All as Read</button>
+            <button type="button" class="btn btn-default" id="markSelectedAsRead">Mark Selected as Read</button>
             <button type="button" class="btn btn-danger" id="deleteItemsBtn">Delete</button>
         </div>
     </div>
@@ -146,7 +147,9 @@
             /// <summary>Bind all of the event handlers for the page.</summary>
 
             $("#deleteItemsBtn").click(DeleteItemsConfirmModal);
+            $('#markSelectedAsRead').click(MarkSelectedAsReadModal);
             $(document).on("notificationsDeleted", function () { window.location.reload(); });
+            $(document).on("selectedNotificationsMarkedAsRead", function () { window.location.reload(); });
         }
 
         function DeleteItemsConfirmModal() {
@@ -161,6 +164,28 @@
             var options = {
                 beforeSend: function () { ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Delete Notifications"); },
                 url: '@Url.Action("DeleteNotificationsModal", "Notification")',
+                data: { ids: formData },
+                type: "POST"
+            }
+
+            // Send the ajax request.
+            $.ajax(options)
+              .error(ajaxModalHelpers.onFailure)
+              .success(ajaxModalHelpers.replaceResponse);
+        }
+
+        function MarkSelectedAsReadModal() {
+            /// <summary>Show the Mark Selected as Read confirmation modal.</summary>
+
+            // Retrieve the form data.
+            var formData = dataTable.$(".select-checkbox:checked").map(function () {
+                return $(this).data("notificationId");
+            }).get();
+
+            // Options for the ajax request.
+            var options = {
+                beforeSend: function () { ajaxModalHelpers.onBegin(jQuery.ajaxSettings.xhr(), "Mark Selected Notifications as Read"); },
+                url: '@Url.Action("MarkSelectedNotificationsAsReadModal", "Notification")',
                 data: { ids: formData },
                 type: "POST"
             }
