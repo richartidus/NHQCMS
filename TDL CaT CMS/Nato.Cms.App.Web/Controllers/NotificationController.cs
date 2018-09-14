@@ -112,6 +112,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to retrieve the Mark Selected <see cref="Notification"/>s as Read modal.
+        /// </summary>
+        /// <param name="ids">The ids of <see cref="Notification"/> objects to retrieve.</param>
+        /// <returns>The modal for marking <see cref="Notification"/> as read.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult MarkSelectedNotificationsAsReadModal(IEnumerable<int> ids)
+        {
+            var viewModels = ids ?? new List<int>();
+            return PartialView("_MarkSelectedNotificationsAsReadConfirmationModal", viewModels);
+        }
+
+        /// <summary>
         /// Delete a selection of <see cref="Notification"/>.
         /// </summary>
         /// <param name="ids">The Ids of the <see cref="Notification"/> to be deleted.</param>
@@ -136,6 +149,43 @@ namespace Nato.Cms.App.Web.Controllers
             if (notifications.Any())
             {
                 TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, "Notification deleted successfully.");
+            }
+
+            return default(ActionResult);
+        }
+
+        /// <summary>
+        /// Marks the selected <see cref="Notification"/>s as read.
+        /// </summary>
+        /// <param name="ids">The Ids of the <see cref="Notification"/> to be marked as read.</param>
+        /// <returns>The result of the operation.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult MarkSelectedAsRead(IEnumerable<int> ids)
+        {
+            // Get all of the notifications requested.
+            var notifications = _notificationService.GetAll()
+                .Where(notification => ids.Contains(notification.Id))
+                .ToList();
+
+            if (notifications.All(notification => notification.Read))
+            {
+                TempData["Message"] = new ProcessViewModelMessage(MessageType.Error, $"{notifications.Count} Notification(s) already marked as read.");
+            }
+            else
+            {
+                foreach (var notification in notifications)
+                {
+                    // Validate each notification, if they are valid, mark as read.
+                    RequireNotificationIsForCurrentUser(notification);
+                    _notificationService.MarkAsRead(notification);
+                }
+
+                // Create a temporary feedback message for when the page is reloaded.
+                if (notifications.Any())
+                {
+                    TempData["Message"] = new ProcessViewModelMessage(MessageType.Success, $"{notifications.Count} Notification(s) successfully marked as read.");
+                }
             }
 
             return default(ActionResult);

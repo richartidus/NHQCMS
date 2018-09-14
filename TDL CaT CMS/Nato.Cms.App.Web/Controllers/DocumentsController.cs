@@ -979,6 +979,26 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to return a modal confirming the publication of a <see cref="IDocument"/> draft that is under silence / comment period.
+        /// </summary>
+        /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to publish.</param>
+        /// <returns>A modal view for confirming the publication of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
+        /// <remarks>Same as <see cref="PublishDraftModal(int)"/>, but returns a different view with a different warning.</remarks>
+        [HttpGet]
+        public PartialViewResult PublishAnywayDraftModal(int id)
+        {
+            var documentPublishing = GetRepository<Document>().Get(id);
+
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing, GetCurrentUser());
+            documentPermissionService.RequiresDocumentPermissionFromProperty(
+                documentPublishing,
+                document => document.PublishRejectPermission);
+
+            var viewModel = new PublishDraftViewModel(documentPublishing);
+            return PartialView("PublishDraftModal/PublishAnywayDraftModal", viewModel);
+        }
+
+        /// <summary>
         /// Process a request to publish a draft <see cref="Revision"/> for a <see cref="IDocument"/>.
         /// </summary>
         /// <param name="documentId">The Id of the <see cref="IDocument"/> to publish a draft <see cref="Revision"/> for.</param>
