@@ -76,6 +76,11 @@ namespace Nato.Cms.App.Web.Models.Documents.Enums
         /// <summary>
         /// Indicates that the Acknowledge/Extend buttons should be shown.
         /// </summary>
-        AcknowledgeExtendCollaboration = 4096
+        AcknowledgeExtendCollaboration = 4096,
+
+        /// <summary>
+        /// Indicates that the Publish Anyway button should be shown.
+        /// </summary>
+        PublishAnyway = 8192
     }
 }

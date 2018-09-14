@@ -60,6 +60,9 @@
                             case RevisionStatus.UnderReview:
                                 <p class="form-control-static">Under Workflow Review</p>
                                 break;
+                            case RevisionStatus.ApprovedForComments:
+                                <p class="form-control-static">Under Comment Period / Silence Procedure</p>
+                                break;
                         }
                     </div>
                 </div>
@@ -112,6 +115,17 @@
                 "Documents",
                 new { id = Model.DocumentId },
                 new { @class = "btn btn-default" },
+                AjaxModalSize.Medium)
+        }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.PublishAnyway))
+        {
+            @Ajax.ModalLink(
+                "Publish Anyway",
+                "Publish",
+                "PublishAnywayDraftModal",
+                "Documents",
+                new { id = Model.DocumentId },
+                new { @class = "btn btn-warning" },
                 AjaxModalSize.Medium)
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.RequestPublish))
