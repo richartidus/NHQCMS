@@ -72,8 +72,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
-            ImsViewModel.CanStartReview = ImsDocument.ActionOfficers.Contains(User) ||
-                ImsDocument.OriginatingUser == User;
+            ImsViewModel.CanStartReview = (ImsDocument.ActionOfficers.Contains(User) ||
+                ImsDocument.OriginatingUser == User) &&
+                checkedOutCmsUser == null;
 
             AddAdditionalConcretePropertiesToViewModel();
         }
