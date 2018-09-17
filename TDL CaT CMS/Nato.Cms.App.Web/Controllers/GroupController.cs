@@ -517,6 +517,7 @@ namespace Nato.Cms.App.Web.Controllers
                     });
 
             var joinGroupViewModel = new JoinGroupViewModel(groupViewModels, GetCurrentUser().IsNatoSupportStaff());
+            joinGroupViewModel.UserStatus = GetCurrentUser().Status;
 
             return View("JoinList", joinGroupViewModel);
         }
