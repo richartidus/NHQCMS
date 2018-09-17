@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -35,6 +36,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ActionOfficers = imsDocument
                 .ActionOfficers
                 .Select(officer => officer.DisplayName);
+            PublishStatus = imsDocument.Revisions.First().Status;
         }
 
         /// <summary>
@@ -71,5 +73,31 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         [DisplayName("Action Officers")]
         public IEnumerable<string> ActionOfficers { get; set; }
+
+        /// <summary>
+        /// Gets or sets the status of the document.
+        /// </summary>
+        public RevisionStatus PublishStatus { get; set; }
+
+        /// <summary>
+        /// Gets the status of the document.
+        /// </summary>
+        public string Status
+        {
+            get
+            {
+                var returnString = string.Empty;
+                if (PublishStatus == RevisionStatus.ApprovedForComments ||
+                    PublishStatus == RevisionStatus.Approved)
+                {
+                    returnString = "Published";
+                }
+                else
+                {
+                    returnString = "Draft";
+                }
+                return returnString;
+            }
+        }
     }
 }
