@@ -71,6 +71,11 @@ namespace Nato.Cms.App.Web.Models
         public bool IsCheckedOutToUser { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether a user can start a review workflow.
+        /// </summary>
+        public bool CanStartReview { get; set; }
+
+        /// <summary>
         /// Gets a value indicating whether the current <see cref="User"/> can end the Comment Period / Silence Procedure.
         /// </summary>
         /// <remarks>Silence / comment period cannot be closed if the document has been ApprovedForComments, as the publish button does the same.</remarks>
