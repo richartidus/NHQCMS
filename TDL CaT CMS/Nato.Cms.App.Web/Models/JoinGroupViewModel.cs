@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -27,5 +29,10 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets a value indicating whether the current user is an NHQC3S user.
         /// </summary>
         public bool IsNhqc3SUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets the status of the <see cref="User"/>.
+        /// </summary>
+        public Statuses UserStatus { get; set; }
     }
 }
