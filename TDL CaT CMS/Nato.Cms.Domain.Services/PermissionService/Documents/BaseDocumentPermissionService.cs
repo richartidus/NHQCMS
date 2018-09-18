@@ -25,11 +25,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private readonly IPermissionChecker _permissionChecker;
 
         /// <summary>
-        /// Service for interaction with <see cref="Revision"/> entities.
-        /// </summary>
-        private readonly IDocumentRevisionService _revisionService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="BaseDocumentPermissionService"/> class.
         /// </summary>
         /// <param name="permissionChecker">The permission checker service to use for checking permissions.</param>
@@ -38,9 +33,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         protected BaseDocumentPermissionService(IPermissionChecker permissionChecker, IDocumentRevisionService revisionService, User user)
         {
             _permissionChecker = permissionChecker;
-            _revisionService = revisionService;
+            RevisionService = revisionService;
             User = user;
         }
+
+        /// <summary>
+        /// Gets the service for interaction with <see cref="Revision"/> entities.
+        /// </summary>
+        protected IDocumentRevisionService RevisionService { get; private set; }
 
         /// <summary>
         /// Gets the user the permission checks are for.
