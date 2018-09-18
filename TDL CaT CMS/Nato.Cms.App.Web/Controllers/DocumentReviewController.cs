@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 
@@ -36,23 +37,32 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
+        /// Service for interaction with document permissions.
+        /// </summary>
+        private readonly ImsDocumentPermissionService _imsDocumentPermissionService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="notificationService">Service to use for creating notifications</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
         public DocumentReviewController(
             ILogger logger,
             UnitOfWork unitOfWork,
             INotificationService notificationService,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            ImsDocumentPermissionService imsDocumentPermissionService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
+            _imsDocumentPermissionService = imsDocumentPermissionService
+                ?? throw new ArgumentNullException(nameof(imsDocumentPermissionService), "Cannot be null.");
         }
 
         /// <summary>
@@ -67,16 +77,25 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
-                    && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
-                    && workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
+                if (_imsDocumentPermissionService.CanManageReview(workflowProcess.Workflow.Document, GetCurrentUser()))
                 {
-                    returnResult = GetWorkflowAction(workflowProcess);
+                    if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
+                        && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
+                        && workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
+                    {
+                        returnResult = GetWorkflowAction(workflowProcess);
+                    }
+                    else
+                    {
+                        var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
+                        returnResult = View(viewModel);
+                    }
                 }
                 else
                 {
-                    var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
-                    returnResult = View(viewModel);
+                    ViewData["ErrorTitle"] = "Cannot Manage Review";
+                    ViewData["ErrorMessage"] = "Cannot manage review workflow process. Ensure that you are a valid Originator or Action Officer.";
+                    returnResult = View("ErrorAlert");
                 }
             }
             catch (EntityNotFoundException)
@@ -102,17 +121,25 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<ImsDocument>().Get(id);
-
-                if (!HasDocumentGotWorkflow(document))
+                if (_imsDocumentPermissionService.CanStartReview(document, GetCurrentUser()))
                 {
-                    returnResult = StartWorkflow(document);
+                    if (!HasDocumentGotWorkflow(document))
+                    {
+                        returnResult = StartWorkflow(document);
+                    }
+                    else
+                    {
+                        var workflow = GetWorkflowForDocument(document.Id);
+                        var workflowProcess = new DgwmWorkflowProcess(workflow);
+                        var returnAction = GetWorkflowAction(workflowProcess);
+                        returnResult = returnAction;
+                    }
                 }
                 else
                 {
-                    var workflow = GetWorkflowForDocument(document.Id);
-                    var workflowProcess = new DgwmWorkflowProcess(workflow);
-                    var returnAction = GetWorkflowAction(workflowProcess);
-                    returnResult = returnAction;
+                    ViewData["ErrorTitle"] = "Cannot Start Review";
+                    ViewData["ErrorMessage"] = "Cannot start review workflow process. Ensure the document is checked in and that you are a valid Originator or Action Officer.";
+                    returnResult = View("ErrorAlert");
                 }
             }
             catch (EntityNotFoundException)
@@ -1379,10 +1406,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks whether document currently has work flow
+        /// Checks whether document currently has work flow.
         /// </summary>
-        /// <param name="document">Document to check</param>
-        /// <returns>Result of query</returns>
+        /// <param name="document">Document to check.</param>
+        /// <returns>Result of query.</returns>
         private bool HasDocumentGotWorkflow(Document document)
         {
             var workflow = GetWorkflowForDocument(document.Id);

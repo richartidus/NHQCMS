@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Documents
     public abstract class ImsDocumentViewModelBuilderBase : DocumentViewModelBuilderBase
     {
         /// <summary>
-        /// Document property as an IMS document
+        /// Gets the document property as an IMS document
         /// </summary>
         private ImsDocument ImsDocument
         {
@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// View model propert as an IMS document view model
+        /// Gets the view model property as an IMS document view model
         /// </summary>
         private ImsDocumentViewModelBase ImsViewModel
         {
@@ -71,6 +71,10 @@ namespace Nato.Cms.App.Web.Models.Documents
                     ImsViewModel.UserReviewing = null;
                 }
             }
+
+            ImsViewModel.CanStartReview = ImsDocumentPermissionService.CanStartReview(ImsDocument, User);
+
+            ImsViewModel.CanManageReview = ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
 
             AddAdditionalConcretePropertiesToViewModel();
         }

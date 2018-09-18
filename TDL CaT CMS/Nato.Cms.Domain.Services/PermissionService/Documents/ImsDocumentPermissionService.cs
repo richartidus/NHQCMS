@@ -37,6 +37,37 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         }
 
         /// <summary>
+        /// Method for checking to see if the given user has permission to start reviews.
+        /// </summary>
+        /// <param name="imsDocument">The document to check the permissions for.</param>
+        /// <param name="user">The current user to check the permissions for.</param>
+        /// <returns>True or false.</returns>
+        public bool CanStartReview(ImsDocument imsDocument, User user)
+        {
+            var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
+
+            return imsDocument.OriginatingUser.Id == user.Id &&
+                checkedOutUser == null &&
+                imsDocument.Revisions.First().Status != RevisionStatus.UnderCollaboration &&
+                imsDocument.Revisions.First().Status != RevisionStatus.ApprovedForComments;
+        }
+
+        /// <summary>
+        /// Method for checking to see if the given user has permission to manage reviews.
+        /// </summary>
+        /// <param name="imsDocument">The document to check the permissions for.</param>
+        /// <param name="user">The current user to check the permissions for.</param>
+        /// <returns>True or false.</returns>
+        public bool CanManageReview(ImsDocument imsDocument, User user)
+        {
+            var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
+
+            return imsDocument.OriginatingUser.Id == user.Id &&
+                checkedOutUser == null &&
+                imsDocument.Revisions.First().Status == RevisionStatus.UnderReview;
+        }
+
+        /// <summary>
         /// Gets the users manager account to check for permissions against.
         /// </summary>
         /// <param name="document">Not used.</param>
