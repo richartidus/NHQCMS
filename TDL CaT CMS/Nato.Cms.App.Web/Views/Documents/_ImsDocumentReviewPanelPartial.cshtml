@@ -51,15 +51,12 @@
         <div class="panel-footer">
             @if (Model.Workflow == null)
             {
-                if (Model.IsCheckedOutToUser == false &&
-                    Model.Draft.RevisionStatus != RevisionStatus.UnderCollaboration &&
-                    Model.Draft.RevisionStatus != RevisionStatus.ApprovedForComments &&
-                    Model.CanStartReview)
+                if (Model.CanStartReview)
                 {
                     @Html.ActionLink("Start Review", "Start", "DocumentReview", new { @id = Model.Id }, new { @class = "btn btn-default" })
                 }
             }
-            else if (Model.CanStartReview)
+            else if (Model.CanManageReview)
             {
                 @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id }, new { @class = "btn btn-default" })
             }
