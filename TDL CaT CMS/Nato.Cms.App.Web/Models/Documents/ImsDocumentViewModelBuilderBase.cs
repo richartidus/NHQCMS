@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Documents
     public abstract class ImsDocumentViewModelBuilderBase : DocumentViewModelBuilderBase
     {
         /// <summary>
-        /// Document property as an IMS document
+        /// Gets the document property as an IMS document
         /// </summary>
         private ImsDocument ImsDocument
         {
@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// View model propert as an IMS document view model
+        /// Gets the view model property as an IMS document view model
         /// </summary>
         private ImsDocumentViewModelBase ImsViewModel
         {
@@ -72,16 +72,12 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
-            ImsViewModel.CanStartReview = checkedOutCmsUser == null &&
-                ImsDocument.Revisions.First().Status != RevisionStatus.UnderCollaboration &&
+            ImsViewModel.CanStartReview = ImsDocument.Revisions.First().Status != RevisionStatus.UnderCollaboration &&
                 ImsDocument.Revisions.First().Status != RevisionStatus.ApprovedForComments &&
-                (ImsDocument.ActionOfficers.Contains(User) ||
-                ImsDocument.OriginatingUser == User);
+                ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
 
-            ImsViewModel.CanManageReview = checkedOutCmsUser == null &&
-                ImsDocument.Revisions.First().Status == RevisionStatus.UnderReview &&
-                (ImsDocument.ActionOfficers.Contains(User) ||
-                ImsDocument.OriginatingUser == User);
+            ImsViewModel.CanManageReview = ImsDocument.Revisions.First().Status == RevisionStatus.UnderReview &&
+                ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
 
             AddAdditionalConcretePropertiesToViewModel();
         }
