@@ -72,12 +72,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
-            ImsViewModel.CanStartReview = ImsDocument.Revisions.First().Status != RevisionStatus.UnderCollaboration &&
-                ImsDocument.Revisions.First().Status != RevisionStatus.ApprovedForComments &&
-                ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
+            ImsViewModel.CanStartReview = ImsDocumentPermissionService.CanStartReview(ImsDocument, User);
 
-            ImsViewModel.CanManageReview = ImsDocument.Revisions.First().Status == RevisionStatus.UnderReview &&
-                ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
+            ImsViewModel.CanManageReview = ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
 
             AddAdditionalConcretePropertiesToViewModel();
         }
