@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
 
-            return imsDocument.OriginatingUser.Id == user.Id &&
+            return (imsDocument.OriginatingUser.Id == user.Id || imsDocument.ActionOfficers.Contains(user)) &&
                 checkedOutUser == null &&
                 imsDocument.Revisions.First().Status != RevisionStatus.UnderCollaboration &&
                 imsDocument.Revisions.First().Status != RevisionStatus.ApprovedForComments;
@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
 
-            return imsDocument.OriginatingUser.Id == user.Id &&
+            return (imsDocument.OriginatingUser.Id == user.Id || imsDocument.ActionOfficers.Contains(user)) &&
                 checkedOutUser == null &&
                 imsDocument.Revisions.First().Status == RevisionStatus.UnderReview;
         }
