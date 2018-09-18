@@ -102,17 +102,25 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<ImsDocument>().Get(id);
-
-                if (!HasDocumentGotWorkflow(document))
+                if (DocumentCheckedOutToUser(document) == false)
                 {
-                    returnResult = StartWorkflow(document);
+                    if (!HasDocumentGotWorkflow(document))
+                    {
+                        returnResult = StartWorkflow(document);
+                    }
+                    else
+                    {
+                        var workflow = GetWorkflowForDocument(document.Id);
+                        var workflowProcess = new DgwmWorkflowProcess(workflow);
+                        var returnAction = GetWorkflowAction(workflowProcess);
+                        returnResult = returnAction;
+                    }
                 }
                 else
                 {
-                    var workflow = GetWorkflowForDocument(document.Id);
-                    var workflowProcess = new DgwmWorkflowProcess(workflow);
-                    var returnAction = GetWorkflowAction(workflowProcess);
-                    returnResult = returnAction;
+                    ViewData["ErrorTitle"] = "Document is checked out";
+                    ViewData["ErrorMessage"] = "Cannot start review workflow process whilst document is checked out.";
+                    returnResult = View("ErrorAlert");
                 }
             }
             catch (EntityNotFoundException)
