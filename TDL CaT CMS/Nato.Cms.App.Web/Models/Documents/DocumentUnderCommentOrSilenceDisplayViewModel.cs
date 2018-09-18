@@ -36,7 +36,15 @@ namespace Nato.Cms.App.Web.Models.Documents
             ActionOfficers = imsDocument
                 .ActionOfficers
                 .Select(officer => officer.DisplayName);
-            PublishStatus = imsDocument.Revisions.First().Status;
+            if (imsDocument.Revisions.First().Status == RevisionStatus.Approved ||
+                imsDocument.Revisions.First().Status == RevisionStatus.ApprovedForComments)
+            {
+                Status = "Published";
+            }
+            else
+            {
+                Status = "Draft";
+            }
         }
 
         /// <summary>
@@ -77,27 +85,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Gets or sets the status of the document.
         /// </summary>
-        public RevisionStatus PublishStatus { get; set; }
-
-        /// <summary>
-        /// Gets the status of the document.
-        /// </summary>
-        public string Status
-        {
-            get
-            {
-                var returnString = string.Empty;
-                if (PublishStatus == RevisionStatus.ApprovedForComments ||
-                    PublishStatus == RevisionStatus.Approved)
-                {
-                    returnString = "Published";
-                }
-                else
-                {
-                    returnString = "Draft";
-                }
-                return returnString;
-            }
-        }
+        public string Status { get; set; }
     }
 }
