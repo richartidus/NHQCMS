@@ -200,8 +200,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 {
                     HasDocumentPermission(document, Permission.DocumentsCreateDraftDocuments),
                     GetDocumentOwner(document).Id == document.Originator.Id,
-                    document.HasDraft && _revisionService.DraftExists(document.Draft),
-                    document.HasDraft && _revisionService.DraftCheckedOut(document.Draft) == false,
+                    document.HasDraft && RevisionService.DraftExists(document.Draft),
+                    document.HasDraft && RevisionService.DraftCheckedOut(document.Draft) == false,
                     CanEditDraft(document)
                 };
 
