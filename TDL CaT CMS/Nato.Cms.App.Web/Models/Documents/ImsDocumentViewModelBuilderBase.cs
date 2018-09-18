@@ -72,9 +72,16 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
-            ImsViewModel.CanStartReview = (ImsDocument.ActionOfficers.Contains(User) ||
-                ImsDocument.OriginatingUser == User) &&
-                checkedOutCmsUser == null;
+            ImsViewModel.CanStartReview = checkedOutCmsUser == null &&
+                ImsDocument.Revisions.First().Status != RevisionStatus.UnderCollaboration &&
+                ImsDocument.Revisions.First().Status != RevisionStatus.ApprovedForComments &&
+                (ImsDocument.ActionOfficers.Contains(User) ||
+                ImsDocument.OriginatingUser == User);
+
+            ImsViewModel.CanManageReview = checkedOutCmsUser == null &&
+                ImsDocument.Revisions.First().Status == RevisionStatus.UnderReview &&
+                (ImsDocument.ActionOfficers.Contains(User) ||
+                ImsDocument.OriginatingUser == User);
 
             AddAdditionalConcretePropertiesToViewModel();
         }
