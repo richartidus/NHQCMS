@@ -51,15 +51,7 @@
                                 <button class="btn btn-warning btn-sm" disabled>Awaiting Group Manager Activation</button>
                                 break;
                             default:
-                                if (item.Name == "NHQC3S" &&
-                                    Model.UserStatus == Nato.Cms.Domain.Models.Enums.Statuses.National)
-                                {
-                                    <a href="#" class="btn btn-danger btn-sm" disabled>Cannot Request Access</a>
-                                }
-                                else
-                                {
-                                    <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
-                                }
+                                <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
                                 break;
                         }
                     </td>
