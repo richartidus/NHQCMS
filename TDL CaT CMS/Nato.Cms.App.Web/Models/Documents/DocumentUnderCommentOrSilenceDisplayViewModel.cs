@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -36,15 +37,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ActionOfficers = imsDocument
                 .ActionOfficers
                 .Select(officer => officer.DisplayName);
-            if (imsDocument.Revisions.First().Status == RevisionStatus.Approved ||
-                imsDocument.Revisions.First().Status == RevisionStatus.ApprovedForComments)
-            {
-                Status = "Published";
-            }
-            else
-            {
-                Status = "Draft";
-            }
+            Status = imsDocument.Revisions.First().Status.GetPublishedOrDraftStatus();
         }
 
         /// <summary>
