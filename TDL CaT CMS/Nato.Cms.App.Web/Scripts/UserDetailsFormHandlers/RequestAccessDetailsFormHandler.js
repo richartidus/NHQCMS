@@ -179,6 +179,22 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
     });
 
     this.updateNationalityDropdown(selectedStatus);
+    this.updateGroupDropdown(selectedStatus);
+}
+
+RequestAccessDetailsFormHandler.prototype.updateGroupDropdown = function (selectedStatus) {
+    /// <summary>Updates the group dropdown based on the selected status.</summary>
+    /// <param name="selectedStatus" type="Number">The Status enum value that is currently selected.</param>
+
+    if (selectedStatus !== Enum.Statuses.NATO) {
+        this.inputFields.group
+            .children('option')
+            .not('option[value=""]') // To keep blank first option.
+            .filter(function () {    // To remove the option 'NHQC3S'
+                return $.trim($(this).text()) == 'NHQC3S'
+            })
+            .remove();
+    }
 }
 
 RequestAccessDetailsFormHandler.prototype.onGroupNationalityChange = function () {

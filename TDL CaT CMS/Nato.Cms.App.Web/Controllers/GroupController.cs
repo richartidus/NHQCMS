@@ -517,6 +517,7 @@ namespace Nato.Cms.App.Web.Controllers
                     });
 
             var joinGroupViewModel = new JoinGroupViewModel(groupViewModels, GetCurrentUser().IsNatoSupportStaff());
+            joinGroupViewModel.UserStatus = GetCurrentUser().Status;
 
             return View("JoinList", joinGroupViewModel);
         }
@@ -535,6 +536,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = _groupService.GetActiveGroup(id);
 
+                if (group.Name == "NHQC3S" &&
+                    GetCurrentUser().Status == Statuses.National)
+                {
+                    throw new InvalidOperationException();
+                }
+
                 if (CurrentUserHasGroupAccount(group))
                 {
                     throw new GroupAccountExistsException(
@@ -551,6 +558,10 @@ namespace Nato.Cms.App.Web.Controllers
                 };
 
                 result = View("JoinRequest", viewModel);
+            }
+            catch (InvalidOperationException)
+            {
+                result = GetErrorAlertView("Cannot join group", "Cannot join requested group as a Non-NATO user.", string.Empty);
             }
             catch (EntityNotFoundException)
             {
