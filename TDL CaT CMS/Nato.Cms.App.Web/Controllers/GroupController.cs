@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Mail;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Exceptions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -542,10 +543,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = _groupService.GetActiveGroup(id);
 
-                if (group.GroupType == GroupType.NHQC3S &&
-                    GetCurrentUser().Status != Statuses.NATO)
+                if (group.GroupType == GroupType.NHQC3S && GetCurrentUser().Status != Statuses.NATO)
                 {
-                    throw new InvalidOperationException();
+                    throw new InvalidGroupJoinRequestException(
+                             $"Access to Group {group.Name} can only be requested by NATO users.");
                 }
 
                 if (CurrentUserHasGroupAccount(group))
@@ -565,9 +566,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = View("JoinRequest", viewModel);
             }
-            catch (InvalidOperationException)
+            catch (InvalidGroupJoinRequestException ex)
             {
-                result = GetErrorAlertView("Cannot join group", "Cannot join requested group as a Non-NATO user.", string.Empty);
+                result = GetErrorAlertView("Cannot join group", ex.Message, string.Empty);
             }
             catch (EntityNotFoundException)
             {
@@ -613,7 +614,8 @@ namespace Nato.Cms.App.Web.Controllers
 
                     if (group.GroupType == GroupType.NHQC3S && GetCurrentUser().Status != Statuses.NATO)
                     {
-                        throw new InvalidOperationException();
+                        throw new InvalidGroupJoinRequestException(
+                            $"Access to Group {group.Name} can only be requested by NATO users.");
                     }
 
                     var currentUser = GetCurrentUser();
@@ -660,11 +662,11 @@ namespace Nato.Cms.App.Web.Controllers
                         "The requested group could not be found.",
                         string.Empty);
                 }
-                catch (InvalidOperationException)
+                catch (InvalidGroupJoinRequestException ex)
                 {
                     result = GetErrorAlertView(
                         "Cannot join group",
-                        "Cannot join requested group as a Non-NATO user.",
+                        ex.Message,
                         string.Empty);
                 }
                 catch (GroupAccountExistsException)
