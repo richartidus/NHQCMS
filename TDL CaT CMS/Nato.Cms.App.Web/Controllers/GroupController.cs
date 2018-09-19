@@ -502,10 +502,17 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            var groupViewModels = GetRepository<Group>().Get()
+            // Where groups have an active manager
+            var groupQuery = GetRepository<Group>().Get()
+                .Where(group => group.Accounts.Any(account => account.Role == AccountRole.GroupManager));
 
-                // Where groups have an active manager
-                .Where(group => group.Accounts.Any(account => account.Role == AccountRole.GroupManager))
+            if (currentUser.Status != Statuses.NATO)
+            {
+                // Remove NHQC3S groups if the user is not of the NATO status.
+                groupQuery = groupQuery.Where(group => group.GroupType != GroupType.NHQC3S);
+            }
+
+            var groupViewModels = groupQuery
                 .Select(
                     group => new JoinGroupListViewModel
                     {
