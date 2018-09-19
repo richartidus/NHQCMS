@@ -535,8 +535,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = _groupService.GetActiveGroup(id);
 
-                if (group.Name == "NHQC3S" &&
-                    GetCurrentUser().Status == Statuses.National)
+                if (group.GroupType == GroupType.NHQC3S &&
+                    GetCurrentUser().Status != Statuses.NATO)
                 {
                     throw new InvalidOperationException();
                 }
