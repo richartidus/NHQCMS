@@ -611,6 +611,11 @@ namespace Nato.Cms.App.Web.Controllers
                             $"Group {group.Name} already contains an account for the current user.");
                     }
 
+                    if (group.GroupType == GroupType.NHQC3S && GetCurrentUser().Status != Statuses.NATO)
+                    {
+                        throw new InvalidOperationException();
+                    }
+
                     var currentUser = GetCurrentUser();
                     ValidateUserType(GetCurrentUser(), group, model.UserType);
 
@@ -653,6 +658,13 @@ namespace Nato.Cms.App.Web.Controllers
                     result = GetErrorAlertView(
                         "Group Not Found",
                         "The requested group could not be found.",
+                        string.Empty);
+                }
+                catch (InvalidOperationException)
+                {
+                    result = GetErrorAlertView(
+                        "Cannot join group",
+                        "Cannot join requested group as a Non-NATO user.",
                         string.Empty);
                 }
                 catch (GroupAccountExistsException)
