@@ -41,5 +41,21 @@ namespace Nato.Cms.Domain.Models.Extensions
 
             return deletableStatuses.Contains(status);
         }
+
+        /// <summary>
+        /// Returns a string value indicating whether the revision is draft or published.
+        /// </summary>
+        /// <param name="status"><see cref="RevisionStatus"/> of revision to check.</param>
+        /// <returns>A string value indicating whether the revision is draft or published.</returns>
+        public static string GetPublishedOrDraftStatus(this RevisionStatus status)
+        {
+            var returnValue = "Draft";
+            if (status == RevisionStatus.Approved || status == RevisionStatus.ApprovedForComments)
+            {
+                returnValue = "Published";
+            }
+
+            return returnValue;
+        }
     }
 }
