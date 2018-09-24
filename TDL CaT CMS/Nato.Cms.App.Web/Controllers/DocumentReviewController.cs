@@ -78,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var workflowProcess = GetWorkflowProcess(id);
                 if (_imsDocumentPermissionService.CanManageReview(workflowProcess.Workflow.Document, GetCurrentUser()) ||
-                    _imsDocumentPermissionService.IsCurrentReviewer(workflowProcess.Workflow, GetCurrentUser()))
+                    _imsDocumentPermissionService.IsInReviewSequence(workflowProcess.Workflow, GetCurrentUser()))
                 {
                     if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
                         && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
@@ -1152,6 +1152,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             viewModel.SequenceContext = BuildSequenceContext(viewModel);
+            viewModel.CanManage = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser());
+            viewModel.IsInReviewSequence = _imsDocumentPermissionService.IsInReviewSequence(process.Workflow, GetCurrentUser());
 
             return viewModel;
         }
