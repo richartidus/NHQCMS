@@ -537,7 +537,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var group = _groupService.GetActiveGroup(id);
 
                 if (group.Name == "NHQC3S" &&
-                    GetCurrentUser().Status == Statuses.National)
+                    GetCurrentUser().Status != Statuses.NATO)
                 {
                     throw new InvalidOperationException();
                 }
@@ -712,6 +712,12 @@ namespace Nato.Cms.App.Web.Controllers
             if (!allowedRoles.Contains(requestedRole))
             {
                 throw new InvalidRoleException($"Role {requestedRole} is not valid.");
+            }
+
+            if (user.Status != Statuses.NATO &&
+                targetGroup.Name == "NHQC3S")
+            {
+                throw new InvalidOperationException("Cannot join NHQC3S as a Non-NATO user.");
             }
         }
 
