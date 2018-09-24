@@ -56,7 +56,8 @@
                     @Html.ActionLink("Start Review", "Start", "DocumentReview", new { @id = Model.Id }, new { @class = "btn btn-default" })
                 }
             }
-            else if (Model.CanManageReview)
+            else if (Model.CanManageReview ||
+                Model.IsCurrentReviewer)
             {
                 @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id }, new { @class = "btn btn-default" })
             }
