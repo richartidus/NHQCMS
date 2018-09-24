@@ -191,7 +191,7 @@ RequestAccessDetailsFormHandler.prototype.updateGroupDropdown = function (select
             .children('option')
             .not('option[value=""]') // To keep blank first option.
             .filter(function () {    // To remove the option 'NHQC3S'
-                return $.trim($(this).text()) == 'NHQC3S'
+                return $.trim($(this).text()) === 'NHQC3S'
             })
             .remove();
     }
