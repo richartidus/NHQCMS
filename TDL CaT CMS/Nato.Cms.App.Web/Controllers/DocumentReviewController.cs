@@ -77,7 +77,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                if (_imsDocumentPermissionService.CanManageReview(workflowProcess.Workflow.Document, GetCurrentUser()))
+                if (_imsDocumentPermissionService.CanManageReview(workflowProcess.Workflow.Document, GetCurrentUser()) ||
+                    _imsDocumentPermissionService.IsCurrentReviewer(workflowProcess.Workflow, GetCurrentUser()))
                 {
                     if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
                         && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
@@ -1339,7 +1340,8 @@ namespace Nato.Cms.App.Web.Controllers
                     break;
 
                 case DgwmWorkflowState.UnderReview:
-                    isCurrentReviewer = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser());
+                    isCurrentReviewer = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser())
+                        || process.Workflow.GetReviewingReviewLine().Reviewer == GetCurrentUser();
                     break;
                 case DgwmWorkflowState.Starting:
                     break;
