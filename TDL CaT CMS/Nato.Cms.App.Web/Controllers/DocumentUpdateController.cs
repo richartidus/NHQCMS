@@ -290,7 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Default action result.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult UpdateNHQC3SDetails(UpdateNhqc3sDetailsViewModel viewModel)
+        public PartialViewResult UpdateNhqc3sDetails(UpdateNhqc3sDetailsViewModel viewModel)
         {
             var model = viewModel;
             var viewModelBuilder = new UpdateNhqc3sDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
