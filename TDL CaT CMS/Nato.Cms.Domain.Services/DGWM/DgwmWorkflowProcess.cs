@@ -394,6 +394,7 @@ namespace Nato.Cms.Domain.Services.DGWM
                 throw new ArgumentNullException("reviewLines", "A review line cannot be null.");
             }
 
+            Workflow.ReviewerLines.Clear();
             Workflow.ReviewerLines = dgwmWorkflowReviewLines.ToList();
         }
 
