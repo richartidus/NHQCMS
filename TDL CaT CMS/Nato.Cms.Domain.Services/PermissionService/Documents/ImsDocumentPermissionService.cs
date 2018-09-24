@@ -68,6 +68,17 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         }
 
         /// <summary>
+        /// Method for checking to see if the given user is the current reviewer of a given document workflow
+        /// </summary>
+        /// <param name="workflow">The workflow to check.</param>
+        /// <param name="user">The user to check.</param>
+        /// <returns>True or false.</returns>
+        public bool IsCurrentReviewer(DgwmWorkflow workflow, User user)
+        {
+            return workflow.GetReviewingReviewLine().Reviewer == user;
+        }
+
+        /// <summary>
         /// Gets the users manager account to check for permissions against.
         /// </summary>
         /// <param name="document">Not used.</param>
