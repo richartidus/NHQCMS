@@ -45,8 +45,12 @@
         {
             switch (Model.ReviewerType)
             {
+                case DgwmReviewerType.ActionOfficer:
+                    @Html.DropDownListFor(m => m.ReviewerID, Model.ActionOfficers, string.Empty, new { @class = $"form-control reviewer actionOfficerWorkflowDropdown-{Model.ReviewerID}" })
+                    break;
+
                 case DgwmReviewerType.Dgims:
-                    @Html.DropDownListFor(m => m.ReviewerID, Model.Dgims, string.Empty, new { @class ="form-control reviewer "})
+                    @Html.DropDownListFor(m => m.ReviewerID, Model.Dgims, string.Empty, new { @class = "form-control reviewer " })
                     break;
 
                 case DgwmReviewerType.Director:
@@ -70,3 +74,11 @@
     </td>
 
 </tr>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        if ('@Model.ReviewerID' !== '') {
+            $('.actionOfficerWorkflowDropdown-@Model.ReviewerID option[value=@Model.ReviewerID]').attr('selected', 'selected');
+        }
+    });
+</script>
