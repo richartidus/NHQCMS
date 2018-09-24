@@ -275,7 +275,6 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     workflowProcess.ChangeState(DgwmWorkflowState.UnderReview);
-                    repo.Save(workflowProcess.Workflow);
                     var tempModel = ConvertToProcessViewModel(workflowProcess, false, false);
                     defaultActiveReviewer = GetDefaultActiveReviewer(tempModel);
                     workflowProcess.AssignActiveReviewer(defaultActiveReviewer.ReviewLineID);
