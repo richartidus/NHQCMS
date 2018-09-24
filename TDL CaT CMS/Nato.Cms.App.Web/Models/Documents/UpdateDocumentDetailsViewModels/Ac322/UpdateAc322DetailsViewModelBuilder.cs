@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
         /// <returns>This builder.</returns>
         public UpdateAc322DetailsViewModelBuilder WithAc322Document(Ac322Document ac322Document)
         {
-            BaseDocument = ac322Document as Ac322Document;
+            BaseDocument = ac322Document;
             return this;
         }
 
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
         /// <returns>This builder.</returns>
         public UpdateAc322DetailsViewModelBuilder WithViewModel(UpdateAc322DetailsViewModel viewModel)
         {
-            BaseViewModel = viewModel as UpdateAc322DetailsViewModel;
+            BaseViewModel = viewModel;
             return this;
         }
 

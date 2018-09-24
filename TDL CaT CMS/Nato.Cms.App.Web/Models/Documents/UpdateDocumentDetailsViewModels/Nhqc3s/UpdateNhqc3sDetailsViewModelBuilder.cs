@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc
         /// <returns>This builder.</returns>
         public UpdateNhqc3sDetailsViewModelBuilder WithNhqc3sDocument(Nhqc3sDocument nhqc3sDocument)
         {
-            BaseDocument = nhqc3sDocument as Nhqc3sDocument;
+            BaseDocument = nhqc3sDocument;
             return this;
         }
 
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc
         /// <returns>This builder.</returns>
         public UpdateNhqc3sDetailsViewModelBuilder WithViewModel(UpdateNhqc3sDetailsViewModel viewModel)
         {
-            BaseViewModel = viewModel as UpdateNhqc3sDetailsViewModel;
+            BaseViewModel = viewModel;
             return this;
         }
 
