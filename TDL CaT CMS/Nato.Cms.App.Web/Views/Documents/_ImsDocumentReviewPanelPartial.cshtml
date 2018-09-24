@@ -57,7 +57,7 @@
                 }
             }
             else if (Model.CanManageReview ||
-                Model.IsCurrentReviewer)
+                Model.IsInReviewSequence)
             {
                 @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id }, new { @class = "btn btn-default" })
             }
