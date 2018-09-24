@@ -68,14 +68,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         }
 
         /// <summary>
-        /// Method for checking to see if the given user is the current reviewer of a given document workflow
+        /// Method for checking to see if the given user is in the review process.
         /// </summary>
-        /// <param name="workflow">The workflow to check.</param>
-        /// <param name="user">The user to check.</param>
+        /// <param name="workflow">The workflow to check the permissions for.</param>
+        /// <param name="user">The current user to check the permissions for.</param>
         /// <returns>True or false.</returns>
-        public bool IsCurrentReviewer(DgwmWorkflow workflow, User user)
+        public bool IsInReviewSequence(DgwmWorkflow workflow, User user)
         {
-            return workflow.GetReviewingReviewLine().Reviewer == user;
+            return workflow.ReviewerLines.Select(line => line.Reviewer).Contains(user);
         }
 
         /// <summary>
