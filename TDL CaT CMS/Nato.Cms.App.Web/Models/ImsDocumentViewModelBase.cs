@@ -81,9 +81,9 @@ namespace Nato.Cms.App.Web.Models
         public bool CanManageReview { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the current user is the current reviewer of the workflow (If there is one).
+        /// Gets or sets a value indicating whether the current user is in the workflow review sequence (If there is one).
         /// </summary>
-        public bool IsCurrentReviewer { get; set; }
+        public bool IsInReviewSequence { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether the current <see cref="User"/> can end the Comment Period / Silence Procedure.
