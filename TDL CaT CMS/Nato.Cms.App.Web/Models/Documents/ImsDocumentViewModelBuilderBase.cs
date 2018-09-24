@@ -78,13 +78,11 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             ImsViewModel.CanStartReview = ImsDocumentPermissionService.CanStartReview(ImsDocument, User);
 
-            ImsViewModel.CanManageReview = ImsDocumentPermissionService.CanManageReview(ImsDocument, User) ||
-                ImsDocumentPermissionService.IsCurrentReviewer(workflow, User);
+            ImsViewModel.CanManageReview = ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
 
             if (workflow != null)
             {
-                ImsViewModel.IsCurrentReviewer = ImsDocumentPermissionService.IsCurrentReviewer(workflow, User) ||
-                    ImsDocumentPermissionService.IsCurrentReviewer(workflow, User);
+                ImsViewModel.IsInReviewSequence = workflow.ReviewerLines.Select(line => line.Reviewer).Contains(User);
             }
 
             AddAdditionalConcretePropertiesToViewModel();
