@@ -68,7 +68,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 AllowIncreaseOrder = true,
                 AllowDecreaseOrder = true,
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments,
-                CanEditComments = isActiveReviewer
+                CanEditComments = isActiveReviewer,
+                ActionOfficers = GetActionOfficersSelectList(domainModel.Workflow.Document.ActionOfficers.ToList())
             };
 
             if (viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
@@ -133,6 +134,10 @@ namespace Nato.Cms.App.Web.Models.Converters
                 reviewLine = new DgwmWorkflowReviewLine(model.ReviewerType);
             }
 
+            reviewLine.Order = model.Order;
+            reviewLine.ReviewerType = model.ReviewerType;
+            reviewLine.ReviewLineState = model.ReviewLineState;
+
             if (model.ReviewerID.HasValue)
             {
                 var reviewer = _unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
@@ -142,12 +147,11 @@ namespace Nato.Cms.App.Web.Models.Converters
             {
                 // No reviewer has been selected, making this an optional line.
                 // Remove the reviewer from the domain model of the line.
+                var temp = reviewLine.Reviewer;
                 reviewLine.Reviewer = null;
+                reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.NotRequired;
             }
 
-            reviewLine.Order = model.Order;
-            reviewLine.ReviewerType = model.ReviewerType;
-            reviewLine.ReviewLineState = model.ReviewLineState;
             return reviewLine;
         }
 
@@ -176,6 +180,24 @@ namespace Nato.Cms.App.Web.Models.Converters
             }
 
             return reviewLineState;
+        }
+
+        /// <summary>
+        /// Retrieve a <see cref="SelectList"/> populated with the corresponding <see cref="CmsGlobalRole"/>.
+        /// </summary>
+        /// <param name="actionOfficers">The action officers to build the select list with.</param>
+        /// <returns>A <see cref="SelectList"/> populated with the action officers.</returns>
+        private SelectList GetActionOfficersSelectList(List<User> actionOfficers)
+        {
+            var user = actionOfficers
+                .Select(
+                    actionOfficer => new
+                    {
+                        FullName = actionOfficer.DisplayName,
+                        Id = actionOfficer.Id
+                    });
+
+            return new SelectList(user, "Id", "Fullname");
         }
 
         /// <summary>
