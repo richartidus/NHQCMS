@@ -27,6 +27,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
             FrenchTranslationRequired = document.FrenchTranslationRequired;
             ActionType = document.ActionType;
             EndOfCommentOrSilence = document.EndOfCommentOrSilence;
+            Remarks = document.Remarks;
 
             SelectListOptions = new[]
             {
