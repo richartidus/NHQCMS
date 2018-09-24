@@ -72,9 +72,20 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
+            var workflow = UnitOfWork.GetRepository<DgwmWorkflow>()
+                .UnderlyingDbSet()
+                .SingleOrDefault(dgwm => dgwm.Document.Id == ImsDocument.Id);
+
             ImsViewModel.CanStartReview = ImsDocumentPermissionService.CanStartReview(ImsDocument, User);
 
-            ImsViewModel.CanManageReview = ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
+            ImsViewModel.CanManageReview = ImsDocumentPermissionService.CanManageReview(ImsDocument, User) ||
+                ImsDocumentPermissionService.IsCurrentReviewer(workflow, User);
+
+            if (workflow != null)
+            {
+                ImsViewModel.IsCurrentReviewer = ImsDocumentPermissionService.IsCurrentReviewer(workflow, User) ||
+                    ImsDocumentPermissionService.IsCurrentReviewer(workflow, User);
+            }
 
             AddAdditionalConcretePropertiesToViewModel();
         }
