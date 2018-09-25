@@ -2,11 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -47,8 +46,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 .Select(
                     u => new
                     {
-                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
-                        Id = u.Id
+                        u.DisplayName,
+                        u.Id
                     });
 
             var viewModel = new DgwmWorkflowReviewLineViewModel()
@@ -58,9 +57,9 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Order = domainModel.Order,
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName =
-                    domainModel.Reviewer == null ? string.Empty : UserHelper.GetFullUserName(domainModel.Reviewer),
+                    domainModel.Reviewer == null ? string.Empty : domainModel.Reviewer.DisplayName,
                 ReviewerID = domainModel.Reviewer?.Id,
-                Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
+                Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.DisplayName), "Id", "DisplayName"),
                 Director = GetGlobalRoleUserSelectList(GlobalRole.Director),
                 DeputyDirector = GetGlobalRoleUserSelectList(GlobalRole.DeputyDirector),
                 NationalCoViceChairman = GetGlobalRoleUserSelectList(GlobalRole.NationalCoViceChairman),
@@ -194,7 +193,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                     actionOfficer => new
                     {
                         FullName = actionOfficer.DisplayName,
-                        Id = actionOfficer.Id
+                        actionOfficer.Id
                     });
 
             return new SelectList(user, "Id", "Fullname");

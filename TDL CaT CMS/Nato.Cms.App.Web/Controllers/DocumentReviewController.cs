@@ -1275,11 +1275,11 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     u => new
                     {
-                        FullName = $"{u.FirstName} {u.LastName}, {u.Nationality.Abbreviation}",
+                        u.DisplayName,
                         u.Id
                     });
 
-            return new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname");
+            return new SelectList(reviewerUsers.OrderBy(u => u.DisplayName), "Id", "DisplayName");
         }
 
         #region Validation Logic
