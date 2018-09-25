@@ -200,6 +200,53 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for getting the confirmation modal for cancelling a review.
+        /// </summary>
+        /// <param name="id">The Id of the workflow to cancel.</param>
+        /// <returns>Cancel workflow confirmation modal.</returns>
+        [HttpGet]
+        public ActionResult Cancel(int id)
+        {
+            var returnResult = default(ActionResult);
+            Response.StatusCode = 400;
+            var documentForWorkflow = UnitOfWork.GetRepository<DgwmWorkflow>().Get(id).Document;
+            var currentUser = GetCurrentUser();
+            if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser))
+            {
+                returnResult = PartialView("_ConfirmWorkflowCancellationModal", id);
+                Response.StatusCode = 200;
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for cancelling a review workflow.
+        /// </summary>
+        /// <param name="id">The Id of the workflow to cancel.</param>
+        [HttpPost]
+        public void CancelWorkflow(int id)
+        {
+            Response.StatusCode = 400;
+            var documentForWorkflow = UnitOfWork.GetRepository<DgwmWorkflow>().Get(id).Document;
+            var currentUser = GetCurrentUser();
+            if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser))
+            {
+                UnitOfWork.GetRepository<DgwmWorkflow>().Delete(id);
+                documentForWorkflow.Revisions.First().SetToDraft();
+                UnitOfWork.GetRepository<ImsDocument>().Save(documentForWorkflow);
+                Response.StatusCode = 200;
+                ProvideFeedback(
+                    MessageType.Success,
+                    "Successfully cancelled review workflow.");
+            }
+            else
+            {
+                throw new WorkflowInvalidOperationException("Only the Originator or an Action Officer can cancel a workflow.");
+            }
+        }
+
+        /// <summary>
         /// Returns a view for editing the review lines
         /// </summary>
         /// <param name="id">Id of the workflow to edit review lines for</param>
