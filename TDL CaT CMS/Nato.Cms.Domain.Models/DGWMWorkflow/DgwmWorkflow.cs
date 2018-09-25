@@ -172,6 +172,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
             reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
             reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.NationalCoViceChairman));
             reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.Director));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.IHubPublishing));
 
             var startIndex = 1;
             foreach (var line in reviewLines)
