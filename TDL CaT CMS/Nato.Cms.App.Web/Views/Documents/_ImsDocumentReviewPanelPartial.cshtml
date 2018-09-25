@@ -1,4 +1,5 @@
 ﻿@using Nato.Cms.Domain.Models
+@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.ImsDocumentViewModelBase
 
 <div class=" panel panel-primary">
@@ -59,6 +60,21 @@
             else if (Model.CanManageReview)
             {
                 @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id }, new { @class = "btn btn-default" })
+
+                @* Empty span tag for button spacing *@
+                <span></span>
+
+                if (Model.Workflow.State == Nato.Cms.Domain.Models.Enums.DgwmWorkflowState.UnderReview ||
+                    Model.Workflow.State == Nato.Cms.Domain.Models.Enums.DgwmWorkflowState.iHubPublishing)
+                {
+                    @Ajax.ModalLink(
+                        "Cancel Review",
+                        "Cancel Review?",
+                        "Cancel",
+                        "DocumentReview",
+                        new { id = Model.Workflow.Id },
+                        new { @class = "btn btn-danger"})
+                }
             }
 
         </div>
