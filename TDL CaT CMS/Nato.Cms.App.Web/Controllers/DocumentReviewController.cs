@@ -433,7 +433,8 @@ namespace Nato.Cms.App.Web.Controllers
                             switch (viewModel.Decision)
                             {
                                 case "Approved":
-                                    returnModel = Approve(domainModel);
+                                    domainModel.ActionType = viewModel.ActionType;
+                                    returnModel = Approve(domainModel, viewModel.SelectedReviewLineId);
                                     break;
 
                                 case "Rejected":
@@ -954,8 +955,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Approve a review line
         /// </summary>
         /// <param name="domainModel">Domain model to approve review line for</param>
+        /// <param name="startPoint">The optional starting point of the review should the current reviewer choose to start the review process from a selected reviewer.</param>
         /// <returns>A view model with success or fail message</returns>
-        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel)
+        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel, int? startPoint = 0)
         {
             var repo = GetRepository<DgwmWorkflow>();
 
@@ -979,13 +981,13 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else if (domainModel.ActionType == ReviewActionType.StartReviewSequenceFromSelectedReviewer)
                 {
-                    if (domainModel.SelectedReviewer.HasValue)
+                    if (startPoint != null)
                     {
-                        domainModel.StartReviewSequenceFromSelectedReviewer(domainModel.SelectedReviewer.Value);
+                        domainModel.StartReviewSequenceFromSelectedReviewer(startPoint.Value);
                     }
                     else
                     {
-                        throw new ArgumentNullException(nameof(DgwmWorkflowProcess.SelectedReviewer), "Please select the next review to start the review process from.");
+                        throw new ArgumentNullException("Please select the next review to start the review process from.");
                     }
                 }
                 else if (domainModel.ActionType == ReviewActionType.SendToNextReviewer)
