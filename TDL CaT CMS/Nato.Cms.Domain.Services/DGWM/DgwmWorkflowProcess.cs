@@ -69,11 +69,6 @@ namespace Nato.Cms.Domain.Services.DGWM
         public ReviewActionType ActionType { get; set; }
 
         /// <summary>
-        /// Gets or sets the selected reviewer to start the review process from.
-        /// </summary>
-        public int? SelectedReviewer { get; set; }
-
-        /// <summary>
         /// Gets the workflow that is being used for the current document
         /// </summary>
         public DgwmWorkflow Workflow { get; private set; }
