@@ -26,10 +26,11 @@
             inputHelpers.setButtonProcessingState($('.cancelReviewBtn'), true);
             $.ajax({
                 url: '@Url.Action("CancelWorkflow", "DocumentReview")',
-                data: { id : @Model },
+                data: { id : @Model.Value },
                 type: "POST",
                 success: function () {
-                    location.reload();
+                    window.location = '@Url.Action("Document", "Documents", new { @id = Model })';
+                    $('#ajaxModal').modal('hide');
                 }
             })
         });
