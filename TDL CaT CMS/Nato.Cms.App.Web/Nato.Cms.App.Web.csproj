@@ -755,6 +755,7 @@
     <Content Include="Views\DocumentMetadataModification\Nhqc3s\_UpdateNhqc3sMetadata.cshtml" />
     <Content Include="Views\Documents\PublishDraftModal\PublishAnywayDraftModal.cshtml" />
     <Content Include="Views\Notification\_MarkSelectedNotificationsAsReadConfirmationModal.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Imstam\_UpdateImstamMetadata.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
