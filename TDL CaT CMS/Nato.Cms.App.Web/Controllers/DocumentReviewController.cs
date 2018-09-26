@@ -223,16 +223,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for cancelling a review workflow.
         /// </summary>
-        /// <param name="id">The Id of the workflow to cancel.</param>
+        /// <param name="id">The Id of the document to get the workflow for.</param>
+        /// <returns>A redirect action to the document details page.</returns>
         [HttpPost]
-        public void CancelWorkflow(int id)
+        public ActionResult CancelWorkflow(int id)
         {
+            var returnResult = default(ActionResult);
             Response.StatusCode = 400;
-            var documentForWorkflow = UnitOfWork.GetRepository<DgwmWorkflow>().Get(id).Document;
+            var workflow = UnitOfWork.GetRepository<DgwmWorkflow>().Get()
+                .SingleOrDefault(dgwm => dgwm.Document.Id == id);
+            var documentForWorkflow = UnitOfWork.GetRepository<ImsDocument>().Get(id);
             var currentUser = GetCurrentUser();
-            if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser))
+            if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser) &&
+                workflow != null)
             {
-                UnitOfWork.GetRepository<DgwmWorkflow>().Delete(id);
+                UnitOfWork.GetRepository<DgwmWorkflow>().Delete(workflow.Id);
                 documentForWorkflow.Revisions.First().SetToDraft();
                 UnitOfWork.GetRepository<ImsDocument>().Save(documentForWorkflow);
                 Response.StatusCode = 200;
@@ -240,10 +245,16 @@ namespace Nato.Cms.App.Web.Controllers
                     MessageType.Success,
                     "Successfully cancelled review workflow.");
             }
-            else
+            else if (workflow != null)
             {
                 throw new WorkflowInvalidOperationException("Only the Originator or an Action Officer can cancel a workflow.");
             }
+            else
+            {
+                throw new EntityNotFoundException("Cannot find workflow");
+            }
+
+            return returnResult;
         }
 
         /// <summary>
