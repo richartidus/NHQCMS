@@ -76,6 +76,7 @@ namespace Nato.Cms.App.Web.Models.Users
                 {
                     NatoOrganisationName = "NHQC3S";
                     SupportStaffName = user.AssociatedBody.Name;
+                    EligibleForSuperUser = true;
                 }
             }
 
@@ -186,6 +187,11 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets a value indicating whether the current logged in user has Super User privileges.
         /// </summary>
         public bool IsCurrentUserSuperUser { get; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user being updated is eligible for Super user status.
+        /// </summary>
+        public bool EligibleForSuperUser { get; set; }
 
         /// <summary>
         /// Return an update request, containing existing details for the user.
