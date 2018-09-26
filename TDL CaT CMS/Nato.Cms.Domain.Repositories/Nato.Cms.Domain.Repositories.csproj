@@ -196,6 +196,7 @@
     <Compile Include="Migrations\Seeders\FixRecordActionCommentPositionsSeeder.cs" />
     <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
+    <Compile Include="Migrations\Seeders\RemoveSuperUserStatusFromNonNhqc3sSupportStaffUsersSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionsToInheritMeetingsSecuritySeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionOfficersNotifiedToTrueSeeder.cs" />
