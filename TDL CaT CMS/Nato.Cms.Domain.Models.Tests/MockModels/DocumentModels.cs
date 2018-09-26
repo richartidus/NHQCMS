@@ -76,6 +76,25 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         }
 
         /// <summary>
+        /// Gets a valid <see cref="McmDocument"/>.
+        /// </summary>
+        /// <returns>Valid document.</returns>
+        public static McmDocument GetValidMcmDocument()
+        {
+            var document = new McmDocument(
+                GroupModels.GetValidGroup(),
+                UserModels.GetValidUser(1),
+                "Bl2342342342",
+                DocumentOwnerModels.GetValidNatoBody(1),
+                DocumentTypeModels.GetValidImsDocumentType(),
+                1);
+
+            document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
+
+        /// <summary>
         /// Gets a valid <see cref="ChangeProposal"/>.
         /// </summary>
         /// <param name="id">The id of the <see cref="ChangeProposal"/>.</param>
