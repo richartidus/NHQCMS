@@ -554,6 +554,9 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
         }
 
+        /// <summary>
+        /// Method for adding user information to the model.
+        /// </summary>
         private void AddUserInformationToViewModel()
         {
             ViewModel.IsCollaborator = Document.GetUnpublishedRevision()?.ActiveCollaboration?.UserIsPartOfCollaboration(User) ?? false;
@@ -564,8 +567,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document) &&
                 (Document.PaperType != PaperType.IMSM &&
                 Document.PaperType != PaperType.IMSTAM &&
-                Document.PaperType != PaperType.IMSWM &&
-                Document.PaperType != PaperType.MCM);
+                Document.PaperType != PaperType.IMSWM);
             ViewModel.CanEditDraft = _documentPermissionService.CanEditDraft(Document);
         }
 
