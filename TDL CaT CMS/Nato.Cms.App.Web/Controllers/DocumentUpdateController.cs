@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
@@ -320,6 +321,49 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 model = viewModelBuilder.WithViewModel(viewModel).Build();
                 result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(nhqc3sToUpdate), model);
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Method for updating the metadata of an <see cref="ImstamDocument"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to update the document with.</param>
+        /// <returns>Default action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult UpdateImstamDetails(UpdateImstamDetailsViewModel viewModel)
+        {
+            var model = viewModel;
+            var viewModelBuilder = new UpdateImstamDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var imstamToUpdate = UnitOfWork.GetRepository<ImstamDocument>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imstamToUpdate), model);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var imstamUpdateService = new ImstamMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newImstam = new UpdateImstamDetailsDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService, _imsDocumentService)
+                        .WithViewModel(model)
+                        .Build();
+                    imstamUpdateService.UpdateMetadata(newImstam, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    model = viewModelBuilder.WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imstamToUpdate), model);
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                model = viewModelBuilder.WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imstamToUpdate), model);
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 
