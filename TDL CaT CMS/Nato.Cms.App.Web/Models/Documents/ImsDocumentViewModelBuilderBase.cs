@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (workflow != null)
             {
-                ImsViewModel.IsInReviewSequence = workflow.ReviewerLines.Select(line => line.Reviewer).Contains(User);
+                ImsViewModel.IsInReviewSequence = ImsDocumentPermissionService.IsInReviewSequence(workflow, User);
             }
 
             AddAdditionalConcretePropertiesToViewModel();
