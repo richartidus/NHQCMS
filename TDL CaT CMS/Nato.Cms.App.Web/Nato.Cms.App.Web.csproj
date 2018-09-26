@@ -403,6 +403,7 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateImsDocumentViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsDomainModelBuilder.cs" />
