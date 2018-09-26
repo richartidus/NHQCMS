@@ -27,6 +27,7 @@ using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
@@ -1076,6 +1077,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Updated <see cref="User"/> model.</returns>
         private User UpdateUser(User user, UserDetailsViewModel model)
         {
+            if (model.SuperUser &&
+                model.EligibleForSuperUser == false)
+            {
+                throw new InvalidSuperUserException("Only NHQC3S Support Staff can be super users.");
+            }
+
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
 
             var natoGrade = default(NatoRankTitle);
