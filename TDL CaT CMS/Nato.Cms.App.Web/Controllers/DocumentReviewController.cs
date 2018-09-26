@@ -213,7 +213,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser))
             {
-                returnResult = PartialView("_ConfirmWorkflowCancellationModal", id);
+                returnResult = PartialView("_ConfirmWorkflowCancellationModal", documentForWorkflow.Id);
                 Response.StatusCode = 200;
             }
 
