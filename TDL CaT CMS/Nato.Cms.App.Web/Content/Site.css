@@ -323,6 +323,14 @@ input[type="checkbox"].input-validation-error {
     color: red;
 }
 
+.helpCursor:hover, .helpCursor label {
+    cursor: help;
+}
+
+.defaultLabelColor {
+    color: #333;
+}
+
 .vertical-center > tbody > tr > td {
     vertical-align: middle;
 }
