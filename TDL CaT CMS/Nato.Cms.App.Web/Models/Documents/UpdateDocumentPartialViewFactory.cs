@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Retrieves the partial view result for a <see cref="McmDocument"/>.
         /// </summary>
-        /// <param name="mcmDocument">Nhqc3s to retrieve the partial view for.</param>
+        /// <param name="mcmDocument">Mcm to retrieve the partial view for.</param>
         /// <returns>The partial view for a <see cref="McmDocument"/>.</returns>
         private ViewDto GetMcmPartialView(McmDocument mcmDocument)
         {
