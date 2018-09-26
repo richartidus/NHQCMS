@@ -19,10 +19,43 @@ namespace Nato.Cms.Domain.Models.Extensions
                 RevisionStatus.Draft,
                 RevisionStatus.ApprovalPending,
                 RevisionStatus.UnderCollaboration,
-                RevisionStatus.UnderReview
+                RevisionStatus.UnderReview,
+                RevisionStatus.ApprovedForComments
             };
 
             return draftStatuses.Contains(status);
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether a draft with a <see cref="RevisionStatus"/> can be deleted.
+        /// </summary>
+        /// <param name="status"><see cref="RevisionStatus"/> of draft to check is deletable.</param>
+        /// <returns>A boolean value as to whether a draft with a <see cref="RevisionStatus"/> can be deleted.</returns>
+        public static bool IsDeletable(this RevisionStatus status)
+        {
+            var deletableStatuses = new List<RevisionStatus>
+            {
+                RevisionStatus.Draft,
+                RevisionStatus.ApprovalPending
+            };
+
+            return deletableStatuses.Contains(status);
+        }
+
+        /// <summary>
+        /// Returns a string value indicating whether the revision is draft or published.
+        /// </summary>
+        /// <param name="status"><see cref="RevisionStatus"/> of revision to check.</param>
+        /// <returns>A string value indicating whether the revision is draft or published.</returns>
+        public static string GetPublishedOrDraftStatus(this RevisionStatus status)
+        {
+            var returnValue = "Draft";
+            if (status == RevisionStatus.Approved || status == RevisionStatus.ApprovedForComments)
+            {
+                returnValue = "Published";
+            }
+
+            return returnValue;
         }
     }
 }

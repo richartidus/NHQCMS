@@ -109,6 +109,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IImsDocumentService _imsDocumentService;
 
         /// <summary>
+        /// Service for interaction with document permissions.
+        /// </summary>
+        private readonly ImsDocumentPermissionService _imsDocumentPermissionService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -125,6 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/></param>
         /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
+        /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -139,7 +145,8 @@ namespace Nato.Cms.App.Web.Controllers
             IReleasabilityService releasabilityService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder,
-            IImsDocumentService imsDocumentService)
+            IImsDocumentService imsDocumentService,
+            ImsDocumentPermissionService imsDocumentPermissionService)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -169,6 +176,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+            _imsDocumentPermissionService = imsDocumentPermissionService
+                ?? throw new ArgumentNullException(nameof(imsDocumentPermissionService), "Cannot be null.");
         }
 
         /// <summary>
@@ -362,6 +371,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _documentRevisionService,
                 _collaborationService,
                 _imsDocumentService,
+                _imsDocumentPermissionService,
                 requestedDocument,
                 currentUser,
                 UnitOfWork);
@@ -976,6 +986,26 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = new PublishDraftViewModel(documentPublishing);
             return PartialView("PublishDraftModal/PublishDraftModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to return a modal confirming the publication of a <see cref="IDocument"/> draft that is under silence / comment period.
+        /// </summary>
+        /// <param name="id">The <see cref="IDocument"/> Id, containing the draft <see cref="Revision"/> to publish.</param>
+        /// <returns>A modal view for confirming the publication of a <see cref="IDocument"/> draft <see cref="Revision"/>.</returns>
+        /// <remarks>Same as <see cref="PublishDraftModal(int)"/>, but returns a different view with a different warning.</remarks>
+        [HttpGet]
+        public PartialViewResult PublishAnywayDraftModal(int id)
+        {
+            var documentPublishing = GetRepository<Document>().Get(id);
+
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing, GetCurrentUser());
+            documentPermissionService.RequiresDocumentPermissionFromProperty(
+                documentPublishing,
+                document => document.PublishRejectPermission);
+
+            var viewModel = new PublishDraftViewModel(documentPublishing);
+            return PartialView("PublishDraftModal/PublishAnywayDraftModal", viewModel);
         }
 
         /// <summary>

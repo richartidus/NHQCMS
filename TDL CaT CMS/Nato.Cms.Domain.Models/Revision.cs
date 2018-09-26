@@ -264,6 +264,14 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Sets the status of the revision to <see cref="RevisionStatus.ApprovedForComments"/>.
+        /// </summary>
+        public void SetToApprovedForComments()
+        {
+            Status = RevisionStatus.ApprovedForComments;
+        }
+
+        /// <summary>
         /// Rejects the revision sending it back to draft
         /// </summary>
         public void SetToDraft()

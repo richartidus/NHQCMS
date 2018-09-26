@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -6,9 +7,11 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DGWM.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -19,15 +22,24 @@ namespace Nato.Cms.App.Web.Controllers
     public class CmsGlobalRoleController : CmsController
     {
         /// <summary>
+        /// Service for interaction with <see cref="DgwmWorkflow"/> entities.
+        /// </summary>
+        private readonly IDgwmWorkflowService _dgwmWorkflowService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CmsGlobalRoleController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="dgwmWorkflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
         public CmsGlobalRoleController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IDgwmWorkflowService dgwmWorkflowService)
             : base(logger, unitOfWork)
         {
+            _dgwmWorkflowService = dgwmWorkflowService
+                ?? throw new ArgumentNullException(nameof(dgwmWorkflowService), "Cannot be null.");
         }
 
         /// <summary>
@@ -125,6 +137,8 @@ namespace Nato.Cms.App.Web.Controllers
                         viewModel.SaveSuccess = true;
                     }
                 }
+
+                _dgwmWorkflowService.UpdateGlobalCmsRoles();
             }
 
             var returnViewModel = ConvertRolesToManageViewModel(roleRepo.Get());

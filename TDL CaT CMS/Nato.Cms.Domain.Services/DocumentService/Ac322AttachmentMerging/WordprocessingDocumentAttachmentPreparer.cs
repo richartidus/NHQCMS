@@ -300,14 +300,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                 new Run(
                     new RunProperties(
                         new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
-                        new FontSize { Val = "20" },
-                        new FontSizeComplexScript { Val = "20" }),
-                    new Text($"{GetHeaderDocumentType()} {_ac322DocumentAttachment.Position} to")),
+                        new FontSize { Val = "24" },
+                        new FontSizeComplexScript { Val = "24" }),
+                    new Text($"{GetHeaderDocumentType()} {_ac322DocumentAttachment.Position}")),
                 new Run(
                     new RunProperties(
                         new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
-                        new FontSize { Val = "20" },
-                        new FontSizeComplexScript { Val = "20" }),
+                        new FontSize { Val = "24" },
+                        new FontSizeComplexScript { Val = "24" }),
                     new Break(),
                     new Text(_ac322DocumentAttachment.Ac322Document.DocumentNumber)));
         }
@@ -425,11 +425,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentAnnex))
             {
-                documentType = "Annex";
+                documentType = "ANNEX";
             }
             else if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
             {
-                documentType = "Enclosure";
+                documentType = "ENCLOSURE";
             }
             else
             {

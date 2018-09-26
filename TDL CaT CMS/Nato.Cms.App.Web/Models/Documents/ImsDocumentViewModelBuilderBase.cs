@@ -1,10 +1,13 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -14,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Documents
     public abstract class ImsDocumentViewModelBuilderBase : DocumentViewModelBuilderBase
     {
         /// <summary>
-        /// Document property as an IMS document
+        /// Gets the document property as an IMS document
         /// </summary>
         private ImsDocument ImsDocument
         {
@@ -22,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// View model propert as an IMS document view model
+        /// Gets the view model property as an IMS document view model
         /// </summary>
         private ImsDocumentViewModelBase ImsViewModel
         {
@@ -39,14 +42,11 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (ImsDocument.EndOfCommentOrSilence != null)
             {
-                ImsViewModel.EndOfCommentOrSilence =
-                    ImsDocument.EndOfCommentOrSilence.Value.ToString("dd MMM yyyy hh:mm");
+                ImsViewModel.EndOfCommentOrSilence = ImsDocument.EndOfCommentOrSilence.Value;
             }
 
             var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(ImsDocument.GetLatestCreatedRevision());
             ImsViewModel.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == User.Id;
-
-            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = CanCloseCommentPeriodOrSilenceProcedure();
 
             ImsViewModel.ActionSheetRequired = ImsDocument.ActionSheetRequired;
             ImsViewModel.FrenchTranslationRequired = ImsDocument.FrenchTranslationRequired;
@@ -72,6 +72,19 @@ namespace Nato.Cms.App.Web.Models.Documents
                 }
             }
 
+            var workflow = UnitOfWork.GetRepository<DgwmWorkflow>()
+                .UnderlyingDbSet()
+                .SingleOrDefault(dgwm => dgwm.Document.Id == ImsDocument.Id);
+
+            ImsViewModel.CanStartReview = ImsDocumentPermissionService.CanStartReview(ImsDocument, User);
+
+            ImsViewModel.CanManageReview = ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
+
+            if (workflow != null)
+            {
+                ImsViewModel.IsInReviewSequence = ImsDocumentPermissionService.IsInReviewSequence(workflow, User);
+            }
+
             AddAdditionalConcretePropertiesToViewModel();
         }
 
@@ -85,9 +98,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Domain.Models.Document"/> the view model is for.
+        /// Retrieve the <see cref="DocumentOwner"/> for the <see cref="Document"/> the view model is for.
         /// </summary>
-        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
+        /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Document"/> the view model is for.</returns>
         protected override DocumentOwner GetDocumentOwner()
         {
             return User.GetUserOwner();
@@ -99,14 +112,50 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected abstract void AddAdditionalConcretePropertiesToViewModel();
 
         /// <summary>
-        /// Method for finding out if the given <see cref="User"/> is an action officer for the <see cref="Document"/>,
-        /// and that the document is in a valid state to close a period.
+        /// Get draft buttons for a document which is not currently being collaborated on.
         /// </summary>
-        /// <returns>True or false.</returns>
-        protected bool CanCloseCommentPeriodOrSilenceProcedure()
+        /// <param name="draftRevision">The draft revision to get the buttons of.</param>
+        /// <returns>Buttons to show if the document is not being collaborated on.</returns>
+        protected override DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
         {
-            return ImsDocument.ActionType != ImsDocumentActionType.None
-                && ImsDocument.ActionOfficers.Contains(User);
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            if (draftRevision.Status == RevisionStatus.ApprovedForComments && ImsDocument.ActionType != ImsDocumentActionType.None)
+            {
+                if (ImsDocument.EndOfCommentOrSilence > DateTime.UtcNow)
+                {
+                    buttonsToShow |= DocumentDraftButtons.PublishAnyway;
+                }
+                else
+                {
+                    buttonsToShow |= DocumentDraftButtons.Publish;
+                }
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Determines whether the user can publish the document
+        /// </summary>
+        /// <param name="draftRevision">Revision that will be published.</param>
+        /// <param name="fileCheckedOut">Whether the file is checked out.</param>
+        /// <returns>Result of query</returns>
+        protected override bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
+        {
+            var documentStatusValid = draftRevision.Status == RevisionStatus.ApprovedForComments && fileCheckedOut == false;
+            var userValid = false;
+            try
+            {
+                userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id;
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                userValid = Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
+                    .Any(collaborator => collaborator.User.Id == User.Id);
+            }
+
+            return documentStatusValid && userValid;
         }
     }
 }

@@ -41,6 +41,12 @@ namespace Nato.Cms.Domain.Models
         /// The document is under review by the DGWM Workflow
         /// </summary>
         [Display(Name = "Under Review")]
-        UnderReview = 5
+        UnderReview = 5,
+
+        /// <summary>
+        /// The document is approved but unpublished until the Comment Period / Silence Procedure is closed.
+        /// </summary>
+        [Display(Name = "Under Comment Period / Silence Procedure")]
+        ApprovedForComments = 6
     }
 }

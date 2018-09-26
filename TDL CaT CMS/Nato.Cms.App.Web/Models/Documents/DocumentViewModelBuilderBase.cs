@@ -82,10 +82,16 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         protected Document Document { get; private set; }
 
+        /// <summary>
+        /// Gets the service for interaction with document permissions.
+        /// </summary>
+        protected ImsDocumentPermissionService ImsDocumentPermissionService { get; private set; }
+
         /// <summary>Construct the view model.</summary>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="collaborationService">Service for collaboration on <see cref="Document"/> entities.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
+        /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
         /// <param name="document">Document that the view model will represent.</param>
         /// <param name="user">User retrieving the view.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
@@ -94,6 +100,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             IDocumentRevisionService documentRevisionService,
             IDocumentCollaborationService collaborationService,
             IImsDocumentService imsDocumentService,
+            ImsDocumentPermissionService imsDocumentPermissionService,
             Document document,
             CmsUser user,
             UnitOfWork unitOfWork)
@@ -104,6 +111,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                 ?? throw new ArgumentNullException($"{nameof(collaborationService)} cannot be null.");
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException($"{nameof(imsDocumentService)} cannot be null.");
+            ImsDocumentPermissionService = imsDocumentPermissionService
+                ?? throw new ArgumentNullException($"{nameof(imsDocumentPermissionService)} cannot be null.");
 
             _collaborationHistoryItemViewModelBuilder = new CollaborationHistoryItemViewModelBuilder(collaborationService);
 
@@ -205,10 +214,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 draftViewModel.CheckedOutTo = checkedOutUser.FullName;
             }
 
-            if (!(Document is ImsDocument))
-            {
-                draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckedOut);
-            }
+            draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckedOut);
 
             ViewModel.Draft = draftViewModel;
         }
@@ -243,8 +249,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 // Hide delete draft if under active collaboration or active review.
                 var draftRevision = Document.GetUnpublishedRevision();
-                if (draftRevision.Status != RevisionStatus.UnderCollaboration
-                    && draftRevision.Status != RevisionStatus.UnderReview)
+                if (draftRevision.Status.IsDeletable())
                 {
                     buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Delete);
                 }
@@ -331,7 +336,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         /// <param name="draftRevision">The draft revision to get the buttons of.</param>
         /// <returns>Buttons to show if the document is not being collaborated on.</returns>
-        private DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
+        protected virtual DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
         {
             var buttonsToShow = DocumentDraftButtons.None;
 
@@ -509,7 +514,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="draftRevision">Revision that will be </param>
         /// <param name="fileCheckedOut">Whether the file is checked out.</param>
         /// <returns>Result of query</returns>
-        private bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
+        protected virtual bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
         {
             var documentStatusValid = draftRevision.Status == RevisionStatus.Draft && fileCheckedOut == false;
             var userValid = false;
