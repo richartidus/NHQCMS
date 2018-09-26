@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 
@@ -36,23 +37,32 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
+        /// Service for interaction with document permissions.
+        /// </summary>
+        private readonly ImsDocumentPermissionService _imsDocumentPermissionService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="notificationService">Service to use for creating notifications</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
+        /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
         public DocumentReviewController(
             ILogger logger,
             UnitOfWork unitOfWork,
             INotificationService notificationService,
-            IDocumentRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService,
+            ImsDocumentPermissionService imsDocumentPermissionService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
+            _imsDocumentPermissionService = imsDocumentPermissionService
+                ?? throw new ArgumentNullException(nameof(imsDocumentPermissionService), "Cannot be null.");
         }
 
         /// <summary>
@@ -67,16 +77,26 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
-                    && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
-                    && workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
+                if (_imsDocumentPermissionService.CanManageReview(workflowProcess.Workflow.Document, GetCurrentUser()) ||
+                    _imsDocumentPermissionService.IsInReviewSequence(workflowProcess.Workflow, GetCurrentUser()))
                 {
-                    returnResult = GetWorkflowAction(workflowProcess);
+                    if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
+                        && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
+                        && workflowProcess.Workflow.State != DgwmWorkflowState.iHubPublishing)
+                    {
+                        returnResult = GetWorkflowAction(workflowProcess);
+                    }
+                    else
+                    {
+                        var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
+                        returnResult = View(viewModel);
+                    }
                 }
                 else
                 {
-                    var viewModel = ConvertToProcessViewModel(workflowProcess, false, false);
-                    returnResult = View(viewModel);
+                    ViewData["ErrorTitle"] = "Cannot Manage Review";
+                    ViewData["ErrorMessage"] = "Cannot manage review workflow process. Ensure that you are a valid Originator or Action Officer.";
+                    returnResult = View("ErrorAlert");
                 }
             }
             catch (EntityNotFoundException)
@@ -102,17 +122,25 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<ImsDocument>().Get(id);
-
-                if (!HasDocumentGotWorkflow(document))
+                if (_imsDocumentPermissionService.CanStartReview(document, GetCurrentUser()))
                 {
-                    returnResult = StartWorkflow(document);
+                    if (!HasDocumentGotWorkflow(document))
+                    {
+                        returnResult = StartWorkflow(document);
+                    }
+                    else
+                    {
+                        var workflow = GetWorkflowForDocument(document.Id);
+                        var workflowProcess = new DgwmWorkflowProcess(workflow);
+                        var returnAction = GetWorkflowAction(workflowProcess);
+                        returnResult = returnAction;
+                    }
                 }
                 else
                 {
-                    var workflow = GetWorkflowForDocument(document.Id);
-                    var workflowProcess = new DgwmWorkflowProcess(workflow);
-                    var returnAction = GetWorkflowAction(workflowProcess);
-                    returnResult = returnAction;
+                    ViewData["ErrorTitle"] = "Cannot Start Review";
+                    ViewData["ErrorMessage"] = "Cannot start review workflow process. Ensure the document is checked in and that you are a valid Originator or Action Officer.";
+                    returnResult = View("ErrorAlert");
                 }
             }
             catch (EntityNotFoundException)
@@ -1125,6 +1153,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             viewModel.SequenceContext = BuildSequenceContext(viewModel);
+            viewModel.CanManage = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser());
+            viewModel.IsInReviewSequence = _imsDocumentPermissionService.IsInReviewSequence(process.Workflow, GetCurrentUser());
 
             return viewModel;
         }
@@ -1291,7 +1321,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>The conditions are, for each workflow state:
         /// Starting: False
         /// Closed: False
-        /// Confirming Lines: User has to be the originator
+        /// Confirming Lines: User has to be the originator or action officer
         /// Under Review: User has to be the current reviewer
         /// iHubPublishing: User has to be within iHub Publishing
         /// </remarks>
@@ -1305,7 +1335,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (workflow.State)
             {
                 case DgwmWorkflowState.ConfirmingLines:
-                    isCurrentReviewer = ValidateCurrentUserIsOriginator(process);
+                    isCurrentReviewer = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser());
                     break;
 
                 case DgwmWorkflowState.iHubPublishing:
@@ -1313,7 +1343,8 @@ namespace Nato.Cms.App.Web.Controllers
                     break;
 
                 case DgwmWorkflowState.UnderReview:
-                    isCurrentReviewer = ValidateReviewLineReviewerIsCurrentUser(process.GetCurrentViewLine());
+                    isCurrentReviewer = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser())
+                        || process.Workflow.GetReviewingReviewLine().Reviewer == GetCurrentUser();
                     break;
                 case DgwmWorkflowState.Starting:
                     break;
@@ -1326,33 +1357,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return isCurrentReviewer;
-        }
-
-        /// <summary>
-        /// Validate that the current user is the reviewer of a provided review line
-        /// </summary>
-        /// <param name="reviewLine">Review line to determine whether the current user is a reviewer of</param>
-        /// <returns>Boolean value as to whether the current user is the reviewer of a review line</returns>
-        private bool ValidateReviewLineReviewerIsCurrentUser(DgwmWorkflowReviewLine reviewLine)
-        {
-            var isCurrentReviewer = false;
-            if (reviewLine != null)
-            {
-                isCurrentReviewer = reviewLine.Reviewer.Id == GetCurrentUser().Id;
-            }
-
-            return isCurrentReviewer;
-        }
-
-        /// <summary>
-        /// Returns a boolean value as to whether the Originator reviewer is the current user
-        /// </summary>
-        /// <param name="workflowProcess">Worfklow to determine whether the current user is the originator for</param>
-        /// <returns>Boolean value to</returns>
-        private bool ValidateCurrentUserIsOriginator(DgwmWorkflowProcess workflowProcess)
-        {
-            var originator = workflowProcess.GetReviewLineOfReviewType(DgwmReviewerType.Originator);
-            return ValidateReviewLineReviewerIsCurrentUser(originator);
         }
 
         /// <summary>
@@ -1380,10 +1384,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks whether document currently has work flow
+        /// Checks whether document currently has work flow.
         /// </summary>
-        /// <param name="document">Document to check</param>
-        /// <returns>Result of query</returns>
+        /// <param name="document">Document to check.</param>
+        /// <returns>Result of query.</returns>
         private bool HasDocumentGotWorkflow(Document document)
         {
             var workflow = GetWorkflowForDocument(document.Id);
