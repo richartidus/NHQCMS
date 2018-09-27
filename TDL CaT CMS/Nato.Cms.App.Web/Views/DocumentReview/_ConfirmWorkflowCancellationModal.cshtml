@@ -1,4 +1,4 @@
-﻿@model int?
+﻿@model int
 
 <div class="modal-body">
     <div class="row-fluid">
@@ -26,7 +26,7 @@
             inputHelpers.setButtonProcessingState($('.cancelReviewBtn'), true);
             $.ajax({
                 url: '@Url.Action("CancelWorkflow", "DocumentReview")',
-                data: { id : @Model.Value },
+                data: { id : @Model },
                 type: "POST",
                 success: function () {
                     window.location = '@Url.Action("Document", "Documents", new { @id = Model })';
