@@ -216,6 +216,12 @@ namespace Nato.Cms.App.Web.Controllers
                 returnResult = PartialView("_ConfirmWorkflowCancellationModal", documentForWorkflow.Id);
                 Response.StatusCode = 200;
             }
+            else
+            {
+                ViewData["ErrorTitle"] = "Permission Error";
+                ViewData["ErrorMessage"] = "You do not have permission to cancel this workflow.";
+                returnResult = View("ErrorAlert");
+            }
 
             return returnResult;
         }
