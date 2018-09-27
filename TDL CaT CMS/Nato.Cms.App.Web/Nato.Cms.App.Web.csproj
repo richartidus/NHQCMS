@@ -256,7 +256,9 @@
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
+    <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322MetadataDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322MetadataViewModelBuilder.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
