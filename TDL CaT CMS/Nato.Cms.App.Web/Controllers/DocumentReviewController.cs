@@ -42,6 +42,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ImsDocumentPermissionService _imsDocumentPermissionService;
 
         /// <summary>
+        /// Service for interaction with <see cref="DgwmWorkflow"/> entities.
+        /// </summary>
+        private readonly DgwmWorkflowService _dgwmWorkflowService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with</param>
@@ -49,12 +54,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="notificationService">Service to use for creating notifications</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
+        /// <param name="dgwmWorkflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
         public DocumentReviewController(
             ILogger logger,
             UnitOfWork unitOfWork,
             INotificationService notificationService,
             IDocumentRevisionService documentRevisionService,
-            ImsDocumentPermissionService imsDocumentPermissionService)
+            ImsDocumentPermissionService imsDocumentPermissionService,
+            DgwmWorkflowService dgwmWorkflowService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService
@@ -63,6 +70,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
             _imsDocumentPermissionService = imsDocumentPermissionService
                 ?? throw new ArgumentNullException(nameof(imsDocumentPermissionService), "Cannot be null.");
+            _dgwmWorkflowService = dgwmWorkflowService
+                ?? throw new ArgumentNullException(nameof(dgwmWorkflowService), "Cannot be null.");
         }
 
         /// <summary>
@@ -243,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser) &&
                 workflow != null)
             {
-                UnitOfWork.GetRepository<DgwmWorkflow>().Delete(workflow.Id);
+                _dgwmWorkflowService.Delete(workflow.Id);
                 documentForWorkflow.Revisions.First().SetToDraft();
                 UnitOfWork.GetRepository<ImsDocument>().Save(documentForWorkflow);
                 Response.StatusCode = 200;
