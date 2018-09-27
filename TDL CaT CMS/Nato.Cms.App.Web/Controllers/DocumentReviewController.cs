@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions.ModelExtensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
@@ -14,6 +15,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Domain.Services.DGWM.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Workflows.Documents;
@@ -44,7 +46,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interaction with <see cref="DgwmWorkflow"/> entities.
         /// </summary>
-        private readonly DgwmWorkflowService _dgwmWorkflowService;
+        private readonly IDgwmWorkflowService _dgwmWorkflowService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
@@ -61,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService,
             IDocumentRevisionService documentRevisionService,
             ImsDocumentPermissionService imsDocumentPermissionService,
-            DgwmWorkflowService dgwmWorkflowService)
+            IDgwmWorkflowService dgwmWorkflowService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService
@@ -218,11 +220,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
-            var documentForWorkflow = UnitOfWork.GetRepository<DgwmWorkflow>().Get(id).Document;
+            var workflow = UnitOfWork.GetRepository<DgwmWorkflow>().Get(id);
             var currentUser = GetCurrentUser();
-            if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser))
+            if (_imsDocumentPermissionService.CanManageReview(workflow.Document, currentUser))
             {
-                returnResult = PartialView("_ConfirmWorkflowCancellationModal", documentForWorkflow.Id);
+                var viewModel = workflow.ToCancelViewModel();
+                returnResult = PartialView("_ConfirmWorkflowCancellationModal", viewModel);
                 Response.StatusCode = 200;
             }
             else
@@ -236,25 +239,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for cancelling a review workflow.
+        /// Method for cancelling a <see cref="DgwmWorkflow"/>.
         /// </summary>
-        /// <param name="id">The Id of the document to get the workflow for.</param>
+        /// <param name="id">The Id of the <see cref="DgwmWorkflow"/> to cancel.</param>
         /// <returns>A redirect action to the document details page.</returns>
         [HttpPost]
         public ActionResult CancelWorkflow(int id)
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
-            var documentForWorkflow = UnitOfWork.GetRepository<ImsDocument>().Get(id);
-            var workflow = _dgwmWorkflowService.GetAll()
-                .SingleOrDefault(dgwm => dgwm.Document.Id == id);
-            var currentUser = GetCurrentUser();
-            if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser) &&
+            var workflow = _dgwmWorkflowService.Get(id);
+
+            if (_imsDocumentPermissionService.CanManageReview(workflow.Document, GetCurrentUser()) &&
                 workflow != null)
             {
-                _dgwmWorkflowService.Delete(workflow.Id);
-                documentForWorkflow.Revisions.First().SetToDraft();
-                UnitOfWork.GetRepository<ImsDocument>().Save(documentForWorkflow);
+                _dgwmWorkflowService.CancelReview(workflow);
                 Response.StatusCode = 200;
                 ProvideFeedback(
                     MessageType.Success,
