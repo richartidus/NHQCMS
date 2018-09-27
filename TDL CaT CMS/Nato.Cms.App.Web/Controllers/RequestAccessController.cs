@@ -229,6 +229,28 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for getting and returning the ConfirmUserDetailsModal.
+        /// </summary>
+        /// <param name="model">The model to pass.</param>
+        /// <returns>Confirmation modal.</returns>
+        [HttpGet]
+        public ActionResult ConfirmUserDetailsModal(AccessRequestViewModel model)
+        {
+            return PartialView("_ConfirmUserDetailsModal", model);
+        }
+
+        /// <summary>
+        /// Method for getting and returning the title string.
+        /// </summary>
+        /// <param name="id">The Id of the Title/Rank.</param>
+        /// <returns>The Title/Rank string.</returns>
+        [HttpGet]
+        public string GetTitleString(int id)
+        {
+            return _natoRankTitleService.Get(id).Name;
+        }
+
+        /// <summary>
         /// Processes a request to create a new <see cref="MultinationalOrganisation"/>.
         /// </summary>
         /// <param name="viewModel">Details of the item to create.</param>
