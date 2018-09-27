@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
@@ -54,6 +55,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Service for interaction with <see cref="NatoRankTitle"/> entities.
+        /// </summary>
+        private readonly NatoRankTitleService _natoRankTitleService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RequestAccessController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -61,19 +67,26 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
+        /// <param name="natoRankTitleService">Service for interaction with <see cref="NatoRankTitle"/> entities.</param>
         public RequestAccessController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUrlService urlService,
             IMailHandler mailHandler,
-            ISharePointWebService sharePointWebService)
+            ISharePointWebService sharePointWebService,
+            NatoRankTitleService natoRankTitleService)
             : base(logger, unitOfWork)
         {
             _accessRequestFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
             _requestAccessService = new RequestAccessService(unitOfWork);
-            _urlService = urlService;
-            _mailHandler = mailHandler;
-            _sharePointWebService = sharePointWebService;
+            _urlService = urlService
+                ?? throw new ArgumentNullException(nameof(urlService), "Cannot be null.");
+            _mailHandler = mailHandler
+                ?? throw new ArgumentNullException(nameof(mailHandler), "Cannot be null.");
+            _sharePointWebService = sharePointWebService
+                ?? throw new ArgumentNullException(nameof(sharePointWebService), "Cannot be null.");
+            _natoRankTitleService = natoRankTitleService
+                ?? throw new ArgumentNullException(nameof(natoRankTitleService), "Cannot be null.");
         }
 
         /// <summary>
