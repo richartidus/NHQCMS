@@ -58,6 +58,15 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
+        /// Method for deleting a workflow.
+        /// </summary>
+        /// <param name="id">The Id of the workflow to delete.</param>
+        public void Delete(int id)
+        {
+            UnitOfWork.GetRepository<DgwmWorkflow>().Delete(id);
+        }
+
+        /// <summary>
         /// Method for updating the global cms roles for workflows.
         /// </summary>
         /// <param name="globalCmsRoleUsers">The global role users.</param>
