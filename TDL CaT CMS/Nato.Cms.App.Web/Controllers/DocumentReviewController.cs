@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Models.DocumentReview;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
@@ -1015,7 +1016,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        throw new ArgumentNullException("Please select the next review to start the review process from.");
+                        throw new InvalidWorkflowOperationException("Please select the next review to start the review process from.");
                     }
                 }
                 else if (domainModel.ActionType == ReviewActionType.SendToNextReviewer)
