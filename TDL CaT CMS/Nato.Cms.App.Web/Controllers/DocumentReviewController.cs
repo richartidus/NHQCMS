@@ -245,9 +245,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             Response.StatusCode = 400;
+            var documentForWorkflow = UnitOfWork.GetRepository<ImsDocument>().Get(id);
             var workflow = UnitOfWork.GetRepository<DgwmWorkflow>().Get()
                 .SingleOrDefault(dgwm => dgwm.Document.Id == id);
-            var documentForWorkflow = UnitOfWork.GetRepository<ImsDocument>().Get(id);
             var currentUser = GetCurrentUser();
             if (_imsDocumentPermissionService.CanManageReview(documentForWorkflow, currentUser) &&
                 workflow != null)
