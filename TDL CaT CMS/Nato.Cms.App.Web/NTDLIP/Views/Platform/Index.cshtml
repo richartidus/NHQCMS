@@ -74,6 +74,11 @@
                 var postData = { platformId: hashKeyValues.platformId };
                 GetDetailsView(postData);
             }
+
+            $('#confirmDelete').click(function () {
+                var submitButton = $('#confirmDelete');
+                inputHelpers.setButtonProcessingState(submitButton, true);
+            });
         }));
 
         function parseParms(str) {
