@@ -983,9 +983,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Approve a review line
         /// </summary>
         /// <param name="domainModel">Domain model to approve review line for</param>
-        /// <param name="startPoint">The optional starting point of the review should the current reviewer choose to start the review process from a selected reviewer.</param>
+        /// <param name="selectedReviewLineId">The optional starting point of the review should the current reviewer choose to start the review process from a selected reviewer.</param>
         /// <returns>A view model with success or fail message</returns>
-        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel, int? startPoint = 0)
+        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel, int? selectedReviewLineId = 0)
         {
             var repo = GetRepository<DgwmWorkflow>();
 
@@ -1009,9 +1009,9 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else if (domainModel.ActionType == ReviewActionType.StartReviewSequenceFromSelectedReviewer)
                 {
-                    if (startPoint != null)
+                    if (selectedReviewLineId != null)
                     {
-                        domainModel.StartReviewSequenceFromSelectedReviewer(startPoint.Value);
+                        domainModel.StartReviewSequenceFromSelectedReviewer(selectedReviewLineId.Value);
                     }
                     else
                     {
