@@ -371,7 +371,6 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     workflowProcess.ChangeState(DgwmWorkflowState.UnderReview);
-                    repo.Save(workflowProcess.Workflow);
                     var tempModel = ConvertToProcessViewModel(workflowProcess, false, false);
                     defaultActiveReviewer = GetDefaultActiveReviewer(tempModel);
                     workflowProcess.AssignActiveReviewer(defaultActiveReviewer.ReviewLineID);
@@ -506,7 +505,7 @@ namespace Nato.Cms.App.Web.Controllers
         public void Vote(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnModel = default(DgwmWorkflowProcessViewModel);
-            var domainModel = ConvertToDgwmWorkflowProcess(viewModel);
+            var domainModel = new DgwmWorkflowProcess(UnitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId));
 
             if (domainModel.Workflow.State == DgwmWorkflowState.UnderReview ||
                 domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
@@ -530,7 +529,8 @@ namespace Nato.Cms.App.Web.Controllers
                             switch (viewModel.Decision)
                             {
                                 case "Approved":
-                                    returnModel = Approve(domainModel);
+                                    domainModel.ActionType = viewModel.ActionType;
+                                    returnModel = Approve(domainModel, viewModel.SelectedReviewLineId);
                                     break;
 
                                 case "Rejected":
@@ -1051,8 +1051,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Approve a review line
         /// </summary>
         /// <param name="domainModel">Domain model to approve review line for</param>
+        /// <param name="selectedReviewLineId">The optional starting point of the review should the current reviewer choose to start the review process from a selected reviewer.</param>
         /// <returns>A view model with success or fail message</returns>
-        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel)
+        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel, int? selectedReviewLineId)
         {
             var repo = GetRepository<DgwmWorkflow>();
 
@@ -1076,13 +1077,13 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else if (domainModel.ActionType == ReviewActionType.StartReviewSequenceFromSelectedReviewer)
                 {
-                    if (domainModel.SelectedReviewer.HasValue)
+                    if (selectedReviewLineId.HasValue)
                     {
-                        domainModel.StartReviewSequenceFromSelectedReviewer(domainModel.SelectedReviewer.Value);
+                        domainModel.StartReviewSequenceFromSelectedReviewer(selectedReviewLineId.Value);
                     }
                     else
                     {
-                        throw new ArgumentNullException(nameof(DgwmWorkflowProcess.SelectedReviewer), "Please select the next review to start the review process from.");
+                        throw new WorkflowInvalidOperationException("Please select the next review to start the review process from.");
                     }
                 }
                 else if (domainModel.ActionType == ReviewActionType.SendToNextReviewer)
@@ -1374,11 +1375,11 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     u => new
                     {
-                        FullName = $"{u.FirstName} {u.LastName}, {u.Nationality.Abbreviation}",
+                        u.DisplayName,
                         u.Id
                     });
 
-            return new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname");
+            return new SelectList(reviewerUsers.OrderBy(u => u.DisplayName), "Id", "DisplayName");
         }
 
         #region Validation Logic
