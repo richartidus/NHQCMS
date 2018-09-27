@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
 
-            return imsDocument.OriginatingUser.Id == user.Id &&
+            return (imsDocument.OriginatingUser.Id == user.Id || imsDocument.ActionOfficers.Contains(user)) &&
                 checkedOutUser == null &&
                 imsDocument.Revisions.First().Status != RevisionStatus.UnderCollaboration &&
                 imsDocument.Revisions.First().Status != RevisionStatus.ApprovedForComments;
@@ -62,9 +62,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
 
-            return imsDocument.OriginatingUser.Id == user.Id &&
+            return (imsDocument.OriginatingUser.Id == user.Id || imsDocument.ActionOfficers.Contains(user)) &&
                 checkedOutUser == null &&
                 imsDocument.Revisions.First().Status == RevisionStatus.UnderReview;
+        }
+
+        /// <summary>
+        /// Method for checking to see if the given user is in the review process.
+        /// </summary>
+        /// <param name="workflow">The workflow to check the permissions for.</param>
+        /// <param name="user">The current user to check the permissions for.</param>
+        /// <returns>True or false.</returns>
+        public bool IsInReviewSequence(DgwmWorkflow workflow, User user)
+        {
+            return workflow.ReviewerLines.Select(line => line.Reviewer).Contains(user);
         }
 
         /// <summary>

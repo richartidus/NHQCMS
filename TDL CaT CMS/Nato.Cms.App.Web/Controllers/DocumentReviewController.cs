@@ -88,7 +88,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var workflowProcess = GetWorkflowProcess(id);
-                if (_imsDocumentPermissionService.CanManageReview(workflowProcess.Workflow.Document, GetCurrentUser()))
+                if (_imsDocumentPermissionService.CanManageReview(workflowProcess.Workflow.Document, GetCurrentUser()) ||
+                    _imsDocumentPermissionService.IsInReviewSequence(workflowProcess.Workflow, GetCurrentUser()))
                 {
                     if (workflowProcess.Workflow.State != DgwmWorkflowState.UnderReview
                         && workflowProcess.Workflow.State != DgwmWorkflowState.Closed
@@ -1219,6 +1220,8 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             viewModel.SequenceContext = BuildSequenceContext(viewModel);
+            viewModel.CanManage = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser());
+            viewModel.IsInReviewSequence = _imsDocumentPermissionService.IsInReviewSequence(process.Workflow, GetCurrentUser());
 
             return viewModel;
         }
@@ -1385,7 +1388,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>The conditions are, for each workflow state:
         /// Starting: False
         /// Closed: False
-        /// Confirming Lines: User has to be the originator
+        /// Confirming Lines: User has to be the originator or action officer
         /// Under Review: User has to be the current reviewer
         /// iHubPublishing: User has to be within iHub Publishing
         /// </remarks>
@@ -1399,7 +1402,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (workflow.State)
             {
                 case DgwmWorkflowState.ConfirmingLines:
-                    isCurrentReviewer = ValidateCurrentUserIsOriginator(process);
+                    isCurrentReviewer = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser());
                     break;
 
                 case DgwmWorkflowState.iHubPublishing:
@@ -1407,7 +1410,8 @@ namespace Nato.Cms.App.Web.Controllers
                     break;
 
                 case DgwmWorkflowState.UnderReview:
-                    isCurrentReviewer = ValidateReviewLineReviewerIsCurrentUser(process.GetCurrentViewLine());
+                    isCurrentReviewer = _imsDocumentPermissionService.CanManageReview(process.Workflow.Document, GetCurrentUser())
+                        || process.Workflow.GetReviewingReviewLine().Reviewer == GetCurrentUser();
                     break;
                 case DgwmWorkflowState.Starting:
                     break;
@@ -1420,33 +1424,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return isCurrentReviewer;
-        }
-
-        /// <summary>
-        /// Validate that the current user is the reviewer of a provided review line
-        /// </summary>
-        /// <param name="reviewLine">Review line to determine whether the current user is a reviewer of</param>
-        /// <returns>Boolean value as to whether the current user is the reviewer of a review line</returns>
-        private bool ValidateReviewLineReviewerIsCurrentUser(DgwmWorkflowReviewLine reviewLine)
-        {
-            var isCurrentReviewer = false;
-            if (reviewLine != null)
-            {
-                isCurrentReviewer = reviewLine.Reviewer.Id == GetCurrentUser().Id;
-            }
-
-            return isCurrentReviewer;
-        }
-
-        /// <summary>
-        /// Returns a boolean value as to whether the Originator reviewer is the current user
-        /// </summary>
-        /// <param name="workflowProcess">Worfklow to determine whether the current user is the originator for</param>
-        /// <returns>Boolean value to</returns>
-        private bool ValidateCurrentUserIsOriginator(DgwmWorkflowProcess workflowProcess)
-        {
-            var originator = workflowProcess.GetReviewLineOfReviewType(DgwmReviewerType.Originator);
-            return ValidateReviewLineReviewerIsCurrentUser(originator);
         }
 
         /// <summary>
