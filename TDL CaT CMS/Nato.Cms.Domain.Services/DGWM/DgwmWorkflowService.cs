@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
@@ -54,6 +55,29 @@ namespace Nato.Cms.Domain.Services.DGWM
                 }
 
                 transaction.Commit();
+            }
+        }
+
+        /// <summary>
+        /// Method for deleting a workflow.
+        /// </summary>
+        /// <param name="workflow">The workflow to delete.</param>
+        public void CancelReview(DgwmWorkflow workflow)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    workflow.Document.Revisions.First().SetToDraft();
+                    UnitOfWork.GetRepository<ImsDocument>().Save(workflow.Document);
+                    Repository.Delete(workflow.Id);
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
             }
         }
 
