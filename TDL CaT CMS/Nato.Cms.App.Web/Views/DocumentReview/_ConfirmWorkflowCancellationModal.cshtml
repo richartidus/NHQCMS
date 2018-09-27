@@ -1,4 +1,5 @@
-﻿@model int
+﻿@using Nato.Cms.App.Web.Models.DocumentReview;
+@model CancelWorkflowViewModel
 
 <div class="modal-body">
     <div class="row-fluid">
@@ -26,10 +27,10 @@
             inputHelpers.setButtonProcessingState($('.cancelReviewBtn'), true);
             $.ajax({
                 url: '@Url.Action("CancelWorkflow", "DocumentReview")',
-                data: { id : @Model },
+                data: { id : @Model.WorkflowId },
                 type: "POST",
-                success: function () {
-                    window.location = '@Url.Action("Document", "Documents", new { @id = Model })';
+                success: function (data) {
+                    window.location = '@Url.Action("Document", "Documents", new { @id = Model.DocumentId })';
                     $('#ajaxModal').modal('hide');
                 }
             })
