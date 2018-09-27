@@ -255,10 +255,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new WorkflowInvalidOperationException("Only the Originator or an Action Officer can cancel a workflow.");
             }
-            else
-            {
-                throw new EntityNotFoundException("Cannot find workflow");
-            }
 
             return returnResult;
         }
