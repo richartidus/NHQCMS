@@ -80,6 +80,12 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             ImsViewModel.CanManageReview = ImsDocumentPermissionService.CanManageReview(ImsDocument, User);
 
+            ImsViewModel.CanCloseCommentPeriodOrSilenceProcedure = ImsDocument.Draft?.Status != RevisionStatus.ApprovedForComments &&
+                ImsDocument.ActionType != ImsDocumentActionType.None &&
+                (ImsDocument.ActionOfficers.Contains(User) ||
+                ImsDocument.OriginatingUser == User) &&
+                ImsDocument.EndOfCommentOrSilence > DateTime.UtcNow;
+
             if (workflow != null)
             {
                 ImsViewModel.IsInReviewSequence = ImsDocumentPermissionService.IsInReviewSequence(workflow, User);
