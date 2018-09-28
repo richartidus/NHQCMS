@@ -1076,7 +1076,7 @@ namespace Nato.Cms.App.Web.Controllers
                         newDocumentId = _documentsService.CreateNewPresentation(presentationModel);
                     }
 
-                    result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
+                    result = PartialView("_RedirectToDocumentPartial", newDocumentId);
                 }
                 catch (ModelInvalidException ex)
                 {
