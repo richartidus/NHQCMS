@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
             IClassificationService classificationService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
-            : base(unitOfWork, user, classificationService, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
+            : base(unitOfWork, user, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
         }
 

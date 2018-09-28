@@ -375,7 +375,7 @@ namespace Nato.Cms.App.Web.Controllers
                 requestedDocument,
                 currentUser,
                 UnitOfWork);
-
+            viewModel.Paper = requestedDocument.PaperType;
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)

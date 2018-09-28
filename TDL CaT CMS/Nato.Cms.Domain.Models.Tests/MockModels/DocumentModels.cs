@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
@@ -28,6 +29,31 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 id);
             document.SetCapabilityTeam(document.Group.Children.First());
             document.SetSubordinateGroup(document.CapabilityTeam.Children.First());
+            document.ActionOfficers = new List<User>()
+            {
+                UserModels.GetValidUserWithAccount()
+            };
+            document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
+
+        /// <summary>
+        /// Gets a valid <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="id">The Id of the document.</param>
+        /// <returns>A valid <see cref="ImsDocument"/>.</returns>
+        public static Nhqc3sDocument GetValidNhqc3sDocument(int id = 1)
+        {
+            var document = new Nhqc3sDocument(
+                new Branch(),
+                34,
+                2020,
+                GroupModels.GetValidGroup(),
+                UserModels.GetValidUser(),
+                "nhq-c3s-document",
+                DocumentOwnerModels.GetValidNatoBody(3),
+                DocumentTypeModels.GetValidImsDocumentType());
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 
@@ -47,6 +73,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
                 1);
+
+            document.ActionOfficers = new List<User>()
+            {
+                UserModels.GetValidUserWithAccount()
+            };
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 

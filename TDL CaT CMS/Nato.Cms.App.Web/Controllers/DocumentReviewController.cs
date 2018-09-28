@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions.ModelExtensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
@@ -14,6 +15,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Domain.Services.DGWM.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Workflows.Documents;
@@ -42,6 +44,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ImsDocumentPermissionService _imsDocumentPermissionService;
 
         /// <summary>
+        /// Service for interaction with <see cref="DgwmWorkflow"/> entities.
+        /// </summary>
+        private readonly IDgwmWorkflowService _dgwmWorkflowService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with</param>
@@ -49,12 +56,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="notificationService">Service to use for creating notifications</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
+        /// <param name="dgwmWorkflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
         public DocumentReviewController(
             ILogger logger,
             UnitOfWork unitOfWork,
             INotificationService notificationService,
             IDocumentRevisionService documentRevisionService,
-            ImsDocumentPermissionService imsDocumentPermissionService)
+            ImsDocumentPermissionService imsDocumentPermissionService,
+            IDgwmWorkflowService dgwmWorkflowService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService
@@ -63,6 +72,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null.");
             _imsDocumentPermissionService = imsDocumentPermissionService
                 ?? throw new ArgumentNullException(nameof(imsDocumentPermissionService), "Cannot be null.");
+            _dgwmWorkflowService = dgwmWorkflowService
+                ?? throw new ArgumentNullException(nameof(dgwmWorkflowService), "Cannot be null.");
         }
 
         /// <summary>
@@ -201,6 +212,63 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for getting the confirmation modal for cancelling a review.
+        /// </summary>
+        /// <param name="id">The Id of the workflow to cancel.</param>
+        /// <returns>Cancel workflow confirmation modal.</returns>
+        [HttpGet]
+        public ActionResult Cancel(int id)
+        {
+            var returnResult = default(ActionResult);
+            Response.StatusCode = 400;
+            var workflow = UnitOfWork.GetRepository<DgwmWorkflow>().Get(id);
+            var currentUser = GetCurrentUser();
+            if (_imsDocumentPermissionService.CanManageReview(workflow.Document, currentUser))
+            {
+                var viewModel = workflow.ToCancelViewModel();
+                returnResult = PartialView("_ConfirmWorkflowCancellationModal", viewModel);
+                Response.StatusCode = 200;
+            }
+            else
+            {
+                ViewData["ErrorTitle"] = "Permission Error";
+                ViewData["ErrorMessage"] = "You do not have permission to cancel this workflow.";
+                returnResult = View("ErrorAlert");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for cancelling a <see cref="DgwmWorkflow"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="DgwmWorkflow"/> to cancel.</param>
+        /// <returns>A redirect action to the document details page.</returns>
+        [HttpPost]
+        public ActionResult CancelWorkflow(int id)
+        {
+            var returnResult = default(ActionResult);
+            Response.StatusCode = 400;
+            var workflow = _dgwmWorkflowService.Get(id);
+
+            if (_imsDocumentPermissionService.CanManageReview(workflow.Document, GetCurrentUser()) &&
+                workflow != null)
+            {
+                _dgwmWorkflowService.CancelReview(workflow);
+                Response.StatusCode = 200;
+                ProvideFeedback(
+                    MessageType.Success,
+                    "Successfully cancelled review workflow.");
+            }
+            else if (workflow != null)
+            {
+                throw new WorkflowInvalidOperationException("Only the Originator or an Action Officer can cancel a workflow.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Returns a view for editing the review lines
         /// </summary>
         /// <param name="id">Id of the workflow to edit review lines for</param>
@@ -303,7 +371,6 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     workflowProcess.ChangeState(DgwmWorkflowState.UnderReview);
-                    repo.Save(workflowProcess.Workflow);
                     var tempModel = ConvertToProcessViewModel(workflowProcess, false, false);
                     defaultActiveReviewer = GetDefaultActiveReviewer(tempModel);
                     workflowProcess.AssignActiveReviewer(defaultActiveReviewer.ReviewLineID);
@@ -438,7 +505,7 @@ namespace Nato.Cms.App.Web.Controllers
         public void Vote(DgwmWorkflowProcessViewModel viewModel)
         {
             var returnModel = default(DgwmWorkflowProcessViewModel);
-            var domainModel = ConvertToDgwmWorkflowProcess(viewModel);
+            var domainModel = new DgwmWorkflowProcess(UnitOfWork.GetRepository<DgwmWorkflow>().Get(viewModel.WorkFlowId));
 
             if (domainModel.Workflow.State == DgwmWorkflowState.UnderReview ||
                 domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing)
@@ -462,7 +529,8 @@ namespace Nato.Cms.App.Web.Controllers
                             switch (viewModel.Decision)
                             {
                                 case "Approved":
-                                    returnModel = Approve(domainModel);
+                                    domainModel.ActionType = viewModel.ActionType;
+                                    returnModel = Approve(domainModel, viewModel.SelectedReviewLineId);
                                     break;
 
                                 case "Rejected":
@@ -983,8 +1051,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Approve a review line
         /// </summary>
         /// <param name="domainModel">Domain model to approve review line for</param>
+        /// <param name="selectedReviewLineId">The optional starting point of the review should the current reviewer choose to start the review process from a selected reviewer.</param>
         /// <returns>A view model with success or fail message</returns>
-        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel)
+        private DgwmWorkflowProcessViewModel Approve(DgwmWorkflowProcess domainModel, int? selectedReviewLineId)
         {
             var repo = GetRepository<DgwmWorkflow>();
 
@@ -1008,13 +1077,13 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else if (domainModel.ActionType == ReviewActionType.StartReviewSequenceFromSelectedReviewer)
                 {
-                    if (domainModel.SelectedReviewer.HasValue)
+                    if (selectedReviewLineId.HasValue)
                     {
-                        domainModel.StartReviewSequenceFromSelectedReviewer(domainModel.SelectedReviewer.Value);
+                        domainModel.StartReviewSequenceFromSelectedReviewer(selectedReviewLineId.Value);
                     }
                     else
                     {
-                        throw new ArgumentNullException(nameof(DgwmWorkflowProcess.SelectedReviewer), "Please select the next review to start the review process from.");
+                        throw new WorkflowInvalidOperationException("Please select the next review to start the review process from.");
                     }
                 }
                 else if (domainModel.ActionType == ReviewActionType.SendToNextReviewer)
@@ -1306,11 +1375,11 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(
                     u => new
                     {
-                        FullName = $"{u.FirstName} {u.LastName}, {u.Nationality.Abbreviation}",
+                        u.DisplayName,
                         u.Id
                     });
 
-            return new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname");
+            return new SelectList(reviewerUsers.OrderBy(u => u.DisplayName), "Id", "DisplayName");
         }
 
         #region Validation Logic

@@ -2,11 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -47,8 +46,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 .Select(
                     u => new
                     {
-                        FullName = string.Format("{0} {1}, {2}", u.FirstName, u.LastName, u.Nationality.Abbreviation),
-                        Id = u.Id
+                        u.DisplayName,
+                        u.Id
                     });
 
             var viewModel = new DgwmWorkflowReviewLineViewModel()
@@ -58,9 +57,9 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Order = domainModel.Order,
                 ReviewerType = domainModel.ReviewerType,
                 ReviewerName =
-                    domainModel.Reviewer == null ? string.Empty : UserHelper.GetFullUserName(domainModel.Reviewer),
+                    domainModel.Reviewer == null ? string.Empty : domainModel.Reviewer.DisplayName,
                 ReviewerID = domainModel.Reviewer?.Id,
-                Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.FullName), "Id", "Fullname"),
+                Reviewers = new SelectList(reviewerUsers.OrderBy(u => u.DisplayName), "Id", "DisplayName"),
                 Director = GetGlobalRoleUserSelectList(GlobalRole.Director),
                 DeputyDirector = GetGlobalRoleUserSelectList(GlobalRole.DeputyDirector),
                 NationalCoViceChairman = GetGlobalRoleUserSelectList(GlobalRole.NationalCoViceChairman),
@@ -68,7 +67,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 AllowIncreaseOrder = true,
                 AllowDecreaseOrder = true,
                 Comments = domainModel.Comments == null ? new List<DgwmWorkflowComment>() : domainModel.Comments,
-                CanEditComments = isActiveReviewer
+                CanEditComments = isActiveReviewer,
+                ActionOfficers = GetActionOfficersSelectList(domainModel.Workflow.Document.ActionOfficers.ToList())
             };
 
             if (viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
@@ -110,44 +110,90 @@ namespace Nato.Cms.App.Web.Models.Converters
             var domainModels = new List<DgwmWorkflowReviewLine>();
             foreach (var line in models)
             {
-                domainModels.Add(ToDomainModel(line));
+                var reviewLine = default(DgwmWorkflowReviewLine);
+                if (line.ReviewLineID != 0)
+                {
+                    reviewLine = GetReviewLine(line);
+                }
+                else
+                {
+                    reviewLine = ConstructReviewLine(line);
+                }
+
+                domainModels.Add(reviewLine);
             }
 
             return domainModels.OrderBy(m => m.Order);
         }
 
         /// <summary>
-        /// Convert a view model to a domain model
+        /// Method for retrieving a review line from the database.
         /// </summary>
-        /// <param name="model">View model to convert to a domain model</param>
-        /// <returns>A domain model, derived from the view model provided</returns>
-        public DgwmWorkflowReviewLine ToDomainModel(DgwmWorkflowReviewLineViewModel model)
+        /// <param name="model">The model to get review line details from.</param>
+        /// <returns>A review line.</returns>
+        public DgwmWorkflowReviewLine GetReviewLine(DgwmWorkflowReviewLineViewModel model)
         {
-            var reviewLine = default(DgwmWorkflowReviewLine);
-            if (!ReviewLineIsNew(model))
+            var reviewLine = _unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
+            var reviewer = reviewLine.Reviewer;
+            if (model.ReviewerID.HasValue &&
+                model.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
-                reviewLine = _unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(model.ReviewLineID);
+                reviewLine.Reviewer = _unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
+                if (model.ReviewLineState != DgwmWorkflowReviewLineState.Approved &&
+                    model.ReviewLineState != DgwmWorkflowReviewLineState.Reviewing)
+                {
+                    reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.PendingAction;
+                }
             }
-            else
+            else if (model.ReviewerID.HasValue == false &&
+                model.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
-                reviewLine = new DgwmWorkflowReviewLine(model.ReviewerType);
+                // No reviewer has been selected, making this an optional line.
+                // Remove the reviewer from the domain model of the line.
+                reviewLine.Reviewer = null;
+                reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.NotRequired;
             }
 
-            if (model.ReviewerID.HasValue)
+            reviewLine.Order = model.Order;
+            return reviewLine;
+        }
+
+        /// <summary>
+        /// Method for constructing a review line.
+        /// </summary>
+        /// <param name="model">The model to build the review line with.</param>
+        /// <returns>A built review line.</returns>
+        public DgwmWorkflowReviewLine ConstructReviewLine(DgwmWorkflowReviewLineViewModel model)
+        {
+            var reviewLine = new DgwmWorkflowReviewLine(model.ReviewerType);
+
+            reviewLine.Order = model.Order;
+            reviewLine.ReviewerType = model.ReviewerType;
+            reviewLine.ReviewLineState = model.ReviewLineState;
+
+            if (model.ReviewerID.HasValue &&
+                model.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
-                var reviewer = _unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
-                reviewLine.Reviewer = reviewer;
+                reviewLine.Reviewer = _unitOfWork.GetRepository<User>().Get(model.ReviewerID.Value);
+                if (model.ReviewLineState != DgwmWorkflowReviewLineState.Approved &&
+                    model.ReviewLineState != DgwmWorkflowReviewLineState.Reviewing)
+                {
+                    reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.PendingAction;
+                }
+            }
+            else if (model.ReviewerType == DgwmReviewerType.IHubPublishing)
+            {
+                reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.PendingAction;
             }
             else
             {
                 // No reviewer has been selected, making this an optional line.
                 // Remove the reviewer from the domain model of the line.
+                var temp = reviewLine.Reviewer;
                 reviewLine.Reviewer = null;
+                reviewLine.ReviewLineState = DgwmWorkflowReviewLineState.NotRequired;
             }
 
-            reviewLine.Order = model.Order;
-            reviewLine.ReviewerType = model.ReviewerType;
-            reviewLine.ReviewLineState = model.ReviewLineState;
             return reviewLine;
         }
 
@@ -176,6 +222,24 @@ namespace Nato.Cms.App.Web.Models.Converters
             }
 
             return reviewLineState;
+        }
+
+        /// <summary>
+        /// Retrieve a <see cref="SelectList"/> populated with the corresponding <see cref="CmsGlobalRole"/>.
+        /// </summary>
+        /// <param name="actionOfficers">The action officers to build the select list with.</param>
+        /// <returns>A <see cref="SelectList"/> populated with the action officers.</returns>
+        private SelectList GetActionOfficersSelectList(List<User> actionOfficers)
+        {
+            var user = actionOfficers
+                .Select(
+                    actionOfficer => new
+                    {
+                        FullName = actionOfficer.DisplayName,
+                        actionOfficer.Id
+                    });
+
+            return new SelectList(user, "Id", "Fullname");
         }
 
         /// <summary>
