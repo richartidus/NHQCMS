@@ -33,6 +33,9 @@
                 <th class="dt-no-sort">
                     @Html.DisplayNameFor(m => m.ActionOfficers)
                 </th>
+                <th>
+                    @Html.DisplayNameFor(m => m.Status)
+                </th>
                 <th class="dt-no-sort"></th>
             </tr>
         </thead>
@@ -57,6 +60,9 @@
                         {
                             @Html.DisplayFor(m => actionOfficer)<br />
                         }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => document.Status)
                     </td>
                     <td class="text-right">
                         @Ajax.ModalLink(

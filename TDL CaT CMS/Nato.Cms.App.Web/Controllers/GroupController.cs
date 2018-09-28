@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Mail;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Exceptions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -502,10 +503,17 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            var groupViewModels = GetRepository<Group>().Get()
+            // Where groups have an active manager
+            var groupQuery = GetRepository<Group>().Get()
+                .Where(group => group.Accounts.Any(account => account.Role == AccountRole.GroupManager));
 
-                // Where groups have an active manager
-                .Where(group => group.Accounts.Any(account => account.Role == AccountRole.GroupManager))
+            if (currentUser.Status != Statuses.NATO)
+            {
+                // Remove NHQC3S groups if the user is not of the NATO status.
+                groupQuery = groupQuery.Where(group => group.GroupType != GroupType.NHQC3S);
+            }
+
+            var groupViewModels = groupQuery
                 .Select(
                     group => new JoinGroupListViewModel
                     {
@@ -516,7 +524,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser)))
                     });
 
-            var joinGroupViewModel = new JoinGroupViewModel(groupViewModels, GetCurrentUser().IsNatoSupportStaff());
+            var joinGroupViewModel = new JoinGroupViewModel(groupViewModels, GetCurrentUser());
 
             return View("JoinList", joinGroupViewModel);
         }
@@ -535,6 +543,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = _groupService.GetActiveGroup(id);
 
+                if (group.GroupType == GroupType.NHQC3S && GetCurrentUser().Status != Statuses.NATO)
+                {
+                    throw new InvalidGroupJoinRequestException(
+                             $"Access to Group {group.Name} can only be requested by NATO users.");
+                }
+
                 if (CurrentUserHasGroupAccount(group))
                 {
                     throw new GroupAccountExistsException(
@@ -551,6 +565,10 @@ namespace Nato.Cms.App.Web.Controllers
                 };
 
                 result = View("JoinRequest", viewModel);
+            }
+            catch (InvalidGroupJoinRequestException ex)
+            {
+                result = GetErrorAlertView("Cannot join group", ex.Message, string.Empty);
             }
             catch (EntityNotFoundException)
             {
@@ -592,6 +610,12 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         throw new GroupAccountExistsException(
                             $"Group {group.Name} already contains an account for the current user.");
+                    }
+
+                    if (group.GroupType == GroupType.NHQC3S && GetCurrentUser().Status != Statuses.NATO)
+                    {
+                        throw new InvalidGroupJoinRequestException(
+                            $"Access to Group {group.Name} can only be requested by NATO users.");
                     }
 
                     var currentUser = GetCurrentUser();
@@ -636,6 +660,13 @@ namespace Nato.Cms.App.Web.Controllers
                     result = GetErrorAlertView(
                         "Group Not Found",
                         "The requested group could not be found.",
+                        string.Empty);
+                }
+                catch (InvalidGroupJoinRequestException ex)
+                {
+                    result = GetErrorAlertView(
+                        "Cannot join group",
+                        ex.Message,
                         string.Empty);
                 }
                 catch (GroupAccountExistsException)
@@ -701,6 +732,12 @@ namespace Nato.Cms.App.Web.Controllers
             if (!allowedRoles.Contains(requestedRole))
             {
                 throw new InvalidRoleException($"Role {requestedRole} is not valid.");
+            }
+
+            if (user.Status != Statuses.NATO &&
+                targetGroup.Name == "NHQC3S")
+            {
+                throw new InvalidOperationException("Cannot join NHQC3S as a Non-NATO user.");
             }
         }
 
