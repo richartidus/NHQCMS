@@ -154,22 +154,25 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         /// <param name="user">Currently logged in user, to assign as the originator immediately.</param>
         private void ConstructReviewerLines(User user)
         {
-            var reviewLines = new List<DgwmWorkflowReviewLine>()
+            var reviewLines = new List<DgwmWorkflowReviewLine>();
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved, user));
+
+            foreach (var actionOfficer in Document.ActionOfficers)
             {
-                new DgwmWorkflowReviewLine(DgwmReviewerType.Originator, DgwmWorkflowReviewLineState.Approved, user),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.BranchHead),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.C3BSecretary),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.GroupChairman),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.Dgims),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.NationalCoViceChairman),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.Director),
-                new DgwmWorkflowReviewLine(DgwmReviewerType.IHubPublishing)
-            };
+                reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.ActionOfficer, DgwmWorkflowReviewLineState.PendingAction, actionOfficer));
+            }
+
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.StaffAssistant));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.GroupSecretary));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.BranchHead));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.C3BSecretary));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.GroupChairman));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.Dgims));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.DeputyDirector));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.NationalCoViceChairman));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.Director));
+            reviewLines.Add(new DgwmWorkflowReviewLine(DgwmReviewerType.IHubPublishing));
 
             var startIndex = 1;
             foreach (var line in reviewLines)

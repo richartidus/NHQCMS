@@ -82,10 +82,16 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         protected Document Document { get; private set; }
 
+        /// <summary>
+        /// Gets the service for interaction with document permissions.
+        /// </summary>
+        protected ImsDocumentPermissionService ImsDocumentPermissionService { get; private set; }
+
         /// <summary>Construct the view model.</summary>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="collaborationService">Service for collaboration on <see cref="Document"/> entities.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
+        /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
         /// <param name="document">Document that the view model will represent.</param>
         /// <param name="user">User retrieving the view.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
@@ -94,6 +100,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             IDocumentRevisionService documentRevisionService,
             IDocumentCollaborationService collaborationService,
             IImsDocumentService imsDocumentService,
+            ImsDocumentPermissionService imsDocumentPermissionService,
             Document document,
             CmsUser user,
             UnitOfWork unitOfWork)
@@ -104,6 +111,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                 ?? throw new ArgumentNullException($"{nameof(collaborationService)} cannot be null.");
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException($"{nameof(imsDocumentService)} cannot be null.");
+            ImsDocumentPermissionService = imsDocumentPermissionService
+                ?? throw new ArgumentNullException($"{nameof(imsDocumentPermissionService)} cannot be null.");
 
             _collaborationHistoryItemViewModelBuilder = new CollaborationHistoryItemViewModelBuilder(collaborationService);
 

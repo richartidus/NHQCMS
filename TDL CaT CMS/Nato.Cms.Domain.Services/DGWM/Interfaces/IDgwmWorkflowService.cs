@@ -12,5 +12,11 @@ namespace Nato.Cms.Domain.Services.DGWM.Interfaces
         /// Method for updating all the global cms roles in all current workflows.
         /// </summary>
         void UpdateGlobalCmsRoles();
+
+        /// <summary>
+        /// Method for cancelling a <see cref="DgwmWorkflow"/> entity.
+        /// </summary>
+        /// <param name="workflow"><see cref="DgwmWorkflow"/> to cancel.</param>
+        void CancelReview(DgwmWorkflow workflow);
     }
 }

@@ -156,5 +156,15 @@ namespace Nato.Cms.App.Web.Models
         /// Used as a reply action for a rejectee.
         /// </remarks>
         public ReviewActionType ActionType { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current user can manage the review workflow.
+        /// </summary>
+        public bool CanManage { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current user is in the review sequence.
+        /// </summary>
+        public bool IsInReviewSequence { get; set; }
     }
 }
