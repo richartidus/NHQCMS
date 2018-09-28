@@ -6,7 +6,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals
 {
@@ -20,16 +19,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">Current user that is building the view model.</param>
-        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder to build a <see cref="ClassificationEditorModel"/></param>
         public UpdateChangeProposalDetailsViewModelBuilder(
             UnitOfWork unitOfWork,
             User currentUser,
-            IClassificationService classificationService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
-            : base(unitOfWork, currentUser, classificationService, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
+            : base(unitOfWork, currentUser, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
         {
         }
 

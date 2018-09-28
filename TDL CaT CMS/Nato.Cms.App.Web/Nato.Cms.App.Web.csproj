@@ -260,8 +260,8 @@
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
-    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322MetadataDomainModelBuilder.cs" />
-    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322MetadataViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322DetailsDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322DetailsViewModelBuilder.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
     <Compile Include="Builders\Calendar\ViewMeetingCalendarEventViewModelBuilder.cs" />
     <Compile Include="Builders\Collaborations\CollaborationHistoryItemViewModelBuilder.cs" />
@@ -337,7 +337,7 @@
     <Compile Include="Models\Ac322\NewAc322DocumentAttachmentModal\NewAc322EnclosureDomainModelBuilder.cs" />
     <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModel.cs" />
     <Compile Include="Models\Ac322\ChangeAc322HeaderLogoModal\ChangeAc322HeaderLogoViewModelBuilder.cs" />
-    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322MetadataViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322DetailsViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModel.cs" />
     <Compile Include="Models\Accounts\DeleteAccountViewModelBuilder.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
@@ -400,9 +400,15 @@
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateDocumentDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateImsDocumentDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateImsDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateImsDocumentViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsViewModel.cs" />
     <Compile Include="Models\Editors\ClassificationEditor\ClassificationEditorModel.cs" />
     <Compile Include="Models\Editors\ClassificationEditor\ClassificationEditorModelBuilder.cs" />
     <Compile Include="Models\Editors\Collaborators\CollaboratorsListViewModel.cs" />
@@ -668,7 +674,7 @@
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
-    <Content Include="Views\DocumentMetadataModification\Ac322\_UpdateAc322MetadataModal.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Ac322\_UpdateAc322Metadata.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_DataLinkImplementationsListModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_ModifyableDataLinkImplementationsListModal.cshtml" />
@@ -746,6 +752,7 @@
     <Content Include="Views\Branch\Archive.cshtml" />
     <Content Include="Views\Branch\Reinstate.cshtml" />
     <Content Include="Views\Documents\DocumentsUnderCommentOrSilence.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Nhqc3s\_UpdateNhqc3sMetadata.cshtml" />
     <Content Include="Views\Documents\PublishDraftModal\PublishAnywayDraftModal.cshtml" />
     <Content Include="Views\Notification\_MarkSelectedNotificationsAsReadConfirmationModal.cshtml" />
     <Content Include="Views\DocumentReview\_ConfirmWorkflowCancellationModal.cshtml" />

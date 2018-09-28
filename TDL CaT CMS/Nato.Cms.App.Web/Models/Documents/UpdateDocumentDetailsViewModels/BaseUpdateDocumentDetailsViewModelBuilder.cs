@@ -3,7 +3,6 @@ using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
 {
@@ -13,59 +12,42 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
     public abstract class BaseUpdateDocumentDetailsViewModelBuilder
     {
         /// <summary>
-        /// The current user.
-        /// </summary>
-        private readonly User _currentUser;
-
-        /// <summary>
-        /// Builder to create <see cref="ReleasabilityEditorModel"/>.
-        /// </summary>
-        private readonly ReleasabilityEditorModelBuilder _releasabilityEditorModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="ClassificationEditorModel"/>.
-        /// </summary>
-        private readonly ClassificationEditorModelBuilder _classificationEditorModelBuilder;
-
-        /// <summary>
-        /// Service for interaction with <see cref="Classification"/> entities.
-        /// </summary>
-        private readonly IClassificationService _classificationService;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="BaseUpdateDocumentDetailsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="currentUser">The current user that is building the view model.</param>
-        /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder to create <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder to build a <see cref="ClassificationEditorModel"/>.</param>
         public BaseUpdateDocumentDetailsViewModelBuilder(
             UnitOfWork unitOfWork,
             User currentUser,
-            IClassificationService classificationService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
-            }
-
-            if (currentUser == null)
-            {
-                throw new ArgumentNullException(nameof(currentUser), "Current user cannot be null.");
-            }
-
-            _currentUser = currentUser;
-            _classificationService = classificationService
-                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
-            _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
+            CurrentUser = currentUser
+                ?? throw new ArgumentNullException(nameof(currentUser), "Current user cannot be null.");
+            ReleasabilityEditorModelBuilder = releasabilityEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
-            _classificationEditorModelBuilder = classificationEditorModelBuilder
+            ClassificationEditorModelBuilder = classificationEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder));
-            UnitOfWork = unitOfWork;
+            UnitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
         }
+
+        /// <summary>
+        /// Gets the current user.
+        /// </summary>
+        protected User CurrentUser { get; private set; }
+
+        /// <summary>
+        /// Gets the builder to create <see cref="ReleasabilityEditorModel"/>.
+        /// </summary>
+        protected ReleasabilityEditorModelBuilder ReleasabilityEditorModelBuilder { get; private set; }
+
+        /// <summary>
+        /// Gets the builder for building a <see cref="ClassificationEditorModel"/>.
+        /// </summary>
+        protected ClassificationEditorModelBuilder ClassificationEditorModelBuilder { get; private set; }
 
         /// <summary>
         /// Gets the Unit of work for interaction with the database.
@@ -96,11 +78,11 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
             viewModel.DocumentId = BaseDocument.Id;
             viewModel.RevisionId = BaseDocument.GetLatestCreatedRevision().Id;
             viewModel.IsFirstRevision = BaseDocument.Revisions.Count == 1;
-            viewModel.Classification = _classificationEditorModelBuilder
+            viewModel.Classification = ClassificationEditorModelBuilder
                 .SetSelectedClassification(BaseDocument.Classification.Id)
                 .Build();
-            viewModel.Releasability = _releasabilityEditorModelBuilder
-                .SetEditorUser(_currentUser)
+            viewModel.Releasability = ReleasabilityEditorModelBuilder
+                .SetEditorUser(CurrentUser)
                 .SetModelBuilding(viewModel.Releasability)
                 .SetSelectedReleasability(BaseDocument.Releasability)
                 .Build();

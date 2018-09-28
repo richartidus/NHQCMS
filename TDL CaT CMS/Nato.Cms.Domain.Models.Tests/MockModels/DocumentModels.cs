@@ -39,6 +39,28 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         }
 
         /// <summary>
+        /// Gets a valid <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="id">The Id of the document.</param>
+        /// <returns>A valid <see cref="ImsDocument"/>.</returns>
+        public static Nhqc3sDocument GetValidNhqc3sDocument(int id = 1)
+        {
+            var document = new Nhqc3sDocument(
+                new Branch(),
+                34,
+                2020,
+                GroupModels.GetValidGroup(),
+                UserModels.GetValidUser(),
+                "nhq-c3s-document",
+                DocumentOwnerModels.GetValidNatoBody(3),
+                DocumentTypeModels.GetValidImsDocumentType());
+
+            document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
+
+        /// <summary>
         /// Gets a valid <see cref="ImsmDocument"/>.
         /// </summary>
         /// <returns>Valid document.</returns>
