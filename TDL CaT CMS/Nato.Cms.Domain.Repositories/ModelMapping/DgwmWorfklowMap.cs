@@ -10,6 +10,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             ToTable(nameof(DgwmWorkflow));
 
             HasKey(worfklow => worfklow.Id);
+            HasMany(workflow => workflow.ReviewerLines)
+                .WithRequired(line => line.Workflow)
+                .WillCascadeOnDelete(true);
         }
     }
 }

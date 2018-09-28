@@ -13,8 +13,18 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <returns>New valid model.</returns>
         public static DgwmWorkflow GetValidDgwmWorkflow()
         {
+            return GetValidDgwmWorkflow(DocumentModels.GetValidAc322DocumentModel());
+        }
+
+        /// <summary>
+        /// Gets a valid <see cref="DgwmWorkflow"/> for use in tests.
+        /// </summary>
+        /// <param name="document">The document to retrieve the workflow for.</param>
+        /// <returns>New valid model.</returns>
+        public static DgwmWorkflow GetValidDgwmWorkflow(ImsDocument document)
+        {
             return new DgwmWorkflow(
-                DocumentModels.GetValidAc322DocumentModel(),
+                document,
                 UserModels.GetValidUser());
         }
     }

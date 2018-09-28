@@ -77,12 +77,14 @@
     @Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
     @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
     {
-        if (Model.State != DgwmWorkflowState.iHubPublishing)
+        if (Model.State != DgwmWorkflowState.iHubPublishing &&
+            Model.CanManage)
         {
             @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
         }
 
-        if (!Model.ReviewLines.Last().IsCurrentReviewLine)
+        if (!Model.ReviewLines.Last().IsCurrentReviewLine &&
+            Model.CanManage)
         {
             <button type="button" id="addContributerBtn" data-toggle="mode" data-target="#addContributer" class="btn btn-primary">Add Contributor</button>
         }

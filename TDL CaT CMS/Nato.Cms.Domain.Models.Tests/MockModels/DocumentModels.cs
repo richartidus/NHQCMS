@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
@@ -28,7 +29,10 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 id);
             document.SetCapabilityTeam(document.Group.Children.First());
             document.SetSubordinateGroup(document.CapabilityTeam.Children.First());
-
+            document.ActionOfficers = new List<User>()
+            {
+                UserModels.GetValidUserWithAccount()
+            };
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 
             return document;
@@ -91,6 +95,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
                 1);
+
+            document.ActionOfficers = new List<User>()
+            {
+                UserModels.GetValidUserWithAccount()
+            };
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 
