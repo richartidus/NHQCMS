@@ -235,8 +235,80 @@
 
             @Html.ActionLink("Cancel", "LogIn", new { controller = "User" }, new { @class = "btn btn-default" })
             <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
+            <button class="btn btn-primary" data-toggle="modal" type="button" data-target="#confirmUserDetailsModal">Test Modal</button>
         </div>
     }
+</div>
+
+@* Confirm user details modal *@
+<div class="modal fade" tabindex="-1" role="dialog" id="confirmUserDetailsModal" aria-labelledby="confirmUserDetailsModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Confirm User Details</h4>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-info-sign"></span>
+                    Please confirm that the following information is correct
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.TitleId, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" aria-label="reviewTitleTextBox" id="reviewTitleTxt" readonly />
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.FirstName, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" aria-label="reviewFirstNameTextBox" id="reviewFirstNameTxt" readonly />
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.LastName, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" aria-label="reviewLastNameTextBox" id="reviewLastNameTxt" readonly />
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.NationId, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" aria-label="reviewNationalityTextBox" id="reviewNationalityTxt" readonly />
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.AssociatedBodyId, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" aria-label="reviewWorkingEntityTextBox" id="reviewWorkingEnityTxt" readonly />
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.OrganisationId, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" aria-label="reviewOrganisationTextBox" id="reviewOrganisationTxt" readonly />
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.Email, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        <input type="text" class="form-control" aria-label="reviewEmailTextBox" id="reviewEmailTxt" readonly />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {
@@ -249,6 +321,18 @@
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
 
     <script type="text/javascript">
+        function populateConfirmDetailsFields() {
+            /// <summary>Populates the fields in the confirm user details modal.</summary>
+
+            $('#reviewTitleTxt').val();
+            $('#reviewFirstNameTxt').val();
+            $('#reviewLastNameTxt').val();
+            $('#reviewNationalityTxt').val();
+            $('#reviewWorkingEnityTxt').val();
+            $('#reviewOrganisationTxt').val();
+            $('#reviewEmailTxt').val();
+        }
+
         function getUserDetailInputs() {
             /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
             /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
