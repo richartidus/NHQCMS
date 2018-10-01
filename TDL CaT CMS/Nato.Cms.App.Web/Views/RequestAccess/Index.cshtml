@@ -8,9 +8,9 @@
 
 <h2>@ViewBag.Title</h2>
 
-<div class="row-fluid">
-    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
-    {
+@using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
+{
+    <div class="row-fluid">
         @Html.AntiForgeryToken()
         @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 
@@ -234,82 +234,82 @@
             <hr />
 
             @Html.ActionLink("Cancel", "LogIn", new { controller = "User" }, new { @class = "btn btn-default" })
-            <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
-            <button class="btn btn-primary" data-toggle="modal" type="button" data-target="#confirmUserDetailsModal">Test Modal</button>
+            <button class="btn btn-primary pull-right" type="button" id="sendRequestBtn">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
+            <button class="btn btn-primary" type="button" id="confirmDetailsModalBtn" data-target="#confirmUserDetailsModal">Test Modal</button>
         </div>
-    }
-</div>
+    </div>
 
-@* Confirm user details modal *@
-<div class="modal fade" tabindex="-1" role="dialog" id="confirmUserDetailsModal" aria-labelledby="confirmUserDetailsModalLabel">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Confirm User Details</h4>
-            </div>
-            <div class="modal-body">
-                <div class="alert alert-info" role="alert">
-                    <span class="glyphicon glyphicon-info-sign"></span>
-                    Please confirm that the following information is correct
+    @* Confirm user details modal *@
+    <div class="modal fade" tabindex="-1" role="dialog" id="confirmUserDetailsModal" aria-labelledby="confirmUserDetailsModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Confirm User Details</h4>
                 </div>
+                <div class="modal-body">
+                    <div class="alert alert-info" role="alert">
+                        <span class="glyphicon glyphicon-info-sign"></span>
+                        Please confirm that the following information is correct
+                    </div>
 
-                <div class="row">
-                    @Html.LabelFor(m => m.TitleId, new { @class = "control-label col-sm-4" })
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" aria-label="reviewTitleTextBox" id="reviewTitleTxt" readonly />
+                    <div class="row">
+                        @Html.LabelFor(m => m.TitleId, new { @class = "control-label col-sm-4" })
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" aria-label="reviewTitleTextBox" id="reviewTitleTxt" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        @Html.LabelFor(m => m.FirstName, new { @class = "control-label col-sm-4" })
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" aria-label="reviewFirstNameTextBox" id="reviewFirstNameTxt" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        @Html.LabelFor(m => m.LastName, new { @class = "control-label col-sm-4" })
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" aria-label="reviewLastNameTextBox" id="reviewLastNameTxt" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        @Html.LabelFor(m => m.NationId, new { @class = "control-label col-sm-4" })
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" aria-label="reviewNationalityTextBox" id="reviewNationalityTxt" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        @Html.LabelFor(m => m.AssociatedBodyId, new { @class = "control-label col-sm-4" })
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" aria-label="reviewWorkingEntityTextBox" id="reviewWorkingEnityTxt" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        @Html.LabelFor(m => m.OrganisationId, new { @class = "control-label col-sm-4" })
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" aria-label="reviewOrganisationTextBox" id="reviewOrganisationTxt" readonly />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        @Html.LabelFor(m => m.Email, new { @class = "control-label col-sm-4" })
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" aria-label="reviewEmailTextBox" id="reviewEmailTxt" readonly />
+                        </div>
                     </div>
                 </div>
-
-                <div class="row">
-                    @Html.LabelFor(m => m.FirstName, new { @class = "control-label col-sm-4" })
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" aria-label="reviewFirstNameTextBox" id="reviewFirstNameTxt" readonly />
-                    </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
                 </div>
-
-                <div class="row">
-                    @Html.LabelFor(m => m.LastName, new { @class = "control-label col-sm-4" })
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" aria-label="reviewLastNameTextBox" id="reviewLastNameTxt" readonly />
-                    </div>
-                </div>
-
-                <div class="row">
-                    @Html.LabelFor(m => m.NationId, new { @class = "control-label col-sm-4" })
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" aria-label="reviewNationalityTextBox" id="reviewNationalityTxt" readonly />
-                    </div>
-                </div>
-
-                <div class="row">
-                    @Html.LabelFor(m => m.AssociatedBodyId, new { @class = "control-label col-sm-4" })
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" aria-label="reviewWorkingEntityTextBox" id="reviewWorkingEnityTxt" readonly />
-                    </div>
-                </div>
-
-                <div class="row">
-                    @Html.LabelFor(m => m.OrganisationId, new { @class = "control-label col-sm-4" })
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" aria-label="reviewOrganisationTextBox" id="reviewOrganisationTxt" readonly />
-                    </div>
-                </div>
-
-                <div class="row">
-                    @Html.LabelFor(m => m.Email, new { @class = "control-label col-sm-4" })
-                    <div class="col-sm-8">
-                        <input type="text" class="form-control" aria-label="reviewEmailTextBox" id="reviewEmailTxt" readonly />
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="submit" class="btn btn-primary">Submit Request</button>
-                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
             </div>
         </div>
     </div>
-</div>
+}
 
 @section Scripts {
     @(Html.GetEnums<Statuses>())
@@ -321,16 +321,23 @@
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
 
     <script type="text/javascript">
+        $('#confirmDetailsModalBtn').click(function () {
+            populateConfirmDetailsFields();
+        });
+
         function populateConfirmDetailsFields() {
             /// <summary>Populates the fields in the confirm user details modal.</summary>
-
-            $('#reviewTitleTxt').val();
-            $('#reviewFirstNameTxt').val();
-            $('#reviewLastNameTxt').val();
-            $('#reviewNationalityTxt').val();
-            $('#reviewWorkingEnityTxt').val();
-            $('#reviewOrganisationTxt').val();
-            $('#reviewEmailTxt').val();
+            if ($('#@Html.IdFor(model => model.TitleId)').find(":selected").text() === '') {
+                $('#reviewTitleTxt').val($('#@Html.IdFor(model => model.RankId)').find(":selected").text());
+            } else {
+                $('#reviewTitleTxt').val($('#@Html.IdFor(model => model.TitleId)').find(":selected").text());
+            }
+            $('#reviewFirstNameTxt').val($('#@Html.IdFor(model => model.FirstName)').val());
+            $('#reviewLastNameTxt').val($('#@Html.IdFor(model => model.LastName)').val());
+            $('#reviewNationalityTxt').val($('#@Html.IdFor(model => model.NationId)').find(":selected").text());
+            $('#reviewWorkingEnityTxt').val($('#@Html.IdFor(model => model.AssociatedBodyId)').find(":selected").text());
+            $('#reviewOrganisationTxt').val($('#@Html.IdFor(model => model.OrganisationId)').find(":selected").text());
+            $('#reviewEmailTxt').val($('#@Html.IdFor(model => model.Email)').val());
         }
 
         function getUserDetailInputs() {
