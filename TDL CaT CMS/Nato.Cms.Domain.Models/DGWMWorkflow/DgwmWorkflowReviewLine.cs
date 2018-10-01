@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -49,6 +50,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         /// <summary>
         /// Gets or sets the <see cref="DgwmWorkflow"/> this line is a part of.
         /// </summary>
+        [Column("Workflow_Id")]
         public virtual DgwmWorkflow Workflow { get; set; }
 
         /// <summary>

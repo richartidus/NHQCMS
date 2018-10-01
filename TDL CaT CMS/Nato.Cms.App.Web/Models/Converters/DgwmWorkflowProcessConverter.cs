@@ -107,10 +107,6 @@ namespace Nato.Cms.App.Web.Models.Converters
             var workflowProcess = new DgwmWorkflowProcess(workflow);
             workflowProcess.AmmendReviewerLines(reviewLines);
             workflowProcess.ActionType = viewModel.ActionType;
-            if (viewModel.SelectedReviewLineId.HasValue)
-            {
-                workflowProcess.SelectedReviewer = viewModel.SelectedReviewLineId.Value;
-            }
 
             return workflowProcess;
         }

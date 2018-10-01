@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -95,6 +96,12 @@ namespace Nato.Cms.App.Web.Tests
                 It.IsAny<DocumentType>(),
                 456); // Id of the document
 
+            // Set action officer
+            imsDocument.ActionOfficers = new List<User>()
+            {
+                UserModels.GetValidUserWithAccount()
+            };
+
             // invalid document
             var unrelatedImsDocument = new Ac322Document(
                 2015,
@@ -107,6 +114,12 @@ namespace Nato.Cms.App.Web.Tests
                 It.IsAny<DocumentOwner>(),
                 It.IsAny<DocumentType>(),
                 123); // Id of the document
+
+            // Set action officer
+            unrelatedImsDocument.ActionOfficers = new List<User>()
+            {
+                UserModels.GetValidUserWithAccount()
+            };
 
             // Use the correct user as users are not being tested here
             var dgwmClosedWorkFlow = new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault());

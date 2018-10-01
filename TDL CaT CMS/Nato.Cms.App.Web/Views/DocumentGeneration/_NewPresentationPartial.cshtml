@@ -1,97 +1,111 @@
 ﻿@model Nato.Cms.App.Web.Models.NewDocument.NewPaperViewModel
+<div id="createDocument">
 
-@using (Html.BeginForm("NewPresentation", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
-{
-    @Html.ValidationSummary(true, "Unable to create new presentation.", new { @class = "alert alert-danger" }, "strong")
+    @using (Ajax.BeginForm("NewPresentation", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
+    {
+        @Html.ValidationSummary(true, "Unable to create new presentation.", new { @class = "alert alert-danger" }, "strong")
 
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.GroupId)
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.GroupId)
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.Title)
+        <div class="form-group">
+            @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Title)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.Classification, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            @Html.EditorFor(model => model.Classification, "ClassificationEditorModelModal")
+        <div class="form-group">
+            @Html.LabelFor(model => model.Classification, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.EditorFor(model => model.Classification, "ClassificationEditorModelModal")
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.Releasability, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
+        <div class="form-group">
+            @Html.LabelFor(model => model.Releasability, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                @Html.EditorFor(model => model.Releasability, "ReleasabilityEditorModelModal")
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            <p class="form-control-static">
-                @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
-            </p>
+        <div class="form-group">
+            @Html.LabelFor(model => model.DocumentNumberPrefix, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    @Html.DisplayTextFor(model => model.DocumentNumberPrefix)<span id="DocumentNumberTitle"></span>
+                </p>
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-3 control-label" })
-        <div class="col-sm-9">
-            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
-            <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
-            @Html.ValidationMessageFor(model => model.CreateTemplate)
+        <div class="form-group">
+            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
+                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+                @Html.ValidationMessageFor(model => model.CreateTemplate)
+            </div>
         </div>
-    </div>
 
-    <div class="form-group">
-        <div class="col-sm-offset-3 col-sm-9">
-            <button type="submit" class="btn btn-primary"> Create Presentation</button>
+        <div class="form-group">
+            <div class="col-sm-offset-3 col-sm-9">
+                <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Presentation</button>
+            </div>
         </div>
-    </div>
-}
-
-@Scripts.Render("~/bundles/jqueryval")
-
-<script type="text/javascript">
-    /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-    var titleInput;
-
-    /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
-    var documentNumberTitleSpan;
-
-    function assignInputsToGlobals() {
-        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
-
-        titleInput = $("#@Html.IdFor(model => model.Title)");
-        documentNumberTitleSpan = $("#DocumentNumberTitle");
     }
 
-    function assignEventHandlers() {
-        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+    @Scripts.Render("~/bundles/jqueryval")
 
-        $(titleInput).bind("propertychange change click keyup input paste", function() {
+    <script type="text/javascript">
+        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
+        var titleInput;
+
+        /// <field name="newPresentationForm" type="Object">jQuery object of the New Presentation form element.</field>
+        var newPresentationForm;
+
+        /// <field name="documentNumberTitleSpan" type="Object">jQuery object of the document number span element.</field>
+        var documentNumberTitleSpan;
+
+        function assignInputsToGlobals() {
+            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+            titleInput = $("#@Html.IdFor(model => model.Title)");
+            documentNumberTitleSpan = $("#DocumentNumberTitle");
+            newPresentationForm = $("#new-presentation-form");
+        }
+
+        function assignEventHandlers() {
+            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+
+            $(titleInput).bind("propertychange change click keyup input paste", function() {
+                updateDocumentNumber();
+            });
+
+            $(newPresentationForm).submit(function () {
+                onFormSubmit();
+            });
+        }
+
+        function updateDocumentNumber() {
+            /// <summary>Updates the document number title.</summary>
+
+            var newDocumentNumber = $(titleInput).val();
+            $(documentNumberTitleSpan).text(newDocumentNumber);
+        }
+
+        $(document).ready(function() {
+            /// <summary>Initialise the page once the DOM is ready.</summary>
+
+            assignInputsToGlobals();
+            assignEventHandlers();
+
             updateDocumentNumber();
+            $(titleInput).focus();
         });
-    }
 
-    function updateDocumentNumber() {
-        /// <summary>Updates the document number title.</summary>
-
-        var newDocumentNumber = $(titleInput).val();
-        $(documentNumberTitleSpan).text(newDocumentNumber);
-    }
-
-    $(document).ready(function() {
-        /// <summary>Initialise the page once the DOM is ready.</summary>
-
-        assignInputsToGlobals();
-        assignEventHandlers();
-
-        updateDocumentNumber();
-        $(titleInput).focus();
-    });
-</script>
+        function disableButton() {
+            $("#createDocumentButton").attr("disabled", "disabled").button("creating");
+        }
+    </script>
+</div>
