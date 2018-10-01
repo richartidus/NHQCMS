@@ -5,17 +5,24 @@
         <h3 class="panel-title">Collaboration Messages</h3>
     </div>
     <div class="panel-body">
-        @{ Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.Messages);}
+        @if (Model.Messages.Any())
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.Messages);
+        }
+        else
+        {
+            <i>There are no collaboration messages to show.</i>
+        }
     </div>
     <div class="panel-footer">
         @Ajax.ModalLink(
-                    "Add Message",
-                    "Add Collaboration Message",
-                    "AddCollaborationMessageModal",
-                    "Collaboration",
-                    new { id = Model.CollaborationId },
-                    new { @class = "btn btn-default" },
-                    AjaxModalSize.Medium)
+            "Add Message",
+            "Add Collaboration Message",
+            "AddCollaborationMessageModal",
+            "Collaboration",
+            new { id = Model.CollaborationId },
+            new { @class = "btn btn-default" },
+            AjaxModalSize.Medium)
     </div>
 </div>
 <script>
