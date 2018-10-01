@@ -54,5 +54,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
         /// </summary>
         [Display(Name = "Collaboration Permitted to Expire")]
         CollaborationExpired = 8,
+
+        /// <summary>
+        /// Indicates that the document under collaboration has been modified.
+        /// </summary>
+        [Display(Name = "New check in")]
+        NewCheckIn = 9,
+
+        /// <summary>
+        /// Indicates that the check out of the document has been discarded.
+        /// </summary>
+        [Display(Name = "Check out discarded")]
+        CheckOutDiscarded = 10
     }
 }
