@@ -1002,7 +1002,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new ModelStateException();
                 }
 
-                var builder = new NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork, _releasabilityService)
+                var builder = new NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork, _releasabilityService, _releasabilityMembersHelper)
                     .SetCreatedBy(GetCurrentUser())
                     .SetViewModel(model)
                     .Build();
