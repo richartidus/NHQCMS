@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
         CollaborationExpired = 8,
 
         /// <summary>
-        /// Indicates that the document under collaboration has been modified.
+        /// Indicates that the document has a new check in.
         /// </summary>
         [Display(Name = "New check in")]
         NewCheckIn = 9,
