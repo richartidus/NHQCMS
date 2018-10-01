@@ -76,5 +76,9 @@
 {
     Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
 }
+else
+{
+    Html.RenderPartial("~/Views/Collaboration/Messages/_NoCollaborationMessagesPanelPartial.cshtml");
+}
 
 @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
