@@ -34,6 +34,35 @@
 </div>
 
 <h2>Change Proposal Details</h2>
+
+@if (TempData.ContainsKey("CheckOutSuccess") && (bool)TempData["CheckOutSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been checked out to you.
+    </div>
+}
+
+@if (TempData.ContainsKey("CheckInSuccess") && (bool)TempData["CheckInSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been checked in.
+    </div>
+}
+
+@if (TempData.ContainsKey("RequestPublishSuccess") && (bool)TempData["RequestPublishSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been submitted for approval.
+    </div>
+}
+
+@if (TempData.ContainsKey("RejectionSuccess") && (bool)TempData["RejectionSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Revision has been rejected and reverted to the draft status.
+    </div>
+}
+
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>

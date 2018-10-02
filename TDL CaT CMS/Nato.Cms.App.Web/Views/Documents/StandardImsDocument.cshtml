@@ -2,6 +2,33 @@
 @using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.StandardImsDocumentViewModel
 <h2>Document Details</h2>
+@if (TempData.ContainsKey("CheckOutSuccess") && (bool)TempData["CheckOutSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been checked out to you.
+    </div>
+}
+
+@if (TempData.ContainsKey("CheckInSuccess") && (bool)TempData["CheckInSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been checked in.
+    </div>
+}
+
+@if (TempData.ContainsKey("RequestPublishSuccess") && (bool)TempData["RequestPublishSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been submitted for approval.
+    </div>
+}
+
+@if (TempData.ContainsKey("RejectionSuccess") && (bool)TempData["RejectionSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Revision has been rejected and reverted to the draft status.
+    </div>
+}
 <div class="row-fluid">
     @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
 </div>
