@@ -262,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), "Checked in via the NATO CMS.");
                 UnitOfWork.GetRepository<Revision>().Save(documentCheckingIn.Draft);
 
-                NotifyOriginator(documentCheckingIn);
+                NotifyOriginator(documentCheckingIn, CollaborationChangeReason.NewCheckIn);
 
                 TempData["CheckInSuccess"] = true;
                 result = RedirectToAction("Document", new { id = model.DocumentId });
@@ -480,7 +480,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 _documentRevisionService.DraftCheckOutDiscard(documentDiscarding.GetUnpublishedRevision(), currentUser);
 
-                NotifyOriginator(documentDiscarding, false);
+                NotifyOriginator(documentDiscarding, CollaborationChangeReason.CheckOutDiscarded);
 
                 TempData["DiscardCheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });
@@ -1308,30 +1308,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// document status has been updated
         /// </summary>
         /// <param name="document">Document that has been updated</param>
-        /// <param name="checkIn">Optional boolean to set if the notification is about a document being checked in.</param>
-        private void NotifyOriginator(Document document, bool checkIn = true)
+        /// <param name="reason">The notification reason.</param>
+        private void NotifyOriginator(Document document, CollaborationChangeReason reason)
         {
             var documentCollaboration = document.GetUnpublishedRevision().ActiveCollaboration;
 
-            if (documentCollaboration == null)
-            {
-                return;
-            }
-
-            if (documentCollaboration.OriginatorUser.Id != GetCurrentUser().Id &&
-                checkIn == true)
+            if (documentCollaboration?.OriginatorUser.Id != GetCurrentUser().Id)
             {
                 _collaborationMailBuilder
                     .SetDocumentCollaboration(documentCollaboration)
-                    .SetReason(CollaborationChangeReason.NewCheckIn)
-                    .NotifyOriginator();
-            }
-            else if (documentCollaboration.OriginatorUser.Id != GetCurrentUser().Id &&
-                checkIn == false)
-            {
-                _collaborationMailBuilder
-                    .SetDocumentCollaboration(documentCollaboration)
-                    .SetReason(CollaborationChangeReason.CheckOutDiscarded)
+                    .SetReason(reason)
                     .NotifyOriginator();
             }
         }
