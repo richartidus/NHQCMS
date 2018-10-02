@@ -281,7 +281,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetDraftCollaborationButtons(draftRevision);
             }
             else if (draftRevision.Status == RevisionStatus.ApprovalPending &&
-                     User.GetRoleInGroup(_latestRevision.Meeting.Group) == AccountRole.HeadOfDelegation)
+                     User.GetRoleInGroup(_latestRevision.Document.Group) == AccountRole.HeadOfDelegation)
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
                 if (!(Document is ImsDocument))

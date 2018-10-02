@@ -343,7 +343,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>HoDs of the group of the draft revision.</returns>
         private IEnumerable<User> GetHoDsInGroupOfRevision(Revision draftRevision)
         {
-            var associatedGroup = draftRevision.Meeting.Group;
+            var associatedGroup = draftRevision.Document.Group;
 
             // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
             var usersInGroup = UnitOfWork.GetRepository<Account>().Get(
