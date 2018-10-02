@@ -5,14 +5,7 @@
         <h3 class="panel-title">Collaboration Messages</h3>
     </div>
     <div class="panel-body">
-        @if (Model.Messages.Any())
-        {
-            Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.Messages);
-        }
-        else
-        {
-            <i>There are no collaboration messages to show.</i>
-        }
+        @{ Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.Messages); }
     </div>
     <div class="panel-footer">
         @Ajax.ModalLink(
