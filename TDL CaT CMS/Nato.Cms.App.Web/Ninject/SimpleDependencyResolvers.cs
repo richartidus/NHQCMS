@@ -63,6 +63,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDgwmWorkflowService>().To<DgwmWorkflowService>();
             Bind(typeof(IDocumentOwnerService<>)).To(typeof(DocumentOwnerService<>));
             Bind<INatoRankTitleService>().To<NatoRankTitleService>();
+            Bind<INatoAgencyService>().To<NatoAgencyService>();
             Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
         }
     }
