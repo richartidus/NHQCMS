@@ -64,6 +64,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind(typeof(IDocumentOwnerService<>)).To(typeof(DocumentOwnerService<>));
             Bind<INatoRankTitleService>().To<NatoRankTitleService>();
             Bind<INatoAgencyService>().To<NatoAgencyService>();
+            Bind<ISupportStaffService>().To<SupportStaffService>();
             Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
             Bind<INatoBodyService>().To<NatoBodyService>();
         }
