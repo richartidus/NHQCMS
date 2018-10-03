@@ -1313,7 +1313,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentCollaboration = document.GetUnpublishedRevision().ActiveCollaboration;
 
-            if (documentCollaboration?.OriginatorUser.Id != GetCurrentUser().Id)
+            if (documentCollaboration != null &&
+                documentCollaboration.OriginatorUser.Id != GetCurrentUser().Id)
             {
                 _collaborationMailBuilder
                     .SetDocumentCollaboration(documentCollaboration)
