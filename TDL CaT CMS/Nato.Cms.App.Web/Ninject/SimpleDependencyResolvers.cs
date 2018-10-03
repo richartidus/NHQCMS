@@ -65,6 +65,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<INatoRankTitleService>().To<NatoRankTitleService>();
             Bind<INatoAgencyService>().To<NatoAgencyService>();
             Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
+            Bind<INatoBodyService>().To<NatoBodyService>();
         }
     }
 }
