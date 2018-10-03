@@ -1,0 +1,99 @@
+﻿@model Nato.Cms.App.Web.Models.RequestAccess.ConfirmUserDetailsViewModel
+
+<div class="modal fade" tabindex="-1" role="dialog" id="confirmUserDetailsModal" aria-labelledby="confirmUserDetailsModalLabel">
+    @Html.AntiForgeryToken()
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Confirm User Details</h4>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-info-sign"></span>
+                    Please confirm that the following information is correct
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.TitleOrRank, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(m => m.TitleOrRank)
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.FirstName, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(m => m.FirstName)
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.LastName, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(m => m.LastName)
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.Nationality, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(m => m.Nationality)
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.WorkingEntity, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(m => m.WorkingEntity)
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.Organisation, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(m => m.Organisation)
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.Email, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(m => m.Email)
+                    </div>
+                </div>
+
+                <div class="row">
+                    @Html.LabelFor(m => m.Reason, new { @class = "control-label col-sm-4" })
+                    <div class="col-sm-8">
+                        @Html.DisplayFor(m => m.Reason)
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="submitRequestBtn">Submit Request</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#confirmUserDetailsModal').modal('show');
+        setupEventHandlers();
+    });
+
+    function setupEventHandlers() {
+        /// <summary>Sets up the event handlers.</summary>
+
+        var submitButton = $('#confirmUserDetailsModal').find('button[id=submitRequestBtn]');
+
+        $('#submitRequestBtn').click(function () {
+            $(document).trigger('submitAccessRequest');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        });
+    }
+</script>
