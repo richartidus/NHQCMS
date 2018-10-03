@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -81,7 +82,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             try
             {
-                controller.Index(GetValidModel());
+                controller.SubmitRequest(GetValidModel());
                 Assert.Fail("An exception was not thrown.");
             }
             catch
@@ -102,7 +103,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var model = new AccessRequestViewModel();
             model.UserType = AccountRole.User;
 
-            var result = controller.Index(model) as ViewResult;
+            var result = controller.SubmitRequest(model) as ViewResult;
 
             Assert.IsFalse(controller.ModelState.IsValid);
             Assert.IsNotNull(result);
@@ -177,7 +178,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockUnitOfWork.Object,
                 mockUrlService.Object,
                 mockMailHandler.Object,
-                MockObject.Get<ISharePointWebService>());
+                MockObject.Get<ISharePointWebService>(),
+                MockObject.Get<INatoRankTitleService>(),
+                MockObject.Get<INationService>(),
+                MockObject.Get<INatoAgencyService>(),
+                MockObject.Get<ISupportStaffService>(),
+                MockObject.Get<IMultinationalOrganisationService>(),
+                MockObject.Get<INatoBodyService>());
 
             return controller;
         }
