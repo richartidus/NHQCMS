@@ -145,7 +145,7 @@ namespace Nato.Cms.App.Web.Models.RequestAccess
         {
             if (_accessRequestViewModel == null)
             {
-                throw new BuilderException(nameof(WithViewModel), "Not called or set to null.");
+                throw new BuilderException($"{nameof(WithViewModel)}, not called or given null.", nameof(_accessRequestViewModel));
             }
         }
     }
