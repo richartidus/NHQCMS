@@ -12,9 +12,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
@@ -153,8 +151,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The form data submitted by the user.</param>
         /// <returns>Redirect to login on success or same form on failure.</returns>
         [HttpPost]
-        [ValidateAjaxAntiForgeryToken]
-        public ActionResult SubmitRequest(AccessRequestViewModel model)
+        [ValidateAntiForgeryToken]
+        public ActionResult Index(AccessRequestViewModel model)
         {
             var view = default(ActionResult);
             var validationResult = new AccessRequestValidator(model, UnitOfWork, _sharePointWebService).Validate();
@@ -165,7 +163,6 @@ namespace Nato.Cms.App.Web.Controllers
                     string.Empty,
                     "One or more fields have errors. Correct them and send the request again.");
                 AddValidationResultErrorsToModelState(validationResult);
-
                 view = GetRequestAccessViewWithPopulatedModel(model);
             }
             else
@@ -179,7 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
                         workflow.CreateRequest(model);
 
                         transaction.Commit();
-                        TempData["requestAccessSuccess"] = true;
+                        view = RedirectToLoginWithPendingSuccessMessage();
                     }
                     catch (SmtpException exception)
                     {
@@ -210,19 +207,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to build the return model with.</param>
         /// <returns>The confirm user details modal.</returns>
+        [HttpGet]
         public ActionResult ConfirmUserDetailsModal(AccessRequestViewModel model)
         {
             var returnResult = default(ActionResult);
-            var validationResult = new AccessRequestValidator(model, UnitOfWork, _sharePointWebService).Validate();
 
-            if (!ModelState.IsValid || !validationResult.IsValid)
-            {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "One or more fields have errors. Correct them and send the request again.");
-                AddValidationResultErrorsToModelState(validationResult);
-            }
-            else
+            try
             {
                 var builder = new ConfirmUserDetailsViewModelBuilder(
                     _nationService,
@@ -235,6 +225,17 @@ namespace Nato.Cms.App.Web.Controllers
                     .WithViewModel(model)
                     .Build();
                 returnResult = PartialView("~/Views/RequestAccess/_ConfirmUserDetailsModal.cshtml", viewModel);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error(ex.Message);
+                var errorId = Logger.LogUnhandledException(ex);
+                ViewData["ErrorTitle"] = "System Error";
+                ViewData["ErrorMessage"] =
+                    "An error has occurred. Please check the fields and try again. Error reference: " +
+                        errorId;
+                returnResult = PartialView("~/Views/Shared/ErrorAlert.cshtml");
+                Response.StatusCode = 400;
             }
 
             return returnResult;
@@ -355,6 +356,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 ModelState.AddModelError(error.Key, error.Value);
             }
+        }
+
+        /// <summary>
+        /// Gets an ActionResult which sets a TempData value and redirect
+        /// </summary>
+        /// <returns>Redirection to login page with success message.</returns>
+        private ActionResult RedirectToLoginWithPendingSuccessMessage()
+        {
+            TempData["requestAccessSuccess"] = true;
+            return RedirectToAction("Login", "User");
         }
 
         /// <summary>
