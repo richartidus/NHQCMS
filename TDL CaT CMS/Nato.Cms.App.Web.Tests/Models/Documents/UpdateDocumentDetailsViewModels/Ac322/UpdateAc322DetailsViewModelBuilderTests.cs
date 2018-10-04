@@ -15,18 +15,18 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.App.Web.Tests.Builders.Ac322
+namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModels.Ac322
 {
     /// <summary>
-    /// Tests for the <see cref="UpdateAc322MetadataViewModelBuilder"/>.
+    /// Tests for the <see cref="UpdateAc322DetailsViewModelBuilder"/>.
     /// </summary>
     [TestClass]
-    public class UpdateAc322MetadataViewModelBuilderTests
+    public class UpdateAc322DetailsViewModelBuilderTests
     {
         /// <summary>
         /// The builder to test.
         /// </summary>
-        private UpdateAc322MetadataViewModelBuilder _builderToTest;
+        private UpdateAc322DetailsViewModelBuilder _builderToTest;
 
         /// <summary>
         /// Model builder for use in tests.
@@ -114,12 +114,11 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(mockUserRepository.Object);
 
-            _builderToTest = new UpdateAc322MetadataViewModelBuilder(
+            _builderToTest = new UpdateAc322DetailsViewModelBuilder(
                 mockUnitOfWork.Object,
                 UserModels.GetValidUser(50),
                 _classificationEditorModelBuilder,
-                _releasabilityEditorModelBuilder,
-                _classificationService.Object);
+                _releasabilityEditorModelBuilder);
         }
 
         /// <summary>
@@ -130,12 +129,11 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         {
             try
             {
-                var builder = new UpdateAc322MetadataViewModelBuilder(
+                var builder = new UpdateAc322DetailsViewModelBuilder(
                     null,
                     UserModels.GetValidUser(50),
                     _classificationEditorModelBuilder,
-                    _releasabilityEditorModelBuilder,
-                    _classificationService.Object);
+                    _releasabilityEditorModelBuilder);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -152,12 +150,11 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         {
             try
             {
-                var builder = new UpdateAc322MetadataViewModelBuilder(
+                var builder = new UpdateAc322DetailsViewModelBuilder(
                     new Mock<UnitOfWork>().Object,
                     UserModels.GetValidUser(50),
                     null,
-                    _releasabilityEditorModelBuilder,
-                    _classificationService.Object);
+                    _releasabilityEditorModelBuilder);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -174,12 +171,11 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         {
             try
             {
-                var builder = new UpdateAc322MetadataViewModelBuilder(
+                var builder = new UpdateAc322DetailsViewModelBuilder(
                     new Mock<UnitOfWork>().Object,
                     UserModels.GetValidUser(50),
                     _classificationEditorModelBuilder,
-                    null,
-                    _classificationService.Object);
+                    null);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -24,6 +25,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Helper for determining the originators choice nations and communities.
+        /// </summary>
+        private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
+
+        /// <summary>
         /// User creating the new document.
         /// </summary>
         private User _creatingUser;
@@ -38,14 +44,18 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        /// <param name="releasabilityMembersHelper">Helper for determining originators choice nations and communities.</param>
         public NewMcmDocumentViewModelToDetailsModelBuilder(
             UnitOfWork unitOfWork,
-            IReleasabilityService releasabilityService)
+            IReleasabilityService releasabilityService,
+            ReleasabilityMembersHelper releasabilityMembersHelper)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+            _releasabilityMembersHelper = releasabilityMembersHelper
+                ?? throw new ArgumentNullException(nameof(releasabilityMembersHelper), "Cannot be null.");
         }
 
         /// <summary>
@@ -79,7 +89,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
             Validate();
 
             var classification = _unitOfWork.GetRepository<Classification>().Get(_viewModel.Classification.ClassificationId.Value);
-            var releasability = _releasabilityService.Get(_viewModel.Releasability.ReleasabilityId.Value);
+            var releasability = _releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                    _viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
 
             var actionOfficers = _unitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
 

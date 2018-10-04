@@ -292,6 +292,12 @@ namespace Nato.Cms.Domain.Services
                 case CollaborationChangeReason.CollaborationAcknowledgedToExpire:
                     notificationMessage = CollaborationAcknowledgedToExpire();
                     break;
+                case CollaborationChangeReason.NewCheckIn:
+                    notificationMessage = NewCheckIn();
+                    break;
+                case CollaborationChangeReason.CheckOutDiscarded:
+                    notificationMessage = CheckOutDiscarded();
+                    break;
                 default:
                     notificationMessage = CollaborationActioned();
                     break;
@@ -346,6 +352,16 @@ namespace Nato.Cms.Domain.Services
                 @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
                 _documentCollaboration.Revision.Document.DocumentName,
                 _changeReasonDisplayName);
+        }
+
+        /// <summary>
+        /// Email body message for check outs that have been discarded.
+        /// </summary>
+        /// <returns>Message body.</returns>
+        private string CheckOutDiscarded()
+        {
+            return string.Format(
+                @"Check out on document: {0}. Has been discarded.", _documentCollaboration.Revision.Document.DocumentName);
         }
 
         /// <summary>
@@ -433,6 +449,16 @@ namespace Nato.Cms.Domain.Services
                 @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.",
                 _changeReasonDisplayName,
                 _documentCollaboration.Revision.Document.DocumentName);
+        }
+
+        /// <summary>
+        /// Email body message for when the document has been updated via a new check in by a collaborator or originator.
+        /// </summary>
+        /// <returns>Message body.</returns>
+        private string NewCheckIn()
+        {
+            return string.Format(
+                @"New check in on document: {0}.", _documentCollaboration.Revision.Document.DocumentName);
         }
 
         /// <summary>

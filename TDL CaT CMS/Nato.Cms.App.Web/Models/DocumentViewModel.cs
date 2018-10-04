@@ -102,5 +102,10 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the details of a draft document (or null if the document contains no draft copy).
         /// </summary>
         public DocumentsDraftViewModel Draft { get; set; }
+
+        /// <summary>
+        /// Gets or sets the paper type of the document.
+        /// </summary>
+        public PaperType Paper { get; set; }
     }
 }

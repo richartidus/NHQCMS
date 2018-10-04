@@ -3,6 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// the view name for updating the metadata of a <see cref="Ac322Document"/>.
         /// </summary>
-        private const string Ac322UpdateViewName = "~/Views/DocumentMetadataModification/Ac322/_UpdateAc322MetadataModal.cshtml";
+        private const string Ac322UpdateViewName = "~/Views/DocumentMetadataModification/Ac322/_UpdateAc322Metadata.cshtml";
 
         /// <summary>
         /// The view name for updating the metadata of a <see cref="ChangeProposal"/>.
@@ -37,6 +38,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The view name for updating the metadata of a <see cref="GeneralDocument"/>.
         /// </summary>
         private const string GeneralDocumentViewName = "~/Views/DocumentMetadataModification/GeneralDocument/_UpdateGeneralDocumentMetadata.cshtml";
+
+        /// <summary>
+        /// The view name for updating the metadata of a <see cref="Nhqc3sDocument"/>.
+        /// </summary>
+        private const string Nhqc3sUpdateViewName = "~/Views/DocumentMetadataModification/Nhqc3s/_UpdateNhqc3sMetadata.cshtml";
 
         /// <summary>
         /// Unit of work for interaction with the database.
@@ -78,24 +84,16 @@ namespace Nato.Cms.App.Web.Models.Documents
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), $"Unit of Work cannot be null.");
-            }
-
-            if (currentUser == null)
-            {
-                throw new ArgumentNullException(nameof(currentUser), $"Current user cannot be null.");
-            }
-
-            _unitOfWork = unitOfWork;
-            _currentUser = currentUser;
+            _unitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null.");
+            _currentUser = currentUser
+                ?? throw new ArgumentNullException(nameof(currentUser), "Cannot be null.");
             _classificationService = classificationService
                 ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
             _releasabilityEditorModelBuilder = releasabilityEditorModelBuilder
-                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder));
+                ?? throw new ArgumentNullException(nameof(releasabilityEditorModelBuilder), "Cannot be null.");
             _classificationEditorModelBuilder = classificationEditorModelBuilder
-                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder));
+                ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
         }
 
         /// <summary>
@@ -127,6 +125,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                     break;
                 case PaperType.GeneralDocument:
                     viewName = GeneralDocumentViewName;
+                    break;
+                case PaperType.NHQC3S:
+                    viewName = Nhqc3sUpdateViewName;
                     break;
             }
 
@@ -164,6 +165,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case PaperType.GeneralDocument:
                     partialViewToReturn = GetGeneralDocumentView(document as GeneralDocument);
                     break;
+                case PaperType.NHQC3S:
+                    partialViewToReturn = GetNhqc3sPartialView(document as Nhqc3sDocument);
+                    break;
             }
 
             return partialViewToReturn;
@@ -176,10 +180,23 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>The partial view for a <see cref="Ac322Document"/>.</returns>
         private ViewDto GetAc322PartialView(Ac322Document ac322Document)
         {
-            var builder = new UpdateAc322MetadataViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder, _classificationService);
+            var builder = new UpdateAc322DetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
             var viewModel = builder.WithAc322Document(ac322Document).Build();
 
             return new ViewDto(Ac322UpdateViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Retrieves the partial view result for a <see cref="Nhqc3sDocument"/>.
+        /// </summary>
+        /// <param name="nhqc3sDocument">Nhqc3s to retrieve the partial view for.</param>
+        /// <returns>The partial view for a <see cref="Nhqc3sDocument"/>.</returns>
+        private ViewDto GetNhqc3sPartialView(Nhqc3sDocument nhqc3sDocument)
+        {
+            var builder = new UpdateNhqc3sDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var viewModel = builder.WithNhqc3sDocument(nhqc3sDocument).Build();
+
+            return new ViewDto(Nhqc3sUpdateViewName, viewModel);
         }
 
         /// <summary>
@@ -189,7 +206,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Partial View result for a <see cref="ChangeProposal"/>.</returns>
         private ViewDto GetChangeProposalPartialView(ChangeProposal changeProposal)
         {
-            var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
+            var builder = new UpdateChangeProposalDetailsViewModelBuilder(_unitOfWork, _currentUser, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
             var viewModel = builder.WithChangeProposal(changeProposal).Build();
 
             return new ViewDto(ChangeProposalUpdateViewName, viewModel);

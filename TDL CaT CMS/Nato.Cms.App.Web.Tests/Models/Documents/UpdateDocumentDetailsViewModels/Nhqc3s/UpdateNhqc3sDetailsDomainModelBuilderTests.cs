@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.App.Web.Models.Ac322;
-using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
@@ -16,18 +15,18 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.App.Web.Tests.Builders.Ac322
+namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s
 {
     /// <summary>
-    /// Test cases for the <see cref="UpdateAc322MetadataDomainModelBuilder"/>.
+    /// Test cases for the <see cref="UpdateNhqc3sDetailsDomainModelBuilder"/>.
     /// </summary>
     [TestClass]
-    public class UpdateAc322MetadataDomainModelBuilderTests
+    public class UpdateNhqc3sDetailsDomainModelBuilderTests
     {
         /// <summary>
         /// The builder to test.
         /// </summary>
-        private UpdateAc322MetadataDomainModelBuilder _builderToTest;
+        private UpdateNhqc3sDetailsDomainModelBuilder _builderToTest;
 
         /// <summary>
         /// Mock service for use in tests.
@@ -40,19 +39,22 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
         private Mock<IReleasabilityService> _mockReleasabilityService;
 
         /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IImsDocumentService> _mockImsDocumentService;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
         public void Initialize()
         {
-            // Mocking Ac322Document Repository.
-            var sampleDocument = DocumentModels.GetValidAc322DocumentModel();
-            if (!sampleDocument.Revisions.Any())
+            // Mocking Nhqc3sDocument.
+            var sampleNhqc3sDocument = DocumentModels.GetValidNhqc3sDocument(1);
+            if (!sampleNhqc3sDocument.Revisions.Any())
             {
-                sampleDocument.Revisions.Add(RevisionModels.GetValidRevision());
+                sampleNhqc3sDocument.Revisions.Add(RevisionModels.GetValidRevision());
             }
-
-            var mockDocumentRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Ac322Document>, Ac322Document>(new[] { sampleDocument });
 
             // Mocking Releasability Repository.
             var mockReleasabilityRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Releasability>, Releasability>(new[] { ReleasabilityModels.GetValidReleasability(1) });
@@ -75,7 +77,6 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
 
             // Registering the mock repositories with the mock unit of work.
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(mockDocumentRepository.Object);
             mockUnitOfWork.RegisterMockRepository(mockReleasabilityRepository.Object);
             mockUnitOfWork.RegisterMockRepository(mockClassificationRepository.Object);
             mockUnitOfWork.RegisterMockRepository(mockUserRepository.Object);
@@ -83,23 +84,26 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
             // Initializing the mock services.
             _mockClassificationService = new Mock<IClassificationService>();
             _mockReleasabilityService = new Mock<IReleasabilityService>();
+            _mockImsDocumentService = new Mock<IImsDocumentService>();
 
+            // Setup service methods.
             _mockReleasabilityService.Setup(x => x.GetNoneReleasability()).Returns(new Releasability("None", 1));
             _mockClassificationService.Setup(x => x.Get(It.IsAny<int>(), false)).Returns(ClassificationModels.GetValidClassification());
+            _mockImsDocumentService.Setup(x => x.Get(It.IsAny<int>(), false)).Returns(sampleNhqc3sDocument);
 
             // Creating a new instance of the builder and passing in the mock unit of work with the mocked repositories.
-            _builderToTest = new UpdateAc322MetadataDomainModelBuilder(mockUnitOfWork.Object, _mockClassificationService.Object, _mockReleasabilityService.Object);
+            _builderToTest = new UpdateNhqc3sDetailsDomainModelBuilder(mockUnitOfWork.Object, _mockClassificationService.Object, _mockReleasabilityService.Object, _mockImsDocumentService.Object);
         }
 
         /// <summary>
-        /// Ensures that when creating a new instance of the <see cref="UpdateAc322MetadataDomainModelBuilder"/> and giving it null parameters, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when creating a new instance of the <see cref="UpdateNhqc3sDetailsDomainModelBuilder"/> and giving it null unitOfWork, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstanceBuilder_GivenNullParams_ThrowsArgumentNullException()
+        public void InstanceBuilder_GivenNullUnitOfWork_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new UpdateAc322MetadataDomainModelBuilder(UnitOfWorkMocker.MockUnitOfWork().Object, null, null);
+                var builder = new UpdateNhqc3sDetailsDomainModelBuilder(UnitOfWorkMocker.MockUnitOfWork().Object, null, null, null);
                 Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -139,7 +143,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
                 UserModels.GetValidUser(3)
             };
 
-            var viewModel = new UpdateAc322MetadataViewModel()
+            var viewModel = new UpdateNhqc3sDetailsViewModel()
             {
                 DocumentId = 1,
                 Title = "Ac322 Document",
@@ -175,7 +179,6 @@ namespace Nato.Cms.App.Web.Tests.Builders.Ac322
                 .Build();
 
             // Assert.
-            Assert.AreEqual(viewModel.DocumentId, domainModel.Id);
             Assert.AreEqual(viewModel.Title, domainModel.Title);
             Assert.AreEqual(viewModel.ActionSheetRequired, domainModel.ActionSheetRequired);
             Assert.AreEqual(viewModel.FrenchTranslationRequired, domainModel.FrenchTranslationRequired);

@@ -1,55 +1,41 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
-namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322
+namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s
 {
     /// <summary>
-    /// Builder for building an <see cref="Ac322Document"/>.
+    /// Builder for building an <see cref="Nhqc3sDocument"/>
     /// </summary>
-    public class UpdateAc322MetadataDomainModelBuilder : BaseUpdateDocumentDomainModelBuilder
+    public class UpdateNhqc3sDetailsDomainModelBuilder : BaseUpdateImsDocumentDomainModelBuilder
     {
-        /// <summary>
-        /// Service for interaction with <see cref="Classification"/> entities.
-        /// </summary>
-        private readonly IClassificationService _classificationService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="Releasability"/> entities.
-        /// </summary>
-        private readonly IReleasabilityService _releasabilityService;
-
         /// <summary>
         /// The view model to build the domain model with.
         /// </summary>
-        private UpdateAc322MetadataViewModel _viewModel;
+        private UpdateNhqc3sDetailsViewModel _viewModel;
 
         /// <summary>
         /// The document to build and return.
         /// </summary>
-        private Ac322Document _documentToUpdate;
+        private Nhqc3sDocument _documentToUpdate;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UpdateAc322MetadataDomainModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="UpdateNhqc3sDetailsDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
-        public UpdateAc322MetadataDomainModelBuilder(
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
+        public UpdateNhqc3sDetailsDomainModelBuilder(
             UnitOfWork unitOfWork,
             IClassificationService classificationService,
-            IReleasabilityService releasabilityService)
-            : base(unitOfWork, new ReleasabilityMembersHelper(unitOfWork))
+            IReleasabilityService releasabilityService,
+            IImsDocumentService imsDocumentService)
+            : base(unitOfWork, classificationService, releasabilityService, imsDocumentService)
         {
-            _classificationService = classificationService
-                ?? throw new ArgumentNullException(nameof(classificationService), "Cannot be null.");
-            _releasabilityService = releasabilityService
-                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
         /// <summary>
@@ -57,26 +43,26 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
         /// </summary>
         /// <param name="viewModel">The view model to set.</param>
         /// <returns>This builder.</returns>
-        public UpdateAc322MetadataDomainModelBuilder WithViewModel(UpdateAc322MetadataViewModel viewModel)
+        public UpdateNhqc3sDetailsDomainModelBuilder WithViewModel(UpdateNhqc3sDetailsViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;
         }
 
         /// <summary>
-        /// Method for building and returning an <see cref="Ac322Document"/>.
+        /// Method for building and returning an <see cref="Nhqc3sDocument"/>.
         /// </summary>
-        /// <returns>An <see cref="Ac322Document"/>.</returns>
-        public Ac322Document Build()
+        /// <returns>An <see cref="Nhqc3sDocument"/>.</returns>
+        public Nhqc3sDocument Build()
         {
             Validate();
-            GetDocumentToUpdate();
+            _documentToUpdate = GetDocumentToUpdate(_viewModel.DocumentId) as Nhqc3sDocument;
             var revision = _documentToUpdate.Revisions.Single();
             _documentToUpdate.Title = _viewModel.Title;
-            revision.Classification = _classificationService.Get(_viewModel.Classification.ClassificationId.Value);
+            revision.Classification = ClassificationService.Get(_viewModel.Classification.ClassificationId.Value);
             if (_documentToUpdate.Classification.Name == Classification.PublicName)
             {
-                revision.Releasability = _releasabilityService.GetNoneReleasability();
+                revision.Releasability = ReleasabilityService.GetNoneReleasability();
             }
             else
             {
@@ -111,7 +97,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
             if (string.IsNullOrWhiteSpace(_viewModel.ActionOfficers.SelectedValuesString) == false)
             {
                 var updatedActionOfficers = UnitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
-                ResolveActionOfficers(updatedActionOfficers);
+                ResolveActionOfficers(_documentToUpdate, updatedActionOfficers);
             }
             else
             {
@@ -122,34 +108,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
             _documentToUpdate.Remarks = _viewModel.Remarks;
 
             return _documentToUpdate;
-        }
-
-        /// <summary>
-        /// Resolves the action officers in the <see cref="Ac322Document"/>.
-        /// </summary>
-        /// <param name="updatedActionOfficers">The updated list of action officers.</param>
-        private void ResolveActionOfficers(List<User> updatedActionOfficers)
-        {
-            _documentToUpdate.ActionOfficers = new List<User>();
-            _documentToUpdate.ActionOfficers.Clear();
-
-            for (int i = 0; i < updatedActionOfficers.Count; i++)
-            {
-                if (!_documentToUpdate.ActionOfficers.Contains(updatedActionOfficers.ElementAt(i)))
-                {
-                    _documentToUpdate.ActionOfficers.Add((updatedActionOfficers.ElementAt(i)));
-                }
-            }
-        }
-
-        /// <summary>
-        /// Method for getting and returning the <see cref="Ac322Document"/> to update.
-        /// </summary>
-        private void GetDocumentToUpdate()
-        {
-            _documentToUpdate = UnitOfWork.GetRepository<Ac322Document>()
-                .UnderlyingDbSet()
-                .Single(ac322Document => ac322Document.Id == _viewModel.DocumentId);
         }
 
         /// <summary>

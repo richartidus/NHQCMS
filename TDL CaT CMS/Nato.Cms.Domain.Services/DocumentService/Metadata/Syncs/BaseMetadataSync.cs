@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     MetadataHandler,
                     handler => handler.Releasability);
 
-                SyncAdditionalMetadata();
+                SyncAdditionalMetadata(prioritizeCms);
 
                 MetadataHandler.CommitChanges();
             }
