@@ -2,6 +2,8 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models.RequestAccess;
+using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -228,6 +230,54 @@ namespace Nato.Cms.App.Web.Tests.Models.RequestAccess
             {
                 Assert.AreEqual("natoBodyService", ex.ParamName);
             }
+        }
+
+        /// <summary>
+        /// Ensures that when calling build without setting the view model, it throws an <see cref="BuilderException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_WithoutSettingViewModel_ThrowsBuilderException()
+        {
+            try
+            {
+                var viewModel = _builderToTest
+                    .Build();
+                Assert.Fail($"{nameof(ArgumentNullException)}, not thrown.");
+            }
+            catch (BuilderException ex)
+            {
+                Assert.AreEqual("_accessRequestViewModel", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the builder builds and returns a valid view model.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenValidViewModel_ReturnsBuiltModel()
+        {
+            var model = new AccessRequestViewModel()
+            {
+                GroupId = 1,
+                Status = Statuses.National,
+                FirstName = "John",
+                LastName = "Smith",
+                Email = "JohnSmith@hq.nato.int",
+                Reason = "New TDL CaT Recruitment",
+                NationId = 1,
+                OrganisationId = 1,
+                TitleId = 1,
+            };
+
+            var viewModel = _builderToTest
+                .WithViewModel(model)
+                .Build();
+
+            Assert.AreEqual(model.Status, viewModel.Status);
+            Assert.AreEqual(model.FirstName, viewModel.FirstName);
+            Assert.AreEqual(model.LastName, viewModel.LastName);
+            Assert.AreEqual(model.Email, viewModel.Email);
+            Assert.AreEqual(model.Reason, viewModel.Reason);
         }
     }
 }
