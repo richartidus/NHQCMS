@@ -50,23 +50,19 @@ namespace Nato.Cms.App.Web.Models.RequestAccess
         /// <summary>
         /// Gets or sets the FirstName of the user requesting access to the system.
         /// </summary>
+        [Display(Name = "First Name")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Gets or sets the last name of the user requesting access to the system.
         /// </summary>
+        [Display(Name = "Last Name")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Gets or sets the nationality of the user requesting access to the system.
         /// </summary>
         public string Nationality { get; set; }
-
-        /// <summary>
-        /// Gets or sets the working entity of the user requesting access to the system.
-        /// </summary>
-        [Display(Name = "Working Entity")]
-        public string WorkingEntity { get; set; }
 
         /// <summary>
         /// Gets or sets the Organisation of the user requesting access to the system.
