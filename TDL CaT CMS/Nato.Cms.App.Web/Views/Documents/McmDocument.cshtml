@@ -99,9 +99,31 @@
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 
-@if (Model.CollaborationSummary != null)
-{
-    Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
-}
+<div class="row">
+    <div class="col-lg-6">
+        @if (Model.CollaborationSummary != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
+        }
+        else if (Model.CollaborationSummary == null && Model.CollaborationHistoryViewModel.Collaborations != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_NotPartOfCollaborationMessagesPanel.cshtml");
+        }
+        else
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_NoCollaborationMessagesPanelPartial.cshtml");
+        }
+    </div>
+    <div class="col-lg-6">
+        @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
+        {
+            Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
+        }
+        else
+        {
+            Html.RenderPartial("~/Views/Collaboration/_NoActiveCollaborationHistoryPanelPartial.cshtml");
+        }
+    </div>
+</div>
 
 @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }

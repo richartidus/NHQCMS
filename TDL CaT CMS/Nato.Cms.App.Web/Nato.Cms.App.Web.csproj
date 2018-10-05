@@ -756,6 +756,7 @@
     <Content Include="Views\Documents\PublishDraftModal\PublishAnywayDraftModal.cshtml" />
     <Content Include="Views\Notification\_MarkSelectedNotificationsAsReadConfirmationModal.cshtml" />
     <Content Include="Views\DocumentReview\_ConfirmWorkflowCancellationModal.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NotPartOfCollaborationMessagesPanel.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
