@@ -66,13 +66,17 @@
         {
             Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
         }
+        else if (Model.CollaborationSummary == null && Model.CollaborationHistoryViewModel.Collaborations != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_NotPartOfCollaborationMessagesPanel.cshtml");
+        }
         else
         {
             Html.RenderPartial("~/Views/Collaboration/Messages/_NoCollaborationMessagesPanelPartial.cshtml");
         }
     </div>
     <div class="col-lg-6">
-        @if (Model.CollaborationHistoryViewModel.Collaborations != null)
+        @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
         {
             Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
         }
