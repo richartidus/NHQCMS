@@ -50,7 +50,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         private const string ImstamUpdateViewName = "~/Views/DocumentMetadataModification/Imstam/_UpdateImstamMetadata.cshtml";
 
-
         /// <summary>
         /// Unit of work for interaction with the database.
         /// </summary>
