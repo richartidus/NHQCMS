@@ -2,6 +2,33 @@
 @model Nato.Cms.App.Web.Models.McmDocumentViewModel
 
 <h2>Document Details</h2>
+@if (TempData.ContainsKey("CheckOutSuccess") && (bool)TempData["CheckOutSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been checked out to you.
+    </div>
+}
+
+@if (TempData.ContainsKey("CheckInSuccess") && (bool)TempData["CheckInSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been checked in.
+    </div>
+}
+
+@if (TempData.ContainsKey("RequestPublishSuccess") && (bool)TempData["RequestPublishSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Draft has been submitted for approval.
+    </div>
+}
+
+@if (TempData.ContainsKey("RejectionSuccess") && (bool)TempData["RejectionSuccess"])
+{
+    <div class="alert alert-success">
+        <span class="glyphicon glyphicon-ok"></span> Revision has been rejected and reverted to the draft status.
+    </div>
+}
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
@@ -72,9 +99,31 @@
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 
-@if (Model.CollaborationSummary != null)
-{
-    Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
-}
+<div class="row">
+    <div class="col-lg-6">
+        @if (Model.CollaborationSummary != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
+        }
+        else if (Model.CollaborationSummary == null && Model.CollaborationHistoryViewModel.Collaborations != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_NotPartOfCollaborationMessagesPanel.cshtml");
+        }
+        else
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_NoCollaborationMessagesPanelPartial.cshtml");
+        }
+    </div>
+    <div class="col-lg-6">
+        @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
+        {
+            Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
+        }
+        else
+        {
+            Html.RenderPartial("~/Views/Collaboration/_NoActiveCollaborationHistoryPanelPartial.cshtml");
+        }
+    </div>
+</div>
 
 @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }

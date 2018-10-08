@@ -761,6 +761,7 @@
     <Content Include="Views\DocumentMetadataModification\Imstam\_UpdateImstamMetadata.cshtml" />
     <Content Include="Views\DocumentReview\_ConfirmWorkflowCancellationModal.cshtml" />
     <Content Include="Views\DocumentMetadataModification\_UpdateImsMetadataPartial.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NotPartOfCollaborationMessagesPanel.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
