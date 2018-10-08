@@ -28,6 +28,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc
             ActionType = document.ActionType;
             EndOfCommentOrSilence = document.EndOfCommentOrSilence;
             Remarks = document.Remarks;
+            PaperType = document.PaperType;
 
             SelectListOptions = new[]
             {
@@ -65,6 +66,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc
             Addressee = viewModel.Addressee;
             ActionOfficers.SelectedValuesString = viewModel.ActionOfficers.SelectedValuesString;
             Remarks = viewModel.Remarks;
+            PaperType = viewModel.PaperType;
 
             SelectListOptions = new[]
             {

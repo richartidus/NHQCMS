@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Validation;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
 {
@@ -72,5 +73,10 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         /// Gets or sets the options for the Action Sheet Required and French Translation Required properties.
         /// </summary>
         public IEnumerable<SelectListItem> SelectListOptions { get; set; }
+
+        /// <summary>
+        /// Gets or sets the paper type of the document.
+        /// </summary>
+        public PaperType PaperType { get; set; }
     }
 }
