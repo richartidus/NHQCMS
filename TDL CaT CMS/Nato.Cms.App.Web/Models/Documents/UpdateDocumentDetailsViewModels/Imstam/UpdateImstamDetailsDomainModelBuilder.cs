@@ -57,55 +57,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imst
         {
             Validate();
             _documentToUpdate = GetDocumentToUpdate(_viewModel.DocumentId) as ImstamDocument;
-            var revision = _documentToUpdate.Revisions.Single();
-            _documentToUpdate.Title = _viewModel.Title;
-            revision.Classification = ClassificationService.Get(_viewModel.Classification.ClassificationId.Value);
-            if (_documentToUpdate.Classification.Name == Classification.PublicName)
-            {
-                revision.Releasability = ReleasabilityService.GetNoneReleasability();
-            }
-            else
-            {
-                revision.Releasability = ReleasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    _viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
-            }
-
-            _documentToUpdate.ActionSheetRequired = _viewModel.ActionSheetRequired;
-            _documentToUpdate.FrenchTranslationRequired = _viewModel.FrenchTranslationRequired;
-            _documentToUpdate.ActionType = _viewModel.ActionType;
-
-            if (_viewModel.ActionType != ImsDocumentActionType.None)
-            {
-                if (_viewModel.EndOfCommentOrSilence != null
-                && _viewModel.Time != null)
-                {
-                    var endDate = _viewModel.EndOfCommentOrSilence.Value;
-                    var endTime = TimeSpan.Parse(_viewModel.Time);
-                    endDate = endDate.Add(endTime);
-                    _documentToUpdate.EndOfCommentOrSilence = endDate;
-                }
-                else
-                {
-                    throw new ArgumentNullException("End Date & Time", "You must specify an End Date and Time for Comment Periods / Silence Procedures.");
-                }
-            }
-            else
-            {
-                _documentToUpdate.EndOfCommentOrSilence = null;
-            }
-
-            if (string.IsNullOrWhiteSpace(_viewModel.ActionOfficers.SelectedValuesString) == false)
-            {
-                var updatedActionOfficers = UnitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
-                ResolveActionOfficers(_documentToUpdate, updatedActionOfficers);
-            }
-            else
-            {
-                throw new ArgumentNullException(nameof(_viewModel.ActionOfficers), "Cannot be null.");
-            }
-
-            _documentToUpdate.Addressee = _viewModel.Addressee;
-            _documentToUpdate.Remarks = _viewModel.Remarks;
+            PopulateCommonProperties(_documentToUpdate, _viewModel);
 
             return _documentToUpdate;
         }
