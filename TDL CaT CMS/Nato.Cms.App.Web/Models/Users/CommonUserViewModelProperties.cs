@@ -122,6 +122,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the 1st line of the users address.
         /// </summary>
+        [Required]
         [MaxLength(User.AddressMaxLength)]
         [DisplayName("Address Line 1")]
         public string AddressLine1 { get; set; }
