@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Validation;
 using Nato.Cms.App.Web.Models.Editors;
@@ -15,6 +16,49 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
     /// </summary>
     public abstract class BaseUpdateImsDocumentViewModel : BaseUpdateDocumentViewModel
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseUpdateImsDocumentViewModel"/> class.
+        /// </summary>
+        /// <param name="document">The document to build the view model with.</param>
+        public BaseUpdateImsDocumentViewModel(ImsDocument document)
+        {
+            if (document == null)
+            {
+                throw new ArgumentNullException(nameof(document), "Cannot be null.");
+            }
+
+            DocumentId = document.Id;
+            Title = document.Title;
+            if (PaperType != PaperType.MCM)
+            {
+                ActionSheetRequired = document.ActionSheetRequired;
+                ActionType = document.ActionType;
+                EndOfCommentOrSilence = document.EndOfCommentOrSilence;
+            }
+
+            FrenchTranslationRequired = document.FrenchTranslationRequired;
+            Remarks = document.Remarks;
+            PaperType = document.PaperType;
+            BuildSelectListOptions();
+
+            if (document.EndOfCommentOrSilence != null)
+            {
+                Time = document.EndOfCommentOrSilence.Value.TimeOfDay.ToString().Substring(0, 5);
+            }
+
+            Addressee = document.Addressee;
+            ActionOfficers.SelectedItems = document.ActionOfficers.Select(officer => officer.Id).ToList();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseUpdateImsDocumentViewModel"/> class.
+        /// </summary>
+        /// <remarks>
+        /// Required by EF for model binding.</remarks>
+        protected BaseUpdateImsDocumentViewModel()
+        {
+        }
+
         /// <summary>
         /// Gets or sets a value indicating whether the ActionSheet is required for the document.
         /// </summary>
