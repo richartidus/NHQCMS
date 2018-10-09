@@ -21,7 +21,11 @@ namespace Nato.Cms.App.Web.Models.RequestAccess
                 throw new ArgumentNullException(nameof(model), "Cannot be null.");
             }
 
-            Status = model.Status.Value;
+            if (model.Status.HasValue)
+            {
+                Status = model.Status.Value;
+            }
+
             FirstName = model.FirstName;
             LastName = model.LastName;
             Email = model.Email;
