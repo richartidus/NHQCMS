@@ -266,7 +266,76 @@ namespace Nato.Cms.App.Web.Tests.Models.RequestAccess
                 Reason = "New TDL CaT Recruitment",
                 NationId = 1,
                 OrganisationId = 1,
-                TitleId = 1,
+                TitleId = 1
+            };
+
+            var viewModel = _builderToTest
+                .WithViewModel(model)
+                .Build();
+
+            Assert.AreEqual(model.Status, viewModel.Status);
+            Assert.AreEqual(model.FirstName, viewModel.FirstName);
+            Assert.AreEqual(model.LastName, viewModel.LastName);
+            Assert.AreEqual(model.Email, viewModel.Email);
+            Assert.AreEqual(model.Reason, viewModel.Reason);
+        }
+
+        /// <summary>
+        /// Ensures that when given a null view model, it throws a <see cref="BuilderException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenNullViewModel_ThrowsBuilderException()
+        {
+            try
+            {
+                var viewModel = _builderToTest
+                    .WithViewModel(null)
+                    .Build();
+                Assert.Fail($"{nameof(BuilderException)}, not thrown.");
+            }
+            catch (BuilderException ex)
+            {
+                Assert.AreEqual("_accessRequestViewModel", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when given a view model where all the fields are null, it returns a built view model where all the fields are null.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenViewModelWithNullFields_ReturnsViewModelWithNullFields()
+        {
+            var accessRequestViewModel = new AccessRequestViewModel();
+            var viewModel = _builderToTest
+                .WithViewModel(accessRequestViewModel)
+                .Build();
+            Assert.AreEqual(null, viewModel.Email);
+            Assert.AreEqual(null, viewModel.FirstName);
+            Assert.AreEqual(null, viewModel.LastName);
+            Assert.AreEqual(string.Empty, viewModel.Nationality);
+            Assert.AreEqual(string.Empty, viewModel.Organisation);
+            Assert.AreEqual(null, viewModel.Reason);
+            Assert.AreEqual((Statuses)0, viewModel.Status);
+            Assert.AreEqual(string.Empty, viewModel.TitleOrRank);
+        }
+
+        /// <summary>
+        /// Ensures that when given a view model with a nato organisation it returns a built view model with the nato organisation.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenViewModelWithNatoOrganisation_ReturnsBuiltViewModel()
+        {
+            var model = new AccessRequestViewModel()
+            {
+                GroupId = 1,
+                Status = Statuses.NATO,
+                FirstName = "John",
+                LastName = "Smith",
+                Email = "JohnSmith@hq.nato.int",
+                Reason = "New TDL CaT Recruitment",
+                NationId = 1,
+                OrganisationId = -1,
+                TitleId = 1
             };
 
             var viewModel = _builderToTest
