@@ -97,23 +97,35 @@ namespace Nato.Cms.App.Web.Models.RequestAccess
         public ConfirmUserDetailsViewModel Build()
         {
             Validate();
-            var viewModel = new ConfirmUserDetailsViewModel(_accessRequestViewModel)
+            var viewModel = new ConfirmUserDetailsViewModel(_accessRequestViewModel);
+
+            if (_accessRequestViewModel.NationId != 0)
             {
-                Nationality = _nationService.Get(_accessRequestViewModel.NationId).Name
-            };
+                viewModel.Nationality = _nationService.Get(_accessRequestViewModel.NationId).Name;
+            }
+            else
+            {
+                viewModel.Nationality = string.Empty;
+            }
 
             if (!_accessRequestViewModel.OrganisationId.HasValue)
             {
-                if (_accessRequestViewModel.Status == Statuses.MultinationalOrganisation)
+                if (_accessRequestViewModel.Status == Statuses.MultinationalOrganisation &&
+                    _accessRequestViewModel.MultinationalOrganisationId.HasValue)
                 {
-                    viewModel.Organisation = _multinationalOrganisationService.Get(_accessRequestViewModel.OrganisationId.Value).Name;
+                    viewModel.Organisation = _multinationalOrganisationService.Get(_accessRequestViewModel.MultinationalOrganisationId.Value).Name;
                 }
-                else
+                else if (!string.IsNullOrWhiteSpace(_accessRequestViewModel.Organisation))
                 {
                     viewModel.Organisation = _accessRequestViewModel.Organisation;
                 }
+                else
+                {
+                    viewModel.Organisation = string.Empty;
+                }
             }
-            else if (_accessRequestViewModel.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
+            else if (_accessRequestViewModel.OrganisationId.Value == (int)NatoOrganisations.NHQC3S &&
+                _accessRequestViewModel.AssociatedBodyId.HasValue)
             {
                 viewModel.Organisation = _supportStaffService.Get(_accessRequestViewModel.AssociatedBodyId.Value).Name;
             }
@@ -130,9 +142,13 @@ namespace Nato.Cms.App.Web.Models.RequestAccess
             {
                 viewModel.TitleOrRank = _natoRankTitleService.Get(_accessRequestViewModel.TitleId.Value).Name;
             }
-            else
+            else if (_accessRequestViewModel.RankId.HasValue)
             {
                 viewModel.TitleOrRank = _natoRankTitleService.Get(_accessRequestViewModel.RankId.Value).Name;
+            }
+            else
+            {
+                viewModel.TitleOrRank = string.Empty;
             }
 
             return viewModel;
