@@ -212,31 +212,17 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
 
-            try
-            {
-                var builder = new ConfirmUserDetailsViewModelBuilder(
-                    _nationService,
-                    _natoRankTitleService,
-                    _natoAgencyService,
-                    _supportStaffService,
-                    _multinationalOrganisationService,
-                    _natoBodyService);
-                var viewModel = builder
-                    .WithViewModel(model)
-                    .Build();
-                returnResult = PartialView("~/Views/RequestAccess/_ConfirmUserDetailsModal.cshtml", viewModel);
-            }
-            catch (Exception ex)
-            {
-                Logger.Error(ex.Message);
-                var errorId = Logger.LogUnhandledException(ex);
-                ViewData["ErrorTitle"] = "System Error";
-                ViewData["ErrorMessage"] =
-                    "An error has occurred. Please check the fields and try again. Error reference: " +
-                        errorId;
-                returnResult = PartialView("~/Views/Shared/ErrorAlert.cshtml");
-                Response.StatusCode = 400;
-            }
+            var builder = new ConfirmUserDetailsViewModelBuilder(
+                _nationService,
+                _natoRankTitleService,
+                _natoAgencyService,
+                _supportStaffService,
+                _multinationalOrganisationService,
+                _natoBodyService);
+            var viewModel = builder
+                .WithViewModel(model)
+                .Build();
+            returnResult = PartialView("~/Views/RequestAccess/_ConfirmUserDetailsModal.cshtml", viewModel);
 
             return returnResult;
         }
