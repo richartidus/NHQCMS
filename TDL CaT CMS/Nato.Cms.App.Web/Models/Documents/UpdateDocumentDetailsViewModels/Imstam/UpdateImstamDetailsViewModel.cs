@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam
@@ -29,12 +28,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imst
             EndOfCommentOrSilence = document.EndOfCommentOrSilence;
             Remarks = document.Remarks;
             PaperType = document.PaperType;
-
-            SelectListOptions = new[]
-            {
-                new SelectListItem { Text = "Not Required", Value = false.ToString() },
-                new SelectListItem { Text = "Required", Value = true.ToString() }
-            };
+            BuildSelectListOptions();
 
             if (document.EndOfCommentOrSilence != null)
             {
@@ -43,36 +37,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imst
 
             Addressee = document.Addressee;
             ActionOfficers.SelectedItems = document.ActionOfficers.Select(officer => officer.Id).ToList();
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="UpdateImstamDetailsViewModel"/> class.
-        /// </summary>
-        /// <param name="viewModel">The view model to get the property values from.</param>
-        public UpdateImstamDetailsViewModel(UpdateImstamDetailsViewModel viewModel)
-        {
-            if (viewModel == null)
-            {
-                throw new ArgumentNullException(nameof(viewModel), "Cannot be null.");
-            }
-
-            DocumentId = viewModel.DocumentId;
-            Title = viewModel.Title;
-            ActionSheetRequired = viewModel.ActionSheetRequired;
-            FrenchTranslationRequired = viewModel.FrenchTranslationRequired;
-            ActionType = viewModel.ActionType;
-            EndOfCommentOrSilence = viewModel.EndOfCommentOrSilence;
-            Time = viewModel.Time;
-            Addressee = viewModel.Addressee;
-            ActionOfficers.SelectedValuesString = viewModel.ActionOfficers.SelectedValuesString;
-            Remarks = viewModel.Remarks;
-            PaperType = viewModel.PaperType;
-
-            SelectListOptions = new[]
-            {
-                new SelectListItem { Text = "Not Required", Value = false.ToString() },
-                new SelectListItem { Text = "Required", Value = true.ToString() }
-            };
         }
 
         /// <summary>

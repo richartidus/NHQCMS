@@ -70,13 +70,25 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         public string Remarks { get; set; }
 
         /// <summary>
-        /// Gets or sets the options for the Action Sheet Required and French Translation Required properties.
+        /// Gets the options for the Action Sheet Required and French Translation Required properties.
         /// </summary>
-        public IEnumerable<SelectListItem> SelectListOptions { get; set; }
+        public IEnumerable<SelectListItem> SelectListOptions { get; internal set; }
 
         /// <summary>
         /// Gets or sets the paper type of the document.
         /// </summary>
         public PaperType PaperType { get; set; }
+
+        /// <summary>
+        /// Builds the select list options.
+        /// </summary>
+        public void BuildSelectListOptions()
+        {
+            SelectListOptions = new[]
+            {
+                new SelectListItem { Text = "Not Required", Value = false.ToString() },
+                new SelectListItem { Text = "Required", Value = true.ToString() }
+            };
+        }
     }
 }
