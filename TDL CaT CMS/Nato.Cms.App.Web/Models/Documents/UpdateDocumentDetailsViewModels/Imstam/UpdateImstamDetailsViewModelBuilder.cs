@@ -62,8 +62,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imst
             if (BaseDocument == null
                 && BaseViewModel != null)
             {
-                var viewModel = BaseViewModel as UpdateImstamDetailsViewModel;
-                _modelBeingBuilt = new UpdateImstamDetailsViewModel(viewModel);
+                _modelBeingBuilt = BaseViewModel as UpdateImstamDetailsViewModel;
+                _modelBeingBuilt.BuildSelectListOptions();
             }
             else
             {

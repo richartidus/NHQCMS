@@ -62,8 +62,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc
             if (BaseDocument == null
                 && BaseViewModel != null)
             {
-                var viewModel = BaseViewModel as UpdateNhqc3sDetailsViewModel;
-                _modelBeingBuilt = new UpdateNhqc3sDetailsViewModel(viewModel);
+                _modelBeingBuilt = BaseViewModel as UpdateNhqc3sDetailsViewModel;
+                _modelBeingBuilt.BuildSelectListOptions();
             }
             else
             {
