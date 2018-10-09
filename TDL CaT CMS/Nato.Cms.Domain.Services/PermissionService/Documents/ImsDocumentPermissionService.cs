@@ -176,7 +176,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             else
             {
                 var document = documentWithDraft as ImsDocument;
-                canEdit = document.OriginatingUser.Equals(User);
+                canEdit = document.OriginatingUser.Equals(User) && User.IsNatoSupportStaff();
             }
 
             return canEdit;
