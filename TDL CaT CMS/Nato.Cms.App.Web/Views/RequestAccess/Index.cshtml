@@ -233,7 +233,7 @@
             <hr />
 
             @Html.ActionLink("Cancel", "LogIn", new { controller = "User" }, new { @class = "btn btn-default" })
-            <button class="btn btn-primary pull-right" type="button" id="confirmDetailsModalBtn">Submit</button>
+            <button class="btn btn-primary pull-right" type="button" id="confirmDetailsModalBtn">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
         </div>
     </div>
 
@@ -270,13 +270,13 @@
         var form = $('form');
 
         /// <summary>The confirm user details modal.</summary>
-        var confirmDetailsModal
+        var confirmDetailsModal;
 
         /// <summary>The submit request button on the modal.</summary>
-        var submitBtn
+        var submitBtn;
 
         /// <summary>The submit button on the form.</summary>
-        var confirmDetailsBtn
+        var confirmDetailsBtn;
 
         function getUserDetailInputs() {
             /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
@@ -345,14 +345,13 @@
                     },
                     error: function (data) {
                         modalHelpers.setModalComplete(confirmDetailsModal, data.responseText);
-                        $('.modal-footer').hide();
                     }
                 });
             });
 
             /// <summary>Sets the button to Processing and submits the form.</summary>
             submitBtn.click(function () {
-                inputHelpers.setButtonProcessingState(submitBtn, true);
+                confirmDetailsModal.modal('hide');
                 form.submit();
             });
         }
