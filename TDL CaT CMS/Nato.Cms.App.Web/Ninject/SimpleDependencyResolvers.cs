@@ -61,6 +61,12 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IPermissionChecker>().To<PermissionChecker>();
             Bind<IBranchService>().To<BranchService>();
             Bind<IDgwmWorkflowService>().To<DgwmWorkflowService>();
+            Bind(typeof(IDocumentOwnerService<>)).To(typeof(DocumentOwnerService<>));
+            Bind<INatoRankTitleService>().To<NatoRankTitleService>();
+            Bind<INatoAgencyService>().To<NatoAgencyService>();
+            Bind<ISupportStaffService>().To<SupportStaffService>();
+            Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
+            Bind<INatoBodyService>().To<NatoBodyService>();
         }
     }
 }
