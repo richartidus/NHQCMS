@@ -77,8 +77,7 @@
     @Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
     @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
     {
-        if (Model.State != DgwmWorkflowState.iHubPublishing &&
-            Model.CanManage)
+        if (Model.State != DgwmWorkflowState.iHubPublishing)
         {
             @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
         }
