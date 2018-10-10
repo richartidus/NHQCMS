@@ -8,7 +8,7 @@
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
-
+        @Html.HiddenFor(model => model.HeadOfBranchId)
         <div class="form-horizontal">
             @Html.ValidationSummary(true, "Unable to create branch.", new { @class = "alert alert-danger" }, "strong")
             <div class="row-fluid">
@@ -24,7 +24,7 @@
                 <div class="form-group">
                     <div class="col-md-3">
                         @Html.LabelFor(model => model.HeadOfBranchId)
-                        @Html.DropDownListFor(model => model.HeadOfBranchId, Model.AvailableHeads, string.Empty, new { @class = "form-control" })
+                        <input id="search" placeholder="Type users name..." type="text" class="form-control" />
                         @Html.ValidationMessageFor(model => model.HeadOfBranchId)
                     </div>
                 </div>
@@ -38,8 +38,50 @@
             </div>
         </div>
     }
-
-    @section Scripts {
-        @Scripts.Render("~/bundles/jqueryval")
-    }
 </div>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        $(function () {
+            SetUpBranchHeadSearchBox();
+        });
+
+        function SetUpBranchHeadSearchBox() {
+        ///<summary>Sets up the branch head search box to return user names</summary>
+        var _autoCompleteRetrieveAction = function(request, response) {
+
+            var _userSearchSuccess = function (data) {
+
+                var autocompleteData = $.map(data, function (user) {
+                    return { label: user.name, value: user.id };
+                });
+                response(autocompleteData);
+            };
+            $.ajax({
+                method: "POST",
+                contentType: "application/json",
+                url: '@Url.Action("SearchForBranchHead", "Branch")',
+                data: JSON.stringify({
+                    searchText: request.term
+                })
+            }).done(_userSearchSuccess);
+        };
+        $("#search").autocomplete(
+        {
+            minLength: 1,
+            delay: 200,
+            source: _autoCompleteRetrieveAction,
+            select: function(event, ui) {
+                event.preventDefault();
+                $("#@Html.IdFor(model => model.HeadOfBranchId)").val(ui.item.value);
+                $("#search").val(ui.item.label);
+            },
+            focus: function(event, ui) {
+                event.preventDefault();
+                $("#@Html.IdFor(model => model.HeadOfBranchId)").val(ui.item.value);
+                $("#search").val(ui.item.label);
+            }
+        });
+    }
+    </script>
+}
