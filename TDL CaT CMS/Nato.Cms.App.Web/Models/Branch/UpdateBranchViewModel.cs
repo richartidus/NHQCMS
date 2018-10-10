@@ -1,7 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
 using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
 namespace Nato.Cms.App.Web.Models.Branch
@@ -56,10 +55,5 @@ namespace Nato.Cms.App.Web.Models.Branch
         [Required]
         [DisplayName("Head of Branch")]
         public int? HeadOfBranchId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of available heads to be branch head.
-        /// </summary>
-        public SelectList AvailableHeads { get; set; }
     }
 }
