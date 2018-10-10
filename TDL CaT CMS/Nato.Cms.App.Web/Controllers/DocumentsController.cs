@@ -320,12 +320,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of the <see cref="ImsDocument"/> to end the Comment Period / Silence Procedure for.</param>
         /// <returns>The confirmation modal.</returns>
         [HttpGet]
-        [RequireActionOfficer("id", ResolverIdSource.DocumentId)]
         public ActionResult CloseCommentPeriodOrSilenceProcedureModal(int id)
         {
-            return PartialView(
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(id);
+            if (_imsDocumentPermissionService.CanCloseCommentPeriodOrSilenceProcedure(document, GetCurrentUser()))
+            {
+                returnResult = PartialView(
                 "_CloseCommentPeriodOrSilenceProcedureConfirmationModal",
                 new CloseCommentPeriodOrSilenceProcedureConfirmationViewModel(id));
+            }
+            else
+            {
+                throw new MissingPermissionException("You do not have permission to close the Comment Period / Silence Procedure on this document.");
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -335,17 +345,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with the document's Comment Period / Silence Procedure.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireActionOfficer("id", ResolverIdSource.DocumentId)]
         public ActionResult CloseCommentPeriodOrSilenceProcedure(int id)
         {
             var returnResult = default(ActionResult);
             var document = _imsDocumentService.Get(id);
-            var actionType = EnumHelper.GetValueDisplayName<ImsDocumentActionType>(document.ActionType);
+            if (_imsDocumentPermissionService.CanCloseCommentPeriodOrSilenceProcedure(document, GetCurrentUser()))
+            {
+                var actionType = EnumHelper.GetValueDisplayName<ImsDocumentActionType>(document.ActionType);
 
-            _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
-            TempData["Message"] = new ProcessViewModelMessage(
-                MessageType.Success,
-                $"Successfully ended {actionType} for Document: {document.DocumentNumber}.");
+                _imsDocumentService.CloseCommentPeriodOrSilenceProcedure(document);
+                TempData["Message"] = new ProcessViewModelMessage(
+                    MessageType.Success,
+                    $"Successfully ended {actionType} for Document: {document.DocumentNumber}.");
+            }
+            else
+            {
+                throw new MissingPermissionException("You do not have permission to close the Comment Period / Silence Procedure on this document.");
+            }
 
             return returnResult;
         }
