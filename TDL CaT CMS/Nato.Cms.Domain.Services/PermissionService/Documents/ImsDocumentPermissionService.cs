@@ -61,10 +61,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         public bool CanManageReview(ImsDocument imsDocument, User user)
         {
             var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
+            var currentReviewer = default(User);
+            var documentWorkflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get()
+                .SingleOrDefault(workflow => workflow.Document.Id == imsDocument.Id);
+            if (documentWorkflow != null &&
+                documentWorkflow.State == DgwmWorkflowState.UnderReview)
+            {
+                currentReviewer = documentWorkflow.GetReviewingReviewLine()?.Reviewer;
+            }
 
-            return (imsDocument.OriginatingUser.Id == user.Id || imsDocument.ActionOfficers.Contains(user)) &&
+            return ((imsDocument.OriginatingUser.Id == user.Id ||
+                imsDocument.ActionOfficers.Contains(user) ||
+                currentReviewer?.Id == user.Id) &&
                 checkedOutUser == null &&
-                imsDocument.Revisions.First().Status == RevisionStatus.UnderReview;
+                imsDocument.Revisions.First().Status == RevisionStatus.UnderReview);
         }
 
         /// <summary>
