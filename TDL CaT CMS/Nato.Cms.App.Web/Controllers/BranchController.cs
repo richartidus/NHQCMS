@@ -6,7 +6,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Branch;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
@@ -68,10 +67,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult New()
         {
-            var viewModel = new NewBranchViewModel()
-            {
-                AvailableHeads = PopulateAvailableHeads(null)
-            };
+            var viewModel = new NewBranchViewModel();
+
             return View("New", viewModel);
         }
 
@@ -108,7 +105,6 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 Response.StatusCode = 400;
-                viewModel.AvailableHeads = PopulateAvailableHeads(viewModel.HeadOfBranchId.Value);
                 returnResult = View("New", viewModel);
             }
 
@@ -126,14 +122,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var branchToUpdate = _branchService.Get(id);
             var viewModel = new UpdateBranchViewModel(branchToUpdate);
-            if (branchToUpdate.BranchHead == null)
-            {
-                viewModel.AvailableHeads = PopulateAvailableHeads(null);
-            }
-            else
-            {
-                viewModel.AvailableHeads = PopulateAvailableHeads(branchToUpdate.BranchHead.Id);
-            }
 
             return View("Update", viewModel);
         }
@@ -169,15 +157,6 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 Response.StatusCode = 400;
-                if (viewModel.HeadOfBranchId.HasValue)
-                {
-                    viewModel.AvailableHeads = PopulateAvailableHeads(viewModel.HeadOfBranchId.Value);
-                }
-                else
-                {
-                    viewModel.AvailableHeads = PopulateAvailableHeads(null);
-                }
-
                 returnResult = View("Update", viewModel);
             }
 
@@ -299,6 +278,47 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Search list of users for names matching the search text,
+        /// Filters out users who aren't NHQ3CS staff.
+        /// </summary>
+        /// <param name="searchText">Text to search for.</param>
+        /// <returns>Results of the search.</returns>
+        [HttpPost]
+        public JsonResult SearchForBranchHead(string searchText)
+        {
+            var eligibleUsers = GetEligibleUsersForBranchHead(searchText);
+
+            var branchHeads = eligibleUsers
+                .ToList()
+                .Select(
+                    user => new
+                    {
+                        id = user.Id,
+                        name = user.DisplayName
+                    });
+
+            return Json(branchHeads, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
+        /// Returns a list of user are NHQ3CS staff.
+        /// </summary>
+        /// <param name="searchText">The search term to use when finding users.</param>
+        /// <returns>List of matching users.</returns>
+        private IEnumerable<User> GetEligibleUsersForBranchHead(string searchText)
+        {
+            // Get users whose name matches the search text.
+            var eligibleUsers = _userService.SearchUsers(searchText).ToList();
+
+            // Filter out users who aren't NHQ3CS staff and the current user.
+            eligibleUsers = eligibleUsers.Where(user => user.IsNatoSupportStaff() &&
+            user.Id != GetCurrentUser().Id).ToList();
+
+            // Filter out the current user.
+            return eligibleUsers.Where(user => user.Id != GetCurrentUser().Id);
+        }
+
+        /// <summary>
         /// Method for getting all of the branches to construct view models.
         /// </summary>
         /// <param name="onlyArchivedBranches">Optional boolean for getting only archived branches.</param>
@@ -320,32 +340,6 @@ namespace Nato.Cms.App.Web.Controllers
                 returnResult = _branchService.GetAll()
                 .ToList()
                 .Select(branch => new BranchViewModel(branch));
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Method for building the availabel heads select list.
-        /// </summary>
-        /// <param name="id">The optional Id of the preselected head.</param>
-        /// <returns>A build select list</returns>
-        private SelectList PopulateAvailableHeads(int? id)
-        {
-            var returnResult = default(SelectList);
-
-            var availableHeads = _userService.GetAll()
-                .Where(user => user.Accounts.Any(account => account.Status == AccountStatus.Activated))
-                .ToList()
-                .AsEnumerable();
-
-            if (id.HasValue)
-            {
-                returnResult = new SelectList(availableHeads, "Id", "DisplayName", id.Value);
-            }
-            else
-            {
-                returnResult = new SelectList(availableHeads, "Id", "DisplayName");
             }
 
             return returnResult;
