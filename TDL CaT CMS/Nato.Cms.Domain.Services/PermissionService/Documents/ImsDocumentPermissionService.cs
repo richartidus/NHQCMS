@@ -67,10 +67,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// 3. User is Action Officer or Originator
         /// 4. The Comment Period / Silence Procedure hasn't passed its end date
         /// </remarks>
-        public bool CanCloseCommentPeriodOrSilenceProcedure (ImsDocument imsDocument, User user)
+        public bool CanCloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument, User user)
         {
-            var canCloseCommentPeriodOrSilenceProcedure = false;
-
             var rulesToValidate = new List<bool>()
             {
                 imsDocument.Draft?.Status != RevisionStatus.ApprovedForComments,
@@ -80,9 +78,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 imsDocument.EndOfCommentOrSilence > DateTime.UtcNow
             };
 
-            canCloseCommentPeriodOrSilenceProcedure = rulesToValidate.TrueForAll(rule => rule);
-
-            return canCloseCommentPeriodOrSilenceProcedure;
+            return rulesToValidate.TrueForAll(rule => rule);
         }
 
         /// <summary>
