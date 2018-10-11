@@ -409,6 +409,9 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imstam\UpdateImstamDetailsDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imstam\UpdateImstamDetailsViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imstam\UpdateImstamDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsViewModel.cs" />
@@ -763,6 +766,7 @@
     <Content Include="Views\DocumentMetadataModification\Imstam\_UpdateImstamMetadata.cshtml" />
     <Content Include="Views\RequestAccess\_ConfirmUserDetailsModal.cshtml" />
     <Content Include="Views\DocumentReview\_ConfirmWorkflowCancellationModal.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Mcm\_UpdateMcmMetadata.cshtml" />
     <Content Include="Views\DocumentMetadataModification\_UpdateImsMetadataPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NotPartOfCollaborationMessagesPanel.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />

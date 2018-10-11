@@ -1,4 +1,4 @@
-﻿@using Nato.Cms.Domain.Models
+﻿@using Nato.Cms.App.Web.Extensions
 @model Nato.Cms.App.Web.Models.McmDocumentViewModel
 
 <h2>Document Details</h2>
@@ -92,6 +92,19 @@
             </div>
         </div>
     </div>
+        @if (Model.CanEditMetaData)
+        {
+            <div class="panel-footer">
+                @Ajax.ModalLink(
+                    "Update Metadata",
+                    "Update Metadata",
+                    "UpdateDocumentDetailsModal",
+                    "DocumentUpdate",
+                    new { id = Model.Id },
+                    new { @class = "btn btn-default", @id = "updateMetadata" },
+                    AjaxModalSize.Large)
+            </div>
+        }
 </div>
 
 @if (Model.Draft != null)
@@ -127,3 +140,12 @@
 </div>
 
 @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
+
+<script type="text/javascript">
+    $(document).on('updateSuccess', "form", function () {
+        /// <summary>On success of the update metadata operation, set the button to processing and reload the page.</summary>
+
+        inputHelpers.setButtonProcessingState($("#updateMetadata"), true);
+        window.location.reload();
+    });
+</script>

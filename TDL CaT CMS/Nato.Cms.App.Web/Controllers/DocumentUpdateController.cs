@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
@@ -387,6 +388,50 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 model = viewModelBuilder.WithViewModel(viewModel).Build();
                 result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imstamToUpdate), model);
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Method for updating the metadata of an <see cref="McmDocument"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to update the document with.</param>
+        /// <returns>Default action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireIsNatoSupportStaff]
+        public PartialViewResult UpdateMcmDetails(UpdateMcmDetailsViewModel viewModel)
+        {
+            var model = viewModel;
+            var viewModelBuilder = new UpdateMcmDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var mcmToUpdate = UnitOfWork.GetRepository<McmDocument>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(mcmToUpdate), model);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var mcmUpdateService = new McmMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newMcm = new UpdateMcmDetailsDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService, _imsDocumentService)
+                        .WithViewModel(model)
+                        .Build();
+                    mcmUpdateService.UpdateMetadata(newMcm, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    model = viewModelBuilder.WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(mcmToUpdate), model);
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                model = viewModelBuilder.WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(mcmToUpdate), model);
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 
