@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
 {
     /// <summary>
     /// Service for interacting with <see cref="NatoAgency"/> entities.
     /// </summary>
-    public class NatoAgencyService : BaseDbEntityService<NatoAgency>
+    public class NatoAgencyService : BaseDbEntityService<NatoAgency>, INatoAgencyService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="NatoAgencyService"/> class.

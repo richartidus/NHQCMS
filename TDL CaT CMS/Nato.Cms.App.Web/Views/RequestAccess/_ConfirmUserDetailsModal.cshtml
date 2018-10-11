@@ -1,0 +1,77 @@
+﻿@model Nato.Cms.App.Web.Models.RequestAccess.ConfirmUserDetailsViewModel
+
+<div class="alert alert-info" role="alert">
+    <span class="glyphicon glyphicon-info-sign"></span>
+    Please confirm that the following information is correct
+</div>
+
+<div class="form-horizontal">
+    <div class="form-group">
+        @Html.LabelFor(m => m.TitleOrRank, new { @class = "control-label col-sm-3" })
+        <div class="col-sm-9">
+            <p class="form-control-static">
+                @Html.DisplayFor(m => m.TitleOrRank)
+            </p>
+        </div>
+    </div>
+</div>
+<div class="form-horizontal">
+    <div class="form-group">
+        @Html.LabelFor(m => m.FirstName, new { @class = "control-label col-sm-3" })
+        <div class="col-sm-9">
+            <p class="form-control-static">
+                @Html.DisplayFor(m => m.FirstName)
+            </p>
+        </div>
+    </div>
+</div>
+<div class="form-horizontal">
+    <div class="form-group">
+        @Html.LabelFor(m => m.LastName, new { @class = "control-label col-sm-3" })
+        <div class="col-sm-9">
+            <p class="form-control-static">
+                @Html.DisplayFor(m => m.LastName)
+            </p>
+        </div>
+    </div>
+</div>
+<div class="form-horizontal">
+    <div class="form-group">
+        @Html.LabelFor(m => m.Nationality, new { @class = "control-label col-sm-3" })
+        <div class="col-sm-9">
+            <p class="form-control-static">
+                @Html.DisplayFor(m => m.Nationality)
+            </p>
+        </div>
+    </div>
+</div>
+<div class="form-horizontal">
+    <div class="form-group">
+        @Html.LabelFor(m => m.Organisation, new { @class = "control-label col-sm-3" })
+        <div class="col-sm-9">
+            <p class="form-control-static">
+                @Html.DisplayFor(m => m.Organisation)
+            </p>
+        </div>
+    </div>
+</div>
+<div class="form-horizontal">
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email, new { @class = "control-label col-sm-3" })
+        <div class="col-sm-9">
+            <p class="form-control-static">
+                @Html.DisplayFor(m => m.Email)
+            </p>
+        </div>
+    </div>
+</div>
+<div class="form-horizontal">
+    <div class="form-group">
+        @Html.LabelFor(m => m.Reason, new { @class = "control-label col-sm-3" })
+        <div class="col-sm-9">
+            <p class="form-control-static">
+                @Html.DisplayFor(m => m.Reason)
+            </p>
+        </div>
+    </div>
+</div>
