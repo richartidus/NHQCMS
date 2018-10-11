@@ -172,14 +172,15 @@ namespace Nato.Cms.App.Web.Controllers
                     AvailableVotingPeriods = new SelectList(availableVotingPeriods, "Id", "MeetingNumber")
                 };
 
-                var votingEntities = GetRepository<DocumentOwner>()
+                // Gets all DocumentOwners who can vote.
+                var documentOwners = GetRepository<DocumentOwner>()
                     .Get()
                     .Where(documentOwner => documentOwner.CanVote);
 
-                /* TODO: use the new FilterAdditionalAccountRolesByPermission method */
-
-                    //.OrderBy(documentOwner => documentOwner.Abbreviation)
-                    //.ToDictionary(k => k.Id, v => v.Abbreviation);
+                // Filters out AdditionAccountRoles if they do not have Vote on Change Proposal permission.
+                var votingEntities = FilterAdditionAccountRolesByPermission(documentOwners.ToList())
+                    .OrderBy(documentOwner => documentOwner.Abbreviation)
+                    .ToDictionary(k => k.Id, v => v.Abbreviation);
 
                 var documentVotingLinkIds =
                     GetRepository<RevisionVotingPeriodLink>()
@@ -498,12 +499,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Filtered out <see cref="DocumentOwner"/>s.</returns>
         private IEnumerable<DocumentOwner> FilterAdditionAccountRolesByPermission(List<DocumentOwner> documentOwners)
         {
-            var additionalAccountRoles = documentOwners.Where(owner => owner is AdditionalAccountRole) as IEnumerable<AdditionalAccountRole>;
+            var additionalAccountRoles = UnitOfWork.GetRepository<AdditionalAccountRole>().Get()
+                .Where(role => role.CanVote)
+                .ToList();
 
             foreach (var additionalAccountRole in additionalAccountRoles)
             {
                 var permissionRole = additionalAccountRole.AccountPermissionRole();
-                if (permissionRole != null &&
+                if (permissionRole.HasValue &&
                     !PermissionChecker.RoleHasPermission(additionalAccountRole.AccountPermissionRole().Value, Permission.VotingVoteOnChangeProposals))
                 {
                     documentOwners.Remove(additionalAccountRole);
