@@ -50,6 +50,17 @@ namespace Nato.Cms.Domain.Services.PermissionService
         }
 
         /// <summary>
+        /// Checks if the given <see cref="AccountRole"/> has the given <see cref="Permission"/>.
+        /// </summary>
+        /// <param name="role">The <see cref="PermissionRole"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>True if the <see cref="PermissionRole"/> has the given <see cref="Permission"/>.</returns>
+        public bool RoleHasPermission(PermissionRole role, Permission permission)
+        {
+            return AccountRoleHasPermission(role, permission);
+        }
+
+        /// <summary>
         /// Requires the <see cref="Account"/> to have the required <see cref="Permission"/>.
         /// </summary>
         /// <param name="account">The <see cref="Account"/> to check.</param>
@@ -100,6 +111,17 @@ namespace Nato.Cms.Domain.Services.PermissionService
         private bool PermissionRoleHasPermission(Account account, Permission permission)
         {
             return _globalPermissionRepository.RolePermissionExists(account.AccountPermissionRole(), permission);
+        }
+
+        /// <summary>
+        /// Checks if the given <see cref="PermissionRole"/> has the given <see cref="Permission"/>.
+        /// </summary>
+        /// <param name="role">The <see cref="PermissionRole"/> to check</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>True if the <see cref="PermissionRole"/> has the <see cref="Permission"/>.</returns>
+        private bool AccountRoleHasPermission(PermissionRole role, Permission permission)
+        {
+            return _globalPermissionRepository.RolePermissionExists(role, permission);
         }
     }
 }
