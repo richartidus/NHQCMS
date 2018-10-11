@@ -1,16 +1,15 @@
 ﻿@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.Domain.Models.Enums
-
 @model Nato.Cms.App.Web.Models.Users.AccessRequestViewModel
 @{
     ViewBag.Title = "Request Access";
 }
 
-<h2>@ViewBag.Title</h2>
+@using (Html.BeginForm("Index", "RequestAccess", null, FormMethod.Post, new { @class = "request-access-form" }))
+{
+    <h2>@ViewBag.Title</h2>
 
-<div class="row-fluid">
-    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
-    {
+    <div class="row-fluid">
         @Html.AntiForgeryToken()
         @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 
@@ -234,10 +233,28 @@
             <hr />
 
             @Html.ActionLink("Cancel", "LogIn", new { controller = "User" }, new { @class = "btn btn-default" })
-            <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
+            <button class="btn btn-primary pull-right" type="button" id="confirmDetailsModalBtn">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
         </div>
-    }
-</div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" role="dialog" id="confirmUserDetailsModal" aria-labelledby="confirmUserDetailsModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Confirm User Details</h4>
+                </div>
+                <div class="modal-body">
+                    @* Populated via Modal Helpers *@
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submitRequestBtn">Submit Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
 
 @section Scripts {
     @(Html.GetEnums<Statuses>())
@@ -249,6 +266,18 @@
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
 
     <script type="text/javascript">
+        /// <summary>The form to post.</summary>
+        var form = $('form');
+
+        /// <summary>The confirm user details modal.</summary>
+        var confirmDetailsModal;
+
+        /// <summary>The submit request button on the modal.</summary>
+        var submitBtn;
+
+        /// <summary>The submit button on the form.</summary>
+        var confirmDetailsBtn;
+
         function getUserDetailInputs() {
             /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
             /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
@@ -286,6 +315,45 @@
 
             var formHandler = new RequestAccessDetailsFormHandler(getUserDetailInputs());
             formHandler.initialiseEditor();
+
+            setupEventHandlers();
         });
+
+        function setupEventHandlers() {
+            /// <summary>Sets up the event handlers.</summary>
+
+            /// <summary>The confirm user details modal.</summary>
+            confirmDetailsModal = $('#confirmUserDetailsModal');
+
+            /// <summary>The submit request button on the modal.</summary>
+            submitBtn = $('#submitRequestBtn');
+
+            /// <summary>The submit button on the form.</summary>
+            confirmDetailsBtn = $('#confirmDetailsModalBtn');
+
+            /// <summary>Gets the modal contents.</summary>
+            confirmDetailsBtn.click(function () {
+                confirmDetailsModal.modal('show');
+                modalHelpers.setModalProcessing(confirmDetailsModal);
+
+                $.ajax({
+                    type: "GET",
+                    url: '@Url.Action("ConfirmUserDetailsModal", "RequestAccess")',
+                    data: form.serialize(),
+                    success: function (data) {
+                        modalHelpers.setModalComplete(confirmDetailsModal, data);
+                    },
+                    error: function (data) {
+                        modalHelpers.setModalComplete(confirmDetailsModal, data.responseText);
+                    }
+                });
+            });
+
+            /// <summary>Sets the button to Processing and submits the form.</summary>
+            submitBtn.click(function () {
+                confirmDetailsModal.modal('hide');
+                form.submit();
+            });
+        }
     </script>
 }

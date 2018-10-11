@@ -582,6 +582,8 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
+    <Compile Include="Models\RequestAccess\ConfirmUserDetailsViewModel.cs" />
+    <Compile Include="Models\RequestAccess\ConfirmUserDetailsViewModelBuilder.cs" />
     <Compile Include="Models\RequestAccess\RequestMultinationalOrganisationViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\FileWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\RootFolderWrapper.cs" />
@@ -759,6 +761,7 @@
     <Content Include="Views\Documents\PublishDraftModal\PublishAnywayDraftModal.cshtml" />
     <Content Include="Views\Notification\_MarkSelectedNotificationsAsReadConfirmationModal.cshtml" />
     <Content Include="Views\DocumentMetadataModification\Imstam\_UpdateImstamMetadata.cshtml" />
+    <Content Include="Views\RequestAccess\_ConfirmUserDetailsModal.cshtml" />
     <Content Include="Views\DocumentReview\_ConfirmWorkflowCancellationModal.cshtml" />
     <Content Include="Views\DocumentMetadataModification\_UpdateImsMetadataPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NotPartOfCollaborationMessagesPanel.cshtml" />

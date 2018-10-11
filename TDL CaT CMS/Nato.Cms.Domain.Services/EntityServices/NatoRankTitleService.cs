@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for interacting with <see cref="NatoRankTitle"/> entities.
     /// </summary>
-    public class NatoRankTitleService : BaseDbEntityService<NatoRankTitle>
+    public class NatoRankTitleService : BaseDbEntityService<NatoRankTitle>, INatoRankTitleService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="NatoRankTitleService"/> class.
