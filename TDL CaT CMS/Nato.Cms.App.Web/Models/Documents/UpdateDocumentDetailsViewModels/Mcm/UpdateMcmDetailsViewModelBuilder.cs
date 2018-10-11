@@ -62,8 +62,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm
             if (BaseDocument == null
                 && BaseViewModel != null)
             {
-                var viewModel = BaseViewModel as UpdateMcmDetailsViewModel;
-                _modelBeingBuilt = new UpdateMcmDetailsViewModel(viewModel);
+                _modelBeingBuilt = BaseViewModel as UpdateMcmDetailsViewModel;
+                _modelBeingBuilt.BuildSelectListOptions();
             }
             else
             {
