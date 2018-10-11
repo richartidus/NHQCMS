@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
@@ -394,24 +395,13 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for checking to see if the current user has the permission to edit the metadata of the given document.
-        /// </summary>
-        /// <param name="document">The document to check.</param>
-        /// <returns>True if the user has the permission to edit the documents metadata.</returns>
-        private bool CanEditMetdata(Document document)
-        {
-            var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
-
-            return permissionService.CanEditMetadata(document);
-        }
-
-        /// <summary>
         /// Method for updating the metadata of an <see cref="McmDocument"/>.
         /// </summary>
         /// <param name="viewModel">The view model to update the document with.</param>
         /// <returns>Default action result.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
+        [RequireIsNatoSupportStaff]
         public PartialViewResult UpdateMcmDetails(UpdateMcmDetailsViewModel viewModel)
         {
             var model = viewModel;
@@ -446,6 +436,18 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for checking to see if the current user has the permission to edit the metadata of the given document.
+        /// </summary>
+        /// <param name="document">The document to check.</param>
+        /// <returns>True if the user has the permission to edit the documents metadata.</returns>
+        private bool CanEditMetdata(Document document)
+        {
+            var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
+
+            return permissionService.CanEditMetadata(document);
         }
     }
 }
