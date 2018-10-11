@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 // Save to Database.
-                var branchHead = _userService.Get(viewModel.HeadOfBranchId.Value);
+                var branchHead = _userService.Get(viewModel.HeadOfBranch.Id);
                 var newBranch = new Branch()
                 {
                     Name = viewModel.Name,
@@ -141,7 +141,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 // Save to database.
-                var branchHead = _userService.Get(viewModel.HeadOfBranchId.Value);
+                var branchHead = _userService.Get(viewModel.HeadOfBranch.Id);
                 var branchToUpdate = _branchService.Get(viewModel.Id.Value);
                 branchToUpdate.Name = viewModel.Name;
                 branchToUpdate.BranchHead = branchHead;
