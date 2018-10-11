@@ -62,8 +62,8 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac32
             if (BaseDocument == null
                 && BaseViewModel != null)
             {
-                var viewModel = BaseViewModel as UpdateAc322DetailsViewModel;
-                _modelBeingBuilt = new UpdateAc322DetailsViewModel(viewModel);
+                _modelBeingBuilt = BaseViewModel as UpdateAc322DetailsViewModel;
+                _modelBeingBuilt.BuildSelectListOptions();
             }
             else
             {

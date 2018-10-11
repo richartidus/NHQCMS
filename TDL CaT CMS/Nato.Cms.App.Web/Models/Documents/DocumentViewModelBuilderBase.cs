@@ -572,7 +572,6 @@ namespace Nato.Cms.App.Web.Models.Documents
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.Group);
             ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document) &&
                 (Document.PaperType != PaperType.IMSM &&
-                Document.PaperType != PaperType.IMSTAM &&
                 Document.PaperType != PaperType.IMSWM &&
                 Document.PaperType != PaperType.MCM);
             ViewModel.CanEditDraft = _documentPermissionService.CanEditDraft(Document);

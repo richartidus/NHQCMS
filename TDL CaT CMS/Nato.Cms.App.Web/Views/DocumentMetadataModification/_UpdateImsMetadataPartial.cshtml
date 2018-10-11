@@ -1,0 +1,101 @@
+﻿@using Nato.Cms.Domain.Models.Enums
+@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.BaseUpdateImsDocumentViewModel
+
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Classification/_PublicClassificationConfirmationInline.cshtml"); }
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.Title, new { @class = "control-label" })
+    @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.Title)
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.Classification, new { @class = "control-label" })
+    @Html.EditorFor(model => model.Classification, new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.Classification)
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(model => model.Releasability, new { @class = "control-label" })
+    @Html.EditorFor(model => model.Releasability, new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.Releasability)
+</div>
+
+@if (Model.PaperType != PaperType.MCM)
+{
+    <div class="form-group">
+        @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "control-label" })
+        @Html.DropDownListFor(model => model.ActionSheetRequired, Model.SelectListOptions, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.ActionSheetRequired)
+    </div>
+}
+
+<div class="form-group">
+    @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "control-label" })
+    @Html.DropDownListFor(model => model.FrenchTranslationRequired, Model.SelectListOptions, new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.FrenchTranslationRequired)
+</div>
+
+@if (Model.PaperType != PaperType.MCM)
+{
+    <div class="form-group">
+        @Html.LabelFor(model => model.ActionType, new { @class = "control-label" })
+        @Html.EnumDropDownListFor(model => model.ActionType, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.ActionType)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "control-label" })
+        @Html.EditorFor(model => model.EndOfCommentOrSilence, new { htmlAttributes = new { @class = "form-control", @autocomplete = "off" } })
+        @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Time, new { @class = "control-label" })
+        @Html.TextBoxFor(model => model.Time, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.Time)
+    </div>
+}
+
+<div class="form-group">
+    @Html.LabelFor(model => model.ActionOfficers, new { @class = "control-label" })
+    @Html.EditorFor(model => model.ActionOfficers, new { @class = "form-control" })
+    @Html.ValidationMessageFor(model => model.ActionOfficers.SelectedValuesString)
+</div>
+
+@if (Model.PaperType != PaperType.MCM)
+{
+    <div class="form-group">
+        @Html.LabelFor(model => model.Addressee, new { @class = "control-label" })
+        @Html.TextBoxFor(model => model.Addressee, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.Addressee)
+    </div>
+}
+
+<div class="form-group">
+    @Html.LabelFor(model => model.Remarks, new { @class = "control-label" })
+    @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control resize-verticle" })
+    @Html.ValidationMessageFor(model => model.Remarks)
+</div>
+
+@Scripts.Render("~/bundles/jqueryval")
+<script type="text/javascript">
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+        var submitButton = $('.updateImsModal').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Closes the modal and reloads the document metadata panel on success.</summary>
+        $('.updateImsModal').trigger('updateSuccess');
+        $('#ajaxModal').modal('hide');
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+        $('.updateImsModal').replaceWith(responseDetails.responseText);
+    }
+</script>

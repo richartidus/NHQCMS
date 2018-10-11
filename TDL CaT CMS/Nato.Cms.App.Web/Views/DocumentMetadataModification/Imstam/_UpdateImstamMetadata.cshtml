@@ -1,0 +1,52 @@
+﻿@model Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam.UpdateImstamDetailsViewModel
+@{
+    const string formId = "updateImstamMetadataForm";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+@using (Ajax.BeginForm("UpdateImstamDetails", null, ajaxOptions, new { id = formId }))
+{
+    <div class="updateImsModal">
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.DocumentId)
+        <div class="modal-body">
+            @Html.ValidationSummary(false, "Error updating document details.", new { @class = "alert alert-danger" }, "strong")
+
+            @{ Html.RenderPartial("~/Views/DocumentMetadataModification/_UpdateImsMetadataPartial.cshtml", Model); }
+
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" role="button" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" role="button">Update</button>
+        </div>
+    </div>
+}
+@Scripts.Render("~/bundles/jqueryval")
+<script type="text/javascript">
+    $(document).ready(function () {
+        /// <summary>Shows the date and time properties if the action type is not none.</summary>
+        assignEventHandlers();
+        DetermineDisplayActionControls();
+    });
+
+    function DetermineDisplayActionControls() {
+        ///<summary>Determines the visibility of controls related to the action type select box.</summary>
+        if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
+        } else {
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
+            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
+        }
+    }
+
+    function assignEventHandlers() {
+        /// <summary>Assigned event handlers to inputs and buttons.</summary>
+        $("#@Html.IdFor(model => model.ActionType)").change(DetermineDisplayActionControls);
+    }
+</script>
