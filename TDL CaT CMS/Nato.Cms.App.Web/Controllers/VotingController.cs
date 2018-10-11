@@ -11,6 +11,7 @@ using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
@@ -173,9 +174,12 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var votingEntities = GetRepository<DocumentOwner>()
                     .Get()
-                    .Where(documentOwner => documentOwner.CanVote)
-                    .OrderBy(documentOwner => documentOwner.Abbreviation)
-                    .ToDictionary(k => k.Id, v => v.Abbreviation);
+                    .Where(documentOwner => documentOwner.CanVote);
+
+                /* TODO: use the new FilterAdditionalAccountRolesByPermission method */
+
+                    //.OrderBy(documentOwner => documentOwner.Abbreviation)
+                    //.ToDictionary(k => k.Id, v => v.Abbreviation);
 
                 var documentVotingLinkIds =
                     GetRepository<RevisionVotingPeriodLink>()
@@ -485,6 +489,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Method for filtering out <see cref="AdditionalAccountRole"/>s that do not have the <see cref="Permission.VotingVoteOnChangeProposals"/>.
+        /// </summary>
+        /// <param name="documentOwners">The <see cref="DocumentOwner"/>s to check the permissions for.</param>
+        /// <returns>Filtered out <see cref="DocumentOwner"/>s.</returns>
+        private IEnumerable<DocumentOwner> FilterAdditionAccountRolesByPermission(List<DocumentOwner> documentOwners)
+        {
+            var additionalAccountRoles = documentOwners.Where(owner => owner is AdditionalAccountRole) as IEnumerable<AdditionalAccountRole>;
+
+            foreach (var additionalAccountRole in additionalAccountRoles)
+            {
+                var permissionRole = additionalAccountRole.AccountPermissionRole();
+                if (permissionRole != null &&
+                    !PermissionChecker.RoleHasPermission(additionalAccountRole.AccountPermissionRole().Value, Permission.VotingVoteOnChangeProposals))
+                {
+                    documentOwners.Remove(additionalAccountRole);
+                }
+            }
+
+            return documentOwners;
         }
 
         /// <summary>
