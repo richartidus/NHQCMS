@@ -92,19 +92,19 @@
             </div>
         </div>
     </div>
-    <div class="panel-footer">
         @if (Model.CanEditMetaData)
         {
-            @Ajax.ModalLink(
-                "Update Metadata",
-                "Update Metadata",
-                "UpdateDocumentDetailsModal",
-                "DocumentUpdate",
-                new { id = Model.Id },
-                new { @class = "btn btn-default", @id = "updateMetadata" },
-                AjaxModalSize.Large)
+            <div class="panel-footer">
+                @Ajax.ModalLink(
+                    "Update Metadata",
+                    "Update Metadata",
+                    "UpdateDocumentDetailsModal",
+                    "DocumentUpdate",
+                    new { id = Model.Id },
+                    new { @class = "btn btn-default", @id = "updateMetadata" },
+                    AjaxModalSize.Large)
+            </div>
         }
-    </div>
 </div>
 
 @if (Model.Draft != null)
