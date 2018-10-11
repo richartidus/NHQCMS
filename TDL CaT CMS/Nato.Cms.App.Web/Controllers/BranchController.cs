@@ -314,8 +314,7 @@ namespace Nato.Cms.App.Web.Controllers
             eligibleUsers = eligibleUsers.Where(user => user.IsNatoSupportStaff() &&
             user.Id != GetCurrentUser().Id).ToList();
 
-            // Filter out the current user.
-            return eligibleUsers.Where(user => user.Id != GetCurrentUser().Id);
+            return eligibleUsers;
         }
 
         /// <summary>
