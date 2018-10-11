@@ -86,17 +86,9 @@ namespace Nato.Cms.App.Web.Models
         public bool IsInReviewSequence { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether the current <see cref="User"/> can end the Comment Period / Silence Procedure.
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can end the Comment Period / Silence Procedure.
         /// </summary>
         /// <remarks>Silence / comment period cannot be closed if the document has been ApprovedForComments, as the publish button does the same.</remarks>
-        public bool CanCloseCommentPeriodOrSilenceProcedure
-        {
-            get
-            {
-                return CanEditMetaData
-                    && Draft?.RevisionStatus != RevisionStatus.ApprovedForComments
-                    && EndOfCommentOrSilence > DateTime.UtcNow;
-            }
-        }
+        public bool CanCloseCommentPeriodOrSilenceProcedure { get; set; }
     }
 }
