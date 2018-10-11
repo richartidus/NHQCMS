@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq;
-using Nato.Cms.Common.Exceptions;
+﻿using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -57,32 +55,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm
         {
             Validate();
             _documentToUpdate = GetDocumentToUpdate(_viewModel.DocumentId) as McmDocument;
-            var revision = _documentToUpdate.Revisions.Single();
-            _documentToUpdate.Title = _viewModel.Title;
-            revision.Classification = ClassificationService.Get(_viewModel.Classification.ClassificationId.Value);
-            if (_documentToUpdate.Classification.Name == Classification.PublicName)
-            {
-                revision.Releasability = ReleasabilityService.GetNoneReleasability();
-            }
-            else
-            {
-                revision.Releasability = ReleasabilityMembersHelper.DetermineReleasabilityFromViewModel(
-                    _viewModel.Releasability.ReleasabilityId, _viewModel.Releasability.OriginatorsChoiceMembers);
-            }
-
-            _documentToUpdate.FrenchTranslationRequired = _viewModel.FrenchTranslationRequired;
-
-            if (string.IsNullOrWhiteSpace(_viewModel.ActionOfficers.SelectedValuesString) == false)
-            {
-                var updatedActionOfficers = UnitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
-                ResolveActionOfficers(_documentToUpdate, updatedActionOfficers);
-            }
-            else
-            {
-                throw new ArgumentNullException(nameof(_viewModel.ActionOfficers), "Cannot be null.");
-            }
-
-            _documentToUpdate.Remarks = _viewModel.Remarks;
+            PopulateCommonProperties(_documentToUpdate, _viewModel);
 
             return _documentToUpdate;
         }
