@@ -24,6 +24,11 @@ namespace Nato.Cms.App.Web.Models.Branch
 
             Id = branch.Id;
             Name = branch.Name;
+            if (branch.BranchHead != null)
+            {
+                HeadOfBranch.Id = branch.BranchHead.Id;
+                HeadOfBranchName = branch.BranchHead.DisplayName;
+            }
         }
 
         /// <summary>
@@ -49,6 +54,11 @@ namespace Nato.Cms.App.Web.Models.Branch
         [MaxLength(20)]
         [DisplayName("Branch Name")]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the branch head.
+        /// </summary>
+        public string HeadOfBranchName { get; set; }
 
         /// <summary>
         /// Gets or sets the search typeahead for the head of branch.
