@@ -286,7 +286,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult SearchForBranchHead(string searchText)
         {
-            var eligibleUsers = GetEligibleUsersForBranchHead(searchText);
+            var eligibleUsers = _userService.SearchNhqc3sUsers(searchText).ToList();
 
             var branchHeads = eligibleUsers
                 .ToList()
@@ -298,23 +298,6 @@ namespace Nato.Cms.App.Web.Controllers
                     });
 
             return Json(branchHeads, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Returns a list of user are NHQ3CS staff.
-        /// </summary>
-        /// <param name="searchText">The search term to use when finding users.</param>
-        /// <returns>List of matching users.</returns>
-        private IEnumerable<User> GetEligibleUsersForBranchHead(string searchText)
-        {
-            // Get users whose name matches the search text.
-            var eligibleUsers = _userService.SearchUsers(searchText).ToList();
-
-            // Filter out users who aren't NHQ3CS staff and the current user.
-            eligibleUsers = eligibleUsers.Where(user => user.IsNatoSupportStaff() &&
-            user.Id != GetCurrentUser().Id).ToList();
-
-            return eligibleUsers;
         }
 
         /// <summary>

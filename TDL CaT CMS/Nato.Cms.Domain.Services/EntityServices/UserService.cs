@@ -32,6 +32,22 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Produces a query to search the <see cref="User.DisplayName"/> property of active <see cref="User"/>s.
+        /// </summary>
+        /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
+        /// <returns>Query with filter.</returns>
+        public IQueryable<User> SearchNhqc3sUsers(string searchTerms)
+        {
+            // Get users whose name matches the search text.
+            var nhqc3sUsers = FilterUsersQueryByTerms(searchTerms, GetActiveUsers());
+
+            // Filter out users who aren't NHQ3CS staff.
+            nhqc3sUsers = nhqc3sUsers.Where(user => user.IsNatoSupportStaff());
+
+            return nhqc3sUsers;
+        }
+
+        /// <summary>
         /// Method for returning a valid list of <see cref="User"/>s.
         /// </summary>
         /// <returns>A valid list of <see cref="User"/>s</returns>

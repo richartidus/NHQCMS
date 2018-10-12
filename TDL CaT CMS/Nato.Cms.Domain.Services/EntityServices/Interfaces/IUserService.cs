@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -16,6 +15,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
         /// <returns>Query with filter.</returns>
         IQueryable<User> SearchUsers(string searchTerms);
+
+        /// <summary>
+        /// Produces a query to search the <see cref="User.DisplayName"/> property of active <see cref="User"/>s.
+        /// </summary>
+        /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
+        /// <returns>Query with filter.</returns>
+        IQueryable<User> SearchNhqc3sUsers(string searchTerms);
 
         /// <summary>
         /// Produces a query to search the <see cref="User.DisplayName"/> property of active <see cref="User"/>s with
