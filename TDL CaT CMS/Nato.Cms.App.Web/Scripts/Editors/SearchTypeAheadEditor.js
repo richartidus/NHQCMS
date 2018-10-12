@@ -1,15 +1,15 @@
 ﻿'use strict';
-function SearchTypeAheadEditor(editor, url) {
+function SearchTypeAheadEditor(editorSelector, url) {
     ///<summary>Sets up the search box to return the results of the search</summary>
 
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
-    var _editor = $(editor);
+    var _editor = $(editorSelector);
 
     /// <field name="_url" type="String">The url to provide the search terms to.</field>
     var _url = url;
 
     /// <field name="_value" type="Integer">Stores the value of the search result.</field>
-    var _value = $(editor + "_Id");
+    var _value = $(editorSelector + "_Id");
 
     var _autoCompleteRetrieveAction = function (request, response) {
 
@@ -47,12 +47,12 @@ function SearchTypeAheadEditor(editor, url) {
         });
 }
 
-SearchTypeAheadEditor.initialise = function (editor, url) {
+SearchTypeAheadEditor.initialise = function (editorSelector, url) {
     /// Initialises the input field provided.
     /// <param name="editor">The Id of the input field to provide search results to.</param>
     /// <param name="url">The url to provide the search terms to.</param>
     /// <returns type="Object">The created editor JS object.</returns>
 
-    var editorJsInstance = new SearchTypeAheadEditor(editor, url);
+    var editorJsInstance = new SearchTypeAheadEditor(editorSelector, url);
     return editorJsInstance;
 }
