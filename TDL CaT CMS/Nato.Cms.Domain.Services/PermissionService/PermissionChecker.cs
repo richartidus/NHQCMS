@@ -39,6 +39,13 @@ namespace Nato.Cms.Domain.Services.PermissionService
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="PermissionChecker"/> class.
+        /// </summary>
+        protected PermissionChecker()
+        {
+        }
+
+        /// <summary>
         /// Checks if an <see cref="Account"/> has the required <see cref="Permission"/>.
         /// </summary>
         /// <param name="account">The <see cref="Account"/> to check.</param>
