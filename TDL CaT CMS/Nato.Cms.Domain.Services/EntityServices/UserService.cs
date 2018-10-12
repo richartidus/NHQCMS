@@ -36,13 +36,13 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </summary>
         /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
         /// <returns>Query with filter.</returns>
-        public IQueryable<User> SearchNhqc3sUsers(string searchTerms)
+        public IEnumerable<User> SearchNhqc3sUsers(string searchTerms)
         {
             // Get users whose name matches the search text.
-            var nhqc3sUsers = FilterUsersQueryByTerms(searchTerms, GetActiveUsers());
+            var nhqc3sUsers = FilterUsersQueryByTerms(searchTerms, GetActiveUsers()).ToList();
 
             // Filter out users who aren't NHQ3CS staff.
-            nhqc3sUsers = nhqc3sUsers.Where(user => user.IsNatoSupportStaff());
+            nhqc3sUsers = nhqc3sUsers.Where(user => user.IsNatoSupportStaff()).ToList();
 
             return nhqc3sUsers;
         }
