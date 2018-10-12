@@ -1,22 +1,19 @@
 ﻿'use strict';
 /**
- * Sets up the search box to return the sreuslts of the search
+ * @function SearchTypeAheadEditor - Sets up the search box to return the results of the search.
  * @param {object} editorSelector - The editor selector.
  * @param {string} url - The url of the controller action to post the search terms to.
  */
 function SearchTypeAheadEditor(editorSelector, url) {
 
-    /** _editor - The editor selector. */
     var _editor = $(editorSelector);
 
-    /** _url - The url to provide the search terms to. */
     var _url = url;
 
-    /** _value - The value to set when getting the selecting an item from the search results. */
     var _value = $(editorSelector + "_Id");
 
     /**
-     * Provides the search results to the user.
+     * @function _autoCompleteRetrieveAction - Provides the search results to the user.
      * @param {string} request - The search terms.
      * @param {JSON} response - The results of the search.
      */
@@ -57,7 +54,7 @@ function SearchTypeAheadEditor(editorSelector, url) {
 }
 
 /**
- * Initialises the input field provided.
+ * @function SearchTypeAheadEditor.Initialise - Initialises the input field provided.
  * @param {object} editorSelector - The editor selector.
  * @param {string} url - The url of the controller method to post the search terms to.
  */
