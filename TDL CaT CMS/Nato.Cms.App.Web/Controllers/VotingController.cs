@@ -515,6 +515,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var additionalAccountRole in additionalAccountRoles)
             {
+                if (!documentOwners.Select(owner => owner.Id).Contains(additionalAccountRole.Id))
+                {
+                    continue;
+                }
+
                 var permissionRole = additionalAccountRole.AccountPermissionRole();
                 if (permissionRole.HasValue &&
                     !PermissionChecker.RoleHasPermission(permissionRole.Value, Permission.VotingVoteOnChangeProposals))
