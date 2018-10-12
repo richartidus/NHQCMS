@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
@@ -105,7 +106,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void Save_GivenNameThatExists_ThrowsModelInvalidException()
         {
             var nationToSave = new Nation("Test Nation A");
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object, MockObject.Get<PermissionChecker>());
 
             try
             {
@@ -129,7 +130,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             {
                 Abbreviation = "TEA"
             };
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object, MockObject.Get<PermissionChecker>());
 
             try
             {
@@ -153,7 +154,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             {
                 ShortAbbreviation = "TA"
             };
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object, MockObject.Get<PermissionChecker>());
 
             try
             {
@@ -177,7 +178,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             {
                 Communities = new List<Community>()
             };
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object, MockObject.Get<PermissionChecker>());
 
             try
             {
@@ -204,7 +205,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             _nationRepo.Setup(repo => repo.Save(nationToSave))
                 .Callback<Nation>(nation => savedNation = nation);
 
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object, MockObject.Get<PermissionChecker>());
             nationService.Save(nationToSave);
 
             Assert.AreEqual(nationToSave, savedNation);
@@ -226,7 +227,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 }
             };
 
-            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object);
+            var nationService = new NationService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), _releasabilityService.Object, MockObject.Get<PermissionChecker>());
             nationService.Save(nationToSave);
 
             _nationRepo.Verify(repo => repo.Save(nationToSave), Times.Once);

@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -52,7 +53,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void ValidViewModel_Test()
         {
             var validModel = AccessRequestTestShared.GetSampleAccessRequest();
-            var validator = new AccessRequestValidator(validModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(validModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             var validationResult = validator.Validate();
 
@@ -70,7 +71,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.GroupId = null;
             invalidModel.UserType = null;
-            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             var result = validator.Validate();
 
@@ -91,7 +92,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.SubStatus = SubStatuses.Civilian;
             invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
             invalidModel.OrganisationId = null;
-            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             var result = validator.Validate();
 
@@ -112,7 +113,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
             invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
-            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             var result = validator.Validate();
 
@@ -135,7 +136,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.OrganisationId = 1;
             invalidModel.GroupId = null;
             invalidModel.UserType = null;
-            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             var result = validator.Validate();
 
@@ -154,7 +155,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Email = "foo.bar@borwell.com";
 
-            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
@@ -191,7 +192,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = 3;
             accessRequest.GroupId = 1;
             accessRequest.UserType = AccountRole.GroupManager;
-            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             var result = validator.Validate();
 
@@ -218,7 +219,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.Status = Statuses.NATO;
             accessRequest.Email = "foo.bar@borwell.com";
 
-            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
@@ -247,7 +248,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.Status = Statuses.NATO;
             accessRequest.Email = "foo.bar@borwell.com";
 
-            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>());
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var result = validator.Validate();
 
             Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNonNatoCommunity));
