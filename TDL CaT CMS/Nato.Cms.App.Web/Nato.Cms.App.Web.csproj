@@ -406,6 +406,12 @@
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\GeneralDocuments\UpdateGeneralDocumentDetailsViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateImsDocumentViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imstam\UpdateImstamDetailsDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imstam\UpdateImstamDetailsViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imstam\UpdateImstamDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Mcm\UpdateMcmDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Nhqc3s\UpdateNhqc3sDetailsViewModel.cs" />
@@ -579,6 +585,8 @@
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
+    <Compile Include="Models\RequestAccess\ConfirmUserDetailsViewModel.cs" />
+    <Compile Include="Models\RequestAccess\ConfirmUserDetailsViewModelBuilder.cs" />
     <Compile Include="Models\RequestAccess\RequestMultinationalOrganisationViewModel.cs" />
     <Compile Include="Models\SharePointExplorer\FileWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\RootFolderWrapper.cs" />
@@ -755,7 +763,11 @@
     <Content Include="Views\DocumentMetadataModification\Nhqc3s\_UpdateNhqc3sMetadata.cshtml" />
     <Content Include="Views\Documents\PublishDraftModal\PublishAnywayDraftModal.cshtml" />
     <Content Include="Views\Notification\_MarkSelectedNotificationsAsReadConfirmationModal.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Imstam\_UpdateImstamMetadata.cshtml" />
+    <Content Include="Views\RequestAccess\_ConfirmUserDetailsModal.cshtml" />
     <Content Include="Views\DocumentReview\_ConfirmWorkflowCancellationModal.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Mcm\_UpdateMcmMetadata.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\_UpdateImsMetadataPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NotPartOfCollaborationMessagesPanel.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />

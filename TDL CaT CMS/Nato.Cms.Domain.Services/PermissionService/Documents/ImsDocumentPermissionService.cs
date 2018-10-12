@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
@@ -53,6 +55,33 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         }
 
         /// <summary>
+        /// Method for checking to see if the given <see cref="User"/> has permission to close the Comment Period / Silence Procedure of the given <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="imsDocument">The document to check against.</param>
+        /// <param name="user">The user to check.</param>
+        /// <returns>True if user has permission.</returns>
+        /// <remarks>
+        /// Rules to validate:
+        /// 1. Document is not approved for comments
+        /// 2. Document is under a Comment Period / Silence Procedure
+        /// 3. User is Action Officer or Originator
+        /// 4. The Comment Period / Silence Procedure hasn't passed its end date
+        /// </remarks>
+        public bool CanCloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument, User user)
+        {
+            var rulesToValidate = new List<bool>()
+            {
+                imsDocument.Draft?.Status != RevisionStatus.ApprovedForComments,
+                imsDocument.ActionType != ImsDocumentActionType.None,
+                (imsDocument.ActionOfficers.Select(officer => officer.Id).Contains(user.Id) ||
+                imsDocument.OriginatingUser.Id == user.Id),
+                imsDocument.EndOfCommentOrSilence > DateTime.UtcNow
+            };
+
+            return rulesToValidate.TrueForAll(rule => rule);
+        }
+
+        /// <summary>
         /// Method for checking to see if the given user has permission to manage reviews.
         /// </summary>
         /// <param name="imsDocument">The document to check the permissions for.</param>
@@ -61,10 +90,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         public bool CanManageReview(ImsDocument imsDocument, User user)
         {
             var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
+            var currentReviewer = default(User);
+            var documentWorkflow = m_unitOfWork.GetRepository<DgwmWorkflow>().Get()
+                .SingleOrDefault(workflow => workflow.Document.Id == imsDocument.Id);
+            if (documentWorkflow != null &&
+                documentWorkflow.State == DgwmWorkflowState.UnderReview)
+            {
+                currentReviewer = documentWorkflow.GetReviewingReviewLine()?.Reviewer;
+            }
 
-            return (imsDocument.OriginatingUser.Id == user.Id || imsDocument.ActionOfficers.Contains(user)) &&
+            return ((imsDocument.OriginatingUser.Id == user.Id ||
+                imsDocument.ActionOfficers.Contains(user) ||
+                currentReviewer?.Id == user.Id) &&
                 checkedOutUser == null &&
-                imsDocument.Revisions.First().Status == RevisionStatus.UnderReview;
+                imsDocument.Revisions.First().Status == RevisionStatus.UnderReview);
         }
 
         /// <summary>
@@ -176,7 +215,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             else
             {
                 var document = documentWithDraft as ImsDocument;
-                canEdit = document.OriginatingUser.Equals(User);
+                canEdit = document.OriginatingUser.Equals(User) && User.IsNatoSupportStaff();
             }
 
             return canEdit;

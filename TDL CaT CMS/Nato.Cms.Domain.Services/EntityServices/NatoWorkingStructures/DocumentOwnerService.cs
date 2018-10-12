@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
@@ -15,7 +16,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
     /// Service for working with <see cref="DocumentOwner"/> entities.
     /// </summary>
     /// <typeparam name="T">Type of <see cref="DocumentOwner"/>.</typeparam>
-    public class DocumentOwnerService<T> : BaseDbEntityService<T>
+    public class DocumentOwnerService<T> : BaseDbEntityService<T>, IDocumentOwnerService<T>
         where T : DocumentOwner
     {
         /// <summary>

@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
@@ -9,7 +10,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
     /// <summary>
     /// Service for <see cref="NatoBody"/> entities.
     /// </summary>
-    public class NatoBodyService : DocumentOwnerService<NatoBody>
+    public class NatoBodyService : DocumentOwnerService<NatoBody>, INatoBodyService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="NatoBodyService"/> class.

@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.EntityServices.Voting;
 using Nato.Cms.Logging;
@@ -40,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interaction with <see cref="DocumentOwner"/> entities.
         /// </summary>
-        private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
+        private readonly IDocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
         /// The participating entity of the <see cref="User"/>.
@@ -56,7 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         public VotingController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            DocumentOwnerService<DocumentOwner> documentOwnerService)
+            IDocumentOwnerService<DocumentOwner> documentOwnerService)
             : base(logger, unitOfWork)
         {
             _revisionVotingPeriodLinkService = new RevisionVotingPeriodLinkService(unitOfWork);

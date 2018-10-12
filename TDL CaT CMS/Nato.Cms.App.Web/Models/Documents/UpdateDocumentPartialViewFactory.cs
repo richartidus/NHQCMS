@@ -3,6 +3,8 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
@@ -43,6 +45,16 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The view name for updating the metadata of a <see cref="Nhqc3sDocument"/>.
         /// </summary>
         private const string Nhqc3sUpdateViewName = "~/Views/DocumentMetadataModification/Nhqc3s/_UpdateNhqc3sMetadata.cshtml";
+
+        /// <summary>
+        /// The view name for updating the metadata of a <see cref="ImstamDocument"/>.
+        /// </summary>
+        private const string ImstamUpdateViewName = "~/Views/DocumentMetadataModification/Imstam/_UpdateImstamMetadata.cshtml";
+
+        /// <summary>
+        /// The view name for updating the metadata of a <see cref="McmDocument"/>.
+        /// </summary>
+        private const string McmUpdateViewName = "~/Views/DocumentMetadataModification/Mcm/_UpdateMcmMetadata.cshtml";
 
         /// <summary>
         /// Unit of work for interaction with the database.
@@ -129,6 +141,12 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case PaperType.NHQC3S:
                     viewName = Nhqc3sUpdateViewName;
                     break;
+                case PaperType.MCM:
+                    viewName = McmUpdateViewName;
+                    break;
+                case PaperType.IMSTAM:
+                    viewName = ImstamUpdateViewName;
+                    break;
             }
 
             return viewName;
@@ -168,6 +186,12 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case PaperType.NHQC3S:
                     partialViewToReturn = GetNhqc3sPartialView(document as Nhqc3sDocument);
                     break;
+                case PaperType.IMSTAM:
+                    partialViewToReturn = GetImstamPartialView(document as ImstamDocument);
+                    break;
+                case PaperType.MCM:
+                    partialViewToReturn = GetMcmPartialView(document as McmDocument);
+                    break;
             }
 
             return partialViewToReturn;
@@ -197,6 +221,32 @@ namespace Nato.Cms.App.Web.Models.Documents
             var viewModel = builder.WithNhqc3sDocument(nhqc3sDocument).Build();
 
             return new ViewDto(Nhqc3sUpdateViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Retrieves the partial view result for a <see cref="McmDocument"/>.
+        /// </summary>
+        /// <param name="mcmDocument">Mcm to retrieve the partial view for.</param>
+        /// <returns>The partial view for a <see cref="McmDocument"/>.</returns>
+        private ViewDto GetMcmPartialView(McmDocument mcmDocument)
+        {
+            var builder = new UpdateMcmDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var viewModel = builder.WithMcmDocument(mcmDocument).Build();
+
+            return new ViewDto(McmUpdateViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Retrieves the partial view result for a <see cref="ImstamDocument"/>.
+        /// </summary>
+        /// <param name="imstamDocument">Imstam to retrieve the partial view for.</param>
+        /// <returns>The partial view for a <see cref="ImstamDocument"/>.</returns>
+        private ViewDto GetImstamPartialView(ImstamDocument imstamDocument)
+        {
+            var builder = new UpdateImstamDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var viewModel = builder.WithImstamDocument(imstamDocument).Build();
+
+            return new ViewDto(ImstamUpdateViewName, viewModel);
         }
 
         /// <summary>

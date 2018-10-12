@@ -3,6 +3,7 @@ using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Group = Nato.Cms.Domain.Models.Group;
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
     /// <summary>
     /// Responsible for retrieving <see cref="SupportStaff"/> entities.
     /// </summary>
-    public class SupportStaffService : DocumentOwnerService<SupportStaff>
+    public class SupportStaffService : DocumentOwnerService<SupportStaff>, ISupportStaffService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SupportStaffService"/> class.

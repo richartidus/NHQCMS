@@ -150,8 +150,6 @@
             </div>
         </div>
     </div>
-@if ((Model.CanEditMetaData && Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo)) || Model.CanCloseCommentPeriodOrSilenceProcedure)
-{
     <div class="panel-footer">
         @if (Model.CanEditMetaData)
         {
@@ -196,7 +194,6 @@
             new { documentId = Model.Id },
             new { @class = "btn btn-default"})
     </div>
-}
 </div>
 
 <div id="ac322ReferencePanel" class="panel panel-primary">

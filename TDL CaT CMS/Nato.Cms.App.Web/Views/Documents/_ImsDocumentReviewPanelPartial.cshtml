@@ -48,21 +48,23 @@
                 </div>
             }
         </div>
-        <div class="panel-footer">
-            @if (Model.Workflow == null)
+        if (Model.Workflow == null)
+        {
+            if (Model.CanStartReview)
             {
-                if (Model.CanStartReview)
-                {
+                <div class="panel-footer">
                     @Html.ActionLink("Start Review", "Start", "DocumentReview", new { @id = Model.Id }, new { @class = "btn btn-default" })
-                }
+                </div>
             }
-            else if (Model.CanManageReview ||
+        }
+        else if (Model.CanManageReview ||
                 Model.IsInReviewSequence)
-            {
+        {
+            <div class="panel-footer">
                 @Html.ActionLink("Manage Review", "Manage", "DocumentReview", new { @id = Model.Workflow.Id }, new { @class = "btn btn-default" })
-            }
+            </div>
+        }
 
-        </div>
     }
     else
     {

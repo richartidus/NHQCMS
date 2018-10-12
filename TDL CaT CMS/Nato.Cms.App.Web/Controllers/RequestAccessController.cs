@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
@@ -55,6 +56,36 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Service for interaction with <see cref="NatoRankTitle"/> entities.
+        /// </summary>
+        private readonly INatoRankTitleService _natoRankTitleService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Nation"/> entities.
+        /// </summary>
+        private readonly INationService _nationService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="NatoAgency"/> entities.
+        /// </summary>
+        private readonly INatoAgencyService _natoAgencyService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="SupportStaff"/> entities.
+        /// </summary>
+        private readonly ISupportStaffService _supportStaffService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="MultinationalOrganisation"/> entities.
+        /// </summary>
+        private readonly IMultinationalOrganisationService _multinationalOrganisationService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="NatoBody"/> entities.
+        /// </summary>
+        private readonly INatoBodyService _natoBodyService;
+
+        /// <summary>
         /// Permission Checker.
         /// </summary>
         private readonly PermissionChecker _permissionChecker;
@@ -68,17 +99,47 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
         /// <param name="permissionChecker">Permission Checker.</param>
+        /// <param name="natoRankTitleService">Service for interaction with <see cref="NatoRankTitle"/> entities.</param>
+        /// <param name="nationService">Service for interaction with <see cref="Nation"/> entities.</param>
+        /// <param name="natoAgencyService">Service for interaction with <see cref="NatoAgency"/> entities.</param>
+        /// <param name="supportStaffService">Service for interaction with <see cref="SupportStaff"/> entities.</param>
+        /// <param name="multinationalOrganisationService">Service for interaction with <see cref="MultinationalOrganisation"/> entities.</param>
+        /// <param name="natoBodyService">Service for interaction with <see cref="NatoBody"/> entities.</param>
         public RequestAccessController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUrlService urlService,
             IMailHandler mailHandler,
             ISharePointWebService sharePointWebService,
+            INatoRankTitleService natoRankTitleService,
+            INationService nationService,
+            INatoAgencyService natoAgencyService,
+            ISupportStaffService supportStaffService,
+            IMultinationalOrganisationService multinationalOrganisationService,
+            INatoBodyService natoBodyService,
             PermissionChecker permissionChecker)
             : base(logger, unitOfWork)
         {
             _accessRequestFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
             _requestAccessService = new RequestAccessService(unitOfWork);
+            _urlService = urlService
+                ?? throw new ArgumentNullException(nameof(urlService), "Cannot be null.");
+            _mailHandler = mailHandler
+                ?? throw new ArgumentNullException(nameof(mailHandler), "Cannot be null.");
+            _sharePointWebService = sharePointWebService
+                ?? throw new ArgumentNullException(nameof(sharePointWebService), "Cannot be null.");
+            _natoRankTitleService = natoRankTitleService
+                ?? throw new ArgumentNullException(nameof(natoRankTitleService), "Cannot be null.");
+            _nationService = nationService
+                ?? throw new ArgumentNullException(nameof(nationService), "Cannot be null.");
+            _natoAgencyService = natoAgencyService
+                ?? throw new ArgumentNullException(nameof(natoAgencyService), "Cannot be null.");
+            _supportStaffService = supportStaffService
+                ?? throw new ArgumentNullException(nameof(supportStaffService), "Cannot be null.");
+            _multinationalOrganisationService = multinationalOrganisationService
+                ?? throw new ArgumentNullException(nameof(multinationalOrganisationService), "Cannot be null.");
+            _natoBodyService = natoBodyService
+                ?? throw new ArgumentNullException(nameof(natoBodyService), "Cannot be null.");
             _urlService = urlService
                 ?? throw new ArgumentNullException(nameof(urlService), "Cannot be null.");
             _mailHandler = mailHandler
@@ -118,7 +179,6 @@ namespace Nato.Cms.App.Web.Controllers
                     string.Empty,
                     "One or more fields have errors. Correct them and send the request again.");
                 AddValidationResultErrorsToModelState(validationResult);
-
                 view = GetRequestAccessViewWithPopulatedModel(model);
             }
             else
@@ -156,6 +216,31 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Method for getting the confirm user details modal for those requesting access to the system.
+        /// </summary>
+        /// <param name="model">The model to build the return model with.</param>
+        /// <returns>The confirm user details modal.</returns>
+        [HttpGet]
+        public ActionResult ConfirmUserDetailsModal(AccessRequestViewModel model)
+        {
+            var returnResult = default(ActionResult);
+
+            var builder = new ConfirmUserDetailsViewModelBuilder(
+                _nationService,
+                _natoRankTitleService,
+                _natoAgencyService,
+                _supportStaffService,
+                _multinationalOrganisationService,
+                _natoBodyService);
+            var viewModel = builder
+                .WithViewModel(model)
+                .Build();
+            returnResult = PartialView("~/Views/RequestAccess/_ConfirmUserDetailsModal.cshtml", viewModel);
+
+            return returnResult;
         }
 
         /// <summary>

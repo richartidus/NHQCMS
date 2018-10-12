@@ -61,6 +61,28 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         }
 
         /// <summary>
+        /// Gets a valid <see cref="ImstamDocument"/>.
+        /// </summary>
+        /// <param name="id">The Id of the document.</param>
+        /// <returns>A valid <see cref="ImstamDocument"/>.</returns>
+        public static ImstamDocument GetValidImstamDocument(int id = 1)
+        {
+            var document = new ImstamDocument(
+                555,
+                2018,
+                GroupModels.GetValidCapabilityTeamGroup(),
+                UserModels.GetValidUser(1),
+                "Imstam-DOCUMENT",
+                DocumentOwnerModels.GetValidNatoBody(1),
+                DocumentTypeModels.GetValidImsDocumentType(),
+                1);
+
+            document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
+
+        /// <summary>
         /// Gets a valid <see cref="ImsmDocument"/>.
         /// </summary>
         /// <returns>Valid document.</returns>
@@ -78,6 +100,25 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             {
                 UserModels.GetValidUserWithAccount()
             };
+
+            document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
+
+        /// <summary>
+        /// Gets a valid <see cref="McmDocument"/>.
+        /// </summary>
+        /// <returns>Valid document.</returns>
+        public static McmDocument GetValidMcmDocument()
+        {
+            var document = new McmDocument(
+                GroupModels.GetValidGroup(),
+                UserModels.GetValidUser(1),
+                "Bl2342342342",
+                DocumentOwnerModels.GetValidNatoBody(1),
+                DocumentTypeModels.GetValidImsDocumentType(),
+                1);
 
             document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
 

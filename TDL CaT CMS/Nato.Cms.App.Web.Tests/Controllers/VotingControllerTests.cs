@@ -13,6 +13,7 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -50,7 +51,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             _controller = new VotingController(
                 MockObject.Get<ILogger>(),
                 unitOfWork.Object,
-                MockObject.Get<DocumentOwnerService<DocumentOwner>>())
+                MockObject.Get<IDocumentOwnerService<DocumentOwner>>())
             {
                 ControllerContext = MockControllerContext()
             };
@@ -85,7 +86,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new VotingController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object,
-                MockObject.Get<DocumentOwnerService<DocumentOwner>>());
+                MockObject.Get<IDocumentOwnerService<DocumentOwner>>());
             var httpResult = controller.VotingResults(4000, 1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpResult);

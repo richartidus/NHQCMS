@@ -1,13 +1,14 @@
 ﻿using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
@@ -18,6 +19,9 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -63,10 +67,16 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IImsDocumentService _imsDocumentService;
 
         /// <summary>
+        /// Service factory for getting the permission service for a given document.
+        /// </summary>
+        private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentUpdateController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="permissionChecker">Permission checker to inject into the permission service.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
@@ -76,6 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
         public DocumentUpdateController(
             ILogger logger,
             UnitOfWork unitOfWork,
+            IPermissionChecker permissionChecker,
             IDocumentRevisionService documentRevisionService,
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
@@ -97,22 +108,33 @@ namespace Nato.Cms.App.Web.Controllers
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
             _classificationEditorModelBuilder = classificationEditorModelBuilder
                 ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder), "Cannot be null.");
+            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(UnitOfWork, PermissionChecker, documentRevisionService);
+
         }
 
         /// <summary>
         /// Retrieve the modal for updating a <see cref="Revision"/>'s details.
         /// </summary>
-        /// <param name="id">Id of the revision to update details for.</param>
+        /// <param name="id">Id of the document to update details for.</param>
         /// <returns>Partial view with modal body containing <see cref="Revision"/> details to update.</returns>
         [HttpGet]
-        [RequireInGroup("id", ResolverIdSource.RevisionId)]
         public PartialViewResult UpdateDocumentDetailsModal(int id)
         {
-            var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser(), _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
+            var returnResult = default(PartialViewResult);
             var document = UnitOfWork.GetRepository<Document>().Get(id);
-            var viewDto = viewDtoFactory.GetViewForDocument(document);
 
-            return PartialView(viewDto.ViewName, viewDto.Model);
+            if (CanEditMetdata(document))
+            {
+                var viewDtoFactory = new UpdateDocumentPartialViewFactory(UnitOfWork, GetCurrentUser(), _classificationService, _releasabilityEditorModelBuilder, _classificationEditorModelBuilder);
+                var viewDto = viewDtoFactory.GetViewForDocument(document);
+                returnResult = PartialView(viewDto.ViewName, viewDto.Model);
+            }
+            else
+            {
+                throw new MissingPermissionException("You do not have permission to edit the metadata of this document.");
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -247,6 +269,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Default action result.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
+        [RequireIsNatoSupportStaff]
         public PartialViewResult UpdateAc322Details(UpdateAc322DetailsViewModel viewModel)
         {
             var model = viewModel;
@@ -290,6 +313,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Default action result.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
+        [RequireIsNatoSupportStaff]
         public PartialViewResult UpdateNhqc3sDetails(UpdateNhqc3sDetailsViewModel viewModel)
         {
             var model = viewModel;
@@ -324,6 +348,106 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for updating the metadata of an <see cref="ImstamDocument"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to update the document with.</param>
+        /// <returns>Default action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireIsNatoSupportStaff]
+        public PartialViewResult UpdateImstamDetails(UpdateImstamDetailsViewModel viewModel)
+        {
+            var model = viewModel;
+            var viewModelBuilder = new UpdateImstamDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var imstamToUpdate = UnitOfWork.GetRepository<ImstamDocument>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imstamToUpdate), model);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var imstamUpdateService = new ImstamMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newImstam = new UpdateImstamDetailsDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService, _imsDocumentService)
+                        .WithViewModel(model)
+                        .Build();
+                    imstamUpdateService.UpdateMetadata(newImstam, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    model = viewModelBuilder.WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imstamToUpdate), model);
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                model = viewModelBuilder.WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imstamToUpdate), model);
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Method for updating the metadata of an <see cref="McmDocument"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to update the document with.</param>
+        /// <returns>Default action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireIsNatoSupportStaff]
+        public PartialViewResult UpdateMcmDetails(UpdateMcmDetailsViewModel viewModel)
+        {
+            var model = viewModel;
+            var viewModelBuilder = new UpdateMcmDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var mcmToUpdate = UnitOfWork.GetRepository<McmDocument>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(mcmToUpdate), model);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var mcmUpdateService = new McmMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newMcm = new UpdateMcmDetailsDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService, _imsDocumentService)
+                        .WithViewModel(model)
+                        .Build();
+                    mcmUpdateService.UpdateMetadata(newMcm, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    model = viewModelBuilder.WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(mcmToUpdate), model);
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                model = viewModelBuilder.WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(mcmToUpdate), model);
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Method for checking to see if the current user has the permission to edit the metadata of the given document.
+        /// </summary>
+        /// <param name="document">The document to check.</param>
+        /// <returns>True if the user has the permission to edit the documents metadata.</returns>
+        private bool CanEditMetdata(Document document)
+        {
+            var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
+
+            return permissionService.CanEditMetadata(document);
         }
     }
 }

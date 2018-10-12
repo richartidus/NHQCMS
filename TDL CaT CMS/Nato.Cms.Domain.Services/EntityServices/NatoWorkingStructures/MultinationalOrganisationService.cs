@@ -1,6 +1,7 @@
 ﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 
@@ -9,7 +10,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
     /// <summary>
     /// Service for <see cref="MultinationalOrganisation"/> entities.
     /// </summary>
-    public class MultinationalOrganisationService : DocumentOwnerService<MultinationalOrganisation>
+    public class MultinationalOrganisationService : DocumentOwnerService<MultinationalOrganisation>, IMultinationalOrganisationService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="MultinationalOrganisationService"/> class.
