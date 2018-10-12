@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Branch;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
@@ -86,21 +87,30 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                // Save to Database.
-                var branchHead = _userService.Get(viewModel.HeadOfBranch.Id);
-                var newBranch = new Branch()
+                try
                 {
-                    Name = viewModel.Name,
-                    BranchHead = branchHead
-                };
-                _branchService.Save(newBranch);
-                TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Success,
-                    "Successfully created branch");
+                    // Save to Database.
+                    var branchHead = _userService.Get(viewModel.HeadOfBranch.Id);
+                    var newBranch = new Branch()
+                    {
+                        Name = viewModel.Name,
+                        BranchHead = branchHead
+                    };
+                    _branchService.Save(newBranch);
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Success,
+                        "Successfully created branch");
 
-                // Return to index.
-                var returnViewModel = GetBranches();
-                returnResult = View("Index", returnViewModel);
+                    // Return to index.
+                    var returnViewModel = GetBranches();
+                    returnResult = View("Index", returnViewModel);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex);
+                    Response.StatusCode = 400;
+                    returnResult = View("New", viewModel);
+                }
             }
             else
             {
@@ -140,19 +150,28 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                // Save to database.
-                var branchHead = _userService.Get(viewModel.HeadOfBranch.Id);
-                var branchToUpdate = _branchService.Get(viewModel.Id.Value);
-                branchToUpdate.Name = viewModel.Name;
-                branchToUpdate.BranchHead = branchHead;
-                _branchService.Save(branchToUpdate);
-                TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Success,
-                    "Successfully updated branch");
+                try
+                {
+                    // Save to database.
+                    var branchHead = _userService.Get(viewModel.HeadOfBranch.Id);
+                    var branchToUpdate = _branchService.Get(viewModel.Id.Value);
+                    branchToUpdate.Name = viewModel.Name;
+                    branchToUpdate.BranchHead = branchHead;
+                    _branchService.Save(branchToUpdate);
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Success,
+                        "Successfully updated branch");
 
-                // Return to index.
-                var returnViewModel = GetBranches();
-                returnResult = View("Index", returnViewModel);
+                    // Return to index.
+                    var returnViewModel = GetBranches();
+                    returnResult = View("Index", returnViewModel);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex);
+                    Response.StatusCode = 400;
+                    returnResult = View("Update", viewModel);
+                }
             }
             else
             {
