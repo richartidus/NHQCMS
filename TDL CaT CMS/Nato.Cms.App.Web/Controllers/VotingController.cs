@@ -507,7 +507,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var permissionRole = additionalAccountRole.AccountPermissionRole();
                 if (permissionRole.HasValue &&
-                    !PermissionChecker.RoleHasPermission(additionalAccountRole.AccountPermissionRole().Value, Permission.VotingVoteOnChangeProposals))
+                    !PermissionChecker.RoleHasPermission(permissionRole.Value, Permission.VotingVoteOnChangeProposals))
                 {
                     documentOwners.Remove(additionalAccountRole);
                 }
