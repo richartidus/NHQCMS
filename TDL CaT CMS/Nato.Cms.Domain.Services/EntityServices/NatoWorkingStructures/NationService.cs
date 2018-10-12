@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
@@ -26,11 +27,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
         /// <param name="unitOfWork">Unit of work for access to the database.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        /// <param name="permissionChecker">Permission checker.</param>
         public NationService(
             UnitOfWork unitOfWork,
             ISharePointWebService sharePointWebService,
-            IReleasabilityService releasabilityService)
-            : base(unitOfWork, sharePointWebService)
+            IReleasabilityService releasabilityService,
+            PermissionChecker permissionChecker)
+            : base(unitOfWork, sharePointWebService, permissionChecker)
         {
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
