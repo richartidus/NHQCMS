@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
@@ -29,13 +30,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger"><see cref="ILogger"/> to write log messages to.</param>
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
         /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
+        /// <param name="permissionChecker">Permission Checker.</param>
         public SupportStaffController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            ISharePointWebService sharePointWebService)
+            ISharePointWebService sharePointWebService,
+            PermissionChecker permissionChecker)
             : base(logger, unitOfWork)
         {
-            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
+            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService, permissionChecker);
         }
 
         /// <summary>
