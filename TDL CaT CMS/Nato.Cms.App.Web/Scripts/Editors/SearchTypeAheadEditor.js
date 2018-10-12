@@ -1,16 +1,25 @@
 ﻿'use strict';
+/**
+ * Sets up the search box to return the sreuslts of the search
+ * @param {object} editorSelector - The editor selector.
+ * @param {string} url - The url of the controller action to post the search terms to.
+ */
 function SearchTypeAheadEditor(editorSelector, url) {
-    ///<summary>Sets up the search box to return the results of the search</summary>
 
-    /// <field name="_editor" type="Object">jQuery object of the editor.</field>
+    /** _editor - The editor selector. */
     var _editor = $(editorSelector);
 
-    /// <field name="_url" type="String">The url to provide the search terms to.</field>
+    /** _url - The url to provide the search terms to. */
     var _url = url;
 
-    /// <field name="_value" type="Integer">Stores the value of the search result.</field>
+    /** _value - The value to set when getting the selecting an item from the search results. */
     var _value = $(editorSelector + "_Id");
 
+    /**
+     * Provides the search results to the user.
+     * @param {string} request - The search terms.
+     * @param {JSON} response - The results of the search.
+     */
     var _autoCompleteRetrieveAction = function (request, response) {
 
         var _userSearchSuccess = function (data) {
@@ -47,11 +56,12 @@ function SearchTypeAheadEditor(editorSelector, url) {
         });
 }
 
+/**
+ * Initialises the input field provided.
+ * @param {object} editorSelector - The editor selector.
+ * @param {string} url - The url of the controller method to post the search terms to.
+ */
 SearchTypeAheadEditor.initialise = function (editorSelector, url) {
-    /// Initialises the input field provided.
-    /// <param name="editor">The Id of the input field to provide search results to.</param>
-    /// <param name="url">The url to provide the search terms to.</param>
-    /// <returns type="Object">The created editor JS object.</returns>
 
     var editorJsInstance = new SearchTypeAheadEditor(editorSelector, url);
     return editorJsInstance;
