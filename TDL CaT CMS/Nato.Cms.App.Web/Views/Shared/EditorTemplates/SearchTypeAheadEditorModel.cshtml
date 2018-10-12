@@ -1,10 +1,10 @@
 ﻿@model Nato.Cms.App.Web.Models.Editors.SearchTypeAheadEditor.SearchTypeAheadEditorModel
 @{ 
     // Unique ID for use in view and JS; used to identify the editor instance.
-    var editorHtmlId = $"{Html.IdForModel()}-editor";
+    var editorHtmlId = $"{Html.IdForModel()}";
 }
 
 @Html.HiddenFor(model => model.Id)
 
-<input id="@editorHtmlId" placeholder="Type users name..." type="text" class="form-control" />
+<input id="@editorHtmlId" placeholder="Type users name..." type="text" class="form-control" required/>
 @Html.ValidationMessageFor(model => model.Id)

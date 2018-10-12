@@ -3,7 +3,7 @@ function SearchTypeAheadEditor(editor, url) {
     ///<summary>Sets up the search box to return the results of the search</summary>
 
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
-    var _editor = $(editor + "-editor");
+    var _editor = $(editor);
 
     /// <field name="_url" type="String">The url to provide the search terms to.</field>
     var _url = url;
