@@ -100,8 +100,9 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
         /// <returns><see cref="DocumentOwner"/>s for voting.</returns>
         public IEnumerable<DocumentOwner> GetOwnersForVoting()
         {
-            IQueryable<DocumentOwner> documentOwners = GetAll()
-                .Where(owner => owner.CanVote);
+            var documentOwners = GetAll()
+                .ToList()
+                .Where(owner => owner.CanVote == true);
 
             var additionalAccountRoles = UnitOfWork.GetRepository<AdditionalAccountRole>()
                 .Get()
@@ -119,7 +120,8 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
                     !_permissionChecker.RoleHasPermission(permissionRole.Value, Permission.VotingVoteOnChangeProposals))
                 {
                     documentOwners = documentOwners
-                        .Where(owner => owner.Id != additionalAccountRole.Id);
+                        .Where(owner => owner.Id != additionalAccountRole.Id)
+                        .ToList();
                 }
             }
 
