@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
 
             foreach (var additionalAccountRole in additionalAccountRoles)
             {
-                if (!documentOwners.Select(owner => owner.Id).Contains(additionalAccountRole.Id))
+                if (!documentOwners.Any(owner => owner.Id == additionalAccountRole.Id))
                 {
                     continue;
                 }
