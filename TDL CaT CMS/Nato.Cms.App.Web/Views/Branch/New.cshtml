@@ -43,7 +43,7 @@
     <script type="text/javascript">
         $(document).ready(function () {
             // <summary>Initialises the SearchTypeAheadEditor.</summary>
-            SearchTypeAheadEditor.initialise('#@Html.IdFor(model => model.HeadOfBranch)', '@Url.Action("SearchForBranchHead", "Branch")');
+            SearchTypeAheadEditor.initialise('#@Html.IdFor(model => model.HeadOfBranch)', '@Url.Action("SearchForBranchHead", "Branch")', null);
         });
     </script>
 }
