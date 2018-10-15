@@ -53,12 +53,13 @@ function SearchTypeAheadEditor(editorSelector, url, customOptions) {
             event.preventDefault();
             _value.val(ui.item.value);
             _editor.val(ui.item.label);
-        }
+        },
+        placeholder: "Search..."
     };
 
     var _options = $.extend({}, SearchTypeAheadEditor.defaults, customOptions);
-
     _editor.autocomplete(_options);
+    _editor.attr("placeholder", _options.placeholder);
 }
 
 /**
