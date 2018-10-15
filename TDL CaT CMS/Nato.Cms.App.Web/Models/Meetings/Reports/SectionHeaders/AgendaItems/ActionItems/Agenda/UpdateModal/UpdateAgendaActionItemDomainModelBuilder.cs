@@ -4,6 +4,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.UpdateModal
@@ -38,10 +39,14 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public UpdateAgendaActionItemDomainModelBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        /// <param name="permissionChecker">Permission Checker.</param>
+        public UpdateAgendaActionItemDomainModelBuilder(
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService,
+            PermissionChecker permissionChecker)
         {
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
-            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork, sharePointWebService);
+            _documentOwnerService = new DocumentOwnerService<DocumentOwner>(unitOfWork, sharePointWebService, permissionChecker);
         }
 
         /// <summary>

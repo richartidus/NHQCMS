@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
@@ -29,10 +30,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public MultinationalOrganisationController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        /// <param name="permissionChecker">Permission Checker.</param>
+        public MultinationalOrganisationController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService,
+            PermissionChecker permissionChecker)
             : base(logger, unitOfWork)
         {
-            _multinationalOrganisationService = new MultinationalOrganisationService(unitOfWork, sharePointWebService);
+            _multinationalOrganisationService = new MultinationalOrganisationService(unitOfWork, sharePointWebService, PermissionChecker);
         }
 
         /// <summary>

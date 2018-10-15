@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 
@@ -47,7 +48,11 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public AccessRequestViewModelBuilder(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        /// <param name="permissionChecker">Permission Checker.</param>
+        public AccessRequestViewModelBuilder(
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService,
+            PermissionChecker permissionChecker)
         {
             if (sharePointWebService == null)
             {
@@ -55,8 +60,8 @@ namespace Nato.Cms.App.Web.Models.Users
             }
 
             _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
-            _supportStaffService = new SupportStaffService(_unitOfWork, sharePointWebService);
-            _multinationalOrganisationService = new MultinationalOrganisationService(_unitOfWork, sharePointWebService);
+            _supportStaffService = new SupportStaffService(_unitOfWork, sharePointWebService, permissionChecker);
+            _multinationalOrganisationService = new MultinationalOrganisationService(_unitOfWork, sharePointWebService, permissionChecker);
         }
 
         /// <summary>

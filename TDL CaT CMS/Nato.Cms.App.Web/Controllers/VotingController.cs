@@ -16,6 +16,8 @@ using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.EntityServices.Voting;
 using Nato.Cms.Logging;
 
@@ -37,6 +39,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RevisionVotingPeriodLinkService _revisionVotingPeriodLinkService;
 
         /// <summary>
+        /// Service for interaction with <see cref="DocumentOwner"/> entities.
+        /// </summary>
+        private readonly IDocumentOwnerService<DocumentOwner> _documentOwnerService;
+
+        /// <summary>
         /// The participating entity of the <see cref="User"/>.
         /// </summary>
         private DocumentOwner _userParticipatingEntity;
@@ -46,13 +53,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="documentOwnerService">Service for interaction with <see cref="DocumentOwner"/> entities.</param>
         public VotingController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IDocumentOwnerService<DocumentOwner> documentOwnerService)
             : base(logger, unitOfWork)
         {
             _revisionVotingPeriodLinkService = new RevisionVotingPeriodLinkService(unitOfWork);
             _votingPeriodService = new VotingPeriodService(unitOfWork);
+            _documentOwnerService = documentOwnerService
+                ?? throw new ArgumentNullException(nameof(documentOwnerService), "Cannot be null.");
         }
 
         /// <summary>
@@ -171,9 +182,9 @@ namespace Nato.Cms.App.Web.Controllers
                     AvailableVotingPeriods = new SelectList(availableVotingPeriods, "Id", "MeetingNumber")
                 };
 
-                var votingEntities = GetRepository<DocumentOwner>()
-                    .Get()
-                    .Where(documentOwner => documentOwner.CanVote)
+                // Gets all the voting entities.
+                var votingEntities = _documentOwnerService
+                    .GetOwnersForVoting()
                     .OrderBy(documentOwner => documentOwner.Abbreviation)
                     .ToDictionary(k => k.Id, v => v.Abbreviation);
 

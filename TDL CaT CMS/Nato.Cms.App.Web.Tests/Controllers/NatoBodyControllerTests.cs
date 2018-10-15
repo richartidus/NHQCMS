@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -82,7 +83,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Returns(natoBodies);
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var viewResult = controller.Index() as ViewResult;
             var viewModel = viewResult.Model as IEnumerable<NatoBodyViewModel>;
 
@@ -106,7 +107,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Returns(natoBodies);
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var viewResult = controller.Index() as ViewResult;
             var viewModel = viewResult.Model as IEnumerable<NatoBodyViewModel>;
 
@@ -133,7 +134,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
             _mockUnitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var viewModel = AlliedCommandTransformationViewModel;
             controller.New(viewModel);
             var newBody = natoBodies.First();
@@ -155,7 +156,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
             _mockUnitOfWork.RegisterMockRepository(documentOwnerRepository.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var viewModel = AlliedCommandTransformationViewModel;
             var redirectResult = controller.New(viewModel) as RedirectToRouteResult;
 
@@ -173,7 +174,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()));
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.New(AlliedCommandTransformationViewModel) as ViewResult;
@@ -204,7 +205,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
             _mockUnitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             var view = controller.Update(expectedId) as ViewResult;
             var model = view.Model as NatoBodyViewModel;
@@ -226,7 +227,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
             _mockUnitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var redirectResult = controller.Update(AlliedCommandTransformationViewModel) as RedirectToRouteResult;
 
             Assert.AreEqual("Index", redirectResult.RouteValues["action"]);
@@ -241,7 +242,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var repo = UnitOfWorkMocker.MockNatoBodySetup().Object;
             _mockUnitOfWork.RegisterMockRepository(repo);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             controller.ModelState.AddModelError("Test", "Error");
             var result = controller.Update(AlliedCommandTransformationViewModel) as ViewResult;
 
@@ -263,7 +264,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
             _mockUnitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             controller.Update(AlliedCommandTransformationViewModel);
 
             Assert.AreEqual(AlliedCommandTransformationViewModel.Id, savedDomainModel.Id);
@@ -283,7 +284,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Returns(AlliedCommandTransformationDomainModel);
             _mockUnitOfWork.RegisterMockRepository(repo.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var actionResult = controller.Archive(AlliedCommandTransformationViewModel.Id) as ViewResult;
             var viewModel = actionResult.Model as NatoBodyViewModel;
 
@@ -304,7 +305,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Archive(It.IsAny<int>()));
             _mockUnitOfWork.RegisterMockRepository(repo.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var expectedRedirect = controller.Archive(AlliedCommandTransformationViewModel) as RedirectToRouteResult;
             Assert.AreEqual("Index", expectedRedirect.RouteValues["action"]);
         }
@@ -320,7 +321,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Returns(AlliedCommandTransformationDomainModel);
             _mockUnitOfWork.RegisterMockRepository(repo.Object);
 
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             controller.Archive(AlliedCommandTransformationViewModel);
 
             repo.Verify(repository => repository.Archive(It.IsAny<NatoBody>(), true));

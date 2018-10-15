@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
@@ -184,7 +185,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<INatoAgencyService>(),
                 MockObject.Get<ISupportStaffService>(),
                 MockObject.Get<IMultinationalOrganisationService>(),
-                MockObject.Get<INatoBodyService>());
+                MockObject.Get<INatoBodyService>(),
+                MockObject.Get<PermissionChecker>());
 
             return controller;
         }

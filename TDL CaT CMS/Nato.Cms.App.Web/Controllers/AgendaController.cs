@@ -45,6 +45,7 @@ using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.Ag
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
@@ -120,13 +121,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="classificationService">Service for interaction with <see cref="Classification"/> entities.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityMembersViewModelBuilder">Builder for building the Releasability members view model.</param>
+        /// <param name="permissionChecker">Permission checker.</param>
         public AgendaController(
             ILogger logger,
             UnitOfWork unitOfWork,
             ISharePointWebService sharePointWebService,
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
-            ReleasabilityMembersViewModelBuilder releasabilityMembersViewModelBuilder)
+            ReleasabilityMembersViewModelBuilder releasabilityMembersViewModelBuilder,
+            PermissionChecker permissionChecker)
             : base(logger, unitOfWork)
         {
             _agendaService = new AgendaService(unitOfWork);
@@ -136,7 +139,7 @@ namespace Nato.Cms.App.Web.Controllers
             _agendaActionService = new AgendaActionService(unitOfWork);
             _agendaActionItemService = new AgendaActionItemService(unitOfWork);
             _releasabilityEditorModelBuilder = new ReleasabilityEditorModelBuilder(releasabilityService, releasabilityMembersViewModelBuilder);
-            _updateAgendaActionItemDomainModelBuilder = new UpdateAgendaActionItemDomainModelBuilder(unitOfWork, sharePointWebService);
+            _updateAgendaActionItemDomainModelBuilder = new UpdateAgendaActionItemDomainModelBuilder(unitOfWork, sharePointWebService, permissionChecker);
             _classificationService = classificationService;
             _classificationEditorModelBuilder = new ClassificationEditorModelBuilder(classificationService);
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);

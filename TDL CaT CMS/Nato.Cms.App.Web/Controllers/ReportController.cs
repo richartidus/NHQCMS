@@ -47,6 +47,7 @@ using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.Ag
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
@@ -128,6 +129,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="nationService">Service for interaction with <see cref="Nation"/> entities.</param>
         /// <param name="communityService">Service for interaction with <see cref="Community"/> entities.</param>
+        /// <param name="permissionChecker">Permission Checker.</param>
         public ReportController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -135,7 +137,8 @@ namespace Nato.Cms.App.Web.Controllers
             IClassificationService classificationService,
             IReleasabilityService releasabilityService,
             INationService nationService,
-            ICommunityService communityService)
+            ICommunityService communityService,
+            PermissionChecker permissionChecker)
             : base(logger, unitOfWork)
         {
             _recordService = new RecordService(unitOfWork);
@@ -144,8 +147,8 @@ namespace Nato.Cms.App.Web.Controllers
             _recordReferenceService = new RecordReferenceService(unitOfWork);
             _recordActionService = new RecordActionService(unitOfWork);
             _recordActionItemService = new RecordActionItemService(unitOfWork);
-            _newRecordActionItemDomainModelBuilder = new NewRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService);
-            _updateRecordActionItemDomainModelBuilder = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService);
+            _newRecordActionItemDomainModelBuilder = new NewRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService, permissionChecker);
+            _updateRecordActionItemDomainModelBuilder = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService, permissionChecker);
             var releasabilityMembersViewModelBuilder = new ReleasabilityMembersViewModelBuilder(communityService, nationService);
             _releasabilityEditorModelBuilder = new ReleasabilityEditorModelBuilder(releasabilityService, releasabilityMembersViewModelBuilder);
             _classificationEditorModelBuilder = new ClassificationEditorModelBuilder(classificationService);

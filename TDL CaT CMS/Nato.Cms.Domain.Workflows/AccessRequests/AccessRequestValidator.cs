@@ -4,6 +4,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -29,11 +30,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="viewModel">The access request to be validated.</param>
         /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public AccessRequestValidator(IAccessRequestViewModel viewModel, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        /// <param name="permissionChecker">Permission checker.</param>
+        public AccessRequestValidator(
+            IAccessRequestViewModel viewModel,
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService,
+            PermissionChecker permissionChecker)
             : base(viewModel, unitOfWork)
         {
             _accessRequest = viewModel;
-            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
+            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService, permissionChecker);
         }
 
         /// <summary>

@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
@@ -66,7 +67,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             try
             {
-                var natoBody = new NatoBodyService(null, MockObject.Get<ISharePointWebService>());
+                var natoBody = new NatoBodyService(null, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -83,7 +84,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void Save_GivenExistingName_ThrowsModelInvalidException()
         {
             var natoBodyToSave = new NatoBody("Allied Command Operations");
-            var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             try
             {
@@ -107,7 +108,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             {
                 Abbreviation = "ACO"
             };
-            var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             try
             {
@@ -131,7 +132,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 Abbreviation = "UNB"
             };
 
-            var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             natoBodyService.Save(natoBodyToSave);
 
             _mockNatoBodyRepo.Verify(repo => repo.Save(natoBodyToSave), Times.Once);
@@ -148,7 +149,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             natoBodyToSave.Name = "Unique Test Nation";
             natoBodyToSave.Abbreviation = "UTN";
 
-            var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             natoBodyService.Save(natoBodyToSave);
 
             _mockNatoBodyRepo.Verify(repo => repo.Save(natoBodyToSave));
