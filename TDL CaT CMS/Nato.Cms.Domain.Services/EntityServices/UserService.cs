@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             var searchTerm = searchParts.FirstOrDefault();
 
             var query = usersQuery;
-            
+
             // If there is another search term to search for, add Where clause to the query.
             if (searchTerm != null)
             {
