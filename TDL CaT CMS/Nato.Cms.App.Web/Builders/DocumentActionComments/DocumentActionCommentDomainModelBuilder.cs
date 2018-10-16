@@ -1,5 +1,6 @@
 ﻿using System;
 using Nato.Cms.App.Web.Models.DocumentActionComments;
+using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
@@ -19,6 +20,11 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         /// The <see cref="CommentViewModel"/> to build the <see cref="DocumentActionComment"/> with.
         /// </summary>
         private CommentViewModel _viewModel;
+
+        /// <summary>
+        /// The <see cref="BreakSilenceViewModel"/> to build the <see cref="DocumentActionComment"/> with.
+        /// </summary>
+        private BreakSilenceViewModel _BreakSilenceViewModel;
 
         /// <summary>
         /// The author of the <see cref="DocumentActionComment"/>.
@@ -47,6 +53,17 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         }
 
         /// <summary>
+        /// Method for setting the <see cref="BreakSilenceViewModel"/> to build the <see cref="DocumentActionComment"/> with.
+        /// </summary>
+        /// <param name="viewModel">The <see cref="BreakSilenceViewModel"/> to build the <see cref="DocumentActionComment"/> with.</param>
+        /// <returns>This builder.</returns>
+        public DocumentActionCommentDomainModelBuilder SetViewModel(BreakSilenceViewModel viewModel)
+        {
+            _BreakSilenceViewModel = viewModel;
+            return this;
+        }
+
+        /// <summary>
         /// Method for setting the author of the <see cref="DocumentActionComment"/>.
         /// </summary>
         /// <param name="user">The author of the <see cref="DocumentActionComment"/>.</param>
@@ -64,14 +81,22 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         public DocumentActionComment Build()
         {
             Validate();
+            var comment = new DocumentActionComment();
+            comment.TimeSubmitted = DateTime.UtcNow;
+            comment.Document = GetDocumentForComment();
 
-            return new DocumentActionComment()
+            if (_viewModel == null)
             {
-                Document = GetDocumentForComment(),
-                Comment = _viewModel.Comment,
-                TimeSubmitted = DateTime.UtcNow,
-                Author = _author
-            };
+                comment.Author = _author;
+                comment.Comment = _BreakSilenceViewModel.Comment;
+            }
+            else if (_BreakSilenceViewModel == null)
+            {
+                comment.Comment = _viewModel.Comment;
+                comment.Author = _author;
+            }
+
+            return comment;
         }
 
         /// <summary>
@@ -80,7 +105,17 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         /// <returns>The <see cref="ImsDocument"/> that the <see cref="DocumentActionComment"/> is for.</returns>
         private ImsDocument GetDocumentForComment()
         {
-            return _imsDocumentService.Get(_viewModel.DocumentId.Value);
+            var document = default(ImsDocument);
+            if (_viewModel == null)
+            {
+                document = _imsDocumentService.Get(_BreakSilenceViewModel.Id);
+            }
+            else
+            {
+                document = _imsDocumentService.Get(_viewModel.DocumentId.Value);
+            }
+
+            return document;
         }
 
         /// <summary>
@@ -88,9 +123,10 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         /// </summary>
         private void Validate()
         {
-            if (_viewModel == null)
+            if (_viewModel == null &&
+                _BreakSilenceViewModel == null)
             {
-                throw new ArgumentNullException(nameof(_viewModel), "Cannot be null.");
+                throw new ArgumentNullException($"{nameof(_viewModel)} or {nameof(_BreakSilenceViewModel)}", "Must be set.");
             }
 
             if (_author == null)
