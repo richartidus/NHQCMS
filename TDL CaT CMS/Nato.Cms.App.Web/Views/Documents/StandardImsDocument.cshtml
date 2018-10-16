@@ -137,6 +137,16 @@
                 new { id = Model.Id },
                 new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
         }
+        @if (Model.CanBreakSilence)
+        {
+            @Ajax.ModalLink(
+                "Break Silence",
+                "Break Silence",
+                "BreakSilenceModal",
+                "Documents",
+                new { id = Model.Id },
+                new { @class = "btn btn-danger" })
+        }
 
         @Ajax.ModalLink(
             "Comments",
