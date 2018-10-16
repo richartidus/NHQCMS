@@ -10,6 +10,12 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     public interface IImsDocumentService : IBaseDbEntityService<ImsDocument>
     {
         /// <summary>
+        /// Method for breaking the silence on an <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="imsDocument">The document to break the silence on.</param>
+        void BreakSilence(ImsDocument imsDocument);
+
+        /// <summary>
         /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.
         /// </summary>
         void CommentPeriodOrSilenceProcedureCheck();
