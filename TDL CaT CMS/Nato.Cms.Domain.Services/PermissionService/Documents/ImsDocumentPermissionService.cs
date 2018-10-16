@@ -71,11 +71,31 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status != RevisionStatus.ApprovedForComments,
+                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.ActionOfficers.Select(officer => officer.Id).Contains(user.Id) ||
                 imsDocument.OriginatingUser.Id == user.Id),
                 imsDocument.EndOfCommentOrSilence > DateTime.UtcNow
+            };
+
+            return rulesToValidate.TrueForAll(rule => rule);
+        }
+
+        /// <summary>
+        /// Method for checking to see if the given <see cref="User"/> has permission to break silence on the given <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="imsDocument">The document to check.</param>
+        /// <param name="user">The user to check permissions for.</param>
+        /// <returns>True if the user can break the silence.</returns>
+        public bool CanBreakSilence(ImsDocument imsDocument, User user)
+        {
+            var rulesToValidate = new List<bool>()
+            {
+                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
+                imsDocument.ActionType != ImsDocumentActionType.None,
+                (imsDocument.ActionOfficers.Select(officer => officer.Id).Contains(user.Id) ||
+                imsDocument.OriginatingUser.Id == user.Id),
+                imsDocument.SilenceBroken == false
             };
 
             return rulesToValidate.TrueForAll(rule => rule);
