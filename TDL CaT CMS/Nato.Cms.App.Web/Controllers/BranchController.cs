@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Branch;
@@ -107,7 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (ModelInvalidException ex)
                 {
-                    ModelState.AddModelError(string.Empty, ex);
+                    ModelState.AddModelErrors(ex.ModelErrors);
                     Response.StatusCode = 400;
                     returnResult = View("New", viewModel);
                 }
@@ -168,7 +169,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (ModelInvalidException ex)
                 {
-                    ModelState.AddModelError(string.Empty, ex);
+                    ModelState.AddModelErrors(ex.ModelErrors);
                     Response.StatusCode = 400;
                     returnResult = View("Update", viewModel);
                 }
