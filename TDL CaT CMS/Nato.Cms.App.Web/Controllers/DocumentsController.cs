@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Builders.DocumentActionComments;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -115,6 +116,16 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ImsDocumentPermissionService _imsDocumentPermissionService;
 
         /// <summary>
+        /// Service for interaction with <see cref="DocumentActionComment"/> entities.
+        /// </summary>
+        private readonly IDocumentActionCommentService _documentActionCommentService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Notification"/> entities.
+        /// </summary>
+        private readonly INotificationService _notificationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -132,6 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
+        /// <param name="documentActionCommentService">Service for interaction with <see cref="DocumentActionComment"/> entities.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -147,7 +159,8 @@ namespace Nato.Cms.App.Web.Controllers
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder,
             IImsDocumentService imsDocumentService,
-            ImsDocumentPermissionService imsDocumentPermissionService)
+            ImsDocumentPermissionService imsDocumentPermissionService,
+            IDocumentActionCommentService documentActionCommentService)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -163,6 +176,8 @@ namespace Nato.Cms.App.Web.Controllers
                 unitOfWork,
                 PermissionChecker,
                 documentRevisionService);
+            _notificationService = notificationService
+                ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
             _collaborationMailBuilder = collaborationMailSender;
             _collaborationService = collaborationService;
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -179,6 +194,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
             _imsDocumentPermissionService = imsDocumentPermissionService
                 ?? throw new ArgumentNullException(nameof(imsDocumentPermissionService), "Cannot be null.");
+            _documentActionCommentService = documentActionCommentService
+                ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null.");
         }
 
         /// <summary>
@@ -313,6 +330,58 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for getting the Break Silence Modal.
+        /// </summary>
+        /// <param name="id">The Id of the Docuemnt to break the silence for.</param>
+        /// <returns>The break silence modal.</returns>
+        [HttpGet]
+        public ActionResult BreakSilenceModal(int id)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(id);
+            if (_imsDocumentPermissionService.CanBreakSilence(document, GetCurrentUser()))
+            {
+                returnResult = PartialView("_BreakSilenceModal", new BreakSilenceViewModel(id));
+            }
+            else
+            {
+                throw new MissingPermissionException("You do not have permission to break silence on this Comment Period / Silence Procedure");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for breaking silence on an active Comment Period / Silence Procedure.
+        /// </summary>
+        /// <param name="viewModel">The view model to get the details of the silence break from.</param>
+        /// <returns>Action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult BreakSilence(BreakSilenceViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(viewModel.Id);
+            if (_imsDocumentPermissionService.CanBreakSilence(document, GetCurrentUser()))
+            {
+                var comment = new DocumentActionCommentDomainModelBuilder(_imsDocumentService)
+                    .SetViewModel(viewModel)
+                    .SetAuthor(GetCurrentUser())
+                    .Build();
+                _documentActionCommentService.Save(comment);
+                _imsDocumentService.BreakSilence(document);
+                var notificationMessage = string.Format("Silence has been broken on Document: {0}. Reason: {1}", document.DocumentNumber, viewModel.Comment);
+                NotifyActionOfficersAndOriginator(document, notificationMessage);
+            }
+            else
+            {
+                throw new MissingPermissionException("You do not have permission to break silence on this Comment Period / Silence Procedure.");
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -1275,6 +1344,40 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for notifying the action officers and originator with the message provided.
+        /// </summary>
+        /// <param name="document">The document to link to the notification and to get the action officers and originator from to notify.</param>
+        /// <param name="message">The body of the notification.</param>
+        public void NotifyActionOfficersAndOriginator(ImsDocument document, string message)
+        {
+            var currentUser = GetCurrentUser();
+            var usersToNotify = document
+                .ActionOfficers
+                .ToList();
+            usersToNotify.Add(document.OriginatingUser);
+
+            // In case the originator is also an action officer.
+            usersToNotify.Distinct();
+
+            if (usersToNotify.Contains(currentUser))
+            {
+                usersToNotify.Remove(currentUser);
+            }
+
+            foreach (var userToNotify in usersToNotify)
+            {
+                _notificationService.SendNotification(
+                    userToNotify,
+                    document.Group,
+                    Notification.Categories.Action,
+                    message,
+                    "Documents",
+                    "Document",
+                    document.Id);
+            }
         }
 
         /// <summary>
