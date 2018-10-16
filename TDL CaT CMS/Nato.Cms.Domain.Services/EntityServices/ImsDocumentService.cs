@@ -33,6 +33,16 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for breaking the silence on an <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="imsDocument">The document to break the silence on.</param>
+        public void BreakSilence(ImsDocument imsDocument)
+        {
+            imsDocument.SilenceBroken = true;
+            Save(imsDocument);
+        }
+
+        /// <summary>
         /// Method for checking if an <see cref="ImsDocument"/> has passed it's Silence Procedure or For Comments Procedure.
         /// </summary>
         /// <param name="documents">The <see cref="ImsDocument"/> to notify the action officers for.</param>
