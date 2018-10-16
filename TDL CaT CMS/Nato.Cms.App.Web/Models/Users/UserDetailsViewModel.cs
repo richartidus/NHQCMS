@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Models.Users
             {
                 NatoOrganisationName = user.Organisation;
 
-                if (user.AssociatedBody != null && user.AssociatedBody is SupportStaff)
+                if (user.IsNatoSupportStaff())
                 {
                     NatoOrganisationName = "NHQC3S";
                     SupportStaffName = user.AssociatedBody.Name;
