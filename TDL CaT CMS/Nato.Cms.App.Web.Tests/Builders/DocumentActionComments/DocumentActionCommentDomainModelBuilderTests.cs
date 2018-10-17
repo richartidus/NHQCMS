@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("_viewModel", ex.ParamName);
+                Assert.AreEqual("_viewModel or _BreakSilenceViewModel", ex.ParamName);
             }
         }
 
