@@ -24,17 +24,21 @@ namespace Nato.Cms.App.Web.Models.Nations
         private Nation _nation;
 
         /// <summary>
+        /// The view model that will be reconstructed.
+        /// </summary>
+        /// <remarks>
+        /// Only set in instances of an error, rebuilds the communities in the view model.
+        /// </remarks>
+        private NationViewModel _viewModel;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="NationViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for access to the database.</param>
         public NationViewModelBuilder(UnitOfWork unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), $"The unit of work cannot be null.");
-            }
-
-            _unitOfWork = unitOfWork;
+            _unitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), $"The unit of work cannot be null.");
         }
 
         /// <summary>
@@ -45,7 +49,17 @@ namespace Nato.Cms.App.Web.Models.Nations
         public NationViewModelBuilder WithDomainModel(Nation nation)
         {
             _nation = nation;
+            return this;
+        }
 
+        /// <summary>
+        /// Method for setting the view model, used in instances of an error, rebuilds the communities panel.
+        /// </summary>
+        /// <param name="viewModel">The view model to rebuild.</param>
+        /// <returns>This builder.</returns>
+        public NationViewModelBuilder WithViewModel(NationViewModel viewModel)
+        {
+            _viewModel = viewModel;
             return this;
         }
 
@@ -55,35 +69,46 @@ namespace Nato.Cms.App.Web.Models.Nations
         /// <returns>View model constructed from the values provided.</returns>
         public NationViewModel Build()
         {
-            var viewModel = new NationViewModel();
+            var viewModel = default(NationViewModel);
 
-            // If the domain model has not been provided, construct a new model.
-            if (_nation == null)
+            // If _viewModel is null, construct a new view model.
+            if (_viewModel == null)
             {
-                viewModel.Communities = GetCommunitiesList();
+                viewModel = new NationViewModel();
+
+                // If the domain model has not been provided, construct a new model.
+                if (_nation == null)
+                {
+                    viewModel.Communities = GetCommunitiesList();
+                }
+                else
+                {
+                    viewModel.Id = _nation.Id;
+                    viewModel.Abbreviation = _nation.Abbreviation;
+                    viewModel.Name = _nation.Name;
+                    viewModel.ShortAbbreviation = _nation.ShortAbbreviation;
+                    viewModel.Communities = GetCommunitiesForExistingNation();
+                    viewModel.CommunityNames = _nation.Communities.Select(community => community.Name);
+
+                    if (_nation.Releasabilities != null)
+                    {
+                        viewModel.ReleasabilityNames = _nation.Releasabilities
+                            .OrderBy(releasability => releasability.DisplayName)
+                            .Where(releasability => releasability.OriginatorsChoice == false)
+                            .Select(releasability => releasability.DisplayName);
+
+                        viewModel.OriginatorsChoicesNames = _nation.Releasabilities
+                            .OrderBy(releasability => releasability.DisplayName)
+                            .Where(releasability => releasability.OriginatorsChoice)
+                            .Select(releasability => releasability.DisplayName)
+                            .Distinct();
+                    }
+                }
             }
             else
             {
-                viewModel.Id = _nation.Id;
-                viewModel.Abbreviation = _nation.Abbreviation;
-                viewModel.Name = _nation.Name;
-                viewModel.ShortAbbreviation = _nation.ShortAbbreviation;
-                viewModel.Communities = GetCommunitiesForExistingNation();
-                viewModel.CommunityNames = _nation.Communities.Select(community => community.Name);
-
-                if (_nation.Releasabilities != null)
-                {
-                    viewModel.ReleasabilityNames = _nation.Releasabilities
-                        .OrderBy(releasability => releasability.DisplayName)
-                        .Where(releasability => releasability.OriginatorsChoice == false)
-                        .Select(releasability => releasability.DisplayName);
-
-                    viewModel.OriginatorsChoicesNames = _nation.Releasabilities
-                        .OrderBy(releasability => releasability.DisplayName)
-                        .Where(releasability => releasability.OriginatorsChoice)
-                        .Select(releasability => releasability.DisplayName)
-                        .Distinct();
-                }
+                viewModel = _viewModel;
+                viewModel.Communities = GetCommunitiesList();
             }
 
             return viewModel;
