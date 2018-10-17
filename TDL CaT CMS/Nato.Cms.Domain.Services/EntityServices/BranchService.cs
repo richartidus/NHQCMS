@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (branch.BranchHead != null &&
                 !branch.BranchHead.IsNatoSupportStaff())
             {
-                throw new ModelInvalidException(nameof(branch.BranchHead), "Head of branch must be an Nhqc3s staff");
+                modelErrors.Add(nameof(branch.BranchHead), "Head of branch must be an NHQC3S staff member."));
             }
         }
     }
