@@ -31,6 +31,20 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
         }
 
+        public override void Archive(Community entityToArchive, bool archive = true)
+        {
+            base.Archive(entityToArchive, archive);
+
+            if (archive == true)
+            {
+                _releasabilityService.UpdateNoneReleasabilityArchivedCommunity(entityToArchive);
+            }
+            else
+            {
+                _releasabilityService.UpdateNoneReleasabilityNewCommunity(entityToArchive);
+            }
+        }
+
         /// <summary>
         /// Overriding save method to save all new <see cref="Community"/>s to the None <see cref="Releasability"/>.
         /// </summary>
