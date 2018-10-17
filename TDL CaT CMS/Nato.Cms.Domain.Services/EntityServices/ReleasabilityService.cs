@@ -42,6 +42,24 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for removing a community from the 'None' releasability.
+        /// </summary>
+        /// <param name="community">The community to remove.</param>
+        public void UpdateNoneReleasabilityArchivedCommunity(Community community)
+        {
+            var none = GetNoneReleasability();
+            var communities = new List<Community>();
+            communities.AddRange(none.Communities);
+            communities.Remove(community);
+            communities.Distinct();
+            none.Communities = communities;
+
+            // Set flag to true to allow None releasability to be updated.
+            _noneBeingUpdated = true;
+            Save(none);
+        }
+
+        /// <summary>
         /// Method for adding a <see cref="Nation"/> to the None <see cref="Releasability"/>.
         /// </summary>
         /// <param name="nation">The <see cref="Nation"/> to add to the None <see cref="Releasability"/>.</param>
