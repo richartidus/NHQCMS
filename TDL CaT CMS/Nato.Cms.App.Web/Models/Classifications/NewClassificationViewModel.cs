@@ -12,6 +12,7 @@ namespace Nato.Cms.App.Web.Models.Classifications
         /// Gets or sets the name of the Classification.
         /// </summary>
         [Required]
+        [MaxLength(60, ErrorMessage = "Cannot create classification with a name longer than 60 characters")]
         public string Name { get; set; }
     }
 }
