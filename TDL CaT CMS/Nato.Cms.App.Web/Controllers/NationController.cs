@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -12,7 +13,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller responsible for Nation views
+    /// Controller responsible for the management of <see cref="Nation"/>s.
     /// </summary>
     [RequireSuperUser]
     public class NationController : CmsController
@@ -46,7 +47,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _nationViewModelBuilder = new NationViewModelBuilder(unitOfWork);
             _nationDomainModelBuilder = new NationDomainModelBuilder(unitOfWork);
-            _nationService = nationService;
+            _nationService = nationService
+                ?? throw new ArgumentNullException(nameof(nationService), "Cannot be null.");
         }
 
         /// <summary>
@@ -111,22 +113,28 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")] NationViewModel viewModel)
         {
-            ActionResult view = View(viewModel);
+            var returnResult = default(ActionResult);
 
             if (ModelState.IsValid)
             {
                 try
                 {
                     _nationService.Create(_nationDomainModelBuilder.WithViewModel(viewModel).Build());
-                    view = RedirectToAction("Index");
+                    returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
                 {
                     ModelState.AddModelErrors(exception.ModelErrors);
+                    returnResult = View("New", _nationViewModelBuilder.WithViewModel(viewModel).Build());
                 }
             }
+            else
+            {
+                Response.StatusCode = 400;
+                returnResult = View("New", _nationViewModelBuilder.WithViewModel(viewModel).Build());
+            }
 
-            return view;
+            return returnResult;
         }
 
         /// <summary>
@@ -152,7 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Update(NationViewModel viewModel)
         {
-            ActionResult returnView = View(viewModel);
+            var returnResult = default(ActionResult);
 
             if (ModelState.IsValid)
             {
@@ -167,15 +175,21 @@ namespace Nato.Cms.App.Web.Controllers
                         .Build();
 
                     _nationService.Update(updatedNation, currentName);
-                    returnView = RedirectToAction("Index");
+                    returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
                 {
                     ModelState.AddModelErrors(exception.ModelErrors);
+                    returnResult = View("Update", _nationViewModelBuilder.WithViewModel(viewModel).Build());
                 }
             }
+            else
+            {
+                Response.StatusCode = 400;
+                returnResult = View("Update", _nationViewModelBuilder.WithViewModel(viewModel).Build());
+            }
 
-            return returnView;
+            return returnResult;
         }
 
         /// <summary>
