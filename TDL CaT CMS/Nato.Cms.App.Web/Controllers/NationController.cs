@@ -130,7 +130,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                Response.StatusCode = 400;
                 returnResult = View("New", _nationViewModelBuilder.WithViewModel(viewModel).Build());
             }
 
@@ -185,7 +184,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                Response.StatusCode = 400;
                 returnResult = View("Update", _nationViewModelBuilder.WithViewModel(viewModel).Build());
             }
 
