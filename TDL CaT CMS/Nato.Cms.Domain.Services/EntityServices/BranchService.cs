@@ -27,7 +27,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="modelErrors">Model errors raised.</param>
         protected override void Validate(Branch branch, Dictionary<string, string> modelErrors)
         {
-            base.Validate(branch, modelErrors);
             if (branch.BranchHead != null &&
                 !branch.BranchHead.IsNatoSupportStaff())
             {
