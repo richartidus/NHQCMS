@@ -13,7 +13,8 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// Method for breaking the silence on an <see cref="ImsDocument"/>.
         /// </summary>
         /// <param name="imsDocument">The document to break the silence on.</param>
-        void BreakSilence(ImsDocument imsDocument);
+        /// <param name="comment">The comment that was made during the silence break.</param>
+        void BreakSilence(ImsDocument imsDocument, DocumentActionComment comment);
 
         /// <summary>
         /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.

@@ -371,8 +371,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .SetViewModel(viewModel)
                     .SetAuthor(GetCurrentUser())
                     .Build();
-                _documentActionCommentService.Save(comment);
-                _imsDocumentService.BreakSilence(document);
+                _imsDocumentService.BreakSilence(document, comment);
                 var notificationMessage = $"Silence has been broken on Document: {document.DocumentNumber}. Reason: {viewModel.Comment}";
                 NotifyActionOfficersAndOriginator(document, notificationMessage);
             }
