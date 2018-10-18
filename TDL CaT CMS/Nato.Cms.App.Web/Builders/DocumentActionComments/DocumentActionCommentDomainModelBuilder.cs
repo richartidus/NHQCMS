@@ -1,6 +1,7 @@
 ﻿using System;
 using Nato.Cms.App.Web.Models.DocumentActionComments;
 using Nato.Cms.App.Web.Models.Documents;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
@@ -127,6 +128,11 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
                 _breakSilenceViewModel == null)
             {
                 throw new ArgumentNullException($"{nameof(_viewModel)} or {nameof(_breakSilenceViewModel)}", "Must be set.");
+            }
+            else if (_viewModel != null &&
+                _breakSilenceViewModel != null)
+            {
+                throw new BuilderException("Cannot resolve which view model to use.", $"{nameof(_viewModel)} and {nameof(_breakSilenceViewModel)}");
             }
 
             if (_author == null)

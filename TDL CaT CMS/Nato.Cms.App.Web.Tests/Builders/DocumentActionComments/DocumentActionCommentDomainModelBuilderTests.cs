@@ -3,7 +3,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Builders.DocumentActionComments;
 using Nato.Cms.App.Web.Models.DocumentActionComments;
+using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Tests.MockModels;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -69,7 +71,29 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("_viewModel or _BreakSilenceViewModel", ex.ParamName);
+                Assert.AreEqual("_viewModel or _breakSilenceViewModel", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when you set both view models in the builder is throws a <see cref="BuilderException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_SettingBothViewModels_ThrowsBuilderException()
+        {
+            try
+            {
+                _builderToTest = new DocumentActionCommentDomainModelBuilder(_imsDocumentService.Object);
+                _builderToTest
+                    .SetAuthor(UserModels.GetValidUserWithAccount())
+                    .SetViewModel(new CommentViewModel())
+                    .SetViewModel(new BreakSilenceViewModel())
+                    .Build();
+                Assert.Fail($"{nameof(BuilderException)}, not thrown.");
+            }
+            catch (BuilderException ex)
+            {
+                Assert.AreEqual("_viewModel and _breakSilenceViewModel", ex.ParamName);
             }
         }
 
