@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 
@@ -48,7 +49,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var checkedOutUser = RevisionService.DraftCheckedOutTo(imsDocument.GetLatestCreatedRevision());
 
-            return (imsDocument.OriginatingUser.Id == user.Id || imsDocument.ActionOfficers.Contains(user)) &&
+            return (imsDocument.IsOriginator(user) || imsDocument.IsActionOfficer(user)) &&
                 checkedOutUser == null &&
                 imsDocument.Revisions.First().Status != RevisionStatus.UnderCollaboration &&
                 imsDocument.Revisions.First().Status != RevisionStatus.ApprovedForComments;
@@ -73,8 +74,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
-                (imsDocument.ActionOfficers.Select(officer => officer.Id).Contains(user.Id) ||
-                imsDocument.OriginatingUser.Id == user.Id),
+                (imsDocument.IsActionOfficer(user) ||
+                imsDocument.IsOriginator(user)),
                 imsDocument.EndOfCommentOrSilence > DateTime.UtcNow
             };
 
@@ -93,8 +94,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
-                (imsDocument.ActionOfficers.Select(officer => officer.Id).Contains(user.Id) ||
-                imsDocument.OriginatingUser.Id == user.Id),
+                (imsDocument.IsActionOfficer(user) ||
+                imsDocument.IsOriginator(user)),
                 imsDocument.SilenceBroken == false
             };
 
@@ -119,8 +120,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 currentReviewer = documentWorkflow.GetReviewingReviewLine()?.Reviewer;
             }
 
-            return ((imsDocument.OriginatingUser.Id == user.Id ||
-                imsDocument.ActionOfficers.Contains(user) ||
+            return ((imsDocument.IsOriginator(user) ||
+                imsDocument.IsActionOfficer(user) ||
                 currentReviewer?.Id == user.Id) &&
                 checkedOutUser == null &&
                 imsDocument.Revisions.First().Status == RevisionStatus.UnderReview);
