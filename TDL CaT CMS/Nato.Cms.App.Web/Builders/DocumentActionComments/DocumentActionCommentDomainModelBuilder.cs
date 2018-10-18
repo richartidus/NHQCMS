@@ -109,7 +109,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
             var document = default(ImsDocument);
             if (_viewModel == null)
             {
-                document = _imsDocumentService.Get(_breakSilenceViewModel.Id);
+                document = _imsDocumentService.Get(_breakSilenceViewModel.DocumentId);
             }
             else
             {

@@ -86,8 +86,8 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
                 _builderToTest = new DocumentActionCommentDomainModelBuilder(_imsDocumentService.Object);
                 _builderToTest
                     .SetAuthor(UserModels.GetValidUserWithAccount())
-                    .SetViewModel(new CommentViewModel())
-                    .SetViewModel(new BreakSilenceViewModel())
+                    .SetViewModel(BuildCommentViewModel())
+                    .SetViewModel(BuildBreakSilenceViewModel())
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)}, not thrown.");
             }
@@ -118,10 +118,10 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
         }
 
         /// <summary>
-        /// Ensures that when given valid parameters and calling all set methods, it returns a built <see cref="DocumentActionComment"/>.
+        /// Ensures that when given valid parameters and setting the <see cref="CommentViewModel"/>, it returns a built <see cref="DocumentActionComment"/>.
         /// </summary>
         [TestMethod]
-        public void Build_GivenValidParameters_BuildsDomainModel()
+        public void BuildWithCommentViewModel_GivenValidParameters_BuildsDomainModel()
         {
             _builderToTest = new DocumentActionCommentDomainModelBuilder(_imsDocumentService.Object);
             var viewModel = BuildCommentViewModel();
@@ -134,6 +134,38 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
 
             Assert.AreEqual(viewModel.Comment, domainModel.Comment);
             Assert.AreEqual(author, domainModel.Author);
+        }
+
+        /// <summary>
+        /// Ensures that when given valid parameters and setting the <see cref="BreakSilenceViewModel"/>, it returns a valid <see cref="DocumentActionComment"/>.
+        /// </summary>
+        [TestMethod]
+        public void BuildWithBreakSilenceViewModel_GivenValidParameters_BuildsDomainModel()
+        {
+            _builderToTest = new DocumentActionCommentDomainModelBuilder(_imsDocumentService.Object);
+            var viewModel = BuildBreakSilenceViewModel();
+            var author = UserModels.GetValidUser();
+
+            var domainModel = _builderToTest
+                .SetAuthor(author)
+                .SetViewModel(viewModel)
+                .Build();
+
+            Assert.AreEqual(viewModel.Comment, domainModel.Comment);
+            Assert.AreEqual(author, domainModel.Author);
+        }
+
+        /// <summary>
+        /// Builds a <see cref="BreakSilenceViewModel"/> for use in tests.
+        /// </summary>
+        /// <returns>A <see cref="BreakSilenceViewModel"/>.</returns>
+        private BreakSilenceViewModel BuildBreakSilenceViewModel()
+        {
+            return new BreakSilenceViewModel()
+            {
+                Comment = "Silence broken by John Smith",
+                DocumentId = 848
+            };
         }
 
         /// <summary>
