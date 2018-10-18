@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         /// <summary>
         /// The <see cref="BreakSilenceViewModel"/> to build the <see cref="DocumentActionComment"/> with.
         /// </summary>
-        private BreakSilenceViewModel _BreakSilenceViewModel;
+        private BreakSilenceViewModel _breakSilenceViewModel;
 
         /// <summary>
         /// The author of the <see cref="DocumentActionComment"/>.
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         /// <returns>This builder.</returns>
         public DocumentActionCommentDomainModelBuilder SetViewModel(BreakSilenceViewModel viewModel)
         {
-            _BreakSilenceViewModel = viewModel;
+            _breakSilenceViewModel = viewModel;
             return this;
         }
 
@@ -88,9 +88,9 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
             if (_viewModel == null)
             {
                 comment.Author = _author;
-                comment.Comment = _BreakSilenceViewModel.Comment;
+                comment.Comment = _breakSilenceViewModel.Comment;
             }
-            else if (_BreakSilenceViewModel == null)
+            else if (_breakSilenceViewModel == null)
             {
                 comment.Comment = _viewModel.Comment;
                 comment.Author = _author;
@@ -108,7 +108,7 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
             var document = default(ImsDocument);
             if (_viewModel == null)
             {
-                document = _imsDocumentService.Get(_BreakSilenceViewModel.Id);
+                document = _imsDocumentService.Get(_breakSilenceViewModel.Id);
             }
             else
             {
@@ -124,9 +124,9 @@ namespace Nato.Cms.App.Web.Builders.DocumentActionComments
         private void Validate()
         {
             if (_viewModel == null &&
-                _BreakSilenceViewModel == null)
+                _breakSilenceViewModel == null)
             {
-                throw new ArgumentNullException($"{nameof(_viewModel)} or {nameof(_BreakSilenceViewModel)}", "Must be set.");
+                throw new ArgumentNullException($"{nameof(_viewModel)} or {nameof(_breakSilenceViewModel)}", "Must be set.");
             }
 
             if (_author == null)
