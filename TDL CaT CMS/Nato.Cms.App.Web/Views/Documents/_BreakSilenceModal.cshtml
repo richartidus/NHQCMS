@@ -15,7 +15,7 @@
 @using (Ajax.BeginForm("BreakSilence", "DocumentActionComment", ajaxOptions, new { id = formId }))
 {
     @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.DocumentId)
     @Html.ValidationSummary(false, "Unable to break silence.", new { @class = "alert alert-danger" }, "strong")
     <div class="modal-body">
         <div class="row-fluid">

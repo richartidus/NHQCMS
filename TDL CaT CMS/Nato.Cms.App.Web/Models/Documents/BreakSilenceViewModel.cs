@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="id">The Id of the document.</param>
         public BreakSilenceViewModel(int id)
         {
-            Id = id;
+            DocumentId = id;
         }
 
         /// <summary>
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Gets or sets the Id of the Document to break the silence for.
         /// </summary>
-        public int Id { get; set; }
+        public int DocumentId { get; set; }
 
         /// <summary>
         /// Gets or sets the comment for the silence being broken.

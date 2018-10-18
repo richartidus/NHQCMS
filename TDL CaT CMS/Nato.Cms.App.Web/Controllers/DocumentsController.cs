@@ -364,7 +364,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult BreakSilence(BreakSilenceViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var document = _imsDocumentService.Get(viewModel.Id);
+            var document = _imsDocumentService.Get(viewModel.DocumentId);
             if (_imsDocumentPermissionService.CanBreakSilence(document, GetCurrentUser()))
             {
                 var comment = new DocumentActionCommentDomainModelBuilder(_imsDocumentService)
