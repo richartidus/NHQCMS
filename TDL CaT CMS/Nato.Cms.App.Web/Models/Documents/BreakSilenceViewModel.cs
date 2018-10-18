@@ -29,7 +29,8 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Gets or sets the Id of the Document to break the silence for.
         /// </summary>
-        public int DocumentId { get; set; }
+        [Required]
+        public int? DocumentId { get; set; }
 
         /// <summary>
         /// Gets or sets the comment for the silence being broken.
