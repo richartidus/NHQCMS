@@ -90,7 +90,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
             communities.Add(community);
             communities.Distinct();
             none.Communities = communities;
+
+            // Set flag to true to allow None releasability to be updated.
+            _noneBeingUpdated = true;
             Save(none);
+            _noneBeingUpdated = false;
         }
 
         /// <summary>
