@@ -75,6 +75,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             // Set flag to true to allow None releasability to be updated.
             _noneBeingUpdated = true;
             Save(none);
+            _noneBeingUpdated = false;
         }
 
         /// <summary>
@@ -132,11 +133,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (IsNoneReleasability(releasability) && _noneBeingUpdated == false)
             {
                 modelErrors.Add(nameof(releasability.Name), $"The Releasability '{Releasability.NoneReleasabilityName}' cannot be modified.");
-            }
-            else
-            {
-                // Set flag to false after validation.
-                _noneBeingUpdated = false;
             }
         }
 
