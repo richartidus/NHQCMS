@@ -373,7 +373,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Build();
                 _documentActionCommentService.Save(comment);
                 _imsDocumentService.BreakSilence(document);
-                var notificationMessage = string.Format("Silence has been broken on Document: {0}. Reason: {1}", document.DocumentNumber, viewModel.Comment);
+                var notificationMessage = $"Silence has been broken on Document: {document.DocumentNumber}. Reason: {viewModel.Comment}";
                 NotifyActionOfficersAndOriginator(document, notificationMessage);
             }
             else
