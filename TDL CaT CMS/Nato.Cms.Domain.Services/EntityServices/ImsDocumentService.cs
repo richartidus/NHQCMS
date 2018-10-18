@@ -150,6 +150,40 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for notifying the action officers and originator with the message provided.
+        /// </summary>
+        /// <param name="document">The document to link to the notification and to get the action officers and originator from to notify.</param>
+        /// <param name="message">The body of the notification.</param>
+        /// <param name="currentUser">The current user.</param>
+        public void NotifyActionOfficersAndOriginator(ImsDocument document, string message, User currentUser)
+        {
+            var usersToNotify = document
+                .ActionOfficers
+                .ToList();
+            usersToNotify.Add(document.OriginatingUser);
+
+            // In case the originator is also an action officer.
+            usersToNotify.Distinct();
+
+            if (usersToNotify.Contains(currentUser))
+            {
+                usersToNotify.Remove(currentUser);
+            }
+
+            foreach (var userToNotify in usersToNotify)
+            {
+                _notificationService.SendNotification(
+                    userToNotify,
+                    document.Group,
+                    Notification.Categories.Action,
+                    message,
+                    "Documents",
+                    "Document",
+                    document.Id);
+            }
+        }
+
+        /// <summary>
         /// Gets all the <see cref="ImsDocument"/>s that have recently passed their end date.
         /// </summary>
         /// <returns>An <see cref="IEnumerable{T}"/> of <see cref="ImsDocument"/>.</returns>

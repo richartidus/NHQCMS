@@ -46,5 +46,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// </summary>
         /// <returns>Documents under a comment period or silence procedure.</returns>
         IQueryable<ImsDocument> GetAllUnderSilence();
+
+        /// <summary>
+        /// Method for notifying the action officers and originator with the message provided.
+        /// </summary>
+        /// <param name="document">The document to link to the notification and to get the action officers and originator from to notify.</param>
+        /// <param name="message">The body of the notification.</param>
+        /// <param name="currentUser">The current user.</param>
+        void NotifyActionOfficersAndOriginator(ImsDocument document, string message, User currentUser);
     }
 }
