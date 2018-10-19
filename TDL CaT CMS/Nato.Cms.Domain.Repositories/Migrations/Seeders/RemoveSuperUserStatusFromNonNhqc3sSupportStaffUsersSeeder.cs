@@ -34,8 +34,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             {
                 foreach (var user in superUsers)
                 {
-                    user.SuperUser = user.AssociatedBody is SupportStaff &&
-                        user.Organisation == "NHQC3S";
+                    user.SuperUser = user.IsNatoSupportStaff();
                 }
 
                 DbContext.SaveChanges();

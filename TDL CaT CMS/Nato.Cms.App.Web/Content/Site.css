@@ -331,6 +331,10 @@ input[type="checkbox"].input-validation-error {
     color: #333;
 }
 
+.dropdown-menu-small {
+    min-width: 50px;
+}
+
 .vertical-center > tbody > tr > td {
     vertical-align: middle;
 }
