@@ -338,20 +338,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of the Docuemnt to break the silence for.</param>
         /// <returns>The break silence modal.</returns>
         [HttpGet]
+        [RequireBreakSilencePermission("id", ResolverIdSource.DocumentId)]
         public ActionResult BreakSilenceModal(int id)
         {
-            var returnResult = default(ActionResult);
             var document = _imsDocumentService.Get(id);
-            if (_imsDocumentPermissionService.CanBreakSilence(document, GetCurrentUser()))
-            {
-                returnResult = PartialView("_BreakSilenceModal", new BreakSilenceViewModel(id));
-            }
-            else
-            {
-                throw new MissingPermissionException("You do not have permission to break silence on this Comment Period / Silence Procedure");
-            }
-
-            return returnResult;
+            return PartialView("_BreakSilenceModal", new BreakSilenceViewModel(id));
         }
 
         /// <summary>
@@ -361,24 +352,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Action result.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
+        [RequireBreakSilencePermission("DocumentId", ResolverIdSource.DocumentId)]
         public ActionResult BreakSilence(BreakSilenceViewModel viewModel)
         {
             var returnResult = default(ActionResult);
             var document = _imsDocumentService.Get(viewModel.DocumentId.Value);
-            if (_imsDocumentPermissionService.CanBreakSilence(document, GetCurrentUser()))
-            {
-                var comment = new DocumentActionCommentDomainModelBuilder(_imsDocumentService)
-                    .SetViewModel(viewModel)
-                    .SetAuthor(GetCurrentUser())
-                    .Build();
-                _imsDocumentService.BreakSilence(document, comment);
-                var notificationMessage = $"Silence has been broken on Document: {document.DocumentNumber}. Reason: {viewModel.Comment}";
-                _imsDocumentService.NotifyActionOfficersAndOriginator(document, notificationMessage, GetCurrentUser());
-            }
-            else
-            {
-                throw new MissingPermissionException("You do not have permission to break silence on this Comment Period / Silence Procedure.");
-            }
+            var comment = new DocumentActionCommentDomainModelBuilder(_imsDocumentService)
+                .SetViewModel(viewModel)
+                .SetAuthor(GetCurrentUser())
+                .Build();
+            _imsDocumentService.BreakSilence(document, comment);
+            var notificationMessage = $"Silence has been broken on Document: {document.DocumentNumber}. Reason: {viewModel.Comment}";
+            _imsDocumentService.NotifyActionOfficersAndOriginator(document, notificationMessage, GetCurrentUser());
 
             return returnResult;
         }
