@@ -24,15 +24,14 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// </summary>
         public override void Seed()
         {
-            var allUsers = DbContext
+            var superUsers = DbContext
                 .Set<User>()
+                .Where(user => user.SuperUser == true)
                 .ToList();
 
             // Only run seeder if there are users with super user status who do not meet the requirements.
-            if (allUsers.Any(user => user.SuperUser == true &&
-            (user.AssociatedBody == null || user.AssociatedBody is SupportStaff == false || user.Organisation != "NHQC3S" )))
+            if (superUsers.Any(user => user.AssociatedBody == null || user.AssociatedBody is SupportStaff == false || user.Organisation != "NHQC3S"))
             {
-                var superUsers = allUsers.Where(user => user.SuperUser == true).ToList();
                 foreach (var user in superUsers)
                 {
                     user.SuperUser = user.AssociatedBody is SupportStaff &&
