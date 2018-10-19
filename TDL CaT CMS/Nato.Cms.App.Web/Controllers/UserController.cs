@@ -894,6 +894,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new UserDetailsViewModel(user, GetCurrentUser());
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
+                viewModel.EligibleForSuperUser = user.IsNatoSupportStaff();
                 result = View("Update", viewModel);
             }
 
