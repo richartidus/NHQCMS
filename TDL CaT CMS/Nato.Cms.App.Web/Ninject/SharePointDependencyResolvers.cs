@@ -41,11 +41,17 @@ namespace Nato.Cms.App.Web.Ninject
         /// <returns>The created <see cref="ClientContext"/>.</returns>
         private ClientContext CreateContext()
         {
-            var sharePointFactory = new SharePointContextFactory(
-                (Cookie)HttpContext.Current.Session[SharePointHelper.COOKIE_SESSION_VARIABLE],
-                Kernel.Get<ILogger>());
+            var clientContext = default(ClientContext);
+            if (HttpContext.Current != null)
+            {
+                var sharePointFactory = new SharePointContextFactory(
+                    (Cookie)HttpContext.Current.Session[SharePointHelper.COOKIE_SESSION_VARIABLE],
+                    Kernel.Get<ILogger>());
 
-            return sharePointFactory.GetSharePointContext();
+                clientContext = sharePointFactory.GetSharePointContext();
+            }
+
+            return clientContext;
         }
     }
 }

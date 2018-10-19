@@ -67,6 +67,11 @@ namespace Nato.Cms.Domain.Models
         public bool ActionSheetRequired { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the silence has been broken on the document.
+        /// </summary>
+        public bool SilenceBroken { get; set; }
+
+        /// <summary>
         /// Gets or sets the remarks made by the originator
         /// </summary>
         public string Remarks { get; set; }

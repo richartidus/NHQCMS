@@ -189,6 +189,10 @@
     <Compile Include="Migrations\201809251408174_EnableCascadeDeleteOnDgwmWorkflowReviewLines.Designer.cs">
       <DependentUpon>201809251408174_EnableCascadeDeleteOnDgwmWorkflowReviewLines.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201810161307583_AddSilenceBrokenToImsDocument.cs" />
+    <Compile Include="Migrations\201810161307583_AddSilenceBrokenToImsDocument.Designer.cs">
+      <DependentUpon>201810161307583_AddSilenceBrokenToImsDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -411,6 +415,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201809251408174_EnableCascadeDeleteOnDgwmWorkflowReviewLines.resx">
       <DependentUpon>201809251408174_EnableCascadeDeleteOnDgwmWorkflowReviewLines.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810161307583_AddSilenceBrokenToImsDocument.resx">
+      <DependentUpon>201810161307583_AddSilenceBrokenToImsDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
