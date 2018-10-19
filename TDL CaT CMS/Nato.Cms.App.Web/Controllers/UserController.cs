@@ -1079,7 +1079,7 @@ namespace Nato.Cms.App.Web.Controllers
         private User UpdateUser(User user, UserDetailsViewModel model)
         {
             if (model.SuperUser &&
-                model.EligibleForSuperUser == false)
+                user.IsNatoSupportStaff() == false)
             {
                 throw new InvalidSuperUserException("Only NHQC3S Support Staff can be super users.");
             }
