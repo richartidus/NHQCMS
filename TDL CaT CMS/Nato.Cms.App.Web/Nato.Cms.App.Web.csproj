@@ -258,6 +258,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
+    <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
     <Compile Include="Models\Documents\BreakSilenceViewModel.cs" />
