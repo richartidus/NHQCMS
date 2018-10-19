@@ -42,6 +42,25 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for updating the None releasability for when a nation gets archived.
+        /// </summary>
+        /// <param name="nation">The nation to remove from the releasability.</param>
+        public void UpdateNoneReleasabilityArchivedNation(Nation nation)
+        {
+            var none = GetNoneReleasability();
+            var nations = new List<Nation>();
+            nations.AddRange(none.AllNations);
+            nations.Remove(nation);
+            nations.Distinct();
+            none.Nations = nations;
+
+            // Set flag to true to allow None releasability to be updated.
+            _noneBeingUpdated = true;
+            Save(none);
+            _noneBeingUpdated = false;
+        }
+
+        /// <summary>
         /// Method for adding a <see cref="Nation"/> to the None <see cref="Releasability"/>.
         /// </summary>
         /// <param name="nation">The <see cref="Nation"/> to add to the None <see cref="Releasability"/>.</param>
