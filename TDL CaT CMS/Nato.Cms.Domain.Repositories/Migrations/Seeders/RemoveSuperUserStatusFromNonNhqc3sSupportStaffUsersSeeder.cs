@@ -30,13 +30,12 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                 .ToList()
                 .Where(user => user.IsNatoSupportStaff() == false);
 
-                foreach (var user in nonSuperUsers)
-                {
-                    user.SuperUser = false;
-                }
-
-                DbContext.SaveChanges();
+            foreach (var user in nonSuperUsers)
+            {
+                user.SuperUser = false;
             }
+
+            DbContext.SaveChanges();
         }
     }
 }
