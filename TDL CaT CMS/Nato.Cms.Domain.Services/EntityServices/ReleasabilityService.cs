@@ -57,6 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             // Set flag to true to allow None releasability to be updated.
             _noneBeingUpdated = true;
             Save(none);
+            _noneBeingUpdated = false;
         }
 
         /// <summary>
