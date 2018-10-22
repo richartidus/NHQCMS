@@ -166,8 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
             ClassificationEditorModelBuilder classificationEditorModelBuilder,
             IImsDocumentService imsDocumentService,
             ImsDocumentPermissionService imsDocumentPermissionService,
-            IImsDocumentViewConfigurationService imsDocumentViewConfigurationService)
-            ImsDocumentPermissionService imsDocumentPermissionService,
+            IImsDocumentViewConfigurationService imsDocumentViewConfigurationService,
             IDocumentActionCommentService documentActionCommentService)
             : base(logger, unitOfWork)
         {
