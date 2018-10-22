@@ -40,7 +40,8 @@
                     <td>@(Model.HasExtranetAccount ? "Yes" : "No. Please contact an administrator.")</td>
                 </tr>
 
-                if (Model.HasExtranetAccount)
+                if (Model.HasExtranetAccount &&
+                    Model.ExtranetUser != null)
                 {
                     <tr>
                         <td>Extranet Account</td>

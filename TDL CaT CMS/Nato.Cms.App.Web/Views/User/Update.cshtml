@@ -226,11 +226,23 @@
                 @Html.ValidationMessageFor(model => model.CountryId)
             </div>
 
-            @if (Model.IsCurrentUserSuperUser && Model.IsCurrentUser == false)
+            @if (Model.IsCurrentUserSuperUser &&
+                 Model.IsCurrentUser == false &&
+                 Model.EligibleForSuperUser)
             {
                 <div class="form-group">
                     @Html.CheckBoxFor(model => model.SuperUser)
                     @Html.LabelFor(model => model.SuperUser)
+                </div>
+            }
+            else
+            {
+                <div class="helpCursor">
+                    <a href="#" class="helpCursor" data-toggle="tooltip" title="Only NHQC3S Support Staff can be super users.">
+                        <label>
+                            <input type="checkbox" name="SuperUserCheckbox" disabled /> <strong class="defaultLabelColor">Super User</strong> <br />
+                        </label>
+                    </a>
                 </div>
             }
         </div>

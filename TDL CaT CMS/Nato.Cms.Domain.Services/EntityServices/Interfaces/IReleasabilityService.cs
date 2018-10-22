@@ -22,6 +22,12 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         void UpdateNoneReleasabilityArchivedCommunity(Community community);
 
         /// <summary>
+        /// Method for updating the None releasability for when a nation gets archived.
+        /// </summary>
+        /// <param name="nation">The nation to remove from the releasability.</param>
+        void UpdateNoneReleasabilityArchivedNation(Nation nation);
+
+        /// <summary>
         /// Method for getting the 'None' <see cref="Releasability"/>.
         /// </summary>
         /// <returns>The 'None' <see cref="Releasability"/>.</returns>

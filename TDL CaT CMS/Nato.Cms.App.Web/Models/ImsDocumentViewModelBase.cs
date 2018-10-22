@@ -90,5 +90,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         /// <remarks>Silence / comment period cannot be closed if the document has been ApprovedForComments, as the publish button does the same.</remarks>
         public bool CanCloseCommentPeriodOrSilenceProcedure { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current <see cref="User"/> can break silence on the document.
+        /// </summary>
+        public bool CanBreakSilence { get; set; }
     }
 }
