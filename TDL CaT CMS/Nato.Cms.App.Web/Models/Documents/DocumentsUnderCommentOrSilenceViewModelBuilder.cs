@@ -86,7 +86,12 @@ namespace Nato.Cms.App.Web.Models.Documents
                     {
                         if (_imsDocumentViewConfigurationService.IsShownInList(document) == false)
                         {
-                            imsDocumentsViewModels.Add(new DocumentUnderCommentOrSilenceDisplayViewModel(document));
+                            var documentViewModel = new DocumentUnderCommentOrSilenceDisplayViewModel(document)
+                            {
+                                IsArchived = true
+                            };
+
+                            imsDocumentsViewModels.Add(documentViewModel);
                         }
                     }
                 }
