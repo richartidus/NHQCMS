@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201810161307583_AddSilenceBrokenToImsDocument"; }
+            get { return "201810220846246_AddSilenceBrokenToImsDocument"; }
         }
         
         string IMigrationMetadata.Source
