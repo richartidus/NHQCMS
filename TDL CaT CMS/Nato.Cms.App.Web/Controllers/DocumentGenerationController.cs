@@ -65,6 +65,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.
+        /// </summary>
+        private readonly IImsDocumentViewConfigurationService _imsDocumentViewConfigurationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
@@ -75,6 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/>.</param>
+        /// <param name="imsDocumentViewConfigurationService">Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -83,7 +89,8 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             IReleasabilityService releasabilityService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
-            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            ClassificationEditorModelBuilder classificationEditorModelBuilder,
+            IImsDocumentViewConfigurationService imsDocumentViewConfigurationService)
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -102,6 +109,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder));
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+            _imsDocumentViewConfigurationService = imsDocumentViewConfigurationService
+                ?? throw new ArgumentNullException(nameof(imsDocumentViewConfigurationService), "Cannot be null.");
         }
 
         /// <summary>
@@ -522,6 +531,7 @@ namespace Nato.Cms.App.Web.Controllers
                         newExtension = _documentsService.GenerateNewAc322Extension(details);
                     }
 
+                    CreateViewConfiguration(newExtension);
                     result = RedirectToAction("Document", "Documents", new { id = newExtension.Id });
                 }
                 else
@@ -581,6 +591,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // create the document and create redirect action
+                    CreateViewConfiguration(newDocument);
                     result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
                 }
                 catch (ModelInvalidException ex)
@@ -637,6 +648,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // create the document and create redirect action
+                    CreateViewConfiguration(newDocument);
                     result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
                 }
                 catch (ModelInvalidException ex)
@@ -693,6 +705,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // create the document and create redirect action
+                    CreateViewConfiguration(newDocument);
                     result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
                 }
                 catch (ModelInvalidException ex)
@@ -953,6 +966,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     // create the document and create redirect action
+                    CreateViewConfiguration(newDocument);
                     result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
                 }
                 catch (ModelInvalidException ex)
@@ -1017,6 +1031,7 @@ namespace Nato.Cms.App.Web.Controllers
                     newDocument = _documentsService.GenerateNewMcmDocument(builder);
                 }
 
+                CreateViewConfiguration(newDocument);
                 result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
             }
             catch (ModelInvalidException ex)
@@ -1143,6 +1158,15 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return documentTypes.OrderBy(type => type.Name);
+        }
+
+        /// <summary>
+        /// Method for creating a view configuration for new <see cref="ImsDocument"/>s.
+        /// </summary>
+        /// <param name="imsDocument">The document to create a view configuration for.</param>
+        private void CreateViewConfiguration(ImsDocument imsDocument)
+        {
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imsDocument));
         }
 
         /// <summary>
