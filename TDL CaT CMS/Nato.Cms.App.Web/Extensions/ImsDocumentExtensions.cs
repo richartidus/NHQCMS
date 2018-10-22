@@ -19,11 +19,8 @@ namespace Nato.Cms.App.Web.Extensions
 
             if (imsDocument != null)
             {
-                if (imsDocument.ActionType != ImsDocumentActionType.None
-                && imsDocument.EndOfCommentOrSilence > DateTime.UtcNow)
-                {
-                    returnResult = true;
-                }
+                returnResult = imsDocument.ActionType != ImsDocumentActionType.None &&
+                    imsDocument.EndOfCommentOrSilence > DateTime.UtcNow;
             }
             else
             {

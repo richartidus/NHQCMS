@@ -193,6 +193,10 @@
     <Compile Include="Migrations\201810171527271_AddImsDocumentViewConfiguration.Designer.cs">
       <DependentUpon>201810171527271_AddImsDocumentViewConfiguration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201810161307583_AddSilenceBrokenToImsDocument.cs" />
+    <Compile Include="Migrations\201810161307583_AddSilenceBrokenToImsDocument.Designer.cs">
+      <DependentUpon>201810161307583_AddSilenceBrokenToImsDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -205,6 +209,7 @@
     <Compile Include="Migrations\Seeders\FixRecordActionCommentPositionsSeeder.cs" />
     <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
+    <Compile Include="Migrations\Seeders\RemoveSuperUserStatusFromNonNhqc3sSupportStaffUsersSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionsToInheritMeetingsSecuritySeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionOfficersNotifiedToTrueSeeder.cs" />
@@ -420,6 +425,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201810171527271_AddImsDocumentViewConfiguration.resx">
       <DependentUpon>201810171527271_AddImsDocumentViewConfiguration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810161307583_AddSilenceBrokenToImsDocument.resx">
+      <DependentUpon>201810161307583_AddSilenceBrokenToImsDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

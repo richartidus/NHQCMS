@@ -4,7 +4,6 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Models.Users
@@ -72,7 +71,7 @@ namespace Nato.Cms.App.Web.Models.Users
             {
                 NatoOrganisationName = user.Organisation;
 
-                if (user.AssociatedBody != null && user.AssociatedBody is SupportStaff)
+                if (user.IsNatoSupportStaff())
                 {
                     NatoOrganisationName = "NHQC3S";
                     SupportStaffName = user.AssociatedBody.Name;
@@ -186,6 +185,11 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets a value indicating whether the current logged in user has Super User privileges.
         /// </summary>
         public bool IsCurrentUserSuperUser { get; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user being updated is eligible for Super user status.
+        /// </summary>
+        public bool EligibleForSuperUser { get; set; }
 
         /// <summary>
         /// Return an update request, containing existing details for the user.

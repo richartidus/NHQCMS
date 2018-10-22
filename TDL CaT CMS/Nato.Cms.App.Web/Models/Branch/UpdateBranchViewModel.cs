@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.SearchTypeAheadEditor;
 using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
 namespace Nato.Cms.App.Web.Models.Branch
@@ -24,6 +24,11 @@ namespace Nato.Cms.App.Web.Models.Branch
 
             Id = branch.Id;
             Name = branch.Name;
+            if (branch.BranchHead != null)
+            {
+                HeadOfBranch.Id = branch.BranchHead.Id;
+                HeadOfBranchName = branch.BranchHead.DisplayName;
+            }
         }
 
         /// <summary>
@@ -51,15 +56,15 @@ namespace Nato.Cms.App.Web.Models.Branch
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or sets the Id of the head of branch.
+        /// Gets or sets the name of the branch head.
+        /// </summary>
+        public string HeadOfBranchName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the search typeahead for the head of branch.
         /// </summary>
         [Required]
         [DisplayName("Head of Branch")]
-        public int? HeadOfBranchId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of available heads to be branch head.
-        /// </summary>
-        public SelectList AvailableHeads { get; set; }
+        public SearchTypeAheadEditorModel HeadOfBranch { get; set; } = new SearchTypeAheadEditorModel();
     }
 }
