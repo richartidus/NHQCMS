@@ -261,6 +261,7 @@
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsUnderCommentOrSilenceViewModel.cs" />
+    <Compile Include="Models\Documents\ShowHideImsDocumentViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322DetailsDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322DetailsViewModelBuilder.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
@@ -770,6 +771,9 @@
     <Content Include="Views\DocumentMetadataModification\Mcm\_UpdateMcmMetadata.cshtml" />
     <Content Include="Views\DocumentMetadataModification\_UpdateImsMetadataPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NotPartOfCollaborationMessagesPanel.cshtml" />
+    <Content Include="Views\Documents\_ArchiveImsDocumentModal.cshtml" />
+    <Content Include="Views\Documents\_UnarchiveImsDocumentModal.cshtml" />
+    <Content Include="Views\Documents\ArchivedDocumentsUnderCommentOrSilence.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

@@ -1,0 +1,49 @@
+﻿@model Nato.Cms.App.Web.Models.Documents.ShowHideImsDocumentViewModel
+@{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
+    const string formId = "archiveImsDocumentModalForm";
+
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+@using (Ajax.BeginForm("ArchiveImsDocument", "Documents", ajaxOptions, new { id = formId }))
+{
+    @Html.HiddenFor(model => model.DocumentId)
+    @Html.AntiForgeryToken()
+    <div class="modal-body">
+        <div class="row-fluid">
+            <div class="alert alert-warning" role="alert">
+                <span class="glyphicon glyphicon-warning-sign"></span> <strong>Warning: </strong>
+                Are you sure you wish to archive this document?
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" type="submit">Archive</button>
+    </div>
+}
+@Scripts.Render("~/bundles/jqueryval")
+<script type="text/javascript">
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+        $('#@formId').replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax() {
+        /// <summary>Reloads the page.</summary>
+        location.reload();
+    }
+</script>
