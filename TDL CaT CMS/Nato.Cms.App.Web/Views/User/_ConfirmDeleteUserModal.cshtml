@@ -1,0 +1,47 @@
+﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserViewModel
+@{
+    const string formId = "confirmDeleteUserForm";
+
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+@using (Ajax.BeginForm("DeleteUser", "User", ajaxOptions, new { id = formId }))
+{
+    @Html.HiddenFor(model => model.UserId)
+    <div class="modal-body">
+        <div class="row-fluid">
+            <div class="alert alert-info">
+                <span class="glyphicon glyphicon-info-sign"></span>
+                Are you sure you wish to delete @Model.UserName? This means they will no longer be able to interact with, or login to NATO CMS.
+                This action is <strong>non-reversible.</strong>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-danger" type="submit">Delete User</button>
+        <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+    </div>
+}
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script type="text/javascript">
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Replaces the body of the modal with the response from the server.</summary>
+        $('#@formId').replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax() {
+        window.location = '@Url.Action("Index", "User", null)';
+    }
+</script>
