@@ -9,6 +9,12 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     public interface IAccountService : IBaseDbEntityService<Account>
     {
         /// <summary>
+        /// Method for deleting all the <see cref="Account"/>s of the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to delete all the <see cref="Account"/>s for.</param>
+        void DeleteAll(User user);
+
+        /// <summary>
         /// Deletes an <see cref="Account"/> from the repository.
         /// </summary>
         /// <param name="account"><see cref="Account"/> to delete.</param>
