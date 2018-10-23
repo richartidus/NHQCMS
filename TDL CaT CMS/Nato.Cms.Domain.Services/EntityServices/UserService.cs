@@ -1,9 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -13,12 +15,58 @@ namespace Nato.Cms.Domain.Services.EntityServices
     public class UserService : BaseDbEntityService<User>, IUserService
     {
         /// <summary>
+        /// Service for interaction with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
+
+        /// <summary>
+        /// Service for interaction with accounts in Extranet and Sharepoint.
+        /// </summary>
+        private readonly IMembershipService _membershipService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UserService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
-        public UserService(UnitOfWork unitOfWork)
+        /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
+        /// <param name="membershipService">Service for interaction with accounts in Extranet and SharePoint.</param>
+        public UserService(
+            UnitOfWork unitOfWork,
+            IAccountService accountService,
+            IMembershipService membershipService)
             : base(unitOfWork)
         {
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
+            _membershipService = membershipService
+                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null.");
+        }
+
+        /// <summary>
+        /// Method for getting a <see cref="User"/> for deletion, uses additional validation to ensure that the user can be deleted.
+        /// Throws <see cref="InvalidOperationException"/> if <see cref="User"/> cannot be deleted.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="User"/> to get for deletion.</param>
+        /// <returns>The user to delete.</returns>
+        public User GetUserToDelete(int id)
+        {
+            var user = Get(id);
+            if (ValidateUserCanBeDeleted(user) == false)
+            {
+                throw new InvalidOperationException("This user cannot be deleted.");
+            }
+
+            return user;
+        }
+
+        /// <summary>
+        /// Method for deleting a <see cref="User"/>.
+        /// </summary>
+        /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
+        public void DeleteUser(User userToDelete)
+        {
+            _accountService.DeleteAll(userToDelete);
+            Archive(userToDelete);
         }
 
         /// <summary>
@@ -147,6 +195,17 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return activeAccounts
                 .Select(account => account.User)
                 .Distinct();
+        }
+
+        /// <summary>
+        /// Method for validating if the <see cref="User"/> can be deleted.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to validate.</param>
+        /// <returns>True if the <see cref="User"/> can be deleted.</returns>
+        private bool ValidateUserCanBeDeleted(User user)
+        {
+            // TODO: Implement future logic here.
+            return user.HasActiveAccount();
         }
     }
 }
