@@ -12,6 +12,16 @@ namespace Nato.Cms.Domain.Models
     public static class UserExtensions
     {
         /// <summary>
+        /// Method for checking to see if the given <see cref="User"/> has an active <see cref="Account"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to check.</param>
+        /// <returns>True if the <see cref="User"/> has an active <see cref="Account"/>.</returns>
+        public static bool HasActiveAccount(this User user)
+        {
+            return user.Accounts.Any(acc => acc.Status == AccountStatus.Activated);
+        }
+
+        /// <summary>
         /// Gets the users role within the passed group.
         /// </summary>
         /// <param name="user">User to retrieve role within group for.</param>
