@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -46,6 +47,23 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             _userService.Object.DeleteUser(userToDelete);
             _mockAccountService.Verify(service => service.DeleteAll(userToDelete), Times.Once, "Delete was not called for the number of times the user has accounts.");
             _userService.Verify(service => service.Archive(userToDelete, true), Times.Once, "Archive was not called.");
+        }
+
+        /// <summary>
+        /// Ensures that when calling DeleteUser() and given a null <see cref="User"/> it throws an <see cref="ArgumentNullException"/>
+        /// </summary>
+        [TestMethod]
+        public void DeleteUser_GivenNullUser_ThrowsArgumentNullException()
+        {
+            try
+            {
+                _userService.Object.DeleteUser(null);
+                Assert.Fail($"{nameof(ArgumentNullException)}, was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("userToDelete", ex.ParamName);
+            }
         }
     }
 }
