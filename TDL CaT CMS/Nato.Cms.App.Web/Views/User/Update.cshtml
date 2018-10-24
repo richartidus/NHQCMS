@@ -251,9 +251,6 @@
             <hr />
 
             @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
-
-            @* Empty span tag for button spacing *@
-            <span></span>
             @if (Model.IsCurrentUser == false)
             {
                 @Ajax.ModalLink(
