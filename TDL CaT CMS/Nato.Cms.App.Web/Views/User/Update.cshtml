@@ -251,17 +251,16 @@
             <hr />
 
             @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
-
-            @* Empty span tag for button spacing *@
-            <span></span>
-            
-            @Ajax.ModalLink(
-                "Delete User",
-                $"Delete {Model.FirstName} {Model.LastName}?",
-                "ConfirmDeleteUser",
-                "User",
-                new { userId = Model.Id },
-                new { @class = "btn btn-danger" })
+            @if (Model.IsCurrentUser == false)
+            {
+                @Ajax.ModalLink(
+                    "Delete User",
+                    $"Delete {Model.FirstName} {Model.LastName}?",
+                    "ConfirmDeleteUser",
+                    "User",
+                    new { userId = Model.Id },
+                    new { @class = "btn btn-danger" })
+            }
             <button class="btn btn-primary pull-right" type="submit">Save Changes</button>
         </div>
     }

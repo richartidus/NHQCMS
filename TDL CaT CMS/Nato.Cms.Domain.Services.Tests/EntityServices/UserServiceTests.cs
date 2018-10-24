@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -46,6 +47,56 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             _userService.Object.DeleteUser(userToDelete);
             _mockAccountService.Verify(service => service.DeleteAll(userToDelete), Times.Once, "Delete was not called for the number of times the user has accounts.");
             _userService.Verify(service => service.Archive(userToDelete, true), Times.Once, "Archive was not called.");
+        }
+
+        /// <summary>
+        /// Ensures that when calling DeleteUser() and given a null <see cref="User"/> it throws an <see cref="ArgumentNullException"/>
+        /// </summary>
+        [TestMethod]
+        public void DeleteUser_GivenNullUser_ThrowsArgumentNullException()
+        {
+            try
+            {
+                _userService.Object.DeleteUser(null);
+                Assert.Fail($"{nameof(ArgumentNullException)}, was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("userToDelete", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling GetUserToDelete() given the Id of a valid <see cref="User"/> that passes validation, it returns the user.
+        /// </summary>
+        [TestMethod]
+        public void GetUserToDelete_GivenIdOfEligibleUser_ReturnsUser()
+        {
+            var returnUser = UserModels.GetValidUserWithAccount(5);
+            _userService.Setup(service => service.Get(returnUser.Id, false)).Returns(returnUser);
+
+            // Will throw if the user being retrieved fails the ValidateUserCanBeDeleted check.
+            var userToDelete = _userService.Object.GetUserToDelete(returnUser.Id);
+        }
+
+        /// <summary>
+        /// Ensures that when calling GetUserToDelete() given the Id of a user that has no active account, it throws an <see cref="InvalidOperationException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetUserToDelete_GivenIdOfUserWithNoAccounts_ThrowsInvalidOperationException()
+        {
+            var returnUser = UserModels.GetValidUser(5);
+            _userService.Setup(service => service.Get(returnUser.Id, false)).Returns(returnUser);
+
+            try
+            {
+                var userToDelete = _userService.Object.GetUserToDelete(5);
+                Assert.Fail($"{nameof(InvalidOperationException)} was not thrown.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Nothing to do, expected behaviour was observed.
+            }
         }
     }
 }

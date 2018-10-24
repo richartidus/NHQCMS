@@ -37,9 +37,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(user => user.Email)
                 .IsRequired()
-                .HasColumnAnnotation(
-                    "Index",
-                    new IndexAnnotation(new IndexAttribute("unique_Email") { IsUnique = false }))
                 .HasMaxLength(255);
 
             Property(user => user.AdditionalEmail)

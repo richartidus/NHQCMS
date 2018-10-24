@@ -65,6 +65,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
         public void DeleteUser(User userToDelete)
         {
+            if (userToDelete == null)
+            {
+                throw new ArgumentNullException(nameof(userToDelete), "Cannot be null.");
+            }
+
             _accountService.DeleteAll(userToDelete);
             Archive(userToDelete);
         }

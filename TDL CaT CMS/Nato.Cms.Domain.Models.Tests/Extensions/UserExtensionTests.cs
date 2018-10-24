@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
@@ -13,6 +12,47 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
     [TestClass]
     public class UserExtensionTests
     {
+        /// <summary>
+        /// Ensures that when calling HasActiveAccount with a null user, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void HasActiveAccount_WithNullUser_ThrowsArgumentNullException()
+        {
+            var user = default(User);
+            try
+            {
+                user.HasActiveAccount();
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling HasActiveAccount with a user with an active account, it returns true.
+        /// </summary>
+        [TestMethod]
+        public void HasActiveAccount_WithUseWithAnActiveAccount_ReturnsTrue()
+        {
+            var user = UserModels.GetValidUserWithAccount(5);
+            Assert.IsTrue(user.HasActiveAccount());
+        }
+
+        /// <summary>
+        /// Ensures that when calling HasActiveAccount with a user without an active account, it returns false.
+        /// </summary>
+        [TestMethod]
+        public void HasActiveAccount_WithUserWithoutAnActiveAccount_ReturnsFalse()
+        {
+            var user = UserModels.GetValidUser(5);
+            var account = AccountModels.GetValidAccount();
+            account.Status = AccountStatus.AwaitingApproval;
+            user.Accounts.Add(account);
+            Assert.IsFalse(user.HasActiveAccount());
+        }
+
         /// <summary>
         /// Ensures that a valid status is returned.
         /// </summary>

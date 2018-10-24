@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201810230956395_RemoveUniqueEmailConstraintFromUser"; }
+            get { return "201810241343558_RemoveUniqueEmailConstraintFromUser"; }
         }
         
         string IMigrationMetadata.Source

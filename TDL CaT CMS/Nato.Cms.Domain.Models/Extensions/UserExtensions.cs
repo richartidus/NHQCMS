@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
@@ -18,6 +19,11 @@ namespace Nato.Cms.Domain.Models
         /// <returns>True if the <see cref="User"/> has an active <see cref="Account"/>.</returns>
         public static bool HasActiveAccount(this User user)
         {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "Cannot be null");
+            }
+
             return user.Accounts.Any(acc => acc.Status == AccountStatus.Activated);
         }
 
