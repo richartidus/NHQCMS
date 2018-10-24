@@ -43,14 +43,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="user">The <see cref="User"/> to delete all the <see cref="Account"/>s for.</param>
         public void DeleteAll(User user)
         {
-            var accountsToDelete = user
+            user
                 .Accounts
-                .ToList();
-
-            for (int i = 0; i < accountsToDelete.Count; i++)
-            {
-                Delete(accountsToDelete[i]);
-            }
+                .ToList()
+                .ForEach(account => Delete(account));
         }
 
         /// <summary>
