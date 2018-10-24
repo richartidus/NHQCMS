@@ -14,23 +14,6 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
     public class SharePointCalendarEventTests
     {
         /// <summary>
-        /// Ensures that providing null as a constructor argument throws a <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void NatoUserCalendarEvent_GivenNull_ThrowsArgumentNullException()
-        {
-            try
-            {
-                var natoUserCalendarEvent = new SharePointCalendarEvent(null, CalendarEventType.Sick);
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
-            }
-            catch (ArgumentNullException exception)
-            {
-                Assert.AreEqual("user", exception.ParamName);
-            }
-        }
-
-        /// <summary>
         /// Ensures that providing a <see cref="User"/> as a constructor argument associates it to the
         /// <see cref="SharePointCalendarEvent.User"/> property.
         /// </summary>
@@ -85,6 +68,19 @@ namespace Nato.Cms.Domain.Services.Tests.SharePointServices.CalendarServices.Eve
             var natoUserCalendarEvent = new SharePointCalendarEvent(user, CalendarEventType.Leave);
 
             Assert.AreEqual(user.DisplayName, natoUserCalendarEvent.Author);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="ICalendarEvent.Author"/> is set to a constant value
+        /// if the user is null.
+        /// </summary>
+        [TestMethod]
+        public void SharePointCalendarEvent_GivenNullUser_ShowsUnknownUser()
+        {
+            const string expectedValue = "Unknown User";
+            var natoUserCalendarEvent = new SharePointCalendarEvent(null, CalendarEventType.Leave);
+
+            Assert.AreEqual(expectedValue, natoUserCalendarEvent.Author);
         }
 
         /// <summary>
