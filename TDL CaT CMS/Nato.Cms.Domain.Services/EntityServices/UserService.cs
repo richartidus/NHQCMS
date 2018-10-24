@@ -53,6 +53,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 throw new ArgumentNullException(nameof(userToDelete), "Cannot be null.");
             }
 
+            userToDelete.SetArchivedEmail();
             _accountService.DeleteAll(userToDelete);
             Archive(userToDelete);
         }
