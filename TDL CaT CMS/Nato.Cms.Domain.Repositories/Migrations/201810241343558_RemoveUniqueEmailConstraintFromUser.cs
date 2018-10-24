@@ -8,12 +8,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         public override void Up()
         {
             DropIndex("dbo.User", "unique_Email");
-            CreateIndex("dbo.User", "Email", name: "unique_Email");
         }
         
         public override void Down()
         {
-            DropIndex("dbo.User", "unique_Email");
             CreateIndex("dbo.User", "Email", unique: true, name: "unique_Email");
         }
     }
