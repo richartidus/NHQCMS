@@ -43,23 +43,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Method for getting a <see cref="User"/> for deletion, uses additional validation to ensure that the user can be deleted.
-        /// Throws <see cref="InvalidOperationException"/> if <see cref="User"/> cannot be deleted.
-        /// </summary>
-        /// <param name="id">The Id of the <see cref="User"/> to get for deletion.</param>
-        /// <returns>The user to delete.</returns>
-        public User GetUserToDelete(int id)
-        {
-            var user = Get(id);
-            if (ValidateUserCanBeDeleted(user) == false)
-            {
-                throw new InvalidOperationException("This user cannot be deleted.");
-            }
-
-            return user;
-        }
-
-        /// <summary>
         /// Method for deleting a <see cref="User"/>.
         /// </summary>
         /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
@@ -200,17 +183,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return activeAccounts
                 .Select(account => account.User)
                 .Distinct();
-        }
-
-        /// <summary>
-        /// Method for validating if the <see cref="User"/> can be deleted.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to validate.</param>
-        /// <returns>True if the <see cref="User"/> can be deleted.</returns>
-        private bool ValidateUserCanBeDeleted(User user)
-        {
-            // TODO: Implement future logic here.
-            return user.HasActiveAccount();
         }
     }
 }

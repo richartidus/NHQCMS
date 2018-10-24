@@ -12,14 +12,6 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     public interface IUserService : IBaseDbEntityService<User>
     {
         /// <summary>
-        /// Method for getting a <see cref="User"/> for deletion, uses additional validation to ensure that the user can be deleted.
-        /// Throws <see cref="InvalidOperationException"/> if <see cref="User"/> cannot be deleted.
-        /// </summary>
-        /// <param name="id">The Id of the <see cref="User"/> to get for deletion.</param>
-        /// <returns>The user to delete.</returns>
-        User GetUserToDelete(int id);
-
-        /// <summary>
         /// Method for deleting a <see cref="User"/>.
         /// </summary>
         /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
