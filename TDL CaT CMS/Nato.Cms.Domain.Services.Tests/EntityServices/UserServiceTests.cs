@@ -65,5 +65,38 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 Assert.AreEqual("userToDelete", ex.ParamName);
             }
         }
+
+        /// <summary>
+        /// Ensures that when calling GetUserToDelete() given the Id of a valid <see cref="User"/> that passes validation, it returns the user.
+        /// </summary>
+        [TestMethod]
+        public void GetUserToDelete_GivenIdOfEligibleUser_ReturnsUser()
+        {
+            var returnUser = UserModels.GetValidUserWithAccount(5);
+            _userService.Setup(service => service.Get(returnUser.Id, false)).Returns(returnUser);
+
+            // Will throw if the user being retrieved fails the ValidateUserCanBeDeleted check.
+            var userToDelete = _userService.Object.GetUserToDelete(returnUser.Id);
+        }
+
+        /// <summary>
+        /// Ensures that when calling GetUserToDelete() given the Id of a user that has no active account, it throws an <see cref="InvalidOperationException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetUserToDelete_GivenIdOfUserWithNoAccounts_ThrowsInvalidOperationException()
+        {
+            var returnUser = UserModels.GetValidUser(5);
+            _userService.Setup(service => service.Get(returnUser.Id, false)).Returns(returnUser);
+
+            try
+            {
+                var userToDelete = _userService.Object.GetUserToDelete(5);
+                Assert.Fail($"{nameof(InvalidOperationException)} was not thrown.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Nothing to do, expected behaviour was observed.
+            }
+        }
     }
 }
