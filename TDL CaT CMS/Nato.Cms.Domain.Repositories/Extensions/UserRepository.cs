@@ -24,6 +24,23 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         }
 
         /// <summary>
+        /// Retrieve and return the user by providing the username currently being used including archived users.
+        /// </summary>
+        /// <param name="repository">Repository containing user entities.</param>
+        /// <param name="userName">Currently used username.</param>
+        /// <returns>User that matches the username provided.</returns>
+        /// <remarks>
+        /// Should only be used if GetByUsername() returned null.
+        /// </remarks>
+        public static User GetByUsernameWithArchived(this GenericRepository<User> repository, string userName)
+        {
+            var currentUser = repository.Get(user => user.Email.ToLower() == userName.ToLower(), true)
+                .FirstOrDefault();
+
+            return currentUser;
+        }
+
+        /// <summary>
         /// Retrieves all super users within the system.
         /// </summary>
         /// <param name="repository">Repository containing user entities.</param>
