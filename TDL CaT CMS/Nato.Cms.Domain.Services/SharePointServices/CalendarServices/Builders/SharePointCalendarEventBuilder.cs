@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Builders
             Validate();
             var userLookupValue = _listItem["Author"] as FieldUserValue;
             var user = _unitOfWork.GetRepository<CmsUser>().GetByUsername(userLookupValue.LookupValue)
-                ?? _unitOfWork.GetRepository<CmsUser>().GetByUsernameWithArchived(userLookupValue.LookupValue);
+                ?? _unitOfWork.GetRepository<CmsUser>().GetByUsername(userLookupValue.LookupValue, true);
             var eventType = (CalendarEventType)Enum.Parse(typeof(CalendarEventType), _listItem["Category"]?.ToString(), true);
             bool isAllday;
             bool.TryParse(_listItem["fAllDayEvent"]?.ToString(), out isAllday);
