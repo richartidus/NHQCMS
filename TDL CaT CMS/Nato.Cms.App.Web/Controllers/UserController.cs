@@ -522,6 +522,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var sharePointContext = sharePointFactory.GetSharePointContext();
 
                     var sharePointUser = sharePointContext.Web.CurrentUser;
+                    var cmsUser = UnitOfWork.GetRepository<User>().GetByUsername(model.UserName.ToLower());
                     sharePointContext.Load(sharePointUser, user => user.UserId);
                     sharePointContext.ExecuteQuery();
 
@@ -530,6 +531,16 @@ namespace Nato.Cms.App.Web.Controllers
                         Logger.Warn(
                             string.Format(
                                 "User {0} exists in SharePoint but does not exist in the CMS database.",
+                                model.UserName));
+                        ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
+                        return View(model);
+                    }
+
+                    if (!cmsUser.HasActiveAccount())
+                    {
+                        Logger.Warn(
+                            string.Format(
+                                "User {0} has no active accounts.",
                                 model.UserName));
                         ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
                         return View(model);
