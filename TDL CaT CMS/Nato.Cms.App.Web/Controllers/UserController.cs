@@ -141,6 +141,16 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new DeleteUserViewModel(_userService.GetUserToDelete(userId));
                 returnResult = PartialView("_ConfirmDeleteUserModal", viewModel);
             }
+            else
+            {
+                Response.StatusCode = 400;
+                var error = new ErrorAlertView
+                {
+                    Message = "You cannot delete yourself."
+                };
+
+                returnResult = error.ErrorPartialViewResult;
+            }
 
             return returnResult;
         }
@@ -152,6 +162,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>ActionResult.</returns>
         [HttpPost]
         [RequireSuperUser]
+        [ValidateAjaxAntiForgeryToken]
         public ActionResult DeleteUser(DeleteUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
@@ -164,6 +175,13 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 Response.StatusCode = 400;
+                var error = new ErrorAlertView
+                {
+                    Title = "System Error",
+                    Message = $"Unable to delete {viewModel.UserName}."
+                };
+
+                returnResult = error.ErrorPartialViewResult;
             }
 
             return returnResult;

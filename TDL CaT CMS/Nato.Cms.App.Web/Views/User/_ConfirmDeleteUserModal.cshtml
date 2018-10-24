@@ -12,6 +12,7 @@
 @using (Ajax.BeginForm("DeleteUser", "User", ajaxOptions, new { id = formId }))
 {
     @Html.HiddenFor(model => model.UserId)
+    @Html.AntiForgeryToken()
     <div class="modal-body">
         <div class="row-fluid">
             <div class="alert alert-info">
