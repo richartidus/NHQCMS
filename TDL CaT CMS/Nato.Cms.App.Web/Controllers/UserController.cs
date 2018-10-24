@@ -533,23 +533,23 @@ namespace Nato.Cms.App.Web.Controllers
                                 "User {0} exists in SharePoint but does not exist in the CMS database.",
                                 model.UserName));
                         ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
-                        return View(model);
+                        result = View(model);
                     }
-
-                    if (!cmsUser.HasActiveAccount())
+                    else if (cmsUser != null && !cmsUser.HasActiveAccount())
                     {
                         Logger.Warn(
                             string.Format(
                                 "User {0} has no active accounts.",
                                 model.UserName));
                         ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
-                        return View(model);
+                        result = View(model);
                     }
-
-                    FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
-                    Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
-
-                    result = GetRedirectAuthenticatedUserResult();
+                    else
+                    {
+                        FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
+                        Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
+                        result = GetRedirectAuthenticatedUserResult();
+                    }
                 }
                 catch (ServerException)
                 {
