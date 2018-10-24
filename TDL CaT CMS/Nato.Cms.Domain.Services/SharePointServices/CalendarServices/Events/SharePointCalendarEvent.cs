@@ -15,11 +15,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// <param name="eventType">The type of event.</param>
         public SharePointCalendarEvent(User user, CalendarEventType eventType)
         {
-            if (user == null)
-            {
-                throw new ArgumentNullException(nameof(user), "User cannot be null.");
-            }
-
             if (eventType == CalendarEventType.Meeting)
             {
                 throw new ArgumentException(
@@ -29,7 +24,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
 
             User = user;
             EventType = eventType;
-            Author = user.DisplayName;
+            Author = user?.DisplayName ?? "Unknown User";
         }
 
         /// <summary>
@@ -44,7 +39,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events
         /// <returns>Boolean value as to whether the provided <see cref="User"/> can edit the event.</returns>
         public override bool UserCanModify(User user)
         {
-            return User.Id == user.Id;
+            return User?.Id == user.Id;
         }
 
         /// <summary>

@@ -23,6 +23,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
@@ -83,6 +84,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Service for interaction with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
         /// Access request factory for generating work flows.
         /// </summary>
         private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
@@ -96,20 +102,104 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="sharePointWebService">Service for communicating with SharePoint.</param>
+        /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
         public UserController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IMembershipService membershipService,
             IUrlService urlService,
             IMailHandler mailHandler,
-            ISharePointWebService sharePointWebService)
+            ISharePointWebService sharePointWebService,
+            IUserService userService)
             : base(logger, unitOfWork)
         {
-            _membershipService = membershipService;
-            _urlService = urlService;
-            _mailHandler = mailHandler;
-            _sharePointWebService = sharePointWebService;
+            _membershipService = membershipService
+                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null");
+            _urlService = urlService
+                ?? throw new ArgumentNullException(nameof(urlService), "Cannot be null");
+            _mailHandler = mailHandler
+                ?? throw new ArgumentNullException(nameof(mailHandler), "Cannot be null");
+            _sharePointWebService = sharePointWebService
+                ?? throw new ArgumentNullException(nameof(sharePointWebService), "Cannot be null");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
+        }
+
+        /// <summary>
+        /// Gets the confirm delete modal for deleting a <see cref="User"/>.
+        /// </summary>
+        /// <param name="userId">The Id fo the user to delete.</param>
+        /// <returns>A partial view.</returns>
+        [HttpGet]
+        [RequireSuperUser]
+        public ActionResult ConfirmDeleteUser(int userId)
+        {
+            var returnResult = default(ActionResult);
+            if (userId != GetCurrentUser().Id)
+            {
+                var viewModel = new DeleteUserViewModel(_userService.Get(userId));
+                returnResult = PartialView("_ConfirmDeleteUserModal", viewModel);
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                var error = new ErrorAlertView
+                {
+                    Message = "You cannot delete yourself."
+                };
+
+                returnResult = error.ErrorPartialViewResult;
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for deleting a <see cref="User"/>.
+        /// </summary>
+        /// <param name="viewModel">The viewModel to get the <see cref="User"/> details from.</param>
+        /// <returns>ActionResult.</returns>
+        [HttpPost]
+        [RequireSuperUser]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult DeleteUser(DeleteUserViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            if (ModelState.IsValid)
+            {
+                var userToDelete = _userService.Get(viewModel.UserId.Value);
+                if (userToDelete.Id != GetCurrentUser().Id)
+                {
+                    _userService.DeleteUser(userToDelete);
+                    ProvideFeedback(MessageType.Success, "Successfully deleted user");
+                }
+                else
+                {
+                    Response.StatusCode = 400;
+                    var error = new ErrorAlertView
+                    {
+                        Title = "System Error",
+                        Message = $"Unable to delete own user."
+                    };
+
+                    returnResult = error.ErrorPartialViewResult;
+                }
+
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                var error = new ErrorAlertView
+                {
+                    Title = "System Error",
+                    Message = $"Unable to delete {viewModel.UserName}."
+                };
+
+                returnResult = error.ErrorPartialViewResult;
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -447,6 +537,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var sharePointContext = sharePointFactory.GetSharePointContext();
 
                     var sharePointUser = sharePointContext.Web.CurrentUser;
+                    var cmsUser = UnitOfWork.GetRepository<User>().GetByUsername(model.UserName.ToLower());
                     sharePointContext.Load(sharePointUser, user => user.UserId);
                     sharePointContext.ExecuteQuery();
 
@@ -457,13 +548,23 @@ namespace Nato.Cms.App.Web.Controllers
                                 "User {0} exists in SharePoint but does not exist in the CMS database.",
                                 model.UserName));
                         ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
-                        return View(model);
+                        result = View(model);
                     }
-
-                    FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
-                    Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
-
-                    result = GetRedirectAuthenticatedUserResult();
+                    else if (cmsUser != null && !cmsUser.HasActiveAccount())
+                    {
+                        Logger.Warn(
+                            string.Format(
+                                "User {0} has no active accounts.",
+                                model.UserName));
+                        ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
+                        result = View(model);
+                    }
+                    else
+                    {
+                        FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
+                        Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
+                        result = GetRedirectAuthenticatedUserResult();
+                    }
                 }
                 catch (ServerException)
                 {

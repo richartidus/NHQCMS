@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// </summary>
         /// <param name="repository">Repository containing user entities.</param>
         /// <param name="userName">Currently used username.</param>
-        /// <returns>User that matches the username provided.</returns>
+        /// /// <returns>User that matches the username provided.</returns>
         public static User GetByUsername(this GenericRepository<User> repository, string userName)
         {
             var currentUser = repository.Get(user => user.Email.ToLower() == userName.ToLower())

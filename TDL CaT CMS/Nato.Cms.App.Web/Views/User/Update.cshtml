@@ -251,6 +251,16 @@
             <hr />
 
             @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
+            @if (Model.IsCurrentUser == false)
+            {
+                @Ajax.ModalLink(
+                    "Delete User",
+                    $"Delete {Model.FirstName} {Model.LastName}?",
+                    "ConfirmDeleteUser",
+                    "User",
+                    new { userId = Model.Id },
+                    new { @class = "btn btn-danger" })
+            }
             <button class="btn btn-primary pull-right" type="submit">Save Changes</button>
         </div>
     }
