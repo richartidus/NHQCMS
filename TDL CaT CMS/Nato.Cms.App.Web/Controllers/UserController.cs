@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.Controllers
             var returnResult = default(ActionResult);
             if (userId != GetCurrentUser().Id)
             {
-                var viewModel = new DeleteUserViewModel(_userService.GetUserToDelete(userId));
+                var viewModel = new DeleteUserViewModel(_userService.Get(userId));
                 returnResult = PartialView("_ConfirmDeleteUserModal", viewModel);
             }
             else
@@ -168,9 +168,24 @@ namespace Nato.Cms.App.Web.Controllers
             var returnResult = default(ActionResult);
             if (ModelState.IsValid)
             {
-                var userToDelete = _userService.GetUserToDelete(viewModel.UserId.Value);
-                _userService.DeleteUser(userToDelete);
-                ProvideFeedback(MessageType.Success, "Successfully deleted user");
+                var userToDelete = _userService.Get(viewModel.UserId.Value);
+                if (userToDelete.Id != GetCurrentUser().Id)
+                {
+                    _userService.DeleteUser(userToDelete);
+                    ProvideFeedback(MessageType.Success, "Successfully deleted user");
+                }
+                else
+                {
+                    Response.StatusCode = 400;
+                    var error = new ErrorAlertView
+                    {
+                        Title = "System Error",
+                        Message = $"Unable to delete own user."
+                    };
+
+                    returnResult = error.ErrorPartialViewResult;
+                }
+
             }
             else
             {
