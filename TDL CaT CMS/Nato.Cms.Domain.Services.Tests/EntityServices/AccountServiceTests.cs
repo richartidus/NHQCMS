@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.EntityServices
@@ -99,6 +100,36 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 It.IsAny<string>(),
                 It.IsAny<string>(),
                 It.IsAny<int?>()));
+        }
+
+        /// <summary>
+        /// Ensures that when calling DeleteAll, it deletes all the accounts of the given user iteratively.
+        /// </summary>
+        [TestMethod]
+        public void DeleteAll_GivenUserWithFiveAccounts_DeletesAllFiveAccounts()
+        {
+            _mockAccountRepository = UnitOfWorkMocker.MockAccountSetup();
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(_mockAccountRepository.Object);
+
+            var accountService = new Mock<AccountService>(mockUnitOfWork.Object, new Mock<INotificationService>().Object).As<IAccountService>();
+            accountService.CallBase = true;
+
+            var userWithAccounts = UserModels.GetValidUser();
+            userWithAccounts.Accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount(AccountRole.User, 1),
+                AccountModels.GetValidAccount(AccountRole.User, 2),
+                AccountModels.GetValidAccount(AccountRole.User, 3),
+                AccountModels.GetValidAccount(AccountRole.User, 4),
+                AccountModels.GetValidAccount(AccountRole.User, 5)
+            };
+
+            accountService.Object.DeleteAll(userWithAccounts);
+            foreach (var account in userWithAccounts.Accounts)
+            {
+                _mockAccountRepository.Verify(service => service.Delete(account.Id), Times.Once, $"Delete was not called for the account with the Id of: {account.Id}");
+            }
         }
 
         /// <summary>
