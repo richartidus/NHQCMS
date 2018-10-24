@@ -150,5 +150,19 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
 
             Assert.AreEqual(hod, returnedHod.First());
         }
+
+        /// <summary>
+        /// Ensures that calling the <see cref="UserExtensions.SetArchivedEmail(User)"/> method sets email using the Id property.
+        /// </summary>
+        [TestMethod]
+        public void SetArchivedEmail_WithUser_SetsId()
+        {
+            const int userId = 5325;
+            var mockUser = UserModels.GetValidUser(userId);
+
+            mockUser.SetArchivedEmail();
+
+            Assert.AreEqual($"ArchivedUser{userId}@example.com", mockUser.Email);
+        }
     }
 }
