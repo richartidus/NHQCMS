@@ -178,7 +178,8 @@ namespace Nato.Cms.App.Web.Controllers
                 imsHeaderLogoService,
                 groupLogoService,
                 documentRevisionService,
-                releasabilityService);
+                releasabilityService,
+                imsDocumentViewConfigurationService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
                 PermissionChecker,
