@@ -62,6 +62,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.
+        /// </summary>
+        private readonly IImsDocumentViewConfigurationService _imsDocumentViewConfigurationService;
+
+        /// <summary>
         /// Document model the service is currently working on.
         /// </summary>
         private DocumentModel _documentModel;
@@ -75,20 +80,30 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        /// <param name="imsDocumentViewConfigurationService">Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.</param>
         public DocumentsService(
             UnitOfWork unitOfWork,
             ILogger logger,
             IImsHeaderLogoFileService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
             IDocumentRevisionService documentRevisionService,
-            IReleasabilityService releasabilityService)
+            IReleasabilityService releasabilityService,
+            IImsDocumentViewConfigurationService imsDocumentViewConfigurationService)
         {
-            _unitOfWork = unitOfWork;
-            _logger = logger;
-            _imsHeaderLogoService = imsHeaderLogoService;
-            _groupLogoService = groupLogoService;
-            _documentRevisionService = documentRevisionService;
-            _releasabilityService = releasabilityService;
+            _unitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null");
+            _logger = logger
+                ?? throw new ArgumentNullException(nameof(logger), "Cannot be null");
+            _imsHeaderLogoService = imsHeaderLogoService
+                ?? throw new ArgumentNullException(nameof(imsHeaderLogoService), "Cannot be null");
+            _groupLogoService = groupLogoService
+                ?? throw new ArgumentNullException(nameof(groupLogoService), "Cannot be null");
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null");
+            _releasabilityService = releasabilityService
+                ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null");
+            _imsDocumentViewConfigurationService = imsDocumentViewConfigurationService
+                ?? throw new ArgumentNullException(nameof(imsDocumentViewConfigurationService), "Cannot be null");
         }
 
         /// <summary>
@@ -825,6 +840,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(ac322Document));
 
             return ac322Document;
         }
@@ -877,6 +893,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ac322Document.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<Ac322Document>();
             repository.Save(ac322Document);
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(ac322Document));
 
             return ac322Document;
         }
@@ -920,6 +937,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             imstamDocument.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<ImstamDocument>();
             repository.Save(imstamDocument);
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imstamDocument));
 
             return imstamDocument;
         }
@@ -966,6 +984,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imstamDocument));
 
             return imstamDocument;
         }
@@ -991,6 +1010,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 document = GenerateNewAc322ExtensionFromTemplate(details, sharePointContext);
             }
+
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(document));
 
             return document;
         }
@@ -1107,6 +1128,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw;
             }
 
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(returnDocument));
+
             return returnDocument;
         }
 
@@ -1149,6 +1172,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             ac322Document.NewRevision(details.Classification, details.Releasability);
             repo.Save(ac322Document);
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(ac322Document));
 
             return ac322Document;
         }
@@ -1174,7 +1198,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             imsDocument.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<ImsDocument>();
             repository.Save(imsDocument);
-
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imsDocument));
             return imsDocument;
         }
 
@@ -1203,6 +1227,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             mcmDocument.NewRevision(details.Classification, details.Releasability);
 
             GetRepository<McmDocument>().Save(mcmDocument);
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(mcmDocument));
             return mcmDocument;
         }
 
@@ -1234,7 +1259,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(mcmDocument));
             return mcmDocument;
         }
 
@@ -1302,7 +1327,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imsDocument));
             return imsDocument;
         }
 
@@ -1377,6 +1402,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             nhqc3sDocument.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<Nhqc3sDocument>();
             repository.Save(nhqc3sDocument);
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(nhqc3sDocument));
 
             return nhqc3sDocument;
         }
@@ -1427,7 +1453,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-
+            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(nhqc3sDocument));
             return nhqc3sDocument;
         }
 
