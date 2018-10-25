@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -40,9 +39,12 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the document that is flagged as archived.
         /// </summary>
-        [Required]
-        [Index(IsUnique = true)]
         public virtual ImsDocument Document { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="ImsDocument"/> that is flagged as archived.
+        /// </summary>
+        public int ImsDocumentId { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the <see cref="ImsDocument"/> should be shown in the list.

@@ -197,6 +197,10 @@
     <Compile Include="Migrations\201810220846246_AddSilenceBrokenToImsDocument.Designer.cs">
       <DependentUpon>201810220846246_AddSilenceBrokenToImsDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201810250832066_UpdateViewConfiguration.cs" />
+    <Compile Include="Migrations\201810250832066_UpdateViewConfiguration.Designer.cs">
+      <DependentUpon>201810250832066_UpdateViewConfiguration.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -428,6 +432,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201810220846246_AddSilenceBrokenToImsDocument.resx">
       <DependentUpon>201810220846246_AddSilenceBrokenToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810250832066_UpdateViewConfiguration.resx">
+      <DependentUpon>201810250832066_UpdateViewConfiguration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

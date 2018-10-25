@@ -1,4 +1,6 @@
-﻿using System.Data.Entity.ModelConfiguration;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.Data.Entity.Infrastructure.Annotations;
+using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
@@ -14,8 +16,12 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         public ImsDocumentViewConfigurationMap()
         {
             ToTable(nameof(ImsDocumentViewConfiguration));
-            HasKey(archive => archive.Id);
-            HasRequired(archive => archive.Document);
+            HasKey(config => config.Id);
+            Property(config => config.ImsDocumentId)
+                .IsRequired()
+                .HasColumnAnnotation(
+                "Index",
+                new IndexAnnotation(new IndexAttribute("unique_Document") { IsUnique = true }));
         }
     }
 }
