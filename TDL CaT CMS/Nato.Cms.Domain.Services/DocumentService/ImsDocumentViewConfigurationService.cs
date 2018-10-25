@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -27,6 +28,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>True or false.</returns>
         public bool IsShownInList(ImsDocument document)
         {
+            ValidateDocument(document);
             return GetConfiguration(document).ShowInList;
         }
 
@@ -37,6 +39,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="shownInList">The view status to set.</param>
         public void SetViewStatus(ImsDocument document, bool shownInList)
         {
+            ValidateDocument(document);
             var configuration = GetConfiguration(document);
             configuration.ShowInList = shownInList;
             Save(configuration);
@@ -47,9 +50,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="document">The document to get the configuration for.</param>
         /// <returns>The view configuration for the document.</returns>
-        private ImsDocumentViewConfiguration GetConfiguration(ImsDocument document)
+        public ImsDocumentViewConfiguration GetConfiguration(ImsDocument document)
         {
+            ValidateDocument(document);
             return GetAll().SingleOrDefault(config => config.Document.Id == document.Id);
+        }
+
+        /// <summary>
+        /// Validates the document is not null.
+        /// </summary>
+        /// <param name="document">The document to validate.</param>
+        private void ValidateDocument(ImsDocument document)
+        {
+            if (document == null)
+            {
+                throw new ArgumentNullException(nameof(document), "Cannot be null");
+            }
         }
     }
 }

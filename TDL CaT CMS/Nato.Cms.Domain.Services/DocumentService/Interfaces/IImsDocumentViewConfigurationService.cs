@@ -21,5 +21,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="document">The document to hide from the list.</param>
         /// <param name="shownInList">The view status to set.</param>
         void SetViewStatus(ImsDocument document, bool shownInList);
+
+        /// <summary>
+        /// Method for getting the view configuration for the given document.
+        /// </summary>
+        /// <param name="document">The document to get the configuration for.</param>
+        /// <returns>The view configuration for the document.</returns>
+        ImsDocumentViewConfiguration GetConfiguration(ImsDocument document);
     }
 }
