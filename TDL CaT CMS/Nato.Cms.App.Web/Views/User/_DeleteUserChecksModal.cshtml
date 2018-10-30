@@ -1,0 +1,41 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Users.DeleteUserChecksViewModel
+
+@Html.HiddenFor(model => model.UserId)
+
+<div class="modal-body">
+    <div class="col-md-12">
+        <h4>Prerequisite Checks</h4>
+        <hr />
+        <div class="row">
+            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", Model.GlobalRoleHolderModel); }
+        </div>
+    </div>
+    <div class="col-md-12">
+        <h4>Warnings</h4>
+        <hr />
+        <div class="row">
+
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+    @Ajax.ModalLink(
+        "Delete User",
+        "Delete User?",
+        "ConfirmDeleteUser",
+        "DeleteUser",
+        new { id = Model.UserId },
+        new { @class = "btn btn-danger", @id = "confirmDeleteUserButton", @disabled = "disabled" })
+</div>
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        if (@Model.TotalActionsRequired === 0) {
+            $('#confirmDeleteUserButton').removeAttr('disabled', 'disabled');
+        }
+    });
+</script>
