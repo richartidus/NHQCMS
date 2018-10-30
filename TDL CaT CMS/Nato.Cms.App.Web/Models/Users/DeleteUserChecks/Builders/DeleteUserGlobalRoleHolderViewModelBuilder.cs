@@ -1,0 +1,100 @@
+﻿using System;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+
+namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
+{
+    /// <summary>
+    /// Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
+    /// </summary>
+    public class DeleteUserGlobalRoleHolderViewModelBuilder
+    {
+        /// <summary>
+        /// The validator to get the check details from.
+        /// </summary>
+        private readonly DeleteUserGlobalRoleValidator _validator;
+
+        /// <summary>
+        /// The <see cref="User"/> to validate and build the <see cref="DeleteUserGlobalRoleHolderViewModel"/> for.
+        /// </summary>
+        private User _user;
+
+        /// <summary>
+        /// The domain model to build the <see cref="DeleteUserGlobalRoleHolderViewModel"/> with.
+        /// </summary>
+        private DeleteUserGlobalRoleRequest _domainModel;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DeleteUserGlobalRoleHolderViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="deleteUserGlobalRoleValidator">The validator to get the check details from.</param>
+        public DeleteUserGlobalRoleHolderViewModelBuilder(DeleteUserGlobalRoleValidator deleteUserGlobalRoleValidator)
+        {
+            _validator = deleteUserGlobalRoleValidator
+                ?? throw new ArgumentNullException(nameof(deleteUserGlobalRoleValidator), "Cannot be null");
+        }
+
+        /// <summary>
+        /// Method for setting the <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserGlobalRoleHolderViewModel"/> for.</param>
+        /// <returns>This builder.</returns>
+        public DeleteUserGlobalRoleHolderViewModelBuilder SetUser(User user)
+        {
+            _user = user;
+            return this;
+        }
+
+        /// <summary>
+        /// Method for setting the <see cref="DeleteUserGlobalRoleRequest"/> to build the view <see cref="DeleteUserGlobalRoleHolderViewModel"/> with.
+        /// </summary>
+        /// <param name="deleteUserGlobalRoleRequest">The domain model.</param>
+        /// <returns>This builder.</returns>
+        public DeleteUserGlobalRoleHolderViewModelBuilder SetDomainModel(DeleteUserGlobalRoleRequest deleteUserGlobalRoleRequest)
+        {
+            _domainModel = deleteUserGlobalRoleRequest;
+            return this;
+        }
+
+        /// <summary>
+        /// Builds and returns the <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
+        /// </summary>
+        /// <returns>The built <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</returns>
+        public DeleteUserGlobalRoleHolderViewModel Build()
+        {
+            Validate();
+            var viewModel = default(DeleteUserGlobalRoleHolderViewModel);
+            if (_domainModel == null)
+            {
+                viewModel = new DeleteUserGlobalRoleHolderViewModel()
+                {
+                    UserId = _user.Id,
+                    IsDirector = _validator.IsDirector(_user),
+                    IsDeputyDirector = _validator.IsDeputyDirector(_user),
+                    IsNationalCoViceChairman = _validator.IsNationalCoViceChairman(_user),
+                    IsDgims = _validator.IsDgims(_user),
+                    IsLastiHubPublishingMember = _validator.IsLastMemberOfIHubPublishing(_user)
+                };
+            }
+            else
+            {
+                viewModel = new DeleteUserGlobalRoleHolderViewModel(_domainModel);
+            }
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Ensures that the builder is in a valid state to build.
+        /// </summary>
+        private void Validate()
+        {
+            if (_user == null)
+            {
+                throw new BuilderException($"{nameof(SetUser)} not called", nameof(_user));
+            }
+        }
+    }
+}

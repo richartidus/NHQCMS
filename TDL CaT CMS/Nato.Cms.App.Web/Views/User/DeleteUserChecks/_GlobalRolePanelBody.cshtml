@@ -1,0 +1,111 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Models.Users.Enums
+@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserGlobalRoleHolderViewModel
+
+@Html.HiddenFor(model => model.UserId)
+
+<div class="row">
+    @if (Model.IsDirector)
+    {
+        <div class="alert alert-danger" role="alert">
+            @Ajax.ModalLink(
+                "Click to Resolve",
+                "Assign new Director",
+                "AssignNewUser",
+                "DeleteUser",
+                new { id = Model.UserId, context = AssignNewUserContext.NewDirector },
+                new { @class = "alert-link pull-right" })
+            <span class="glyphicon glyphicon-remove"></span> User has the Director role
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> User does not have the Director role
+        </div>
+    }
+</div>
+<div class="row">
+    @if (Model.IsDeputyDirector)
+    {
+        <div class="alert alert-danger" role="alert">
+            @Ajax.ModalLink(
+                "Click to Resolve",
+                "Assign new Deputy Director",
+                "AssignNewUser",
+                "DeleteUser",
+                new { id = Model.UserId, context = AssignNewUserContext.NewDeputyDirector },
+                new { @class = "alert-link pull-right" })
+            <span class="glyphicon glyphicon-remove"></span> User has the Deputy Director role
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> User does not have the Deputy Director role
+        </div>
+    }
+</div>
+<div class="row">
+    @if (Model.IsNationalCoViceChairman)
+    {
+        <div class="alert alert-danger" role="alert">
+            @Ajax.ModalLink(
+                "Click to Resolve",
+                "Assign new National Co Vice Chairman",
+                "AssignNewUser",
+                "DeleteUser",
+                new { id = Model.UserId, context = AssignNewUserContext.NewNationalCoViceChairman },
+                new { @class = "alert-link pull-right" })
+            <span class="glyphicon glyphicon-remove"></span> User has the National Co Vice Chairman role
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> User does not have the National Co Vice Chairman role
+        </div>
+    }
+</div>
+<div class="row">
+    @if (Model.IsDgims)
+    {
+        <div class="alert alert-danger" role="alert">
+            @Ajax.ModalLink(
+                "Click to Resolve",
+                "Assign new Dgims",
+                "AssignNewUser",
+                "DeleteUser",
+                new { id = Model.UserId, context = AssignNewUserContext.NewDgims },
+                new { @class = "alert-link pull-right" })
+            <span class="glyphicon glyphicon-remove"></span> User has the Dgims role
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> User does not have the Dgims role
+        </div>
+    }
+</div>
+<div class="row">
+    @if (Model.IsLastiHubPublishingMember)
+    {
+        <div class="alert alert-danger" role="alert">
+            @Ajax.ModalLink(
+                "Click to Resolve",
+                "Assign new iHub Publisher",
+                "AssignNewUser",
+                "DeleteUser",
+                new { id = Model.UserId, context = AssignNewUserContext.NewiHubPublisher },
+                new { @class = "alert-link pull-right" })
+            <span class="glyphicon glyphicon-remove"></span> User is the last member of iHub Publishing
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> User is not the last member of iHub Publishing
+        </div>
+    }
+</div>

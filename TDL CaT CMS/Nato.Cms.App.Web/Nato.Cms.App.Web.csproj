@@ -256,6 +256,7 @@
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\DeleteUserController.cs" />
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
@@ -659,8 +660,16 @@
     <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
     <Compile Include="Models\Users\AccessRequestViewModelBuilder.cs" />
     <Compile Include="Models\Users\CommonUserViewModelProperties.cs" />
+    <Compile Include="Models\Users\DeleteUserChecksViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\AssignNewUserViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\BaseDeleteUserChecksModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewUserViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserChecksViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserGlobalRoleHolderViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserGlobalRoleHolderViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserViewModel.cs" />
     <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
+    <Compile Include="Models\Users\Enums\AssignNewUserContext.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependencyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoFileServiceDependencyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
@@ -1567,6 +1576,10 @@
     <Content Include="Views\User\PendingAccounts\_PendingSuperUserApprovalAccounts.cshtml" />
     <Content Include="Views\User\PendingAccounts\_PendingAccountDetail.cshtml" />
     <Content Include="Views\User\_ConfirmDeleteUserModal.cshtml" />
+    <Content Include="Views\User\_DeleteUserChecksModal.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_GlobalRolePanel.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_GlobalRolePanelBody.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_AssignNewUserModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
