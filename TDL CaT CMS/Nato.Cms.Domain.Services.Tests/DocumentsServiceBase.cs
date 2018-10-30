@@ -154,7 +154,8 @@ namespace Nato.Cms.Domain.Models.Tests
                 new Mock<IImsHeaderLogoFileService>().Object,
                 new Mock<IGroupLogoService>().Object,
                 new Mock<IDocumentRevisionService>().Object,
-                new Mock<IReleasabilityService>().Object);
+                new Mock<IReleasabilityService>().Object,
+                new Mock<IImsDocumentViewConfigurationService>().Object);
 
             CollaborationService = new DocumentCollaborationService(
                 unitOfWorkMock.Object,

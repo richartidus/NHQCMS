@@ -1,5 +1,5 @@
 ﻿@using Nato.Cms.App.Web.Extensions
-@model IEnumerable<Nato.Cms.App.Web.Models.Documents.DocumentUnderCommentOrSilenceDisplayViewModel>
+@model Nato.Cms.App.Web.Models.Documents.DocumentsUnderCommentOrSilenceViewModel
 @{
     ViewBag.Title = "Documents Under Comment Periods / Silence Procedures";
 }
@@ -9,38 +9,42 @@
 
     <div class="pull-right btn-toolbar">
         <div class="btn-group">
-            @Html.ActionLink("Create Document", "Index", "DocumentGeneration", null, new { @class = "btn btn-default" })
+            @Html.ActionLink("View Archived", "ArchivedDocumentsUnderCommentOrSilence", "Documents", null, new { @class = "btn btn-default" })
+
+            @Html.ActionLink("Create Document", "Index", "DocumentGeneration", null, new { @class = "btn btn-primary" })
         </div>
     </div>
 </div>
-
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+</div>
 <div class="row-fluid">
     <table id="resultsTable" class="table table-hover table-middle">
         <thead>
             <tr>
                 <th>
-                    @Html.DisplayNameFor(m => m.DocumentNumber)
+                    @Html.DisplayNameFor(m => m.DocumentsUnderCommentOrSilence.First().DocumentNumber)
                 </th>
                 <th>
-                    @Html.DisplayNameFor(m => m.Title)
+                    @Html.DisplayNameFor(m => m.DocumentsUnderCommentOrSilence.First().Title)
                 </th>
                 <th>
-                    @Html.DisplayNameFor(m => m.ActionType)
+                    @Html.DisplayNameFor(m => m.DocumentsUnderCommentOrSilence.First().ActionType)
                 </th>
                 <th>
-                    @Html.DisplayNameFor(m => m.EndOfCommentPeriodOrSilenceProcedure)
+                    @Html.DisplayNameFor(m => m.DocumentsUnderCommentOrSilence.First().EndOfCommentPeriodOrSilenceProcedure)
                 </th>
                 <th class="dt-no-sort">
-                    @Html.DisplayNameFor(m => m.ActionOfficers)
+                    @Html.DisplayNameFor(m => m.DocumentsUnderCommentOrSilence.First().ActionOfficers)
                 </th>
                 <th>
-                    @Html.DisplayNameFor(m => m.Status)
+                    @Html.DisplayNameFor(m => m.DocumentsUnderCommentOrSilence.First().Status)
                 </th>
                 <th class="dt-no-sort"></th>
             </tr>
         </thead>
         <tbody>
-            @foreach (var document in Model)
+            @foreach (var document in Model.DocumentsUnderCommentOrSilence)
             {
                 <tr>
                     <td>
@@ -65,13 +69,35 @@
                         @Html.DisplayFor(m => document.Status)
                     </td>
                     <td class="text-right">
-                        @Ajax.ModalLink(
-                            "Comments",
-                            "Comments",
-                            "CommentModal",
-                            "DocumentActionComment",
-                            new { documentId = document.DocumentId },
-                            new { @class = "btn btn-default btn-sm"})
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Actions <span class="caret"></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-right">
+                                <li>
+                                    @Ajax.ModalLink(
+                                        "Comments",
+                                        "Comments",
+                                        "CommentModal",
+                                        "DocumentActionComment",
+                                        new { documentId = document.DocumentId },
+                                        null)
+                                </li>
+                                @if (Model.UserIsNhqc3s)
+                                {
+                                <li>
+                                    @Ajax.ModalLink(
+                                        "Archive",
+                                        "Archive",
+                                        "ArchiveImsDocumentModal",
+                                        "Documents",
+                                        new { id = document.DocumentId },
+                                        null)
+                                </li>
+                                }
+                                
+                            </ul>
+                        </div>
                     </td>
                 </tr>
             }
