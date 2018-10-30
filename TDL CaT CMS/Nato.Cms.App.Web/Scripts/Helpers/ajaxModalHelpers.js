@@ -88,5 +88,12 @@ var ajaxModalHelpers = {
         /// <param name="modalTitle" type="string">Title for the AJAX modal.</param>
 
         $('#ajaxModal .modal-title').text(modalTitle);
+    },
+
+    setSize: function (modalSize) {
+        /// <summary>Sets the size of the modal</summary>
+        /// <param name="modalSize" type="string">The size attribute to set the modal.</param>
+
+        $('#ajaxModal .modal-dialog').addClass(modalSize);
     }
 }
