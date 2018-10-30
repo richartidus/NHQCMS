@@ -2,10 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.DeleteUser;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -25,6 +27,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private readonly IMembershipService _membershipService;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserRequest"/>.
+        /// </summary>
+        private readonly DeleteUserRequestBuilder _deleteUserRequestBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UserService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
@@ -40,6 +47,19 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
             _membershipService = membershipService
                 ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null.");
+            _deleteUserRequestBuilder = new DeleteUserRequestBuilder(unitOfWork);
+        }
+
+        /// <summary>
+        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserRequest"/> for.</param>
+        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
+        public DeleteUserRequest GetDeleteUserRequest(User user)
+        {
+            return _deleteUserRequestBuilder
+                .SetUser(user)
+                .Build();
         }
 
         /// <summary>

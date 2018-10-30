@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
@@ -11,6 +12,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     /// </summary>
     public interface IUserService : IBaseDbEntityService<User>
     {
+        /// <summary>
+        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
+        /// </summary>
+        /// <param name="user">The user to get the <see cref="DeleteUserRequest"/> for.</param>
+        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
+        DeleteUserRequest GetDeleteUserRequest(User user);
+
         /// <summary>
         /// Method for deleting a <see cref="User"/>.
         /// </summary>
