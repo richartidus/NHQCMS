@@ -1,0 +1,36 @@
+﻿namespace Nato.Cms.Domain.Models.DeleteUser
+{
+    /// <summary>
+    /// A request object containing details on whether a <see cref="User"/> can be deleted or not.
+    /// </summary>
+    public class DeleteUserRequest
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DeleteUserRequest"/> class.
+        /// </summary>
+        public DeleteUserRequest()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets an object containing details on which <see cref="CmsGlobalRole"/>s the <see cref="User"/> holds.
+        /// </summary>
+        public DeleteUserGlobalRoleRequest GlobalRoleCheck { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="User"/> the delete request object is for.
+        /// </summary>
+        public User User { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether all the check request IsValid properties return true.
+        /// </summary>
+        public bool IsValid
+        {
+            get
+            {
+                return GlobalRoleCheck.IsValid;
+            }
+        }
+    }
+}
