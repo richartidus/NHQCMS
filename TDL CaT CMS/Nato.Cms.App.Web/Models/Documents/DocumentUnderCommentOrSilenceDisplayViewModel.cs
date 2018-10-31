@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 var returnString = EnumHelper.GetValueDisplayName<ImsDocumentActionType>(ActionType);
                 if (SilenceBroken == true)
                 {
-                    returnString = returnString + " - Silence Broken";
+                    returnString = $"{returnString} - Silence Broken";
                 }
 
                 return returnString;
