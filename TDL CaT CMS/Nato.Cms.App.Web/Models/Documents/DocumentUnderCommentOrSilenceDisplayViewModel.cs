@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 
@@ -37,6 +38,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 .ActionOfficers
                 .Select(officer => officer.DisplayName);
             Status = imsDocument.Revisions.First().Status.GetPublishedOrDraftStatus();
+            SilenceBroken = imsDocument.SilenceBroken;
         }
 
         /// <summary>
@@ -78,5 +80,32 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets or sets the status of the document.
         /// </summary>
         public string Status { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the silence has been broken on the document.
+        /// </summary>
+        public bool SilenceBroken { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the document is archived or not.
+        /// </summary>
+        public bool IsArchived { get; set; }
+
+        /// <summary>
+        /// Gets the string format for action types.
+        /// </summary>
+        public string ActionTypeString
+        {
+            get
+            {
+                var returnString = EnumHelper.GetValueDisplayName<ImsDocumentActionType>(ActionType);
+                if (SilenceBroken == true)
+                {
+                    returnString = $"{returnString} - Silence Broken";
+                }
+
+                return returnString;
+            }
+        }
     }
 }
