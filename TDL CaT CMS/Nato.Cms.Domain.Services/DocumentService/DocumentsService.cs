@@ -840,7 +840,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(ac322Document));
 
             return ac322Document;
         }
@@ -984,7 +983,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imstamDocument));
 
             return imstamDocument;
         }
@@ -1128,8 +1126,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw;
             }
 
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(returnDocument));
-
             return returnDocument;
         }
 
@@ -1259,7 +1255,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(mcmDocument));
             return mcmDocument;
         }
 
@@ -1327,7 +1322,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imsDocument));
             return imsDocument;
         }
 
@@ -1453,7 +1447,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Automatically check out to the author.
             _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(nhqc3sDocument));
             return nhqc3sDocument;
         }
 
