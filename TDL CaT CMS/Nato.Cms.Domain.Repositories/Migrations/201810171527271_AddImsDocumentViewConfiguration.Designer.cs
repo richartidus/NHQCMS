@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddSilenceBrokenToImsDocument : IMigrationMetadata
+    public sealed partial class AddImsDocumentViewConfiguration : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddSilenceBrokenToImsDocument));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddImsDocumentViewConfiguration));
         
         string IMigrationMetadata.Id
         {
-            get { return "201810161307583_AddSilenceBrokenToImsDocument"; }
+            get { return "201810171527271_AddImsDocumentViewConfiguration"; }
         }
         
         string IMigrationMetadata.Source

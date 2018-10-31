@@ -32,6 +32,25 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Overriding the archive method to keep the none releasability updated.
+        /// </summary>
+        /// <param name="entityToArchive">The entity to archive or reinstate.</param>
+        /// <param name="archive">Flag to set wehther the entity is being archived or reinstated.</param>
+        public override void Archive(Community entityToArchive, bool archive = true)
+        {
+            base.Archive(entityToArchive, archive);
+
+            if (archive == true)
+            {
+                _releasabilityService.UpdateNoneReleasabilityArchivedCommunity(entityToArchive);
+            }
+            else
+            {
+                _releasabilityService.UpdateNoneReleasabilityNewCommunity(entityToArchive);
+            }
+        }
+
+        /// <summary>
         /// Overriding save method to save all new <see cref="Community"/>s to the None <see cref="Releasability"/>.
         /// </summary>
         /// <param name="entityToSave">The <see cref="Community"/> to save.</param>
