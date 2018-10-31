@@ -802,47 +802,49 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated document.</returns>
         public Ac322Document GenerateNewAc322Document(NewAc322Details details, ClientContext sharePointContext)
         {
-            var ac322Document = GenerateNewAc322Document(details);
-
-            var revision = ac322Document.GetUnpublishedRevision();
-
-            var paperCreator = default(TemplateCreatorBase);
-            if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
+            using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
             {
-                paperCreator = new WordprocessingCreator(
-                    sharePointContext,
-                    DgwmRevisionContentTypeIds.Ac322Document,
+                var ac322Document = GenerateNewAc322Document(details);
+
+                var revision = ac322Document.GetUnpublishedRevision();
+
+                var paperCreator = default(TemplateCreatorBase);
+                if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
+                {
+                    paperCreator = new WordprocessingCreator(
+                        sharePointContext,
+                        DgwmRevisionContentTypeIds.Ac322Document,
+                        revision,
+                        _imsHeaderLogoService);
+                }
+                else if (details.TemplateType == TemplateType.Spreadsheet)
+                {
+                    paperCreator = new SpreadsheetCreator(
+                        sharePointContext,
+                        DgwmRevisionContentTypeIds.Ac322DocumentSpreadsheet,
+                        revision);
+                }
+                else
+                {
+                    throw new NotImplementedException("Template type is not implemented.");
+                }
+
+                GetRepository<Ac322Document>().Save(ac322Document);
+
+                // Create the file in SharePoint.
+                _documentRevisionService.DraftCheckIn(
                     revision,
-                    _imsHeaderLogoService);
+                    paperCreator.GenerateStream(),
+                    GetFileTypeForTemplateType(details.TemplateType),
+                    details.DocumentCreator,
+                    "Revision created from template.");
+                GetRepository<Revision>().Save(revision);
+
+                // Automatically check out to the author.
+                _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+                transaction.Commit();
+                return ac322Document;
             }
-            else if (details.TemplateType == TemplateType.Spreadsheet)
-            {
-                paperCreator = new SpreadsheetCreator(
-                    sharePointContext,
-                    DgwmRevisionContentTypeIds.Ac322DocumentSpreadsheet,
-                    revision);
-            }
-            else
-            {
-                throw new NotImplementedException("Template type is not implemented.");
-            }
-
-            GetRepository<Ac322Document>().Save(ac322Document);
-
-            // Create the file in SharePoint.
-            _documentRevisionService.DraftCheckIn(
-                revision,
-                paperCreator.GenerateStream(),
-                GetFileTypeForTemplateType(details.TemplateType),
-                details.DocumentCreator,
-                "Revision created from template.");
-            GetRepository<Revision>().Save(revision);
-
-            // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(ac322Document));
-
-            return ac322Document;
         }
 
         /// <summary>
@@ -961,32 +963,34 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Generated document.</returns>
         public ImstamDocument GenerateNewImstamDocument(NewImsDetails details, ClientContext sharePointContext)
         {
-            var imstamDocument = GenerateNewImstamDocument(details);
+            using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
+            {
+                var imstamDocument = GenerateNewImstamDocument(details);
 
-            var revision = imstamDocument.GetUnpublishedRevision();
+                var revision = imstamDocument.GetUnpublishedRevision();
 
-            var paperCreator = new WordprocessingCreator(
-                sharePointContext,
-                DgwmRevisionContentTypeIds.ImstamDocument,
-                revision,
-                _imsHeaderLogoService);
+                var paperCreator = new WordprocessingCreator(
+                    sharePointContext,
+                    DgwmRevisionContentTypeIds.ImstamDocument,
+                    revision,
+                    _imsHeaderLogoService);
 
-            GetRepository<ImstamDocument>().Save(imstamDocument);
+                GetRepository<ImstamDocument>().Save(imstamDocument);
 
-            // Create the file in SharePoint.
-            _documentRevisionService.DraftCheckIn(
-                revision,
-                paperCreator.GenerateStream(),
-                GetRepository<FileType>().GetDocx(),
-                details.DocumentCreator,
-                "Revision created from template.");
-            GetRepository<Revision>().Save(revision);
+                // Create the file in SharePoint.
+                _documentRevisionService.DraftCheckIn(
+                    revision,
+                    paperCreator.GenerateStream(),
+                    GetRepository<FileType>().GetDocx(),
+                    details.DocumentCreator,
+                    "Revision created from template.");
+                GetRepository<Revision>().Save(revision);
 
-            // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imstamDocument));
-
-            return imstamDocument;
+                // Automatically check out to the author.
+                _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+                transaction.Commit();
+                return imstamDocument;
+            }
         }
 
         /// <summary>
@@ -1001,19 +1005,22 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             User currentUser)
         {
-            var document = default(Ac322Document);
-            if (details.SubType == Ac322DocumentSubType.Revision)
+            using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
             {
-                document = GenerateDuplicateAc322Extension(details, sharePointContext, currentUser);
-            }
-            else
-            {
-                document = GenerateNewAc322ExtensionFromTemplate(details, sharePointContext);
-            }
+                var document = default(Ac322Document);
+                if (details.SubType == Ac322DocumentSubType.Revision)
+                {
+                    document = GenerateDuplicateAc322Extension(details, sharePointContext, currentUser);
+                }
+                else
+                {
+                    document = GenerateNewAc322ExtensionFromTemplate(details, sharePointContext);
+                }
 
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(document));
-
-            return document;
+                _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(document));
+                transaction.Commit();
+                return document;
+            }
         }
 
         private Ac322Document GenerateDuplicateAc322Extension(
@@ -1128,8 +1135,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw;
             }
 
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(returnDocument));
-
             return returnDocument;
         }
 
@@ -1239,28 +1244,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Newly created MCM document.</returns>
         public McmDocument GenerateNewMcmDocument(NewMcmDocumentDetails details, ClientContext sharePointContext)
         {
-            var mcmDocument = GenerateNewMcmDocument(details);
+            using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
+            {
+                var mcmDocument = GenerateNewMcmDocument(details);
 
-            var revision = mcmDocument.GetUnpublishedRevision();
+                var revision = mcmDocument.GetUnpublishedRevision();
 
-            var contentTypeId = GetImsContentTypeId(mcmDocument.Type);
-            var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision, _imsHeaderLogoService);
+                var contentTypeId = GetImsContentTypeId(mcmDocument.Type);
+                var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision, _imsHeaderLogoService);
 
-            GetRepository<McmDocument>().Save(mcmDocument);
+                GetRepository<McmDocument>().Save(mcmDocument);
 
-            // Create the file in SharePoint.
-            _documentRevisionService.DraftCheckIn(
-                revision,
-                paperCreator.GenerateStream(),
-                GetRepository<FileType>().GetDocx(),
-                details.DocumentCreator,
-                "Revision created from template.");
-            GetRepository<Revision>().Save(revision);
+                // Create the file in SharePoint.
+                _documentRevisionService.DraftCheckIn(
+                    revision,
+                    paperCreator.GenerateStream(),
+                    GetRepository<FileType>().GetDocx(),
+                    details.DocumentCreator,
+                    "Revision created from template.");
+                GetRepository<Revision>().Save(revision);
 
-            // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(mcmDocument));
-            return mcmDocument;
+                // Automatically check out to the author.
+                _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+                transaction.Commit();
+                return mcmDocument;
+            }
         }
 
         /// <summary>
@@ -1308,27 +1316,32 @@ namespace Nato.Cms.Domain.Services.DocumentService
             NewExternalImsDocumentDetails details,
             ClientContext sharePointContext)
         {
-            var imsDocument = GenerateNewExternalImsDocument(details);
+            using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
+            {
+                var imsDocument = GenerateNewExternalImsDocument(details);
 
-            var revision = imsDocument.GetUnpublishedRevision();
-            var contentTypeId = GetImsContentTypeId(imsDocument.Type);
-            var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision, _imsHeaderLogoService);
+                var revision = imsDocument.GetUnpublishedRevision();
+                var contentTypeId = GetImsContentTypeId(imsDocument.Type);
+                var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision, _imsHeaderLogoService);
 
-            GetRepository<ImsDocument>().Save(imsDocument);
+                GetRepository<ImsDocument>().Save(imsDocument);
 
-            // Create the file in SharePoint.
-            _documentRevisionService.DraftCheckIn(
-                revision,
-                paperCreator.GenerateStream(),
-                GetRepository<FileType>().GetDocx(),
-                details.DocumentCreator,
-                "Revision created from template.");
-            GetRepository<Revision>().Save(revision);
+                // Create the file in SharePoint.
+                _documentRevisionService.DraftCheckIn(
+                    revision,
+                    paperCreator.GenerateStream(),
+                    GetRepository<FileType>().GetDocx(),
+                    details.DocumentCreator,
+                    "Revision created from template.");
+                GetRepository<Revision>().Save(revision);
 
-            // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(imsDocument));
-            return imsDocument;
+                // Automatically check out to the author.
+                _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+
+                transaction.Commit();
+
+                return imsDocument;
+            }
         }
 
         /// <summary>
@@ -1415,46 +1428,49 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Newly generated document</returns>
         public Nhqc3sDocument GenerateNewNhqc3sDocument(NewNhqc3sDetails details, ClientContext sharePointContext)
         {
-            var nhqc3sDocument = GenerateNewNhqc3sDocument(details);
-
-            var revision = nhqc3sDocument.GetUnpublishedRevision();
-
-            var paperCreator = default(TemplateCreatorBase);
-            if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
+            using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
             {
-                paperCreator = new WordprocessingCreator(
-                    sharePointContext,
-                    DgwmRevisionContentTypeIds.Nhqc3sDocument,
+                var nhqc3sDocument = GenerateNewNhqc3sDocument(details);
+
+                var revision = nhqc3sDocument.GetUnpublishedRevision();
+
+                var paperCreator = default(TemplateCreatorBase);
+                if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
+                {
+                    paperCreator = new WordprocessingCreator(
+                        sharePointContext,
+                        DgwmRevisionContentTypeIds.Nhqc3sDocument,
+                        revision,
+                        _imsHeaderLogoService);
+                }
+                else if (details.TemplateType == TemplateType.Spreadsheet)
+                {
+                    paperCreator = new SpreadsheetCreator(
+                        sharePointContext,
+                        DgwmRevisionContentTypeIds.Nhqc3sDocumentSpreadsheet,
+                        revision);
+                }
+                else
+                {
+                    throw new NotImplementedException("Template type is not implemented.");
+                }
+
+                GetRepository<Nhqc3sDocument>().Save(nhqc3sDocument);
+
+                // Create the file in SharePoint.
+                _documentRevisionService.DraftCheckIn(
                     revision,
-                    _imsHeaderLogoService);
-            }
-            else if (details.TemplateType == TemplateType.Spreadsheet)
-            {
-                paperCreator = new SpreadsheetCreator(
-                    sharePointContext,
-                    DgwmRevisionContentTypeIds.Nhqc3sDocumentSpreadsheet,
-                    revision);
-            }
-            else
-            {
-                throw new NotImplementedException("Template type is not implemented.");
-            }
+                    paperCreator.GenerateStream(),
+                    GetFileTypeForTemplateType(details.TemplateType),
+                    details.DocumentCreator,
+                    "Revision created from template.");
+                GetRepository<Revision>().Save(revision);
 
-            GetRepository<Nhqc3sDocument>().Save(nhqc3sDocument);
-
-            // Create the file in SharePoint.
-            _documentRevisionService.DraftCheckIn(
-                revision,
-                paperCreator.GenerateStream(),
-                GetFileTypeForTemplateType(details.TemplateType),
-                details.DocumentCreator,
-                "Revision created from template.");
-            GetRepository<Revision>().Save(revision);
-
-            // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-            _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(nhqc3sDocument));
-            return nhqc3sDocument;
+                // Automatically check out to the author.
+                _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+                transaction.Commit();
+                return nhqc3sDocument;
+            }
         }
 
         /// <summary>
