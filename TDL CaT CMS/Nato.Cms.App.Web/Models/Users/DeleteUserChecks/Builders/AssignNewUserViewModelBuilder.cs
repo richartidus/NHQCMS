@@ -115,22 +115,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private List<User> GetUsersForNewGlobalRole()
         {
             return _unitOfWork.GetRepository<User>().Get()
-                .Where(HasSupportStaff)
-                .Where(user => user.Id != _user.Id)
+                .Where(user => user.Id != _user.Id && user.IsNatoSupportStaff())
                 .ToList();
-        }
-
-        /// <summary>
-        /// Returns a boolean value as to whether a <see cref="User"/>'s participating entity  matches the Id of a <see cref="SupportStaff"/>.
-        /// </summary>
-        /// <param name="user">The participating entity to compare against <see cref="SupportStaff"/>.</param>
-        /// <returns>Boolean value indicating whether the participating entity provided is of a <see cref="SupportStaff"/> entity.</returns>
-        private bool HasSupportStaff(User user)
-        {
-            var participatingEntity = user.GetUserOwner();
-            var supportStaff = _unitOfWork.GetRepository<SupportStaff>().Get();
-            var isSupportStaff = supportStaff.Any(u => u.Id == participatingEntity.Id);
-            return isSupportStaff;
         }
 
         /// <summary>
