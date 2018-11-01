@@ -43,6 +43,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the view model to be used for the Global Role Holder panel.
         /// </summary>
+        [Required]
         public DeleteUserGlobalRoleHolderViewModel GlobalRoleHolderModel { get; set; }
 
         /// <summary>
