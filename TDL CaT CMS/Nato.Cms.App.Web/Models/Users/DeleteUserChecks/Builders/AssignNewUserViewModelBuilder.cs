@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// The context in which to build.
         /// </summary>
-        private AssignNewUserContext _context = AssignNewUserContext.Undefined;
+        private AssignNewUserContext _context;
 
         /// <summary>
         /// The model being built.
@@ -143,11 +143,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private void Validate()
         {
-            if (_context == AssignNewUserContext.Undefined)
-            {
-                throw new BuilderException($"{nameof(SetBuildContext)} not called.", nameof(_context));
-            }
-
             if (_user == null)
             {
                 throw new BuilderException($"{nameof(SetUserBeingDeleted)} not called.", nameof(_user));

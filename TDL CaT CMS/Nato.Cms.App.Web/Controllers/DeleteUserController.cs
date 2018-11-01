@@ -190,7 +190,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult AssignNewUser(int id, AssignNewUserContext context)
         {
-            ValidateNewUserContext(id, context);
             var user = _userService.Get(id);
             var viewModel = _assignNewUserViewModelBuilder
                 .SetBuildContext(context)
@@ -278,76 +277,5 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork.GetRepository<CmsGlobalRole>().Save(roleToReassign);
         }
 
-        /// <summary>
-        /// Validates whether the given <see cref="User"/> is <see cref="SupportStaff"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to validate.</param>
-        private void ValidateUserIsSupportStaff(User user)
-        {
-            var participatingEntity = user.GetUserOwner();
-            var supportStaff = UnitOfWork.GetRepository<SupportStaff>().Get();
-            var isSupportStaff = supportStaff.Any(u => u.Id == participatingEntity.Id);
-            if (isSupportStaff == false)
-            {
-                throw new InvalidOperationException("The selected user is not a Support Staff User");
-            }
-        }
-
-        /// <summary>
-        /// Ensures that a new <see cref="User"/> does need to be assigned.
-        /// </summary>
-        /// <param name="id">The Id of the <see cref="User"/> to delete.</param>
-        /// <param name="context">The context in which a new <see cref="User"/> needs to be assigned.</param>
-        private void ValidateNewUserContext(int id, AssignNewUserContext context)
-        {
-            var userToDelete = _userService.Get(id);
-            var deleteRequest = _userService.GetDeleteUserRequest(userToDelete);
-
-            switch (context)
-            {
-                case AssignNewUserContext.NewDirector:
-                    if (deleteRequest.GlobalRoleCheck.IsDirector == false)
-                    {
-                        throw new InvalidOperationException("Cannot assign a new Director as user does not have the Director role.");
-                    }
-
-                    break;
-
-                case AssignNewUserContext.NewDeputyDirector:
-                    if (deleteRequest.GlobalRoleCheck.IsDeputyDirector == false)
-                    {
-                        throw new InvalidOperationException("Cannot assign a new Deputy Director as user does not have the Deputy Director role.");
-                    }
-
-                    break;
-
-                case AssignNewUserContext.NewNationalCoViceChairman:
-                    if (deleteRequest.GlobalRoleCheck.IsNationalCoViceChairman == false)
-                    {
-                        throw new InvalidOperationException("Cannot assign a new National Co Vice Chairman as user does not have the National Co Vice Chairman role.");
-                    }
-
-                    break;
-
-                case AssignNewUserContext.NewDgims:
-                    if (deleteRequest.GlobalRoleCheck.IsDgims == false)
-                    {
-                        throw new InvalidOperationException("Cannot assign a new Dgims as user does not have the Dgims role.");
-                    }
-
-                    break;
-
-                case AssignNewUserContext.NewiHubPublisher:
-                    if (deleteRequest.GlobalRoleCheck.IsLastiHubPublishingMember == false)
-                    {
-                        throw new InvalidOperationException("Cannot assign a new iHub Publisher as user either does not have the iHub Publisher role or they are not the last iHub Publisher.");
-                    }
-
-                    break;
-
-                case AssignNewUserContext.Undefined:
-                    throw new ArgumentNullException(nameof(context), "Is not set.");
-            }
-        }
     }
 }

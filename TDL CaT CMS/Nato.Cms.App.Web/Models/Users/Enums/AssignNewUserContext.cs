@@ -10,11 +10,6 @@ namespace Nato.Cms.App.Web.Models.Users.Enums
     public enum AssignNewUserContext
     {
         /// <summary>
-        /// Default value.
-        /// </summary>
-        Undefined = 0,
-
-        /// <summary>
         /// For assigning a new <see cref="GlobalRole.Director"/>.
         /// </summary>
         [Display(Name = "Director")]

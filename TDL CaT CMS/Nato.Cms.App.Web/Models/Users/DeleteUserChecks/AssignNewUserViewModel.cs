@@ -32,7 +32,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets or sets the the context of what the new <see cref="User"/> is being assigned to.
         /// </summary>
-        public AssignNewUserContext Context { get; set; }
+        [Required]
+        public AssignNewUserContext? Context { get; set; }
 
         /// <summary>
         /// Gets or sets a select of new <see cref="User"/>s to be selected.
