@@ -35,12 +35,12 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing),
-                    GetMockRole(7, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
                 });
             mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var deleteUserValidator = new DeleteUserValidator(mockUnitOfWork.Object);
@@ -164,21 +164,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsLastiHubPublishingMember);
             Assert.IsTrue(viewModel.GlobalRoleHolderModel.RequiresAction);
             Assert.AreEqual(1, viewModel.GlobalRoleHolderModel.ActionsRequired);
-        }
-
-        /// <summary>
-        /// Gets a mock <see cref="CmsGlobalRole"/> for use in tests.
-        /// </summary>
-        /// <param name="userId">The Id of the <see cref="User"/> to set to the <see cref="CmsGlobalRole"/>.</param>
-        /// <param name="role">The <see cref="GlobalRole"/> to set.</param>
-        /// <returns>A mock <see cref="CmsGlobalRole"/>.</returns>
-        private CmsGlobalRole GetMockRole(int userId, GlobalRole role)
-        {
-            return new CmsGlobalRole()
-            {
-                UserId = userId,
-                Role = role
-            };
         }
     }
 }
