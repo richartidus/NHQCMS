@@ -102,6 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Response.StatusCode = 400;
                 var error = new ErrorAlertView
                 {
+                    Title = "System Error",
                     Message = "Actions have not been resolved."
                 };
 
@@ -112,6 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Response.StatusCode = 400;
                 var error = new ErrorAlertView
                 {
+                    Title = "System Error",
                     Message = "You cannot delete yourself."
                 };
 
