@@ -6,7 +6,7 @@
         <div class="panel-heading clearfix globalCmsRolePanel">
             <h4 class="panel-title pull-left panel-title-button">
                 <span class="glyphicon glyphicon-remove"></span> Global CMS Role 
-                <a href="#" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
+                <a href="#" class="actionsRequired" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
                     <span class="badge action-badge hidden-xs">@Model.ActionsRequired</span>
                 </a>
             </h4>
@@ -51,7 +51,7 @@ else
     function assignEventHandlers() {
         /// <summary>Assigns the event handlers.</summary>
 
-        $('[data-toggle="tooltip"]').tooltip(); 
+        $('.actionsRequired').tooltip(); 
         $('#globalCmsRoleCollapseExpandButton').click(function () {
             $('#globalCmsRoleCollapseExpandButton').find('#globalCmsRoleCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
             if ($('.globalCmsRoleCollapseExpandButtonText').text() === 'Collapse') {
