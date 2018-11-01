@@ -247,7 +247,11 @@ namespace Nato.Cms.App.Web.Controllers
         private void AssignNewGlobalRole(AssignNewUserViewModel viewModel)
         {
             var newRoleHolder = _userService.Get(viewModel.NewUserId.Value);
-            ValidateUserIsSupportStaff(newRoleHolder);
+            if (newRoleHolder.IsNatoSupportStaff() == false)
+            {
+                throw new InvalidOperationException("The selected user is not a Support Staff User");
+            }
+
             var roleToReassign = default(CmsGlobalRole);
             switch (viewModel.Context)
             {
