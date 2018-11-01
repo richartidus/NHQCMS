@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -90,15 +91,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private SelectList BuildSelectList()
         {
             var users = new List<User>();
-            switch (_context)
+            if (_context.IsNewGlobalRole())
             {
-                case AssignNewUserContext.NewDirector:
-                case AssignNewUserContext.NewDeputyDirector:
-                case AssignNewUserContext.NewNationalCoViceChairman:
-                case AssignNewUserContext.NewDgims:
-                case AssignNewUserContext.NewiHubPublisher:
-                    users = GetUsersForNewGlobalRole();
-                    break;
+                users = GetUsersForNewGlobalRole();
             }
 
             var usersToSelect = users
