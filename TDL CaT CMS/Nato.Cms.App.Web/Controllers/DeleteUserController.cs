@@ -10,7 +10,6 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser;
@@ -45,19 +44,28 @@ namespace Nato.Cms.App.Web.Controllers
         private AssignNewUserViewModelBuilder _assignNewUserViewModelBuilder;
 
         /// <summary>
+        /// Service for interaction with <see cref="CmsGlobalRole"/> entities.
+        /// </summary>
+        private ICmsGlobalRoleService _cmsGlobalRoleService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
+        /// <param name="cmsGlobalRoleService">Service for interaction with <see cref="CmsGlobalRole"/> entities.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IUserService userService)
+            IUserService userService,
+            ICmsGlobalRoleService cmsGlobalRoleService)
             : base(logger, unitOfWork)
         {
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
+            _cmsGlobalRoleService = cmsGlobalRoleService
+                ?? throw new ArgumentNullException(nameof(cmsGlobalRoleService), "Cannot be null");
             _deleteUserValidator = new DeleteUserValidator(unitOfWork);
             _deleteUserChecksViewModelBuilder = new DeleteUserChecksViewModelBuilder(_deleteUserValidator);
             _assignNewUserViewModelBuilder = new AssignNewUserViewModelBuilder(unitOfWork);
@@ -209,17 +217,26 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
+            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
 
             if (ModelState.IsValid)
             {
                 switch (viewModel.Context)
                 {
                     case AssignNewUserContext.NewDirector:
+                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.Director);
+                        break;
                     case AssignNewUserContext.NewDeputyDirector:
+                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.DeputyDirector);
+                        break;
                     case AssignNewUserContext.NewNationalCoViceChairman:
+                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.NationalCoViceChairman);
+                        break;
                     case AssignNewUserContext.NewDgims:
+                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.Dgims);
+                        break;
                     case AssignNewUserContext.NewiHubPublisher:
-                        AssignNewGlobalRole(viewModel);
+                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.iHubPublishing, false);
                         break;
                 }
 
@@ -239,47 +256,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return returnResult;
         }
-
-        /// <summary>
-        /// Method for assigning a new <see cref="User"/> to a <see cref="CmsGlobalRole"/>.
-        /// </summary>
-        /// <param name="viewModel">The view model to get the details of the new <see cref="CmsGlobalRole"/> holder from.</param>
-        private void AssignNewGlobalRole(AssignNewUserViewModel viewModel)
-        {
-            var newRoleHolder = _userService.Get(viewModel.NewUserId.Value);
-            if (newRoleHolder.IsNatoSupportStaff() == false)
-            {
-                throw new InvalidOperationException("The selected user is not a Support Staff User");
-            }
-
-            var roleToReassign = default(CmsGlobalRole);
-            switch (viewModel.Context)
-            {
-                case AssignNewUserContext.NewDirector:
-                    roleToReassign = UnitOfWork.GetRepository<CmsGlobalRole>().Get()
-                        .Single(role => role.Role == GlobalRole.Director);
-                    break;
-                case AssignNewUserContext.NewDeputyDirector:
-                    roleToReassign = UnitOfWork.GetRepository<CmsGlobalRole>().Get()
-                        .Single(role => role.Role == GlobalRole.DeputyDirector);
-                    break;
-                case AssignNewUserContext.NewNationalCoViceChairman:
-                    roleToReassign = UnitOfWork.GetRepository<CmsGlobalRole>().Get()
-                        .Single(role => role.Role == GlobalRole.NationalCoViceChairman);
-                    break;
-                case AssignNewUserContext.NewDgims:
-                    roleToReassign = UnitOfWork.GetRepository<CmsGlobalRole>().Get()
-                        .Single(role => role.Role == GlobalRole.Dgims);
-                    break;
-                case AssignNewUserContext.NewiHubPublisher:
-                    roleToReassign = UnitOfWork.GetRepository<CmsGlobalRole>().Get()
-                        .Single(role => role.Role == GlobalRole.iHubPublishing);
-                    break;
-            }
-
-            roleToReassign.User = newRoleHolder;
-            UnitOfWork.GetRepository<CmsGlobalRole>().Save(roleToReassign);
-        }
-
     }
 }
