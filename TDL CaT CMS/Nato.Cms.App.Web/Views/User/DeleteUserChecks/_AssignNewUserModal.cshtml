@@ -61,6 +61,7 @@
         /// <summary>Replaces the modal with the server response.</summary>
 
         ajaxModalHelpers.setTitle('Delete User Checks');
+        modalHelpers.setModalProcessing($('#ajaxModal'));
         ajaxModalHelpers.setSize('modal-lg');
         ajaxModalHelpers.replaceResponse(data);
     }
