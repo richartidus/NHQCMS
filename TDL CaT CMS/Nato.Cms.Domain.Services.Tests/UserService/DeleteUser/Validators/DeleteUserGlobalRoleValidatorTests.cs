@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsDirector_GivenUserWithoutDirectorRole_ReturnsFalse()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.Director) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Director) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(1);
@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsDirector_GivenUserWithDirectorRole_ReturnsTrue()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.Director) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Director) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(5);
@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsDeputyDirector_GivenUserWithoutDeputyDirectorRole_ReturnsFalse()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.DeputyDirector) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.DeputyDirector) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(1);
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsDeputyDirector_GivenUserWithDeputyDirectorRole_ReturnsTrue()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.DeputyDirector) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.DeputyDirector) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(5);
@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsNationalCoViceChairman_GivenUserWithoutNationalCoViceChairmanRole_ReturnsFalse()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.NationalCoViceChairman) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.NationalCoViceChairman) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(1);
@@ -126,7 +126,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsNationalCoViceChairman_GivenUserWithNationalCoViceChairmanRole_ReturnsTrue()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.NationalCoViceChairman) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.NationalCoViceChairman) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(5);
@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsDgims_GivenUserWithoutDgimsRole_ReturnsFalse()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.Dgims) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(1);
@@ -154,7 +154,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsDgims_GivenUserWithDgimsRole_ReturnsTrue()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.Dgims) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(5);
@@ -168,7 +168,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsLastMemberOfIHubPublishing_GivenUserWithoutIHubPublishingRole_ReturnsFalse()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.iHubPublishing) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.iHubPublishing) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(1);
@@ -183,8 +183,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(5, GlobalRole.iHubPublishing),
-                    GetMockRole(6, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.iHubPublishing),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing)
                 });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
@@ -199,7 +199,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void IsLastMemberOfIHubPublishing_GivenUserWithIHubPublishingRole_WithOneIHubPublisher_ReturnsTrue()
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> { GetMockRole(5, GlobalRole.iHubPublishing) });
+                new List<CmsGlobalRole> { CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.iHubPublishing) });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(5);
@@ -214,12 +214,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing),
-                    GetMockRole(7, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
                 });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
@@ -235,12 +235,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing),
-                    GetMockRole(7, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
                 });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
@@ -256,12 +256,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing),
-                    GetMockRole(7, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
                 });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
@@ -277,12 +277,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing),
-                    GetMockRole(7, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
                 });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
@@ -298,12 +298,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing),
-                    GetMockRole(7, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
                 });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
@@ -319,12 +319,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing),
-                    GetMockRole(7, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
                 });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
@@ -340,31 +340,16 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
                 new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing)
+                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
+                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing)
                 });
             _mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
             var validator = new DeleteUserGlobalRoleValidator(_mockUnitOfWork.Object);
             var user = UserModels.GetValidUserWithAccount(6);
             Assert.IsFalse(validator.IsValid(user));
-        }
-
-        /// <summary>
-        /// Gets a mock <see cref="CmsGlobalRole"/> for use in tests.
-        /// </summary>
-        /// <param name="userId">The Id of the <see cref="User"/> to set to the <see cref="CmsGlobalRole"/>.</param>
-        /// <param name="role">The <see cref="GlobalRole"/> to set.</param>
-        /// <returns>A mock <see cref="CmsGlobalRole"/> for use in tests.</returns>
-        private CmsGlobalRole GetMockRole(int userId, GlobalRole role)
-        {
-            return new CmsGlobalRole()
-            {
-                UserId = userId,
-                Role = role
-            };
         }
     }
 }
