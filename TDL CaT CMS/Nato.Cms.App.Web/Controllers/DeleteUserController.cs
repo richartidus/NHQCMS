@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
@@ -221,23 +222,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                switch (viewModel.Context)
+                if (viewModel.Context.Value.IsNewGlobalRole())
                 {
-                    case AssignNewUserContext.NewDirector:
-                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.Director);
-                        break;
-                    case AssignNewUserContext.NewDeputyDirector:
-                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.DeputyDirector);
-                        break;
-                    case AssignNewUserContext.NewNationalCoViceChairman:
-                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.NationalCoViceChairman);
-                        break;
-                    case AssignNewUserContext.NewDgims:
-                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.Dgims);
-                        break;
-                    case AssignNewUserContext.NewiHubPublisher:
-                        _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, GlobalRole.iHubPublishing, false);
-                        break;
+                    _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, viewModel.Context.Value.ToGlobalRole());
                 }
 
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
