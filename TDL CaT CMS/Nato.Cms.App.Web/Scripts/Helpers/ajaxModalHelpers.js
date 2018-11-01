@@ -90,10 +90,21 @@ var ajaxModalHelpers = {
         $('#ajaxModal .modal-title').text(modalTitle);
     },
 
-    setSize: function (modalSize) {
-        /// <summary>Sets the size of the modal</summary>
-        /// <param name="modalSize" type="string">The size attribute to set the modal.</param>
+    setSizeSmall: function () {
+        /// <summary>Sets the size of the modal to small.</summary>
 
-        $('#ajaxModal .modal-dialog').addClass(modalSize);
+        $('#ajaxModal .modal-dialog').addClass('modal-sm');
+    },
+
+    setSizeMedium: function () {
+        /// <summary>Sets the size of the modal to medium.</summary>
+
+        $('#ajaxModal .modal-dialog').addClass('modal-md');
+    },
+
+    setSizeLarge: function () {
+        /// <summary>Sets the size of the modal to large.</summary>
+
+        $('#ajaxModal .modal-dialog').addClass('modal-lg');
     }
 }
