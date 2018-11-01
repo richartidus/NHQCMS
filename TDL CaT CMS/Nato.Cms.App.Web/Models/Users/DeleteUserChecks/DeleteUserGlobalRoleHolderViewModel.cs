@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
@@ -68,11 +70,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         {
             get
             {
-                return IsDirector == true ||
-                    IsDeputyDirector == true ||
-                    IsNationalCoViceChairman == true ||
-                    IsDgims == true ||
-                    IsLastiHubPublishingMember == true;
+                var actions = new List<bool>()
+                {
+                    IsDirector == true,
+                    IsDeputyDirector == true,
+                    IsNationalCoViceChairman == true,
+                    IsDgims == true,
+                    IsLastiHubPublishingMember == true
+                };
+
+                return actions.Any(action => action);
             }
         }
 
