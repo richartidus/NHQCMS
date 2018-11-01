@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             var userToDelete = _userService.Get(id);
-            if (id != GetCurrentUser().Id &&
+            if (userToDelete != GetCurrentUser() &&
                 _deleteUserValidator.CanUserBeDeleted(userToDelete))
             {
                 var viewModel = new DeleteUserViewModel(userToDelete);
@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var userToDelete = _userService.Get(viewModel.UserId.Value);
-                if (userToDelete.Id != GetCurrentUser().Id &&
+                if (userToDelete != GetCurrentUser() &&
                     _deleteUserValidator.CanUserBeDeleted(userToDelete))
                 {
                     _userService.DeleteUser(userToDelete);
