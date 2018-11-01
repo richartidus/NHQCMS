@@ -84,7 +84,6 @@ namespace Nato.Cms.App.Web.Controllers
             var deleteRequest = _userService.GetDeleteUserRequest(userToDelete);
             var viewModel = _deleteUserChecksViewModelBuilder
                 .SetDomainModel(deleteRequest)
-                .SetUser(userToDelete)
                 .Build();
 
             return PartialView("~/Views/User/_DeleteUserChecksModal.cshtml", viewModel);

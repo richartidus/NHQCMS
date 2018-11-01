@@ -91,9 +91,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private void Validate()
         {
-            if (_user == null)
+            if (_user == null &&
+                _domainModel == null)
             {
-                throw new BuilderException($"{nameof(SetUser)} not called", nameof(_user));
+                throw new BuilderException($"{nameof(SetUser)} or {nameof(SetDomainModel)} not called", $"{nameof(_user)} and {nameof(_domainModel)}");
             }
         }
     }

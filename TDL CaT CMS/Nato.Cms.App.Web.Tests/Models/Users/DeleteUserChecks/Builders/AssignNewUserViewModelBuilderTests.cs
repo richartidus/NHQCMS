@@ -89,26 +89,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when you call <see cref="AssignNewUserViewModelBuilder.Build"/>, without setting the <see cref="AssignNewUserContext"/>, it throws a <see cref="BuilderException"/>.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithoutSettingBuildContext_ThrowsBuilderException()
-        {
-            try
-            {
-                var user = UserModels.GetValidUserWithAccount(1);
-                var viewModel = _builderToTest
-                    .SetUserBeingDeleted(user)
-                    .Build();
-                Assert.Fail($"{nameof(BuilderException)} was not thrown.");
-            }
-            catch (BuilderException ex)
-            {
-                Assert.AreEqual("_context", ex.ParamName);
-            }
-        }
-
-        /// <summary>
         /// Ensures that when calling <see cref="AssignNewUserViewModelBuilder.Build"/> and setting the <see cref="User"/>, it sets the <see cref="User"/> in the <see cref="AssignNewUserViewModel"/>.
         /// </summary>
         [TestMethod]

@@ -78,7 +78,25 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
             catch (BuilderException ex)
             {
-                Assert.AreEqual("_user", ex.ParamName);
+                Assert.AreEqual("_user and _domainModel", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserChecksViewModelBuilder.Build"/> without setting the <see cref="DeleteUserRequest"/>, it throws a <see cref="BuilderException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_WithoutSettingDomainModel_ThrowsBuilderException()
+        {
+            try
+            {
+                var viewModel = _builderToTest
+                    .Build();
+                Assert.Fail($"{nameof(BuilderException)} was not thrown.");
+            }
+            catch (BuilderException ex)
+            {
+                Assert.AreEqual("_user and _domainModel", ex.ParamName);
             }
         }
 
