@@ -130,7 +130,9 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
             {
                 SetExistingModelSelections();
             }
-            else if (_existingReleasability != null)
+            else if (_existingReleasability != null &&
+                _existingReleasability.OriginatorsChoice == true &&
+                _existingReleasability.Name != Releasability.NoneName)
             {
                 SetExistingReleasabilitySelections();
             }
