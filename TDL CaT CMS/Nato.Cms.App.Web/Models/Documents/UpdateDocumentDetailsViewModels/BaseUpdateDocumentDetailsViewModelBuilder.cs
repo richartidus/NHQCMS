@@ -83,7 +83,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
                 .Build();
             viewModel.Releasability = ReleasabilityEditorModelBuilder
                 .SetEditorUser(CurrentUser)
-                .SetModelBuilding(viewModel.Releasability)
                 .SetSelectedReleasability(BaseDocument.Releasability)
                 .Build();
         }
