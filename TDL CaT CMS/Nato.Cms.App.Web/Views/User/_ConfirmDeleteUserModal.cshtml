@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserViewModel
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Users.DeleteUserViewModel
 @{
     const string formId = "confirmDeleteUserForm";
 
@@ -9,7 +10,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm("DeleteUser", "User", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("DeleteUser", "DeleteUser", ajaxOptions, new { id = formId }))
 {
     @Html.HiddenFor(model => model.UserId)
     @Html.AntiForgeryToken()
@@ -23,8 +24,15 @@
         </div>
     </div>
     <div class="modal-footer">
+        @Ajax.ModalLink(
+            "Cancel",
+            $"Delete User Checks",
+            "DeleteUserChecks",
+            "DeleteUser",
+            new { id = Model.UserId },
+            new { @class = "btn btn-default" },
+            AjaxModalSize.Large)
         <button class="btn btn-danger" type="submit">Delete User</button>
-        <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
     </div>
 }
 

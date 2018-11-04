@@ -67,6 +67,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<ISupportStaffService>().To<SupportStaffService>();
             Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
             Bind<INatoBodyService>().To<NatoBodyService>();
+            Bind<ICmsGlobalRoleService>().To<CmsGlobalRoleService>();
         }
     }
 }

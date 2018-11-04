@@ -88,5 +88,29 @@ var ajaxModalHelpers = {
         /// <param name="modalTitle" type="string">Title for the AJAX modal.</param>
 
         $('#ajaxModal .modal-title').text(modalTitle);
+    },
+
+    setSizeSmall: function () {
+        /// <summary>Sets the size of the modal to small.</summary>
+
+        $('#ajaxModal .modal-dialog').removeClass('modal-md');
+        $('#ajaxModal .modal-dialog').removeClass('modal-lg');
+        $('#ajaxModal .modal-dialog').addClass('modal-sm');
+    },
+
+    setSizeMedium: function () {
+        /// <summary>Sets the size of the modal to medium.</summary>
+
+        $('#ajaxModal .modal-dialog').removeClass('modal-sm');
+        $('#ajaxModal .modal-dialog').removeClass('modal-lg');
+        $('#ajaxModal .modal-dialog').addClass('modal-md');
+    },
+
+    setSizeLarge: function () {
+        /// <summary>Sets the size of the modal to large.</summary>
+
+        $('#ajaxModal .modal-dialog').removeClass('modal-sm');
+        $('#ajaxModal .modal-dialog').removeClass('modal-md');
+        $('#ajaxModal .modal-dialog').addClass('modal-lg');
     }
 }

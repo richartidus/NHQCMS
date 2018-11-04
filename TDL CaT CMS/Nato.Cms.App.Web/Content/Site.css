@@ -606,3 +606,7 @@ input[type=file] {
     /* Allows content such as drop down lists to overflow from the modal content. */
     overflow-y: inherit !important;
 }
+
+.panel-title-button {
+    padding-top: 7.5px;
+}

@@ -1,0 +1,64 @@
+﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserGlobalRoleHolderViewModel
+
+@if (Model.RequiresAction)
+{
+    <div class="panel panel-danger">
+        <div class="panel-heading clearfix globalCmsRolePanel">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-remove"></span> Global CMS Role 
+                <a href="#" class="actionsRequired" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
+                    <span class="badge action-badge hidden-xs">@Model.ActionsRequired</span>
+                </a>
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="globalCmsRoleCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#globalCmsRolePanelBody" type="button">
+                    <span class="globalCmsRoleCollapseExpandButtonText">Expand</span> <span id="globalCmsRoleCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="globalCmsRolePanelBody">
+            <div class="col-md-12">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanelBody.cshtml", Model); }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="panel panel-success">
+        <div class="panel-heading clearfix globalCmsRolePanel">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-ok"></span> Global CMS Role
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="globalCmsRoleCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#globalCmsRolePanelBody" type="button">
+                    <span class="globalCmsRoleCollapseExpandButtonText">Expand</span> <span id="globalCmsRoleCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="globalCmsRolePanelBody">
+            <div class="col-md-12">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanelBody.cshtml", Model); }
+            </div>
+        </div>
+    </div>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        assignEventHandlers();
+    });
+
+    function assignEventHandlers() {
+        /// <summary>Assigns the event handlers.</summary>
+
+        $('.actionsRequired').tooltip(); 
+        $('#globalCmsRoleCollapseExpandButton').click(function () {
+            $('#globalCmsRoleCollapseExpandButton').find('#globalCmsRoleCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
+            if ($('.globalCmsRoleCollapseExpandButtonText').text() === 'Collapse') {
+                $('.globalCmsRoleCollapseExpandButtonText').text('Expand');
+            } else {
+                $('.globalCmsRoleCollapseExpandButtonText').text('Collapse');
+            }
+        });
+    }
+</script>
