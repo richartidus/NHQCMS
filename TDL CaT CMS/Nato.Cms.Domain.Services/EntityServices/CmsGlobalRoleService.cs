@@ -38,16 +38,10 @@ namespace Nato.Cms.Domain.Services.EntityServices
             switch (role)
             {
                 case GlobalRole.Director:
-                    roleToReassign = GetCmsGlobalRoleByRole(GlobalRole.Director);
-                    break;
                 case GlobalRole.DeputyDirector:
-                    roleToReassign = GetCmsGlobalRoleByRole(GlobalRole.DeputyDirector);
-                    break;
                 case GlobalRole.NationalCoViceChairman:
-                    roleToReassign = GetCmsGlobalRoleByRole(GlobalRole.NationalCoViceChairman);
-                    break;
                 case GlobalRole.Dgims:
-                    roleToReassign = GetCmsGlobalRoleByRole(GlobalRole.Dgims);
+                    roleToReassign = GetCmsGlobalRoleByRole(role);
                     break;
                 case GlobalRole.iHubPublishing:
                     if (newIHubPublisher == false)
