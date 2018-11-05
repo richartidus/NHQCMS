@@ -451,6 +451,7 @@
     <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModelBuilder.cs" />
     <Compile Include="Models\Groups\GroupViewModel.cs" />
     <Compile Include="Models\Groups\Participants\ParticipantsViewModel.cs" />
+    <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendeeJson.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
@@ -584,7 +585,7 @@
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModelBuilder.cs" />
     <Compile Include="Models\Collaborations\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoDomainModelBuilder.cs" />
-    <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoItemViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogos\UpdateImsHeaderLogoViewModel.cs" />
