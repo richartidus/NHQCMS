@@ -262,6 +262,7 @@
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\Branch\BranchViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\Communities\CommunityViewModel.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsUnderCommentOrSilenceViewModel.cs" />
     <Compile Include="Models\Documents\ShowHideImsDocumentViewModel.cs" />
@@ -1382,7 +1383,7 @@
     <Compile Include="Models\CommentSheetViewModel.cs" />
     <Compile Include="Models\LogInViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
-    <Compile Include="Models\CommunityViewModel.cs" />
+    <Compile Include="Models\Communities\CommunityItemViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationItemViewModel.cs" />
     <Compile Include="Models\ConfigurationItemEditionViewModel.cs" />
     <Compile Include="Models\ConfigurationItemViewModel.cs" />

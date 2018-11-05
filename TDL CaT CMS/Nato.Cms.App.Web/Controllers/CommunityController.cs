@@ -3,7 +3,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Communities;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
@@ -15,7 +15,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for Community actions
     /// </summary>
-    [RequireSuperUser]
     public class CommunityController : CmsController
     {
         /// <summary>
@@ -47,10 +46,15 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var communities = _communityService.Get()
-                .Select(community => new CommunityViewModel(community))
+                .Select(community => new CommunityItemViewModel(community))
                 .OrderBy(community => community.Name);
 
-            return View("Index", communities);
+            var viewModel = new CommunityViewModel(communities)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Index", viewModel);
         }
 
         /// <summary>
@@ -58,9 +62,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View with a blank new form.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
-            return View("New", new CommunityViewModel());
+            return View("New", new CommunityItemViewModel());
         }
 
         /// <summary>
@@ -69,8 +74,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containnig detailst to create the new <see cref="Community"/> from.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New(CommunityViewModel viewModel)
+        public ActionResult New(CommunityItemViewModel viewModel)
         {
             ActionResult result = View(viewModel);
             if (ModelState.IsValid)
@@ -95,11 +101,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of the <see cref="Community"/> to archive. </param>
         /// <returns>Confirmation view to archive the requested <see cref="Community"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedCommunity = _communityService.Get(id);
 
-            return View(new CommunityViewModel(unarchivedCommunity));
+            return View(new CommunityItemViewModel(unarchivedCommunity));
         }
 
         /// <summary>
@@ -108,8 +115,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing details of the <see cref="Community"/> to archive.</param>
         /// <returns>Redirects to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(CommunityViewModel viewModel)
+        public ActionResult Archive(CommunityItemViewModel viewModel)
         {
             var community = _communityService.Get(viewModel.Id);
             _communityService.Archive(community);
@@ -122,11 +130,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>All archived <see cref="Community"/> entities within a view.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedCommunities = _communityService
                 .GetArchivedEntities()
-                .Select(archivedCommunity => new CommunityViewModel(archivedCommunity));
+                .Select(archivedCommunity => new CommunityItemViewModel(archivedCommunity));
 
             return View(archivedCommunities);
         }
@@ -137,11 +146,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Community"/> to reinstate.</param>
         /// <returns>View for reinstating a <see cref="Community"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedCommunity = _communityService.Get(id, true);
 
-            return View(new CommunityViewModel(archivedCommunity));
+            return View(new CommunityItemViewModel(archivedCommunity));
         }
 
         /// <summary>
@@ -150,8 +160,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the <see cref="Community"/> to reinstate.</param>
         /// <returns>Redirect to Archived view on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(CommunityViewModel viewModel)
+        public ActionResult Reinstate(CommunityItemViewModel viewModel)
         {
             var community = _communityService.Get(viewModel.Id, true);
             _communityService.Archive(community, false);
@@ -165,11 +176,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Community"/> to update.</param>
         /// <returns>Form to update the requested <see cref="Community"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var community = _communityService.Get(id);
 
-            return View(new CommunityViewModel(community));
+            return View(new CommunityItemViewModel(community));
         }
 
         /// <summary>
@@ -178,7 +190,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing details to update a <see cref="Community"/> with.</param>
         /// <returns>Redirect to index page on success, view with errors on failure.</returns>
         [HttpPost]
-        public ActionResult Update(CommunityViewModel viewModel)
+        [RequireSuperUser]
+        public ActionResult Update(CommunityItemViewModel viewModel)
         {
             ActionResult result = View(viewModel);
 
