@@ -263,6 +263,7 @@
     <Compile Include="Models\Branch\BranchViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
     <Compile Include="Models\Communities\CommunityViewModel.cs" />
+    <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsUnderCommentOrSilenceViewModel.cs" />
     <Compile Include="Models\Documents\ShowHideImsDocumentViewModel.cs" />
@@ -381,7 +382,7 @@
     <Compile Include="Models\ConfigurationItems\ConfigurationItemNewViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\ArchiveDistributionListViewModel.cs" />
-    <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
+    <Compile Include="Models\DistributionLists\DistributionListItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListDomainModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\NewDistributionListDomainModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListViewModel.cs" />

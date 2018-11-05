@@ -1,36 +1,39 @@
 ﻿using System;
-using Nato.Cms.Domain.Models.DistributionLists;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models.DistributionLists
 {
     /// <summary>
-    /// View model for <see cref="DistributionList"/>.
+    /// View model for viewing distribution lists.
     /// </summary>
     public class DistributionListViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DistributionListViewModel"/> class.
         /// </summary>
-        /// <param name="distributionList">List view model is for.</param>
-        public DistributionListViewModel(DistributionList distributionList)
+        /// <param name="distributionLists">The distribution lists to display.</param>
+        public DistributionListViewModel(IEnumerable<DistributionListItemViewModel> distributionLists)
         {
-            if (distributionList == null)
-            {
-                throw new ArgumentNullException(nameof(distributionList));
-            }
-
-            Id = distributionList.Id;
-            Name = distributionList.Name;
+            DistributionLists = distributionLists
+                ?? throw new ArgumentNullException(nameof(distributionLists), "Cannot be null");
         }
 
         /// <summary>
-        /// Gets the database ID of the list.
+        /// Initializes a new instance of the <see cref="DistributionListViewModel"/> class.
         /// </summary>
-        public int Id { get; }
+        /// <remarks>Required for EF model binding.</remarks>
+        public DistributionListViewModel()
+        {
+        }
 
         /// <summary>
-        /// Gets the name of the list.
+        /// Gets the distribution lists to display.
         /// </summary>
-        public string Name { get; }
+        public IEnumerable<DistributionListItemViewModel> DistributionLists { get; private set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current user is a super user.
+        /// </summary>
+        public bool IsSuperUser { get; set; }
     }
 }
