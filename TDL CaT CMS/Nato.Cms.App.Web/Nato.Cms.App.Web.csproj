@@ -449,6 +449,7 @@
     <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleMultipleUserViewModelBuilder.cs" />
     <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModel.cs" />
     <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModelBuilder.cs" />
+    <Compile Include="Models\Groups\GroupViewModel.cs" />
     <Compile Include="Models\Groups\Participants\ParticipantsViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendeeJson.cs" />
@@ -1392,7 +1393,7 @@
     <Compile Include="Models\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\Converters\ConfigurationItemEditionModelConverter.cs" />
     <Compile Include="Models\Converters\ConfigurationItemModelConverter.cs" />
-    <Compile Include="Models\GroupViewModel.cs" />
+    <Compile Include="Models\Groups\GroupItemViewModel.cs" />
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingListViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingViewModel.cs" />

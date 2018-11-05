@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.CmsGlobalRoles;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 

@@ -4,12 +4,12 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Groups
 {
     /// <summary>
     /// Basic view model for the Group
     /// </summary>
-    public class GroupViewModel
+    public class GroupItemViewModel
     {
         /// <summary>
         /// Gets or sets Database Id for the Group
