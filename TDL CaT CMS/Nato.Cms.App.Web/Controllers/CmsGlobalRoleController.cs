@@ -5,6 +5,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.CmsGlobalRoles;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
@@ -40,6 +41,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _dgwmWorkflowService = dgwmWorkflowService
                 ?? throw new ArgumentNullException(nameof(dgwmWorkflowService), "Cannot be null.");
+        }
+
+        /// <summary>
+        /// Returns a view for viewing the cms-wide roles within the system.
+        /// </summary>
+        /// <returns>A view for viewing the cms-wide roles within the system.</returns>
+        [HttpGet]
+        public ActionResult Index()
+        {
+            var globalRoles = GetRepository<CmsGlobalRole>().Get()
+                .Select(role => new CmsGlobalRoleItemViewModel(role));
+
+            return View("Index", globalRoles);
         }
 
         /// <summary>

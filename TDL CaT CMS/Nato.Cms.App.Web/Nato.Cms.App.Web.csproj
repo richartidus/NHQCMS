@@ -262,6 +262,7 @@
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\Branch\BranchViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\CmsGlobalRoles\CmsGlobalRoleItemViewModel.cs" />
     <Compile Include="Models\Communities\CommunityViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
@@ -786,6 +787,7 @@
     <Content Include="Views\Documents\_BreakSilenceModal.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\MyGroupCollaborationsPartial.cshtml" />
     <Content Include="Views\Documents\_DocumentUnderCommentOrSilenceRowPartial.cshtml" />
+    <Content Include="Views\CmsGlobalRole\Index.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1236,7 +1238,7 @@
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
-    <Compile Include="Models\CmsGlobalRoleManageViewModel.cs" />
+    <Compile Include="Models\CmsGlobalRoles\CmsGlobalRoleManageViewModel.cs" />
     <Compile Include="Models\Converters\CmsGlobalRoleConverter.cs" />
     <Compile Include="Models\Converters\DgwmWorkflowProcessConverter.cs" />
     <Compile Include="Models\Converters\DgwmWorkflowReviewLineConverter.cs" />

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Web.Mvc;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.CmsGlobalRoles
 {
     /// <summary>
     /// View model for managing global roles throughout the system
