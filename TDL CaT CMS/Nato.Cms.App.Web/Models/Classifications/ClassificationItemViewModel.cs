@@ -1,18 +1,18 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Classifications
 {
     /// <summary>
     /// View model representing the details of a <see cref="Classification"/>.
     /// </summary>
-    public class ClassificationViewModel
+    public class ClassificationItemViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ClassificationViewModel"/> class.
+        /// Initializes a new instance of the <see cref="ClassificationItemViewModel"/> class.
         /// </summary>
         /// <param name="classification">Classification to construct view model from.</param>
-        public ClassificationViewModel(Classification classification)
+        public ClassificationItemViewModel(Classification classification)
         {
             Id = classification.Id;
             Name = classification.Name;
@@ -20,9 +20,9 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ClassificationViewModel"/> class.
+        /// Initializes a new instance of the <see cref="ClassificationItemViewModel"/> class.
         /// </summary>
-        public ClassificationViewModel()
+        public ClassificationItemViewModel()
         {
         }
 
