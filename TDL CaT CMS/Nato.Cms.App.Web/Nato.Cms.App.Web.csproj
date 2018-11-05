@@ -260,6 +260,7 @@
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
+    <Compile Include="Models\Branch\BranchViewModel.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsUnderCommentOrSilenceViewModel.cs" />
     <Compile Include="Models\Documents\ShowHideImsDocumentViewModel.cs" />
@@ -348,7 +349,7 @@
     <Compile Include="Models\ActionItemStatusList\DeleteActioneeFromExemptListViewModel.cs" />
     <Compile Include="Models\ActionItemStatusList\DeleteActionItemResponseViewModel.cs" />
     <Compile Include="Models\Branch\ArchiveBranchViewModel.cs" />
-    <Compile Include="Models\Branch\BranchViewModel.cs" />
+    <Compile Include="Models\Branch\BranchItemViewModel.cs" />
     <Compile Include="Models\Branch\NewBranchViewModel.cs" />
     <Compile Include="Models\Branch\UpdateBranchViewModel.cs" />
     <Compile Include="Models\Calendar\CalendarEventJsonModel.cs" />

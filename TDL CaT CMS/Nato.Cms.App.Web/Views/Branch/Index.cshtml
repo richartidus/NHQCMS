@@ -1,19 +1,29 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.Branch.BranchViewModel>
+﻿@model Nato.Cms.App.Web.Models.Branch.BranchViewModel
 
 @{
-    ViewBag.Title = "Branch Management";
+    if (Model.IsSuperUser)
+    {
+        ViewBag.Title = "Branch Management";
+    }
+    else
+    {
+        ViewBag.Title = "Branches";
+    }
 }
 
 <div class="row-fluid">
     <h2 class="inline-block">@ViewBag.Title</h2>
-    <div class="pull-right btn-toolbar">
-        <div class="btn-group">
-            @Html.ActionLink("New", "New", "Branch", null, new { @class = "btn btn-primary" })
+    @if (Model.IsSuperUser)
+    {
+        <div class="pull-right btn-toolbar">
+            <div class="btn-group">
+                @Html.ActionLink("New", "New", "Branch", null, new { @class = "btn btn-primary" })
+            </div>
+            <div class="btn-group">
+                @Html.ActionLink("View Archived", "Archived", "Branch", null, new { @class = "btn btn-default" })
+            </div>
         </div>
-        <div class="btn-group">
-            @Html.ActionLink("View Archived", "Archived", "Branch", null, new { @class = "btn btn-default" })
-        </div>
-    </div>
+    }
 </div>
 
 <div class="row-fluid">
@@ -24,22 +34,32 @@
     <table class="table table-hover table-middle sortable-table">
         <thead>
             <tr>
-                <th>@Html.DisplayNameFor(model => model.Name)</th>
-                <th>@Html.DisplayNameFor(model => model.BranchHead)</th>
-                <th class="dt-no-sort"></th>
+                <th>@Html.DisplayNameFor(model => model.Branches.First().Name)</th>
+                <th>@Html.DisplayNameFor(model => model.Branches.First().BranchHead)</th>
+                @if (Model.IsSuperUser)
+                {
+                    <th class="dt-no-sort"></th>
+                }
             </tr>
         </thead>
         <tbody>
-            @foreach (var branch in Model)
+            @foreach (var branch in Model.Branches)
             {
                 <tr data-branch-id="@branch.Id">
                     <td>
-                        @Html.ActionLink(
-                            $"{branch.Name}",
-                            "Update",
-                            "Branch",
-                            new { id = branch.Id },
-                            null)
+                        @if (Model.IsSuperUser)
+                        {
+                            @Html.ActionLink(
+                                $"{branch.Name}",
+                                "Update",
+                                "Branch",
+                                new { id = branch.Id },
+                                null)
+                        }
+                        else
+                        {
+                            @branch.Name
+                        }
                     </td>
                     <td>
                         @if (branch.HeadOfBranchDisplayName == "(To be determined)")
@@ -51,14 +71,17 @@
                             @branch.HeadOfBranchDisplayName
                         }
                     </td>
-                    <td class="text-right">
-                        @Html.ActionLink(
-                            "Archive",
-                            "Archive",
-                            "Branch",
-                            new { id = branch.Id },
-                            new { @class = "btn btn-sm btn-default" })
-                    </td>
+                    @if (Model.IsSuperUser)
+                    {
+                        <td class="text-right">
+                            @Html.ActionLink(
+                                "Archive",
+                                "Archive",
+                                "Branch",
+                                new { id = branch.Id },
+                                new { @class = "btn btn-sm btn-default" })
+                        </td>
+                    }
                 </tr>
             }
         </tbody>
