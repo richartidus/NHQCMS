@@ -4,6 +4,7 @@ using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using CmsUserService = Nato.Cms.Domain.Services.EntityServices.UserService;
@@ -34,7 +35,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             _mockAccountService = new Mock<IAccountService>();
             var unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            _userService = new Mock<CmsUserService>(unitOfWork.Object, _mockAccountService.Object, new Mock<IMembershipService>().Object);
+            _userService = new Mock<CmsUserService>(unitOfWork.Object, _mockAccountService.Object, new Mock<IMembershipService>().Object, new Mock<IPermissionChecker>().Object);
         }
 
         /// <summary>
