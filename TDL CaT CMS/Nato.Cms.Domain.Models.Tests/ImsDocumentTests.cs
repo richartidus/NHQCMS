@@ -59,5 +59,39 @@ namespace Nato.Cms.Domain.Models.Tests
 
             Assert.AreEqual(expectedString, imsDocument.FormattedActionOfficers());
         }
+
+        /// <summary>
+        /// Ensures that when calling AssignNewOriginatorUser() given null, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AssignNewOriginatorUser_GivenNull_ThrowsArgumentNullException()
+        {
+            var document = DocumentModels.GetValidImsmDocument();
+            try
+            {
+                document.AssignNewOriginatorUser(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling AssignNewOriginatorUser() given a valid user, it sets that user to the document as the originator user.
+        /// </summary>
+        [TestMethod]
+        public void AssignNewOriginatorUser_GivenUser_AssignsUserToDocumentAsTheOriginatorUser()
+        {
+            var document = DocumentModels.GetValidImsmDocument();
+            var originalOriginator = document.OriginatingUser;
+            var userToAssign = UserModels.GetValidSupportStaffUser(50);
+
+            document.AssignNewOriginatorUser(userToAssign);
+
+            Assert.AreNotEqual(originalOriginator, document.OriginatingUser);
+            Assert.AreEqual(userToAssign, document.OriginatingUser);
+        }
     }
 }
