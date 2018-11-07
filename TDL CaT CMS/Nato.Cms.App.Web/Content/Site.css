@@ -610,3 +610,7 @@ input[type=file] {
 .panel-title-button {
     padding-top: 7.5px;
 }
+
+.alert-button {
+    margin-top: -4px;
+}
