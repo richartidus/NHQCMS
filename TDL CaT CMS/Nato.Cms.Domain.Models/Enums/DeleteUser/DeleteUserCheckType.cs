@@ -13,6 +13,11 @@
         /// <summary>
         /// If the check is for identifying whether the <see cref="User"/> is a <see cref="CmsGlobalRole"/> holder.
         /// </summary>
-        GlobalCmsRoleCheck = 1
+        GlobalCmsRoleCheck = 1,
+
+        /// <summary>
+        /// If the check is for identifying whether the <see cref="User"/> is the <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        DocumentOriginatorCheck = 2
     }
 }
