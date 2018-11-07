@@ -664,9 +664,13 @@
     <Compile Include="Models\Users\DeleteUserChecksViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\AssignNewUserViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\BaseDeleteUserChecksModel.cs" />
-    <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewUserViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewDocumentOriginatorViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserChecksViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserGlobalRoleHolderViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorItemViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserGlobalRoleHolderViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserViewModel.cs" />
     <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
@@ -1580,7 +1584,11 @@
     <Content Include="Views\User\_DeleteUserChecksModal.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_GlobalRolePanel.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_GlobalRolePanelBody.cshtml" />
-    <Content Include="Views\User\DeleteUserChecks\_AssignNewUserModal.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_AssignNewUserModalBody.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_DocumentOriginatorPanel.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_DocumentOriginatorPanelBody.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_AssignNewGlobalRoleHolderModal.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_AssignNewDocumentOriginatorModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
