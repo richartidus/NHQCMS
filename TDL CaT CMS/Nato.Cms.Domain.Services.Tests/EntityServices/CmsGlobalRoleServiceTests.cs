@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -68,19 +69,19 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
-        /// Ensures that when you call AssignNewGlboalRole() and give it a <see cref="User"/> that is not support staff, it throws an <see cref="InvalidOperationException"/>.
+        /// Ensures that when you call AssignNewGlboalRole() and give it a <see cref="User"/> that is not support staff, it throws an <see cref="InvalidUserAssignedException"/>.
         /// </summary>
         [TestMethod]
-        public void AssignNewGlobalRole_GivenUserThatIsNotSupportStaff_ThrowsInvalidOperationException()
+        public void AssignNewGlobalRole_GivenUserThatIsNotSupportStaff_ThrowsInvalidUserAssignedException()
         {
             try
             {
                 _serviceToTest.AssignNewGlobalRole(UserModels.GetValidUser(), GlobalRole.Director);
-                Assert.Fail($"{nameof(InvalidOperationException)} was not thrown");
+                Assert.Fail($"{nameof(InvalidUserAssignedException)} was not thrown");
             }
-            catch (InvalidOperationException)
+            catch (InvalidUserAssignedException ex)
             {
-                // Nothing to do, expected behaviour was observed.
+                Assert.AreEqual("user", ex.ParamName);
             }
         }
 
