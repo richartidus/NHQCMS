@@ -24,6 +24,7 @@ namespace Nato.Cms.App.Web.Models.Users
 
             UserId = deleteUserRequest.User.Id;
             GlobalRoleHolderModel = new DeleteUserGlobalRoleHolderViewModel(deleteUserRequest.GlobalRoleCheck);
+            DocumentOriginatorCheckModel = new DeleteUserDocumentOriginatorViewModel(deleteUserRequest.DocumentOriginatorCheck);
 
         }
 
@@ -47,13 +48,20 @@ namespace Nato.Cms.App.Web.Models.Users
         public DeleteUserGlobalRoleHolderViewModel GlobalRoleHolderModel { get; set; }
 
         /// <summary>
+        /// Gets or sets the view moel to be used for the Document Originator panel.
+        /// </summary>
+        [Required]
+        public DeleteUserDocumentOriginatorViewModel DocumentOriginatorCheckModel { get; set; }
+
+        /// <summary>
         /// Gets the total number of actions required.
         /// </summary>
         public int TotalActionsRequired
         {
             get
             {
-                return GlobalRoleHolderModel.ActionsRequired;
+                return GlobalRoleHolderModel.ActionsRequired +
+                    DocumentOriginatorCheckModel.ActionsRequired;
             }
         }
     }

@@ -22,6 +22,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly DeleteUserGlobalRoleHolderViewModelBuilder _globalRoleHolderViewModelBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.
+        /// </summary>
+        private readonly DeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorCheckViewModelBuilder;
+
+        /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
         /// </summary>
         private User _user;
@@ -40,6 +45,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             _validator = deleteUserValidator
                 ?? throw new ArgumentNullException(nameof(deleteUserValidator), "Cannot be null");
             _globalRoleHolderViewModelBuilder = new DeleteUserGlobalRoleHolderViewModelBuilder(_validator.GlobalRoleValidator);
+            _documentOriginatorCheckViewModelBuilder = new DeleteUserDocumentOriginatorViewModelBuilder(_validator.DocumentOriginatorValidator);
         }
 
         /// <summary>
@@ -77,7 +83,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 viewModel = new DeleteUserChecksViewModel()
                 {
                     UserId = _user.Id,
-                    GlobalRoleHolderModel = BuildGlobalRoleHolderViewModel()
+                    GlobalRoleHolderModel = BuildGlobalRoleHolderViewModel(),
+                    DocumentOriginatorCheckModel = BuildDocumentOriginatorCheckViewModel()
                 };
             }
             else
@@ -105,6 +112,29 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             {
                 viewModel = _globalRoleHolderViewModelBuilder
                     .SetDomainModel(_domainModel.GlobalRoleCheck)
+                    .Build();
+            }
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Method for building and returning the <see cref="DeleteUserDocumentOriginatorViewModel"/>.
+        /// </summary>
+        /// <returns>A built <see cref="DeleteUserDocumentOriginatorViewModel"/>.</returns>
+        private DeleteUserDocumentOriginatorViewModel BuildDocumentOriginatorCheckViewModel()
+        {
+            var viewModel = default(DeleteUserDocumentOriginatorViewModel);
+            if (_domainModel == null)
+            {
+                viewModel = _documentOriginatorCheckViewModelBuilder
+                    .SetUser(_user)
+                    .Build();
+            }
+            else
+            {
+                viewModel = _documentOriginatorCheckViewModelBuilder
+                    .SetDomainModel(_domainModel.DocumentOriginatorCheck)
                     .Build();
             }
 
