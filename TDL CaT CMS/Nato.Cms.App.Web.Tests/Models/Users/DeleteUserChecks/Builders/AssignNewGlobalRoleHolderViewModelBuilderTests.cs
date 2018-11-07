@@ -16,15 +16,15 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Tests for the <see cref="AssignNewUserViewModelBuilder"/>.
+    /// Tests for the <see cref="AssignNewGlobalRoleHolderViewModelBuilder"/>.
     /// </summary>
     [TestClass]
-    public class AssignNewUserViewModelBuilderTests
+    public class AssignNewGlobalRoleHolderViewModelBuilderTests
     {
         /// <summary>
-        /// The <see cref="AssignNewUserViewModelBuilder"/> to test.
+        /// The <see cref="AssignNewGlobalRoleHolderViewModelBuilder"/> to test.
         /// </summary>
-        private AssignNewUserViewModelBuilder _builderToTest;
+        private AssignNewGlobalRoleHolderViewModelBuilder _builderToTest;
 
         /// <summary>
         /// Initializes the tests.
@@ -49,18 +49,18 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 });
             mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
             mockUnitOfWork.RegisterMockRepository(mockSupportStaffRepo.Object);
-            _builderToTest = new AssignNewUserViewModelBuilder(mockUnitOfWork.Object);
+            _builderToTest = new AssignNewGlobalRoleHolderViewModelBuilder(mockUnitOfWork.Object);
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="AssignNewUserViewModelBuilder"/> and give it a null <see cref="UnitOfWork"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you instantiate the <see cref="AssignNewGlobalRoleHolderViewModelBuilder"/> and give it a null <see cref="UnitOfWork"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateBuilder_GivenNullUnitOfWork_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new AssignNewUserViewModelBuilder(null);
+                var builder = new AssignNewGlobalRoleHolderViewModelBuilder(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when you call <see cref="AssignNewUserViewModelBuilder.Build"/>, without setting the <see cref="User"/>, it throws a <see cref="BuilderException"/>.
+        /// Ensures that when you call <see cref="AssignNewGlobalRoleHolderViewModelBuilder.Build"/>, without setting the <see cref="User"/>, it throws a <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
         public void Build_WithoutSettingUser_ThrowsBuilderException()
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="AssignNewUserViewModelBuilder.Build"/> and setting the <see cref="User"/>, it sets the <see cref="User"/> in the <see cref="AssignNewUserViewModel"/>.
+        /// Ensures that when calling <see cref="AssignNewGlobalRoleHolderViewModelBuilder.Build"/> and setting the <see cref="User"/>, it sets the <see cref="User"/> in the <see cref="AssignNewUserViewModel"/>.
         /// </summary>
         [TestMethod]
         public void Build_SettingUser_SetsUser()
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when you call <see cref="AssignNewUserViewModelBuilder.Build"/>, and set the <see cref="AssignNewUserContext"/>, it sets the <see cref="AssignNewUserContext"/> in the <see cref="AssignNewUserViewModel"/>.
+        /// Ensures that when you call <see cref="AssignNewGlobalRoleHolderViewModelBuilder.Build"/>, and set the <see cref="AssignNewUserContext"/>, it sets the <see cref="AssignNewUserContext"/> in the <see cref="AssignNewUserViewModel"/>.
         /// </summary>
         [TestMethod]
         public void Build_SettingBuildContext_SetsBuildContext()
@@ -119,7 +119,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when you call <see cref="AssignNewUserViewModelBuilder.Build"/>, given all the correct parameters, it returns a built <see cref="AssignNewUserViewModel"/> with the <see cref="SelectList"/> built as well.
+        /// Ensures that when you call <see cref="AssignNewGlobalRoleHolderViewModelBuilder.Build"/>, given all the correct parameters, it returns a built <see cref="AssignNewUserViewModel"/> with the <see cref="SelectList"/> built as well.
         /// </summary>
         [TestMethod]
         public void Build_GivenAllParameters_BuildsViewModelSelectList()

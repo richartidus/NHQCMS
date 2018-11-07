@@ -2,11 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
@@ -14,7 +12,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     /// <summary>
     /// Builder for building a <see cref="AssignNewUserViewModel"/>.
     /// </summary>
-    public class AssignNewUserViewModelBuilder
+    public class AssignNewGlobalRoleHolderViewModelBuilder
     {
         /// <summary>
         /// The pipeline to the database.
@@ -37,10 +35,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private User _user;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AssignNewUserViewModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="AssignNewGlobalRoleHolderViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
-        public AssignNewUserViewModelBuilder(UnitOfWork unitOfWork)
+        public AssignNewGlobalRoleHolderViewModelBuilder(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null");
@@ -51,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="context">The context in which to build the <see cref="AssignNewUserViewModel"/> for.</param>
         /// <returns>This builder.</returns>
-        public AssignNewUserViewModelBuilder SetBuildContext(AssignNewUserContext context)
+        public AssignNewGlobalRoleHolderViewModelBuilder SetBuildContext(AssignNewUserContext context)
         {
             _context = context;
             return this;
@@ -62,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        public AssignNewUserViewModelBuilder SetUserBeingDeleted(User user)
+        public AssignNewGlobalRoleHolderViewModelBuilder SetUserBeingDeleted(User user)
         {
             _user = user;
             return this;
@@ -78,9 +76,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             _modelBeingBuilt = new AssignNewUserViewModel()
             {
                 Context = _context,
-                UserId = _user.Id,
-                NewUsers = BuildSelectList()
+                UserId = _user.Id
             };
+            _modelBeingBuilt.NewUsers = BuildSelectList();
+
             return _modelBeingBuilt;
         }
 
@@ -90,13 +89,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
         private SelectList BuildSelectList()
         {
-            var users = new List<User>();
-            if (_context.IsNewGlobalRole())
-            {
-                users = GetUsersForNewGlobalRole();
-            }
-
-            var usersToSelect = users
+            var usersToSelect = GetUsersForNewGlobalRole()
                 .Select(
                 user =>
                 new
@@ -114,9 +107,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <returns>A list of <see cref="User"/>s that can be assigned to a <see cref="CmsGlobalRole"/>.</returns>
         private List<User> GetUsersForNewGlobalRole()
         {
-            return _unitOfWork.GetRepository<User>().Get()
+            var users = _unitOfWork.GetRepository<User>().Get()
                 .Where(user => user.Id != _user.Id && user.IsNatoSupportStaff())
                 .ToList();
+
+            if (users.Count > 0)
+            {
+                _modelBeingBuilt.HasEligibleUsers = true;
+            }
+
+            return users;
         }
 
         /// <summary>
