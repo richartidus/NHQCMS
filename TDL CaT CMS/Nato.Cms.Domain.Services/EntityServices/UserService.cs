@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.DeleteUser;
 
@@ -37,17 +38,19 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
         /// <param name="membershipService">Service for interaction with accounts in Extranet and SharePoint.</param>
+        /// <param name="permissionChecker">Permission checker to check for permissions.</param>
         public UserService(
             UnitOfWork unitOfWork,
             IAccountService accountService,
-            IMembershipService membershipService)
+            IMembershipService membershipService,
+            IPermissionChecker permissionChecker)
             : base(unitOfWork)
         {
             _accountService = accountService
                 ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
             _membershipService = membershipService
                 ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null.");
-            _deleteUserRequestBuilder = new DeleteUserRequestBuilder(unitOfWork);
+            _deleteUserRequestBuilder = new DeleteUserRequestBuilder(unitOfWork, permissionChecker);
         }
 
         /// <summary>
