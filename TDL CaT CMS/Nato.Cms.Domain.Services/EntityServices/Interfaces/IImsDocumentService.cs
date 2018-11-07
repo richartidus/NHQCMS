@@ -54,5 +54,12 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="message">The body of the notification.</param>
         /// <param name="currentUser">The current user.</param>
         void NotifyActionOfficersAndOriginator(ImsDocument document, string message, User currentUser);
+
+        /// <summary>
+        /// Method for assigning a new document originator user.
+        /// </summary>
+        /// <param name="imsDocument">The document to assign a new originator user for.</param>
+        /// <param name="user">The user to assign to the document as the new originator user.</param>
+        void AssignNewDocumentOriginatorUser(ImsDocument imsDocument, User user);
     }
 }
