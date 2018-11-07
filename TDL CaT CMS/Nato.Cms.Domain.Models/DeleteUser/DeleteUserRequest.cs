@@ -18,6 +18,11 @@
         public DeleteUserGlobalRoleRequest GlobalRoleCheck { get; set; }
 
         /// <summary>
+        /// Gets or sets an object containing details of all the <see cref="ImsDocument"/>(s) where the <see cref="User"/> is the <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        public DeleteUserDocumentOriginatorRequest DocumentOriginatorCheck { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="User"/> the delete request object is for.
         /// </summary>
         public User User { get; set; }
@@ -29,7 +34,8 @@
         {
             get
             {
-                return GlobalRoleCheck.IsValid;
+                return GlobalRoleCheck.IsValid &&
+                    DocumentOriginatorCheck.IsValid;
             }
         }
     }
