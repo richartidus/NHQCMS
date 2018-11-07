@@ -1,5 +1,5 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             if (user.IsNatoSupportStaff() == false)
             {
-                throw new InvalidOperationException("The selected user is not a Support Staff User");
+                throw new InvalidUserAssignedException("The user is not eligible to be a global role holder", nameof(user));
             }
 
             var roleToReassign = default(CmsGlobalRole);
