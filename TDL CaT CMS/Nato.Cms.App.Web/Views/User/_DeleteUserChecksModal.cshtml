@@ -10,6 +10,9 @@
         <div class="row">
             @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", Model.GlobalRoleHolderModel); }
         </div>
+        <div class="row">
+            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", Model.DocumentOriginatorCheckModel); }
+        </div>
     </div>
     <div class="col-md-12">
         <h4>Warnings</h4>
@@ -20,6 +23,14 @@
     </div>
 </div>
 <div class="modal-footer">
+    @if (Model.TotalActionsRequired > 0)
+    {
+        <h4 class="pull-left">Total actions required: @Model.TotalActionsRequired</h4>
+    }
+    else
+    {
+        <h4 class="pull-left">No actions required</h4>
+    }
     <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
     @Ajax.ModalLink(
         "Delete User",
