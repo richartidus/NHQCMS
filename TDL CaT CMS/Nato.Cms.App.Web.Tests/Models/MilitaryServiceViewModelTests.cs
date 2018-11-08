@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         [TestMethod]
         public void ToDomainModel_ReturnsDomainModel_WithValueOfViewModel()
         {
-            var viewModel = MilitaryServiceViewModels.GetValidMilitaryServiceViewModel(37);
+            var viewModel = MilitaryServiceItemViewModels.GetValidMilitaryServiceViewModel(37);
 
             var domainModel = viewModel.ToDomainModel();
 
