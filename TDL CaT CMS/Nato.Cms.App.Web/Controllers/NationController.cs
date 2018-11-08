@@ -15,13 +15,12 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for the management of <see cref="Nation"/>s.
     /// </summary>
-    [RequireSuperUser]
     public class NationController : CmsController
     {
         /// <summary>
-        /// Builder for building <see cref="NationViewModel"/> objects.
+        /// Builder for building <see cref="NationItemViewModel"/> objects.
         /// </summary>
-        private readonly NationViewModelBuilder _nationViewModelBuilder;
+        private readonly NationItemViewModelBuilder _nationItemViewModelBuilder;
 
         /// <summary>
         /// Builder for building <see cref="Nation"/> objects.
@@ -45,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
             INationService nationService)
             : base(logger, unitOfWork)
         {
-            _nationViewModelBuilder = new NationViewModelBuilder(unitOfWork);
+            _nationItemViewModelBuilder = new NationItemViewModelBuilder(unitOfWork);
             _nationDomainModelBuilder = new NationDomainModelBuilder(unitOfWork);
             _nationService = nationService
                 ?? throw new ArgumentNullException(nameof(nationService), "Cannot be null.");
@@ -60,10 +59,16 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var nations = _nationService.GetAll()
                 .ToList()
-                .Select(nation => _nationViewModelBuilder.WithDomainModel(nation).Build())
-                .OrderBy(nation => nation.Name);
+                .Select(nation => _nationItemViewModelBuilder.WithDomainModel(nation).Build())
+                .OrderBy(nation => nation.Name)
+                .AsEnumerable();
 
-            return View("Index", nations);
+            var viewModel = new NationViewModel(nations)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Index", viewModel);
         }
 
         /// <summary>
@@ -71,9 +76,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View with a new nation form.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
-            return View("New", _nationViewModelBuilder.Build());
+            return View("New", _nationItemViewModelBuilder.Build());
         }
 
         /// <summary>
@@ -82,11 +88,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Nation"/> to reinstate. </param>
         /// <returns>View for reinstating a <see cref="Nation"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var nationToReinstate = _nationService.Get(id, true);
 
-            return View(_nationViewModelBuilder.WithDomainModel(nationToReinstate).Build());
+            return View(_nationItemViewModelBuilder.WithDomainModel(nationToReinstate).Build());
         }
 
         /// <summary>
@@ -95,8 +102,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing details to reinstate a <see cref="Nation"/>.</param>
         /// <returns>Redirect to archived success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(NationViewModel viewModel)
+        public ActionResult Reinstate(NationItemViewModel viewModel)
         {
             var nationToReinstate = _nationService.Get(viewModel.Id, true);
             _nationService.Archive(nationToReinstate, false);
@@ -110,8 +118,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Model containing details of new entity</param>
         /// <returns>Action result</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")] NationViewModel viewModel)
+        public ActionResult New([Bind(Exclude = "Id")] NationItemViewModel viewModel)
         {
             var returnResult = default(ActionResult);
 
@@ -125,12 +134,12 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException exception)
                 {
                     ModelState.AddModelErrors(exception.ModelErrors);
-                    returnResult = View("New", _nationViewModelBuilder.WithViewModel(viewModel).Build());
+                    returnResult = View("New", _nationItemViewModelBuilder.WithViewModel(viewModel).Build());
                 }
             }
             else
             {
-                returnResult = View("New", _nationViewModelBuilder.WithViewModel(viewModel).Build());
+                returnResult = View("New", _nationItemViewModelBuilder.WithViewModel(viewModel).Build());
             }
 
             return returnResult;
@@ -142,10 +151,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the entity to update</param>
         /// <returns>View for updating a <see cref="Nation"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var entity = _nationService.Get(id);
-            var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
+            var model = _nationItemViewModelBuilder.WithDomainModel(entity).Build();
 
             return View(model);
         }
@@ -156,8 +166,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Model with updated values</param>
         /// <returns>Action result appropriate to the result of the action</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(NationViewModel viewModel)
+        public ActionResult Update(NationItemViewModel viewModel)
         {
             var returnResult = default(ActionResult);
 
@@ -179,12 +190,12 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException exception)
                 {
                     ModelState.AddModelErrors(exception.ModelErrors);
-                    returnResult = View("Update", _nationViewModelBuilder.WithViewModel(viewModel).Build());
+                    returnResult = View("Update", _nationItemViewModelBuilder.WithViewModel(viewModel).Build());
                 }
             }
             else
             {
-                returnResult = View("Update", _nationViewModelBuilder.WithViewModel(viewModel).Build());
+                returnResult = View("Update", _nationItemViewModelBuilder.WithViewModel(viewModel).Build());
             }
 
             return returnResult;
@@ -196,10 +207,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Nation"/> to archive.</param>
         /// <returns>View for archiving a <see cref="Nation"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var entity = _nationService.Get(id);
-            var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
+            var model = _nationItemViewModelBuilder.WithDomainModel(entity).Build();
 
             return View(model);
         }
@@ -210,8 +222,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing details of the <see cref="Nation"/> to archive.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(NationViewModel model)
+        public ActionResult Archive(NationItemViewModel model)
         {
             if (ModelState.IsValid)
             {
@@ -227,11 +240,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View for viewing archived <see cref="Nation"/> entities.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedNations = _nationService.GetArchivedEntities();
             var models = archivedNations.Select(nation =>
-                _nationViewModelBuilder.WithDomainModel(nation).Build());
+                _nationItemViewModelBuilder.WithDomainModel(nation).Build());
 
             return View(models);
         }

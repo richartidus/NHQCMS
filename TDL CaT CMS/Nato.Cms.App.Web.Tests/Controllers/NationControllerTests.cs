@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
-            var model = view.Model as NationViewModel;
+            var model = view.Model as NationItemViewModel;
 
             Assert.IsNotNull(model);
             var isEmpty = model.Id == default(int) && model.Name == default(string) &&
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "UK",
@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void NewActionFailValidation_Test()
         {
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Communities = new List<CheckableListTableViewModel>()
                 {
@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
-            var model = view.Model as IEnumerable<NationViewModel>;
+            var model = view.Model as IEnumerable<NationItemViewModel>;
             Assert.IsNotNull(model);
             Assert.AreEqual(5, model.Count());
         }
@@ -172,7 +172,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void UpdateNation_Test()
         {
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Id = 1,
                 Name = "United Kingdom",
@@ -202,7 +202,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void UpdateNationModelFailsValidation_Test()
         {
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Communities = new List<CheckableListTableViewModel>()
                 {
@@ -235,7 +235,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Setup(service => service.Update(It.IsAny<Nation>(), It.IsAny<string>()))
                 .Throws<ModelInvalidException>();
 
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Id = 1,
                 Name = "Test",
