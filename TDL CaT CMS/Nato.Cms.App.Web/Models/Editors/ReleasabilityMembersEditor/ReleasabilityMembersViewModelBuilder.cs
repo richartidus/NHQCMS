@@ -210,7 +210,9 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                     .SingleOrDefault(community => community.Id == existingCommunity.Id);
 
                 // Only set the existing selection if it appears in the models communities list.
-                if (matchingCommunity != null)
+                if (matchingCommunity != null &&
+                _existingReleasability.OriginatorsChoice == true &&
+                _existingReleasability.Name != Releasability.NoneName)
                 {
                     matchingCommunity.Checked = true;
                 }
@@ -224,7 +226,9 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor
                     .SingleOrDefault(nation => nation.Id == existingNation.Id);
 
                 // Only set the existing selection if it appears in the models nation list.
-                if (matchingNation != null)
+                if (matchingNation != null &&
+                _existingReleasability.OriginatorsChoice == true &&
+                _existingReleasability.Name != Releasability.NoneName)
                 {
                     matchingNation.Checked = true;
                 }
