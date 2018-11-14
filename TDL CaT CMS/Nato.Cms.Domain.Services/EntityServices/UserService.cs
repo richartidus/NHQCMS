@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.DeleteUser;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -18,67 +15,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
     public class UserService : BaseDbEntityService<User>, IUserService
     {
         /// <summary>
-        /// Service for interaction with <see cref="Account"/> entities.
-        /// </summary>
-        private readonly IAccountService _accountService;
-
-        /// <summary>
-        /// Service for interaction with accounts in Extranet and Sharepoint.
-        /// </summary>
-        private readonly IMembershipService _membershipService;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserRequest"/>.
-        /// </summary>
-        private readonly DeleteUserRequestBuilder _deleteUserRequestBuilder;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="UserService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
-        /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
-        /// <param name="membershipService">Service for interaction with accounts in Extranet and SharePoint.</param>
-        /// <param name="permissionChecker">Permission checker to check for permissions.</param>
+        /// <param name="deleteUserRequestBuilder">Builder for building a <see cref="DeleteUserRequest"/>.</param>
         public UserService(
             UnitOfWork unitOfWork,
-            IAccountService accountService,
-            IMembershipService membershipService,
-            IPermissionChecker permissionChecker)
+            IDeleteUserRequestBuilder deleteUserRequestBuilder)
             : base(unitOfWork)
         {
-            _accountService = accountService
-                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
-            _membershipService = membershipService
-                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null.");
-            _deleteUserRequestBuilder = new DeleteUserRequestBuilder(unitOfWork, permissionChecker);
-        }
-
-        /// <summary>
-        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserRequest"/> for.</param>
-        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
-        public DeleteUserRequest GetDeleteUserRequest(User user)
-        {
-            return _deleteUserRequestBuilder
-                .SetUser(user)
-                .Build();
-        }
-
-        /// <summary>
-        /// Method for deleting a <see cref="User"/>.
-        /// </summary>
-        /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
-        public void DeleteUser(User userToDelete)
-        {
-            if (userToDelete == null)
-            {
-                throw new ArgumentNullException(nameof(userToDelete), "Cannot be null.");
-            }
-
-            userToDelete.SetArchivedEmail();
-            _accountService.DeleteAll(userToDelete);
-            Archive(userToDelete);
         }
 
         /// <summary>
@@ -105,19 +50,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             nhqc3sUsers = nhqc3sUsers.Where(user => user.IsNatoSupportStaff()).ToList();
 
             return nhqc3sUsers;
-        }
-
-        /// <summary>
-        /// Method for returning a valid list of <see cref="User"/>s.
-        /// </summary>
-        /// <returns>A valid list of <see cref="User"/>s</returns>
-        public IQueryable<User> GetValidUsers()
-        {
-            return GetAll()
-                .SelectMany(user => user.Accounts)
-                .Where(account => account.Status == AccountStatus.Activated)
-                .Select(account => account.User)
-                .Distinct();
         }
 
         /// <summary>

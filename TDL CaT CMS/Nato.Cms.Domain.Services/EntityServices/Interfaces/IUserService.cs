@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
@@ -12,19 +10,6 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     /// </summary>
     public interface IUserService : IBaseDbEntityService<User>
     {
-        /// <summary>
-        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
-        /// </summary>
-        /// <param name="user">The user to get the <see cref="DeleteUserRequest"/> for.</param>
-        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
-        DeleteUserRequest GetDeleteUserRequest(User user);
-
-        /// <summary>
-        /// Method for deleting a <see cref="User"/>.
-        /// </summary>
-        /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
-        void DeleteUser(User userToDelete);
-
         /// <summary>
         /// Produces a query to search the <see cref="User.DisplayName"/> property of active <see cref="User"/>s.
         /// </summary>
@@ -55,11 +40,5 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="searchTerms">Search term(s) to look for (space delimited).</param>
         /// <returns>Query with filter.</returns>
         IQueryable<User> SearchUsersInGroup(Group group, string searchTerms);
-
-        /// <summary>
-        /// Method for returning a valid list of <see cref="User"/>s.
-        /// </summary>
-        /// <returns>A valid list of <see cref="User"/>s</returns>
-        IQueryable<User> GetValidUsers();
     }
 }
