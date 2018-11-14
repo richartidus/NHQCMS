@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -22,11 +23,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private readonly INotificationService _notificationService;
 
         /// <summary>
-        /// Service for interaction with <see cref="User"/> entities.
-        /// </summary>
-        private readonly IUserService _userService;
-
-        /// <summary>
         /// Factory for generating a permission service.
         /// </summary>
         private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
@@ -36,21 +32,17 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
-        /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
         /// <param name="permissionChecker">Permission checker.</param>
         /// <param name="documentRevisionService">Service for interaction with <see cref="Revision"/> entities.</param>
         public DocumentActionCommentService(
             UnitOfWork unitOfWork,
             INotificationService notificationService,
-            IUserService userService,
             IPermissionChecker permissionChecker,
             IDocumentRevisionService documentRevisionService)
             : base(unitOfWork)
         {
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
-            _userService = userService
-                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null.");
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, documentRevisionService);
         }
 
@@ -113,8 +105,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             // Get all users with at least 1 account (excluding the comment author).
             // Also filter to only SupportStaff because only IMS documents can be commented on.
-            var users = _userService
-                .GetValidUsers()
+            var users = UnitOfWork.GetRepository<User>()
+                .UnderlyingDbSet()
+                .SelectMany(user => user.Accounts)
+                .Where(account => account.Status == AccountStatus.Activated)
+                .Select(account => account.User)
+                .Distinct()
                 .Where(user => user.Id != comment.Author.Id)
                 .ToList()
                 .Where(user => user.IsNatoSupportStaff());
