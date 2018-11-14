@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             {
                 var returnResult = false;
                 if (Documents != null &&
-                    Documents.Count() > 0)
+                    Documents.Any())
                 {
                     returnResult = true;
                 }
@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 var returnResult = 0;
 
                 if (Documents != null &&
-                    Documents.Count() > 0)
+                    Documents.Any())
                 {
                     returnResult = Documents.Count();
                 }
