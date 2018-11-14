@@ -171,7 +171,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             user.EnsureNotNull(nameof(user));
 
             ValidateNewUserAssigned(imsDocument, user);
-            imsDocument.AssignNewOriginatorUser(user);
+            imsDocument.OriginatingUser = user;
             _imsDocumentService.Save(imsDocument);
             NotifyNewOriginator(user, imsDocument);
         }

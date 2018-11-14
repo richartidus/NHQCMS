@@ -87,9 +87,9 @@ namespace Nato.Cms.Domain.Models
         public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
-        /// Gets the user that creating the document.
+        /// Gets or sets the user that creating the document.
         /// </summary>
-        public virtual User OriginatingUser { get; private set; }
+        public virtual User OriginatingUser { get; set; }
 
         /// <summary>
         /// Gets or sets addressee of the document.
@@ -213,18 +213,6 @@ namespace Nato.Cms.Domain.Models
             }
 
             return returnValue.ToString();
-        }
-
-        /// <summary>
-        /// Method for assigning a new originator user.
-        /// </summary>
-        /// <param name="user">The user to assign to the document as the new originator user.</param>
-        /// <returns>This document.</returns>
-        public ImsDocument AssignNewOriginatorUser(User user)
-        {
-            OriginatingUser = user
-                ?? throw new ArgumentNullException(nameof(user), "Cannot be null");
-            return this;
         }
 
         /// <summary>

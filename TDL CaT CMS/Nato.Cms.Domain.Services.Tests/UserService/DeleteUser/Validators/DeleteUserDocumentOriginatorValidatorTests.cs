@@ -34,12 +34,14 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             _originatorUser = UserModels.GetValidUserWithAccount(25);
             var service = new Mock<IImsDocumentService>();
-            var documents = new List<ImsDocument>()
+            var documents = new List<ImsDocument>();
+            for (int i = 0; i < 3; i++)
             {
-                DocumentModels.GetValidImsmDocument(1).AssignNewOriginatorUser(_originatorUser),
-                DocumentModels.GetValidImsmDocument(2).AssignNewOriginatorUser(_originatorUser),
-                DocumentModels.GetValidImsmDocument(3).AssignNewOriginatorUser(_originatorUser)
-            };
+                var doc = DocumentModels.GetValidImsmDocument(i + 1);
+                doc.OriginatingUser = _originatorUser;
+                documents.Add(doc);
+            }
+
             service.Setup(s => s.GetOriginatorUserDocuments(_originatorUser)).Returns(documents);
             _validatorToTest = new DeleteUserDocumentOriginatorValidator(service.Object);
         }

@@ -285,12 +285,15 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         public void GetOriginatorUserDocuments_GivenUserThatIsOriginator_ReturnsDocuments()
         {
             var user = DocumentModels.GetValidImsmDocument(1).OriginatingUser;
-            _mockImsDocumentService.Setup(s => s.GetOriginatorUserDocuments(user)).Returns(new[]
+            var returnDocuments = new List<ImsDocument>();
+            for (int i = 0; i < 3; i++)
             {
-                DocumentModels.GetValidImsmDocument(1).AssignNewOriginatorUser(user),
-                DocumentModels.GetValidImsmDocument(2).AssignNewOriginatorUser(user),
-                DocumentModels.GetValidImsmDocument(3).AssignNewOriginatorUser(user)
-            }.AsQueryable());
+                var doc = DocumentModels.GetValidImsmDocument(i + 1);
+                doc.OriginatingUser = user;
+                returnDocuments.Add(doc);
+            }
+
+            _mockImsDocumentService.Setup(s => s.GetOriginatorUserDocuments(user)).Returns(returnDocuments.AsQueryable());
 
             var serviceToTest = GetInstantiatedService();
             var documents = serviceToTest.GetOriginatorUserDocuments(user);
@@ -423,7 +426,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             var serviceToTest = GetInstantiatedService();
             serviceToTest.AssignNewDocumentOriginatorUser(document, newOriginator);
 
-            document.AssignNewOriginatorUser(newOriginator);
+            document.OriginatingUser = newOriginator;
 
             _mockImsDocumentService.Verify(s => s.Save(document), Times.Once, "Save was not called with the new originator assigned to the document");
 
