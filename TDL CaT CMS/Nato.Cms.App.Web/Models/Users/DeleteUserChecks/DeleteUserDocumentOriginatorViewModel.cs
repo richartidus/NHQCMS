@@ -48,8 +48,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         {
             get
             {
-                return Documents != null &&
-                    Documents.Count() > 0;
+                var returnResult = false;
+                if (Documents != null &&
+                    Documents.Count() > 0)
+                {
+                    returnResult = true;
+                }
+
+                return returnResult;
             }
         }
 
