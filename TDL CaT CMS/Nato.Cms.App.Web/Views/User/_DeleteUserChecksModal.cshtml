@@ -23,14 +23,6 @@
     </div>
 </div>
 <div class="modal-footer">
-    @if (Model.TotalActionsRequired > 0)
-    {
-        <h4 class="pull-left">Total actions required: @Model.TotalActionsRequired</h4>
-    }
-    else
-    {
-        <h4 class="pull-left">No actions required</h4>
-    }
     <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
     @Ajax.ModalLink(
         "Delete User",
