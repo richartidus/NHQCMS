@@ -4,13 +4,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -49,11 +47,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         private Mock<IDocumentActionCommentService> _documentActionCommentService;
 
         /// <summary>
-        /// Mock validator for use in tests.
-        /// </summary>
-        private Mock<DeleteUserDocumentOriginatorValidator> _mockDocumentOriginatorValidator;
-
-        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
@@ -81,7 +74,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             _notificationService = new Mock<NotificationService>(_mockUnitOfWork.Object, mockMailHandler.Object, mockUrlService.Object);
 
             _documentActionCommentService = new Mock<IDocumentActionCommentService>();
-            _mockDocumentOriginatorValidator = new Mock<DeleteUserDocumentOriginatorValidator>(new Mock<UnitOfWork>().Object, new Mock<IPermissionChecker>().Object);
         }
 
         /// <summary>
@@ -92,7 +84,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             try
             {
-                var service = new ImsDocumentService(null, _notificationService.Object, _documentActionCommentService.Object, _mockDocumentOriginatorValidator.Object);
+                var service = new ImsDocumentService(null, _notificationService.Object, _documentActionCommentService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -109,7 +101,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             try
             {
-                var service = new ImsDocumentService(_mockUnitOfWork.Object, null, _documentActionCommentService.Object, _mockDocumentOriginatorValidator.Object);
+                var service = new ImsDocumentService(_mockUnitOfWork.Object, null, _documentActionCommentService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -126,7 +118,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             try
             {
-                var service = new ImsDocumentService(_mockUnitOfWork.Object, _notificationService.Object, null, _mockDocumentOriginatorValidator.Object);
+                var service = new ImsDocumentService(_mockUnitOfWork.Object, _notificationService.Object, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -136,29 +128,12 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
-        /// Ensures that when given null <see cref="DeleteUserDocumentOriginatorValidator"/> it will throw an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void InstanceService_GivenNullDeleteUserDocumentOriginatorValidator_ThrowsArgumentNullException()
-        {
-            try
-            {
-                var service = new ImsDocumentService(_mockUnitOfWork.Object, _notificationService.Object, _documentActionCommentService.Object, null);
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("deleteUserDocumentOriginatorValidator", ex.ParamName);
-            }
-        }
-
-        /// <summary>
         /// Ensures that when given null, it will throw an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void NotifyActionOfficers_GivenNullDocuments_ThrowsArgumentNullException()
         {
-            var service = new ImsDocumentService(_mockUnitOfWork.Object, _notificationService.Object, _documentActionCommentService.Object, _mockDocumentOriginatorValidator.Object);
+            var service = new ImsDocumentService(_mockUnitOfWork.Object, _notificationService.Object, _documentActionCommentService.Object);
             try
             {
                 service.NotifyActionOfficers(null);
@@ -177,83 +152,9 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void NotifyActionOfficers_GivenValidDocuments_SavesDocuments()
         {
             // If _documents has more or less than 3 elements, this test will break.
-            var service = new Mock<ImsDocumentService>(_mockUnitOfWork.Object, _notificationService.Object, _documentActionCommentService.Object, _mockDocumentOriginatorValidator.Object);
+            var service = new Mock<ImsDocumentService>(_mockUnitOfWork.Object, _notificationService.Object, _documentActionCommentService.Object);
             service.Object.NotifyActionOfficers(_documents);
             service.Verify(x => x.Save(It.IsAny<ImsDocument>()), Times.Exactly(3), "The documents were not saved.");
-        }
-
-        /// <summary>
-        /// Ensures that when calling AssignNewDocumentOriginatorUser, it assigns the given user to the given document.
-        /// </summary>
-        [TestMethod]
-        public void AssignNewDocumentOriginatorUser_GivenUserAndDocument_AssignsTheGivenUserToTheDocumentAsTheOriginator()
-        {
-            var mockUnitOfWork = new Mock<UnitOfWork>();
-            var mockUserRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
-                new List<User> {
-                    UserModels.GetValidUserWithAccount(1),
-                    UserModels.GetValidUserWithAccount(2),
-                    UserModels.GetValidUserWithAccount(3),
-                    UserModels.GetValidUserWithAccount(4),
-                    UserModels.GetValidUserWithAccount(5),
-                    UserModels.GetValidUserWithAccount(6)
-                });
-            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
-            var validator = new DeleteUserDocumentOriginatorValidator(mockUnitOfWork.Object, GetPermissionChecker());
-            var service = new Mock<ImsDocumentService>(_mockUnitOfWork.Object, _notificationService.Object, _documentActionCommentService.Object, validator);
-            var branch = new Branch()
-            {
-                Name = "2CB",
-                BranchHead = UserModels.GetValidUserWithAccount(400)
-            };
-
-            var newUserToAssignToDocument = UserModels.GetValidUserWithAccount();
-            var owner = newUserToAssignToDocument.GetUserOwner();
-            var document = new Nhqc3sDocument(
-                branch,
-                5,
-                2018,
-                GroupModels.GetValidCapabilityTeamGroup(),
-                UserModels.GetValidUserWithAccount(200),
-                "NHQC3SDOC",
-                UserModels.GetValidUserWithAccount().GetUserOwner(),
-                DocumentTypeModels.GetValidImsDocumentType());
-
-            service.CallBase = true;
-
-            service.Object.AssignNewDocumentOriginatorUser(document, newUserToAssignToDocument);
-
-            document.AssignNewOriginatorUser(newUserToAssignToDocument);
-            service.Verify(s => s.Save(document), Times.Once, "Save was not called with the new user assigned to the document.");
-        }
-
-        /// <summary>
-        /// Method for getting a permission checker for use in tests.
-        /// </summary>
-        /// <returns>A permission checker for use in tests.</returns>
-        private PermissionChecker GetPermissionChecker()
-        {
-            var mockGlobalPermissionRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<GlobalPermission>, GlobalPermission>(
-                new List<GlobalPermission> {
-                    GlobalPermissionModels.GetGlobalPermission(Permission.CheckOutInDgwmDraft, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.CreateDgwmDocument, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.NewDgwmDocumentRevision, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.ViewDgwmDraft, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.ViewPublishedDgwmDocumentMetadata, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.ViewPublishedDgwmDocumentRevision, PermissionRole.GroupManager)
-                });
-
-            var mockAccountPermissionRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AccountPermission>, AccountPermission>(
-                new List<AccountPermission> {
-                    AccountPermissionModels.GetAccountPermission(Permission.CheckOutInDgwmDraft),
-                    AccountPermissionModels.GetAccountPermission(Permission.CreateDgwmDocument),
-                    AccountPermissionModels.GetAccountPermission(Permission.NewDgwmDocumentRevision),
-                    AccountPermissionModels.GetAccountPermission(Permission.ViewDgwmDraft),
-                    AccountPermissionModels.GetAccountPermission(Permission.ViewPublishedDgwmDocumentMetadata),
-                    AccountPermissionModels.GetAccountPermission(Permission.ViewPublishedDgwmDocumentRevision)
-                });
-
-            return new PermissionChecker(mockGlobalPermissionRepo.Object, mockAccountPermissionRepo.Object);
         }
     }
 }

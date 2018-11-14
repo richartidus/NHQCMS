@@ -1,17 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.UserService.DeleteUser;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
 namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
 {
@@ -27,9 +23,14 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private DeleteUserRequestBuilder _builderToTest;
 
         /// <summary>
-        /// Mock permission checker for use in tests.
+        /// A mock <see cref="IDeleteUserGlobalRoleRequestBuilder"/> for use in tests.
         /// </summary>
-        private Mock<IPermissionChecker> _mockPermissionChecker;
+        private Mock<IDeleteUserGlobalRoleRequestBuilder> _mockGlobalRoleBuilder;
+
+        /// <summary>
+        /// A mock <see cref="IDeleteUserDocumentOriginatorRequestBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserDocumentOriginatorRequestBuilder> _mockDocumentOriginatorBuilder;
 
         /// <summary>
         /// Initializes the tests.
@@ -37,60 +38,48 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         [TestInitialize]
         public void Initialize()
         {
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> {
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
-                });
-            var mockImsDocumentRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ImsDocument>, ImsDocument>(
-                new List<ImsDocument> {
-                    DocumentModels.GetValidImsmDocument(1),
-                    DocumentModels.GetValidImsmDocument(2),
-                    DocumentModels.GetValidImsmDocument(3),
-                    DocumentModels.GetValidImsmDocument(4),
-                    DocumentModels.GetValidImsmDocument(5)
-                });
-            mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockImsDocumentRepo.Object);
-            _mockPermissionChecker = new Mock<IPermissionChecker>();
-            _builderToTest = new DeleteUserRequestBuilder(mockUnitOfWork.Object, _mockPermissionChecker.Object);
+            _mockGlobalRoleBuilder = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
+            _mockDocumentOriginatorBuilder = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
+            _mockGlobalRoleBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockGlobalRoleBuilder.Object);
+            _mockGlobalRoleBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetGlobalRoleRequest());
+            _mockDocumentOriginatorBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockDocumentOriginatorBuilder.Object);
+            _mockDocumentOriginatorBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetDocumentOriginatorRequest());
+            _builderToTest = new DeleteUserRequestBuilder(_mockGlobalRoleBuilder.Object, _mockDocumentOriginatorBuilder.Object);
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="DeleteUserRequestBuilder"/> and give it a null <see cref="UnitOfWork"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you instantiate the <see cref="DeleteUserRequestBuilder"/> and give it a null <see cref="IDeleteUserGlobalRoleRequestBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullUnitOfWork_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullIDeleteUserGlobalRoleRequestBuilder_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new DeleteUserRequestBuilder(null, _mockPermissionChecker.Object);
+                var builderParameter = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
+                var builder = new DeleteUserRequestBuilder(null, builderParameter.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("unitOfWork", ex.ParamName);
+                Assert.AreEqual("globalRoleRequestBuilder", ex.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="DeleteUserRequestBuilder"/> and give it a null <see cref="IPermissionChecker"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you instantiate the <see cref="DeleteUserRequestBuilder"/> and give it a null <see cref="IDeleteUserDocumentOriginatorRequestBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullPermissionChecker_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullIDeleteUserDocumentOriginatorRequestBuilder_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new DeleteUserRequestBuilder(UnitOfWorkMocker.MockUnitOfWork().Object, null);
+                var builderParameter = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
+                var builder = new DeleteUserRequestBuilder(builderParameter.Object, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("permissionChecker", ex.ParamName);
+                Assert.AreEqual("documentOriginatorRequestBuilder", ex.ParamName);
             }
         }
 

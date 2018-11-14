@@ -1,17 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -32,31 +29,15 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestInitialize]
         public void Initialize()
         {
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var mockUserRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
-                new List<User> {
-                    UserModels.GetValidUserWithAccount(1),
-                    UserModels.GetValidUserWithAccount(2),
-                    UserModels.GetValidUserWithAccount(3),
-                    UserModels.GetValidUserWithAccount(4),
-                    UserModels.GetValidUserWithAccount(5)
-                });
-            var mockSupportStaffRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(
-                new List<SupportStaff> {
-                    new SupportStaff("Test1", "TE1", 1),
-                    new SupportStaff("Test2", "TE2", 2),
-                    new SupportStaff("Test3", "TE3", 3)
-                });
-            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockSupportStaffRepo.Object);
-            _builderToTest = new AssignNewGlobalRoleHolderViewModelBuilder(mockUnitOfWork.Object);
+            var service = new Mock<IUserService>();
+            _builderToTest = new AssignNewGlobalRoleHolderViewModelBuilder(service.Object);
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="AssignNewGlobalRoleHolderViewModelBuilder"/> and give it a null <see cref="UnitOfWork"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you instantiate the <see cref="AssignNewGlobalRoleHolderViewModelBuilder"/> and give it a null <see cref="IUserService"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullUnitOfWork_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullIUserService_ThrowsArgumentNullException()
         {
             try
             {
@@ -65,7 +46,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("unitOfWork", ex.ParamName);
+                Assert.AreEqual("userService", ex.ParamName);
             }
         }
 

@@ -1,17 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
 {
@@ -22,19 +18,14 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
     public class DeleteUserDocumentOriginatorRequestBuilderTests
     {
         /// <summary>
-        /// <see cref="DeleteUserDocumentOriginatorValidator"/> for use in tests.
-        /// </summary>
-        private DeleteUserDocumentOriginatorValidator _documentOriginatorValidator;
-
-        /// <summary>
         /// The <see cref="DeleteUserDocumentOriginatorRequestBuilder"/> to test.
         /// </summary>
         private DeleteUserDocumentOriginatorRequestBuilder _builderToTest;
 
         /// <summary>
-        /// The originator user.
+        /// A mock <see cref="IImsDocumentService"/> for use in tests.
         /// </summary>
-        private User _originatorUser;
+        private Mock<IImsDocumentService> _mockDocumentService;
 
         /// <summary>
         /// Initializes the tests.
@@ -42,38 +33,15 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         [TestInitialize]
         public void Initialise()
         {
-            _originatorUser = UserModels.GetValidUserWithAccount(400);
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var documents = new List<ImsDocument>();
-
-            // Makes 5 documents.
-            for (int i = 0; i < 5; i++)
-            {
-                // Newing up document so that the originator can be set.
-                var doc = GetDocument();
-                documents.Add(doc);
-            }
-
-            var mockUserRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
-                new List<User> {
-                    UserModels.GetValidUserWithAccount(1),
-                    UserModels.GetValidUserWithAccount(2),
-                    UserModels.GetValidUserWithAccount(3),
-                    UserModels.GetValidUserWithAccount(4),
-                    UserModels.GetValidUserWithAccount(5)
-                });
-            var mockDocumentRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ImsDocument>, ImsDocument>(documents);
-            mockUnitOfWork.RegisterMockRepository(mockDocumentRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
-            _documentOriginatorValidator = new DeleteUserDocumentOriginatorValidator(mockUnitOfWork.Object, GetPermissionChecker());
-            _builderToTest = new DeleteUserDocumentOriginatorRequestBuilder(_documentOriginatorValidator);
+            _mockDocumentService = new Mock<IImsDocumentService>();
+            _builderToTest = new DeleteUserDocumentOriginatorRequestBuilder(_mockDocumentService.Object);
         }
 
         /// <summary>
-        /// Ensures that when instantiating the builder and giving it a null <see cref="DeleteUserDocumentOriginatorValidator"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserDocumentOriginatorRequestBuilder"/> and giving it a null <see cref="IImsDocumentService"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullValidator_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullIImsDocumentService_ThrowsArgumentNullException()
         {
             try
             {
@@ -82,7 +50,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("validator", ex.ParamName);
+                Assert.AreEqual("imsDocumentService", ex.ParamName);
             }
         }
 
@@ -105,7 +73,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling Build() given a user that is not an originator, it returns a valid request object.
+        /// Ensures that when calling <see cref="DeleteUserDocumentOriginatorRequestBuilder.Build"/> given a <see cref="User"/> that is not an <see cref="ImsDocument.OriginatingUser"/>, it returns a valid <see cref="DeleteUserDocumentOriginatorRequest"/>.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserThatIsNotOriginator_ReturnsValidRequestObject()
@@ -121,69 +89,26 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling Build() given a user that is an originator, it returns an invalid request object.
+        /// Ensures that when calling <see cref="DeleteUserDocumentOriginatorRequestBuilder.Build"/> given a <see cref="User"/> that is an <see cref="ImsDocument.OriginatingUser"/>, it returns an invalid <see cref="DeleteUserDocumentOriginatorRequest"/>.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserThatIsAnOriginator_ReturnsInvalidRequestObject()
         {
+            var user = UserModels.GetValidUserWithAccount(1);
+            _mockDocumentService.Setup(s => s.GetOriginatorUserDocuments(user)).Returns(new[]
+            {
+                DocumentModels.GetValidImsmDocument(1),
+                DocumentModels.GetValidImsmDocument(2),
+                DocumentModels.GetValidImsmDocument(3)
+            });
+
             var request = _builderToTest
-                .SetUser(_originatorUser)
+                .SetUser(user)
                 .Build();
 
             Assert.IsFalse(request.IsValid);
-            Assert.IsTrue(request.OriginatorsDocuments.Count() > 0);
-            Assert.AreEqual(_originatorUser, request.User);
-        }
-
-        /// <summary>
-        /// Gets a document for use in tests.
-        /// </summary>
-        /// <returns>A, <see cref="Nhqc3sDocument"/>.</returns>
-        private Nhqc3sDocument GetDocument()
-        {
-            var branch = new Branch()
-            {
-                Name = "2CB",
-                BranchHead = UserModels.GetValidUserWithAccount(400)
-            };
-            var doc = new Nhqc3sDocument(
-                    branch,
-                    5,
-                    2018,
-                    GroupModels.GetValidCapabilityTeamGroup(),
-                    _originatorUser,
-                    "NHQC3SDOC",
-                    _originatorUser.GetUserOwner(),
-                    DocumentTypeModels.GetValidImsDocumentType());
-            doc.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
-            return doc;
-        }
-
-        /// <summary>
-        /// Gets a permission checker with group manager document permissions to initialize the builder with.
-        /// </summary>
-        /// <returns>A <see cref="PermissionChecker"/></returns>
-        private PermissionChecker GetPermissionChecker()
-        {
-            var mockGlobalPermissionRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<GlobalPermission>, GlobalPermission>(
-                new List<GlobalPermission> {
-                    GlobalPermissionModels.GetGlobalPermission(Permission.CheckOutInDgwmDraft, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.CreateDgwmDocument, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.NewDgwmDocumentRevision, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.ViewDgwmDraft, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.ViewPublishedDgwmDocumentMetadata, PermissionRole.GroupManager),
-                    GlobalPermissionModels.GetGlobalPermission(Permission.ViewPublishedDgwmDocumentRevision, PermissionRole.GroupManager)
-                });
-            var mockAccountPermissionRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<AccountPermission>, AccountPermission>(
-                new List<AccountPermission> {
-                    AccountPermissionModels.GetAccountPermission(Permission.CheckOutInDgwmDraft),
-                    AccountPermissionModels.GetAccountPermission(Permission.CreateDgwmDocument),
-                    AccountPermissionModels.GetAccountPermission(Permission.NewDgwmDocumentRevision),
-                    AccountPermissionModels.GetAccountPermission(Permission.ViewDgwmDraft),
-                    AccountPermissionModels.GetAccountPermission(Permission.ViewPublishedDgwmDocumentMetadata),
-                    AccountPermissionModels.GetAccountPermission(Permission.ViewPublishedDgwmDocumentRevision)
-                });
-            return new PermissionChecker(mockGlobalPermissionRepo.Object, mockAccountPermissionRepo.Object);
+            Assert.IsTrue(request.OriginatorsDocuments.Count() == 3);
+            Assert.AreEqual(user, request.User);
         }
     }
 }
