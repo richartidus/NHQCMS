@@ -17,6 +17,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         void BreakSilence(ImsDocument imsDocument, DocumentActionComment comment);
 
         /// <summary>
+        /// Method for getting all the <see cref="ImsDocument"/> that the given user is the <see cref="ImsDocument.OriginatingUser"/> for.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get all the documents for.</param>
+        /// <returns>All the documents that the user is the originator of.</returns>
+        IEnumerable<ImsDocument> GetOriginatorUserDocuments(User user);
+
+        /// <summary>
         /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.
         /// </summary>
         void CommentPeriodOrSilenceProcedureCheck();
@@ -54,12 +61,5 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="message">The body of the notification.</param>
         /// <param name="currentUser">The current user.</param>
         void NotifyActionOfficersAndOriginator(ImsDocument document, string message, User currentUser);
-
-        /// <summary>
-        /// Method for assigning a new document originator user.
-        /// </summary>
-        /// <param name="imsDocument">The document to assign a new originator user for.</param>
-        /// <param name="user">The user to assign to the document as the new originator user.</param>
-        void AssignNewDocumentOriginatorUser(ImsDocument imsDocument, User user);
     }
 }

@@ -5,7 +5,6 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Exceptions;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -14,11 +13,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// </summary>
     public class ImsDocumentService : BaseDbEntityService<ImsDocument>, IImsDocumentService
     {
-        /// <summary>
-        /// Validator for validating the new document originator.
-        /// </summary>
-        private readonly DeleteUserDocumentOriginatorValidator _documentOriginatorValidator;
-
         /// <summary>
         /// Service for interaction with <see cref="Notification"/> entities.
         /// </summary>
@@ -35,20 +29,28 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="unitOfWork">The pipeline to the database.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
         /// <param name="documentActionCommentService">Service for interaction with <see cref="DocumentActionComment"/> entities.</param>
-        /// <param name="deleteUserDocumentOriginatorValidator">Validator for validating new document originators being assigned.</param>
         public ImsDocumentService(
             UnitOfWork unitOfWork,
             INotificationService notificationService,
-            IDocumentActionCommentService documentActionCommentService,
-            DeleteUserDocumentOriginatorValidator deleteUserDocumentOriginatorValidator)
+            IDocumentActionCommentService documentActionCommentService)
             : base(unitOfWork)
         {
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "cannot be null.");
             _documentActionCommentService = documentActionCommentService
                 ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null");
-            _documentOriginatorValidator = deleteUserDocumentOriginatorValidator
-                ?? throw new ArgumentNullException(nameof(deleteUserDocumentOriginatorValidator), "Cannot be null");
+        }
+
+        /// <summary>
+        /// Method for getting all the <see cref="ImsDocument"/> that the given user is the <see cref="ImsDocument.OriginatingUser"/> for.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get all the documents for.</param>
+        /// <returns>All the documents that the user is the originator of.</returns>
+        public IEnumerable<ImsDocument> GetOriginatorUserDocuments(User user)
+        {
+            return GetAll()
+                .Where(document => document.OriginatingUser.Id == user.Id)
+                .ToList();
         }
 
         /// <summary>
@@ -191,18 +193,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     "Document",
                     document.Id);
             }
-        }
-
-        /// <summary>
-        /// Method for assigning a new document originator user.
-        /// </summary>
-        /// <param name="imsDocument">The document to assign a new originator user for.</param>
-        /// <param name="user">The user to assign to the document as the new originator user.</param>
-        public void AssignNewDocumentOriginatorUser(ImsDocument imsDocument, User user)
-        {
-            _documentOriginatorValidator.ValidateNewUserAssigned(imsDocument, user);
-            imsDocument.AssignNewOriginatorUser(user);
-            Save(imsDocument);
         }
 
         /// <summary>
