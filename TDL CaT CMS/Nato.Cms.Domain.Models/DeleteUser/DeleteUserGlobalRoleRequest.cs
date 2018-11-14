@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Enums.DeleteUser;
 
 namespace Nato.Cms.Domain.Models.DeleteUser
 {
@@ -40,11 +39,6 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         /// Gets or sets a value indicating whether the <see cref="User"/> being deleted is the last member of <see cref="GlobalRole.iHubPublishing"/>.
         /// </summary>
         public bool IsLastiHubPublishingMember { get; set; }
-
-        /// <summary>
-        /// Gets the check type of the request.
-        /// </summary>
-        public override DeleteUserCheckType CheckType => DeleteUserCheckType.GlobalCmsRoleCheck;
 
         /// <summary>
         /// Gets a value indicating whether an action is required.

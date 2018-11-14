@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Domain.Models.Enums.DeleteUser;
 
 namespace Nato.Cms.Domain.Models.DeleteUser
 {
@@ -20,11 +19,6 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         /// Gets or sets the <see cref="ImsDocument"/>s where the <see cref="User"/> is the <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
         public IEnumerable<ImsDocument> OriginatorsDocuments { get; set; }
-
-        /// <summary>
-        /// Gets the <see cref="DeleteUserCheckType"/> of the request.
-        /// </summary>
-        public override DeleteUserCheckType CheckType => DeleteUserCheckType.DocumentOriginatorCheck;
 
         /// <summary>
         /// Gets a value indicating whether an action is required.

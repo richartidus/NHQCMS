@@ -15,4 +15,8 @@
     <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj" />
     <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Enums\DeleteUser\" />
+  </ItemGroup>
 </Project>
