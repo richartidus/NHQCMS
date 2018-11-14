@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.DeleteUser
+﻿using System.Collections.Generic;
+
+namespace Nato.Cms.Domain.Models.DeleteUser
 {
     /// <summary>
     /// A request object containing details on whether a <see cref="User"/> can be deleted or not.
@@ -34,8 +36,13 @@
         {
             get
             {
-                return GlobalRoleCheck.IsValid &&
-                    DocumentOriginatorCheck.IsValid;
+                var checksToValidate = new List<bool>()
+                {
+                    GlobalRoleCheck.IsValid,
+                    DocumentOriginatorCheck.IsValid
+                };
+
+                return checksToValidate.TrueForAll(check => check);
             }
         }
     }
