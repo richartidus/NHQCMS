@@ -1,20 +1,21 @@
 ﻿using System;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
     /// Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
     /// </summary>
-    public class DeleteUserGlobalRoleHolderViewModelBuilder
+    public class DeleteUserGlobalRoleHolderViewModelBuilder : IDeleteUserGlobalRoleHolderViewModelBuilder
     {
         /// <summary>
         /// The validator to get the check details from.
         /// </summary>
-        private readonly DeleteUserGlobalRoleValidator _validator;
+        private readonly IDeleteUserGlobalRoleValidator _validator;
 
         /// <summary>
         /// The <see cref="User"/> to validate and build the <see cref="DeleteUserGlobalRoleHolderViewModel"/> for.
@@ -30,7 +31,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// Initializes a new instance of the <see cref="DeleteUserGlobalRoleHolderViewModelBuilder"/> class.
         /// </summary>
         /// <param name="deleteUserGlobalRoleValidator">The validator to get the check details from.</param>
-        public DeleteUserGlobalRoleHolderViewModelBuilder(DeleteUserGlobalRoleValidator deleteUserGlobalRoleValidator)
+        public DeleteUserGlobalRoleHolderViewModelBuilder(IDeleteUserGlobalRoleValidator deleteUserGlobalRoleValidator)
         {
             _validator = deleteUserGlobalRoleValidator
                 ?? throw new ArgumentNullException(nameof(deleteUserGlobalRoleValidator), "Cannot be null");
@@ -41,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserGlobalRoleHolderViewModel"/> for.</param>
         /// <returns>This builder.</returns>
-        public DeleteUserGlobalRoleHolderViewModelBuilder SetUser(User user)
+        public IDeleteUserGlobalRoleHolderViewModelBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -52,7 +53,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="deleteUserGlobalRoleRequest">The domain model.</param>
         /// <returns>This builder.</returns>
-        public DeleteUserGlobalRoleHolderViewModelBuilder SetDomainModel(DeleteUserGlobalRoleRequest deleteUserGlobalRoleRequest)
+        public IDeleteUserGlobalRoleHolderViewModelBuilder SetDomainModel(DeleteUserGlobalRoleRequest deleteUserGlobalRoleRequest)
         {
             _domainModel = deleteUserGlobalRoleRequest;
             return this;

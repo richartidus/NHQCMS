@@ -1,30 +1,25 @@
 ﻿using System;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Services.UserService.DeleteUser;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
     /// Builder for building a <see cref="DeleteUserChecksViewModel"/>.
     /// </summary>
-    public class DeleteUserChecksViewModelBuilder
+    public class DeleteUserChecksViewModelBuilder : IDeleteUserChecksViewModelBuilder
     {
-        /// <summary>
-        /// Validator to get the details for the delete user checks from.
-        /// </summary>
-        private readonly DeleteUserValidator _validator;
-
         /// <summary>
         /// Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
         /// </summary>
-        private readonly DeleteUserGlobalRoleHolderViewModelBuilder _globalRoleHolderViewModelBuilder;
+        private readonly IDeleteUserGlobalRoleHolderViewModelBuilder _globalRoleHolderViewModelBuilder;
 
         /// <summary>
         /// Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.
         /// </summary>
-        private readonly DeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorCheckViewModelBuilder;
+        private readonly IDeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorCheckViewModelBuilder;
 
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
@@ -39,13 +34,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserChecksViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="deleteUserValidator">The validator to get the check details from.</param>
-        public DeleteUserChecksViewModelBuilder(DeleteUserValidator deleteUserValidator)
+        /// <param name="globalRoleHolderViewModelBuilder">View model builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</param>
+        /// <param name="documentOriginatorViewModelBuilder">View model builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
+        public DeleteUserChecksViewModelBuilder(
+            IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
+            IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder)
         {
-            _validator = deleteUserValidator
-                ?? throw new ArgumentNullException(nameof(deleteUserValidator), "Cannot be null");
-            _globalRoleHolderViewModelBuilder = new DeleteUserGlobalRoleHolderViewModelBuilder(_validator.GlobalRoleValidator);
-            _documentOriginatorCheckViewModelBuilder = new DeleteUserDocumentOriginatorViewModelBuilder(_validator.DocumentOriginatorValidator);
+            _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
+            _documentOriginatorCheckViewModelBuilder = documentOriginatorViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>

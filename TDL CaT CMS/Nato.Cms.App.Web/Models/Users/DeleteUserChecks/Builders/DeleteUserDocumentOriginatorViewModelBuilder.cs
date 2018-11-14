@@ -1,21 +1,28 @@
 ﻿using System;
 using System.Linq;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
     /// Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.
     /// </summary>
-    public class DeleteUserDocumentOriginatorViewModelBuilder
+    public class DeleteUserDocumentOriginatorViewModelBuilder : IDeleteUserDocumentOriginatorViewModelBuilder
     {
         /// <summary>
-        /// The validaotr to get the check details from.
+        /// The validator to get the check details from.
         /// </summary>
-        private readonly DeleteUserDocumentOriginatorValidator _validator;
+        private readonly IDeleteUserDocumentOriginatorValidator _validator;
+
+        /// <summary>
+        /// Service for deleting a user.
+        /// </summary>
+        private readonly IDeleteUserService _deleteUserService;
 
         /// <summary>
         /// The <see cref="User"/> to validate and build the <see cref="DeleteUserDocumentOriginatorViewModel"/> for.
@@ -31,11 +38,15 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// Initializes a new instance of the <see cref="DeleteUserDocumentOriginatorViewModelBuilder"/> class.
         /// </summary>
         /// <param name="deleteUserDocumentOriginatorValidator">The validator to get the check details from.</param>
+        /// <param name="deleteUserService">Service for deleting a user.</param>
         public DeleteUserDocumentOriginatorViewModelBuilder(
-            DeleteUserDocumentOriginatorValidator deleteUserDocumentOriginatorValidator)
+            IDeleteUserDocumentOriginatorValidator deleteUserDocumentOriginatorValidator,
+            IDeleteUserService deleteUserService)
         {
             _validator = deleteUserDocumentOriginatorValidator
                 ?? throw new ArgumentNullException(nameof(deleteUserDocumentOriginatorValidator), "Cannot be null");
+            _deleteUserService = deleteUserService
+                ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
         }
 
         /// <summary>
@@ -43,7 +54,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserDocumentOriginatorViewModel"/> for.</param>
         /// <returns>This builder.</returns>
-        public DeleteUserDocumentOriginatorViewModelBuilder SetUser(User user)
+        public IDeleteUserDocumentOriginatorViewModelBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -54,7 +65,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="deleteUserDocumentOriginatorRequest">The domain model.</param>
         /// <returns>This builder.</returns>
-        public DeleteUserDocumentOriginatorViewModelBuilder SetDomainModel(
+        public IDeleteUserDocumentOriginatorViewModelBuilder SetDomainModel(
             DeleteUserDocumentOriginatorRequest deleteUserDocumentOriginatorRequest)
         {
             _domainModel = deleteUserDocumentOriginatorRequest;
@@ -75,7 +86,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 viewModel.UserId = _user.Id;
                 if (_validator.IsValid(_user) == false)
                 {
-                    viewModel.Documents = _validator.GetOriginatorsDocuments(_user)
+                    viewModel.Documents = _deleteUserService.GetOriginatorUserDocuments(_user)
                         .Select(document => new DeleteUserDocumentOriginatorItemViewModel(document));
                 }
             }

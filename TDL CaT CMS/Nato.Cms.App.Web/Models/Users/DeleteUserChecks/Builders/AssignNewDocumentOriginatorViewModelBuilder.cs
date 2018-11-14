@@ -1,22 +1,23 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
     /// Builder for building a <see cref="AssignNewUserViewModel"/>.
     /// </summary>
-    public class AssignNewDocumentOriginatorViewModelBuilder
+    public class AssignNewDocumentOriginatorViewModelBuilder : IAssignNewDocumentOriginatorViewModelBuilder
     {
         /// <summary>
-        /// The validator to get build details from.
+        /// Service for deleting a user.
         /// </summary>
-        private DeleteUserDocumentOriginatorValidator _validator;
+        private IDeleteUserService _deleteUserService;
 
         /// <summary>
         /// The document to assign a new originator to.
@@ -36,11 +37,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewDocumentOriginatorViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="validator">The validator to get details from.</param>
-        public AssignNewDocumentOriginatorViewModelBuilder(DeleteUserDocumentOriginatorValidator validator)
+        /// <param name="deleteUserService">Service for deleting a user.</param>
+        public AssignNewDocumentOriginatorViewModelBuilder(
+            IDeleteUserService deleteUserService)
         {
-            _validator = validator
-                ?? throw new ArgumentNullException(nameof(validator), "Cannot be null");
+            _deleteUserService = deleteUserService
+                ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
         }
 
         /// <summary>
@@ -89,7 +91,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
         private SelectList BuildSelectList()
         {
-            var eligibleUsers = _validator.GetUsersForNewDocumentOriginator(_document, _user);
+            var eligibleUsers = _deleteUserService.GetUsersForNewDocumentOriginator(_document, _user);
 
             if (eligibleUsers.Count > 0)
             {

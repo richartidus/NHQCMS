@@ -2,22 +2,23 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
     /// Builder for building a <see cref="AssignNewUserViewModel"/>.
     /// </summary>
-    public class AssignNewGlobalRoleHolderViewModelBuilder
+    public class AssignNewGlobalRoleHolderViewModelBuilder : IAssignNewGlobalRoleHolderViewModelBuilder
     {
         /// <summary>
-        /// The pipeline to the database.
+        /// Service for interaction with <see cref="User"/> entities.
         /// </summary>
-        private readonly UnitOfWork _unitOfWork;
+        private readonly IUserService _userService;
 
         /// <summary>
         /// The context in which to build.
@@ -37,11 +38,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewGlobalRoleHolderViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="unitOfWork">The pipeline to the database.</param>
-        public AssignNewGlobalRoleHolderViewModelBuilder(UnitOfWork unitOfWork)
+        /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
+        public AssignNewGlobalRoleHolderViewModelBuilder(IUserService userService)
         {
-            _unitOfWork = unitOfWork
-                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
         }
 
         /// <summary>
@@ -105,13 +106,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// Method for getting all the <see cref="User"/>s who can be assigned to a <see cref="CmsGlobalRole"/>.
         /// </summary>
         /// <returns>A list of <see cref="User"/>s that can be assigned to a <see cref="CmsGlobalRole"/>.</returns>
-        private List<User> GetUsersForNewGlobalRole()
+        private IEnumerable<User> GetUsersForNewGlobalRole()
         {
-            var users = _unitOfWork.GetRepository<User>().Get()
-                .Where(user => user.Id != _user.Id && user.IsNatoSupportStaff())
-                .ToList();
+            var users = _userService.GetAll()
+                .ToList()
+                .Where(user => user.Id != _user.Id && user.IsNatoSupportStaff());
 
-            if (users.Count > 0)
+            if (users.Count() > 0)
             {
                 _modelBeingBuilt.HasEligibleUsers = true;
             }

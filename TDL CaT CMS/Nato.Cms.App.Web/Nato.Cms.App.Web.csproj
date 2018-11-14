@@ -669,6 +669,11 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserChecksViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserGlobalRoleHolderViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewDocumentOriginatorViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewGlobalRoleHolderViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserChecksViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserDocumentOriginatorViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserGlobalRoleHolderViewModel.cs" />

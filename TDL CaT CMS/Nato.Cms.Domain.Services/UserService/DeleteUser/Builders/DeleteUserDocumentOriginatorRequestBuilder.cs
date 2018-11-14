@@ -2,19 +2,20 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
 {
     /// <summary>
     /// Builder for building a <see cref="DeleteUserDocumentOriginatorRequest"/>.
     /// </summary>
-    public class DeleteUserDocumentOriginatorRequestBuilder
+    public class DeleteUserDocumentOriginatorRequestBuilder : IDeleteUserDocumentOriginatorRequestBuilder
     {
         /// <summary>
-        /// Validator to get details from.
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
         /// </summary>
-        private readonly DeleteUserDocumentOriginatorValidator _validator;
+        private readonly IImsDocumentService _imsDocumentService;
 
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserDocumentOriginatorRequest"/> for.
@@ -24,12 +25,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentOriginatorRequestBuilder"/> class.
         /// </summary>
-        /// <param name="validator">The <see cref="DeleteUserDocumentOriginatorValidator"/> to set.</param>
-        public DeleteUserDocumentOriginatorRequestBuilder(
-            DeleteUserDocumentOriginatorValidator validator)
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
+        public DeleteUserDocumentOriginatorRequestBuilder(IImsDocumentService imsDocumentService)
         {
-            _validator = validator
-                ?? throw new ArgumentNullException(nameof(validator), "Cannot be null");
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
         }
 
         /// <summary>
@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserDocumentOriginatorRequest"/> object for.</param>
         /// <returns>This builder.</returns>
-        public DeleteUserDocumentOriginatorRequestBuilder SetUser(User user)
+        public IDeleteUserDocumentOriginatorRequestBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             Validate();
             return new DeleteUserDocumentOriginatorRequest()
             {
-                OriginatorsDocuments = _validator.GetOriginatorsDocuments(_user),
+                OriginatorsDocuments = _imsDocumentService.GetOriginatorUserDocuments(_user),
                 User = _user
             };
         }
