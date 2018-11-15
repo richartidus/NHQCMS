@@ -414,6 +414,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Stops the collaboration and produces an appropriate action result.
         /// </summary>
         /// <param name="id">Document Id.</param>
+        /// <returns>A redirect result.</returns>
         public RedirectToRouteResult Stop(int id)
         {
             RequireUserCanStartCollaboration(id);
