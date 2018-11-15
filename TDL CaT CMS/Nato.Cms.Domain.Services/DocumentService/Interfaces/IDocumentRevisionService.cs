@@ -58,6 +58,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void DraftCheckOutForceDiscard(Revision revision, User userPerformingAction);
 
         /// <summary>
+        /// Force discards the check out of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to force discard check out.</param>
+        void DraftCheckOutForceDiscard(Revision revision);
+
+        /// <summary>
         /// Gets whether the draft <see cref="Revision"/> is checked out.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
