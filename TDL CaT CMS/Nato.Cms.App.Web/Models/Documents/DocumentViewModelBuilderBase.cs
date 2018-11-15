@@ -167,6 +167,60 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>The <see cref="DocumentOwner"/>. for the <see cref="Domain.Models.Document"/> the view model is for.</returns>
         protected abstract DocumentOwner GetDocumentOwner();
 
+        /// <summary>
+        /// Get draft buttons for a document which is not currently being collaborated on.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get the buttons of.</param>
+        /// <returns>Buttons to show if the document is not being collaborated on.</returns>
+        protected virtual DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+
+            if (UserCanPublishDocument(draftRevision, SharePointDraftIsCheckedOut()))
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
+            }
+            else
+            {
+                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.RequestPublish);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Determines whether the user can publish the document
+        /// </summary>
+        /// <param name="draftRevision">Revision that will be </param>
+        /// <param name="fileCheckedOut">Whether the file is checked out.</param>
+        /// <returns>Result of query</returns>
+        protected virtual bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
+        {
+            var documentStatusValid = draftRevision.Status == RevisionStatus.Draft && fileCheckedOut == false;
+            var userValid = false;
+            try
+            {
+                userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id
+                            &&
+                            _documentPermissionService.HasDocumentPermission(
+                                Document,
+                                draftRevision.Document.PublishRejectPermission);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                userValid = Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
+                    .Any(collaborator => collaborator.User.Id == User.Id);
+            }
+            catch (NotSupportedException)
+            {
+            }
+
+            return documentStatusValid && userValid;
+        }
+
+        /// <summary>
+        /// Method for adding generic properties to the view model.
+        /// </summary>
         private void AddGenericPropertiesToViewModel()
         {
             ViewModel.Id = Document.Id;
@@ -179,6 +233,9 @@ namespace Nato.Cms.App.Web.Models.Documents
             AddDraftsToViewModel();
         }
 
+        /// <summary>
+        /// Method for adding drafts to the view model.
+        /// </summary>
         private void AddDraftsToViewModel()
         {
             var draftRevision = Document.GetUnpublishedRevision();
@@ -245,10 +302,21 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.View);
             }
 
+            var draftRevision = Document.GetUnpublishedRevision();
+            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
+            {
+                var collaboration = draftRevision.ActiveCollaboration;
+                bool isOriginator = _collaborationService.IsOriginator(collaboration, User);
+
+                if (isOriginator && collaboration.AwaitingOriginatorAcknowledgement)
+                {
+                    buttonsToShow |= DocumentDraftButtons.AcknowledgeExtendCollaboration;
+                }
+            }
+
             if (_documentPermissionService.CanDeleteDraft(Document) && !SharePointDraftIsCheckedOut())
             {
                 // Hide delete draft if under active collaboration or active review.
-                var draftRevision = Document.GetUnpublishedRevision();
                 if (draftRevision.Status.IsDeletable())
                 {
                     buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Delete);
@@ -316,37 +384,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                 {
                     buttonsToShow |= DocumentDraftButtons.AddCollaborators;
                 }
-
-                if (isOriginator && collaboration.AwaitingOriginatorAcknowledgement)
-                {
-                    buttonsToShow |= DocumentDraftButtons.AcknowledgeExtendCollaboration;
-                }
             }
 
             if (draftRevision.Status == RevisionStatus.Draft && Document.CanStartCollaborationOnDocument(User))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.StartCollaboration);
-            }
-
-            return buttonsToShow;
-        }
-
-        /// <summary>
-        /// Get draft buttons for a document which is not currently being collaborated on.
-        /// </summary>
-        /// <param name="draftRevision">The draft revision to get the buttons of.</param>
-        /// <returns>Buttons to show if the document is not being collaborated on.</returns>
-        protected virtual DocumentDraftButtons GetDraftNotCollaboratingButtons(Revision draftRevision)
-        {
-            var buttonsToShow = DocumentDraftButtons.None;
-
-            if (UserCanPublishDocument(draftRevision, SharePointDraftIsCheckedOut()))
-            {
-                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
-            }
-            else
-            {
-                buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.RequestPublish);
             }
 
             return buttonsToShow;
@@ -509,35 +551,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         }
 
         /// <summary>
-        /// Determines whether the user can publish the document
+        /// Method for adding collaborator data to the view model.
         /// </summary>
-        /// <param name="draftRevision">Revision that will be </param>
-        /// <param name="fileCheckedOut">Whether the file is checked out.</param>
-        /// <returns>Result of query</returns>
-        protected virtual bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
-        {
-            var documentStatusValid = draftRevision.Status == RevisionStatus.Draft && fileCheckedOut == false;
-            var userValid = false;
-            try
-            {
-                userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id
-                            &&
-                            _documentPermissionService.HasDocumentPermission(
-                                Document,
-                                draftRevision.Document.PublishRejectPermission);
-            }
-            catch (GroupAccountNotFoundException)
-            {
-                userValid = Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
-                    .Any(collaborator => collaborator.User.Id == User.Id);
-            }
-            catch (NotSupportedException)
-            {
-            }
-
-            return documentStatusValid && userValid;
-        }
-
+        /// <param name="draftRevision">The draft revision to get the coollaborator details from.</param>
+        /// <param name="draftViewModel">The draft view model to add the collaborator data to.</param>
         private void AddCollaboratorDataToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
         {
             var previousCollaborations = new List<DocumentCollaboration>(draftRevision.Collaborations);
