@@ -59,16 +59,23 @@ namespace Nato.Cms.Domain.Models.Tests
         protected IDocumentCollaborationService CollaborationService { get; set; }
 
         /// <summary>
+        /// Gets or sets the mock <see cref="IDocumentRevisionService"/> for use in tests.
+        /// </summary>
+        protected Mock<IDocumentRevisionService> DocumentRevisionService { get; set; }
+
+        /// <summary>
         /// Initialise tests
         /// </summary>
         [TestInitialize]
         public void InitaliseTestObjects()
         {
+            DocumentRevisionService = new Mock<IDocumentRevisionService>();
             EndDateForCollaboration = DateTime.UtcNow.AddDays(2);
             SetUpRevision();
             SetUpCollaborators();
             SetUpMockCollaborationRepository();
             SetUpDocumentService();
+
         }
 
         /// <summary>
@@ -162,7 +169,8 @@ namespace Nato.Cms.Domain.Models.Tests
                 new CollaborationMailSender(
                     MockNotificationService.Object,
                     new Mock<IUrlService>().Object),
-                mockLogger.Object);
+                mockLogger.Object,
+                DocumentRevisionService.Object);
         }
 
         /// <summary>
