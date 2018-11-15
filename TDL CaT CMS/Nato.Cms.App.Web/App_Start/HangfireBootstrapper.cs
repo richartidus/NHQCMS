@@ -1,9 +1,13 @@
 ﻿using System;
+using System.Web.Configuration;
 using System.Web.Hosting;
 using Hangfire;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Logging;
+using Nato.Cms.SharePoint;
 using Ninject;
 
 namespace Nato.Cms.App.Web.App_Start
@@ -112,6 +116,9 @@ namespace Nato.Cms.App.Web.App_Start
             var hangfireKernel = new StandardKernel();
 
             hangfireKernel.Load(typeof(HangfireBootstrapper).Assembly);
+            hangfireKernel.Rebind<ClientContext>()
+                .ToMethod(ninjectContext => CreateContext(hangfireKernel))
+                .InTransientScope();
             hangfireKernel.Bind<CmsDbContext>()
                 .ToSelf()
                 .InBackgroundJobScope()
@@ -129,6 +136,29 @@ namespace Nato.Cms.App.Web.App_Start
             RecurringJob.AddOrUpdate<IImsDocumentService>(
                 (documentService) =>
                 documentService.CommentPeriodOrSilenceProcedureCheck(), Cron.Minutely);
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="ClientContext"/> using the current users SharePoint cookie.
+        /// </summary>
+        /// <returns>The created <see cref="ClientContext"/>.</returns>
+        private static ClientContext CreateContext(StandardKernel kernel)
+        {
+            var clientContext = default(ClientContext);
+            
+        var SYSTEM_ACCOUNT_LOGINNAME =
+            WebConfigurationManager.AppSettings["SystemAccountUsername"];
+        var SYSTEM_ACCOUNT_PASSWORD =
+            WebConfigurationManager.AppSettings["SystemAccountPassword"];
+
+        var sharePointFactory = new SharePointContextFactory(
+                SYSTEM_ACCOUNT_LOGINNAME,
+                SYSTEM_ACCOUNT_PASSWORD,
+                kernel.Get<ILogger>());
+
+            clientContext = sharePointFactory.GetSharePointContext();
+
+            return clientContext;
         }
     }
 }
