@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
         /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
-        public void SetDocumentAnnexesEnclosurse(Ac322Document documentWithAnnexesEnclosures)
+        public void SetDocumentAnnexesEnclosures(Ac322Document documentWithAnnexesEnclosures)
         {
             SetServerProperty("DocumentAnnexes", documentWithAnnexesEnclosures.FormattedAnnexes());
             SetServerProperty("DocumentEnclosures", documentWithAnnexesEnclosures.FormattedEnclosures());
@@ -125,6 +125,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                     .Descendants<SdtProperties>().Single()
                     .RemoveAllChildren<ShowingPlaceholder>();
             }
+        }
+
+        /// <summary>
+        /// Method for setting the enclosure text box in the header of <see cref="Ac322Document"/>s.
+        /// </summary>
+        /// <param name="enclosurePosition">The position of the enclosure.</param>
+        public void SetEnclosureHeader(int enclosurePosition)
+        {
+            SetContentControlBlockValue("Enclosure", GetEnclosureContentBlock(enclosurePosition));
         }
 
         /// <summary>
@@ -313,6 +322,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             }
 
             return lines;
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="SdtContentBlock"/> for the enclosure textbox.
+        /// </summary>
+        /// <param name="enclosurePosition">The position of the enclosure.</param>
+        /// <returns>An <see cref="SdtContentBlock"/> for the enclosure textbox.</returns>
+        private static SdtContentBlock GetEnclosureContentBlock(int enclosurePosition)
+        {
+            var contentBlock = new SdtContentBlock();
+
+            contentBlock.AppendChild(GetEnclosureText(enclosurePosition));
+
+            return contentBlock;
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="Paragraph"/> that will be appended to the Enclosure <see cref="SdtContentBlock"/>.
+        /// </summary>
+        /// <param name="enclosurePosition">The position of the enclosure.</param>
+        /// <returns>A formatted paragraph to be appended to the <see cref="SdtContentBlock"/>.</returns>
+        private static Paragraph GetEnclosureText(int enclosurePosition)
+        {
+            return new Paragraph(
+                            new ParagraphProperties(new ParagraphStyleId { Val = "Enclosure" }),
+                            new Run(
+                                new Text($"ENCLOSURE {enclosurePosition}")));
         }
 
         /// <summary>

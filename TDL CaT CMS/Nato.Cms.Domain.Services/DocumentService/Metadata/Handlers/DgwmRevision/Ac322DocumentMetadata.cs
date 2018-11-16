@@ -136,12 +136,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
         }
 
         /// <summary>
+        /// Gets or sets the text box where the enclosure string is stored.
+        /// </summary>
+        public string DocumentEnclosureTextbox
+        {
+            get { return MetadataAdapter.GetServerProperty("Enclosure"); }
+            set
+            {
+                MetadataAdapter.SetDocumentReferences
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the DocumentEnclosureAnnex metadata of a document.
         /// </summary>
         public Ac322Document DocumentEnclosureAnnex
         {
             get { throw new NotImplementedException(); }
-            set { MetadataAdapter.SetDocumentAnnexesEnclosurse(value); }
+            set { MetadataAdapter.SetDocumentAnnexesEnclosures(value); }
         }
 
         /// <summary>
