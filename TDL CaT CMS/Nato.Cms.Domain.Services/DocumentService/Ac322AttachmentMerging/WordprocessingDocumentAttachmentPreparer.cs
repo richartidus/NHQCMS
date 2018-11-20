@@ -57,12 +57,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             UpdatePageNumbers();
             ConvertContentControlsToText();
-            RemoveHeadersAndFooters();
             DifferentiateStyleNames();
 
-            AddHeader();
-            AddFooter();
+            // Only remove the footer if the attachment type is Enclosure.
+            if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
+            {
+                AddEnclosureHeader();
+                RemoveFooters();
+            }
+            else
+            {
+                RemoveHeadersAndFooters();
+                AddHeader();
 
+            }
+
+            AddFooter();
             AddInitialSectionBreak();
 
             _wordprocessingDocument.Close();
@@ -139,6 +149,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             {
                 headerReference.Remove();
             }
+
+            // Remove all references to the deleted footers.
+            foreach (var footerReference in Document.Descendants<FooterReference>().ToList())
+            {
+                footerReference.Remove();
+            }
+        }
+
+        /// <summary>
+        /// Removes the footer from the <see cref="_wordprocessingDocument"/>.
+        /// </summary>
+        /// <remarks>Remove the footer for enclosure attachments as they will be replaced by the AC/322 document footers.</remarks>
+        private void RemoveFooters()
+        {
+            // Delete all footer parts of the document.
+            _wordprocessingDocument.MainDocumentPart.DeleteParts(_wordprocessingDocument.MainDocumentPart.FooterParts);
 
             // Remove all references to the deleted footers.
             foreach (var footerReference in Document.Descendants<FooterReference>().ToList())
@@ -250,6 +276,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         }
 
         /// <summary>
+        /// Adds the enclosure header.
+        /// </summary>
+        /// <remarks>For enclosure text and number only.</remarks>
+        private void AddEnclosureHeader()
+        {
+            // Create the new header.
+            var header = new Header();
+            header.Append(GetHeaderParagraphDocumentEnclosure());
+
+            // Create the header part in the document and assign the header to it.
+            var headerPart = _wordprocessingDocument.MainDocumentPart.AddNewPart<HeaderPart>();
+            headerPart.Header = header;
+
+            // Get the ID of the header part and reference it from each section in the document.
+            var headerPartId = _wordprocessingDocument.MainDocumentPart.GetIdOfPart(headerPart);
+            foreach (var sectionProperty in _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SectionProperties>())
+            {
+                sectionProperty.InsertAt(new HeaderReference() { Id = headerPartId, Type = HeaderFooterValues.First }, 0);
+            }
+        }
+
+        /// <summary>
         /// Gets the classification <see cref="Paragraph"/> line for the header.
         /// </summary>
         /// <returns>Classification <see cref="Paragraph"/> to be used in header.</returns>
@@ -310,6 +358,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                         new FontSizeComplexScript { Val = "24" }),
                     new Break(),
                     new Text(_ac322DocumentAttachment.Ac322Document.DocumentNumber)));
+        }
+
+        /// <summary>
+        /// Gets the enclosure <see cref="Paragraph"/> line for the header.
+        /// </summary>
+        /// <returns>The enclosure <see cref="Paragraph"/> line for the header.</returns>
+        private Paragraph GetHeaderParagraphDocumentEnclosure()
+        {
+            return new Paragraph(
+                new ParagraphProperties(
+                    new SpacingBetweenLines { After = "0" },
+                    new Justification { Val = JustificationValues.Right }),
+                new Run(
+                    new RunProperties(
+                        new RunFonts { Ascii = "Arial", HighAnsi = "Arial", ComplexScript = "Arial" },
+                        new FontSize { Val = "24" },
+                        new FontSizeComplexScript { Val = "24" }),
+                    new Text($"{GetHeaderDocumentType()} {_ac322DocumentAttachment.Position}")));
         }
 
         /// <summary>
