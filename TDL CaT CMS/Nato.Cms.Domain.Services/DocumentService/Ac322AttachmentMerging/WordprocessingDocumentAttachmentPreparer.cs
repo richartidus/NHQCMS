@@ -263,14 +263,25 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                 GetHeaderParagraphReleasability(),
                 GetHeaderParagraphDocumentNumber());
 
+            // Creates a new header for the first page.
+            var firstPageHeader = new Header();
+            firstPageHeader.Append(
+                GetHeaderParagraphClassification(),
+                GetHeaderParagraphReleasability(),
+                GetHeaderParagraphDocumentAttachmentType());
+
             // Create the header part in the document and assign the header to it.
             var headerPart = _wordprocessingDocument.MainDocumentPart.AddNewPart<HeaderPart>();
             headerPart.Header = header;
+            var firstPageHeaderPart = _wordprocessingDocument.MainDocumentPart.AddNewPart<HeaderPart>();
+            firstPageHeaderPart.Header = firstPageHeader;
 
             // Get the ID of the header part and reference it from each section in the document.
             var headerPartId = _wordprocessingDocument.MainDocumentPart.GetIdOfPart(headerPart);
+            var firstPageHeaderPartId = _wordprocessingDocument.MainDocumentPart.GetIdOfPart(firstPageHeaderPart);
             foreach (var sectionProperty in _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SectionProperties>())
             {
+                sectionProperty.Append(new HeaderReference() { Id = firstPageHeaderPartId, Type = HeaderFooterValues.First });
                 sectionProperty.Append(new HeaderReference() { Id = headerPartId, Type = HeaderFooterValues.Default });
             }
         }
@@ -283,7 +294,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         {
             // Create the new header.
             var header = new Header();
-            header.Append(GetHeaderParagraphDocumentEnclosure());
+            header.Append(GetHeaderParagraphDocumentAttachmentType());
 
             // Create the header part in the document and assign the header to it.
             var headerPart = _wordprocessingDocument.MainDocumentPart.AddNewPart<HeaderPart>();
@@ -364,7 +375,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// Gets the enclosure <see cref="Paragraph"/> line for the header.
         /// </summary>
         /// <returns>The enclosure <see cref="Paragraph"/> line for the header.</returns>
-        private Paragraph GetHeaderParagraphDocumentEnclosure()
+        private Paragraph GetHeaderParagraphDocumentAttachmentType()
         {
             return new Paragraph(
                 new ParagraphProperties(
