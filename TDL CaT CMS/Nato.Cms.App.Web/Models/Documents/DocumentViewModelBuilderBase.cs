@@ -202,6 +202,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userValid = false;
             try
             {
+                // True if the user is of the same DocumentOwner and if the user meets the required permission.
                 userValid = User.GetDocumentOwner(Document.Group).Id == draftRevision.Document.Originator.Id
                             &&
                             _documentPermissionService.HasDocumentPermission(
@@ -210,6 +211,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
             catch (GroupAccountNotFoundException)
             {
+                // True if the user is one of the collaborators.
                 userValid = Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
                     .Any(collaborator => collaborator.User.Id == User.Id);
             }
