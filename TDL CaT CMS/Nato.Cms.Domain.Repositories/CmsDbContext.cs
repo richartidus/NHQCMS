@@ -141,6 +141,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new OfficeSymbolMap());
             modelBuilder.Configurations.Add(new GeneralDocumentMap());
             modelBuilder.Configurations.Add(new DocumentActionCommentMap());
+            modelBuilder.Configurations.Add(new ImsDocumentViewConfigurationMap());
 
             // AC/322 Document Mappings
             modelBuilder.Configurations.Add(new Ac322DocumentMap());

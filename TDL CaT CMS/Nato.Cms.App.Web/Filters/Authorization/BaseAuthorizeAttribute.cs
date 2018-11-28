@@ -25,6 +25,21 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         }
 
         /// <summary>
+        /// Gets a partial view informing the user that access is denied.
+        /// </summary>
+        /// <returns>Result containing error message that user does not have permission.</returns>
+        public static PartialViewResult GetAccessDeniedPartialResult()
+        {
+            var errorAlert = new ErrorAlertView
+            {
+                Title = "Access Denied",
+                Message = "You do not have the required permission(s) to view this page."
+            };
+
+            return errorAlert.ErrorPartialViewResult;
+        }
+
+        /// <summary>
         /// Gets the ID property value from the context..
         /// </summary>
         /// <param name="context">The context to get the ID property from.</param>

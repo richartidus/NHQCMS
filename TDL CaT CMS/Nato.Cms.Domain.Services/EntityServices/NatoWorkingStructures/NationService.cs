@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
@@ -26,11 +27,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
         /// <param name="unitOfWork">Unit of work for access to the database.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
+        /// <param name="permissionChecker">Permission checker.</param>
         public NationService(
             UnitOfWork unitOfWork,
             ISharePointWebService sharePointWebService,
-            IReleasabilityService releasabilityService)
-            : base(unitOfWork, sharePointWebService)
+            IReleasabilityService releasabilityService,
+            PermissionChecker permissionChecker)
+            : base(unitOfWork, sharePointWebService, permissionChecker)
         {
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
@@ -47,6 +50,20 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
         }
 
         /// <summary>
+        /// Overriding archive method to add nations to the None releasability if the nation is being reinstated.
+        /// </summary>
+        /// <param name="entityToArchive">The entity to archive or reinstate.</param>
+        /// <param name="archive">Optional flag to determine whether the nation is being archived or reinstated.</param>
+        public override void Archive(Nation entityToArchive, bool archive = true)
+        {
+            base.Archive(entityToArchive, archive);
+            if (archive == false)
+            {
+                _releasabilityService.UpdateNoneReleasabilityNewNation(entityToArchive);
+            }
+        }
+
+        /// <summary>
         /// Archives a <see cref="Nation"/>.
         /// </summary>
         /// <param name="nation">The <see cref="Nation"/> to archive.</param>
@@ -57,6 +74,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
                 try
                 {
                     Archive(nation);
+                    _releasabilityService.UpdateNoneReleasabilityArchivedNation(nation);
 
                     // For each of the given communities, sever it's link to the archived nation.
                     foreach (var community in nation.Communities.ToList())

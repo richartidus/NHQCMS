@@ -189,6 +189,18 @@
     <Compile Include="Migrations\201809251408174_EnableCascadeDeleteOnDgwmWorkflowReviewLines.Designer.cs">
       <DependentUpon>201809251408174_EnableCascadeDeleteOnDgwmWorkflowReviewLines.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201810171527271_AddImsDocumentViewConfiguration.cs" />
+    <Compile Include="Migrations\201810171527271_AddImsDocumentViewConfiguration.Designer.cs">
+      <DependentUpon>201810171527271_AddImsDocumentViewConfiguration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810220846246_AddSilenceBrokenToImsDocument.cs" />
+    <Compile Include="Migrations\201810220846246_AddSilenceBrokenToImsDocument.Designer.cs">
+      <DependentUpon>201810220846246_AddSilenceBrokenToImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810250832066_UpdateViewConfiguration.cs" />
+    <Compile Include="Migrations\201810250832066_UpdateViewConfiguration.Designer.cs">
+      <DependentUpon>201810250832066_UpdateViewConfiguration.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -197,9 +209,11 @@
     <Compile Include="Migrations\Seeders\AddAdditionalAccountRolesSeeder.cs" />
     <Compile Include="Migrations\Seeders\AddArchiveFileTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\BaseSeeder.cs" />
+    <Compile Include="Migrations\Seeders\CreateViewConfigurationForEveryImsDocumentSeeder.cs" />
     <Compile Include="Migrations\Seeders\FixRecordActionCommentPositionsSeeder.cs" />
     <Compile Include="Migrations\Seeders\PublicClassificationSeeder.cs" />
     <Compile Include="Migrations\Seeders\RemoveOriginatorsChoiceReleasability.cs" />
+    <Compile Include="Migrations\Seeders\RemoveSuperUserStatusFromNonNhqc3sSupportStaffUsersSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionsToInheritMeetingsSecuritySeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionOfficersNotifiedToTrueSeeder.cs" />
@@ -222,6 +236,7 @@
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
+    <Compile Include="ModelMapping\ImsDocumentViewConfigurationMap.cs" />
     <Compile Include="ModelMapping\GeneralDocumentMap.cs" />
     <Compile Include="ModelMapping\MeetingAttendeeMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
@@ -411,6 +426,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201809251408174_EnableCascadeDeleteOnDgwmWorkflowReviewLines.resx">
       <DependentUpon>201809251408174_EnableCascadeDeleteOnDgwmWorkflowReviewLines.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810171527271_AddImsDocumentViewConfiguration.resx">
+      <DependentUpon>201810171527271_AddImsDocumentViewConfiguration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810220846246_AddSilenceBrokenToImsDocument.resx">
+      <DependentUpon>201810220846246_AddSilenceBrokenToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810250832066_UpdateViewConfiguration.resx">
+      <DependentUpon>201810250832066_UpdateViewConfiguration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

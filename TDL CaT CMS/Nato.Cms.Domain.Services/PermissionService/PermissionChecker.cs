@@ -39,6 +39,13 @@ namespace Nato.Cms.Domain.Services.PermissionService
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="PermissionChecker"/> class.
+        /// </summary>
+        protected PermissionChecker()
+        {
+        }
+
+        /// <summary>
         /// Checks if an <see cref="Account"/> has the required <see cref="Permission"/>.
         /// </summary>
         /// <param name="account">The <see cref="Account"/> to check.</param>
@@ -47,6 +54,17 @@ namespace Nato.Cms.Domain.Services.PermissionService
         public bool HasPermission(Account account, Permission permission)
         {
             return AccountHasPermission(account, permission) || PermissionRoleHasPermission(account, permission);
+        }
+
+        /// <summary>
+        /// Checks if the given <see cref="AccountRole"/> has the given <see cref="Permission"/>.
+        /// </summary>
+        /// <param name="role">The <see cref="PermissionRole"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>True if the <see cref="PermissionRole"/> has the given <see cref="Permission"/>.</returns>
+        public bool RoleHasPermission(PermissionRole role, Permission permission)
+        {
+            return _globalPermissionRepository.RolePermissionExists(role, permission);
         }
 
         /// <summary>

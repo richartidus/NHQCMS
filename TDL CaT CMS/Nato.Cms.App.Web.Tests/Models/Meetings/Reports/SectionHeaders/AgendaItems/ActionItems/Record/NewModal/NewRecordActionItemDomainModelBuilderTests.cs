@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
@@ -31,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
         {
             try
             {
-                new NewRecordActionItemDomainModelBuilder(null, null);
+                new NewRecordActionItemDomainModelBuilder(null, null, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -258,7 +259,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Meetings.Reports.SectionHeaders.AgendaIt
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockRecordAgendaItemSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockDocumentOwnerSetup().Object);
 
-            return new NewRecordActionItemDomainModelBuilder(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            return new NewRecordActionItemDomainModelBuilder(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
         }
     }
 }

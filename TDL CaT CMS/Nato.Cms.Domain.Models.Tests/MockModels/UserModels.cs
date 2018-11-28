@@ -72,9 +72,10 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// Gets a user assigned with a valid account assigned.
         /// </summary>
         /// <returns>A populated user with accounts and groups.</returns>
-        public static User GetValidUserWithAccount()
+        /// <param name="id">Optional Id to set.</param>
+        public static User GetValidUserWithAccount(int id = 1)
         {
-            return GetValidUser(1, new[] { AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup()) });
+            return GetValidUser(id, new[] { AccountModels.CreateUserAccountLinkedToGroup(GroupModels.GetValidGroup()) });
         }
     }
 }

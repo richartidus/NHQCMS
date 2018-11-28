@@ -14,6 +14,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
     public class ReleasabilityService : BaseDbEntityService<Releasability>, IReleasabilityService
     {
         /// <summary>
+        /// Flag for None releasability being updatable or not.
+        /// </summary>
+        private bool _noneBeingUpdated;
+
+        /// <summary>
         /// ID to use for the Originators Choice releasability option.
         /// </summary>
         public const int OriginatorsChoiceId = -1;
@@ -37,6 +42,44 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for removing a community from the 'None' releasability.
+        /// </summary>
+        /// <param name="community">The community to remove.</param>
+        public void UpdateNoneReleasabilityArchivedCommunity(Community community)
+        {
+            var none = GetNoneReleasability();
+            var communities = new List<Community>();
+            communities.AddRange(none.Communities);
+            communities.Remove(community);
+            communities.Distinct();
+            none.Communities = communities;
+
+            // Set flag to true to allow None releasability to be updated.
+            _noneBeingUpdated = true;
+            Save(none);
+            _noneBeingUpdated = false;
+        }
+
+        /// <summary>
+        /// Method for updating the None releasability for when a nation gets archived.
+        /// </summary>
+        /// <param name="nation">The nation to remove from the releasability.</param>
+        public void UpdateNoneReleasabilityArchivedNation(Nation nation)
+        {
+            var none = GetNoneReleasability();
+            var nations = new List<Nation>();
+            nations.AddRange(none.AllNations);
+            nations.Remove(nation);
+            nations.Distinct();
+            none.Nations = nations;
+
+            // Set flag to true to allow None releasability to be updated.
+            _noneBeingUpdated = true;
+            Save(none);
+            _noneBeingUpdated = false;
+        }
+
+        /// <summary>
         /// Method for adding a <see cref="Nation"/> to the None <see cref="Releasability"/>.
         /// </summary>
         /// <param name="nation">The <see cref="Nation"/> to add to the None <see cref="Releasability"/>.</param>
@@ -48,7 +91,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
             nations.Add(nation);
             nations.Distinct();
             none.Nations = nations;
+
+            // Set flag to true to allow None releasability to be updated.
+            _noneBeingUpdated = true;
             Save(none);
+            _noneBeingUpdated = false;
         }
 
         /// <summary>
@@ -63,7 +110,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
             communities.Add(community);
             communities.Distinct();
             none.Communities = communities;
+
+            // Set flag to true to allow None releasability to be updated.
+            _noneBeingUpdated = true;
             Save(none);
+            _noneBeingUpdated = false;
         }
 
         /// <summary>
@@ -100,7 +151,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 modelErrors.Add(string.Empty, "A Community or Nation must be selected.");
             }
 
-            if (IsNoneReleasability(releasability))
+            if (IsNoneReleasability(releasability) && _noneBeingUpdated == false)
             {
                 modelErrors.Add(nameof(releasability.Name), $"The Releasability '{Releasability.NoneReleasabilityName}' cannot be modified.");
             }

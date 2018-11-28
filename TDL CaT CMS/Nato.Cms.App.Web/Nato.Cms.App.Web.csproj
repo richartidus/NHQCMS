@@ -258,8 +258,12 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
+    <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentsUnderCommentOrSilenceViewModel.cs" />
+    <Compile Include="Models\Documents\ShowHideImsDocumentViewModel.cs" />
+    <Compile Include="Models\Documents\BreakSilenceViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322DetailsDomainModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Ac322\UpdateAc322DetailsViewModelBuilder.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
@@ -395,7 +399,7 @@
     <Compile Include="Models\Documents\CloseCommentPeriodOrSilenceProcedureConfirmationViewModel.cs" />
     <Compile Include="Models\DocumentActionComments\DocumentActionCommentViewModel.cs" />
     <Compile Include="Models\Documents\DocumentUnderCommentOrSilenceDisplayViewModel.cs" />
-    <Compile Include="Models\Documents\DocumentUnderCommentOrSilenceDisplayViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\DocumentsUnderCommentOrSilenceViewModelBuilder.cs" />
     <Compile Include="Models\Documents\PublishDraftViewModel.cs" />
     <Compile Include="Models\Documents\DeleteDraftViewModel.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateDocumentDetailsViewModelBuilder.cs" />
@@ -421,6 +425,7 @@
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModel.cs" />
     <Compile Include="Models\Editors\ReleasabilityEditor\ReleasabilityEditorModelBuilder.cs" />
     <Compile Include="Models\Editors\ReleasabilityMembersEditor\ReleasabilityMembersViewModelBuilder.cs" />
+    <Compile Include="Models\Editors\SearchTypeAheadEditor\SearchTypeAheadEditorModel.cs" />
     <Compile Include="Models\GeneralDocumentViewModel.cs" />
     <Compile Include="Models\Documents\GeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\BaseUpdateDocumentViewModel.cs" />
@@ -681,6 +686,7 @@
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
+    <Content Include="Scripts\Editors\SearchTypeAheadEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <Content Include="Views\DocumentMetadataModification\Ac322\_UpdateAc322Metadata.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
@@ -769,6 +775,13 @@
     <Content Include="Views\DocumentMetadataModification\Mcm\_UpdateMcmMetadata.cshtml" />
     <Content Include="Views\DocumentMetadataModification\_UpdateImsMetadataPartial.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NotPartOfCollaborationMessagesPanel.cshtml" />
+    <Content Include="Views\Documents\_ArchiveImsDocumentModal.cshtml" />
+    <Content Include="Views\Documents\_UnarchiveImsDocumentModal.cshtml" />
+    <Content Include="Views\Documents\ArchivedDocumentsUnderCommentOrSilence.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\SearchTypeAheadEditorModel.cshtml" />
+    <Content Include="Views\Documents\_BreakSilenceModal.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\MyGroupCollaborationsPartial.cshtml" />
+    <Content Include="Views\Documents\_DocumentUnderCommentOrSilenceRowPartial.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

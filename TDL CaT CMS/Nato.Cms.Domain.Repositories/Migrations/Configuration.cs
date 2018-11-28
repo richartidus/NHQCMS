@@ -80,6 +80,12 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Sets all base actions to inherit Releasability and Classification from Meeting.
             new SetActionsToInheritMeetingsSecuritySeeder(context).Seed();
+
+            // Creates view configurations for every ImsDocument that don't have one.
+            new CreateViewConfigurationForEveryImsDocumentSeeder(context).Seed();
+
+            // Removes super user status from users who do not meet the requirements to have super user status.
+            new RemoveSuperUserStatusFromNonNhqc3sSupportStaffUsersSeeder(context).Seed();
         }
     }
 }

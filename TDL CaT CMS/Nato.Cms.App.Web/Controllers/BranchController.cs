@@ -2,11 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Branch;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
@@ -68,10 +69,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult New()
         {
-            var viewModel = new NewBranchViewModel()
-            {
-                AvailableHeads = PopulateAvailableHeads(null)
-            };
+            var viewModel = new NewBranchViewModel();
+
             return View("New", viewModel);
         }
 
@@ -89,26 +88,34 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                // Save to Database.
-                var branchHead = _userService.Get(viewModel.HeadOfBranchId.Value);
-                var newBranch = new Branch()
+                try
                 {
-                    Name = viewModel.Name,
-                    BranchHead = branchHead
-                };
-                _branchService.Save(newBranch);
-                TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Success,
-                    "Successfully created branch");
+                    // Save to Database.
+                    var branchHead = _userService.Get(viewModel.HeadOfBranch.Id);
+                    var newBranch = new Branch()
+                    {
+                        Name = viewModel.Name,
+                        BranchHead = branchHead
+                    };
+                    _branchService.Save(newBranch);
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Success,
+                        "Successfully created branch");
 
-                // Return to index.
-                var returnViewModel = GetBranches();
-                returnResult = View("Index", returnViewModel);
+                    // Return to index.
+                    var returnViewModel = GetBranches();
+                    returnResult = View("Index", returnViewModel);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    returnResult = View("New", viewModel);
+                }
             }
             else
             {
                 Response.StatusCode = 400;
-                viewModel.AvailableHeads = PopulateAvailableHeads(viewModel.HeadOfBranchId.Value);
                 returnResult = View("New", viewModel);
             }
 
@@ -126,14 +133,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var branchToUpdate = _branchService.Get(id);
             var viewModel = new UpdateBranchViewModel(branchToUpdate);
-            if (branchToUpdate.BranchHead == null)
-            {
-                viewModel.AvailableHeads = PopulateAvailableHeads(null);
-            }
-            else
-            {
-                viewModel.AvailableHeads = PopulateAvailableHeads(branchToUpdate.BranchHead.Id);
-            }
 
             return View("Update", viewModel);
         }
@@ -152,32 +151,32 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                // Save to database.
-                var branchHead = _userService.Get(viewModel.HeadOfBranchId.Value);
-                var branchToUpdate = _branchService.Get(viewModel.Id.Value);
-                branchToUpdate.Name = viewModel.Name;
-                branchToUpdate.BranchHead = branchHead;
-                _branchService.Save(branchToUpdate);
-                TempData["Message"] = new ProcessViewModelMessage(
-                    MessageType.Success,
-                    "Successfully updated branch");
+                try
+                {
+                    // Save to database.
+                    var branchHead = _userService.Get(viewModel.HeadOfBranch.Id);
+                    var branchToUpdate = _branchService.Get(viewModel.Id.Value);
+                    branchToUpdate.Name = viewModel.Name;
+                    branchToUpdate.BranchHead = branchHead;
+                    _branchService.Save(branchToUpdate);
+                    TempData["Message"] = new ProcessViewModelMessage(
+                        MessageType.Success,
+                        "Successfully updated branch");
 
-                // Return to index.
-                var returnViewModel = GetBranches();
-                returnResult = View("Index", returnViewModel);
+                    // Return to index.
+                    var returnViewModel = GetBranches();
+                    returnResult = View("Index", returnViewModel);
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                    Response.StatusCode = 400;
+                    returnResult = View("Update", viewModel);
+                }
             }
             else
             {
                 Response.StatusCode = 400;
-                if (viewModel.HeadOfBranchId.HasValue)
-                {
-                    viewModel.AvailableHeads = PopulateAvailableHeads(viewModel.HeadOfBranchId.Value);
-                }
-                else
-                {
-                    viewModel.AvailableHeads = PopulateAvailableHeads(null);
-                }
-
                 returnResult = View("Update", viewModel);
             }
 
@@ -299,6 +298,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Search list of users for names matching the search text,
+        /// Filters out users who aren't NHQ3CS staff.
+        /// </summary>
+        /// <param name="searchText">Text to search for.</param>
+        /// <returns>Results of the search.</returns>
+        [HttpPost]
+        public JsonResult SearchForBranchHead(string searchText)
+        {
+            var eligibleUsers = _userService.SearchNhqc3sUsers(searchText).ToList();
+
+            var branchHeads = eligibleUsers
+                .ToList()
+                .Select(
+                    user => new
+                    {
+                        id = user.Id,
+                        name = user.DisplayName
+                    });
+
+            return Json(branchHeads, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
         /// Method for getting all of the branches to construct view models.
         /// </summary>
         /// <param name="onlyArchivedBranches">Optional boolean for getting only archived branches.</param>
@@ -320,32 +342,6 @@ namespace Nato.Cms.App.Web.Controllers
                 returnResult = _branchService.GetAll()
                 .ToList()
                 .Select(branch => new BranchViewModel(branch));
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Method for building the availabel heads select list.
-        /// </summary>
-        /// <param name="id">The optional Id of the preselected head.</param>
-        /// <returns>A build select list</returns>
-        private SelectList PopulateAvailableHeads(int? id)
-        {
-            var returnResult = default(SelectList);
-
-            var availableHeads = _userService.GetAll()
-                .Where(user => user.Accounts.Any(account => account.Status == AccountStatus.Activated))
-                .ToList()
-                .AsEnumerable();
-
-            if (id.HasValue)
-            {
-                returnResult = new SelectList(availableHeads, "Id", "DisplayName", id.Value);
-            }
-            else
-            {
-                returnResult = new SelectList(availableHeads, "Id", "DisplayName");
             }
 
             return returnResult;

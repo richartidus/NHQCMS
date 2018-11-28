@@ -69,6 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentOwnerService">DocumentOwnerService to provide access to <see cref="DocumentOwner"/></param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
+        /// <param name="imsDocumentViewConfigurationService">Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.</param>
         public MeetingDocumentAssociationController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -78,11 +79,12 @@ namespace Nato.Cms.App.Web.Controllers
             IReleasabilityService releasabilityService,
             DocumentOwnerService<DocumentOwner> documentOwnerService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
-            ClassificationEditorModelBuilder classificationEditorModelBuilder)
-            : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService, releasabilityService, releasabilityEditorModelBuilder, classificationEditorModelBuilder)
+            ClassificationEditorModelBuilder classificationEditorModelBuilder,
+            IImsDocumentViewConfigurationService imsDocumentViewConfigurationService)
+            : base(logger, unitOfWork, imsHeaderLogoService, groupLogoService, documentRevisionService, releasabilityService, releasabilityEditorModelBuilder, classificationEditorModelBuilder, imsDocumentViewConfigurationService)
         {
             _permissionChecker = new PermissionChecker(GetRepository<GlobalPermission>(), GetRepository<AccountPermission>());
-            _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService, releasabilityService);
+            _documentService = new DocumentsService(unitOfWork, logger, imsHeaderLogoService, groupLogoService, documentRevisionService, releasabilityService, imsDocumentViewConfigurationService);
             _documentRevisionService = documentRevisionService;
             _documentOwnerService = documentOwnerService;
         }

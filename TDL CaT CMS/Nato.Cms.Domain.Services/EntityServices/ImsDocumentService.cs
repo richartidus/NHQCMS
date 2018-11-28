@@ -19,17 +19,38 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private readonly INotificationService _notificationService;
 
         /// <summary>
+        /// Service for interaction with <see cref="DocumentActionComment"/> entities.
+        /// </summary>
+        private readonly IDocumentActionCommentService _documentActionCommentService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ImsDocumentService"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
+        /// <param name="documentActionCommentService">Service for interaction with <see cref="DocumentActionComment"/> entities.</param>
         public ImsDocumentService(
             UnitOfWork unitOfWork,
-            INotificationService notificationService)
+            INotificationService notificationService,
+            IDocumentActionCommentService documentActionCommentService)
             : base(unitOfWork)
         {
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "cannot be null.");
+            _documentActionCommentService = documentActionCommentService
+                ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null");
+        }
+
+        /// <summary>
+        /// Method for breaking the silence on an <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="imsDocument">The document to break the silence on.</param>
+        /// <param name="comment">The comment that was made during the silence break.</param>
+        public void BreakSilence(ImsDocument imsDocument, DocumentActionComment comment)
+        {
+            imsDocument.SilenceBroken = true;
+            Save(imsDocument);
+            _documentActionCommentService.Save(comment);
         }
 
         /// <summary>
@@ -126,6 +147,40 @@ namespace Nato.Cms.Domain.Services.EntityServices
             return GetAll().Where(document =>
                 document.ActionType != ImsDocumentActionType.None &&
                 document.EndOfCommentOrSilence != null);
+        }
+
+        /// <summary>
+        /// Method for notifying the action officers and originator with the message provided.
+        /// </summary>
+        /// <param name="document">The document to link to the notification and to get the action officers and originator from to notify.</param>
+        /// <param name="message">The body of the notification.</param>
+        /// <param name="currentUser">The current user.</param>
+        public void NotifyActionOfficersAndOriginator(ImsDocument document, string message, User currentUser)
+        {
+            var usersToNotify = document
+                .ActionOfficers
+                .ToList();
+            usersToNotify.Add(document.OriginatingUser);
+
+            // In case the originator is also an action officer.
+            usersToNotify.Distinct();
+
+            if (usersToNotify.Contains(currentUser))
+            {
+                usersToNotify.Remove(currentUser);
+            }
+
+            foreach (var userToNotify in usersToNotify)
+            {
+                _notificationService.SendNotification(
+                    userToNotify,
+                    document.Group,
+                    Notification.Categories.Action,
+                    message,
+                    "Documents",
+                    "Document",
+                    document.Id);
+            }
         }
 
         /// <summary>

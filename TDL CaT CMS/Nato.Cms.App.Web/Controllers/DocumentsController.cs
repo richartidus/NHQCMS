@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Builders.DocumentActionComments;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -115,6 +116,21 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ImsDocumentPermissionService _imsDocumentPermissionService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.
+        /// </summary>
+        private readonly IImsDocumentViewConfigurationService _imsDocumentViewConfigurationService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="DocumentActionComment"/> entities.
+        /// </summary>
+        private readonly IDocumentActionCommentService _documentActionCommentService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Notification"/> entities.
+        /// </summary>
+        private readonly INotificationService _notificationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -132,6 +148,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="classificationEditorModelBuilder">Builder for building a <see cref="ClassificationEditorModel"/>.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
+        /// <param name="imsDocumentViewConfigurationService">Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.</param>
+        /// <param name="documentActionCommentService">Service for interaction with <see cref="DocumentActionComment"/> entities.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -147,7 +165,9 @@ namespace Nato.Cms.App.Web.Controllers
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
             ClassificationEditorModelBuilder classificationEditorModelBuilder,
             IImsDocumentService imsDocumentService,
-            ImsDocumentPermissionService imsDocumentPermissionService)
+            ImsDocumentPermissionService imsDocumentPermissionService,
+            IImsDocumentViewConfigurationService imsDocumentViewConfigurationService,
+            IDocumentActionCommentService documentActionCommentService)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -158,11 +178,14 @@ namespace Nato.Cms.App.Web.Controllers
                 imsHeaderLogoService,
                 groupLogoService,
                 documentRevisionService,
-                releasabilityService);
+                releasabilityService,
+                imsDocumentViewConfigurationService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
                 PermissionChecker,
                 documentRevisionService);
+            _notificationService = notificationService
+                ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null.");
             _collaborationMailBuilder = collaborationMailSender;
             _collaborationService = collaborationService;
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -179,6 +202,10 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
             _imsDocumentPermissionService = imsDocumentPermissionService
                 ?? throw new ArgumentNullException(nameof(imsDocumentPermissionService), "Cannot be null.");
+            _imsDocumentViewConfigurationService = imsDocumentViewConfigurationService
+                ?? throw new ArgumentNullException(nameof(imsDocumentViewConfigurationService), "Cannot be null.");
+            _documentActionCommentService = documentActionCommentService
+                ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null.");
         }
 
         /// <summary>
@@ -313,6 +340,42 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for getting the Break Silence Modal.
+        /// </summary>
+        /// <param name="id">The Id of the Docuemnt to break the silence for.</param>
+        /// <returns>The break silence modal.</returns>
+        [HttpGet]
+        [RequireBreakSilencePermission("id", ResolverIdSource.DocumentId)]
+        public ActionResult BreakSilenceModal(int id)
+        {
+            var document = _imsDocumentService.Get(id);
+            return PartialView("_BreakSilenceModal", new BreakSilenceViewModel(id));
+        }
+
+        /// <summary>
+        /// Method for breaking silence on an active Comment Period / Silence Procedure.
+        /// </summary>
+        /// <param name="viewModel">The view model to get the details of the silence break from.</param>
+        /// <returns>Action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireBreakSilencePermission("DocumentId", ResolverIdSource.DocumentId)]
+        public ActionResult BreakSilence(BreakSilenceViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(viewModel.DocumentId.Value);
+            var comment = new DocumentActionCommentDomainModelBuilder(_imsDocumentService)
+                .SetViewModel(viewModel)
+                .SetAuthor(GetCurrentUser())
+                .Build();
+            _imsDocumentService.BreakSilence(document, comment);
+            var notificationMessage = $"Silence has been broken on Document: {document.DocumentNumber}. Reason: {viewModel.Comment}";
+            _imsDocumentService.NotifyActionOfficersAndOriginator(document, notificationMessage, GetCurrentUser());
+
+            return returnResult;
         }
 
         /// <summary>
@@ -563,6 +626,126 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for returning the ArchivedDocumentsUnderCommentOrSilence page.
+        /// </summary>
+        /// <returns>View page.</returns>
+        [HttpGet]
+        [RequireIsNatoSupportStaff]
+        public ActionResult ArchivedDocumentsUnderCommentOrSilence()
+        {
+            var builder = new DocumentsUnderCommentOrSilenceViewModelBuilder(_documentPermissionServiceFactory, _imsDocumentService, _imsDocumentViewConfigurationService, GetCurrentUser());
+
+            var viewModel = builder
+                .Build(true);
+
+            return View("ArchivedDocumentsUnderCommentOrSilence", viewModel);
+        }
+
+        /// <summary>
+        /// Method for getting the ArchiveImsDocumentModal.
+        /// </summary>
+        /// <param name="id">The Id of the document to archive.</param>
+        /// <returns>The modal contents.</returns>
+        [HttpGet]
+        [RequireIsNatoSupportStaff]
+        public ActionResult ArchiveImsDocumentModal(int id)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(id);
+
+            if (document.ActionType != ImsDocumentActionType.None &&
+                _imsDocumentViewConfigurationService.IsShownInList(document))
+            {
+                returnResult = PartialView("_ArchiveImsDocumentModal", new ShowHideImsDocumentViewModel(id));
+            }
+            else
+            {
+                throw new InvalidOperationException("Document must be under a Comment Period / Silence procedure and unarchived in order to be archived.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for archiving an <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="viewModel">The viewModel with the Id of the <see cref="ImsDocument"/> to archive.</param>
+        /// <returns>ActionResult.</returns>
+        [HttpPost]
+        [RequireIsNatoSupportStaff]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult ArchiveImsDocument(ShowHideImsDocumentViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(viewModel.DocumentId.Value);
+
+            if (document.ActionType != ImsDocumentActionType.None &&
+                _imsDocumentViewConfigurationService.IsShownInList(document))
+            {
+                _imsDocumentViewConfigurationService.SetViewStatus(document, false);
+                ProvideFeedback(MessageType.Success, "Successfully archived document");
+            }
+            else
+            {
+                throw new InvalidOperationException("Document must be under a Comment Period / Silence procedure and unarchived in order to be archived.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for getting the UnarchiveImsDocumentModal.
+        /// </summary>
+        /// <param name="id">The Id of the document to archive.</param>
+        /// <returns>The modal contents.</returns>
+        [HttpGet]
+        [RequireIsNatoSupportStaff]
+        public ActionResult UnarchiveImsDocumentModal(int id)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(id);
+
+            if (document.ActionType != ImsDocumentActionType.None &&
+                _imsDocumentViewConfigurationService.IsShownInList(document) == false)
+            {
+                returnResult = PartialView("_UnarchiveImsDocumentModal", new ShowHideImsDocumentViewModel(id));
+            }
+            else
+            {
+                throw new InvalidOperationException("Document must be under a Comment Period / Silence procedure and archived in order to be unarchived.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for unarchiving an <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="viewModel">The viewModel to get the Id of the <see cref="ImsDocument"/> to unarchive.</param>
+        /// <returns>ActionResult.</returns>
+        [HttpPost]
+        [RequireIsNatoSupportStaff]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult UnarchiveImsDocument(ShowHideImsDocumentViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var document = _imsDocumentService.Get(viewModel.DocumentId.Value);
+
+            if (document.ActionType != ImsDocumentActionType.None &&
+                _imsDocumentViewConfigurationService.IsShownInList(document) == false)
+            {
+                _imsDocumentViewConfigurationService.SetViewStatus(document, true);
+                ProvideFeedback(MessageType.Success, "Successfully unarchived document");
+            }
+            else
+            {
+                throw new InvalidOperationException("Document must be under a Comment Period / Silence procedure and archived in order to be unarchived.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Method for getting a view page with all the documents under a comment period or silence procedure.
         /// </summary>
         /// <returns>A view page of all the documents under a comment period or silence procedure.</returns>
@@ -570,12 +753,12 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireNatoUser]
         public ActionResult DocumentsUnderCommentOrSilence()
         {
-            var builder = new DocumentUnderCommentOrSilenceDisplayViewModelBuilder(_documentPermissionServiceFactory, _imsDocumentService, GetCurrentUser());
+            var builder = new DocumentsUnderCommentOrSilenceViewModelBuilder(_documentPermissionServiceFactory, _imsDocumentService, _imsDocumentViewConfigurationService, GetCurrentUser());
 
             var viewModel = builder
                 .Build();
 
-            return View(viewModel);
+            return View("DocumentsUnderCommentOrSilence", viewModel);
         }
 
         /// <summary>

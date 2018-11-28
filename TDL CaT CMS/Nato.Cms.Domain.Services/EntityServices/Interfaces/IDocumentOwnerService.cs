@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.NatoWorkingStructures;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
 {
@@ -21,5 +22,11 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="documentOwner">The <see cref="DocumentOwner"/> to update.</param>
         /// <param name="currentName">The current name of <see cref="DocumentOwner"/>.</param>
         void Update(T documentOwner, string currentName);
+
+        /// <summary>
+        /// Method for getting all the <see cref="DocumentOwner"/>s for voting.
+        /// </summary>
+        /// <returns><see cref="DocumentOwner"/>s for voting.</returns>
+        IEnumerable<DocumentOwner> GetOwnersForVoting();
     }
 }

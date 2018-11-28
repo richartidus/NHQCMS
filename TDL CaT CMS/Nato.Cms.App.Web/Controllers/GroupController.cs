@@ -21,6 +21,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -66,17 +67,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         /// <param name="documentCollaborationService">Service for working with <see cref="DocumentCollaboration"/> entities.</param>
+        /// <param name="permissionChecker">Permission Checker.</param>
         public GroupController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUrlService urlService,
             IMailHandler mailHandler,
             ISharePointWebService sharePointWebService,
-            IDocumentCollaborationService documentCollaborationService)
+            IDocumentCollaborationService documentCollaborationService,
+            PermissionChecker permissionChecker)
             : base(logger, unitOfWork)
         {
             _documentCollaborationService = documentCollaborationService ?? throw new ArgumentNullException(nameof(documentCollaborationService));
-            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
+            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService, permissionChecker);
             _groupService = new GroupService(unitOfWork);
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
@@ -1042,7 +1045,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 DocumentsAsCollaborators = documentsAsCollaborator,
                 DocumentsAsOriginators = documentsAsOriginator,
-                UsersEmail = GetCurrentUser().Email
+                UsersEmail = GetCurrentUser().Email,
+                GroupName = group.Name
             };
         }
     }

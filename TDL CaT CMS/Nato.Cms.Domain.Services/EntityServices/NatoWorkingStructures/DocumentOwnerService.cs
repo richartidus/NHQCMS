@@ -2,8 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 
@@ -22,19 +25,26 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Permission"/> checking.
+        /// </summary>
+        private readonly PermissionChecker _permissionChecker;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentOwnerService{T}"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work, for interaction with the database.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public DocumentOwnerService(UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+        /// <param name="permissionChecker">Permission checker for checking the permissions of an entity.</param>
+        public DocumentOwnerService(
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService,
+            PermissionChecker permissionChecker)
             : base(unitOfWork)
         {
-            if (sharePointWebService == null)
-            {
-                throw new ArgumentNullException(nameof(sharePointWebService));
-            }
-
-            _sharePointWebService = sharePointWebService;
+            _sharePointWebService = sharePointWebService
+                ?? throw new ArgumentNullException(nameof(sharePointWebService), "Cannot be null");
+            _permissionChecker = permissionChecker
+                ?? throw new ArgumentNullException(nameof(permissionChecker), "Cannot be null.");
         }
 
         /// <summary>
@@ -82,6 +92,40 @@ namespace Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures
                     throw;
                 }
             }
+        }
+
+        /// <summary>
+        /// Method for getting all the <see cref="DocumentOwner"/>s for voting.
+        /// </summary>
+        /// <returns><see cref="DocumentOwner"/>s for voting.</returns>
+        public IEnumerable<DocumentOwner> GetOwnersForVoting()
+        {
+            var documentOwners = GetAll()
+                .ToList()
+                .Where(owner => owner.CanVote == true);
+
+            var additionalAccountRoles = UnitOfWork.GetRepository<AdditionalAccountRole>()
+                .Get()
+                .Where(role => role.CanVote);
+
+            foreach (var additionalAccountRole in additionalAccountRoles)
+            {
+                if (!documentOwners.Any(owner => owner.Id == additionalAccountRole.Id))
+                {
+                    continue;
+                }
+
+                var permissionRole = additionalAccountRole.AccountPermissionRole();
+                if (permissionRole.HasValue &&
+                    !_permissionChecker.RoleHasPermission(permissionRole.Value, Permission.VotingVoteOnChangeProposals))
+                {
+                    documentOwners = documentOwners
+                        .Where(owner => owner.Id != additionalAccountRole.Id)
+                        .ToList();
+                }
+            }
+
+            return documentOwners.ToList();
         }
 
         /// <summary>

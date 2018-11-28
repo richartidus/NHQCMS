@@ -1,0 +1,41 @@
+﻿using System.Data.Entity;
+using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
+
+namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
+{
+    /// <summary>
+    /// Seeder for removing super user status from users who do not meet the requirements to have super user status.
+    /// </summary>
+    internal class RemoveSuperUserStatusFromNonNhqc3sSupportStaffUsersSeeder : BaseSeeder
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RemoveSuperUserStatusFromNonNhqc3sSupportStaffUsersSeeder"/> class.
+        /// </summary>
+        /// <param name="dbContext">Database context to check.</param>
+        public RemoveSuperUserStatusFromNonNhqc3sSupportStaffUsersSeeder(DbContext dbContext)
+            : base(dbContext)
+        {
+        }
+
+        /// <summary>
+        /// Perform the actions of the seeder.
+        /// </summary>
+        public override void Seed()
+        {
+            var nonSuperUsers = DbContext
+                .Set<User>()
+                .Where(user => user.SuperUser == true)
+                .ToList()
+                .Where(user => user.IsNatoSupportStaff() == false);
+
+            foreach (var user in nonSuperUsers)
+            {
+                user.SuperUser = false;
+            }
+
+            DbContext.SaveChanges();
+        }
+    }
+}
