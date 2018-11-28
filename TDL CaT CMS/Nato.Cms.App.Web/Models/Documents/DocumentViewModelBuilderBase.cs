@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Models.Editors.Collaborators;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
@@ -196,6 +197,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>Result of query</returns>
         protected virtual bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
         {
+            draftRevision.EnsureNotNull(nameof(draftRevision));
             var documentStatusValid = draftRevision.Status == RevisionStatus.Draft && fileCheckedOut == false;
             var userValid = false;
             try
