@@ -133,6 +133,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="currentUser">The current user performing the action.</param>
         public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser = null)
         {
+            documentCollaboration.EnsureNotNull(nameof(documentCollaboration));
+
             using (var transaction = Repository.BeginTransaction())
             {
                 try
