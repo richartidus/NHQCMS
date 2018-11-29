@@ -73,6 +73,20 @@ namespace Nato.Cms.App.Web
         {
             var context = new HttpContextWrapper(Context);
 
+            // this code will mark the forms authentication cookie and the
+            // session cookie as Secure.
+            if (Response.Cookies.Count > 0)
+            {
+                foreach (string s in Response.Cookies.AllKeys)
+                {
+                    if (s == System.Web.Security.FormsAuthentication.FormsCookieName || s.ToLower() == "asp.net_sessionid")
+        {
+                        Response.Cookies[s].Secure = true;
+                    }
+                }
+            }
+
+
             // If this is an AJAX request, and it is currently returning 302 Redirect,
             // this actually needs to return 401 Unauthorized for the login page to be correctly displayed.
             if (Context.Response.StatusCode == 302 && context.Request.IsAjaxRequest())
