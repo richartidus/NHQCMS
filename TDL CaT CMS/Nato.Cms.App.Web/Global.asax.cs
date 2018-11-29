@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Reflection;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
@@ -24,11 +25,25 @@ namespace Nato.Cms.App.Web
         protected override void OnApplicationStarted()
         {
             base.OnApplicationStarted();
+            MvcHandler.DisableMvcResponseHeader = true;
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             HangfireBootstrapper.Instance.Start();
+        }
+
+        /// <summary>
+        /// REmoves  server header
+        /// </summary>
+        protected void Application_PreSendRequestHeaders(object sender, EventArgs e)
+        {
+            HttpApplication app = sender as HttpApplication;
+            if (app != null &&
+                app.Context != null)
+            {
+                app.Context.Response.Headers.Remove("Server");
+            }
         }
 
         /// <summary>
@@ -81,5 +96,6 @@ namespace Nato.Cms.App.Web
                 Context.Response.StatusCode = 401;
             }
         }
+
     }
 }
