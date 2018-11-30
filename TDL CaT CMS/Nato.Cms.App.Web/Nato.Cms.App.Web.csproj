@@ -570,6 +570,7 @@
     <Compile Include="Models\MissingFile\UploadMissingFileViewModel.cs" />
     <Compile Include="Models\MultinationalOrganisations\MultinationalOrganisationViewModel.cs" />
     <Compile Include="Models\Nations\NationViewModel.cs" />
+    <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
@@ -1337,7 +1338,7 @@
     <Compile Include="Models\DocumentSearchViewModel.cs" />
     <Compile Include="Models\SearchViewModelBase.cs" />
     <Compile Include="Models\RespondActionItemViewModel.cs" />
-    <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\NatoAgencies\NatoAgencyItemViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependencyResolver.cs" />

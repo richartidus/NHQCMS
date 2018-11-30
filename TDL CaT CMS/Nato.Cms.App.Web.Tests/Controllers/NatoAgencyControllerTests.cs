@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = BuildController(new List<NatoAgency>());
 
             var result = controller.Index() as ViewResult;
-            var viewModel = result.Model as IEnumerable<NatoAgencyViewModel>;
+            var viewModel = result.Model as IEnumerable<NatoAgencyItemViewModel>;
             Assert.IsNotNull(viewModel);
         }
 
@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void NatoAgencyIndexAction_ViewModelContainsStoredAgencies()
         {
             var controller = BuildController(SampleAgencies);
-            var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
+            var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyItemViewModel>>(() => controller.Index());
             Assert.AreEqual(SampleAgencies.Count(), model.Count());
         }
 
@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void NatoAgencyIndexAction_ViewModelPropertiesPopulated()
         {
             var controller = BuildController(SampleAgencies);
-            var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
+            var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyItemViewModel>>(() => controller.Index());
 
             var agencyViewModel = model.ElementAt(0);
             var domainModel = SampleAgencies.ElementAt(0);
@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void NatoAgencyUpdateGetAction_ReturnsCorrectModel()
         {
             var controller = BuildController(SampleAgencies);
-            var model = RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Update(1));
+            var model = RetrieveModelFromControllerAction<NatoAgencyItemViewModel>(() => controller.Update(1));
             var domainModel = SampleAgencies.First();
 
             AssertViewModelPropertiesMatchDomainModel(domainModel, model);
@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
         private static void AssertViewModelPropertiesMatchDomainModel(
             NatoAgency domainModel,
-            NatoAgencyViewModel agencyViewModel)
+            NatoAgencyItemViewModel agencyViewModel)
         {
             Assert.AreEqual(domainModel.Id, agencyViewModel.Id);
             Assert.AreEqual(domainModel.Name, agencyViewModel.Name);

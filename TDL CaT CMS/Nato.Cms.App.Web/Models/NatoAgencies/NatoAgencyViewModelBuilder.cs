@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.NatoAgencies
 {
     /// <summary>
-    /// Builder for a <see cref="NatoAgencyViewModel"/> object.
+    /// Builder for a <see cref="NatoAgencyItemViewModel"/> object.
     /// </summary>
     public class NatoAgencyViewModelBuilder
     {
@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.NatoAgencies
         /// <summary>
         /// View model to update and construct new view model with.
         /// </summary>
-        private NatoAgencyViewModel _viewModel;
+        private NatoAgencyItemViewModel _viewModel;
 
         /// <summary>
         /// Existing domain model to construct the new view model with.
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Models.NatoAgencies
         /// </summary>
         /// <param name="viewModel">Existing view model for the new view model to construct with.</param>
         /// <returns>Existing view model builder.</returns>
-        public NatoAgencyViewModelBuilder WithViewModel(NatoAgencyViewModel viewModel)
+        public NatoAgencyViewModelBuilder WithViewModel(NatoAgencyItemViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;
@@ -66,9 +66,9 @@ namespace Nato.Cms.App.Web.Models.NatoAgencies
         /// Build the view model using the provided configuration.
         /// </summary>
         /// <returns>Constructed view model.</returns>
-        public NatoAgencyViewModel Build()
+        public NatoAgencyItemViewModel Build()
         {
-            var viewModel = _viewModel ?? new NatoAgencyViewModel();
+            var viewModel = _viewModel ?? new NatoAgencyItemViewModel();
             if (_domainModel != null)
             {
                 viewModel.Id = _domainModel.Id;
