@@ -14,7 +14,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for actions related to <see cref="OfficeSymbol"/>.
     /// </summary>
-    [RequireSuperUser]
     public class OfficeSymbolController : CmsController
     {
         /// <summary>
@@ -42,8 +41,16 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var symbols = _officeSymbolService.Get().Select(symbol => new OfficeSymbolViewModel(symbol));
-            return View(symbols);
+            var symbols = _officeSymbolService.GetAll()
+                .ToList()
+                .Select(symbol => new OfficeSymbolItemViewModel(symbol));
+
+            var viewModel = new OfficeSymbolViewModel(symbols)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -51,6 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Form to create a new symbol.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
             var viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
@@ -66,6 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details to create the new symbol from.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult New(NewOfficeSymbolViewModel viewModel)
         {
@@ -98,6 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the office symbol to update.</param>
         /// <returns>Form to update the symbol.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var officeSymbol = _officeSymbolService.Get(id);
@@ -114,6 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details to update the symbol with.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult Update(UpdateOfficeSymbolViewModel viewModel)
         {
@@ -146,6 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the symbol to archive.</param>
         /// <returns>Confirmation view to archive symbol.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedSymbol = _officeSymbolService.Get(id);
@@ -158,6 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the symbol to archive.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult Archive(ArchiveOfficeSymbolViewModel model)
         {
@@ -172,11 +185,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing table of results.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedSymbols = _officeSymbolService
-                .GetArchivedEntities()
-                .Select(archivedSymbol => new OfficeSymbolViewModel(archivedSymbol));
+                .GetAllArchived()
+                .Select(archivedSymbol => new OfficeSymbolItemViewModel(archivedSymbol));
 
             return View(archivedSymbols);
         }
@@ -187,6 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the symbol to reinstate.</param>
         /// <returns>Confirmation view to reinstate symbol.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedSymbol = _officeSymbolService.Get(id, true);
@@ -199,6 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the symbol to reinstate.</param>
         /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult Reinstate(ArchiveOfficeSymbolViewModel model)
         {
