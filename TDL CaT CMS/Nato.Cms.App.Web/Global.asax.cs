@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web
         }
 
       /// <summary>
-      /// Removes server header
+      /// Removes server header.
       /// </summary>
       /// <param name="sender">http application object</param>
       /// <param name="e">events data</param>
