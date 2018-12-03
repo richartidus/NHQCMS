@@ -21,7 +21,7 @@
                     <div class="form-group">
                         @Html.LabelFor(model => model.NewPassword, new {@class = "col-md-4 control-label"})
                         <div class="col-md-8">
-                            @Html.PasswordFor(model => model.NewPassword, new {@class = "form-control", autofocus = "autofocus", placeholder = "New Password"})
+                            @Html.PasswordFor(model => model.NewPassword, new {@class = "form-control", autofocus = "autofocus", placeholder = "New Password", autocomplete = "off"  })
                             @Html.ValidationMessageFor(model => model.NewPassword)
                         </div>
                     </div>
@@ -29,7 +29,7 @@
                     <div class="form-group">
                         @Html.LabelFor(model => model.ConfirmNewPassword, new {@class = "col-md-4 control-label"})
                         <div class="col-md-8">
-                            @Html.PasswordFor(model => model.ConfirmNewPassword, new {@class = "form-control", placeholder = "Confirm New Password"})
+                            @Html.PasswordFor(model => model.ConfirmNewPassword, new {@class = "form-control", placeholder = "Confirm New Password", autocomplete = "off"  })
                             @Html.ValidationMessageFor(model => model.ConfirmNewPassword)
                         </div>
                     </div>

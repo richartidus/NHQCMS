@@ -484,8 +484,10 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult LogOut()
         {
+
             FormsAuthentication.SignOut();
-            Session.Clear();
+            Session.Abandon();
+            Response.Cookies.Add(new System.Web.HttpCookie ( "ASP.NET_SessionId", string.Empty));
 
             return RedirectToAction("LogIn", "User");
         }
