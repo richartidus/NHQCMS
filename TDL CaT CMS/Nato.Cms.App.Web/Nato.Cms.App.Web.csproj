@@ -260,6 +260,7 @@
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
+    <Compile Include="Models\Collaborations\RespondToCollaborationExpirationViewModel.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsUnderCommentOrSilenceViewModel.cs" />
     <Compile Include="Models\Documents\ShowHideImsDocumentViewModel.cs" />
