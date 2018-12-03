@@ -16,6 +16,12 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         IQueryable<Releasability> GetSelectableReleasabilities();
 
         /// <summary>
+        /// Method for removing a community from the 'None' releasability.
+        /// </summary>
+        /// <param name="community">The community to remove.</param>
+        void UpdateNoneReleasabilityArchivedCommunity(Community community);
+
+        /// <summary>
         /// Method for updating the None releasability for when a nation gets archived.
         /// </summary>
         /// <param name="nation">The nation to remove from the releasability.</param>

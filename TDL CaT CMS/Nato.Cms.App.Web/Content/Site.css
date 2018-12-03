@@ -323,6 +323,10 @@ input[type="checkbox"].input-validation-error {
     color: red;
 }
 
+.red-background {
+    background-color: #f2dede;
+}
+
 .helpCursor:hover, .helpCursor label {
     cursor: help;
 }

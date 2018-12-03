@@ -16,7 +16,7 @@
     var _editor;
 
     $(document).on('releasabilityEditorInitialised', $(document), function () {
-        _editor = ClassificationEditor.initialise($('#@editorHtmlId'), '@Classification.PublicName');
+        _editor = ClassificationEditor.initialise('@Classification.PublicName');
     });
 
     function onClassificationChange() {

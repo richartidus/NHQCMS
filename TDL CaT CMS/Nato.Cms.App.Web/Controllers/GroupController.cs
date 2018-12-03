@@ -1045,7 +1045,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 DocumentsAsCollaborators = documentsAsCollaborator,
                 DocumentsAsOriginators = documentsAsOriginator,
-                UsersEmail = GetCurrentUser().Email
+                UsersEmail = GetCurrentUser().Email,
+                GroupName = group.Name
             };
         }
     }

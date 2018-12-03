@@ -44,10 +44,18 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
                 viewModelBeingBuilt.Classification = ClassificationEditorModelBuilder
                         .SetSelectedClassification(BaseViewModel.Classification.ClassificationId.Value)
                         .Build();
-                viewModelBeingBuilt.Releasability = ReleasabilityEditorModelBuilder
-                        .SetEditorUser(CurrentUser)
-                        .SetSelectedReleasability(BaseViewModel.Releasability.ReleasabilityId.Value)
-                        .Build();
+
+                ReleasabilityEditorModelBuilder
+                    .SetEditorUser(CurrentUser)
+                    .SetModelBuilding(BaseViewModel.Releasability);
+
+                if (BaseViewModel.Releasability.ReleasabilityId.Value > 0)
+                {
+                    ReleasabilityEditorModelBuilder
+                         .SetSelectedReleasability(BaseViewModel.Releasability.ReleasabilityId.Value);
+                }
+
+                viewModelBeingBuilt.Releasability = ReleasabilityEditorModelBuilder.Build();
 
                 if (string.IsNullOrWhiteSpace(viewModelBeingBuilt.ActionOfficers.SelectedValuesString) == false)
                 {
