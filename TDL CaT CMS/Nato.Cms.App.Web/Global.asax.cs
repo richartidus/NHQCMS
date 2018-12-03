@@ -98,6 +98,5 @@ namespace Nato.Cms.App.Web
                 Context.Response.StatusCode = 401;
             }
         }
-
     }
 }
