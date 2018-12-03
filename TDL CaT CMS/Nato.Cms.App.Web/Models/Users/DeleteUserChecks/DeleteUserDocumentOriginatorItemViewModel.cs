@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             DocumentName = document.DocumentNumberBase;
             GroupName = document.Group.Name;
             PaperType = EnumHelper.GetValueDisplayName<PaperType>(document.PaperType);
-            Status = document.GetLatestCreatedRevision().Status;
+            Status = EnumHelper.GetValueDisplayName<RevisionStatus>(document.GetLatestCreatedRevision().Status);
         }
 
         /// <summary>
@@ -51,6 +51,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets the revision status of the document.
         /// </summary>
-        public RevisionStatus Status { get; private set; }
+        public string Status { get; private set; }
     }
 }
