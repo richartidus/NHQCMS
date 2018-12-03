@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web
         }
 
         /// <summary>
-        /// REmoves  server header
+        /// Removes server header.
         /// </summary>
         protected void Application_PreSendRequestHeaders(object sender, EventArgs e)
         {
