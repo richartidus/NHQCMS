@@ -1,5 +1,7 @@
 ﻿@using Nato.Cms.App.Web.Extensions
-@model int
+@model Nato.Cms.App.Web.Models.Collaborations.RespondToCollaborationExpirationViewModel
+
+@Html.HiddenFor(m => m.CollaborationId)
 <div class="modal-body">
     <div class="row-fluid">
         <div class="alert alert-info">
@@ -9,8 +11,11 @@
                 <li><strong>Acknowledge</strong><span> - Allow the collaboration to expire.</span></li>
                 <li><strong>Extend</strong><span> - Extend the end date of the collaboration.</span></li>
             </ul>
-            <br />
-                Please note that if the document is checked out and the collaboration comes to an end, the check out will be <strong>discarded.</strong>
+            @if (Model.IsCheckedOutToCollaborator)
+            {
+                <br />
+                    @:Please note that the document is currently checked out to a collaborator, when the collaboration ends, the check out will be <strong>discarded.</strong>
+            }
         </div>
     </div>
 </div>
@@ -20,7 +25,7 @@
         "Acknowledge Expiration of Collaboration",
         "AcknowledgeExpirationModal",
         "Collaboration",
-        new { id = Model },
+        new { id = Model.CollaborationId },
         new { @class = "btn btn-warning" })
 
     @Ajax.ModalLink(
@@ -28,6 +33,6 @@
         "Extend Expiration of Collaboration",
         "ExtendCollaborationModal",
         "Collaboration",
-        new { id = Model },
+        new { id = Model.CollaborationId },
         new { @class = "btn btn-primary" })
 </div>

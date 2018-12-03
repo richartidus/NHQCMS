@@ -125,7 +125,13 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireCollaborationWithStatus("id", DocumentCollaborationStatus.AwaitingAcknowledgement)]
         public PartialViewResult RespondToPendingExpirationModal(int id)
         {
-            return PartialView("ExpirationResponse/_RespondToPendingExpirationModal", id);
+            var document = UnitOfWork.GetRepository<DocumentCollaboration>().Get(id).Revision.Document;
+            var viewModel = new RespondToCollaborationExpirationViewModel(id)
+            {
+                IsCheckedOutToCollaborator = _documentRevisionService.DraftCheckedOut(document.GetUnpublishedRevision()) == true &&
+                GetDocumentCheckedOutTo(document.GetUnpublishedRevision()) != GetCurrentUser()
+            };
+            return PartialView("ExpirationResponse/_RespondToPendingExpirationModal", viewModel);
         }
 
         /// <summary>
