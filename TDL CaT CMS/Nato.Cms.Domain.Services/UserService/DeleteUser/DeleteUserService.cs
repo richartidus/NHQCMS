@@ -4,8 +4,10 @@ using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -62,6 +64,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly INotificationService _notificationService;
 
         /// <summary>
+        /// Service for interaction with <see cref="DocumentCollaboration"/> entities.
+        /// </summary>
+        private readonly IDocumentCollaborationService _documentCollaborationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
@@ -72,6 +79,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="deleteUserRequestValidator">Validator to validate whether a use can be deleted or not.</param>
         /// <param name="permissionChecker">Permission checker to check for user permissions.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
+        /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
         public DeleteUserService(
             IImsDocumentService imsDocumentService,
             IDeleteUserRequestBuilder deleteUserRequestBuilder,
@@ -80,7 +88,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IUserService userService,
             IDeleteUserRequestValidator deleteUserRequestValidator,
             IPermissionChecker permissionChecker,
-            INotificationService notificationService)
+            INotificationService notificationService,
+            IDocumentCollaborationService documentCollaborationService)
         {
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
@@ -98,6 +107,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(permissionChecker), "Cannot be null");
             _notificationService = notificationService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
+            _documentCollaborationService = documentCollaborationService
+                ?? throw new ArgumentNullException(nameof(documentCollaborationService), "Cannot be null");
         }
 
         /// <summary>
@@ -171,6 +182,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             user.EnsureNotNull(nameof(user));
 
             ValidateNewUserAssigned(imsDocument, user);
+            if (_documentCollaborationService.HasCollaboration(imsDocument))
+            {
+                var collaboration = _documentCollaborationService.GetAll()
+                    .Single(collab => collab.Revision.Document.Id == imsDocument.Id);
+                collaboration.OriginatorUser = user;
+                _documentCollaborationService.Save(collaboration);
+            }
+
             imsDocument.OriginatingUser = user;
             _imsDocumentService.Save(imsDocument);
             NotifyNewOriginator(user, imsDocument);
