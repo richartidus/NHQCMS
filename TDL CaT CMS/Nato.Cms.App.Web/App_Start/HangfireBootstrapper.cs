@@ -141,20 +141,21 @@ namespace Nato.Cms.App.Web.App_Start
         /// <summary>
         /// Creates a new <see cref="ClientContext"/> using the current users SharePoint cookie.
         /// </summary>
+        /// <param name="kernel">The kernel to get the <see cref="ILogger"/> from.</param>
         /// <returns>The created <see cref="ClientContext"/>.</returns>
         private static ClientContext CreateContext(StandardKernel kernel)
         {
             var clientContext = default(ClientContext);
-            
-        var SYSTEM_ACCOUNT_LOGINNAME =
-            WebConfigurationManager.AppSettings["SystemAccountUsername"];
-        var SYSTEM_ACCOUNT_PASSWORD =
-            WebConfigurationManager.AppSettings["SystemAccountPassword"];
 
-        var sharePointFactory = new SharePointContextFactory(
-                SYSTEM_ACCOUNT_LOGINNAME,
-                SYSTEM_ACCOUNT_PASSWORD,
-                kernel.Get<ILogger>());
+            var loginName =
+                WebConfigurationManager.AppSettings["SystemAccountUsername"];
+            var password =
+                WebConfigurationManager.AppSettings["SystemAccountPassword"];
+
+            var sharePointFactory = new SharePointContextFactory(
+                    loginName,
+                    password,
+                    kernel.Get<ILogger>());
 
             clientContext = sharePointFactory.GetSharePointContext();
 
