@@ -141,7 +141,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 {
                     var document = UnitOfWork.GetRepository<Document>().Get(documentCollaboration.Revision.Document.Id);
 
-                    if (_documentRevisionService.DraftCheckedOut(document.GetUnpublishedRevision()))
+                    if (_documentRevisionService.DraftCheckedOut(document.GetUnpublishedRevision()) &&
+                        _documentRevisionService.DraftCheckedOutTo(document.GetUnpublishedRevision()) != documentCollaboration.OriginatorUser)
                     {
                         _documentRevisionService.DraftCheckOutForceDiscard(document.GetUnpublishedRevision());
                     }
