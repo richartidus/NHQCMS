@@ -104,6 +104,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserValidator>().To<DeleteUserGlobalRoleValidator>();
             Bind<IDeleteUserDocumentOriginatorValidator>().To<DeleteUserDocumentOriginatorValidator>();
             Bind<IDeleteUserGlobalRoleValidator>().To<DeleteUserGlobalRoleValidator>();
+            Bind<IDeleteUserValidator>().To<DeleteUserHeadOfBranchValidator>();
 
             // Delete user domain model builders.
             Bind<IDeleteUserRequestBuilder>().To<DeleteUserRequestBuilder>();
