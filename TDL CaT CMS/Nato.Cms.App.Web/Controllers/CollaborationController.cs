@@ -382,9 +382,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var viewModel = new StopCollaborationViewModel()
             {
-                DocumentId = document.Id,
-                IsCheckedOutToCollaborator = _documentRevisionService.DraftCheckedOut(document.GetUnpublishedRevision()) &&
-                GetDocumentCheckedOutTo(document.GetUnpublishedRevision()) != GetCurrentUser()
+                DocumentId = document.Id
             };
 
             if (IsRevisionCheckedOut(revision) &&
