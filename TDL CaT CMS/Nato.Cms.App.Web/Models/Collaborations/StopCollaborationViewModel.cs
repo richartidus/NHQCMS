@@ -6,7 +6,7 @@
     public class StopCollaborationViewModel
     {
         /// <summary>
-        /// Id of the document to stop collaboration on
+        /// Gets or sets the Id of the document to stop collaboration on
         /// </summary>
         public int DocumentId { get; set; }
     }
