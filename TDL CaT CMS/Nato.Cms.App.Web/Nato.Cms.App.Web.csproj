@@ -573,6 +573,7 @@
     <Compile Include="Models\Nations\NationViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NatoBodies\NatoBodyViewModel.cs" />
+    <Compile Include="Models\NatoRankTitles\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
@@ -1407,7 +1408,7 @@
     <Compile Include="Models\MovementHistoryViewModel.cs" />
     <Compile Include="Models\PendingAccountsViewModel.cs" />
     <Compile Include="Models\PendingAccountActionViewModel.cs" />
-    <Compile Include="Models\NatoRankTitleViewModel.cs" />
+    <Compile Include="Models\NatoRankTitles\NatoRankTitleItemViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsViewModel.cs" />

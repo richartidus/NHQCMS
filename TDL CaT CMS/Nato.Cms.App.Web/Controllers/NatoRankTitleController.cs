@@ -2,7 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.NatoRankTitles;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
@@ -14,7 +14,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for managing NATO Ranks and/or Titles.
     /// </summary>
-    [RequireSuperUser]
     public class NatoRankTitleController : CmsController
     {
         /// <summary>
@@ -39,13 +38,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// Default action.
         /// </summary>
         /// <returns>Returns view with all NATO Ranks and Titles</returns>
+        [HttpGet]
         public ActionResult Index()
         {
-            var rankOrTitles = _natoRankTitleService.Get()
+            var rankOrTitles = _natoRankTitleService.GetAll()
+                .ToList()
                 .OrderBy(natoRankTitle => natoRankTitle.Name)
-                .Select(natoRankTitle => new NatoRankTitleViewModel(natoRankTitle));
+                .Select(natoRankTitle => new NatoRankTitleItemViewModel(natoRankTitle));
 
-            return View("Index", rankOrTitles);
+            var viewModel = new NatoRankTitleViewModel(rankOrTitles)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Index", viewModel);
         }
 
         /// <summary>
@@ -53,9 +59,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View with a new NATO rank or title form.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
-            var model = new NatoRankTitleViewModel();
+            var model = new NatoRankTitleItemViewModel();
 
             return View("New", model);
         }
@@ -66,8 +73,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">NatoRankTitle model.</param>
         /// <returns>View with errors, or redirection to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")] NatoRankTitleViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")] NatoRankTitleItemViewModel model)
         {
             ActionResult returnResult = View(model);
 
@@ -94,10 +102,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the rank/title to update.</param>
         /// <returns>View with update form.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var natoRankTitle = _natoRankTitleService.Get(id);
-            var model = new NatoRankTitleViewModel(natoRankTitle);
+            var model = new NatoRankTitleItemViewModel(natoRankTitle);
 
             return View(model);
         }
@@ -108,8 +117,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Submitted NATO rank or title.</param>
         /// <returns>View with errors or redirection to index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(NatoRankTitleViewModel model)
+        public ActionResult Update(NatoRankTitleItemViewModel model)
         {
             ActionResult returnView = View(model);
 
@@ -137,11 +147,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the rank/title to delete.</param>
         /// <returns>View containing confirmation form if rank/title is found.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedNatoRankTitle = _natoRankTitleService.Get(id);
 
-            return View(new NatoRankTitleViewModel(unarchivedNatoRankTitle));
+            return View(new NatoRankTitleItemViewModel(unarchivedNatoRankTitle));
         }
 
         /// <summary>
@@ -150,8 +161,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">View model from the confirmation form.</param>
         /// <returns>Redirect to rank/title index page on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(NatoRankTitleViewModel model)
+        public ActionResult Archive(NatoRankTitleItemViewModel model)
         {
             var natoRankTitle = _natoRankTitleService.Get(model.Id);
             _natoRankTitleService.Archive(natoRankTitle);
@@ -164,11 +176,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>A view displaying all archived <see cref="NatoRankTitle"/> entities.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedRankTitles = _natoRankTitleService
                 .GetArchivedEntities()
-                .Select(rankTitle => new NatoRankTitleViewModel(rankTitle));
+                .Select(rankTitle => new NatoRankTitleItemViewModel(rankTitle));
 
             return View(archivedRankTitles);
         }
@@ -179,11 +192,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="NatoRankTitle"/> to reinstate.</param>
         /// <returns>The view for reinstating a <see cref="NatoRankTitle"/> entity.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedNatoRankTitle = _natoRankTitleService.Get(id, true);
 
-            return View(new NatoRankTitleViewModel(archivedNatoRankTitle));
+            return View(new NatoRankTitleItemViewModel(archivedNatoRankTitle));
         }
 
         /// <summary>
@@ -192,8 +206,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing details of the </param>
         /// <returns>Redircet to <see cref="Archived"/> on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(NatoRankTitleViewModel viewModel)
+        public ActionResult Reinstate(NatoRankTitleItemViewModel viewModel)
         {
             var natoRankTitle = _natoRankTitleService.Get(viewModel.Id, true);
             _natoRankTitleService.Archive(natoRankTitle, false);
