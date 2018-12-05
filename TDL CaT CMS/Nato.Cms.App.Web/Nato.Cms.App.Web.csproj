@@ -671,14 +671,18 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserChecksViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserGlobalRoleHolderViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserChecksViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserGlobalRoleHolderViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserGlobalRoleHolderViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserHeadOfBranchItemViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserHeadOfBranchViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserViewModel.cs" />
     <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
     <Compile Include="Models\Users\Enums\AssignNewUserContext.cs" />
@@ -1601,6 +1605,8 @@
     <Content Include="Views\User\DeleteUserChecks\_DocumentOriginatorPanelBody.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_AssignNewGlobalRoleHolderModal.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_AssignNewDocumentOriginatorModal.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_HeadOfBranchPanel.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_HeadOfBranchPanelBody.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

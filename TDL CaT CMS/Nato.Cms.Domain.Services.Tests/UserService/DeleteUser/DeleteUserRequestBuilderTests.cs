@@ -33,6 +33,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private Mock<IDeleteUserDocumentOriginatorRequestBuilder> _mockDocumentOriginatorBuilder;
 
         /// <summary>
+        /// A mock <see cref="IDeleteUserHeadOfBranchRequestBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserHeadOfBranchRequestBuilder> _mockHeadOfBranchBuilder;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
@@ -40,11 +45,15 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         {
             _mockGlobalRoleBuilder = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
             _mockDocumentOriginatorBuilder = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
+            _mockHeadOfBranchBuilder = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
             _mockGlobalRoleBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockGlobalRoleBuilder.Object);
             _mockGlobalRoleBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetGlobalRoleRequest());
             _mockDocumentOriginatorBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockDocumentOriginatorBuilder.Object);
             _mockDocumentOriginatorBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetDocumentOriginatorRequest());
-            _builderToTest = new DeleteUserRequestBuilder(_mockGlobalRoleBuilder.Object, _mockDocumentOriginatorBuilder.Object);
+            _mockHeadOfBranchBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockHeadOfBranchBuilder.Object);
+            _mockHeadOfBranchBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetHeadOfBranchRequest());
+
+            _builderToTest = new DeleteUserRequestBuilder(_mockGlobalRoleBuilder.Object, _mockDocumentOriginatorBuilder.Object,_mockHeadOfBranchBuilder.Object);
         }
 
         /// <summary>
@@ -56,7 +65,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var builderParameter = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
-                var builder = new DeleteUserRequestBuilder(null, builderParameter.Object);
+                var headOfBranchParameter = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
+                var builder = new DeleteUserRequestBuilder(null, builderParameter.Object, headOfBranchParameter.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -74,7 +84,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var builderParameter = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
-                var builder = new DeleteUserRequestBuilder(builderParameter.Object, null);
+                var headOfBranchParameter = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
+                var builder = new DeleteUserRequestBuilder(builderParameter.Object, null, headOfBranchParameter.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)

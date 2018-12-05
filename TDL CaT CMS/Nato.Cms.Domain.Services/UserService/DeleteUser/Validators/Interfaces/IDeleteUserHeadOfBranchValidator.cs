@@ -3,7 +3,7 @@
     /// <summary>
     /// Interface for <see cref="DeleteUserHeadOfBranchValidator"/>.
     /// </summary>
-    public interface IDeleteUserHeadOfBranchValidator
+    public interface IDeleteUserHeadOfBranchValidator : IDeleteUserValidator
     {
     }
 }

@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -55,7 +56,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(null, new Mock<IDeleteUserDocumentOriginatorViewModelBuilder>().Object);
+                var headOfBranchParameter = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
+                var builder = new DeleteUserChecksViewModelBuilder(null, new Mock<IDeleteUserDocumentOriginatorViewModelBuilder>().Object, headOfBranchParameter.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)

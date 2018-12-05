@@ -13,6 +13,9 @@
         <div class="row">
             @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", Model.DocumentOriginatorCheckModel); }
         </div>
+        <div class="row">
+            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", Model.DeleteUserHeadOfBranchViewModel); }
+        </div>
     </div>
     @* TODO: hide warnings if there aren't any to show. *@
     <div class="col-md-12">

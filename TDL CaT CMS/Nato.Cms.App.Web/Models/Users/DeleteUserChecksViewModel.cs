@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Users
             UserId = deleteUserRequest.User.Id;
             GlobalRoleHolderModel = new DeleteUserGlobalRoleHolderViewModel(deleteUserRequest.GlobalRoleCheck);
             DocumentOriginatorCheckModel = new DeleteUserDocumentOriginatorViewModel(deleteUserRequest.DocumentOriginatorCheck);
-
+            DeleteUserHeadOfBranchViewModel = new DeleteUserHeadOfBranchViewModel(deleteUserRequest.HeadOfBranchCheck);
         }
 
         /// <summary>
@@ -54,6 +54,11 @@ namespace Nato.Cms.App.Web.Models.Users
         public DeleteUserDocumentOriginatorViewModel DocumentOriginatorCheckModel { get; set; }
 
         /// <summary>
+        /// Gets or sets the view model to be used for the Head of Branch panel
+        /// </summary>
+        public DeleteUserHeadOfBranchViewModel DeleteUserHeadOfBranchViewModel { get; set; }
+
+        /// <summary>
         /// Gets the total number of actions required.
         /// </summary>
         public int TotalActionsRequired
@@ -61,7 +66,7 @@ namespace Nato.Cms.App.Web.Models.Users
             get
             {
                 return GlobalRoleHolderModel.ActionsRequired +
-                    DocumentOriginatorCheckModel.ActionsRequired;
+                    DocumentOriginatorCheckModel.ActionsRequired + DeleteUserHeadOfBranchViewModel.ActionsRequired;
             }
         }
     }

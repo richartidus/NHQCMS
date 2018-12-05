@@ -207,5 +207,39 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
 
             return returnResult;
         }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserHeadOfBranchRequest"/> to be used in tests.
+        /// </summary>
+        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a valid model or not.</param>
+        /// <returns>A <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.</returns>
+        public static DeleteUserHeadOfBranchRequest GetHeadOfBranchRequest(bool validToBeDeleted = true)
+        {
+            var returnResult = new DeleteUserHeadOfBranchRequest();
+            if (validToBeDeleted)
+            {
+                returnResult = new DeleteUserHeadOfBranchRequest()
+                {
+                    User = UserModels.GetValidUserWithAccount(1),
+                    BranchesUserIsHeadOf = new List<Branch>()
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserHeadOfBranchRequest()
+                {
+                    User = UserModels.GetValidUserWithAccount(1),
+                    BranchesUserIsHeadOf = new List<Branch>()
+                    {
+                        new Branch()
+                        {
+                            Name = "2WC",
+                            BranchHead = UserModels.GetValidUserWithAccount(1)
+                        }
+                    }
+                };
+            }
+            return returnResult;
+        }
     }
 }
