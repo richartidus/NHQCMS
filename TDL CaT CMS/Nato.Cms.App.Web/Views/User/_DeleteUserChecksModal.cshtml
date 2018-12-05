@@ -10,7 +10,11 @@
         <div class="row">
             @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", Model.GlobalRoleHolderModel); }
         </div>
+        <div class="row">
+            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", Model.DocumentOriginatorCheckModel); }
+        </div>
     </div>
+    @* TODO: hide warnings if there aren't any to show. *@
     <div class="col-md-12">
         <h4>Warnings</h4>
         <hr />
@@ -23,7 +27,7 @@
     <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
     @Ajax.ModalLink(
         "Delete User",
-        "Delete User?",
+        "Confirm Delete User?",
         "ConfirmDeleteUser",
         "DeleteUser",
         new { id = Model.UserId },

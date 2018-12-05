@@ -1,4 +1,6 @@
-﻿using Nato.Cms.App.Web.Services;
+﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Services;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Services.DGWM.Interfaces;
@@ -18,6 +20,12 @@ using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.DeleteUser;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject
@@ -32,9 +40,41 @@ namespace Nato.Cms.App.Web.Ninject
         /// </summary>
         public override void Load()
         {
+            // Misc bindings.
             Bind<ICalendarHandler>().To<SharePointCalendarHandler>();
-            Bind<ICalendarService>().To<CalendarService>();
             Bind<ICollaborationMailSender>().To<CollaborationMailSender>();
+            Bind<IPermissionChecker>().To<PermissionChecker>();
+
+            // Loads all the bindings for services.
+            LoadServiceBindings();
+
+            // Loads all the bindings for Delete User classes and interfaces.
+            LoadDeleteUserBindings();
+        }
+
+        /// <summary>
+        /// Loads all the bindings for services.
+        /// </summary>
+        private void LoadServiceBindings()
+        {
+            Bind<IDgwmWorkflowService>().To<DgwmWorkflowService>();
+            Bind(typeof(IDocumentOwnerService<>)).To(typeof(DocumentOwnerService<>));
+            Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
+            Bind<IImsDocumentService>().To<ImsDocumentService>();
+            Bind<IDocumentActionCommentService>().To<DocumentActionCommentService>();
+            Bind<IPlatformService>().To<PlatformService>();
+            Bind<IPlatformRoleService>().To<PlatformRoleService>();
+            Bind<IDataLinkService>().To<DataLinkService>();
+            Bind<IServiceService>().To<ServiceService>();
+            Bind<IPriorityService>().To<PriorityService>();
+            Bind<ICalendarService>().To<CalendarService>();
+            Bind<IBranchService>().To<BranchService>();
+            Bind<INatoRankTitleService>().To<NatoRankTitleService>();
+            Bind<INatoAgencyService>().To<NatoAgencyService>();
+            Bind<ISupportStaffService>().To<SupportStaffService>();
+            Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
+            Bind<INatoBodyService>().To<NatoBodyService>();
+            Bind<ICmsGlobalRoleService>().To<CmsGlobalRoleService>();
             Bind<IFormsAuthenticationService>().To<FormsAuthenticationService>();
             Bind<IMembershipService>().To<AspMembershipService>();
             Bind<IMissingFileService>().To<MissingFileService>();
@@ -43,31 +83,39 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<INationService>().To<NationService>();
             Bind<IReleasabilityService>().To<ReleasabilityService>();
             Bind<IUserService>().To<UserService>();
-            Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
             Bind<IAdditionalAccountRoleService>().To<AdditionalAccountRoleService>();
             Bind<IAccountService>().To<AccountService>();
             Bind<IMeetingAttendeeService>().To<MeetingAttendeeService>();
-            Bind<IPlatformService>().To<PlatformService>();
-            Bind<IPlatformRoleService>().To<PlatformRoleService>();
-            Bind<IServiceService>().To<ServiceService>();
-            Bind<IDataLinkService>().To<DataLinkService>();
-            Bind<IPriorityService>().To<PriorityService>();
             Bind<IDataLinkImplementationService>().To<DataLinkImplementationService>();
             Bind<IMeetingService>().To<MeetingService>();
             Bind<IGroupService>().To<GroupService>();
             Bind<IClassificationService>().To<ClassificationService>();
-            Bind<IImsDocumentService>().To<ImsDocumentService>();
-            Bind<IDocumentActionCommentService>().To<DocumentActionCommentService>();
-            Bind<IPermissionChecker>().To<PermissionChecker>();
-            Bind<IBranchService>().To<BranchService>();
-            Bind<IDgwmWorkflowService>().To<DgwmWorkflowService>();
-            Bind(typeof(IDocumentOwnerService<>)).To(typeof(DocumentOwnerService<>));
-            Bind<INatoRankTitleService>().To<NatoRankTitleService>();
-            Bind<INatoAgencyService>().To<NatoAgencyService>();
-            Bind<ISupportStaffService>().To<SupportStaffService>();
-            Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
-            Bind<INatoBodyService>().To<NatoBodyService>();
-            Bind<ICmsGlobalRoleService>().To<CmsGlobalRoleService>();
+            Bind<IDeleteUserService>().To<DeleteUserService>();
+        }
+
+        /// <summary>
+        /// Loads all the bindings for Delete User classes and interfaces.
+        /// </summary>
+        private void LoadDeleteUserBindings()
+        {
+            // Delete user validators.
+            Bind<IDeleteUserRequestValidator>().To<DeleteUserValidator>();
+            Bind<IDeleteUserValidator>().To<DeleteUserDocumentOriginatorValidator>();
+            Bind<IDeleteUserValidator>().To<DeleteUserGlobalRoleValidator>();
+            Bind<IDeleteUserDocumentOriginatorValidator>().To<DeleteUserDocumentOriginatorValidator>();
+            Bind<IDeleteUserGlobalRoleValidator>().To<DeleteUserGlobalRoleValidator>();
+
+            // Delete user domain model builders.
+            Bind<IDeleteUserRequestBuilder>().To<DeleteUserRequestBuilder>();
+            Bind<IDeleteUserGlobalRoleRequestBuilder>().To<DeleteUserGlobalRoleRequestBuilder>();
+            Bind<IDeleteUserDocumentOriginatorRequestBuilder>().To<DeleteUserDocumentOriginatorRequestBuilder>();
+
+            // Delete user view model builders.
+            Bind<IDeleteUserDocumentOriginatorViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
+            Bind<IDeleteUserGlobalRoleHolderViewModelBuilder>().To<DeleteUserGlobalRoleHolderViewModelBuilder>();
+            Bind<IDeleteUserChecksViewModelBuilder>().To<DeleteUserChecksViewModelBuilder>();
+            Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
+            Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
         }
     }
 }

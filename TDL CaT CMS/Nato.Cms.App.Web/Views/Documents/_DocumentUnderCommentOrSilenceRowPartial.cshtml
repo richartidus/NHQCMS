@@ -1,0 +1,135 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Documents.DocumentUnderCommentOrSilenceDisplayViewModel
+
+@if (Model.SilenceBroken)
+{
+<tr class="red-background">
+    <td>
+        @Html.ActionLink($"{Model.DocumentNumber}", "Document", "Documents", new { id = Model.DocumentId }, null)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.Title)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.ActionTypeString)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.EndOfCommentPeriodOrSilenceProcedure)
+    </td>
+    <td>
+        @foreach (var actionOfficer in Model.ActionOfficers)
+        {
+            @Html.DisplayFor(m => actionOfficer)<br />
+        }
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.Status)
+    </td>
+    <td class="text-right">
+        <div class="btn-group">
+            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Actions <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-right">
+                <li>
+                    @Ajax.ModalLink(
+                        "Comments",
+                        "Comments",
+                        "CommentModal",
+                        "DocumentActionComment",
+                        new { documentId = Model.DocumentId },
+                        null)
+                </li>
+                <li>
+                    @if (Model.IsArchived)
+                    {
+                        @Ajax.ModalLink(
+                            "Unarchive",
+                            "Unarchive",
+                            "UnarchiveImsDocumentModal",
+                            "Documents",
+                            new { id = Model.DocumentId },
+                            null)
+                    }
+                    else
+                    {
+                        @Ajax.ModalLink(
+                            "Archive",
+                            "Archive",
+                            "ArchiveImsDocumentModal",
+                            "Documents",
+                            new { id = Model.DocumentId },
+                            null)
+                    }
+                </li>
+            </ul>
+        </div>
+    </td>
+</tr>
+}
+else
+{
+<tr>
+    <td>
+        @Html.ActionLink($"{Model.DocumentNumber}", "Document", "Documents", new { id = Model.DocumentId }, null)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.Title)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.ActionTypeString)
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.EndOfCommentPeriodOrSilenceProcedure)
+    </td>
+    <td>
+        @foreach (var actionOfficer in Model.ActionOfficers)
+        {
+            @Html.DisplayFor(m => actionOfficer)<br />
+        }
+    </td>
+    <td>
+        @Html.DisplayFor(m => m.Status)
+    </td>
+    <td class="text-right">
+        <div class="btn-group">
+            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                Actions <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-right">
+                <li>
+                    @Ajax.ModalLink(
+                        "Comments",
+                        "Comments",
+                        "CommentModal",
+                        "DocumentActionComment",
+                        new { documentId = Model.DocumentId },
+                        null)
+                </li>
+                <li>
+                    @if (Model.IsArchived)
+                    {
+                        @Ajax.ModalLink(
+                            "Unarchive",
+                            "Unarchive",
+                            "UnarchiveImsDocumentModal",
+                            "Documents",
+                            new { id = Model.DocumentId },
+                            null)
+                    }
+                    else
+                    {
+                        @Ajax.ModalLink(
+                            "Archive",
+                            "Archive",
+                            "ArchiveImsDocumentModal",
+                            "Documents",
+                            new { id = Model.DocumentId },
+                            null)
+                    }
+                </li>
+            </ul>
+        </div>
+    </td>
+</tr>
+}

@@ -1,0 +1,54 @@
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DeleteUser;
+
+namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
+{
+    /// <summary>
+    /// Interface for the <see cref="DeleteUserService"/>.
+    /// </summary>
+    public interface IDeleteUserService
+    {
+        /// <summary>
+        /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.</param>
+        /// <param name="user">The <see cref="User"/> being deleted.</param>
+        /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="ImsDocument.OriginatingUser"/>.</returns>
+        List<User> GetUsersForNewDocumentOriginator(ImsDocument imsDocument, User user);
+
+        /// <summary>
+        /// Method for assigning a new document originator user.
+        /// </summary>
+        /// <param name="imsDocument">The document to assign a new originator user for.</param>
+        /// <param name="user">The user to assign to the document as the new originator user.</param>
+        void AssignNewDocumentOriginatorUser(ImsDocument imsDocument, User user);
+
+        /// <summary>
+        /// Method for getting all the documents that the given user is the originator of.
+        /// </summary>
+        /// <param name="user">The user to get all the documents that they are the originator of.</param>
+        /// <returns>All the documents that the given user is the originator of.</returns>
+        IEnumerable<ImsDocument> GetOriginatorUserDocuments(User user);
+
+        /// <summary>
+        /// Method for deleting a <see cref="User"/>.
+        /// </summary>
+        /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
+        void DeleteUser(User userToDelete);
+
+        /// <summary>
+        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserRequest"/> for.</param>
+        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
+        DeleteUserRequest GetDeleteUserRequest(User user);
+
+        /// <summary>
+        /// Method for checking to see if a user can be deleted (I.E. all actions have been resolved).
+        /// </summary>
+        /// <param name="user">The user to check.</param>
+        /// <returns>True if the user can be deleted.</returns>
+        bool CanUserBeDeleted(User user);
+    }
+}

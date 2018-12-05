@@ -17,6 +17,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         void BreakSilence(ImsDocument imsDocument, DocumentActionComment comment);
 
         /// <summary>
+        /// Method for getting all the <see cref="ImsDocument"/> that the given user is the <see cref="ImsDocument.OriginatingUser"/> for.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get all the documents for.</param>
+        /// <returns>All the documents that the user is the originator of.</returns>
+        IEnumerable<ImsDocument> GetOriginatorUserDocuments(User user);
+
+        /// <summary>
         /// Method for checking if any <see cref="ImsDocument"/>s have recently passed the end date of its silence procedure or end date.
         /// </summary>
         void CommentPeriodOrSilenceProcedureCheck();

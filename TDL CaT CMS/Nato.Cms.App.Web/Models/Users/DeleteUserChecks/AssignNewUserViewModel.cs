@@ -18,6 +18,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
+        /// Gets or sets an Id based on the context assigning a new user.
+        /// </summary>
+        public int ContextId { get; set; }
+
+        /// <summary>
         /// Gets or sets the Id of the <see cref="User"/> to delete.
         /// </summary>
         [Required]
@@ -39,5 +44,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Gets or sets a select of new <see cref="User"/>s to be selected.
         /// </summary>
         public SelectList NewUsers { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether there are eligible users to assign.
+        /// </summary>
+        public bool HasEligibleUsers { get; set; }
     }
 }

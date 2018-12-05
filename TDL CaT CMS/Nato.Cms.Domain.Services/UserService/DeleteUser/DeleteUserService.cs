@@ -1,0 +1,285 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Common.Extensions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
+
+namespace Nato.Cms.Domain.Services.UserService.DeleteUser
+{
+    /// <summary>
+    /// Service to handle user deletion.
+    /// </summary>
+    public class DeleteUserService : IDeleteUserService
+    {
+        /// <summary>
+        /// Service for interaction with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
+
+        /// <summary>
+        /// Service for interaction with accounts in Extranet and Sharepoint.
+        /// </summary>
+        /// <remarks>Will be used to delete user from xtranet.</remarks>
+        private readonly IMembershipService _membershipService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="ImsDocument"/> entities.
+        /// </summary>
+        private readonly IImsDocumentService _imsDocumentService;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserRequestBuilder _deleteUserRequestBuilder;
+
+        /// <summary>
+        /// Service for interaction with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
+        /// Validator to validate that the user can be deleted.
+        /// </summary>
+        private readonly IDeleteUserRequestValidator _deleteUserRequestValidator;
+
+        /// <summary>
+        /// Permission checker to check user permissions.
+        /// </summary>
+        private readonly IPermissionChecker _permissionChecker;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Notification"/> entities.
+        /// </summary>
+        private readonly INotificationService _notificationService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="DocumentCollaboration"/> entities.
+        /// </summary>
+        private readonly IDocumentCollaborationService _documentCollaborationService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
+        /// </summary>
+        /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
+        /// <param name="deleteUserRequestBuilder">Builder for building a <see cref="DeleteUserRequest"/>.</param>
+        /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
+        /// <param name="membershipService">Service for interaction with accounts in Extranet and SharePoint.</param>
+        /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
+        /// <param name="deleteUserRequestValidator">Validator to validate whether a use can be deleted or not.</param>
+        /// <param name="permissionChecker">Permission checker to check for user permissions.</param>
+        /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
+        /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
+        public DeleteUserService(
+            IImsDocumentService imsDocumentService,
+            IDeleteUserRequestBuilder deleteUserRequestBuilder,
+            IAccountService accountService,
+            IMembershipService membershipService,
+            IUserService userService,
+            IDeleteUserRequestValidator deleteUserRequestValidator,
+            IPermissionChecker permissionChecker,
+            INotificationService notificationService,
+            IDocumentCollaborationService documentCollaborationService)
+        {
+            _imsDocumentService = imsDocumentService
+                ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
+            _deleteUserRequestBuilder = deleteUserRequestBuilder
+                ?? throw new ArgumentNullException(nameof(deleteUserRequestBuilder), "Cannot be null");
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
+            _membershipService = membershipService
+                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null.");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
+            _deleteUserRequestValidator = deleteUserRequestValidator
+                ?? throw new ArgumentNullException(nameof(deleteUserRequestValidator), "Cannot be null");
+            _permissionChecker = permissionChecker
+                ?? throw new ArgumentNullException(nameof(permissionChecker), "Cannot be null");
+            _notificationService = notificationService
+                ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
+            _documentCollaborationService = documentCollaborationService
+                ?? throw new ArgumentNullException(nameof(documentCollaborationService), "Cannot be null");
+        }
+
+        /// <summary>
+        /// Method for getting all the documents that the given user is the originator of.
+        /// </summary>
+        /// <param name="user">The user to get all the documents that they are the originator of.</param>
+        /// <returns>All the documents that the given user is the originator of.</returns>
+        public IEnumerable<ImsDocument> GetOriginatorUserDocuments(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _imsDocumentService.GetOriginatorUserDocuments(user);
+        }
+
+        /// <summary>
+        /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.</param>
+        /// <param name="user">The <see cref="User"/> being deleted.</param>
+        /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="ImsDocument.OriginatingUser"/>.</returns>
+        public List<User> GetUsersForNewDocumentOriginator(ImsDocument imsDocument, User user)
+        {
+            imsDocument.EnsureNotNull(nameof(imsDocument));
+            user.EnsureNotNull(nameof(user));
+
+            var returnResult = new List<User>();
+            var eligibleUsers = _userService.GetAll()
+                .ToList()
+                .Where(usr =>
+                    usr.Id != user.Id &&
+                    usr.GetUserOwner().Id == imsDocument.Originator.Id);
+
+            if (RoleHasDocumentPermission(PermissionRole.Administrator))
+            {
+                returnResult.AddRange(eligibleUsers
+                    .Where(usr => usr.Accounts.Any(account => account.Role == AccountRole.Administrator &&
+                    account.Status == AccountStatus.Activated)));
+            }
+
+            if (RoleHasDocumentPermission(PermissionRole.GroupManager))
+            {
+                returnResult.AddRange(eligibleUsers
+                    .Where(usr => usr.Accounts.Any(account => account.Role == AccountRole.GroupManager &&
+                    account.Status == AccountStatus.Activated)));
+            }
+
+            if (RoleHasDocumentPermission(PermissionRole.HeadOfDelegation))
+            {
+                returnResult.AddRange(eligibleUsers
+                    .Where(usr => usr.Accounts.Any(account => account.Role == AccountRole.HeadOfDelegation &&
+                    account.Status == AccountStatus.Activated)));
+            }
+
+            if (RoleHasDocumentPermission(PermissionRole.User))
+            {
+                returnResult.AddRange(eligibleUsers
+                    .Where(usr => usr.Accounts.Any(account => account.Role == AccountRole.User &&
+                    account.Status == AccountStatus.Activated)));
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for assigning a new document originator user.
+        /// </summary>
+        /// <param name="imsDocument">The document to assign a new originator user for.</param>
+        /// <param name="user">The user to assign to the document as the new originator user.</param>
+        public void AssignNewDocumentOriginatorUser(ImsDocument imsDocument, User user)
+        {
+            imsDocument.EnsureNotNull(nameof(imsDocument));
+            user.EnsureNotNull(nameof(user));
+
+            ValidateNewUserAssigned(imsDocument, user);
+            if (_documentCollaborationService.HasCollaboration(imsDocument))
+            {
+                var collaboration = _documentCollaborationService.GetAll()
+                    .Single(collab => collab.Revision.Document.Id == imsDocument.Id);
+                collaboration.OriginatorUser = user;
+                _documentCollaborationService.Save(collaboration);
+            }
+
+            imsDocument.OriginatingUser = user;
+            _imsDocumentService.Save(imsDocument);
+            NotifyNewOriginator(user, imsDocument);
+        }
+
+        /// <summary>
+        /// Method for deleting a <see cref="User"/>.
+        /// </summary>
+        /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
+        public void DeleteUser(User userToDelete)
+        {
+            userToDelete.EnsureNotNull(nameof(userToDelete));
+            userToDelete.SetArchivedEmail();
+            _accountService.DeleteAll(userToDelete);
+            _userService.Archive(userToDelete);
+        }
+
+        /// <summary>
+        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserRequest"/> for.</param>
+        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
+        public DeleteUserRequest GetDeleteUserRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _deleteUserRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for checking to see if a user can be deleted (I.E. all actions have been resolved).
+        /// </summary>
+        /// <param name="user">The user to check.</param>
+        /// <returns>True if the user can be deleted.</returns>
+        public bool CanUserBeDeleted(User user)
+        {
+            return _deleteUserRequestValidator.CanUserBeDeleted(user);
+        }
+
+        /// <summary>
+        /// Validates that the new <see cref="User"/> being assigned meets the criteria to be assigned to the <see cref="ImsDocument"/>.
+        /// </summary>
+        /// <param name="imsDocument">The <see cref="ImsDocument"/> that the new <see cref="User"/> is being assigned to.</param>
+        /// <param name="user">The <see cref="User"/> being assigned to the <see cref="ImsDocument"/>.</param>
+        private void ValidateNewUserAssigned(ImsDocument imsDocument, User user)
+        {
+            var eligibleUsers = GetUsersForNewDocumentOriginator(imsDocument, imsDocument.OriginatingUser);
+
+            if (eligibleUsers.Contains(user) == false)
+            {
+                throw new InvalidUserAssignedException("The user is not valid to be the new document originator", nameof(user));
+            }
+        }
+
+        /// <summary>
+        /// Method for checking to see if the given <see cref="PermissionRole"/> has the correct permissions to be the new <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        /// <param name="role">The <see cref="PermissionRole"/> to check the permissions for.</param>
+        /// <returns>True if the <see cref="PermissionRole"/> has <see cref="Permission"/>.</returns>
+        private bool RoleHasDocumentPermission(PermissionRole role)
+        {
+            var permissionsToValidate = new List<bool>()
+            {
+                _permissionChecker.RoleHasPermission(role, Permission.CheckOutInDgwmDraft),
+                _permissionChecker.RoleHasPermission(role, Permission.CreateDgwmDocument),
+                _permissionChecker.RoleHasPermission(role, Permission.NewDgwmDocumentRevision),
+                _permissionChecker.RoleHasPermission(role, Permission.ViewDgwmDraft),
+                _permissionChecker.RoleHasPermission(role, Permission.ViewPublishedDgwmDocumentMetadata),
+                _permissionChecker.RoleHasPermission(role, Permission.ViewPublishedDgwmDocumentRevision)
+            };
+
+            return permissionsToValidate.TrueForAll(perm => perm);
+        }
+
+        /// <summary>
+        /// Notifies the new document originator that they are the new document originator.
+        /// </summary>
+        /// <param name="user">The user to notify.</param>
+        /// <param name="document">The document that the new user has been assigned to.</param>
+        private void NotifyNewOriginator(User user, ImsDocument document)
+        {
+            _notificationService.SendNotification(
+                user,
+                document.Group,
+                Notification.Categories.Action,
+                $"You have been assigned to the document: {document.DocumentNumber}, as the new originator",
+                "Documents",
+                "Document",
+                document.Id);
+        }
+    }
+}

@@ -1,0 +1,613 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.DeleteUser;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
+
+namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
+{
+    /// <summary>
+    /// Tests for the <see cref="DeleteUserService"/>.
+    /// </summary>
+    [TestClass]
+    public class DeleteUserServiceTests
+    {
+        /// <summary>
+        /// Mock <see cref="IImsDocumentService"/> for use in tests.
+        /// </summary>
+        private Mock<IImsDocumentService> _mockImsDocumentService;
+
+        /// <summary>
+        /// Mock <see cref="IDeleteUserRequestBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserRequestBuilder> _mockDeleteUserRequestBuilder;
+
+        /// <summary>
+        /// Mock <see cref="IAccountService"/> for use in tests.
+        /// </summary>
+        private Mock<IAccountService> _mockAccountService;
+
+        /// <summary>
+        /// Mock <see cref="IMembershipService"/> for use in tests.
+        /// </summary>
+        private Mock<IMembershipService> _mockMembershipService;
+
+        /// <summary>
+        /// Mock <see cref="IUserService"/> for use in tests.
+        /// </summary>
+        private Mock<IUserService> _mockUserService;
+
+        /// <summary>
+        /// Mock <see cref="IDeleteUserRequestValidator"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserRequestValidator> _mockDeleteUserRequestValidator;
+
+        /// <summary>
+        /// Mock <see cref="IPermissionChecker"/> for use in tests.
+        /// </summary>
+        private Mock<IPermissionChecker> _mockPermissionChecker;
+
+        /// <summary>
+        /// Mock <see cref="INotificationService"/> for use in tests.
+        /// </summary>
+        private Mock<INotificationService> _mockNotificationService;
+
+        /// <summary>
+        /// Mock <see cref="IDocumentCollaborationService"/> for use in tests.
+        /// </summary>
+        private Mock<IDocumentCollaborationService> _mockDocumentCollaborationService;
+
+        /// <summary>
+        /// Initializes the tests.
+        /// </summary>
+        [TestInitialize]
+        public void Initialize()
+        {
+            _mockImsDocumentService = new Mock<IImsDocumentService>();
+            _mockDeleteUserRequestBuilder = new Mock<IDeleteUserRequestBuilder>();
+            _mockAccountService = new Mock<IAccountService>();
+            _mockMembershipService = new Mock<IMembershipService>();
+            _mockUserService = new Mock<IUserService>();
+            _mockDeleteUserRequestValidator = new Mock<IDeleteUserRequestValidator>();
+            _mockPermissionChecker = new Mock<IPermissionChecker>();
+            _mockNotificationService = new Mock<INotificationService>();
+            _mockDocumentCollaborationService = new Mock<IDocumentCollaborationService>();
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IImsDocumentService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIImsDocumentService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    null,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("imsDocumentService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDeleteUserRequestBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIDeleteUserRequestBuilder_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    null,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("deleteUserRequestBuilder", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IAccountService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIAccountService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    null,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("accountService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IMembershipService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIMembershipService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    null,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("membershipService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IUserService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIUserService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    null,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("userService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDeleteUserRequestValidator"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIDeleteUserRequestValidator_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    null,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("deleteUserRequestValidator", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IPermissionChecker"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIPermissionChecker_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    null,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("permissionChecker", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="INotificationService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullINotificationService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    null,
+                    _mockDocumentCollaborationService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("notificationService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDocumentCollaborationService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIDocumentCollaborationService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("documentCollaborationService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.GetDeleteUserRequest(User)"/> given a <see cref="User"/> that is an <see cref="ImsDocument.OriginatingUser"/>, It returns the <see cref="ImsDocument"/>s.
+        /// </summary>
+        [TestMethod]
+        public void GetOriginatorUserDocuments_GivenUserThatIsOriginator_ReturnsDocuments()
+        {
+            var user = DocumentModels.GetValidImsmDocument(1).OriginatingUser;
+            var returnDocuments = new List<ImsDocument>();
+            for (int i = 0; i < 3; i++)
+            {
+                var doc = DocumentModels.GetValidImsmDocument(i + 1);
+                doc.OriginatingUser = user;
+                returnDocuments.Add(doc);
+            }
+
+            _mockImsDocumentService.Setup(s => s.GetOriginatorUserDocuments(user)).Returns(returnDocuments.AsQueryable());
+
+            var serviceToTest = GetInstantiatedService();
+            var documents = serviceToTest.GetOriginatorUserDocuments(user);
+            Assert.AreEqual(3, documents.Count());
+            foreach (var document in documents)
+            {
+                Assert.AreEqual(user.Id, document.OriginatingUser.Id);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.GetOriginatorUserDocuments(User)"/> given a <see cref="User"/> that is not the <see cref="ImsDocument.OriginatingUser"/> of any <see cref="ImsDocument"/>s, it returns no <see cref="ImsDocument"/>s.
+        /// </summary>
+        [TestMethod]
+        public void GetOriginatorUserDocuments_GivenUserThatIsNotAnOriginator_ReturnsNoDocuments()
+        {
+            var user = UserModels.GetValidUserWithAccount(1);
+            var serviceToTest = GetInstantiatedService();
+            var documents = serviceToTest.GetOriginatorUserDocuments(user);
+            Assert.AreEqual(0, documents.Count());
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.GetOriginatorUserDocuments(User)"/> given a null <see cref="User"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetOriginatorUserDocuments_GivenNull_ThrowsArgumentNullException()
+        {
+            var serviceToTest = GetInstantiatedService();
+            try
+            {
+                serviceToTest.GetOriginatorUserDocuments(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.GetUsersForNewDocumentOriginator(ImsDocument, User)"/> given a valid <see cref="ImsDocument"/> and <see cref="User"/>. It returns <see cref="User"/>s to be selected for the new <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetUsersForNewDocumentOriginator_GivenDocumentAndUser_ReturnsUsers()
+        {
+            var document = DocumentModels.GetValidImsmDocument(1);
+            var oldOriginator = UserModels.GetValidUserWithAccount(50);
+
+            var users = new List<User>();
+            for (int i = 0; i < 10; i++)
+            {
+                var user = UserModels.GetValidUserWithAccount(i + 1);
+                user.AssociatedBody = document.Originator;
+                users.Add(user);
+            }
+
+            _mockUserService.Setup(s => s.GetAll(false)).Returns(users.AsQueryable());
+            _mockPermissionChecker.Setup(p => p.RoleHasPermission(PermissionRole.GroupManager, It.IsAny<Permission>()))
+                .Returns(true);
+
+            var serviceToTest = GetInstantiatedService();
+            var usersForNewDocumentOriginator = serviceToTest.GetUsersForNewDocumentOriginator(document, oldOriginator);
+
+            Assert.IsNotNull(usersForNewDocumentOriginator);
+            Assert.AreEqual(10, usersForNewDocumentOriginator.Count);
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.GetUsersForNewDocumentOriginator(ImsDocument, User)"/>, given a null <see cref="ImsDocument"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetUsersForNewDocumentOriginator_GivenNullImsDocument_ThrowsArgumentNullException()
+        {
+            var user = UserModels.GetValidUserWithAccount(1);
+            try
+            {
+                var serviceToTest = GetInstantiatedService();
+                serviceToTest.GetUsersForNewDocumentOriginator(null, user);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("imsDocument", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.GetUsersForNewDocumentOriginator(ImsDocument, User)"/>, given a null <see cref="User"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetUsersForNewDocumentOriginator_GivenNullUser_ThrowsArgumentNullException()
+        {
+            var document = DocumentModels.GetValidImsmDocument(1);
+            try
+            {
+                var serviceToTest = GetInstantiatedService();
+                serviceToTest.GetUsersForNewDocumentOriginator(document, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.AssignNewDocumentOriginatorUser(ImsDocument, User)"/>, given an <see cref="ImsDocument"/> and <see cref="User"/>. It assigns the given <see cref="User"/> to the <see cref="ImsDocument"/> as the new <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        [TestMethod]
+        public void AssignNewDocumentOriginatorUser_GivenDocumentAndUser_AssignsNewUserToDocument()
+        {
+            var document = DocumentModels.GetValidImsmDocument(1);
+            var newOriginator = UserModels.GetValidUserWithAccount(50);
+            newOriginator.AssociatedBody = document.Originator;
+
+            var users = new List<User>();
+            users.Add(newOriginator);
+            for (int i = 0; i < 10; i++)
+            {
+                var user = UserModels.GetValidUserWithAccount(i + 1);
+                user.AssociatedBody = document.Originator;
+                users.Add(user);
+            }
+
+            _mockUserService.Setup(s => s.GetAll(false)).Returns(users.AsQueryable());
+            _mockPermissionChecker.Setup(p => p.RoleHasPermission(PermissionRole.GroupManager, It.IsAny<Permission>()))
+                .Returns(true);
+
+            var serviceToTest = GetInstantiatedService();
+            serviceToTest.AssignNewDocumentOriginatorUser(document, newOriginator);
+
+            document.OriginatingUser = newOriginator;
+
+            _mockImsDocumentService.Verify(s => s.Save(document), Times.Once, "Save was not called with the new originator assigned to the document");
+
+            _mockNotificationService.Verify(
+                s => s.SendNotification(
+                newOriginator,
+                document.Group,
+                Notification.Categories.Action,
+                $"You have been assigned to the document: {document.DocumentNumber}, as the new originator",
+                "Documents",
+                "Document",
+                document.Id),
+                Times.Once,
+                "Notification was not sent to the new originator");
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.AssignNewDocumentOriginatorUser(ImsDocument, User)"/> given a <see cref="User"/> that is not valid to be the new <see cref="ImsDocument.OriginatingUser"/>, it throws an <see cref="InvalidUserAssignedException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AssignNewDocumentOriginatorUser_GivenUserThatIsNotValid_ThrowsInvalidUserAssignedException()
+        {
+            var document = DocumentModels.GetValidImsmDocument(1);
+            var invalidUser = UserModels.GetValidUserWithAccount(50);
+
+            var users = new List<User>();
+            for (int i = 0; i < 10; i++)
+            {
+                var user = UserModels.GetValidUserWithAccount(i + 1);
+                user.AssociatedBody = document.Originator;
+                users.Add(user);
+            }
+
+            _mockUserService.Setup(s => s.GetAll(false)).Returns(users.AsQueryable());
+            _mockPermissionChecker.Setup(p => p.RoleHasPermission(PermissionRole.GroupManager, It.IsAny<Permission>()))
+                .Returns(true);
+
+            var serviceToTest = GetInstantiatedService();
+
+            try
+            {
+                serviceToTest.AssignNewDocumentOriginatorUser(document, invalidUser);
+                Assert.Fail($"{nameof(InvalidUserAssignedException)} was not thrown");
+            }
+            catch (InvalidUserAssignedException ex)
+            {
+                Assert.AreEqual("user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.AssignNewDocumentOriginatorUser(ImsDocument, User)"/> given a null <see cref="ImsDocument"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AssignNewDocumentOriginatorUser_GivenNullDocument_ThrowsArgumentNullException()
+        {
+            var serviceToTest = GetInstantiatedService();
+            var user = UserModels.GetValidUserWithAccount();
+            try
+            {
+                serviceToTest.AssignNewDocumentOriginatorUser(null, user);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("imsDocument", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.AssignNewDocumentOriginatorUser(ImsDocument, User)"/> given a null <see cref="User"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AssignNewDocumentOriginatorUser_GivenNullUser_ThrowsArgumentNullException()
+        {
+            var serviceToTest = GetInstantiatedService();
+            var document = DocumentModels.GetValidImsmDocument();
+            try
+            {
+                serviceToTest.AssignNewDocumentOriginatorUser(document, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.DeleteUser(User)"/> given a <see cref="User"/>, it deletes the <see cref="User"/>.
+        /// </summary>
+        [TestMethod]
+        public void DeleteUser_GivenUser_DeletesUser()
+        {
+            var serviceToTest = GetInstantiatedService();
+            var user = UserModels.GetValidUserWithAccount();
+
+            serviceToTest.DeleteUser(user);
+
+            user.SetArchivedEmail();
+            _mockAccountService.Verify(s => s.DeleteAll(user), Times.Once, "The user's accounts were not deleted");
+            user.Accounts = new List<Account>();
+            _mockUserService.Verify(s => s.Archive(user, true), Times.Once, "The user was not archived.");
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.DeleteUser(User)"/> given null, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void DeleteUser_GivenNull_ThrowsArgumentNullException()
+        {
+            var serviceToTest = GetInstantiatedService();
+            try
+            {
+                serviceToTest.DeleteUser(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("userToDelete", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Instantiates and returns the service to test.
+        /// </summary>
+        /// <returns>An instantiated service.</returns>
+        /// <remarks>Allows the user to setup the mocks which will be used to instantiate the service.</remarks>
+        private DeleteUserService GetInstantiatedService()
+        {
+            return new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object);
+        }
+    }
+}

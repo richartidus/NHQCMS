@@ -23,6 +23,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         void AcknowledgeCollaboration(DocumentCollaboration collaboration, User currentUser);
 
         /// <summary>
+        /// Method for determining whether a <see cref="DocumentCollaboration"/> exists for the given <see cref="Document"/>.
+        /// </summary>
+        /// <param name="document">The <see cref="Document"/> to check <see cref="DocumentCollaboration"/> for.</param>
+        /// <returns>True if there is a <see cref="DocumentCollaboration"/> for the given <see cref="Document"/>.</returns>
+        bool HasCollaboration(Document document);
+
+        /// <summary>
         /// Add a message to a collaboration.
         /// </summary>
         /// <param name="collaboration">The collaboration to add the message to.</param>

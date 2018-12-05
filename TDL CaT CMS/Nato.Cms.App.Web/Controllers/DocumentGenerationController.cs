@@ -65,6 +65,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.
+        /// </summary>
+        private readonly IImsDocumentViewConfigurationService _imsDocumentViewConfigurationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
@@ -75,6 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="releasabilityService">Service for interaction with <see cref="Releasability"/> entities.</param>
         /// <param name="releasabilityEditorModelBuilder">Builder for <see cref="ReleasabilityEditorModel"/>.</param>
         /// <param name="classificationEditorModelBuilder">Builder for <see cref="ClassificationEditorModel"/>.</param>
+        /// <param name="imsDocumentViewConfigurationService">Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -83,7 +89,8 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             IReleasabilityService releasabilityService,
             ReleasabilityEditorModelBuilder releasabilityEditorModelBuilder,
-            ClassificationEditorModelBuilder classificationEditorModelBuilder)
+            ClassificationEditorModelBuilder classificationEditorModelBuilder,
+            IImsDocumentViewConfigurationService imsDocumentViewConfigurationService)
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -93,7 +100,8 @@ namespace Nato.Cms.App.Web.Controllers
                 _imsHeaderLogoService,
                 groupLogoService,
                 documentRevisionService,
-                releasabilityService);
+                releasabilityService,
+                imsDocumentViewConfigurationService);
             _groupService = new GroupService(unitOfWork);
             _releasabilityMembersHelper = new ReleasabilityMembersHelper(unitOfWork);
             ReleasabilityEditorModelBuilder = releasabilityEditorModelBuilder
@@ -102,6 +110,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(classificationEditorModelBuilder));
             _releasabilityService = releasabilityService
                 ?? throw new ArgumentNullException(nameof(releasabilityService), "Cannot be null.");
+            _imsDocumentViewConfigurationService = imsDocumentViewConfigurationService
+                ?? throw new ArgumentNullException(nameof(imsDocumentViewConfigurationService), "Cannot be null.");
         }
 
         /// <summary>

@@ -1,43 +1,40 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser
 {
     /// <summary>
     /// Validator for deleting a <see cref="User"/>.
     /// </summary>
-    public class DeleteUserValidator
+    public class DeleteUserValidator : IDeleteUserRequestValidator
     {
+        /// <summary>
+        /// Validators to validate that the user is able to be deleted.
+        /// </summary>
+        private readonly IEnumerable<IDeleteUserValidator> _validators;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserValidator"/> class.
         /// </summary>
-        /// <param name="unitOfWork">The pipeline to the database.</param>
-        public DeleteUserValidator(
-            UnitOfWork unitOfWork)
+        /// <param name="validators">Validators to validate that the user is able to be deleted.</param>
+        public DeleteUserValidator(IEnumerable<IDeleteUserValidator> validators)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null");
-            }
-
-            GlobalRoleValidator = new DeleteUserGlobalRoleValidator(unitOfWork);
+            _validators = validators
+                ?? throw new ArgumentNullException(nameof(validators), "Cannot be null");
         }
 
         /// <summary>
-        /// Gets the validator for the <see cref="CmsGlobalRole"/>.
-        /// </summary>
-        public DeleteUserGlobalRoleValidator GlobalRoleValidator { get; private set; }
-
-        /// <summary>
-        /// Checks whether the given <see cref="User"/> is a <see cref="CmsGlobalRole"/> holder.
+        /// Method for ensuring that all the validators return true for each of their respective IsValid() methods.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to check.</param>
-        /// <returns>True if the <see cref="User"/> is a <see cref="CmsGlobalRole"/> holder.</returns>
+        /// <returns>True if the <see cref="User"/> can be deleted.</returns>
         public bool CanUserBeDeleted(User user)
         {
-            return GlobalRoleValidator.IsValid(user);
+            return _validators
+                .All(validator => validator.IsValid(user));
         }
     }
 }

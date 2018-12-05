@@ -92,6 +92,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Method for determining whether a <see cref="DocumentCollaboration"/> exists for the given <see cref="Document"/>.
+        /// </summary>
+        /// <param name="document">The <see cref="Document"/> to check <see cref="DocumentCollaboration"/> for.</param>
+        /// <returns>True if there is a <see cref="DocumentCollaboration"/> for the given <see cref="Document"/>.</returns>
+        public bool HasCollaboration(Document document)
+        {
+            return GetAll().Any(collab => collab.Revision.Document.Id == document.Id);
+        }
+
+        /// <summary>
         /// Starts a phase of a collaboration on a document revision.
         /// </summary>
         /// <param name="collaborationDetails">The details of the collaboration.</param>

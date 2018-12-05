@@ -2,19 +2,21 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
 {
     /// <summary>
     /// Builder for building a <see cref="DeleteUserGlobalRoleRequest"/>.
     /// </summary>
-    public class DeleteUserGlobalRoleRequestBuilder
+    public class DeleteUserGlobalRoleRequestBuilder : IDeleteUserGlobalRoleRequestBuilder
     {
         /// <summary>
         /// Validator to get details from.
         /// </summary>
-        private readonly DeleteUserGlobalRoleValidator _validator;
+        private readonly IDeleteUserGlobalRoleValidator _validator;
 
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserGlobalRoleRequest"/> for.
@@ -26,7 +28,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// </summary>
         /// <param name="validator">The <see cref="DeleteUserGlobalRoleValidator"/> to set.</param>
         public DeleteUserGlobalRoleRequestBuilder(
-            DeleteUserGlobalRoleValidator validator)
+            IDeleteUserGlobalRoleValidator validator)
         {
             _validator = validator
                 ?? throw new ArgumentNullException(nameof(validator), "Cannot be null");
@@ -37,7 +39,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserGlobalRoleRequest"/> object for.</param>
         /// <returns>This builder.</returns>
-        public DeleteUserGlobalRoleRequestBuilder SetUser(User user)
+        public IDeleteUserGlobalRoleRequestBuilder SetUser(User user)
         {
             _user = user;
             return this;

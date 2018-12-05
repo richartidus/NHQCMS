@@ -8,20 +8,21 @@
     @if (Model.IsDirector)
     {
         <div class="alert alert-danger" role="alert">
-            @Ajax.ModalLink(
-                "Click to Resolve",
-                "Assign new Director",
-                "AssignNewUser",
-                "DeleteUser",
-                new { id = Model.UserId, context = AssignNewUserContext.NewDirector },
-                new { @class = "alert-link pull-right" })
-            <span class="glyphicon glyphicon-remove"></span> User has the Director role
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User has the Director role
+                @Ajax.ModalLink(
+                    "Resolve",
+                    "Assign new Director",
+                    "AssignNewGlobalRoleUser",
+                    "DeleteUser",
+                    new { id = Model.UserId, context = AssignNewUserContext.NewDirector },
+                    new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
         </div>
     }
     else
     {
         <div class="alert alert-success" role="alert">
             <span class="glyphicon glyphicon-ok"></span> User does not have the Director role
+            
         </div>
     }
 </div>
@@ -29,14 +30,14 @@
     @if (Model.IsDeputyDirector)
     {
         <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User has the Deputy Director role
             @Ajax.ModalLink(
-                "Click to Resolve",
+                "Resolve",
                 "Assign new Deputy Director",
-                "AssignNewUser",
+                "AssignNewGlobalRoleUser",
                 "DeleteUser",
                 new { id = Model.UserId, context = AssignNewUserContext.NewDeputyDirector },
-                new { @class = "alert-link pull-right" })
-            <span class="glyphicon glyphicon-remove"></span> User has the Deputy Director role
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
         </div>
     }
     else
@@ -50,14 +51,14 @@
     @if (Model.IsNationalCoViceChairman)
     {
         <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User has the National Co Vice Chairman role
             @Ajax.ModalLink(
-                "Click to Resolve",
+                "Resolve",
                 "Assign new National Co Vice Chairman",
-                "AssignNewUser",
+                "AssignNewGlobalRoleUser",
                 "DeleteUser",
                 new { id = Model.UserId, context = AssignNewUserContext.NewNationalCoViceChairman },
-                new { @class = "alert-link pull-right" })
-            <span class="glyphicon glyphicon-remove"></span> User has the National Co Vice Chairman role
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
         </div>
     }
     else
@@ -71,14 +72,14 @@
     @if (Model.IsDgims)
     {
         <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User has the Dgims role
             @Ajax.ModalLink(
-                "Click to Resolve",
+                "Resolve",
                 "Assign new Dgims",
-                "AssignNewUser",
+                "AssignNewGlobalRoleUser",
                 "DeleteUser",
                 new { id = Model.UserId, context = AssignNewUserContext.NewDgims },
-                new { @class = "alert-link pull-right" })
-            <span class="glyphicon glyphicon-remove"></span> User has the Dgims role
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
         </div>
     }
     else
@@ -92,14 +93,14 @@
     @if (Model.IsLastiHubPublishingMember)
     {
         <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User is the last member of iHub Publishing
             @Ajax.ModalLink(
-                "Click to Resolve",
+                "Resolve",
                 "Assign new iHub Publisher",
-                "AssignNewUser",
+                "AssignNewGlobalRoleUser",
                 "DeleteUser",
                 new { id = Model.UserId, context = AssignNewUserContext.NewiHubPublisher },
-                new { @class = "alert-link pull-right" })
-            <span class="glyphicon glyphicon-remove"></span> User is the last member of iHub Publishing
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
         </div>
     }
     else

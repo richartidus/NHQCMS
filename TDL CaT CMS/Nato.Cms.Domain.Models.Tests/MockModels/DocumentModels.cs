@@ -85,8 +85,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <summary>
         /// Gets a valid <see cref="ImsmDocument"/>.
         /// </summary>
+        /// <param name="id">The Id of the document to set.</param>
         /// <returns>Valid document.</returns>
-        public static ImsmDocument GetValidImsmDocument()
+        public static ImsmDocument GetValidImsmDocument(int id = 1)
         {
             var document = new ImsmDocument(
                 GroupModels.GetValidGroup(),
@@ -94,7 +95,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 "Bl2342342342",
                 DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
-                1);
+                id);
 
             document.ActionOfficers = new List<User>()
             {

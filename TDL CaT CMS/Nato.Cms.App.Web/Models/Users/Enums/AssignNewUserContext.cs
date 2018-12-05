@@ -37,6 +37,12 @@ namespace Nato.Cms.App.Web.Models.Users.Enums
         /// For assigning a new member of <see cref="GlobalRole.iHubPublishing"/>.
         /// </summary>
         [Display(Name = "iHub Publisher")]
-        NewiHubPublisher = 5
+        NewiHubPublisher = 5,
+
+        /// <summary>
+        /// For assigning a new <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        [Display(Name = "Document Originator")]
+        NewDocumentOriginator = 6
     }
 }

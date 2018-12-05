@@ -1,15 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.UserService.DeleteUser;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
 namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
 {
@@ -25,38 +23,63 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private DeleteUserRequestBuilder _builderToTest;
 
         /// <summary>
+        /// A mock <see cref="IDeleteUserGlobalRoleRequestBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserGlobalRoleRequestBuilder> _mockGlobalRoleBuilder;
+
+        /// <summary>
+        /// A mock <see cref="IDeleteUserDocumentOriginatorRequestBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserDocumentOriginatorRequestBuilder> _mockDocumentOriginatorBuilder;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
         public void Initialize()
         {
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> {
-                    GetMockRole(2, GlobalRole.Director),
-                    GetMockRole(3, GlobalRole.DeputyDirector),
-                    GetMockRole(4, GlobalRole.NationalCoViceChairman),
-                    GetMockRole(5, GlobalRole.Dgims),
-                    GetMockRole(6, GlobalRole.iHubPublishing)
-                });
-            mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
-            _builderToTest = new DeleteUserRequestBuilder(mockUnitOfWork.Object);
+            _mockGlobalRoleBuilder = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
+            _mockDocumentOriginatorBuilder = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
+            _mockGlobalRoleBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockGlobalRoleBuilder.Object);
+            _mockGlobalRoleBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetGlobalRoleRequest());
+            _mockDocumentOriginatorBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockDocumentOriginatorBuilder.Object);
+            _mockDocumentOriginatorBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetDocumentOriginatorRequest());
+            _builderToTest = new DeleteUserRequestBuilder(_mockGlobalRoleBuilder.Object, _mockDocumentOriginatorBuilder.Object);
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="DeleteUserRequestBuilder"/> and give it a null <see cref="UnitOfWork"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you instantiate the <see cref="DeleteUserRequestBuilder"/> and give it a null <see cref="IDeleteUserGlobalRoleRequestBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullUnitOfWork_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullIDeleteUserGlobalRoleRequestBuilder_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new DeleteUserRequestBuilder(null);
+                var builderParameter = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
+                var builder = new DeleteUserRequestBuilder(null, builderParameter.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("unitOfWork", ex.ParamName);
+                Assert.AreEqual("globalRoleRequestBuilder", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when you instantiate the <see cref="DeleteUserRequestBuilder"/> and give it a null <see cref="IDeleteUserDocumentOriginatorRequestBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullIDeleteUserDocumentOriginatorRequestBuilder_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var builderParameter = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
+                var builder = new DeleteUserRequestBuilder(builderParameter.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("documentOriginatorRequestBuilder", ex.ParamName);
             }
         }
 
@@ -107,18 +130,17 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Gets a mock <see cref="CmsGlobalRole"/> for use in tests.
+        /// Ensures that when calling <see cref="DeleteUserRequestBuilder.Build"/>, the builder also builds the <see cref="DeleteUserGlobalRoleRequest"/>.
         /// </summary>
-        /// <param name="userId">The Id of the <see cref="User"/> to set to the <see cref="CmsGlobalRole"/>.</param>
-        /// <param name="role">The <see cref="GlobalRole"/> to set.</param>
-        /// <returns>A mock <see cref="CmsGlobalRole"/>.</returns>
-        private CmsGlobalRole GetMockRole(int userId, GlobalRole role)
+        [TestMethod]
+        public void Build_BuildsDocumentOriginatorCheck()
         {
-            return new CmsGlobalRole()
-            {
-                UserId = userId,
-                Role = role
-            };
+            var user = UserModels.GetValidUserWithAccount(1);
+            var deleteUserRequest = _builderToTest
+                .SetUser(user)
+                .Build();
+
+            Assert.IsNotNull(deleteUserRequest.DocumentOriginatorCheck);
         }
     }
 }

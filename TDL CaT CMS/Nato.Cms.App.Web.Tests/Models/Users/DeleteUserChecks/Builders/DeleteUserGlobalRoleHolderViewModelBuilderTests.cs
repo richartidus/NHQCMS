@@ -1,6 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.Common.Exceptions;
@@ -8,10 +8,9 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -22,9 +21,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserGlobalRoleHolderViewModelBuilderTests
     {
         /// <summary>
-        /// The <see cref="DeleteUserGlobalRoleHolderViewModelBuilder"/> to test.
+        /// A mock <see cref="IDeleteUserGlobalRoleValidator"/> for use in tests.
         /// </summary>
-        private DeleteUserGlobalRoleHolderViewModelBuilder _builderToTest;
+        private Mock<IDeleteUserGlobalRoleValidator> _mockValidator;
 
         /// <summary>
         /// Initializes the tests.
@@ -32,26 +31,14 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestInitialize]
         public void Initialize()
         {
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> {
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
-                });
-            mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
-            var globalRoleValidator = new DeleteUserGlobalRoleValidator(mockUnitOfWork.Object);
-            _builderToTest = new DeleteUserGlobalRoleHolderViewModelBuilder(globalRoleValidator);
+            _mockValidator = new Mock<IDeleteUserGlobalRoleValidator>();
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserGlobalRoleHolderViewModelBuilder"/> and given a null <see cref="DeleteUserGlobalRoleValidator"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserGlobalRoleHolderViewModelBuilder"/> and given a null <see cref="IDeleteUserGlobalRoleValidator"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullValidator_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullIDeleteUserGlobalRoleValidator_ThrowsArgumentNullException()
         {
             try
             {
@@ -72,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var viewModel = _builderToTest
+                var viewModel = GetInstantiatedBuilder()
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown.");
             }
@@ -90,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var viewModel = _builderToTest
+                var viewModel = GetInstantiatedBuilder()
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown.");
             }
@@ -106,8 +93,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestMethod]
         public void Build_GivenUserWithDirectorRole_ReturnsViewModelWithRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(2);
-            var viewModel = _builderToTest
+            var user = UserModels.GetValidUserWithAccount(1);
+            _mockValidator.Setup(v => v.IsDirector(user)).Returns(true);
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
 
@@ -122,8 +110,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestMethod]
         public void Build_GivenUserWithDeputyDirectorRole_ReturnsViewModelWithRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(3);
-            var viewModel = _builderToTest
+            var user = UserModels.GetValidUserWithAccount(1);
+            _mockValidator.Setup(v => v.IsDeputyDirector(user)).Returns(true);
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
 
@@ -138,8 +127,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestMethod]
         public void Build_GivenUserWithNationalCoViceChairmanRole_ReturnsViewModelWithRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(4);
-            var viewModel = _builderToTest
+            var user = UserModels.GetValidUserWithAccount(1);
+            _mockValidator.Setup(v => v.IsNationalCoViceChairman(user)).Returns(true);
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
 
@@ -154,8 +144,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestMethod]
         public void Build_GivenUserWithDgimsRole_ReturnsViewModelWithRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(5);
-            var viewModel = _builderToTest
+            var user = UserModels.GetValidUserWithAccount(1);
+            _mockValidator.Setup(v => v.IsDgims(user)).Returns(true);
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
 
@@ -165,42 +156,15 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleHolderViewModelBuilder.Build"/> given a <see cref="User"/> with the role of <see cref="GlobalRole.iHubPublishing"/> where the <see cref="User"/> is not the only member, it returns the <see cref="DeleteUserGlobalRoleHolderViewModel"/> without actions required.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleHolderViewModelBuilder.Build"/> given a <see cref="User"/> with the role of <see cref="GlobalRole.iHubPublishing"/>, it returns the <see cref="DeleteUserGlobalRoleHolderViewModel"/> with actions required.
         /// </summary>
         [TestMethod]
-        public void Build_GivenUserWithIHubPublishingRole_WithManyIHubPublishers_ReturnsViewModelWithoutRequiredActions()
+        public void Build_GivenUserWithIHubPublishingRole_ReturnsViewModelWithRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(6);
-            var viewModel = _builderToTest
-                .SetUser(user)
-                .Build();
 
-            Assert.IsFalse(viewModel.RequiresAction);
-            Assert.IsFalse(viewModel.IsLastiHubPublishingMember);
-            Assert.AreEqual(0, viewModel.ActionsRequired);
-        }
-
-        /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleHolderViewModelBuilder.Build"/> given a <see cref="User"/> with the role of <see cref="GlobalRole.iHubPublishing"/> where the <see cref="User"/> is the only member, it returns the <see cref="DeleteUserGlobalRoleHolderViewModel"/> with actions required.
-        /// </summary>
-        [TestMethod]
-        public void Build_GivenUserWithIHubPublishingRole_WithOneIHubPublisher_ReturnsViewModelWithRequiredActions()
-        {
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> {
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing)
-                });
-            mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
-            var globalRoleValidator = new DeleteUserGlobalRoleValidator(mockUnitOfWork.Object);
-            var builderToTest = new DeleteUserGlobalRoleHolderViewModelBuilder(globalRoleValidator);
-
-            var user = UserModels.GetValidUserWithAccount(6);
-            var viewModel = builderToTest
+            var user = UserModels.GetValidUserWithAccount(1);
+            _mockValidator.Setup(v => v.IsLastMemberOfIHubPublishing(user)).Returns(true);
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
 
@@ -215,21 +179,13 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestMethod]
         public void Build_GivenUserWithManyRoles_ReturnsViewModelWithRequiredActionsPerRole()
         {
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> {
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.DeputyDirector),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.NationalCoViceChairman),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Dgims),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.iHubPublishing)
-                });
-            mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
-            var globalRoleValidator = new DeleteUserGlobalRoleValidator(mockUnitOfWork.Object);
-            var builderToTest = new DeleteUserGlobalRoleHolderViewModelBuilder(globalRoleValidator);
-
-            var user = UserModels.GetValidUserWithAccount(2);
-            var viewModel = builderToTest
+            var user = UserModels.GetValidUserWithAccount(1);
+            _mockValidator.Setup(v => v.IsDirector(user)).Returns(true);
+            _mockValidator.Setup(v => v.IsDeputyDirector(user)).Returns(true);
+            _mockValidator.Setup(v => v.IsNationalCoViceChairman(user)).Returns(true);
+            _mockValidator.Setup(v => v.IsDgims(user)).Returns(true);
+            _mockValidator.Setup(v => v.IsLastMemberOfIHubPublishing(user)).Returns(true);
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
 
@@ -249,17 +205,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_GivenDomainModel_BuildsViewModelUsingDomainModel()
         {
             var user = UserModels.GetValidUserWithAccount(2);
-            var domainModel = new DeleteUserGlobalRoleRequest()
-            {
-                IsDirector = true,
-                IsDeputyDirector = false,
-                IsNationalCoViceChairman = true,
-                IsDgims = false,
-                IsLastiHubPublishingMember = true,
-                User = user
-            };
+            var domainModel = DeleteUserModels.GetGlobalRoleRequest();
 
-            var viewModel = _builderToTest
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .SetDomainModel(domainModel)
                 .Build();
@@ -270,6 +218,15 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(domainModel.IsDgims, viewModel.IsDgims);
             Assert.AreEqual(domainModel.IsLastiHubPublishingMember, viewModel.IsLastiHubPublishingMember);
             Assert.AreEqual(domainModel.User.Id,  viewModel.UserId);
+        }
+
+        /// <summary>
+        /// Instantiates and returns the <see cref="DeleteUserGlobalRoleHolderViewModelBuilder"/>.
+        /// </summary>
+        /// <returns>An instantiated <see cref="DeleteUserGlobalRoleHolderViewModelBuilder"/>.</returns>
+        private DeleteUserGlobalRoleHolderViewModelBuilder GetInstantiatedBuilder()
+        {
+            return new DeleteUserGlobalRoleHolderViewModelBuilder(_mockValidator.Object);
         }
     }
 }

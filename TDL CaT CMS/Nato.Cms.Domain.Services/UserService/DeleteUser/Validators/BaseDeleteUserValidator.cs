@@ -1,34 +1,18 @@
-﻿using System;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Repositories;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
 {
     /// <summary>
     /// Base class for all check validators.
     /// </summary>
-    public abstract class BaseDeleteUserValidator
+    public abstract class BaseDeleteUserValidator : IDeleteUserValidator
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="BaseDeleteUserValidator"/> class.
+        /// Gets a value indicating whether the current user is valid to be deleted.
         /// </summary>
-        /// <param name="unitOfWork">The pipeline to the database.</param>
-        protected BaseDeleteUserValidator(UnitOfWork unitOfWork)
-        {
-            UnitOfWork = unitOfWork
-                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null");
-        }
-
-        /// <summary>
-        /// Gets the pipeline to the database.
-        /// </summary>
-        protected UnitOfWork UnitOfWork { get; private set; }
-
-        /// <summary>
-        /// Gets a value indicating whether the validator is valid.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to validate.</param>
-        /// <returns>A value indicating whether the <see cref="User"/> is valid.</returns>
+        /// <param name="user">The user to validate.</param>
+        /// <returns>True if the user is valid to be deleted.</returns>
         public abstract bool IsValid(User user);
     }
 }

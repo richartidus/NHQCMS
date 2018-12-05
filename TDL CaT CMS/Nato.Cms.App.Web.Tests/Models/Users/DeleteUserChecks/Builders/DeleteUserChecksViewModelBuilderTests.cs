@@ -1,17 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.UserService.DeleteUser;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -22,9 +20,14 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserChecksViewModelBuilderTests
     {
         /// <summary>
-        /// The <see cref="DeleteUserChecksViewModelBuilder"/> to test.
+        /// A mock <see cref="IDeleteUserGlobalRoleHolderViewModelBuilder"/> for use in tests.
         /// </summary>
-        private DeleteUserChecksViewModelBuilder _builderToTest;
+        private Mock<IDeleteUserGlobalRoleHolderViewModelBuilder> _mockGlobalRoleHolderBuilder;
+
+        /// <summary>
+        /// A mock <see cref="IDeleteUserDocumentOriginatorViewModelBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserDocumentOriginatorViewModelBuilder> _mockDocumentOriginatorBuilder;
 
         /// <summary>
         /// Initializes the tests.
@@ -32,35 +35,49 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestInitialize]
         public void Initialize()
         {
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole> {
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.Director),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.DeputyDirector),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.NationalCoViceChairman),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.Dgims),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(6, GlobalRole.iHubPublishing),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(7, GlobalRole.iHubPublishing)
-                });
-            mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
-            var deleteUserValidator = new DeleteUserValidator(mockUnitOfWork.Object);
-            _builderToTest = new DeleteUserChecksViewModelBuilder(deleteUserValidator);
+            _mockGlobalRoleHolderBuilder = new Mock<IDeleteUserGlobalRoleHolderViewModelBuilder>();
+            _mockDocumentOriginatorBuilder = new Mock<IDeleteUserDocumentOriginatorViewModelBuilder>();
+
+            _mockGlobalRoleHolderBuilder.CallBase = true;
+            _mockDocumentOriginatorBuilder.CallBase = true;
+
+            _mockGlobalRoleHolderBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockGlobalRoleHolderBuilder.Object);
+            _mockGlobalRoleHolderBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserGlobalRoleRequest>())).Returns(_mockGlobalRoleHolderBuilder.Object);
+            _mockDocumentOriginatorBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockDocumentOriginatorBuilder.Object);
+            _mockDocumentOriginatorBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserDocumentOriginatorRequest>())).Returns(_mockDocumentOriginatorBuilder.Object);
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="DeleteUserValidator"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserGlobalRoleHolderViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullValidator_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullIDeleteUserGlobalRoleHolderViewModelBuilder_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(null);
+                var builder = new DeleteUserChecksViewModelBuilder(null, new Mock<IDeleteUserDocumentOriginatorViewModelBuilder>().Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("deleteUserValidator", ex.ParamName);
+                Assert.AreEqual("globalRoleHolderViewModelBuilder", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserDocumentOriginatorViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullIDeleteUserDocumentOriginatorViewModelBuilder_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var builder = new DeleteUserChecksViewModelBuilder(new Mock<IDeleteUserGlobalRoleHolderViewModelBuilder>().Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("documentOriginatorViewModelBuilder", ex.ParamName);
             }
         }
 
@@ -72,7 +89,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var viewModel = _builderToTest
+                var viewModel = GetInstantiatedBuilder()
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown.");
             }
@@ -90,7 +107,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var viewModel = _builderToTest
+                var viewModel = GetInstantiatedBuilder()
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown.");
             }
@@ -107,7 +124,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_SettingUser_SetsUser()
         {
             var user = UserModels.GetValidUserWithAccount(1);
-            var viewModel = _builderToTest
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
 
@@ -121,20 +138,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_SettingDomainModel_BuildsViewModelUsingDomainModel()
         {
             var user = UserModels.GetValidUserWithAccount(1);
-            var domainModel = new DeleteUserRequest()
-            {
-                User = user,
-                GlobalRoleCheck = new DeleteUserGlobalRoleRequest()
-                {
-                    IsDirector = true,
-                    IsDeputyDirector = false,
-                    IsNationalCoViceChairman = true,
-                    IsDgims = false,
-                    IsLastiHubPublishingMember = true,
-                    User = user
-                }
-            };
-            var viewModel = _builderToTest
+            var domainModel = DeleteUserModels.GetDeleteUserRequest();
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .SetDomainModel(domainModel)
                 .Build();
@@ -147,23 +152,68 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserChecksViewModelBuilder.Build"/> without setting the <see cref="DeleteUserRequest"/>, it builds the <see cref="DeleteUserChecksViewModel"/> using the <see cref="DeleteUserValidator"/>.
+        /// Ensures that when calling <see cref="DeleteUserChecksViewModelBuilder.Build"/> given an invalid <see cref="User"/>, it returns an invalid <see cref="DeleteUserChecksViewModel"/>.
         /// </summary>
         [TestMethod]
-        public void Build_WithoutSettingDomainModel_BuildsViewModelUsingValidator()
+        public void Build_GivenInvalidUser_BuildsInvalidViewModel()
         {
-            var user = UserModels.GetValidUserWithAccount(2);
-            var viewModel = _builderToTest
+            _mockGlobalRoleHolderBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetGlobalRoleHolderViewModel(false));
+            _mockDocumentOriginatorBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetDocumentOriginatorViewModel(false));
+            var user = UserModels.GetValidUserWithAccount(1);
+            var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
 
             Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsDirector);
+            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsDeputyDirector);
+            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsNationalCoViceChairman);
+            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsDgims);
+            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsLastiHubPublishingMember);
+            Assert.IsTrue(viewModel.GlobalRoleHolderModel.RequiresAction);
+            Assert.AreEqual(5, viewModel.GlobalRoleHolderModel.ActionsRequired);
+            Assert.AreEqual(3, viewModel.DocumentOriginatorCheckModel.Documents.Count());
+            Assert.AreEqual(3, viewModel.DocumentOriginatorCheckModel.ActionsRequired);
+            Assert.AreEqual(user.Id, viewModel.UserId);
+            Assert.AreEqual(user.Id, viewModel.GlobalRoleHolderModel.UserId);
+            Assert.AreEqual(user.Id, viewModel.DocumentOriginatorCheckModel.UserId);
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserChecksViewModelBuilder.Build"/> given a valid <see cref="User"/>, it returns a valid <see cref="DeleteUserChecksViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenValidUser_BuildsValidViewModel()
+        {
+            _mockGlobalRoleHolderBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetGlobalRoleHolderViewModel());
+            _mockDocumentOriginatorBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetDocumentOriginatorViewModel());
+            var user = UserModels.GetValidUserWithAccount(1);
+            var viewModel = GetInstantiatedBuilder()
+                .SetUser(user)
+                .Build();
+
+            Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsDirector);
             Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsDeputyDirector);
             Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsNationalCoViceChairman);
             Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsDgims);
             Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsLastiHubPublishingMember);
-            Assert.IsTrue(viewModel.GlobalRoleHolderModel.RequiresAction);
-            Assert.AreEqual(1, viewModel.GlobalRoleHolderModel.ActionsRequired);
+            Assert.IsFalse(viewModel.GlobalRoleHolderModel.RequiresAction);
+            Assert.AreEqual(0, viewModel.GlobalRoleHolderModel.ActionsRequired);
+            Assert.AreEqual(0, viewModel.DocumentOriginatorCheckModel.Documents.Count());
+            Assert.AreEqual(0, viewModel.DocumentOriginatorCheckModel.ActionsRequired);
+            Assert.AreEqual(user.Id, viewModel.UserId);
+            Assert.AreEqual(user.Id, viewModel.GlobalRoleHolderModel.UserId);
+            Assert.AreEqual(user.Id, viewModel.DocumentOriginatorCheckModel.UserId);
+        }
+
+        /// <summary>
+        /// Method for instantiating and returning the <see cref="DeleteUserChecksViewModelBuilder"/>.
+        /// </summary>
+        /// <returns>An instantiated <see cref="DeleteUserChecksViewModelBuilder"/>.</returns>
+        private DeleteUserChecksViewModelBuilder GetInstantiatedBuilder()
+        {
+            return new DeleteUserChecksViewModelBuilder(
+                _mockGlobalRoleHolderBuilder.Object,
+                _mockDocumentOriginatorBuilder.Object);
         }
     }
 }

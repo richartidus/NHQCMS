@@ -1,0 +1,71 @@
+﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentOriginatorViewModel
+
+@if (Model.RequiresAction)
+{
+    <div class="panel panel-danger">
+        <div class="panel-heading clearfix documentOriginatorPanel">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-remove"></span> Document Originator
+                <a href="#" class="actionsRequired" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
+                    <span class="badge action-badge hidden-xs">@Model.ActionsRequired</span>
+                </a>
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="documentOriginatorCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#documentOriginatorPanelBody" type="button">
+                    <span class="documentOriginatorCollapseExpandButtonText">Expand</span> <span id="documentOriginatorCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="documentOriginatorPanelBody">
+            <div class="col-md-12">
+                <div class="alert alert-danger" role="alert">
+                    <span class="glyphicon glyphicon-remove"></span> The user is the originator of the following documents, please assign a new originator to continue
+                </div>
+            </div>
+            <div class="col-md-12">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanelBody.cshtml", Model.Documents); }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="panel panel-success">
+        <div class="panel-heading clearfix documentOriginatorPanel">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-ok"></span> Document Originator
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="documentOriginatorCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#documentOriginatorPanelBody" type="button">
+                    <span class="documentOriginatorCollapseExpandButtonText">Expand</span> <span id="documentOriginatorCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="documentOriginatorPanelBody">
+            <div class="col-md-12">
+                <div class="alert alert-success" role="alert">
+                    <span class="glyphicon glyphicon-ok"></span> User is not an originator of any documents
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        assignEventHandlers();
+    });
+
+    function assignEventHandlers() {
+        /// <summary>Assigns the event handlers.</summary>
+
+        $('.actionsRequired').tooltip();
+        $('#documentOriginatorCollapseExpandButton').click(function () {
+            $('#documentOriginatorCollapseExpandButton').find('#documentOriginatorCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
+            if ($('.documentOriginatorCollapseExpandButtonText').text() === 'Collapse') {
+                $('.documentOriginatorCollapseExpandButtonText').text('Expand');
+            } else {
+                $('.documentOriginatorCollapseExpandButtonText').text('Collapse');
+            }
+        });
+    }
+</script>

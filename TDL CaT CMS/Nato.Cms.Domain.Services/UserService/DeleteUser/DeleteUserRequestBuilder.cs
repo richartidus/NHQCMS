@@ -2,25 +2,24 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser
 {
     /// <summary>
     /// Builder for building the <see cref="DeleteUserRequest"/> object.
     /// </summary>
-    public class DeleteUserRequestBuilder
+    public class DeleteUserRequestBuilder : IDeleteUserRequestBuilder
     {
-        /// <summary>
-        /// The validator to get the request details from.
-        /// </summary>
-        private readonly DeleteUserValidator _validator;
-
         /// <summary>
         /// Builder for building a <see cref="DeleteUserGlobalRoleRequest"/>.
         /// </summary>
-        private readonly DeleteUserGlobalRoleRequestBuilder _globalRoleRequestBuilder;
+        private readonly IDeleteUserGlobalRoleRequestBuilder _globalRoleRequestBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserDocumentOriginatorRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserDocumentOriginatorRequestBuilder _documentOriginatorRequestBuilder;
 
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserRequest"/> for.
@@ -30,16 +29,16 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserRequestBuilder"/> class.
         /// </summary>
-        /// <param name="unitOfWork">The pipeline to the database.</param>
-        public DeleteUserRequestBuilder(UnitOfWork unitOfWork)
+        /// <param name="globalRoleRequestBuilder">Builder for building a <see cref="DeleteUserGlobalRoleRequest"/>.</param>
+        /// <param name="documentOriginatorRequestBuilder">Builder for building a <see cref="DeleteUserDocumentOriginatorRequest"/>.</param>
+        public DeleteUserRequestBuilder(
+            IDeleteUserGlobalRoleRequestBuilder globalRoleRequestBuilder,
+            IDeleteUserDocumentOriginatorRequestBuilder documentOriginatorRequestBuilder)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null");
-            }
-
-            _validator = new DeleteUserValidator(unitOfWork);
-            _globalRoleRequestBuilder = new DeleteUserGlobalRoleRequestBuilder(_validator.GlobalRoleValidator);
+            _globalRoleRequestBuilder = globalRoleRequestBuilder
+                ?? throw new ArgumentNullException(nameof(globalRoleRequestBuilder), "Cannot be null");
+            _documentOriginatorRequestBuilder = documentOriginatorRequestBuilder
+                ?? throw new ArgumentNullException(nameof(documentOriginatorRequestBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -63,7 +62,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             var deleteUserRequest = new DeleteUserRequest()
             {
                 User = _user,
-                GlobalRoleCheck = BuildGlobalRoleRequest()
+                GlobalRoleCheck = BuildGlobalRoleRequest(),
+                DocumentOriginatorCheck = BuildDocumentOriginatorRequest()
             };
 
             return deleteUserRequest;
@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserGlobalRoleRequest"/> object.
         /// </summary>
-        /// <returns>a <see cref="DeleteUserGlobalRoleRequest"/> object.</returns>
+        /// <returns>A <see cref="DeleteUserGlobalRoleRequest"/> object.</returns>
         private DeleteUserGlobalRoleRequest BuildGlobalRoleRequest()
         {
             return _globalRoleRequestBuilder
@@ -81,7 +81,18 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Ensures that the builder is in a valid state to build.
+        /// Builds and returns the <see cref="DeleteUserDocumentOriginatorRequest"/> object.
+        /// </summary>
+        /// <returns>A <see cref="DeleteUserDocumentOriginatorRequest"/> object.</returns>
+        private DeleteUserDocumentOriginatorRequest BuildDocumentOriginatorRequest()
+        {
+            return _documentOriginatorRequestBuilder
+                .SetUser(_user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="DeleteUserRequestBuilder"/> is in a valid state to build.
         /// </summary>
         private void Validate()
         {
