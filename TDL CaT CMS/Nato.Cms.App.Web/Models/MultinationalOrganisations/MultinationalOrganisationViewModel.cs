@@ -1,75 +1,31 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
+﻿using System;
+using System.Collections.Generic;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.MultinationalOrganisations
 {
     /// <summary>
-    /// View model for the <see cref="MultinationalOrganisation"/> views.
+    /// View model for viewing multinational organisations.
     /// </summary>
     public class MultinationalOrganisationViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="MultinationalOrganisationViewModel"/> class.
         /// </summary>
-        /// <param name="multinationalOrganisation">The <see cref="MultinationalOrganisation"/> to construct the view model from.</param>
-        public MultinationalOrganisationViewModel(MultinationalOrganisation multinationalOrganisation)
+        /// <param name="multinationalOrganisations">The multinational organisations to display.</param>
+        public MultinationalOrganisationViewModel(IEnumerable<MultinationalOrganisationItemViewModel> multinationalOrganisations)
         {
-            Id = multinationalOrganisation.Id;
-            Name = multinationalOrganisation.Name;
-            Abbreviation = multinationalOrganisation.Abbreviation;
+            MultinationalOrganisations = multinationalOrganisations
+                ?? throw new ArgumentNullException(nameof(multinationalOrganisations), "Cannot be null");
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MultinationalOrganisationViewModel"/> class.
+        /// Gets the multinational organisations to display.
         /// </summary>
-        public MultinationalOrganisationViewModel()
-        {
-        }
+        public IEnumerable<MultinationalOrganisationItemViewModel> MultinationalOrganisations { get; private set; }
 
         /// <summary>
-        /// Gets or sets the database Id of the <see cref="MultinationalOrganisation"/>.
+        /// Gets or sets a value indicating whether the current user is a super user.
         /// </summary>
-        public int Id { get; set; }
-
-        /// <summary>
-        /// Gets or sets the name of the <see cref="MultinationalOrganisation"/>.
-        /// </summary>
-        [Required]
-        [RegularExpression(
-            MultinationalOrganisation.NameCharactersRegex,
-            ErrorMessage = "Name can only contain characters from the Latin alphabet and spaces")]
-        public string Name { get; set; }
-
-        /// <summary>
-        /// Gets or sets the abbreviation of the <see cref="MultinationalOrganisation"/>.
-        /// </summary>
-        [Required]
-        [StringLength(MultinationalOrganisation.AbbreviationLength)]
-        [RegularExpression(
-            MultinationalOrganisation.AbbreviationCharactersRegex,
-            ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
-        public string Abbreviation { get; set; }
-
-        /// <summary>
-        /// Return the view model as a <see cref="MultinationalOrganisation"/> domain model.
-        /// </summary>
-        /// <returns><see cref="MultinationalOrganisation"/> domain model, constrcuted from the view model.</returns>
-        public MultinationalOrganisation ToDomainModel()
-        {
-            return new MultinationalOrganisation(Name, Abbreviation, Id);
-        }
-
-        /// <summary>
-        /// Return the view model as a <see cref="MultinationalOrganisation"/> domain model, using an existing <see cref="MultinationalOrganisation"/>.
-        /// </summary>
-        /// <param name="existingMultinationalOrganisation">The existing <see cref="MultinationalOrganisation"/> to use.</param>
-        /// <returns><see cref="MultinationalOrganisation"/> domain model, constrcuted from the view model and the existing <see cref="MultinationalOrganisation"/>.</returns>
-        public MultinationalOrganisation ToUpdatedDomainModel(MultinationalOrganisation existingMultinationalOrganisation)
-        {
-            existingMultinationalOrganisation.Name = Name;
-            existingMultinationalOrganisation.Abbreviation = Abbreviation;
-
-            return existingMultinationalOrganisation;
-        }
+        public bool IsSuperUser { get; set; }
     }
 }

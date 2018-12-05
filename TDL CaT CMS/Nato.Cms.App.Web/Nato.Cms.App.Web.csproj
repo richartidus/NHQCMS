@@ -568,6 +568,7 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\UpdateModal\UpdateAgendaSectionHeaderViewModel.cs" />
     <Compile Include="Models\MilitaryServices\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\MissingFile\UploadMissingFileViewModel.cs" />
+    <Compile Include="Models\MultinationalOrganisations\MultinationalOrganisationItemViewModel.cs" />
     <Compile Include="Models\MultinationalOrganisations\MultinationalOrganisationViewModel.cs" />
     <Compile Include="Models\Nations\NationViewModel.cs" />
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
