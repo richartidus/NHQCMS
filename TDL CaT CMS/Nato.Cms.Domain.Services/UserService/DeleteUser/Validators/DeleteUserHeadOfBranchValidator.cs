@@ -36,6 +36,5 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
             return _branchService.GetAll().
                 Any(b => b.BranchHead != user);
         }
-        
     }
 }
