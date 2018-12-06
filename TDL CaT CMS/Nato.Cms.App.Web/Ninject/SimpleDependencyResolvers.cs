@@ -57,6 +57,7 @@ namespace Nato.Cms.App.Web.Ninject
         /// </summary>
         private void LoadServiceBindings()
         {
+            Bind<IImsDocumentViewConfigurationService>().To<ImsDocumentViewConfigurationService>();
             Bind<IDgwmWorkflowService>().To<DgwmWorkflowService>();
             Bind(typeof(IDocumentOwnerService<>)).To(typeof(DocumentOwnerService<>));
             Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
