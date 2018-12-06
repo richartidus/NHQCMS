@@ -3,7 +3,6 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Classifications;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
