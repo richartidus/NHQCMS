@@ -93,8 +93,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             var viewModel = default(DeleteUserHeadOfBranchViewModel);
             if (_domainModel == null)
             {
-                viewModel = new DeleteUserHeadOfBranchViewModel();
-                viewModel.UserId = _user.Id;
+                viewModel = new DeleteUserHeadOfBranchViewModel
+                {
+                    UserId = _user.Id
+                };
                 if (_validator.IsValid(_user) == false)
                 {
                     viewModel.Branches = _branchService.GetAll()

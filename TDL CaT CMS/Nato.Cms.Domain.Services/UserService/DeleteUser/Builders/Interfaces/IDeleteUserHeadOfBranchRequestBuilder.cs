@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces
         /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserHeadOfBranchRequest"/> object for.
         /// </summary>
-        /// <param name="user">The <see cref="=User"/> to build the <see cref="DeleteUserHeadOfBranchRequest"/></param>
+        /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserHeadOfBranchRequest"/></param>
         /// <returns>This builder</returns>
         IDeleteUserHeadOfBranchRequestBuilder SetUser(User user);
 

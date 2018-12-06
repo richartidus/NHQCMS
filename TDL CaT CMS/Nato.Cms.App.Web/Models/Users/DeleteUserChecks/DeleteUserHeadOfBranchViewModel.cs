@@ -22,6 +22,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             {
                 throw new ArgumentNullException(nameof(deleteUserHeadOfBranchRequest), "Cannot be null");
             }
+
+            Branches = deleteUserHeadOfBranchRequest.BranchesUserIsHeadOf
+                .Select(branch => new DeleteUserHeadOfBranchItemViewModel(branch));
+            UserId = deleteUserHeadOfBranchRequest.User.Id;
         }
 
         /// <summary>

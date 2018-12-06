@@ -105,11 +105,13 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserDocumentOriginatorValidator>().To<DeleteUserDocumentOriginatorValidator>();
             Bind<IDeleteUserGlobalRoleValidator>().To<DeleteUserGlobalRoleValidator>();
             Bind<IDeleteUserValidator>().To<DeleteUserHeadOfBranchValidator>();
+            Bind<IDeleteUserHeadOfBranchValidator>().To<DeleteUserHeadOfBranchValidator>();
 
             // Delete user domain model builders.
             Bind<IDeleteUserRequestBuilder>().To<DeleteUserRequestBuilder>();
             Bind<IDeleteUserGlobalRoleRequestBuilder>().To<DeleteUserGlobalRoleRequestBuilder>();
             Bind<IDeleteUserDocumentOriginatorRequestBuilder>().To<DeleteUserDocumentOriginatorRequestBuilder>();
+            Bind<IDeleteUserHeadOfBranchRequestBuilder>().To<DeleteUserHeadOfBranchRequestBuilder>();
 
             // Delete user view model builders.
             Bind<IDeleteUserDocumentOriginatorViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
@@ -117,6 +119,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserChecksViewModelBuilder>().To<DeleteUserChecksViewModelBuilder>();
             Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
+            Bind<IDeleteUserHeadOfBranchViewModelBuilder>().To<DeleteUserHeadOfBranchViewModelBuilder>();
         }
     }
 }

@@ -92,6 +92,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     UserId = _user.Id,
                     GlobalRoleHolderModel = BuildGlobalRoleHolderViewModel(),
                     DocumentOriginatorCheckModel = BuildDocumentOriginatorCheckViewModel(),
+                    DeleteUserHeadOfBranchViewModel = BuildUserDeleteUserHeadOfBranchViewModel()
                 };
             }
             else

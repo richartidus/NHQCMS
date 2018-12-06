@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         {
             _validator = validator
                 ?? throw new ArgumentNullException(nameof(validator), "Cannot be null");
-            _branchService = _branchService
+            _branchService = branchService
                 ?? throw new ArgumentNullException(nameof(branchService), "Cannot be null");
         }
 
@@ -67,7 +67,10 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             return new DeleteUserHeadOfBranchRequest()
             {
                 User = _user,
-                BranchesUserIsHeadOf = _branchService.GetAll(true).Where(b => b.BranchHead == _user).ToList()
+                BranchesUserIsHeadOf = _branchService.GetAll(true)
+                .Where(b => b.BranchHead.Id == _user.Id)
+                .AsEnumerable()
+                .ToList()
             };
         }
 

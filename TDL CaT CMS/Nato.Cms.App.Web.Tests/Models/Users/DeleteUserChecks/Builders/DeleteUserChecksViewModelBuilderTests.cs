@@ -31,6 +31,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private Mock<IDeleteUserDocumentOriginatorViewModelBuilder> _mockDocumentOriginatorBuilder;
 
         /// <summary>
+        /// A mock <see cref="IDeleteUserHeadOfBranchViewModelBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserHeadOfBranchViewModelBuilder> _mockHeadOfBranchModelBuilder;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
@@ -56,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var headOfBranchParameter = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
+                var headOfBranchParameter = new Mock<IDeleteUserHeadOfBranchViewModelBuilder>();
                 var builder = new DeleteUserChecksViewModelBuilder(null, new Mock<IDeleteUserDocumentOriginatorViewModelBuilder>().Object, headOfBranchParameter.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
@@ -74,7 +79,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(new Mock<IDeleteUserGlobalRoleHolderViewModelBuilder>().Object, null);
+                var builder = new DeleteUserChecksViewModelBuilder(new Mock<IDeleteUserGlobalRoleHolderViewModelBuilder>().Object, null,new Mock<IDeleteUserHeadOfBranchViewModelBuilder>().Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -215,7 +220,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             return new DeleteUserChecksViewModelBuilder(
                 _mockGlobalRoleHolderBuilder.Object,
-                _mockDocumentOriginatorBuilder.Object);
+                _mockDocumentOriginatorBuilder.Object,
+                _mockHeadOfBranchModelBuilder.Object);
         }
     }
 }

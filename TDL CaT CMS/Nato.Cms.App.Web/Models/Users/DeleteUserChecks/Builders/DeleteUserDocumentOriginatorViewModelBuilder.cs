@@ -82,8 +82,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             var viewModel = default(DeleteUserDocumentOriginatorViewModel);
             if (_domainModel == null)
             {
-                viewModel = new DeleteUserDocumentOriginatorViewModel();
-                viewModel.UserId = _user.Id;
+                viewModel = new DeleteUserDocumentOriginatorViewModel
+                {
+                    UserId = _user.Id
+                };
                 if (_validator.IsValid(_user) == false)
                 {
                     viewModel.Documents = _deleteUserService.GetOriginatorUserDocuments(_user)
