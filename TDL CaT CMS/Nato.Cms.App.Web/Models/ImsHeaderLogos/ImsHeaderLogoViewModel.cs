@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models.ImsHeaderLogos
         /// <summary>
         /// Gets or sets the header logos to display.
         /// </summary>
-        public IEnumerable<ImsHeaderLogoItemViewModel> HeaderLogos { get; set; }
+        public IEnumerable<ImsHeaderLogoItemViewModel> HeaderLogos { get; private set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the current user is a super user.

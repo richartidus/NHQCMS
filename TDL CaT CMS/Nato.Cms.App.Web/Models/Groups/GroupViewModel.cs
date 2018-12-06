@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models.Groups
         /// <summary>
         /// Gets or sets the groups to display.
         /// </summary>
-        public IEnumerable<GroupItemViewModel> Groups { get; set; }
+        public IEnumerable<GroupItemViewModel> Groups { get; private set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the current user is a super user.
