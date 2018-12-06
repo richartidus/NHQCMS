@@ -1,19 +1,18 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.SupportStaffs
 {
     /// <summary>
     /// View model for <see cref="SupportStaff"/>.
     /// </summary>
-    public class SupportStaffViewModel
+    public class SupportStaffItemViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="SupportStaffViewModel"/> class.
+        /// Initializes a new instance of the <see cref="SupportStaffItemViewModel"/> class.
         /// </summary>
         /// <param name="supportStaff">Entity the model represents.</param>
-        public SupportStaffViewModel(SupportStaff supportStaff)
+        public SupportStaffItemViewModel(SupportStaff supportStaff)
         {
             Id = supportStaff.Id;
             Name = supportStaff.Name;
@@ -21,12 +20,12 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SupportStaffViewModel"/> class.
+        /// Initializes a new instance of the <see cref="SupportStaffItemViewModel"/> class.
         /// </summary>
         /// <remarks>
         /// Parameterless constructor for MVC model binding.
         /// </remarks>
-        public SupportStaffViewModel()
+        public SupportStaffItemViewModel()
         {
         }
 

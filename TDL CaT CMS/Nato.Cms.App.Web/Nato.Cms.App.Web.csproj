@@ -612,6 +612,7 @@
     <Compile Include="Models\SharePointExplorer\RootFolderWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\ContentTypeWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\NodeType.cs" />
+    <Compile Include="Models\SupportStaffs\SupportStaffViewModel.cs" />
     <Compile Include="Models\Users\AccountApprovalConfirmationModel.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -1354,7 +1355,7 @@
     <Compile Include="Models\ReportViewModel.cs" />
     <Compile Include="Models\SaveResultViewModel.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
-    <Compile Include="Models\SupportStaffViewModel.cs" />
+    <Compile Include="Models\SupportStaffs\SupportStaffItemViewModel.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
     <Compile Include="Models\VoteResultsViewModel.cs" />
