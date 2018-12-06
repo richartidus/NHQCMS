@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// <summary>
         /// View model to construct the domain model with.
         /// </summary>
-        private ReleasabilityViewModel _viewModel;
+        private ReleasabilityItemViewModel _viewModel;
 
         /// <summary>
         /// Existing domain model to construct the domain model with.
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// </summary>
         /// <param name="viewModel">View model to construct the domain model from.</param>
         /// <returns>The current builder object.</returns>
-        public ReleasabilityDomainModelBuilder WithViewModel(ReleasabilityViewModel viewModel)
+        public ReleasabilityDomainModelBuilder WithViewModel(ReleasabilityItemViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;

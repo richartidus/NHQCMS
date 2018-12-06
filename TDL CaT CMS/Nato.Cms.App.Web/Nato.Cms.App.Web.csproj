@@ -601,6 +601,7 @@
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewPaperNumberJsonRequest.cs" />
     <Compile Include="Models\OfficeSymbols\NonNatoOrganisationException.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
@@ -1413,7 +1414,7 @@
     <Compile Include="Models\PendingAccountActionViewModel.cs" />
     <Compile Include="Models\NatoRankTitles\NatoRankTitleItemViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
-    <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityItemViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsInfoViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

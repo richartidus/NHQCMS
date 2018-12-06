@@ -1,35 +1,39 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
-using Nato.Cms.Domain.Models;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models.Releasabilities
 {
     /// <summary>
-    /// View model for the <see cref="Releasability"/> model.
+    /// View model for viewing releasabilities.
     /// </summary>
     public class ReleasabilityViewModel
     {
         /// <summary>
-        /// Gets or sets the ID of the <see cref="Releasability"/>.
+        /// Initializes a new instance of the <see cref="ReleasabilityViewModel"/> class.
         /// </summary>
-        public int Id { get; set; }
+        /// <param name="releasabilities">The releasabilities to display.</param>
+        public ReleasabilityViewModel(IEnumerable<ReleasabilityItemViewModel> releasabilities)
+        {
+            Releasabilities = releasabilities
+                ?? throw new ArgumentNullException(nameof(releasabilities), "Cannot be null");
+        }
 
         /// <summary>
-        /// Gets or sets the name of the <see cref="Releasability"/>.
+        /// Initializes a new instance of the <see cref="ReleasabilityViewModel"/> class.
         /// </summary>
-        [Required]
-        [MaxLength(Releasability.NameMaxLength, ErrorMessage = "{0} cannot exceed {1} characters.")]
-        public string Name { get; set; }
+        /// <remarks>Required for EF model binding.</remarks>
+        public ReleasabilityViewModel()
+        {
+        }
 
         /// <summary>
-        /// Gets or sets the members that belong to the <see cref="Releasability"/>.
+        /// Gets the releasabilities to display.
         /// </summary>
-        public ReleasabilityMembersViewModel Members { get; set; }
-            = new ReleasabilityMembersViewModel();
+        public IEnumerable<ReleasabilityItemViewModel> Releasabilities { get; private set; }
 
         /// <summary>
-        /// Gets a value indicating whether the <see cref="Releasability"/> can be modified.
+        /// Gets or sets a value indicating whether the current user is a super user.
         /// </summary>
-        public bool CanModify => Name != Releasability.NoneReleasabilityName;
+        public bool IsSuperUser { get; set; }
     }
 }

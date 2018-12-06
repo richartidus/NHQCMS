@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new ReleasabilityViewModel()
+                new ReleasabilityItemViewModel()
                 {
                     Name = "EAPC", Members = new ReleasabilityMembersViewModel()
                         {
@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                             }
                         }
                 },
-                new ReleasabilityViewModel()
+                new ReleasabilityItemViewModel()
                 {
                     Name = "Pfp", Members = new ReleasabilityMembersViewModel()
                         {
@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new ReleasabilityViewModel()
+                new ReleasabilityItemViewModel()
                 {
                     Name = "EAPC",
                     Members =
@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                         }
                     }
                 },
-                new ReleasabilityViewModel()
+                new ReleasabilityItemViewModel()
                 {
                     Name = "PfP",
                     Members =
@@ -213,7 +213,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new ReleasabilityViewModel()
+                new ReleasabilityItemViewModel()
                 {
                     Name = "EAPC",
                     Members =
@@ -231,7 +231,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                         }
                     }
                 },
-                new ReleasabilityViewModel()
+                new ReleasabilityItemViewModel()
                 {
                     Name = "PfP",
                     Members =
@@ -283,7 +283,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// </summary>
         /// <param name="passedObject">The object to be checked</param>
         /// <param name="model">The model used to determine if the community was selected or not</param>
-        private static void AssertIfCommunityExists(Releasability passedObject, ReleasabilityViewModel model)
+        private static void AssertIfCommunityExists(Releasability passedObject, ReleasabilityItemViewModel model)
         {
             foreach (var community in model.Members.CommunitiesList)
             {
@@ -313,7 +313,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// </summary>
         /// <param name="passedObject">The object to be checked</param>
         /// <param name="model">The model used to determine if the nation was selected or not</param>
-        private static void AssertIfNationExists(Releasability passedObject, ReleasabilityViewModel model)
+        private static void AssertIfNationExists(Releasability passedObject, ReleasabilityItemViewModel model)
         {
             foreach (var nation in model.Members.NationsList)
             {
