@@ -6,9 +6,11 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityMembersEditor;
 using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.App.Web.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -36,7 +38,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
             var mockReleasabilityRepo = RepositoryMockingHelpers
                 .GetMockedRepositoryWithSamples<GenericRepository<Releasability>, Releasability>(existingReleasabilities);
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+
             mockContext.RegisterMockRepository(mockReleasabilityRepo.Object);
+            mockContext.RegisterMockRepository(userRepo.Object);
 
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
@@ -44,6 +53,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<IReleasabilityService>(),
                 new ReleasabilityViewModelBuilder(ReleasabilityMembersViewModelBuilderMocker.GetMockedBuilder()),
                 new ReleasabilityDomainModelBuilder(mockContext.Object));
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var view = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", view.ViewName);

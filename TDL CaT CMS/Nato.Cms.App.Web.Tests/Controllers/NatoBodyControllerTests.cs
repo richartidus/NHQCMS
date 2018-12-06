@@ -6,8 +6,10 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.NatoBodies;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -80,15 +82,23 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var repository = new Mock<GenericRepository<NatoBody>>();
             repository
-                .Setup(r => r.Get(false))
-                .Returns(natoBodies);
+                .Setup(r => r.UnderlyingDbSet(false))
+                .Returns(natoBodies.AsQueryable());
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
+            _mockUnitOfWork.RegisterMockRepository(userRepo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var viewResult = controller.Index() as ViewResult;
-            var viewModel = viewResult.Model as IEnumerable<NatoBodyViewModel>;
+            var viewModel = viewResult.Model as NatoBodyViewModel;
 
-            Assert.AreEqual(2, viewModel.Count());
+            Assert.AreEqual(2, viewModel.Bodies.Count());
         }
 
         /// <summary>
@@ -104,15 +114,23 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var repository = new Mock<GenericRepository<NatoBody>>();
             repository
-                .Setup(r => r.Get(false))
-                .Returns(natoBodies);
+                .Setup(r => r.UnderlyingDbSet(false))
+                .Returns(natoBodies.AsQueryable());
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
+            _mockUnitOfWork.RegisterMockRepository(userRepo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var viewResult = controller.Index() as ViewResult;
-            var viewModel = viewResult.Model as IEnumerable<NatoBodyItemViewModel>;
+            var viewModel = viewResult.Model as NatoBodyViewModel;
 
-            var item = viewModel.First();
+            var item = viewModel.Bodies.First();
 
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Id, item.Id);
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Name, item.Name);

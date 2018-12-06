@@ -6,6 +6,7 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Nations;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -157,13 +158,20 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void IndexAction_Test()
         {
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+            mockRepositoryFacade.RegisterMockRepository(userRepo.Object);
             var controller = NewNationController(mockRepositoryFacade.Object);
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
-            var model = view.Model as IEnumerable<NationItemViewModel>;
+            var model = view.Model as NationViewModel;
             Assert.IsNotNull(model);
-            Assert.AreEqual(5, model.Count());
+            Assert.AreEqual(5, model.Nations.Count());
         }
 
         /// <summary>

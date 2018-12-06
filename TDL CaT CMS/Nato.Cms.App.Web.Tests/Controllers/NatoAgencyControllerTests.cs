@@ -8,8 +8,10 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.NatoAgencies;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -23,8 +25,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     [TestClass]
     public class NatoAgencyControllerTests
     {
+        /// <summary>
+        /// Gets or sets sample agencies for use in tests.
+        /// </summary>
         private IEnumerable<NatoAgency> SampleAgencies { get; set; }
 
+        /// <summary>
+        /// Initializes the tests.
+        /// </summary>
         [TestInitialize]
         public void Intialise()
         {
@@ -50,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = BuildController(new List<NatoAgency>());
 
             var result = controller.Index() as ViewResult;
-            var viewModel = result.Model as IEnumerable<NatoAgencyItemViewModel>;
+            var viewModel = result.Model as NatoAgencyViewModel;
             Assert.IsNotNull(viewModel);
         }
 
@@ -61,8 +69,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void NatoAgencyIndexAction_ViewModelContainsStoredAgencies()
         {
             var controller = BuildController(SampleAgencies);
-            var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyItemViewModel>>(() => controller.Index());
-            Assert.AreEqual(SampleAgencies.Count(), model.Count());
+            var model = RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Index());
+            Assert.AreEqual(SampleAgencies.Count(), model.Agencies.Count());
         }
 
         /// <summary>
@@ -72,9 +80,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void NatoAgencyIndexAction_ViewModelPropertiesPopulated()
         {
             var controller = BuildController(SampleAgencies);
-            var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyItemViewModel>>(() => controller.Index());
+            var model = RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Index());
 
-            var agencyViewModel = model.ElementAt(0);
+            var agencyViewModel = model.Agencies.ElementAt(0);
             var domainModel = SampleAgencies.ElementAt(0);
 
             AssertViewModelPropertiesMatchDomainModel(domainModel, agencyViewModel);
@@ -93,6 +101,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             AssertViewModelPropertiesMatchDomainModel(domainModel, model);
         }
 
+        /// <summary>
+        /// Ensures that the view model properties match the domain model.
+        /// </summary>
+        /// <param name="domainModel">The domain model to check.</param>
+        /// <param name="agencyViewModel">The view model to check.</param>
         private static void AssertViewModelPropertiesMatchDomainModel(
             NatoAgency domainModel,
             NatoAgencyItemViewModel agencyViewModel)
@@ -106,6 +119,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <summary>
         /// Builds controller for tests
         /// </summary>
+        /// <param name="sampleAgencies">The sample agencies to register the mock repo with.</param>
+        /// <returns>A built controller for use in tests.</returns>
         private NatoAgencyController BuildController(IEnumerable<NatoAgency> sampleAgencies)
         {
             var unitOfWork = new Mock<UnitOfWork>();
@@ -121,10 +136,18 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var documentOwnerRepo = RepositoryMockingHelpers
                 .GetMockedRepositoryWithSamples<GenericRepository<NatoBody>, NatoBody>(natoBodies);
 
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+
             unitOfWork.RegisterMockRepository(agencyRepo.Object);
             unitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
+            unitOfWork.RegisterMockRepository(userRepo.Object);
 
             var controller = new NatoAgencyController(MockObject.Get<ILogger>(), unitOfWork.Object);
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             return controller;
         }
@@ -132,7 +155,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <summary>
         /// Executes the controller action and returns the view model
         /// </summary>
-        /// <param name="controller">Controller to act on</param>
+        /// <param name="controllerAction">Controller to act on</param>
         /// <returns>Model retrieved from action</returns>
         private TModel RetrieveModelFromControllerAction<TModel>(Expression<Func<ActionResult>> controllerAction)
             where TModel : class
