@@ -1,12 +1,13 @@
 ﻿using System.Collections.Generic;
-using System.Net;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.SupportStaffs;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -28,11 +29,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void SupportStaffIndex_Test()
         {
+
             var controller = GetSupportStaffControllerWithMocks();
 
             var result = controller.Index() as ViewResult;
 
-            Assert.IsInstanceOfType(result.Model, typeof(IEnumerable<SupportStaffViewModel>));
+            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
         }
 
         /// <summary>
@@ -45,7 +47,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var result = controller.New() as ViewResult;
 
-            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
+            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffItemViewModel));
         }
 
         /// <summary>
@@ -57,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var participatingEntityRepo = RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<SupportStaff>, SupportStaff>();
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
 
-            var supportStaff = new SupportStaffViewModel
+            var supportStaff = new SupportStaffItemViewModel
             {
                 Name = "Data Link Support Staff",
                 Abbreviation = "DLSS"
@@ -77,14 +79,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
-            var supportStaff = new SupportStaffViewModel();
+            var supportStaff = new SupportStaffItemViewModel();
 
             controller.ModelState.AddModelError(string.Empty, "Testing incorrect model state.");
             var result = controller.New(supportStaff) as ViewResult;
 
             participatingEntityRepo.Verify(repo => repo.Save(It.IsAny<SupportStaff>()), Times.Never);
             Assert.AreEqual("New", result.ViewName);
-            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
+            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffItemViewModel));
         }
 
         /// <summary>
@@ -97,7 +99,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var result = controller.Update(1) as ViewResult;
 
-            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
+            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffItemViewModel));
         }
 
         /// <summary>
@@ -136,7 +138,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Setup(repo => repo.Save(It.IsAny<SupportStaff>()))
                 .Callback<SupportStaff>(passedParam => passedId = passedParam.Id);
 
-            var supportStaff = new SupportStaffViewModel
+            var supportStaff = new SupportStaffItemViewModel
             {
                 Id = expectedId,
                 Name = "Data Link Support Staff",
@@ -158,14 +160,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
-            var supportStaff = new SupportStaffViewModel();
+            var supportStaff = new SupportStaffItemViewModel();
 
             controller.ModelState.AddModelError(string.Empty, "Testing incorrect model state.");
             var result = controller.Update(supportStaff) as ViewResult;
 
             participatingEntityRepo.Verify(repo => repo.Save(It.IsAny<SupportStaff>()), Times.Never);
 
-            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
+            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffItemViewModel));
         }
 
         /// <summary>
@@ -174,13 +176,20 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <returns>Controller with mocked repositories.</returns>
         private SupportStaffController GetSupportStaffControllerWithMocks()
         {
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
             var repositoryMocker = UnitOfWorkMocker.MockUnitOfWork();
             repositoryMocker.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
+            repositoryMocker.RegisterMockRepository(userRepo.Object);
             var controller = new SupportStaffController(
                 MockObject.Get<ILogger>(),
                 repositoryMocker.Object,
                 MockObject.Get<ISharePointWebService>(),
                 MockObject.Get<PermissionChecker>());
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             return controller;
         }
