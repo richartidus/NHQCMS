@@ -797,6 +797,9 @@
     <Content Include="Views\Shared\DisplayTemplates\MyGroupCollaborationsPartial.cshtml" />
     <Content Include="Views\Documents\_DocumentUnderCommentOrSilenceRowPartial.cshtml" />
     <Content Include="Views\CmsGlobalRole\Index.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModelReadonly.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModelReadonly.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModelReadonly.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

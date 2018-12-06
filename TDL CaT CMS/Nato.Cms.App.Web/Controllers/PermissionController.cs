@@ -47,10 +47,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Form containing permissions matrix.</returns>
         [HttpGet]
-        [RequireSuperUser]
         public ActionResult GlobalMatrix()
         {
-            var model = PopulatePermissionsViewModelProperties(new GlobalPermissionsMatrixViewModel());
+            var model = PopulatePermissionsViewModelProperties(new GlobalPermissionsMatrixViewModel()
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            });
 
             var existingPermissions = GetRepository<GlobalPermission>().Get();
             foreach (var existingPermission in existingPermissions)
