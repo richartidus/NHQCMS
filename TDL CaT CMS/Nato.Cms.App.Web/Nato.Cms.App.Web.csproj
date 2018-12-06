@@ -678,6 +678,7 @@
     <Compile Include="Models\Users\AccessRequestViewModelBuilder.cs" />
     <Compile Include="Models\Users\CommonUserViewModelProperties.cs" />
     <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
+    <Compile Include="Models\Users\UserViewModel.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependencyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoFileServiceDependencyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />

@@ -382,14 +382,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// Loads the Index view containing a list of Users.
         /// </summary>
         /// <returns>View containing User page.</returns>
-        [RequireSuperUser]
         public ActionResult Index()
         {
-            var viewModels = GetRepository<User>()
+            var users = GetRepository<User>()
                 .Get()
                 .Select(user => new UserRowViewModel(user));
 
-            return View("Index", viewModels);
+            var viewModel = new UserViewModel(users)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Index", viewModel);
         }
 
         /// <summary>
