@@ -156,7 +156,6 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     IsNationalCoViceChairman = false,
                     IsDgims = false,
                     IsLastiHubPublishingMember = false,
-                    User = UserModels.GetValidUserWithAccount(1)
                 };
             }
             else
@@ -168,7 +167,6 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     IsNationalCoViceChairman = true,
                     IsDgims = true,
                     IsLastiHubPublishingMember = true,
-                    User = UserModels.GetValidUserWithAccount(1)
                 };
             }
 
@@ -187,8 +185,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             {
                 returnResult = new DeleteUserDocumentOriginatorRequest()
                 {
-                    OriginatorsDocuments = new List<ImsDocument>(),
-                    User = UserModels.GetValidUserWithAccount(1)
+                    OriginatorsDocuments = new List<ImsDocument>()
                 };
             }
             else
@@ -200,8 +197,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                         DocumentModels.GetValidImsmDocument(1),
                         DocumentModels.GetValidImsmDocument(2),
                         DocumentModels.GetValidImsmDocument(3)
-                    },
-                    User = DocumentModels.GetValidImsmDocument().OriginatingUser
+                    }
                 };
             }
 
@@ -220,7 +216,6 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             {
                 returnResult = new DeleteUserHeadOfBranchRequest()
                 {
-                    User = UserModels.GetValidUserWithAccount(1),
                     BranchesUserIsHeadOf = new List<Branch>()
                 };
             }
@@ -228,7 +223,6 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             {
                 returnResult = new DeleteUserHeadOfBranchRequest()
                 {
-                    User = UserModels.GetValidUserWithAccount(1),
                     BranchesUserIsHeadOf = new List<Branch>()
                     {
                         new Branch()

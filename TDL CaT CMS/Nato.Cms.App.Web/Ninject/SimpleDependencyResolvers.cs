@@ -120,6 +120,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserChecksViewModelBuilder>().To<DeleteUserChecksViewModelBuilder>();
             Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
+            Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();
             Bind<IDeleteUserHeadOfBranchViewModelBuilder>().To<DeleteUserHeadOfBranchViewModelBuilder>();
         }
     }

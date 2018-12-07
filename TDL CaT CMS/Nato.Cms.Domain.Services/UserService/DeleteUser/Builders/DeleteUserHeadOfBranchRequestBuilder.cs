@@ -1,4 +1,4 @@
-﻿using System;
+﻿ using System;
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -66,10 +66,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             Validate();
             return new DeleteUserHeadOfBranchRequest()
             {
-                User = _user,
                 BranchesUserIsHeadOf = _branchService.GetAll(true)
                 .Where(b => b.BranchHead.Id == _user.Id)
-                .AsEnumerable()
                 .ToList()
             };
         }

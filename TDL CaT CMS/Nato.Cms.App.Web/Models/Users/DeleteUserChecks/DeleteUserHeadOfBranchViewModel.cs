@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
@@ -25,7 +24,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 
             Branches = deleteUserHeadOfBranchRequest.BranchesUserIsHeadOf
                 .Select(branch => new DeleteUserHeadOfBranchItemViewModel(branch));
-            UserId = deleteUserHeadOfBranchRequest.User.Id;
         }
 
         /// <summary>

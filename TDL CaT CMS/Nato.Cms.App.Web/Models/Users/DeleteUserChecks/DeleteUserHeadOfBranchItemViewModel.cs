@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 
             BranchId = branch.Id;
             BranchName = branch.Name;
-            HeadOfBranchFullName = branch.BranchHead.FullName;
+            HeadOfBranchFullName = branch.BranchHead.DisplayName;
 
         }
 

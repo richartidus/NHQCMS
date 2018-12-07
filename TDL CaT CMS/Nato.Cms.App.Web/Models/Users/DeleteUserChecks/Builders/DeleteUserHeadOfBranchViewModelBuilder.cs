@@ -32,14 +32,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IBranchService _branchService;
 
         /// <summary>
-        /// The <see cref="User"/> to validate and build the <see cref="DeleteUserHeadOfBranchViewModel"/> for.
-        /// </summary>
-        private User _user;
-
-        /// <summary>
         /// The domain model to build the <see cref="DeleteUserHeadOfBranchViewModel"/> with.
         /// </summary>
         private DeleteUserHeadOfBranchRequest _domainModel;
+
+        /// <summary>
+        /// The <see cref="User"/> being deleted.
+        /// </summary>
+        private User _user;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserHeadOfBranchViewModelBuilder"/> class.
@@ -107,7 +107,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             }
             else
             {
-                viewModel = new DeleteUserHeadOfBranchViewModel(_domainModel);
+                viewModel = new DeleteUserHeadOfBranchViewModel(_domainModel)
+                {
+                    UserId = _user.Id
+                };
             }
 
             return viewModel;
@@ -118,10 +121,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         public void Validate()
         {
-            if (_user == null
-                && _domainModel == null)
+            if (_user == null)
             {
-                throw new BuilderException($"{nameof(SetUser)} or {nameof(SetDomainModel)} not called", $"{nameof(_user)} and {nameof(_domainModel)}");
+                throw new BuilderException($"{nameof(SetUser)} not called", nameof(_user));
             }
         }
     }

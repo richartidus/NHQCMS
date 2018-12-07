@@ -25,7 +25,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             Documents = deleteUserDocumentOriginatorRequest
                 .OriginatorsDocuments
                 .Select(document => new DeleteUserDocumentOriginatorItemViewModel(document));
-            UserId = deleteUserDocumentOriginatorRequest.User.Id;
         }
 
         /// <summary>

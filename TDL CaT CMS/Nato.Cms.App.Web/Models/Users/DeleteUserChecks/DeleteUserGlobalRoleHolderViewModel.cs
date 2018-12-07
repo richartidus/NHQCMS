@@ -23,7 +23,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 throw new ArgumentNullException(nameof(deleteUserGlobalRoleRequest), "Cannot be null");
             }
 
-            UserId = deleteUserGlobalRoleRequest.User.Id;
             IsDirector = deleteUserGlobalRoleRequest.IsDirector;
             IsDeputyDirector = deleteUserGlobalRoleRequest.IsDeputyDirector;
             IsNationalCoViceChairman = deleteUserGlobalRoleRequest.IsNationalCoViceChairman;
