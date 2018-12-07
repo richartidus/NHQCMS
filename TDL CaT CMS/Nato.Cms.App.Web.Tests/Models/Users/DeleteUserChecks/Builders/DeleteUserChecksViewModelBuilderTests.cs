@@ -43,6 +43,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             _mockGlobalRoleHolderBuilder = new Mock<IDeleteUserGlobalRoleHolderViewModelBuilder>();
             _mockDocumentOriginatorBuilder = new Mock<IDeleteUserDocumentOriginatorViewModelBuilder>();
+            _mockHeadOfBranchModelBuilder = new Mock<IDeleteUserHeadOfBranchViewModelBuilder>();
 
             _mockGlobalRoleHolderBuilder.CallBase = true;
             _mockDocumentOriginatorBuilder.CallBase = true;
@@ -51,6 +52,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockGlobalRoleHolderBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserGlobalRoleRequest>())).Returns(_mockGlobalRoleHolderBuilder.Object);
             _mockDocumentOriginatorBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockDocumentOriginatorBuilder.Object);
             _mockDocumentOriginatorBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserDocumentOriginatorRequest>())).Returns(_mockDocumentOriginatorBuilder.Object);
+            _mockHeadOfBranchModelBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockHeadOfBranchModelBuilder.Object);
+            _mockHeadOfBranchModelBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserHeadOfBranchRequest>())).Returns(_mockHeadOfBranchModelBuilder.Object);
         }
 
         /// <summary>
@@ -79,7 +82,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(new Mock<IDeleteUserGlobalRoleHolderViewModelBuilder>().Object, null,new Mock<IDeleteUserHeadOfBranchViewModelBuilder>().Object);
+                var builder = new DeleteUserChecksViewModelBuilder(new Mock<IDeleteUserGlobalRoleHolderViewModelBuilder>().Object, null, new Mock<IDeleteUserHeadOfBranchViewModelBuilder>().Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -102,7 +105,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
             catch (BuilderException ex)
             {
-                Assert.AreEqual("_user and _domainModel", ex.ParamName);
+                Assert.AreEqual("_user", ex.ParamName);
             }
         }
 
@@ -120,7 +123,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
             catch (BuilderException ex)
             {
-                Assert.AreEqual("_user and _domainModel", ex.ParamName);
+                Assert.AreEqual("_user", ex.ParamName);
             }
         }
 

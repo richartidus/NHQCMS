@@ -16,12 +16,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     public class DeleteUserHeadOfBranchRequestBuilder : IDeleteUserHeadOfBranchRequestBuilder
     {
         /// <summary>
-        /// Validator to get details from
-        /// </summary>
-        private readonly IDeleteUserHeadOfBranchValidator _validator;
-
-
-        /// <summary>
         /// Service for interaction with <see cref="Branch"/> entitities.
         /// </summary>
         private readonly IBranchService _branchService;
@@ -34,14 +28,10 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserHeadOfBranchRequestBuilder"/> class.
         /// </summary>
-        /// <param name="validator">The <see cref="DeleteUserHeadOfBranchValidator"/> to set.</param>
         /// <param name="branchService">Service to interact with <see cref="Branch"/> entities.</param>
         public DeleteUserHeadOfBranchRequestBuilder(
-            DeleteUserHeadOfBranchValidator validator,
             IBranchService branchService)
         {
-            _validator = validator
-                ?? throw new ArgumentNullException(nameof(validator), "Cannot be null");
             _branchService = branchService
                 ?? throw new ArgumentNullException(nameof(branchService), "Cannot be null");
         }

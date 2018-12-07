@@ -123,6 +123,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 {
                     DocumentOriginatorCheck = GetDocumentOriginatorRequest(),
                     GlobalRoleCheck = GetGlobalRoleRequest(),
+                    HeadOfBranchCheck = GetHeadOfBranchRequest(),
                     User = UserModels.GetValidUserWithAccount(1)
                 };
             }
@@ -132,6 +133,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 {
                     DocumentOriginatorCheck = GetDocumentOriginatorRequest(false),
                     GlobalRoleCheck = GetGlobalRoleRequest(false),
+                    HeadOfBranchCheck = GetHeadOfBranchRequest(),
                     User = UserModels.GetValidUserWithAccount(1)
                 };
             }
@@ -227,12 +229,56 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     {
                         new Branch()
                         {
-                            Name = "2WC",
-                            BranchHead = UserModels.GetValidUserWithAccount(1)
+                            Name = "N3C",
+                            BranchHead = UserModels.GetValidUserWithAccount(2)
                         }
                     }
                 };
             }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in tests.
+        /// </summary>
+        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a valid model or not.</param>
+        /// <returns>A <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in test.</returns>
+        public static DeleteUserHeadOfBranchViewModel GetHeadOfBranchViewModel(bool validToBeDeleted = true)
+        {
+            var returnResult = new DeleteUserHeadOfBranchViewModel();
+            if (validToBeDeleted)
+            {
+                returnResult = new DeleteUserHeadOfBranchViewModel()
+                {
+                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>()
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserHeadOfBranchViewModel()
+                {
+                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>()
+                    {
+                        new DeleteUserHeadOfBranchItemViewModel(new Branch()
+                        {
+                            Name = "N3C",
+                            BranchHead = UserModels.GetValidUserWithAccount(2)
+                        }),
+                        new DeleteUserHeadOfBranchItemViewModel(new Branch()
+                        {
+                            Name = "N3B",
+                            BranchHead = UserModels.GetValidUserWithAccount(2)
+                        }),
+                        new DeleteUserHeadOfBranchItemViewModel(new Branch()
+                        {
+                            Name = "N3C",
+                            BranchHead = UserModels.GetValidUserWithAccount(2)
+                        })
+                    }
+                };
+            }
+
             return returnResult;
         }
     }

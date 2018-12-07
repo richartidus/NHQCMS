@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockHeadOfBranchBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockHeadOfBranchBuilder.Object);
             _mockHeadOfBranchBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetHeadOfBranchRequest());
 
-            _builderToTest = new DeleteUserRequestBuilder(_mockGlobalRoleBuilder.Object, _mockDocumentOriginatorBuilder.Object,_mockHeadOfBranchBuilder.Object);
+            _builderToTest = new DeleteUserRequestBuilder(_mockGlobalRoleBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchBuilder.Object);
         }
 
         /// <summary>
@@ -91,6 +91,25 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("documentOriginatorRequestBuilder", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when you call <see cref="DeleteUserRequestBuilder"/> and give it null <see cref="IDeleteUserHeadOfBranchRequestBuilder"/> it throws a <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullDeleteUserHeadOfBranchRequestBuild_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var documentBuilderParameter = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
+                var globalRolebuilderParameter = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
+                var builder = new DeleteUserRequestBuilder(globalRolebuilderParameter.Object, documentBuilderParameter.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual(ex.ParamName, "deleteUserHeadOfBranchRequestBuilder");
             }
         }
 
@@ -152,6 +171,20 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                 .Build();
 
             Assert.IsNotNull(deleteUserRequest.DocumentOriginatorCheck);
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserRequestBuilder.Build"/>, the builder also builds the <see cref="DeleteUserHeadOfBranchRequest"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_BuildHeadOfBranchCheck()
+        {
+            var user = UserModels.GetValidUserWithAccount(1);
+            var deleteUserRequest = _builderToTest
+                .SetUser(user)
+                .Build();
+
+            Assert.IsNotNull(deleteUserRequest.HeadOfBranchCheck);
         }
     }
 }

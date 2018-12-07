@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         public DeleteUserHeadOfBranchValidator(IBranchService branchService)
         {
             _branchService = branchService
-                ?? throw new ArgumentException(nameof(IBranchService), "cannot be null");
+                ?? throw new ArgumentNullException(nameof(branchService), "cannot be null");
         }
 
         /// <summary>
