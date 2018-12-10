@@ -54,6 +54,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             Validate();
             return new DeleteUserGlobalRoleRequest()
             {
+                UserId = _user.Id,
                 IsDirector = _validator.IsDirector(_user),
                 IsDeputyDirector = _validator.IsDeputyDirector(_user),
                 IsNationalCoViceChairman = _validator.IsNationalCoViceChairman(_user),

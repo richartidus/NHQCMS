@@ -9,5 +9,10 @@
         /// Gets a value indicating whether an action is required.
         /// </summary>
         public abstract bool IsValid { get; }
+
+        /// <summary>
+        /// Gets or sets the Id of the user being deleted.
+        /// </summary>
+        public int UserId { get; set; }
     }
 }
