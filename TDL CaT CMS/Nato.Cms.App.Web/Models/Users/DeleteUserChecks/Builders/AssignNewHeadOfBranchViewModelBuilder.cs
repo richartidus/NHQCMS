@@ -17,11 +17,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class AssignNewHeadOfBranchViewModelBuilder : IAssignNewHeadOfBranchViewModelBuilder
     {
         /// <summary>
-        /// Service for deleting user.
-        /// </summary>
-        private readonly IDeleteUserService _deleteUserService;
-
-        /// <summary>
         /// Service to interact with user entitites.
         /// </summary>
         private IUserService _userService;

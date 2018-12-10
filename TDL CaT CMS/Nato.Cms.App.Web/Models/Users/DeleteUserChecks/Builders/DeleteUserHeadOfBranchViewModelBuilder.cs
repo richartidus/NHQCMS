@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 };
                 if (_validator.IsValid(_user) == false)
                 {
-                    viewModel.Branches = _branchService.GetAll()
+                    viewModel.Branches = _branchService.GetAll(true)
                         .Where(b => b.BranchHead == _user)
                         .Select(branch => new DeleteUserHeadOfBranchItemViewModel(branch))
                         .ToList();
