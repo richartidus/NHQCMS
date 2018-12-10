@@ -66,7 +66,8 @@ namespace Nato.Cms.App.Web.Models.Users
             get
             {
                 return GlobalRoleHolderModel.ActionsRequired +
-                    DocumentOriginatorCheckModel.ActionsRequired + DeleteUserHeadOfBranchViewModel.ActionsRequired;
+                    DocumentOriginatorCheckModel.ActionsRequired +
+                    DeleteUserHeadOfBranchViewModel.ActionsRequired;
             }
         }
     }

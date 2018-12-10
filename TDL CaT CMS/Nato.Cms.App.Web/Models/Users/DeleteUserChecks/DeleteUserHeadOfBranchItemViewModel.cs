@@ -1,8 +1,8 @@
 ﻿using System;
-using Nato.Cms.Common.Helpers;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 using BranchEntity = Nato.Cms.Domain.Models.Branch;
+
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
@@ -30,6 +30,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets the Id of the branch.
         /// </summary>
+        [Required]
         public int? BranchId { get; private set; }
 
         /// <summary>

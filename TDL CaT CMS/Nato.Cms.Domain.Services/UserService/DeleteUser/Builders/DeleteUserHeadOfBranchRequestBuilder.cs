@@ -58,7 +58,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             {
                 BranchesUserIsHeadOf = _branchService.GetAll(true)
                 .Where(b => b.BranchHead.Id == _user.Id)
-                .ToList()
+                .ToList(),
+                UserId = _user.Id
             };
         }
 

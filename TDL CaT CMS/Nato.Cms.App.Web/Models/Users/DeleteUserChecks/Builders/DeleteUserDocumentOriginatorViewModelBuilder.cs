@@ -94,10 +94,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             }
             else
             {
-                viewModel = new DeleteUserDocumentOriginatorViewModel(_domainModel)
-                {
-                    UserId = _user.Id
-                };
+                viewModel = new DeleteUserDocumentOriginatorViewModel(_domainModel);
             }
 
             return viewModel;

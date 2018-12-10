@@ -56,8 +56,20 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockHeadOfBranchValidator = new Mock<IDeleteUserHeadOfBranchValidator>();
             _mockDeleteUserService = new Mock<IDeleteUserService>();
             _mockBranchService = new Mock<IBranchService>();
-            var user = UserModels.GetValidUserWithAccount(1);
+            _headOfBranch = UserModels.GetValidUserWithAccount(2);
+            var branches = new List<Branch>();
+            for (int i = 0; i < 3; i++)
+            {
+                var branch = new Branch()
+                {
+                    Name = "TestBranch" + i,
+                    BranchHead = _headOfBranch
+                };
+                branches.Add(branch);
+            }
 
+            _mockBranchService.Setup(s => s.GetAll(true)).Returns(branches.AsQueryable());
+            _builderToTest = new DeleteUserHeadOfBranchViewModelBuilder(_mockHeadOfBranchValidator.Object, _mockDeleteUserService.Object, _mockBranchService.Object);
         }
 
         /// <summary>
@@ -98,7 +110,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// Ensures that when instantiating the <see cref="DeleteUserHeadOfBranchViewModelBuilder"/> and giving it null <see cref="IDeleteUserService"/> it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullUserService_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullDeleteUserService_ThrowsArgumentNullException()
         {
             try
             {
@@ -129,43 +141,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/> without setting the <see cref="DeleteUserHeadOfBranchRequest"/> it throws a <see cref="BuilderException"/>
-        /// </summary>
-        [TestMethod]
-        public void Build_WithoutSettingDomainModel_ThrowsBuilderException()
-        {
-            try
-            {
-                var viewModel = GetInstantiatedBuilder()
-                    .Build();
-                Assert.Fail($"{nameof(BuilderException)} was not thrown");
-            }
-            catch (BuilderException ex)
-            {
-                Assert.AreEqual("_user", ex.ParamName);
-            }
-        }
-
-        /// <summary>
         /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given a <see cref="User"/> that is a <see cref="Branch.BranchHead"/>, it returns the <see cref="DeleteUserHeadOfBranchViewModel"/> with actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserWithThatIsHeadOfBranch_ReturnsViewModelWithRequiredActions()
         {
-            _headOfBranch = UserModels.GetValidUserWithAccount(2);
-            var branches = new List<Branch>();
-            for (int i = 0; i < 3; i++)
-            {
-                var branch = new Branch()
-                {
-                    Name = "TestBranch" + i,
-                    BranchHead = _headOfBranch
-                };
-                branches.Add(branch);
-            }
-
-            _mockBranchService.Setup(s => s.GetAll(true)).Returns(branches.AsQueryable());
-            _builderToTest = new DeleteUserHeadOfBranchViewModelBuilder(_mockHeadOfBranchValidator.Object, _mockDeleteUserService.Object, _mockBranchService.Object);
             var viewModel = _builderToTest
                 .SetUser(_headOfBranch)
                 .Build();
@@ -197,7 +177,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given a valid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
-        public void Build_GivenInvalidViewModel_ReturnsViewModelWithoutRequiredActions()
+        public void Build_GivenValidViewModel_ReturnsViewModelWithoutRequiredActions()
         {
             var user = UserModels.GetValidUserWithAccount(2);
             var viewModel = GetInstantiatedBuilder()
@@ -212,10 +192,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given a valid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
+        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given aa invalid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
-        public void Build_GivenValidViewModel_ReturnsViewModelWitRequiredActions()
+        public void Build_GivenInValidViewModel_ReturnsViewModelWitRequiredActions()
         {
             var user = UserModels.GetValidUserWithAccount(2);
             var viewModel = GetInstantiatedBuilder()

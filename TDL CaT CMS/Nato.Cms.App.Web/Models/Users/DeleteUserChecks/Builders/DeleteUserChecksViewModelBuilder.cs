@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     UserId = _user.Id,
                     GlobalRoleHolderModel = BuildGlobalRoleHolderViewModel(),
                     DocumentOriginatorCheckModel = BuildDocumentOriginatorCheckViewModel(),
-                    DeleteUserHeadOfBranchViewModel = BuildUserDeleteUserHeadOfBranchViewModel()
+                    DeleteUserHeadOfBranchViewModel = BuildHeadOfBranchViewModel()
                 };
             }
             else
@@ -155,7 +155,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// Method for building and returning the <see cref="DeleteUserHeadOfBranchViewModel"/>.
         /// </summary>
         /// <returns>A built <see cref="DeleteUserHeadOfBranchViewModel"/>.</returns>
-        private DeleteUserHeadOfBranchViewModel BuildUserDeleteUserHeadOfBranchViewModel()
+        private DeleteUserHeadOfBranchViewModel BuildHeadOfBranchViewModel()
         {
             var viewModel = default(DeleteUserHeadOfBranchViewModel);
             if (_domainModel == null)

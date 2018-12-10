@@ -81,10 +81,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             }
             else
             {
-                viewModel = new DeleteUserGlobalRoleHolderViewModel(_domainModel)
-                {
-                    UserId = _user.Id
-                };
+                viewModel = new DeleteUserGlobalRoleHolderViewModel(_domainModel);
             }
 
             return viewModel;
