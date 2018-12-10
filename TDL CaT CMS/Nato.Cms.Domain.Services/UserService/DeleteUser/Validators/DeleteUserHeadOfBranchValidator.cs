@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         public override bool IsValid(User user)
         {
             return _branchService.GetAll().
-                Any(b => b.BranchHead.Id != user.Id);
+                Any(b => b.BranchHead.Id == user.Id) == false;
         }
     }
 }
