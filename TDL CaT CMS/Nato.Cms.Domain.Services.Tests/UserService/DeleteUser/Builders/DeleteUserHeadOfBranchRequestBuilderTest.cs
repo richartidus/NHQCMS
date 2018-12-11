@@ -23,7 +23,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         /// </summary>
         private DeleteUserHeadOfBranchRequestBuilder _builderToTest;
 
-
         /// <summary>
         /// A mock <see cref="IBranchService"/> to use in tests.
         /// </summary>
@@ -70,7 +69,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual(ex.ParamName, "branchService");
+                Assert.AreEqual("branchService", ex.ParamName);
             }
         }
 

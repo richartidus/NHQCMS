@@ -64,9 +64,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         {
             try
             {
-                var builderParameter = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
-                var headOfBranchParameter = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
-                var builder = new DeleteUserRequestBuilder(null, builderParameter.Object, headOfBranchParameter.Object);
+                var builder = new DeleteUserRequestBuilder(null, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -83,9 +81,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         {
             try
             {
-                var builderParameter = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
-                var headOfBranchParameter = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
-                var builder = new DeleteUserRequestBuilder(builderParameter.Object, null, headOfBranchParameter.Object);
+                var builder = new DeleteUserRequestBuilder(_mockGlobalRoleBuilder.Object, null, _mockHeadOfBranchBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -102,9 +98,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         {
             try
             {
-                var documentBuilderParameter = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
-                var globalRolebuilderParameter = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
-                var builder = new DeleteUserRequestBuilder(globalRolebuilderParameter.Object, documentBuilderParameter.Object, null);
+                var builder = new DeleteUserRequestBuilder(_mockGlobalRoleBuilder.Object, _mockDocumentOriginatorBuilder.Object, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)

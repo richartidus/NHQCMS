@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserChecksViewModel"/> for use in tests.
         /// </summary>
-        /// <param name="valid">Parameter to specify whether to return a valid model or not.</param>
+        /// <param name="valid">Parameter to specify whether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserChecksViewModel"/> for use in tests.</returns>
         public static DeleteUserChecksViewModel GetDeleteUserChecksViewModel(bool valid = true)
         {
@@ -43,12 +43,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserGlobalRoleHolderViewModel"/> for use in tests.
         /// </summary>
-        /// <param name="valid">Parameter to specify whether to return a valid model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserGlobalRoleHolderViewModel"/> for use in tests.</returns>
-        public static DeleteUserGlobalRoleHolderViewModel GetGlobalRoleHolderViewModel(bool valid = true)
+        public static DeleteUserGlobalRoleHolderViewModel GetGlobalRoleHolderViewModel(bool validToBeDeleted = true)
         {
             var returnResult = default(DeleteUserGlobalRoleHolderViewModel);
-            if (valid)
+            if (validToBeDeleted)
             {
                 returnResult = new DeleteUserGlobalRoleHolderViewModel()
                 {
@@ -79,12 +79,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserDocumentOriginatorViewModel"/> for use in tests.
         /// </summary>
-        /// <param name="valid">Parameter to specify whether to return a valid model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserDocumentOriginatorViewModel"/> for use in tests.</returns>
-        public static DeleteUserDocumentOriginatorViewModel GetDocumentOriginatorViewModel(bool valid = true)
+        public static DeleteUserDocumentOriginatorViewModel GetDocumentOriginatorViewModel(bool validToBeDeleted = true)
         {
             var returnResult = default(DeleteUserDocumentOriginatorViewModel);
-            if (valid)
+            if (validToBeDeleted)
             {
                 returnResult = new DeleteUserDocumentOriginatorViewModel()
                 {
@@ -112,12 +112,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserRequest"/> for use in tests.
         /// </summary>
-        /// <param name="valid">Parameter to specify whether to return a valid model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserRequest"/> for use in tests.</returns>
-        public static DeleteUserRequest GetDeleteUserRequest(bool valid = true)
+        public static DeleteUserRequest GetDeleteUserRequest(bool validToBeDeleted = true)
         {
             var returnResult = default(DeleteUserRequest);
-            if (valid)
+            if (validToBeDeleted)
             {
                 returnResult = new DeleteUserRequest()
                 {
@@ -144,12 +144,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserGlobalRoleRequest"/> for use in tests.
         /// </summary>
-        /// <param name="valid">Parameter to specify whether to return a valid model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserGlobalRoleRequest"/> for use in tests.</returns>
-        public static DeleteUserGlobalRoleRequest GetGlobalRoleRequest(bool valid = true)
+        public static DeleteUserGlobalRoleRequest GetGlobalRoleRequest(bool validToBeDeleted = true)
         {
             var returnResult = default(DeleteUserGlobalRoleRequest);
-            if (valid)
+            if (validToBeDeleted)
             {
                 returnResult = new DeleteUserGlobalRoleRequest()
                 {
@@ -158,6 +158,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     IsNationalCoViceChairman = false,
                     IsDgims = false,
                     IsLastiHubPublishingMember = false,
+                    UserId = 1
                 };
             }
             else
@@ -169,6 +170,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     IsNationalCoViceChairman = true,
                     IsDgims = true,
                     IsLastiHubPublishingMember = true,
+                    UserId = 1
                 };
             }
 
@@ -178,16 +180,17 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.
         /// </summary>
-        /// <param name="valid">Parameter to specify whether to return a valid model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.</returns>
-        public static DeleteUserDocumentOriginatorRequest GetDocumentOriginatorRequest(bool valid = true)
+        public static DeleteUserDocumentOriginatorRequest GetDocumentOriginatorRequest(bool validToBeDeleted = true)
         {
             var returnResult = default(DeleteUserDocumentOriginatorRequest);
-            if (valid)
+            if (validToBeDeleted)
             {
                 returnResult = new DeleteUserDocumentOriginatorRequest()
                 {
-                    OriginatorsDocuments = new List<ImsDocument>()
+                    OriginatorsDocuments = new List<ImsDocument>(),
+                    UserId = 1
                 };
             }
             else
@@ -199,7 +202,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                         DocumentModels.GetValidImsmDocument(1),
                         DocumentModels.GetValidImsmDocument(2),
                         DocumentModels.GetValidImsmDocument(3)
-                    }
+                    },
+                    UserId = 1
                 };
             }
 
@@ -209,7 +213,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserHeadOfBranchRequest"/> to be used in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a valid model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.</returns>
         public static DeleteUserHeadOfBranchRequest GetHeadOfBranchRequest(bool validToBeDeleted = true)
         {
@@ -218,7 +222,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             {
                 returnResult = new DeleteUserHeadOfBranchRequest()
                 {
-                    BranchesUserIsHeadOf = new List<Branch>()
+                    BranchesUserIsHeadOf = new List<Branch>(),
+                    UserId = 2
                 };
             }
             else
@@ -232,7 +237,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                             Name = "N3C",
                             BranchHead = UserModels.GetValidUserWithAccount(2)
                         }
-                    }
+                    },
+                    UserId = 2
                 };
             }
 
@@ -242,7 +248,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a valid model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in test.</returns>
         public static DeleteUserHeadOfBranchViewModel GetHeadOfBranchViewModel(bool validToBeDeleted = true)
         {
@@ -251,7 +257,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             {
                 returnResult = new DeleteUserHeadOfBranchViewModel()
                 {
-                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>()
+                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>(),
+                    UserId = 2
                 };
             }
             else
@@ -275,7 +282,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                             Name = "N3C",
                             BranchHead = UserModels.GetValidUserWithAccount(2)
                         })
-                    }
+                    },
+                    UserId = 2
                 };
             }
 

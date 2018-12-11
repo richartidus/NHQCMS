@@ -52,7 +52,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             Validate();
             return new DeleteUserDocumentOriginatorRequest()
             {
-                OriginatorsDocuments = _imsDocumentService.GetOriginatorUserDocuments(_user)
+                OriginatorsDocuments = _imsDocumentService.GetOriginatorUserDocuments(_user),
+                UserId = _user.Id
             };
         }
 

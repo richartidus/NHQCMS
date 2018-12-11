@@ -45,14 +45,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         public DeleteUserChecksViewModelBuilder(
             IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
             IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
-            IDeleteUserHeadOfBranchViewModelBuilder deleteUserHeadOfBranchViewModelBuilder)
+            IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder)
         {
             _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
             _documentOriginatorCheckViewModelBuilder = documentOriginatorViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
-            _deleteUserHeadOfBranchViewModelBuilder = deleteUserHeadOfBranchViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(deleteUserHeadOfBranchViewModelBuilder), "Cannot be null");
+            _deleteUserHeadOfBranchViewModelBuilder = headOfBranchViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(headOfBranchViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>

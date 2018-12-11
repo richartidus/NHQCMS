@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             try
             {
-                DeleteUserHeadOfBranchValidator validator = GetValidator();
+                var validator = new DeleteUserHeadOfBranchValidator(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -84,15 +84,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(_validatorToTest.IsValid(user));
-        }
-
-        /// <summary>
-        /// Gets validator for testing.
-        /// </summary>
-        /// <returns>Validator for testing.</returns>
-        private static DeleteUserHeadOfBranchValidator GetValidator()
-        {
-            return new DeleteUserHeadOfBranchValidator(null);
         }
     }
 }
