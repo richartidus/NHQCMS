@@ -335,6 +335,23 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Force discards the check out of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to force discard check out.</param>
+        public void DraftCheckOutForceDiscard(Revision revision)
+        {
+            // Check the draft exists.
+            if (DraftExists(revision))
+            {
+                // Fetch the revision draft file from SharePoint.
+                var sharePointFile = GetDraftFileDetails(revision);
+
+                // Discard the check out.
+                _sharePointFileHandler.CheckOutDiscard(sharePointFile);
+            }
+        }
+
+        /// <summary>
         /// Gets whether the draft <see cref="Revision"/> is checked out.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
