@@ -82,8 +82,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             var viewModel = default(DeleteUserDocumentOriginatorViewModel);
             if (_domainModel == null)
             {
-                viewModel = new DeleteUserDocumentOriginatorViewModel();
-                viewModel.UserId = _user.Id;
+                viewModel = new DeleteUserDocumentOriginatorViewModel
+                {
+                    UserId = _user.Id
+                };
                 if (_validator.IsValid(_user) == false)
                 {
                     viewModel.Documents = _deleteUserService.GetOriginatorUserDocuments(_user)
@@ -103,10 +105,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private void Validate()
         {
-            if (_user == null &&
-                _domainModel == null)
+            if (_user == null)
             {
-                throw new BuilderException($"{nameof(SetUser)} or {nameof(SetDomainModel)} not called", $"{nameof(_user)} and {nameof(_domainModel)}");
+                throw new BuilderException($"{nameof(SetUser)} not called", nameof(_user));
             }
         }
     }

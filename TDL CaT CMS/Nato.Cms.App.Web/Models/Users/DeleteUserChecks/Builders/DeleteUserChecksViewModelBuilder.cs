@@ -21,6 +21,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private readonly IDeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorCheckViewModelBuilder;
 
+        /// <summary>.
+        /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>
+        /// </summary>
+        private readonly IDeleteUserHeadOfBranchViewModelBuilder _deleteUserHeadOfBranchViewModelBuilder;
+
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
         /// </summary>
@@ -36,14 +41,18 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="globalRoleHolderViewModelBuilder">View model builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</param>
         /// <param name="documentOriginatorViewModelBuilder">View model builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
+        /// <param name="deleteUserHeadOfBranchViewModelBuilder">View model builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
         public DeleteUserChecksViewModelBuilder(
             IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
-            IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder)
+            IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
+            IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder)
         {
             _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
             _documentOriginatorCheckViewModelBuilder = documentOriginatorViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
+            _deleteUserHeadOfBranchViewModelBuilder = headOfBranchViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(headOfBranchViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -81,8 +90,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 viewModel = new DeleteUserChecksViewModel()
                 {
                     UserId = _user.Id,
-                    GlobalRoleHolderModel = BuildGlobalRoleHolderViewModel(),
-                    DocumentOriginatorCheckModel = BuildDocumentOriginatorCheckViewModel()
+                    GlobalRoleHolderViewModel = BuildGlobalRoleHolderViewModel(),
+                    DocumentOriginatorViewModel = BuildDocumentOriginatorCheckViewModel(),
+                    HeadOfBranchViewModel = BuildHeadOfBranchViewModel()
                 };
             }
             else
@@ -109,6 +119,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             else
             {
                 viewModel = _globalRoleHolderViewModelBuilder
+                    .SetUser(_user)
                     .SetDomainModel(_domainModel.GlobalRoleCheck)
                     .Build();
             }
@@ -132,7 +143,32 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             else
             {
                 viewModel = _documentOriginatorCheckViewModelBuilder
+                    .SetUser(_user)
                     .SetDomainModel(_domainModel.DocumentOriginatorCheck)
+                    .Build();
+            }
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Method for building and returning the <see cref="DeleteUserHeadOfBranchViewModel"/>.
+        /// </summary>
+        /// <returns>A built <see cref="DeleteUserHeadOfBranchViewModel"/>.</returns>
+        private DeleteUserHeadOfBranchViewModel BuildHeadOfBranchViewModel()
+        {
+            var viewModel = default(DeleteUserHeadOfBranchViewModel);
+            if (_domainModel == null)
+            {
+                viewModel = _deleteUserHeadOfBranchViewModelBuilder
+                    .SetUser(_user)
+                    .Build();
+            }
+            else
+            {
+                viewModel = _deleteUserHeadOfBranchViewModelBuilder
+                    .SetUser(_user)
+                    .SetDomainModel(_domainModel.HeadOfBranchCheck)
                     .Build();
             }
 
@@ -144,10 +180,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private void Validate()
         {
-            if (_user == null &&
-                _domainModel == null)
+            if (_user == null)
             {
-                throw new BuilderException($"{nameof(SetUser)} or {nameof(SetDomainModel)} not called", $"{nameof(_user)} and {nameof(_domainModel)}");
+                throw new BuilderException($"{nameof(SetUser)} not called", nameof(_user));
             }
         }
     }

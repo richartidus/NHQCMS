@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
             catch (BuilderException ex)
             {
-                Assert.AreEqual("_user and _domainModel", ex.ParamName);
+                Assert.AreEqual("_user", ex.ParamName);
             }
         }
 
@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
             catch (BuilderException ex)
             {
-                Assert.AreEqual("_user and _domainModel", ex.ParamName);
+                Assert.AreEqual("_user", ex.ParamName);
             }
         }
 
@@ -159,6 +159,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             var user = UserModels.GetValidUserWithAccount(1);
             var viewModel = GetInstantiatedBuilder()
+                .SetUser(user)
                 .SetDomainModel(DeleteUserModels.GetDocumentOriginatorRequest(false))
                 .Build();
 
@@ -176,6 +177,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             var user = UserModels.GetValidUserWithAccount(1);
             var viewModel = GetInstantiatedBuilder()
+                .SetUser(user)
                 .SetDomainModel(DeleteUserModels.GetDocumentOriginatorRequest())
                 .Build();
 

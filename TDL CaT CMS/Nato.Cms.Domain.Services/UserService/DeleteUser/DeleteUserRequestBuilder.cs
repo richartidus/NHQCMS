@@ -22,6 +22,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IDeleteUserDocumentOriginatorRequestBuilder _documentOriginatorRequestBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserHeadOfBranchRequestBuilder _headOfBranchRequestBuilder;
+
+        /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserRequest"/> for.
         /// </summary>
         private User _user;
@@ -31,14 +36,18 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// </summary>
         /// <param name="globalRoleRequestBuilder">Builder for building a <see cref="DeleteUserGlobalRoleRequest"/>.</param>
         /// <param name="documentOriginatorRequestBuilder">Builder for building a <see cref="DeleteUserDocumentOriginatorRequest"/>.</param>
+        /// <param name="deleteUserHeadOfBranchRequestBuilder">Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>.</param>
         public DeleteUserRequestBuilder(
             IDeleteUserGlobalRoleRequestBuilder globalRoleRequestBuilder,
-            IDeleteUserDocumentOriginatorRequestBuilder documentOriginatorRequestBuilder)
+            IDeleteUserDocumentOriginatorRequestBuilder documentOriginatorRequestBuilder,
+            IDeleteUserHeadOfBranchRequestBuilder deleteUserHeadOfBranchRequestBuilder)
         {
             _globalRoleRequestBuilder = globalRoleRequestBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleRequestBuilder), "Cannot be null");
             _documentOriginatorRequestBuilder = documentOriginatorRequestBuilder
                 ?? throw new ArgumentNullException(nameof(documentOriginatorRequestBuilder), "Cannot be null");
+            _headOfBranchRequestBuilder = deleteUserHeadOfBranchRequestBuilder
+                ?? throw new ArgumentNullException(nameof(deleteUserHeadOfBranchRequestBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -63,7 +72,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             {
                 User = _user,
                 GlobalRoleCheck = BuildGlobalRoleRequest(),
-                DocumentOriginatorCheck = BuildDocumentOriginatorRequest()
+                DocumentOriginatorCheck = BuildDocumentOriginatorRequest(),
+                HeadOfBranchCheck = BuildHeadOfBranchRequest()
             };
 
             return deleteUserRequest;
@@ -87,6 +97,17 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private DeleteUserDocumentOriginatorRequest BuildDocumentOriginatorRequest()
         {
             return _documentOriginatorRequestBuilder
+                .SetUser(_user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Builds and returns the <see cref="DeleteUserHeadOfBranchRequest"/>.
+        /// </summary>
+        /// <returns>A <see cref="DeleteUserHeadOfBranchRequest"/>.</returns>
+        private DeleteUserHeadOfBranchRequest BuildHeadOfBranchRequest()
+        {
+            return _headOfBranchRequestBuilder
                 .SetUser(_user)
                 .Build();
         }

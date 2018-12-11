@@ -1,0 +1,29 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model IEnumerable<Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserHeadOfBranchItemViewModel>
+
+<table class="table table-condensed">
+    <thead>
+        <tr>
+            <th>Branch Name</th>
+            <th>Branch Head Name</th>
+            <th class="dt-no-sort"></th>
+        </tr>
+    </thead>
+    @foreach (var branch in Model)
+    {
+        <tr>
+            <td>@branch.BranchName</td>
+            <td>@branch.HeadOfBranchFullName</td>
+            <td>
+                @Ajax.ModalLink(
+                    "Resolve",
+                    "Assign new Head of Branch",
+                    "AssignNewBranchHeadUser",
+                    "DeleteUser",
+                    new { id = branch.BranchId},
+                    new { @class = "btn btn-danger btn-sm" })
+            </td>
+        </tr>
+
+    }
+</table>

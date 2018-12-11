@@ -22,10 +22,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 throw new ArgumentNullException(nameof(deleteUserDocumentOriginatorRequest), "Cannot be null");
             }
 
+            UserId = deleteUserDocumentOriginatorRequest.UserId;
             Documents = deleteUserDocumentOriginatorRequest
                 .OriginatorsDocuments
                 .Select(document => new DeleteUserDocumentOriginatorItemViewModel(document));
-            UserId = deleteUserDocumentOriginatorRequest.User.Id;
         }
 
         /// <summary>

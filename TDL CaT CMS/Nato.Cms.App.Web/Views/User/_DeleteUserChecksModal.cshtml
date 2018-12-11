@@ -8,10 +8,13 @@
         <h4>Prerequisite Checks</h4>
         <hr />
         <div class="row">
-            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", Model.GlobalRoleHolderModel); }
+            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", Model.GlobalRoleHolderViewModel); }
         </div>
         <div class="row">
-            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", Model.DocumentOriginatorCheckModel); }
+            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", Model.DocumentOriginatorViewModel); }
+        </div>
+        <div class="row">
+            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", Model.HeadOfBranchViewModel); }
         </div>
     </div>
     @* TODO: hide warnings if there aren't any to show. *@

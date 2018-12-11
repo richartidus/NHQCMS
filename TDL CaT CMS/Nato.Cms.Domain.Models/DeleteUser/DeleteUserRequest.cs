@@ -25,6 +25,11 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         public DeleteUserDocumentOriginatorRequest DocumentOriginatorCheck { get; set; }
 
         /// <summary>
+        /// Gets or sets an object containing details of all <see cref="Branch"/>(s) where the <see cref="User"/> is the <see cref="Branch.BranchHead"/>.
+        /// </summary>
+        public DeleteUserHeadOfBranchRequest HeadOfBranchCheck { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="User"/> the delete request object is for.
         /// </summary>
         public User User { get; set; }
@@ -39,7 +44,8 @@ namespace Nato.Cms.Domain.Models.DeleteUser
                 var checksToValidate = new List<bool>()
                 {
                     GlobalRoleCheck.IsValid,
-                    DocumentOriginatorCheck.IsValid
+                    DocumentOriginatorCheck.IsValid,
+                    HeadOfBranchCheck.IsValid
                 };
 
                 return checksToValidate.TrueForAll(check => check);

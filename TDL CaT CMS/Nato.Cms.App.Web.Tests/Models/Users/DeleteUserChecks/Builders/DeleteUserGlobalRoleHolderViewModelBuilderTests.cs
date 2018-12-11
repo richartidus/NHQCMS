@@ -217,7 +217,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(domainModel.IsNationalCoViceChairman, viewModel.IsNationalCoViceChairman);
             Assert.AreEqual(domainModel.IsDgims, viewModel.IsDgims);
             Assert.AreEqual(domainModel.IsLastiHubPublishingMember, viewModel.IsLastiHubPublishingMember);
-            Assert.AreEqual(domainModel.User.Id,  viewModel.UserId);
+            Assert.AreEqual(domainModel.UserId, viewModel.UserId);
         }
 
         /// <summary>

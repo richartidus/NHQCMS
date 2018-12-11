@@ -11,8 +11,8 @@
         public abstract bool IsValid { get; }
 
         /// <summary>
-        /// Gets or sets the <see cref="User"/> to delete.
+        /// Gets or sets the Id of the user being deleted.
         /// </summary>
-        public User User { get; set; }
+        public int UserId { get; set; }
     }
 }

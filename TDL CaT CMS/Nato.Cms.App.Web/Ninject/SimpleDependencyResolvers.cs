@@ -57,6 +57,7 @@ namespace Nato.Cms.App.Web.Ninject
         /// </summary>
         private void LoadServiceBindings()
         {
+            Bind<IImsDocumentViewConfigurationService>().To<ImsDocumentViewConfigurationService>();
             Bind<IDgwmWorkflowService>().To<DgwmWorkflowService>();
             Bind(typeof(IDocumentOwnerService<>)).To(typeof(DocumentOwnerService<>));
             Bind<IDocumentCollaborationService>().To<DocumentCollaborationService>();
@@ -104,11 +105,14 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserValidator>().To<DeleteUserGlobalRoleValidator>();
             Bind<IDeleteUserDocumentOriginatorValidator>().To<DeleteUserDocumentOriginatorValidator>();
             Bind<IDeleteUserGlobalRoleValidator>().To<DeleteUserGlobalRoleValidator>();
+            Bind<IDeleteUserValidator>().To<DeleteUserHeadOfBranchValidator>();
+            Bind<IDeleteUserHeadOfBranchValidator>().To<DeleteUserHeadOfBranchValidator>();
 
             // Delete user domain model builders.
             Bind<IDeleteUserRequestBuilder>().To<DeleteUserRequestBuilder>();
             Bind<IDeleteUserGlobalRoleRequestBuilder>().To<DeleteUserGlobalRoleRequestBuilder>();
             Bind<IDeleteUserDocumentOriginatorRequestBuilder>().To<DeleteUserDocumentOriginatorRequestBuilder>();
+            Bind<IDeleteUserHeadOfBranchRequestBuilder>().To<DeleteUserHeadOfBranchRequestBuilder>();
 
             // Delete user view model builders.
             Bind<IDeleteUserDocumentOriginatorViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
@@ -116,6 +120,8 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserChecksViewModelBuilder>().To<DeleteUserChecksViewModelBuilder>();
             Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
+            Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();
+            Bind<IDeleteUserHeadOfBranchViewModelBuilder>().To<DeleteUserHeadOfBranchViewModelBuilder>();
         }
     }
 }

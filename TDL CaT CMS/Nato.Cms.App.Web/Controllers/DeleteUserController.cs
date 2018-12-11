@@ -44,6 +44,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IAssignNewDocumentOriginatorViewModelBuilder _assignNewDocumentOriginatorUserViewModelBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign a <see cref="User"/> as the <see cref="Branch.BranchHead"/>.
+        /// </summary>
+        private readonly IAssignNewHeadOfBranchViewModelBuilder _assignNewHeadOfBranchViewModelBuilder;
+
+        /// <summary>
         /// Service for interaction with <see cref="CmsGlobalRole"/> entities.
         /// </summary>
         private readonly ICmsGlobalRoleService _cmsGlobalRoleService;
@@ -59,6 +64,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDeleteUserService _deleteUserService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Branch"/> entities.
+        /// </summary>
+        private readonly IBranchService _branchService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -69,6 +79,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="deleteUserChecksViewModelBuilder">Builder for building a <see cref="DeleteUserChecksViewModel"/>.</param>
         /// <param name="globalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new global role holder.</param>
         /// <param name="documentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new document originator.</param>
+        /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new head of branch.</param>
+        /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         public DeleteUserController(
             ILogger logger,
@@ -79,6 +91,8 @@ namespace Nato.Cms.App.Web.Controllers
             IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder,
             IAssignNewGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
             IAssignNewDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
+            IAssignNewHeadOfBranchViewModelBuilder assignNewHeadOfBranchViewModelBuilder,
+            IBranchService branchService,
             IDeleteUserService deleteUserService)
             : base(logger, unitOfWork)
         {
@@ -96,6 +110,10 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
             _deleteUserService = deleteUserService
                 ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
+            _branchService = branchService
+                ?? throw new ArgumentNullException(nameof(branchService), "Cannot be null");
+            _assignNewHeadOfBranchViewModelBuilder = assignNewHeadOfBranchViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(assignNewHeadOfBranchViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -109,6 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
             var userToDelete = _userService.Get(id);
             var deleteRequest = _deleteUserService.GetDeleteUserRequest(userToDelete);
             var viewModel = _deleteUserChecksViewModelBuilder
+                .SetUser(userToDelete)
                 .SetDomainModel(deleteRequest)
                 .Build();
 
@@ -225,6 +244,49 @@ namespace Nato.Cms.App.Web.Controllers
                     _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, viewModel.Context.Value.ToGlobalRole());
                 }
 
+                returnResult = DeleteUserChecks(viewModel.UserId.Value);
+            }
+            else
+            {
+                returnResult = GetErrorAlertView("Unable to assign new user.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for getting AssignNewHeadOfBranchModal to assign a new <see cref="User"/> based on the context.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="Branch"/> to assign a new head for.</param>
+        /// <returns>Modal contents.</returns>
+        [HttpGet]
+        public ActionResult AssignNewBranchHeadUser(int id)
+        {
+            var branch = _branchService.Get(id, true);
+            var viewModel = _assignNewHeadOfBranchViewModelBuilder
+                .SetUserBeingDeleted(branch.BranchHead)
+                .SetBranch(branch)
+                .Build();
+
+            return PartialView("~/Views/User/DeleteUserChecks/_AssignNewHeadOfBranchModal.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for assigning a new <see cref="User"/> as a new <see cref="Branch.BranchHead"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
+        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult AssignNewHeadOfBranchUser(AssignNewUserViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
+            var branch = _branchService.Get(viewModel.ContextId);
+            if (ModelState.IsValid)
+            {
+                branch.BranchHead = userToAssign;
+                _branchService.Save(branch);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else

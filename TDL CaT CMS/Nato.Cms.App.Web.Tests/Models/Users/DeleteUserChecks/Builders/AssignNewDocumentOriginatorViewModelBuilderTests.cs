@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="AssignNewDocumentOriginatorViewModelBuilder.Build"/> and setting the <see cref="User"/>, it sets the <see cref="User"/> in the <see cref="AssignNewUserViewModel"/>.
+        /// Ensures that when calling <see cref="AssignNewDocumentOriginatorViewModelBuilder.Build"/> and setting the <see cref="ImsDocument"/>, it sets the <see cref="ImsDocument"/> in the <see cref="AssignNewUserViewModel"/>.
         /// </summary>
         [TestMethod]
         public void Build_SettingDocument_SetsDocument()
