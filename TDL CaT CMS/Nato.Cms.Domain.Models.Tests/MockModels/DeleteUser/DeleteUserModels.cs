@@ -22,8 +22,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             {
                 returnResult = new DeleteUserChecksViewModel()
                 {
-                    DocumentOriginatorCheckModel = GetDocumentOriginatorViewModel(),
-                    GlobalRoleHolderModel = GetGlobalRoleHolderViewModel(),
+                    DocumentOriginatorViewModel = GetDocumentOriginatorViewModel(),
+                    GlobalRoleHolderViewModel = GetGlobalRoleHolderViewModel(),
                     UserId = 1
                 };
             }
@@ -31,8 +31,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             {
                 returnResult = new DeleteUserChecksViewModel()
                 {
-                    DocumentOriginatorCheckModel = GetDocumentOriginatorViewModel(false),
-                    GlobalRoleHolderModel = GetGlobalRoleHolderViewModel(false),
+                    DocumentOriginatorViewModel = GetDocumentOriginatorViewModel(false),
+                    GlobalRoleHolderViewModel = GetGlobalRoleHolderViewModel(false),
                     UserId = 1
                 };
             }

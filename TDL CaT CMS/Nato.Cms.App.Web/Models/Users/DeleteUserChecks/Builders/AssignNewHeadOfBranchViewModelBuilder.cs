@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Service to interact with user entitites.
         /// </summary>
-        private IUserService _userService;
+        private readonly IUserService _userService;
 
         /// <summary>
         /// Branch for reasigning head of.

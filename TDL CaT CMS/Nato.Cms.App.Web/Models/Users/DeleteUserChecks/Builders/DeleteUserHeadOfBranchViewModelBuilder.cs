@@ -92,7 +92,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             var viewModel = default(DeleteUserHeadOfBranchViewModel);
             if (_domainModel == null)
             {
-                viewModel = new DeleteUserHeadOfBranchViewModel();
+                viewModel = new DeleteUserHeadOfBranchViewModel()
+                {
+                    UserId = _user.Id
+                };
                 if (_validator.IsValid(_user) == false)
                 {
                     viewModel.Branches = _branchService.GetAll(true)
@@ -100,8 +103,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                         .Select(branch => new DeleteUserHeadOfBranchItemViewModel(branch))
                         .ToList();
                 }
-
-                viewModel.UserId = _user.Id;
             }
             else
             {

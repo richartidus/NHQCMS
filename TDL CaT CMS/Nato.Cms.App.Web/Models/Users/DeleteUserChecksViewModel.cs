@@ -23,9 +23,9 @@ namespace Nato.Cms.App.Web.Models.Users
             }
 
             UserId = deleteUserRequest.User.Id;
-            GlobalRoleHolderModel = new DeleteUserGlobalRoleHolderViewModel(deleteUserRequest.GlobalRoleCheck);
-            DocumentOriginatorCheckModel = new DeleteUserDocumentOriginatorViewModel(deleteUserRequest.DocumentOriginatorCheck);
-            DeleteUserHeadOfBranchViewModel = new DeleteUserHeadOfBranchViewModel(deleteUserRequest.HeadOfBranchCheck);
+            GlobalRoleHolderViewModel = new DeleteUserGlobalRoleHolderViewModel(deleteUserRequest.GlobalRoleCheck);
+            DocumentOriginatorViewModel = new DeleteUserDocumentOriginatorViewModel(deleteUserRequest.DocumentOriginatorCheck);
+            HeadOfBranchViewModel = new DeleteUserHeadOfBranchViewModel(deleteUserRequest.HeadOfBranchCheck);
         }
 
         /// <summary>
@@ -45,18 +45,18 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the view model to be used for the Global Role Holder panel.
         /// </summary>
         [Required]
-        public DeleteUserGlobalRoleHolderViewModel GlobalRoleHolderModel { get; set; }
+        public DeleteUserGlobalRoleHolderViewModel GlobalRoleHolderViewModel { get; set; }
 
         /// <summary>
         /// Gets or sets the view moel to be used for the Document Originator panel.
         /// </summary>
         [Required]
-        public DeleteUserDocumentOriginatorViewModel DocumentOriginatorCheckModel { get; set; }
+        public DeleteUserDocumentOriginatorViewModel DocumentOriginatorViewModel { get; set; }
 
         /// <summary>
         /// Gets or sets the view model to be used for the Head of Branch panel
         /// </summary>
-        public DeleteUserHeadOfBranchViewModel DeleteUserHeadOfBranchViewModel { get; set; }
+        public DeleteUserHeadOfBranchViewModel HeadOfBranchViewModel { get; set; }
 
         /// <summary>
         /// Gets the total number of actions required.
@@ -65,9 +65,9 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             get
             {
-                return GlobalRoleHolderModel.ActionsRequired +
-                    DocumentOriginatorCheckModel.ActionsRequired +
-                    DeleteUserHeadOfBranchViewModel.ActionsRequired;
+                return GlobalRoleHolderViewModel.ActionsRequired +
+                    DocumentOriginatorViewModel.ActionsRequired +
+                    HeadOfBranchViewModel.ActionsRequired;
             }
         }
     }

@@ -170,11 +170,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetDomainModel(domainModel)
                 .Build();
 
-            Assert.AreEqual(domainModel.GlobalRoleCheck.IsDirector, viewModel.GlobalRoleHolderModel.IsDirector);
-            Assert.AreEqual(domainModel.GlobalRoleCheck.IsDeputyDirector, viewModel.GlobalRoleHolderModel.IsDeputyDirector);
-            Assert.AreEqual(domainModel.GlobalRoleCheck.IsNationalCoViceChairman, viewModel.GlobalRoleHolderModel.IsNationalCoViceChairman);
-            Assert.AreEqual(domainModel.GlobalRoleCheck.IsDgims, viewModel.GlobalRoleHolderModel.IsDgims);
-            Assert.AreEqual(domainModel.GlobalRoleCheck.IsLastiHubPublishingMember, viewModel.GlobalRoleHolderModel.IsLastiHubPublishingMember);
+            Assert.AreEqual(domainModel.GlobalRoleCheck.IsDirector, viewModel.GlobalRoleHolderViewModel.IsDirector);
+            Assert.AreEqual(domainModel.GlobalRoleCheck.IsDeputyDirector, viewModel.GlobalRoleHolderViewModel.IsDeputyDirector);
+            Assert.AreEqual(domainModel.GlobalRoleCheck.IsNationalCoViceChairman, viewModel.GlobalRoleHolderViewModel.IsNationalCoViceChairman);
+            Assert.AreEqual(domainModel.GlobalRoleCheck.IsDgims, viewModel.GlobalRoleHolderViewModel.IsDgims);
+            Assert.AreEqual(domainModel.GlobalRoleCheck.IsLastiHubPublishingMember, viewModel.GlobalRoleHolderViewModel.IsLastiHubPublishingMember);
         }
 
         /// <summary>
@@ -190,18 +190,18 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsDirector);
-            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsDeputyDirector);
-            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsNationalCoViceChairman);
-            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsDgims);
-            Assert.IsTrue(viewModel.GlobalRoleHolderModel.IsLastiHubPublishingMember);
-            Assert.IsTrue(viewModel.GlobalRoleHolderModel.RequiresAction);
-            Assert.AreEqual(5, viewModel.GlobalRoleHolderModel.ActionsRequired);
-            Assert.AreEqual(3, viewModel.DocumentOriginatorCheckModel.Documents.Count());
-            Assert.AreEqual(3, viewModel.DocumentOriginatorCheckModel.ActionsRequired);
+            Assert.IsTrue(viewModel.GlobalRoleHolderViewModel.IsDirector);
+            Assert.IsTrue(viewModel.GlobalRoleHolderViewModel.IsDeputyDirector);
+            Assert.IsTrue(viewModel.GlobalRoleHolderViewModel.IsNationalCoViceChairman);
+            Assert.IsTrue(viewModel.GlobalRoleHolderViewModel.IsDgims);
+            Assert.IsTrue(viewModel.GlobalRoleHolderViewModel.IsLastiHubPublishingMember);
+            Assert.IsTrue(viewModel.GlobalRoleHolderViewModel.RequiresAction);
+            Assert.AreEqual(5, viewModel.GlobalRoleHolderViewModel.ActionsRequired);
+            Assert.AreEqual(3, viewModel.DocumentOriginatorViewModel.Documents.Count());
+            Assert.AreEqual(3, viewModel.DocumentOriginatorViewModel.ActionsRequired);
             Assert.AreEqual(user.Id, viewModel.UserId);
-            Assert.AreEqual(user.Id, viewModel.GlobalRoleHolderModel.UserId);
-            Assert.AreEqual(user.Id, viewModel.DocumentOriginatorCheckModel.UserId);
+            Assert.AreEqual(user.Id, viewModel.GlobalRoleHolderViewModel.UserId);
+            Assert.AreEqual(user.Id, viewModel.DocumentOriginatorViewModel.UserId);
         }
 
         /// <summary>
@@ -217,18 +217,18 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsDirector);
-            Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsDeputyDirector);
-            Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsNationalCoViceChairman);
-            Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsDgims);
-            Assert.IsFalse(viewModel.GlobalRoleHolderModel.IsLastiHubPublishingMember);
-            Assert.IsFalse(viewModel.GlobalRoleHolderModel.RequiresAction);
-            Assert.AreEqual(0, viewModel.GlobalRoleHolderModel.ActionsRequired);
-            Assert.AreEqual(0, viewModel.DocumentOriginatorCheckModel.Documents.Count());
-            Assert.AreEqual(0, viewModel.DocumentOriginatorCheckModel.ActionsRequired);
+            Assert.IsFalse(viewModel.GlobalRoleHolderViewModel.IsDirector);
+            Assert.IsFalse(viewModel.GlobalRoleHolderViewModel.IsDeputyDirector);
+            Assert.IsFalse(viewModel.GlobalRoleHolderViewModel.IsNationalCoViceChairman);
+            Assert.IsFalse(viewModel.GlobalRoleHolderViewModel.IsDgims);
+            Assert.IsFalse(viewModel.GlobalRoleHolderViewModel.IsLastiHubPublishingMember);
+            Assert.IsFalse(viewModel.GlobalRoleHolderViewModel.RequiresAction);
+            Assert.AreEqual(0, viewModel.GlobalRoleHolderViewModel.ActionsRequired);
+            Assert.AreEqual(0, viewModel.DocumentOriginatorViewModel.Documents.Count());
+            Assert.AreEqual(0, viewModel.DocumentOriginatorViewModel.ActionsRequired);
             Assert.AreEqual(user.Id, viewModel.UserId);
-            Assert.AreEqual(user.Id, viewModel.GlobalRoleHolderModel.UserId);
-            Assert.AreEqual(user.Id, viewModel.DocumentOriginatorCheckModel.UserId);
+            Assert.AreEqual(user.Id, viewModel.GlobalRoleHolderViewModel.UserId);
+            Assert.AreEqual(user.Id, viewModel.DocumentOriginatorViewModel.UserId);
         }
 
         /// <summary>

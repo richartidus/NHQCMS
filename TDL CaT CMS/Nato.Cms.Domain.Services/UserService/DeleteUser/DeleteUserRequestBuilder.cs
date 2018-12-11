@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <summary>
         /// Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>.
         /// </summary>
-        private readonly IDeleteUserHeadOfBranchRequestBuilder _deleteUserHeadOfBranchRequestBuilder;
+        private readonly IDeleteUserHeadOfBranchRequestBuilder _headOfBranchRequestBuilder;
 
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserRequest"/> for.
@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(globalRoleRequestBuilder), "Cannot be null");
             _documentOriginatorRequestBuilder = documentOriginatorRequestBuilder
                 ?? throw new ArgumentNullException(nameof(documentOriginatorRequestBuilder), "Cannot be null");
-            _deleteUserHeadOfBranchRequestBuilder = deleteUserHeadOfBranchRequestBuilder
+            _headOfBranchRequestBuilder = deleteUserHeadOfBranchRequestBuilder
                 ?? throw new ArgumentNullException(nameof(deleteUserHeadOfBranchRequestBuilder), "Cannot be null");
         }
 
@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <returns>A <see cref="DeleteUserHeadOfBranchRequest"/>.</returns>
         private DeleteUserHeadOfBranchRequest BuildHeadOfBranchRequest()
         {
-            return _deleteUserHeadOfBranchRequestBuilder
+            return _headOfBranchRequestBuilder
                 .SetUser(_user)
                 .Build();
         }
