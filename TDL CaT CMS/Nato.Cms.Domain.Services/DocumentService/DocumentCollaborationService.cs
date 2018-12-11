@@ -139,12 +139,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                    var document = UnitOfWork.GetRepository<Document>().Get(documentCollaboration.Revision.Document.Id);
-
-                    if (_documentRevisionService.DraftCheckedOut(document.GetUnpublishedRevision()) &&
-                        _documentRevisionService.DraftCheckedOutTo(document.GetUnpublishedRevision()) != documentCollaboration.OriginatorUser)
+                    if (_documentRevisionService.DraftCheckedOut(documentCollaboration.Revision) &&
+                        _documentRevisionService.DraftCheckedOutTo(documentCollaboration.Revision) != documentCollaboration.OriginatorUser)
                     {
-                        _documentRevisionService.DraftCheckOutForceDiscard(document.GetUnpublishedRevision());
+                        _documentRevisionService.DraftCheckOutForceDiscard(documentCollaboration.Revision);
                     }
 
                     documentCollaboration.Revision.SetToDraft();
