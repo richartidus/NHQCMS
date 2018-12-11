@@ -323,7 +323,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public ActionResult AssignNewDocumentOriginatorUser(AssignNewUserViewModel viewModel)
         {
-            ActionResult returnResult = default(ActionResult);
+            var returnResult = default(ActionResult);
             var userToAssign = _userService.Get(viewModel.NewUserId.Value);
             var document = _imsDocumentService.Get(viewModel.ContextId);
 
