@@ -26,6 +26,7 @@ namespace Nato.Cms.App.Web.Models.Users
             GlobalRoleHolderViewModel = new DeleteUserGlobalRoleHolderViewModel(deleteUserRequest.GlobalRoleCheck);
             DocumentOriginatorViewModel = new DeleteUserDocumentOriginatorViewModel(deleteUserRequest.DocumentOriginatorCheck);
             HeadOfBranchViewModel = new DeleteUserHeadOfBranchViewModel(deleteUserRequest.HeadOfBranchCheck);
+            LastGroupManagerViewModel = new DeleteUserLastGroupManagerViewModel(deleteUserRequest.LastGroupManagerCheck);
         }
 
         /// <summary>
@@ -58,6 +59,12 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         public DeleteUserHeadOfBranchViewModel HeadOfBranchViewModel { get; set; }
 
+
+        /// <summary>
+        /// Gets or sets the view model to be used for the last group manager panel
+        /// </summary>
+        public DeleteUserLastGroupManagerViewModel LastGroupManagerViewModel { get; set; }
+
         /// <summary>
         /// Gets the total number of actions required.
         /// </summary>
@@ -67,7 +74,8 @@ namespace Nato.Cms.App.Web.Models.Users
             {
                 return GlobalRoleHolderViewModel.ActionsRequired +
                     DocumentOriginatorViewModel.ActionsRequired +
-                    HeadOfBranchViewModel.ActionsRequired;
+                    HeadOfBranchViewModel.ActionsRequired +
+                    LastGroupManagerViewModel.ActionsRequired;
             }
         }
     }

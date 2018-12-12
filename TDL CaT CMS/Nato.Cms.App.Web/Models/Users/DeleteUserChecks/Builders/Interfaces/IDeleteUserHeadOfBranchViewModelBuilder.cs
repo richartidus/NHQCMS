@@ -1,9 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 
-/// <summary>
-/// Interface for the <see cref="DeleteUserHeadOfBranchViewModelBuilder"/>.
-/// </summary>
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
 {
     /// <summary>

@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
     /// <summary>
     /// Validator to ensure that the user being deleted is not Last Manager of Group.
     /// </summary>
-    public class DeleteUserLastGroupManagerValidator : BaseDeleteUserValidator, IDeleteUserValidator
+    public class DeleteUserLastGroupManagerValidator : BaseDeleteUserValidator, IDeleteUserValidator, IDeleteUserLastGroupManagerValidator
     {
         /// <summary>
         /// Service for interaction with <see cref="Group"/>.

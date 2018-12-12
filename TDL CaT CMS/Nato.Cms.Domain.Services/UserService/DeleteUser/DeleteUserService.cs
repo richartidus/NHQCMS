@@ -68,6 +68,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// </summary>
         private readonly IDocumentCollaborationService _documentCollaborationService;
 
+        private readonly IGroupService _groupService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
@@ -80,6 +82,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="permissionChecker">Permission checker to check for user permissions.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
         /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
+        /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
         public DeleteUserService(
             IImsDocumentService imsDocumentService,
             IDeleteUserRequestBuilder deleteUserRequestBuilder,
@@ -89,7 +92,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IDeleteUserRequestValidator deleteUserRequestValidator,
             IPermissionChecker permissionChecker,
             INotificationService notificationService,
-            IDocumentCollaborationService documentCollaborationService)
+            IDocumentCollaborationService documentCollaborationService,
+            IGroupService groupService)
         {
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
@@ -109,6 +113,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
             _documentCollaborationService = documentCollaborationService
                 ?? throw new ArgumentNullException(nameof(documentCollaborationService), "Cannot be null");
+            _groupService = groupService
+                ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
         }
 
         /// <summary>
@@ -228,6 +234,33 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         public bool CanUserBeDeleted(User user)
         {
             return _deleteUserRequestValidator.CanUserBeDeleted(user);
+        }
+
+
+        /// <summary>
+        /// Method for assigning new group manager
+        /// </summary>
+        /// <param name="group">Group to assign new group manager.</param>
+        /// <param name="oldManagerId">Id of the current group manager user</param>
+        /// <param name="newManagerId">Id of the new group manager user.</param>
+        public void AssignNewGroupManagerUser(Group group, int oldManagerId, int newManagerId)
+        {
+            if (group == null)
+            {
+                throw new ArgumentNullException(nameof(group), "Cannot be null");
+            }
+
+            var newManagerUser = _userService.Get(newManagerId);
+            var oldManagerAccount = group.Accounts
+                .Where(a => a.UserId == oldManagerId)
+                .FirstOrDefault();
+            newManagerUser.Accounts.Add(new Account()
+            {
+                Group = group,
+                Role = AccountRole.GroupManager
+            });
+            _accountService.Delete(oldManagerAccount);
+            _groupService.Save(group);
         }
 
         /// <summary>

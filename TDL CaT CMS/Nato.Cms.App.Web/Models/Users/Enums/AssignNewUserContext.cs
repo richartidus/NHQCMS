@@ -50,6 +50,12 @@ namespace Nato.Cms.App.Web.Models.Users.Enums
         /// For assigning a new <see cref="BranchEntity.BranchHead"/>.
         /// </summary>
         [Display(Name = "Branch Head")]
-        NewBranchHead = 7
+        NewBranchHead = 7,
+
+        /// <summary>
+        /// For assigning a new <see cref="AccountRole.GroupManager"/>.
+        /// </summary>
+        [Display(Name = "Group Manager")]
+        NewGroupManager = 8
     }
 }

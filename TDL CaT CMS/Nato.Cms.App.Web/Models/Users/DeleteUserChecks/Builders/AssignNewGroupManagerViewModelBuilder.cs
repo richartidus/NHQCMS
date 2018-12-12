@@ -1,0 +1,132 @@
+﻿using System;
+using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.Enums;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
+
+namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
+{
+    /// <summary>
+    /// Builder for building a <see cref="AssignNewUserViewModel"/>
+    /// </summary>
+    public class AssignNewGroupManagerViewModelBuilder : IAssignNewGroupManagerViewModelBuilder
+    {
+        /// <summary>
+        /// Service to interact with user entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
+        /// Group for reassigning manager for.
+        /// </summary>
+        private Group _group;
+
+        /// <summary>
+        /// The model being built.
+        /// </summary>
+        private AssignNewUserViewModel _modelBeingBuilt;
+
+        /// <summary>
+        /// User being deleted.
+        /// </summary>
+        private User _user;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AssignNewGroupManagerViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="userService">Service for interacting with user instances.</param>
+        public AssignNewGroupManagerViewModelBuilder(
+            IUserService userService)
+        {
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
+        }
+
+        /// <summary>
+        /// Method for setting the <see cref="User"/> being deleted.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> being deleted.</param>
+        /// <returns>This builder.</returns>
+        public AssignNewGroupManagerViewModelBuilder SetUserBeingDeleted(User user)
+        {
+            _user = user;
+            return this;
+        }
+
+        /// <summary>
+        /// Method for setting the group to reassign the group manager for.
+        /// </summary>
+        /// <param name="group">The group to reassign the manager for.</param>
+        /// <returns>This builder.</returns>
+        public AssignNewGroupManagerViewModelBuilder SetGroup(Group group)
+        {
+            _group = group;
+            return this;
+        }
+
+        /// <summary>
+        /// Builds the <see cref="AssignNewUserViewModel"/>.
+        /// </summary>
+        /// <returns>A built <see cref="AssignNewUserViewModel"/>.</returns>
+        public AssignNewUserViewModel Build()
+        {
+            Validate();
+            _modelBeingBuilt = new AssignNewUserViewModel()
+            {
+                Context = AssignNewUserContext.NewGroupManager,
+                UserId = _user.Id,
+                ContextId = _group.Id
+            };
+            _modelBeingBuilt.NewUsers = BuildSelectList();
+
+            return _modelBeingBuilt;
+        }
+
+        /// <summary>
+        /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>s to assign.
+        /// </summary>
+        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
+        private SelectList BuildSelectList()
+        {
+            var eligibleUsers = _userService.GetAll()
+                .ToList()
+                .Where(user => user.IsNatoSupportStaff() && user != _user);
+
+            if (eligibleUsers.Count() > 0)
+            {
+                _modelBeingBuilt.HasEligibleUsers = true;
+            }
+
+            var usersToSelect = eligibleUsers
+                .Select(
+                user =>
+                new
+                {
+                    user.Id,
+                    user.DisplayName
+                });
+
+            return new SelectList(usersToSelect, "Id", "DisplayName");
+        }
+
+        /// <summary>
+        /// Method for ensuring that the builder is in a valid state to build.
+        /// </summary>
+        private void Validate()
+        {
+            if (_user == null)
+            {
+                throw new BuilderException($"{nameof(SetUserBeingDeleted)} not called.", nameof(_user));
+            }
+
+            if (_group == null)
+            {
+                throw new BuilderException($"{nameof(_group)} not called.", nameof(_group));
+            }
+        }
+    }
+}

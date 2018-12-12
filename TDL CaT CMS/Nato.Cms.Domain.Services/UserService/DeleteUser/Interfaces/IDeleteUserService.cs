@@ -25,6 +25,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         void AssignNewDocumentOriginatorUser(ImsDocument imsDocument, User user);
 
         /// <summary>
+        /// Method for assigning a new group manager
+        /// </summary>
+        /// <param name="group">The group to assign a new group manager for.</param>
+        /// <param name="oldManagerId">Id of the old group manager user.</param>
+        /// <param name="newManagerId">Id of the new group manager user.</param>
+        void AssignNewGroupManagerUser(Group group, int oldManagerId, int newManagerId);
+
+        /// <summary>
         /// Method for getting all the documents that the given user is the originator of.
         /// </summary>
         /// <param name="user">The user to get all the documents that they are the originator of.</param>

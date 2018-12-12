@@ -49,6 +49,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IAssignNewHeadOfBranchViewModelBuilder _assignNewHeadOfBranchViewModelBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new group manager.
+        /// </summary>
+        private readonly IAssignNewGroupManagerViewModelBuilder _assignNewGroupManagerViewModelBuilder;
+
+        /// <summary>
         /// Service for interaction with <see cref="CmsGlobalRole"/> entities.
         /// </summary>
         private readonly ICmsGlobalRoleService _cmsGlobalRoleService;
@@ -69,6 +74,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IBranchService _branchService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Group"/> entities.
+        /// </summary>
+        private readonly IGroupService _groupService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -80,8 +90,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="globalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new global role holder.</param>
         /// <param name="documentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new document originator.</param>
         /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new head of branch.</param>
+        /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assgin a new group manager.</param>
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
+        /// <param name="groupService">Service for interaction with a <see cref="Branch"/> entities.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -92,8 +104,10 @@ namespace Nato.Cms.App.Web.Controllers
             IAssignNewGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
             IAssignNewDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
             IAssignNewHeadOfBranchViewModelBuilder assignNewHeadOfBranchViewModelBuilder,
+            IAssignNewGroupManagerViewModelBuilder assignNewGroupManagerViewModelBuilder,
             IBranchService branchService,
-            IDeleteUserService deleteUserService)
+            IDeleteUserService deleteUserService,
+            IGroupService groupService)
             : base(logger, unitOfWork)
         {
             _userService = userService
@@ -114,6 +128,10 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(branchService), "Cannot be null");
             _assignNewHeadOfBranchViewModelBuilder = assignNewHeadOfBranchViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(assignNewHeadOfBranchViewModelBuilder), "Cannot be null");
+            _groupService = groupService
+                ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
+            _assignNewGroupManagerViewModelBuilder = assignNewGroupManagerViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(assignNewGroupManagerViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -269,6 +287,50 @@ namespace Nato.Cms.App.Web.Controllers
                 .Build();
 
             return PartialView("~/Views/User/DeleteUserChecks/_AssignNewHeadOfBranchModal.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for getting assign new group manager to assign a new <see cref="User"/> based on the context.
+        /// </summary>
+        /// <param name="id">The id of the <see cref="Group"/> to assign a new group manager for.</param>
+        /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
+        /// <returns>Modal contents.</returns>
+        [HttpGet]
+        public ActionResult AssignNewGroupManagerUser(int id, int userId)
+        {
+            var group = _groupService.Get(id, true);
+            var user = _userService.Get(userId, true);
+            var viewModel = _assignNewGroupManagerViewModelBuilder
+                .SetUserBeingDeleted(user)
+                .SetGroup(group)
+                .Build();
+
+            return PartialView("~/Views/User/DeleteUserChecks/_AssignNewGroupManagerModal.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for assigning a new <see cref="User"/> as a new <see cref="Branch.BranchHead"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
+        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult AssignNewGroupManagerUser(AssignNewUserViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
+            var group = _groupService.Get(viewModel.ContextId, true);
+            if (ModelState.IsValid)
+            {
+                _deleteUserService.AssignNewGroupManagerUser(group, viewModel.UserId.Value, viewModel.NewUserId.Value);
+                returnResult = DeleteUserChecks(viewModel.UserId.Value);
+            }
+            else
+            {
+                returnResult = GetErrorAlertView("Unable to assign new user.");
+            }
+
+            return returnResult;
         }
 
         /// <summary>
