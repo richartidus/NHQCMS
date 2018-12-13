@@ -316,19 +316,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
-        /// Method for getting the <see cref="Paragraph"/> that will be appended to the Enclosure <see cref="SdtContentBlock"/>.
-        /// </summary>
-        /// <param name="enclosurePosition">The position of the enclosure.</param>
-        /// <returns>A formatted paragraph to be appended to the <see cref="SdtContentBlock"/>.</returns>
-        private static Paragraph GetEnclosureText(int enclosurePosition)
-        {
-            return new Paragraph(
-                            new ParagraphProperties(new ParagraphStyleId { Val = "Enclosure" }),
-                            new Run(
-                                new Text($"ENCLOSURE {enclosurePosition}")));
-        }
-
-        /// <summary>
         /// Generates a formatted document annexes / enclosures block.
         /// </summary>
         /// <param name="annexes">Annexes to use in the block.</param>
