@@ -1,18 +1,18 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.MilitaryServices
 {
     /// <summary>
     /// A view model for a <see cref="MilitaryService"/> entity.
     /// </summary>
-    public class MilitaryServiceViewModel
+    public class MilitaryServiceItemViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="MilitaryServiceViewModel"/> class.
+        /// Initializes a new instance of the <see cref="MilitaryServiceItemViewModel"/> class.
         /// </summary>
         /// <param name="militaryService">Military service to construct view model from.</param>
-        public MilitaryServiceViewModel(MilitaryService militaryService)
+        public MilitaryServiceItemViewModel(MilitaryService militaryService)
         {
             Id = militaryService.Id;
             Name = militaryService.Name;
@@ -20,9 +20,9 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MilitaryServiceViewModel"/> class.
+        /// Initializes a new instance of the <see cref="MilitaryServiceItemViewModel"/> class.
         /// </summary>
-        public MilitaryServiceViewModel()
+        public MilitaryServiceItemViewModel()
         {
         }
 

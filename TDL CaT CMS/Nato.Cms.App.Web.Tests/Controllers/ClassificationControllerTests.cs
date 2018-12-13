@@ -1,9 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models.Classifications;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
@@ -26,11 +29,19 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void IndexActionReturnsIndexView_Test()
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
             mockContext.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
+            mockContext.RegisterMockRepository(userRepo.Object);
 
             var controller = new ClassificationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var view = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", view.ViewName);

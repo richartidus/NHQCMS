@@ -2,7 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.MultinationalOrganisations;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
@@ -16,7 +16,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller used for managing <see cref="MultinationalOrganisation"/> entities.
     /// </summary>
-    [RequireSuperUser]
     public class MultinationalOrganisationController : CmsController
     {
         /// <summary>
@@ -50,10 +49,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var entities = _multinationalOrganisationService.GetAll()
                 .ToList()
-                .Select(entity => new MultinationalOrganisationViewModel(entity))
+                .Select(entity => new MultinationalOrganisationItemViewModel(entity))
                 .OrderBy(entity => entity.Name);
 
-            return View(entities);
+            var viewModel = new MultinationalOrganisationViewModel(entities)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -61,9 +65,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View for creating new <see cref="MultinationalOrganisation"/> entity.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
-            return View(new MultinationalOrganisationViewModel());
+            return View(new MultinationalOrganisationItemViewModel());
         }
 
         /// <summary>
@@ -72,8 +77,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"><see cref="MultinationalOrganisation"/> to create.</param>
         /// <returns>View depending on action result.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")] MultinationalOrganisationViewModel viewModel)
+        public ActionResult New([Bind(Exclude = "Id")] MultinationalOrganisationItemViewModel viewModel)
         {
             ActionResult result = View(viewModel);
 
@@ -99,10 +105,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="MultinationalOrganisation"/> to update.</param>
         /// <returns>Page showing the success of the update operation.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var updateEntity = _multinationalOrganisationService.Get(id);
-            return View(new MultinationalOrganisationViewModel(updateEntity));
+            return View(new MultinationalOrganisationItemViewModel(updateEntity));
         }
 
         /// <summary>
@@ -111,8 +118,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"><see cref="MultinationalOrganisation"/> to update.</param>
         /// <returns>Depending on success a different action result.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(MultinationalOrganisationViewModel viewModel)
+        public ActionResult Update(MultinationalOrganisationItemViewModel viewModel)
         {
             ActionResult returnResult = View(viewModel);
 
@@ -143,10 +151,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="MultinationalOrganisation"/> to archive.</param>
         /// <returns>Confirmation view to archive the specified <see cref="MultinationalOrganisation"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var archivedEntity = _multinationalOrganisationService.Get(id);
-            return View(new MultinationalOrganisationViewModel(archivedEntity));
+            return View(new MultinationalOrganisationItemViewModel(archivedEntity));
         }
 
         /// <summary>
@@ -155,8 +164,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model"><see cref="MultinationalOrganisation"/> to archive.</param>
         /// <returns>Redirect to <see cref="Index"/> on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(MultinationalOrganisationViewModel model)
+        public ActionResult Archive(MultinationalOrganisationItemViewModel model)
         {
             var archivedEntity = _multinationalOrganisationService.Get(model.Id);
             _multinationalOrganisationService.Archive(archivedEntity);
@@ -169,12 +179,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing all of the archived <see cref="MultinationalOrganisation"/> entities.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedEntities = _multinationalOrganisationService
                 .GetAllArchived()
                 .ToList()
-                .Select(multinationalOrganisation => new MultinationalOrganisationViewModel(multinationalOrganisation));
+                .Select(multinationalOrganisation => new MultinationalOrganisationItemViewModel(multinationalOrganisation));
 
             return View(archivedEntities);
         }
@@ -185,10 +196,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="MultinationalOrganisation"/> to reinstate.</param>
         /// <returns>Confirmation view to reinstate the <see cref="MultinationalOrganisation"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedMultinationalOrganisation = _multinationalOrganisationService.Get(id, true);
-            return View(new MultinationalOrganisationViewModel(archivedMultinationalOrganisation));
+            return View(new MultinationalOrganisationItemViewModel(archivedMultinationalOrganisation));
         }
 
         /// <summary>
@@ -197,8 +209,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the <see cref="MultinationalOrganisation"/> to reinstate.</param>
         /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(MultinationalOrganisationViewModel model)
+        public ActionResult Reinstate(MultinationalOrganisationItemViewModel model)
         {
             var archivedMultinationalOrganisation = _multinationalOrganisationService.Get(model.Id, true);
             _multinationalOrganisationService.Archive(archivedMultinationalOrganisation, false);

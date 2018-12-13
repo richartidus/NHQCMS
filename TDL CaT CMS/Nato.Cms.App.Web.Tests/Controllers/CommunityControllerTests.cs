@@ -1,11 +1,14 @@
-﻿using System.Web.Mvc;
+﻿using System.Collections.Generic;
+using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Communities;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -39,11 +42,19 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void IndexActionReturnsIndexView_Test()
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+            mockContext.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
+            mockContext.RegisterMockRepository(userRepo.Object);
 
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
                 _communityService.Object);
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -75,7 +86,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void NewActionModelSaving_Test()
         {
             // Arrange
-            var testViewModel = new CommunityViewModel { Name = "New Community", Abbreviation = "NCB" };
+            var testViewModel = new CommunityItemViewModel { Name = "New Community", Abbreviation = "NCB" };
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
 
             // Act
@@ -97,8 +108,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new CommunityViewModel { Name = "North Atlantic Treaty Organisation", Abbreviation = "NCB", Id = 1 },
-                new CommunityViewModel { Name = "North Atlantic Treaty Organisation", Abbreviation = "NCA", Id = 1 }
+                new CommunityItemViewModel { Name = "North Atlantic Treaty Organisation", Abbreviation = "NCB", Id = 1 },
+                new CommunityItemViewModel { Name = "North Atlantic Treaty Organisation", Abbreviation = "NCA", Id = 1 }
             };
 
             var mockRepository = UnitOfWorkMocker.MockCommunitySetup();

@@ -1,18 +1,18 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Communities
 {
     /// <summary>
     /// View model used in views related to the Community model
     /// </summary>
-    public class CommunityViewModel
+    public class CommunityItemViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="CommunityViewModel"/> class.
+        /// Initializes a new instance of the <see cref="CommunityItemViewModel"/> class.
         /// </summary>
         /// <param name="community">Community to construct view model with.</param>
-        public CommunityViewModel(Community community)
+        public CommunityItemViewModel(Community community)
         {
             Id = community.Id;
             Name = community.Name;
@@ -20,9 +20,9 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CommunityViewModel"/> class.
+        /// Initializes a new instance of the <see cref="CommunityItemViewModel"/> class.
         /// </summary>
-        public CommunityViewModel()
+        public CommunityItemViewModel()
         {
         }
 

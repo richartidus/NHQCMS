@@ -3,25 +3,25 @@ using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.NatoRankTitles
 {
     /// <summary>
     /// View model for <see cref="NatoRankTitle"/>.
     /// </summary>
-    public class NatoRankTitleViewModel
+    public class NatoRankTitleItemViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoRankTitleViewModel"/> class.
+        /// Initializes a new instance of the <see cref="NatoRankTitleItemViewModel"/> class.
         /// </summary>
-        public NatoRankTitleViewModel()
+        public NatoRankTitleItemViewModel()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoRankTitleViewModel"/> class.
+        /// Initializes a new instance of the <see cref="NatoRankTitleItemViewModel"/> class.
         /// </summary>
         /// <param name="natoRankTitle">Domain object to create view model from.</param>
-        public NatoRankTitleViewModel(NatoRankTitle natoRankTitle)
+        public NatoRankTitleItemViewModel(NatoRankTitle natoRankTitle)
         {
             Id = natoRankTitle.Id;
             Name = natoRankTitle.Name;

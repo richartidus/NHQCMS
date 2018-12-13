@@ -65,44 +65,60 @@
                     </a>
                 </li>
 
-                @if (Model.CurrentUserIsSuperUser)
-                {
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                            <i class="fa fa-cog nav-icon" aria-hidden="true"></i>
-                            <span class="hidden-md hidden-sm">Administration</span>
-                            <span class="caret"></span>
-                        </a>
-                        <ul class="dropdown-menu" role="menu">
-                            <li>@Html.ActionLink("Branches", "Index", "Branch")</li>
-                            <li>@Html.ActionLink("Classifications", "Index", "Classification")</li>
-                            <li>@Html.ActionLink("Communities", "Index", "Community")</li>
-                            <li>@Html.ActionLink("Distribution Lists", "Index", "DistributionList")</li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                        <i class="fa fa-cog nav-icon" aria-hidden="true"></i>
+                        <span class="hidden-md hidden-sm">Administration</span>
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu" role="menu">
+                        <li>@Html.ActionLink("Branches", "Index", "Branch")</li>
+                        <li>@Html.ActionLink("Classifications", "Index", "Classification")</li>
+                        <li>@Html.ActionLink("Communities", "Index", "Community")</li>
+                        <li>@Html.ActionLink("Distribution Lists", "Index", "DistributionList")</li>
+                        @if (Model.CurrentUserIsSuperUser)
+                        {
                             <li>@Html.ActionLink("Global CMS Roles", "Manage", "CmsGlobalRole")</li>
-                            <li>@Html.ActionLink("Groups", "Manage", "Group")</li>
-                            <li>@Html.ActionLink("IMS Header Logos", "Index", "ImsHeaderLogo")</li>
+                        }
+                        else
+                        {
+                            <li>@Html.ActionLink("Global CMS Roles", "Index", "CmsGlobalRole")</li>
+                        }
+                        <li>@Html.ActionLink("Groups", "Manage", "Group")</li>
+                        <li>@Html.ActionLink("IMS Header Logos", "Index", "ImsHeaderLogo")</li>
+                        @if (Model.CurrentUserIsSuperUser)
+                        {
                             <li>@Html.ActionLink("Logs", "Index", "Logs")</li>
-                            <li>@Html.ActionLink("Military Services", "Index", "MilitaryService")</li>
-                            <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
-                            <li>@Html.ActionLink("NATO Agencies", "Index", "NatoAgency")</li>
-                            <li>@Html.ActionLink("NATO Bodies", "Index", "NatoBody")</li>
-                            <li>@Html.ActionLink("NATO Office Symbols", "Index", "OfficeSymbol")</li>
-                            <li>@Html.ActionLink("NATO Ranks, Titles & Grades", "Index", "NatoRankTitle")</li>
-                            <li>@Html.ActionLink("Non-NATO Organisation", "Index", "MultinationalOrganisation")</li>
-                            <li>@Html.ActionLink("Permissions Matrix", "GlobalMatrix", "Permission")</li>
+                        }
+                        <li>@Html.ActionLink("Military Services", "Index", "MilitaryService")</li>
+                        <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
+                        <li>@Html.ActionLink("NATO Agencies", "Index", "NatoAgency")</li>
+                        <li>@Html.ActionLink("NATO Bodies", "Index", "NatoBody")</li>
+                        <li>@Html.ActionLink("NATO Office Symbols", "Index", "OfficeSymbol")</li>
+                        <li>@Html.ActionLink("NATO Ranks, Titles & Grades", "Index", "NatoRankTitle")</li>
+                        <li>@Html.ActionLink("Non-NATO Organisation", "Index", "MultinationalOrganisation")</li>
+                        <li>@Html.ActionLink("Permissions Matrix", "GlobalMatrix", "Permission")</li>
+                        @if (Model.CurrentUserIsSuperUser)
+                        {
                             <li>
                                 <a href="@Url.Action(string.Empty, "Hangfire")" target="_blank">
                                     Recurring Tasks <span class="fa fa-external-link"></span>
                                 </a>
                             </li>
-                            <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
+                        }
+                        <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
+                        @if (Model.CurrentUserIsSuperUser)
+                        {
                             <li>@Html.ActionLink("SharePoint Explorer", "Index", "SharePointExplorer")</li>
-                            <li>@Html.ActionLink("Support Staff", "Index", "SupportStaff")</li>
-                            <li>@Html.ActionLink("Users", "Index", "User")</li>
+                        }
+                        <li>@Html.ActionLink("Support Staff", "Index", "SupportStaff")</li>
+                        <li>@Html.ActionLink("Users", "Index", "User")</li>
+                        @if (Model.CurrentUserIsSuperUser)
+                        {
                             <li>@Html.ActionLink("Web Content", "Edit", "Home")</li>
-                        </ul>
-                    </li>
-                }
+                        }
+                    </ul>
+                </li>
             </ul>
             <div id="navBarContainer">
                 @{Html.RenderPartial("_Notifications", Model.UnreadNotifications);}

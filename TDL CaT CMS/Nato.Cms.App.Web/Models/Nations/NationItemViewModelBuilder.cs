@@ -9,9 +9,9 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.Nations
 {
     /// <summary>
-    /// Builder for constructing a <see cref="NationViewModel"/>.
+    /// Builder for constructing a <see cref="NationItemViewModel"/>.
     /// </summary>
-    public class NationViewModelBuilder
+    public class NationItemViewModelBuilder
     {
         /// <summary>
         /// Unit of work for access to the database.
@@ -29,13 +29,13 @@ namespace Nato.Cms.App.Web.Models.Nations
         /// <remarks>
         /// Only set in instances of an error, rebuilds the communities in the view model.
         /// </remarks>
-        private NationViewModel _viewModel;
+        private NationItemViewModel _viewModel;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NationViewModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="NationItemViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for access to the database.</param>
-        public NationViewModelBuilder(UnitOfWork unitOfWork)
+        public NationItemViewModelBuilder(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), $"The unit of work cannot be null.");
@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models.Nations
         /// </summary>
         /// <param name="nation">The model to set.</param>
         /// <returns>The builder, with the <see cref="Nation"/> model set.</returns>
-        public NationViewModelBuilder WithDomainModel(Nation nation)
+        public NationItemViewModelBuilder WithDomainModel(Nation nation)
         {
             _nation = nation;
             return this;
@@ -57,24 +57,24 @@ namespace Nato.Cms.App.Web.Models.Nations
         /// </summary>
         /// <param name="viewModel">The view model to rebuild.</param>
         /// <returns>This builder.</returns>
-        public NationViewModelBuilder WithViewModel(NationViewModel viewModel)
+        public NationItemViewModelBuilder WithViewModel(NationItemViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;
         }
 
         /// <summary>
-        /// Construct a new <see cref="NationViewModel"/> from the values provided.
+        /// Construct a new <see cref="NationItemViewModel"/> from the values provided.
         /// </summary>
         /// <returns>View model constructed from the values provided.</returns>
-        public NationViewModel Build()
+        public NationItemViewModel Build()
         {
-            var viewModel = default(NationViewModel);
+            var viewModel = default(NationItemViewModel);
 
             // If _viewModel is null, construct a new view model.
             if (_viewModel == null)
             {
-                viewModel = new NationViewModel();
+                viewModel = new NationItemViewModel();
 
                 // If the domain model has not been provided, construct a new model.
                 if (_nation == null)

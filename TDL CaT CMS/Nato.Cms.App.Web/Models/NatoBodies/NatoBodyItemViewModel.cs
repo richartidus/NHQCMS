@@ -1,19 +1,18 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.NatoBodies
 {
     /// <summary>
     /// View model for the NATO body views.
     /// </summary>
-    public class NatoBodyViewModel
+    public class NatoBodyItemViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoBodyViewModel"/> class.
+        /// Initializes a new instance of the <see cref="NatoBodyItemViewModel"/> class.
         /// </summary>
         /// <param name="natoBody">The Nato Body to construct the view model from.</param>
-        public NatoBodyViewModel(NatoBody natoBody)
+        public NatoBodyItemViewModel(NatoBody natoBody)
         {
             Id = natoBody.Id;
             Name = natoBody.Name;
@@ -22,9 +21,9 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoBodyViewModel"/> class.
+        /// Initializes a new instance of the <see cref="NatoBodyItemViewModel"/> class.
         /// </summary>
-        public NatoBodyViewModel()
+        public NatoBodyItemViewModel()
         {
         }
 

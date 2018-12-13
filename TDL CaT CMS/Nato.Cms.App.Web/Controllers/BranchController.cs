@@ -54,7 +54,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>The Index page.</returns>
         [HttpGet]
-        [RequireSuperUser]
         public ActionResult Index()
         {
             var viewModel = GetBranches();
@@ -325,26 +324,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="onlyArchivedBranches">Optional boolean for getting only archived branches.</param>
         /// <returns>All the branches.</returns>
-        private IEnumerable<BranchViewModel> GetBranches(bool onlyArchivedBranches = false)
+        private BranchViewModel GetBranches(bool onlyArchivedBranches = false)
         {
-            var returnResult = new List<BranchViewModel>()
+            var branches = new List<BranchItemViewModel>()
                 .AsEnumerable();
 
             if (onlyArchivedBranches)
             {
-                returnResult = _branchService
+                branches = _branchService
                 .GetArchivedEntities()
                 .ToList()
-                .Select(branch => new BranchViewModel(branch));
+                .Select(branch => new BranchItemViewModel(branch));
             }
             else
             {
-                returnResult = _branchService.GetAll()
+                branches = _branchService.GetAll()
                 .ToList()
-                .Select(branch => new BranchViewModel(branch));
+                .Select(branch => new BranchItemViewModel(branch));
             }
 
-            return returnResult;
+            var viewModel = new BranchViewModel(branches)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return viewModel;
         }
     }
 }

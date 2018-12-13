@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.NatoAgencies
 {
     /// <summary>
-    /// Builder for constructing <see cref="NatoAgency"/> entities from <see cref="NatoAgencyViewModel"/> entities.
+    /// Builder for constructing <see cref="NatoAgency"/> entities from <see cref="NatoAgencyItemViewModel"/> entities.
     /// </summary>
     public class NatoAgencyDomainModelBuilder
     {
@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.NatoAgencies
         /// <summary>
         /// View model to construct domain model from.
         /// </summary>
-        private NatoAgencyViewModel _viewModel;
+        private NatoAgencyItemViewModel _viewModel;
 
         /// <summary>
         /// Domain model to update.
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Models.NatoAgencies
         /// </summary>
         /// <param name="viewModel">View model  to construct the domain model with.</param>
         /// <returns>Current builder instance.</returns>
-        public NatoAgencyDomainModelBuilder WithViewModel(NatoAgencyViewModel viewModel)
+        public NatoAgencyDomainModelBuilder WithViewModel(NatoAgencyItemViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;

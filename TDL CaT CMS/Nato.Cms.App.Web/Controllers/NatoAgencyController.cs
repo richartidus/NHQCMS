@@ -15,7 +15,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Handles requests from views for the NATO Agency object
     /// </summary>
-    [RequireSuperUser]
     public class NatoAgencyController : CmsController
     {
         /// <summary>
@@ -24,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly NatoAgencyService _natoAgencyService;
 
         /// <summary>
-        /// Builder for <see cref="NatoAgencyViewModel"/> entities.
+        /// Builder for <see cref="NatoAgencyItemViewModel"/> entities.
         /// </summary>
         private readonly NatoAgencyViewModelBuilder _viewModelBuilder;
 
@@ -53,10 +52,16 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var agencies = _natoAgencyService.Get()
+            var agencies = _natoAgencyService.GetAll()
+                .ToList()
                 .Select(agency => _viewModelBuilder.WithDomainModel(agency).Build());
 
-            return View(agencies);
+            var viewModel = new NatoAgencyViewModel(agencies)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -65,6 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="NatoAgency"/> entity to update.</param>
         /// <returns>View for updating a <see cref="NatoAgency"/> entity.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var domainModel = _natoAgencyService.Get(id);
@@ -79,8 +85,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel"><see cref="NatoAgency"/> to update.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(NatoAgencyViewModel viewModel)
+        public ActionResult Update(NatoAgencyItemViewModel viewModel)
         {
             ActionResult result = View(_viewModelBuilder.WithViewModel(viewModel).Build());
 
@@ -111,6 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View for creating a new <see cref="NatoAgency"/> entity.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
             return View(_viewModelBuilder.Build());
@@ -122,8 +130,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details to create the new <see cref="NatoAgency"/> from.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New(NatoAgencyViewModel viewModel)
+        public ActionResult New(NatoAgencyItemViewModel viewModel)
         {
             ActionResult result = View(_viewModelBuilder.WithViewModel(viewModel).Build());
 
@@ -150,6 +159,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="NatoAgency"/> to archive.</param>
         /// <returns>View for archiving a <see cref="NatoAgency"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedNatoAgency = _natoAgencyService.Get(id);
@@ -164,8 +174,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the symbol to archive.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(NatoAgencyViewModel model)
+        public ActionResult Archive(NatoAgencyItemViewModel model)
         {
             var agency = _natoAgencyService.Get(model.Id);
             _natoAgencyService.Archive(agency);
@@ -178,10 +189,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View for viewing archived <see cref="NatoAgency"/> entities.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedViewModels = _natoAgencyService
-                .GetArchivedEntities()
+                .GetAllArchived()
                 .Select(agency => _viewModelBuilder.WithDomainModel(agency).Build());
 
             return View(archivedViewModels);
@@ -193,6 +205,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="NatoAgency"/> to reinstate.</param>
         /// <returns>Redirect to archived view on success.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var natoAgencyToReinstate = _natoAgencyService.Get(id, true);
@@ -207,8 +220,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="natoAgencyViewModel">View model containing details to reinstate a <see cref="NatoAgency"/>.</param>
         /// <returns>Redirect to archived on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(NatoAgencyViewModel natoAgencyViewModel)
+        public ActionResult Reinstate(NatoAgencyItemViewModel natoAgencyViewModel)
         {
             var natoAgencyToReinstate = _natoAgencyService.Get(natoAgencyViewModel.Id, true);
             _natoAgencyService.Archive(natoAgencyToReinstate, false);

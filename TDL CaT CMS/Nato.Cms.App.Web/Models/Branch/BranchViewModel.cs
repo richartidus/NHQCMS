@@ -1,76 +1,39 @@
 ﻿using System;
-using System.ComponentModel;
-using Nato.Cms.Domain.Models;
-using BranchEntity = Nato.Cms.Domain.Models.Branch;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models.Branch
 {
     /// <summary>
-    /// View model for a <see cref="BranchEntity"/>
+    /// View model for viewing branches.
     /// </summary>
     public class BranchViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="BranchViewModel"/> class.
         /// </summary>
-        /// <param name="branch">The <see cref="BranchEntity"/> to build the view model with.</param>
-        public BranchViewModel(BranchEntity branch)
+        /// <param name="branches">The branches to be displayed.</param>
+        public BranchViewModel(IEnumerable<BranchItemViewModel> branches)
         {
-            if (branch == null)
-            {
-                throw new ArgumentNullException(nameof(branch), "Cannot be null.");
-            }
-
-            Id = branch.Id;
-            Name = branch.Name;
-            BranchHead = branch.BranchHead;
+            Branches = branches
+                ?? throw new ArgumentNullException(nameof(branches), "Cannot be null.");
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BranchViewModel"/> class.
         /// </summary>
-        /// <remarks>
-        /// Parameterless constructor required by EF for model binding.
-        /// </remarks>
+        /// <remarks>Used by EF for model binding.</remarks>
         public BranchViewModel()
         {
         }
 
         /// <summary>
-        /// Gets or sets the Id of the <see cref="BranchEntity"/>.
+        /// Gets the branches to be displayed.
         /// </summary>
-        public int? Id { get; set; }
+        public IEnumerable<BranchItemViewModel> Branches { get; private set; }
 
         /// <summary>
-        /// Gets the display name of the <see cref="Branch"/> head.
+        /// Gets or sets a value indicating whether the current user is a super user.
         /// </summary>
-        public string HeadOfBranchDisplayName
-        {
-            get
-            {
-                var returnString = string.Empty;
-                if (BranchHead == null)
-                {
-                    returnString = "(To be determined)";
-                }
-                else
-                {
-                    returnString = BranchHead.DisplayName;
-                }
-
-                return returnString;
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the Name of the <see cref="BranchEntity"/>.
-        /// </summary>
-        public string Name { get; set; }
-
-        /// <summary>
-        /// Gets or sets the branch head.
-        /// </summary>
-        [DisplayName("Head of Branch")]
-        public User BranchHead { get; set; }
+        public bool IsSuperUser { get; set; }
     }
 }

@@ -2,7 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.NatoBodies;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
@@ -16,7 +16,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller used for managing partcipating entities
     /// </summary>
-    [RequireSuperUser]
     public class NatoBodyController : CmsController
     {
         /// <summary>
@@ -48,10 +47,16 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var natoBodies = _natoBodyService.Get()
-                    .Select(natoBody => new NatoBodyViewModel(natoBody));
+            var natoBodies = _natoBodyService.GetAll()
+                .ToList()
+                .Select(natoBody => new NatoBodyItemViewModel(natoBody));
 
-            return View(natoBodies);
+            var viewModel = new NatoBodyViewModel(natoBodies)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -59,9 +64,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View for creating new </returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
-            return View(new NatoBodyViewModel());
+            return View(new NatoBodyItemViewModel());
         }
 
         /// <summary>
@@ -70,8 +76,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">NATO body to create</param>
         /// <returns>View depending on action result</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")] NatoBodyViewModel viewModel)
+        public ActionResult New([Bind(Exclude = "Id")] NatoBodyItemViewModel viewModel)
         {
             ActionResult result = View(viewModel);
 
@@ -97,10 +104,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="NatoBody"/> to update.</param>
         /// <returns>Page showing the success of the update operation.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var natoBody = _natoBodyService.Get(id);
-            return View(new NatoBodyViewModel(natoBody));
+            return View(new NatoBodyItemViewModel(natoBody));
         }
 
         /// <summary>
@@ -109,8 +117,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Model to update</param>
         /// <returns>Depending on success a different action result</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(NatoBodyViewModel viewModel)
+        public ActionResult Update(NatoBodyItemViewModel viewModel)
         {
             ActionResult returnResult = View(viewModel);
 
@@ -141,10 +150,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the NATO body to archive.</param>
         /// <returns>Confirmation view to archive the specified <see cref="NatoBody"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedNatoBody = _natoBodyService.Get(id);
-            return View(new NatoBodyViewModel(unarchivedNatoBody));
+            return View(new NatoBodyItemViewModel(unarchivedNatoBody));
         }
 
         /// <summary>
@@ -153,8 +163,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">NATO body to delete.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(NatoBodyViewModel model)
+        public ActionResult Archive(NatoBodyItemViewModel model)
         {
             var unarchivedNatoBody = _natoBodyService.Get(model.Id);
             if (unarchivedNatoBody.CanArchive())
@@ -170,11 +181,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing all of the archived <see cref="NatoBody"/> entities. </returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedNatoBodies = _natoBodyService
                 .GetArchivedEntities()
-                .Select(natoBody => new NatoBodyViewModel(natoBody));
+                .Select(natoBody => new NatoBodyItemViewModel(natoBody));
 
             return View(archivedNatoBodies);
         }
@@ -185,10 +197,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="NatoBody"/> to reinstate. </param>
         /// <returns>Confirmation view to reinstate the Nato Body.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedNatoBody = _natoBodyService.Get(id, true);
-            return View(new NatoBodyViewModel(archivedNatoBody));
+            return View(new NatoBodyItemViewModel(archivedNatoBody));
         }
 
         /// <summary>
@@ -197,8 +210,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the <see cref="NatoBody"/> to reinstate. </param>
         /// <returns>Redirect to <see cref="Archived"/> on success. </returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(NatoBodyViewModel model)
+        public ActionResult Reinstate(NatoBodyItemViewModel model)
         {
             var archivedNatoBody = _natoBodyService.Get(model.Id, true);
             _natoBodyService.Archive(archivedNatoBody, false);

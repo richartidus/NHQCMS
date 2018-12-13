@@ -1,63 +1,39 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using Nato.Cms.Domain.Models;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
 {
     /// <summary>
-    /// View model for <see cref="OfficeSymbol"/>.
+    /// View model for viewing office symbols.
     /// </summary>
     public class OfficeSymbolViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="OfficeSymbolViewModel"/> class.
         /// </summary>
-        /// <param name="officeSymbol">Symbol view model is for.</param>
-        public OfficeSymbolViewModel(OfficeSymbol officeSymbol)
+        /// <param name="officeSymbols">The office symbols to display.</param>
+        public OfficeSymbolViewModel(IEnumerable<OfficeSymbolItemViewModel> officeSymbols)
         {
-            Id = officeSymbol.Id;
-            Name = officeSymbol.Name;
-            NatoOrganisations = PopulateNatoOrganisations(officeSymbol);
+            OfficeSymbols = officeSymbols
+                ?? throw new ArgumentNullException(nameof(officeSymbols), "Cannot be null");
         }
 
         /// <summary>
-        /// Gets the database ID of the symbol.
+        /// Initializes a new instance of the <see cref="OfficeSymbolViewModel"/> class.
         /// </summary>
-        public int Id { get; }
-
-        /// <summary>
-        /// Gets the name of the symbol.
-        /// </summary>
-        public string Name { get; }
-
-        /// <summary>
-        /// Gets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
-        /// </summary>
-        [DisplayName("Associated NATO Organisations")]
-        public IEnumerable<string> NatoOrganisations { get; }
-
-        /// <summary>
-        /// Populates <see cref="NatoOrganisations"/>.
-        /// </summary>
-        /// <param name="officeSymbol">Symbol to populate from.</param>
-        /// <returns>List of names to populate <see cref="NatoOrganisations"/> with.</returns>
-        private static IEnumerable<string> PopulateNatoOrganisations(OfficeSymbol officeSymbol)
+        /// <remarks>Required for EF model binding.</remarks>
+        public OfficeSymbolViewModel()
         {
-            var natoOrganisations = new List<string>();
-
-            natoOrganisations.AddRange(officeSymbol
-                .NatoAgencies
-                .Select(agency => agency.Name));
-            natoOrganisations.AddRange(officeSymbol
-                .NatoBodies
-                .Select(agency => agency.Name));
-            if (officeSymbol.IncludesNhqc3s)
-            {
-                natoOrganisations.Add(Domain.Models.Enums.NatoOrganisations.NHQC3S.ToString());
-            }
-
-            return natoOrganisations.OrderBy(natoOrganisation => natoOrganisation);
         }
+
+        /// <summary>
+        /// Gets the office symbols to display.
+        /// </summary>
+        public IEnumerable<OfficeSymbolItemViewModel> OfficeSymbols { get; private set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current user is a super user.
+        /// </summary>
+        public bool IsSuperUser { get; set; }
     }
 }
