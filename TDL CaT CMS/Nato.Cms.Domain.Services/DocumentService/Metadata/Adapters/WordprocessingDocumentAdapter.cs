@@ -128,15 +128,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
-        /// Method for setting the enclosure text box in the header of <see cref="Ac322Document"/>s.
-        /// </summary>
-        /// <param name="enclosurePosition">The position of the enclosure.</param>
-        public void SetEnclosureHeader(int enclosurePosition)
-        {
-            SetContentControlBlockValue("Enclosure", GetEnclosureContentBlock(enclosurePosition));
-        }
-
-        /// <summary>
         /// Sets the AssociatedChangeProposals metadata.
         /// </summary>
         /// <param name="parentChangeProposal">Change proposal containing group of change proposals.</param>
@@ -322,20 +313,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             }
 
             return lines;
-        }
-
-        /// <summary>
-        /// Method for getting the <see cref="SdtContentBlock"/> for the enclosure textbox.
-        /// </summary>
-        /// <param name="enclosurePosition">The position of the enclosure.</param>
-        /// <returns>An <see cref="SdtContentBlock"/> for the enclosure textbox.</returns>
-        private static SdtContentBlock GetEnclosureContentBlock(int enclosurePosition)
-        {
-            var contentBlock = new SdtContentBlock();
-
-            contentBlock.AppendChild(GetEnclosureText(enclosurePosition));
-
-            return contentBlock;
         }
 
         /// <summary>
