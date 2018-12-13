@@ -141,7 +141,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
         public Ac322Document DocumentEnclosureAnnex
         {
             get { throw new NotImplementedException(); }
-            set { MetadataAdapter.SetDocumentAnnexesEnclosurse(value); }
+            set { MetadataAdapter.SetDocumentAnnexesEnclosures(value); }
         }
 
         /// <summary>
