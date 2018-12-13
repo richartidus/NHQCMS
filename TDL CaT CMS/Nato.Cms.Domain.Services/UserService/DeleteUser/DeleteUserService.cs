@@ -241,26 +241,23 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// Method for assigning new group manager
         /// </summary>
         /// <param name="group">Group to assign new group manager.</param>
-        /// <param name="oldManagerId">Id of the current group manager user</param>
-        /// <param name="newManagerId">Id of the new group manager user.</param>
-        public void AssignNewGroupManagerUser(Group group, int oldManagerId, int newManagerId)
+        /// <param name="oldManagerUser">The group manager <see cref="User"/> to be reassigned</param>
+        /// <param name="newManagerUser">The new user</param>
+        public void AssignNewGroupManagerUser(Group group, User oldManagerUser, User newManagerUser)
         {
             if (group == null)
             {
                 throw new ArgumentNullException(nameof(group), "Cannot be null");
             }
 
-            var newManagerUser = _userService.Get(newManagerId);
             var oldManagerAccount = group.Accounts
-                .Where(a => a.UserId == oldManagerId)
+                .Where(a => a.User.Id == oldManagerUser.Id)
                 .FirstOrDefault();
-            newManagerUser.Accounts.Add(new Account()
-            {
-                Group = group,
-                Role = AccountRole.GroupManager
-            });
+
+            var newAccount = CreateNeGroupManagerAccount(newManagerUser, group);
+            _accountService.Save(newAccount);
+            NotifyNewGroupManager(newManagerUser, group);
             _accountService.Delete(oldManagerAccount);
-            _groupService.Save(group);
         }
 
         /// <summary>
@@ -313,6 +310,44 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 "Documents",
                 "Document",
                 document.Id);
+        }
+
+        /// <summary>
+        /// Creates new account with group manager role for the <see cref="Group"/> and the <see cref="User"/>.
+        /// </summary>
+        /// <param name="newGroupManager">User to add account to.</param>
+        /// <param name="group">Group to add account to.</param>
+        private Account CreateNeGroupManagerAccount(User newGroupManager, Group group)
+        {
+            var account = new Account()
+            {
+                Group = group,
+                Role = AccountRole.GroupManager,
+                Approved = true,
+                RequestReason = "User was assigned Group Manager role when last Group Manager had been deleted.",
+                ReceiveEmailActionNotifications = true,
+                ReceiveEmailInformationNotifications = true,
+                Status = AccountStatus.Activated,
+                User = newGroupManager
+            };
+            return account;
+        }
+
+        /// <summary>
+        /// Notifies the new document originator that they are the new document originator.
+        /// </summary>
+        /// <param name="user">The user to notify.</param>
+        /// <param name="group">The document that the new user has been assigned to.</param>
+        private void NotifyNewGroupManager(User user, Group group)
+        {
+            _notificationService.SendNotification(
+                user,
+                group,
+                Notification.Categories.Action,
+                $"You have been assigned Group Manager role for the group: {group.FullName}",
+                "Groups",
+                "Group",
+                group.Id);
         }
     }
 }

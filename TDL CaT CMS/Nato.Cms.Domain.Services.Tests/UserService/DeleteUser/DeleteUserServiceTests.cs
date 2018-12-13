@@ -600,7 +600,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Ensures that when calling the <see cref="DeleteUserService.AssignNewGroupManagerUser(Group, int, int)"/> given null <see cref="Group"/>, it thrown an <see cref="ArgumentNullException"/>.
+        /// Ensures that when calling the <see cref="DeleteUserService.AssignNewGroupManagerUser(Group, User, User)"/> given null <see cref="Group"/>, it thrown an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void AssignNewGroupManager_GivenNullGroup_ThrowsArgumentNullException()
@@ -608,7 +608,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             var serviceToTest = GetInstantiatedService();
             try
             {
-                serviceToTest.AssignNewGroupManagerUser(null, 1, 2);
+                var newUser = UserModels.GetValidUser(1);
+                var oldUser = UserModels.GetValidUser(2);
+                serviceToTest.AssignNewGroupManagerUser(null, oldUser, newUser);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
@@ -618,7 +620,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Ensures that when calling the <see cref="DeleteUserService.AssignNewGroupManagerUser(Group, int, int)"/> given null <see cref="Group"/>, it thrown an <see cref="ArgumentNullException"/>.
+        /// Ensures that when calling the <see cref="DeleteUserService.AssignNewGroupManagerUser(Group, User, User)"/>, given correct parameters, it reassigns group manager role to new user.
         /// </summary>
         [TestMethod]
         public void AssignNewGroupManager_GivenCorrectParameters_AssignsNewGroupManager()
@@ -629,12 +631,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             var group = new Group("test group");
             var account = AccountModels.CreateUserAccountLinkedToGroup(group, AccountRole.GroupManager, oldUser.Id);
 
-            serviceToTest.AssignNewGroupManagerUser(group, oldUser.Id, newUser.Id);
-            var newAccountUserId = group.Accounts
-                .Where(a => a.Role == AccountRole.GroupManager)
-                .Select(a => a.UserId)
-                .FirstOrDefault();
-            Assert.AreEqual(newAccountUserId, newUser.Id);
+            serviceToTest.AssignNewGroupManagerUser(group, oldUser, newUser);
+            _mockAccountService.Verify(s => s.Delete(account), Times.Once, "Delete was not called with the new account");
+            _mockAccountService.Verify(s => s.Save(It.IsAny<Account>()), Times.Once, "Save was not called with the new account");
         }
 
         /// <summary>

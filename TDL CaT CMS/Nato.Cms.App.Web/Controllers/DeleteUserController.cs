@@ -318,11 +318,12 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewGroupManagerUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
+            var oldManagerUser = _userService.Get(viewModel.UserId.Value);
+            var newManagerUser = _userService.Get(viewModel.NewUserId.Value);
             var group = _groupService.Get(viewModel.ContextId, true);
             if (ModelState.IsValid)
             {
-                _deleteUserService.AssignNewGroupManagerUser(group, viewModel.UserId.Value, viewModel.NewUserId.Value);
+                _deleteUserService.AssignNewGroupManagerUser(group, oldManagerUser, newManagerUser);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else
