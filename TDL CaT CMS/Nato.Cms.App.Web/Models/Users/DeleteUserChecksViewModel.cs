@@ -59,7 +59,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         public DeleteUserHeadOfBranchViewModel HeadOfBranchViewModel { get; set; }
 
-
         /// <summary>
         /// Gets or sets the view model to be used for the last group manager panel
         /// </summary>

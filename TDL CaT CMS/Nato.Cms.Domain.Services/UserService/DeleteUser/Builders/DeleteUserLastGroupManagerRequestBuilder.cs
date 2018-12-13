@@ -45,7 +45,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             return this;
         }
 
-
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserLastGroupManagerRequest"/>.
         /// </summary>
@@ -60,8 +59,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             var groups = usersManagerAccounts
                 .Select(g => g.Group)
                 .Where(g => g.Accounts
-                    .Where(a => a.Role == Models.Enums.AccountRole.GroupManager)
-                    .Count() < 2);
+                    .Count(a => a.Role == Models.Enums.AccountRole.GroupManager) < 2);
             return new DeleteUserLastGroupManagerRequest()
             {
                 GroupsUserIsLastGroupManagerOf = groups,

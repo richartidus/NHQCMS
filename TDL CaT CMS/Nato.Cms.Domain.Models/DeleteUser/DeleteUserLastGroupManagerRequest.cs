@@ -4,7 +4,7 @@ using System.Linq;
 namespace Nato.Cms.Domain.Models.DeleteUser
 {
     /// <summary>
-    /// The Request object with details of all the <see cref="Branch"/>(s) where the <see cref="User"/> is the <see cref="Branch.BranchHead"/>.
+    /// The Request object with details of all the <see cref="Group"/>(s) where the <see cref="User"/> is the last group manager of.
     /// </summary>
     public class DeleteUserLastGroupManagerRequest : BaseDeleteUserRequest
     {

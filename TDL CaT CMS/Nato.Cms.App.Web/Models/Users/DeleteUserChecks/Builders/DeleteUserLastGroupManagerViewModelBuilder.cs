@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserLastGroupManagerViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="validator">The validator to get the check details from .</param>
+        /// <param name="validator">The validator to get the check details from.</param>
         /// <param name="deleteUserService">Service for deleting a user.</param>
         /// <param name="groupService">Service to interact with <see cref="Group"/> entities.</param>
         public DeleteUserLastGroupManagerViewModelBuilder(
@@ -73,12 +73,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Method for setting the <see cref="DeleteUserLastGroupManagerRequest"/> to the view <see cref="DeleteUserHeadOfBranchViewModel"/> with,
         /// </summary>
-        /// <param name="deleteUserLastGroupManagerRequest">The domain model.</param>
+        /// <param name="deleteLastGroupManagerRequest">The domain model.</param>
         /// <returns>This builder.</returns>
         public IDeleteUserLastGroupManagerViewModelBuilder SetDomainModel(
-            DeleteUserLastGroupManagerRequest deleteUserLastGroupManagerRequest)
+            DeleteUserLastGroupManagerRequest deleteLastGroupManagerRequest)
         {
-            _domainModel = deleteUserLastGroupManagerRequest;
+            _domainModel = deleteLastGroupManagerRequest;
             return this;
         }
 
@@ -105,8 +105,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     var groups = usersManagerAccounts
                         .Select(g => g.Group)
                         .Where(g => g.Accounts
-                            .Where(a => a.Role == Nato.Cms.Domain.Models.Enums.AccountRole.GroupManager)
-                            .Count() < 2)
+                            .Count(a => a.Role == Nato.Cms.Domain.Models.Enums.AccountRole.GroupManager) < 2)
                             .Select(group => new DeleteUserLastGroupManagerItemViewModel(group));
                     viewModel.Groups = groups;
                 }

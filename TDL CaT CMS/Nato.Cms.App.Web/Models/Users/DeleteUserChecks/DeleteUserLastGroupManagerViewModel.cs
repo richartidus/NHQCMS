@@ -41,9 +41,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         public IEnumerable<DeleteUserLastGroupManagerItemViewModel> Groups { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether the <see cref="User"/> is a head of any branch.
+        /// Gets a value indicating whether the <see cref="User"/> is last group manager of any <see cref="Group"/>(s).
         /// </summary>
-        /// <returns>Value indicating whether the <see cref="User"/> is a head of any branch</returns>
+        /// <returns>Value indicating whether the <see cref="User"/> is last group manager of any <see cref="Group"/>(s)</returns>
         public override bool RequiresAction => Groups != null
                     && Groups.Any();
 

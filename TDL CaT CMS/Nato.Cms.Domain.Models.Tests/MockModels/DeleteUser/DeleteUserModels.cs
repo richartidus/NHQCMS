@@ -297,7 +297,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserLastGroupManagerRequest"/> to be used in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a valid to be deleted model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
         /// <returns>A <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.</returns>
         public static DeleteUserLastGroupManagerRequest GetLastGroupManagerRequest(bool validToBeDeleted = true)
         {

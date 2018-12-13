@@ -37,7 +37,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         /// </summary>
         private Mock<IDeleteUserHeadOfBranchRequestBuilder> _mockHeadOfBranchBuilder;
 
-
         /// <summary>
         /// A mock <see cref="IDeleteUserLastGroupManagerRequestBuilder"/> for use in tests.
         /// </summary>
@@ -206,7 +205,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
 
             Assert.IsNotNull(deleteUserRequest.HeadOfBranchCheck);
         }
-
 
         /// <summary>
         /// Ensures that when calling <see cref="DeleteUserRequestBuilder.Build"/>, the builder also builds the <see cref="DeleteUserLastGroupManagerRequest"/>.

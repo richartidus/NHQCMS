@@ -68,6 +68,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// </summary>
         private readonly IDocumentCollaborationService _documentCollaborationService;
 
+        /// <summary>
+        /// Service for interaction with <see cref="Group"/> entities.
+        /// </summary>
         private readonly IGroupService _groupService;
 
         /// <summary>
@@ -236,7 +239,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             return _deleteUserRequestValidator.CanUserBeDeleted(user);
         }
 
-
         /// <summary>
         /// Method for assigning new group manager
         /// </summary>
@@ -251,8 +253,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             }
 
             var oldManagerAccount = group.Accounts
-                .Where(a => a.User.Id == oldManagerUser.Id)
-                .FirstOrDefault();
+                .FirstOrDefault(a => a.User.Id == oldManagerUser.Id);
 
             var newAccount = CreateNeGroupManagerAccount(newManagerUser, group);
             _accountService.Save(newAccount);
@@ -317,6 +318,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// </summary>
         /// <param name="newGroupManager">User to add account to.</param>
         /// <param name="group">Group to add account to.</param>
+        /// <returns>New account with group manager role.</returns>
         private Account CreateNeGroupManagerAccount(User newGroupManager, Group group)
         {
             var account = new Account()

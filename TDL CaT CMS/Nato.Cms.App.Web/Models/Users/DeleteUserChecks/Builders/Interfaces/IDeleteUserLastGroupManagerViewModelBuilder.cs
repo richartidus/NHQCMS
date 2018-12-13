@@ -1,7 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 
-
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
 {
     /// <summary>
@@ -17,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         IDeleteUserLastGroupManagerViewModelBuilder SetUser(User user);
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserLastGroupManagerRequest"/> to build the view <see cref="DeleteUserLastGroupManagerViewModel"/>.
+        /// Method for setting the <see cref="DeleteUserLastGroupManagerRequest"/> to build the <see cref="DeleteUserLastGroupManagerViewModel"/>.
         /// </summary>
         /// <param name="deleteLastGroupManagerRequest">The domain model.</param>
         /// <returns>This builder.</returns>

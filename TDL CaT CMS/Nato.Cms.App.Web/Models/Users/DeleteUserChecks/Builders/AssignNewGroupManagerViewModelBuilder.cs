@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IUserService _userService;
 
         /// <summary>
-        /// Group for reassigning manager for.
+        /// Group for reassigning group manager for.
         /// </summary>
         private Group _group;
 

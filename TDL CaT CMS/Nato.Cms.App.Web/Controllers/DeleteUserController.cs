@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="globalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new global role holder.</param>
         /// <param name="documentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new document originator.</param>
         /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new head of branch.</param>
-        /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assgin a new group manager.</param>
+        /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new group manager.</param>
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         /// <param name="groupService">Service for interaction with a <see cref="Branch"/> entities.</param>
@@ -290,7 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting assign new group manager to assign a new <see cref="User"/> based on the context.
+        /// Method for getting AssignNewGroupManagerModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
         /// <param name="id">The id of the <see cref="Group"/> to assign a new group manager for.</param>
         /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
@@ -309,7 +309,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for assigning a new <see cref="User"/> as a new <see cref="Branch.BranchHead"/>.
+        /// Method for assigning a new <see cref="User"/> as a new group manager.
         /// </summary>
         /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
         /// <returns>Delete <see cref="User"/> checks modal.</returns>

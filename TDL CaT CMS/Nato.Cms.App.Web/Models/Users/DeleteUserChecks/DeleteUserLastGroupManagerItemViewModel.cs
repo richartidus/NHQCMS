@@ -27,22 +27,21 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 .Select(a => a.User.DisplayName).FirstOrDefault();
             UserId = group.Accounts.Where(a => a.Role == Domain.Models.Enums.AccountRole.GroupManager)
                 .Select(a => a.User.Id).FirstOrDefault();
-
         }
 
         /// <summary>
-        /// Gets the Id of the group.
+        /// Gets the GroupId of the group.
         /// </summary>
         [Required]
         public int? GroupId { get; private set; }
 
         /// <summary>
-        /// Gets the Name of the branch
+        /// Gets the Name of the group.
         /// </summary>
         public string GroupName { get; private set; }
 
         /// <summary>
-        /// Gets the full name of the head of the branch
+        /// Gets the full name of last group manager user.
         /// </summary>
         public string LastGroupManagerFullName { get; private set; }
 

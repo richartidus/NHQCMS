@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
 {
     /// <summary>
-    /// Validator to ensure that the user being deleted is not Last Manager of Group.
+    /// Validator to ensure that the user being deleted is not last group manager of any <see cref="Group"/>.
     /// </summary>
     public class DeleteUserLastGroupManagerValidator : BaseDeleteUserValidator, IDeleteUserValidator, IDeleteUserLastGroupManagerValidator
     {
@@ -33,7 +33,12 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>Returns true if <see cref="User"/> is not the last manager of the <see cref="Group"/>.</returns>
         public override bool IsValid(User user)
         {
-            if (user.Accounts.Count() == 0
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "Cannot be null");
+            }
+
+            if (user.Accounts.Count == 0
                 || user.Accounts == null
                 || user.Accounts
                 .Any(a => (a.Role == Models.Enums.AccountRole.GroupManager
@@ -50,7 +55,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
                     .Select(g => g.Group);
                 foreach (var group in groups)
                 {
-                    if (group.Accounts.Where(a => a.Role == Models.Enums.AccountRole.GroupManager).Count() < 2)
+                    if (group.Accounts
+                        .Count(a => a.Role == Models.Enums.AccountRole.GroupManager) < 2)
                     {
                         return false;
                     }

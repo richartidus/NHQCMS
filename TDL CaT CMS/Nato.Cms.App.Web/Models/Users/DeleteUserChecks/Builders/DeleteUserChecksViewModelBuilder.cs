@@ -26,7 +26,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private readonly IDeleteUserHeadOfBranchViewModelBuilder _deleteUserHeadOfBranchViewModelBuilder;
 
-
         /// <summary>.
         /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>
         /// </summary>
