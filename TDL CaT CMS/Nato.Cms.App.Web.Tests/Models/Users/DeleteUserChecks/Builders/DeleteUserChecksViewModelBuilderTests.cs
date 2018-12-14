@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserDocumentOriginatorViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserLastGroupManagerViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateBuilder_GivenNullLastGroupManagerViewModelBuilder_ThrowsArgumentNullException()

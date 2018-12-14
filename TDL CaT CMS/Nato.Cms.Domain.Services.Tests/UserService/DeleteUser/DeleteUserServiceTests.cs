@@ -632,7 +632,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             var account = AccountModels.CreateUserAccountLinkedToGroup(group, AccountRole.GroupManager, oldUser.Id);
 
             serviceToTest.AssignNewGroupManagerUser(group, oldUser, newUser);
-            _mockAccountService.Verify(s => s.Delete(account), Times.Once, "Delete was not called with the new account");
+            _mockAccountService.Verify(s => s.Delete(account), Times.Once, "Delete was not called with the old account");
             _mockAccountService.Verify(s => s.Save(It.IsAny<Account>()), Times.Once, "Save was not called with the new account");
         }
 

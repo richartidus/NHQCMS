@@ -93,7 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new group manager.</param>
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
-        /// <param name="groupService">Service for interaction with a <see cref="Branch"/> entities.</param>
+        /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -292,14 +292,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for getting AssignNewGroupManagerModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="id">The id of the <see cref="Group"/> to assign a new group manager for.</param>
+        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new group manager for.</param>
         /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
-        public ActionResult AssignNewGroupManagerUser(int id, int userId)
+        public ActionResult AssignNewGroupManagerUser(int groupId, int userId)
         {
-            var group = _groupService.Get(id, true);
-            var user = _userService.Get(userId, true);
+            var group = _groupService.Get(groupId, true);
+            var user = _userService.Get(userId, false);
             var viewModel = _assignNewGroupManagerViewModelBuilder
                 .SetUserBeingDeleted(user)
                 .SetGroup(group)
@@ -318,11 +318,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewGroupManagerUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var oldManagerUser = _userService.Get(viewModel.UserId.Value);
-            var newManagerUser = _userService.Get(viewModel.NewUserId.Value);
-            var group = _groupService.Get(viewModel.ContextId, true);
             if (ModelState.IsValid)
             {
+                var oldManagerUser = _userService.Get(viewModel.UserId.Value);
+                var newManagerUser = _userService.Get(viewModel.NewUserId.Value);
+                var group = _groupService.Get(viewModel.ContextId, true);
                 _deleteUserService.AssignNewGroupManagerUser(group, oldManagerUser, newManagerUser);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }

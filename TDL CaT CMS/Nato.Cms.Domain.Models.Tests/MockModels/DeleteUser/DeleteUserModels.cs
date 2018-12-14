@@ -227,7 +227,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 returnResult = new DeleteUserHeadOfBranchRequest()
                 {
                     BranchesUserIsHeadOf = new List<Branch>(),
-                    UserId = 2
+                    UserId = 1
                 };
             }
             else
@@ -242,7 +242,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                             BranchHead = UserModels.GetValidUserWithAccount(2)
                         }
                     },
-                    UserId = 2
+                    UserId = 1
                 };
             }
 
@@ -262,7 +262,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 returnResult = new DeleteUserHeadOfBranchViewModel()
                 {
                     Branches = new List<DeleteUserHeadOfBranchItemViewModel>(),
-                    UserId = 2
+                    UserId = 1
                 };
             }
             else
@@ -287,7 +287,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                             BranchHead = UserModels.GetValidUserWithAccount(2)
                         })
                     },
-                    UserId = 2
+                    UserId = 1
                 };
             }
 
@@ -307,7 +307,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 returnResult = new DeleteUserLastGroupManagerRequest()
                 {
                     GroupsUserIsLastGroupManagerOf = new List<Group>(),
-                    UserId = 2,
+                    UserId = 1,
                 };
             }
             else
@@ -322,7 +322,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                             Accounts = new List<Account>()
                         }
                     },
-                    UserId = 2
+                    UserId = 1
                 };
             }
 

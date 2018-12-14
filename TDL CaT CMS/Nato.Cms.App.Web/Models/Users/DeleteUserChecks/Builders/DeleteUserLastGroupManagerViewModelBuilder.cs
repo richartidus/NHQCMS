@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
@@ -99,13 +100,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 if (_validator.IsValid(_user) == false)
                 {
                     var usersManagerAccounts = _user.Accounts
-                        .Where(a => a.Status == Nato.Cms.Domain.Models.Enums.AccountStatus.Activated
-                            && a.Role == Nato.Cms.Domain.Models.Enums.AccountRole.GroupManager)
+                        .Where(a => a.Status == AccountStatus.Activated
+                            && a.Role == AccountRole.GroupManager)
                         .ToList();
                     var groups = usersManagerAccounts
                         .Select(g => g.Group)
                         .Where(g => g.Accounts
-                            .Count(a => a.Role == Nato.Cms.Domain.Models.Enums.AccountRole.GroupManager) < 2)
+                            .Count(a => a.Role == AccountRole.GroupManager) < 2)
                             .Select(group => new DeleteUserLastGroupManagerItemViewModel(group));
                     viewModel.Groups = groups;
                 }

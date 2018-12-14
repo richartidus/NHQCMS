@@ -1,12 +1,13 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
-    /// View model for viewing a single group that the <see cref="User"/> being deletedd is last group manager.
+    /// View model for viewing a single group that the <see cref="User"/> being deleted is last group manager.
     /// </summary>
     public class DeleteUserLastGroupManagerItemViewModel
     {
@@ -16,17 +17,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <param name="group">The group to initialize the view model with.</param>
         public DeleteUserLastGroupManagerItemViewModel(Group group)
         {
-            if (group == null)
-            {
-                throw new ArgumentNullException(nameof(group), "Cannot be null");
-            }
+            group.EnsureNotNull("group");
 
             GroupId = group.Id;
             GroupName = group.Name;
-            LastGroupManagerFullName = group.Accounts.Where(a => a.Role == Domain.Models.Enums.AccountRole.GroupManager)
-                .Select(a => a.User.DisplayName).FirstOrDefault();
-            UserId = group.Accounts.Where(a => a.Role == Domain.Models.Enums.AccountRole.GroupManager)
-                .Select(a => a.User.Id).FirstOrDefault();
+            LastGroupManagerFullName = group.Accounts.Where(a => a.Role == AccountRole.GroupManager)
+                .Select(a => a.User.DisplayName).SingleOrDefault();
+            UserId = group.Accounts.Where(a => a.Role == AccountRole.GroupManager)
+                .Select(a => a.User.Id).SingleOrDefault();
         }
 
         /// <summary>
@@ -50,6 +48,5 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// </summary>
         [Required]
         public int? UserId { get; private set; }
-
     }
 }

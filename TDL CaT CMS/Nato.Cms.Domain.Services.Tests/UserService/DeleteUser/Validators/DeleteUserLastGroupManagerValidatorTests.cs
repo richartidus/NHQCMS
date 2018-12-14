@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -43,7 +44,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
                 {
                     Accounts = new List<Account>()
                 };
-                var account = AccountModels.CreateUserAccountLinkedToGroup(group, Models.Enums.AccountRole.GroupManager, _lastGroupManager.Id);
+                var account = AccountModels.CreateUserAccountLinkedToGroup(group, AccountRole.GroupManager, _lastGroupManager.Id);
                 _lastGroupManager.Accounts.Add(account);
                 groups.Add(group);
             }

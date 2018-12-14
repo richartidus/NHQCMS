@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 
@@ -17,10 +18,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <param name="deleteUserLastGroupManagerRequest">The domain level model to initialize the view model with.</param>
         public DeleteUserLastGroupManagerViewModel(DeleteUserLastGroupManagerRequest deleteUserLastGroupManagerRequest)
         {
-            if (deleteUserLastGroupManagerRequest == null)
-            {
-                throw new ArgumentNullException(nameof(deleteUserLastGroupManagerRequest), "Cannot be null");
-            }
+            deleteUserLastGroupManagerRequest.EnsureNotNull("deleteUserLastGroupManagerRequest");
 
             UserId = deleteUserLastGroupManagerRequest.UserId;
             Groups = deleteUserLastGroupManagerRequest.GroupsUserIsLastGroupManagerOf

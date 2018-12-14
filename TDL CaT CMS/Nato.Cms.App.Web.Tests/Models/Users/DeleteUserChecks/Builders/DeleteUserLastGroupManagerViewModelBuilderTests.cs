@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -65,7 +66,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 {
                     Accounts = new List<Account>()
                 };
-                var account = AccountModels.CreateUserAccountLinkedToGroup(group, Nato.Cms.Domain.Models.Enums.AccountRole.GroupManager, _lastGroupManager.Id);
+                var account = AccountModels.CreateUserAccountLinkedToGroup(group, AccountRole.GroupManager, _lastGroupManager.Id);
                 _lastGroupManager.Accounts.Add(account);
                 groups.Add(group);
             }
@@ -135,7 +136,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 var builder = GetInstantiatedBuilder()
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown");
-            }catch (BuilderException ex)
+            }
+            catch (BuilderException ex)
             {
                 Assert.AreEqual("_user", ex.ParamName);
             }
@@ -193,10 +195,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given aa invalid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
+        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given an invalid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
-        public void Build_GivenInValidViewModel_ReturnsViewModelWitRequiredActions()
+        public void Build_GivenInvalidViewModel_ReturnsViewModelWithRequiredActions()
         {
             var user = UserModels.GetValidUserWithAccount(2);
             var viewModel = GetInstantiatedBuilder()

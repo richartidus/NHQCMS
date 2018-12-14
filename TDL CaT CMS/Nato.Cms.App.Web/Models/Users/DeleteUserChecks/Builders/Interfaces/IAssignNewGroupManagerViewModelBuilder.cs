@@ -1,5 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
 {
@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// <summary>
         /// Method for setting the <see cref="Group"/> to reassign the group manager for.
         /// </summary>
-        /// <param name="group">The group to reassign the user for.</param>
+        /// <param name="group">The group to reassign the <see cref="AccountRole.GroupManager"/> for.</param>
         /// <returns>This builder.</returns>
         AssignNewGroupManagerViewModelBuilder SetGroup(Group group);
 

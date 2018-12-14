@@ -5,6 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
@@ -47,7 +48,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 {
                     Accounts = new List<Account>()
                 };
-                var account = AccountModels.CreateUserAccountLinkedToGroup(group, Models.Enums.AccountRole.GroupManager, _lastGroupManager.Id);
+                var account = AccountModels.CreateUserAccountLinkedToGroup(group, AccountRole.GroupManager, _lastGroupManager.Id);
                 _lastGroupManager.Accounts.Add(account);
                 groups.Add(group);
             }
@@ -57,7 +58,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when intantiating the <see cref="DeleteUserLastGroupManagerRequestBuilder"/> and giving it null <see cref="IGroupService"/> it throws as <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserLastGroupManagerRequestBuilder"/> and giving it null <see cref="IGroupService"/> it throws as <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateBuilder_GivenNullIbranchService_ThrowsArgumentNullException()

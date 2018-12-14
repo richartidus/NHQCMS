@@ -3,6 +3,7 @@ using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
@@ -53,13 +54,13 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         {
             Validate();
             var usersManagerAccounts = _user.Accounts
-                .Where(a => a.Status == Models.Enums.AccountStatus.Activated
-                    && a.Role == Models.Enums.AccountRole.GroupManager)
+                .Where(a => a.Status == AccountStatus.Activated
+                    && a.Role == AccountRole.GroupManager)
                 .ToList();
             var groups = usersManagerAccounts
                 .Select(g => g.Group)
                 .Where(g => g.Accounts
-                    .Count(a => a.Role == Models.Enums.AccountRole.GroupManager) < 2);
+                    .Count(a => a.Role == AccountRole.GroupManager) < 2);
             return new DeleteUserLastGroupManagerRequest()
             {
                 GroupsUserIsLastGroupManagerOf = groups,
@@ -68,7 +69,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Method for ensureing the builder is in the correct state to build.
+        /// Method for ensuring the builder is in the correct state to build.
         /// </summary>
         private void Validate()
         {
