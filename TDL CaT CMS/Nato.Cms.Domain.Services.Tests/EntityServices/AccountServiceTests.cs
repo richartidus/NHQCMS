@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
@@ -339,6 +340,19 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
+        /// Ensures that given <see cref="User"/> with no accounts in given rule, returns empty collection.
+        /// </summary>
+        [TestMethod]
+        public void GetGroupsWithLastInRoleForUser_GivenUserWithNoAccountsInRole_ReturnsEmptyCollection()
+        {
+            var accountService = GetAccountService(null, null);
+            var user = UserModels.GetValidUserWithAccount(1);
+            var emptyCollectionForTest = new List<Group>();
+            var groups = accountService.GetGroupsWithLastInRoleForUser(user, AccountRole.HeadOfDelegation);
+            Assert.IsTrue(groups.Count() == 0);
+        }
+
+        /// <summary>
         /// Creates a <see cref="AccountService"/> for use in tests.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to pass to the service. Null to use a populated mock.</param>
@@ -366,17 +380,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             }
 
             return new AccountService(work, notification);
-        }
-
-        /// <summary>
-        /// Ensures that given <see cref="User"/> with no accounts in given rule, returns empty collection.
-        /// </summary>
-        [TestMethod]
-        private void GetAccountsWithRoleForUser_GivenUserWithNoAccountsInRole_ReturnsEmptyCollection()
-        {
-            var accountService = GetAccountService(null, null);
-            var user = UserModels.GetValidUserWithAccount(1);
-
         }
     }
 }
