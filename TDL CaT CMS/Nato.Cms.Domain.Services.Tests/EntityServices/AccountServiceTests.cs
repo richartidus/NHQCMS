@@ -367,5 +367,16 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             return new AccountService(work, notification);
         }
+
+        /// <summary>
+        /// Ensures that given <see cref="User"/> with no accounts in given rule, returns empty collection.
+        /// </summary>
+        [TestMethod]
+        private void GetAccountsWithRoleForUser_GivenUserWithNoAccountsInRole_ReturnsEmptyCollection()
+        {
+            var accountService = GetAccountService(null, null);
+            var user = UserModels.GetValidUserWithAccount(1);
+
+        }
     }
 }
