@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
@@ -338,6 +339,40 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             Assert.IsFalse(accountService.IsLastHodOfParticipatingEntity(account.Object));
         }
 
+
+        /// <summary>
+        /// Ensures that given <see cref="User"/> with no accounts in given role, returns empty collection.
+        /// </summary>
+        [TestMethod]
+        public void GetGroupsWithLastInRoleForUser_GivenUserWithNoAccountsInRole_ReturnsEmptyCollection()
+        {
+            var accountService = GetAccountService(null, null);
+            var user = UserModels.GetValidUserWithAccount(1);
+            var emptyCollectionForTest = new List<Group>();
+            var groups = accountService.GetGroupsWithLastInRoleForUser(user, AccountRole.HeadOfDelegation);
+            Assert.IsTrue(groups.Count() == 0);
+        }
+
+        /// <summary>
+        /// Ensures that given <see cref="User"/> with no accounts in given role, returns empty collection.
+        /// </summary>
+        [TestMethod]
+        public void GetGroupsWithLastInRoleForUser_GivenUserWithValidAccountsInRole_ReturnsCorrectResults()
+        {
+            var accountService = GetAccountService(null, null);
+            var userWithAccounts = UserModels.GetValidUser();
+            userWithAccounts.Accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 1),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 2),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 3),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 4),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 5)
+            };
+            var groupsAsManager = accountService.GetGroupsWithLastInRoleForUser(userWithAccounts, AccountRole.GroupManager);
+            Assert.IsTrue(groupsAsManager.Count() == 5);
+        }
+
         /// <summary>
         /// Creates a <see cref="AccountService"/> for use in tests.
         /// </summary>
@@ -369,3 +404,4 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
     }
 }
+
