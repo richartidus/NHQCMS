@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
@@ -12,18 +13,27 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
     public class DeleteUserLastGroupManagerValidator : BaseDeleteUserValidator, IDeleteUserValidator, IDeleteUserLastGroupManagerValidator
     {
         /// <summary>
-        /// Service for interaction with <see cref="Group"/>.
+        /// Service for interaction with <see cref="Group"/> entities.
         /// </summary>
         private readonly IGroupService _groupService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserLastGroupManagerValidator"/> class.
         /// </summary>
         /// <param name="groupService">Group service.</param>
-        public DeleteUserLastGroupManagerValidator(IGroupService groupService)
+        /// <param name="accountService">Account service.</param>
+        public DeleteUserLastGroupManagerValidator(IGroupService groupService, IAccountService accountService)
         {
             _groupService = groupService
                 ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
+
         }
 
         /// <summary>
@@ -48,11 +58,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
             }
             else
             {
-                var managerAccounts = user.Accounts
-                    .Where(a => a.Status == Models.Enums.AccountStatus.Activated
-                        && a.Role == Models.Enums.AccountRole.GroupManager).ToList();
-                var groups = managerAccounts
-                    .Select(g => g.Group);
+                var groups = _accountService.GetGroupsWithLastInRoleForUser(user, AccountRole.GroupManager);
                 foreach (var group in groups)
                 {
                     if (group.Accounts

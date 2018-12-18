@@ -30,13 +30,24 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         private User _lastGroupManager;
 
         /// <summary>
+        /// Mock <see cref="IAccountService"/> for the user in tests.
+        /// </summary>
+        private Mock<IAccountService> _accountService;
+
+        /// <summary>
+        /// Mock <see cref="IGroupService"/> for the user in tests.
+        /// </summary>
+        private Mock<IGroupService> _groupService;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
         public void Initialise()
         {
             _lastGroupManager = UserModels.GetValidUser(2);
-            var groupService = new Mock<IGroupService>();
+            _groupService = new Mock<IGroupService>();
+            _accountService = new Mock<IAccountService>();
             var groups = new List<Group>();
             for (int i = 0; i < 3; i++)
             {
@@ -49,8 +60,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
                 groups.Add(group);
             }
 
-            groupService.Setup(s => s.GetAll(true)).Returns(groups.AsQueryable());
-            _validatorToTest = new DeleteUserLastGroupManagerValidator(groupService.Object);
+            _groupService.Setup(s => s.GetAll(true)).Returns(groups.AsQueryable());
+            _accountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_lastGroupManager, AccountRole.GroupManager)).Returns(groups.AsQueryable);
+            _validatorToTest = new DeleteUserLastGroupManagerValidator(_groupService.Object, _accountService.Object);
         }
 
         /// <summary>
@@ -61,12 +73,29 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             try
             {
-                var validator = new DeleteUserLastGroupManagerValidator(null);
+                var validator = new DeleteUserLastGroupManagerValidator(null, _accountService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("groupService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserLastGroupManagerValidator"/> with null <see cref="AccountService"/> it throws an <see cref="ArgumentNullException"/>
+        /// </summary>
+        [TestMethod]
+        public void InstantiateValidator_GivenNullAccountService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var validator = new DeleteUserLastGroupManagerValidator(_groupService.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("accountService", ex.ParamName);
             }
         }
 
