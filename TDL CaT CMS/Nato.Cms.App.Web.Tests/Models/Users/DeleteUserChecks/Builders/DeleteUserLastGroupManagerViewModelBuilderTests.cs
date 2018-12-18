@@ -51,6 +51,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private User _lastGroupManager;
 
         /// <summary>
+        /// User that is not the last group manager of any <see cref="Group"/> for the use in tests.
+        /// </summary>
+        private User _notLastGroupManager;
+
+        /// <summary>
         /// The <see cref="DeleteUserLastGroupManagerViewModelBuilder"/> to test.
         /// </summary>
         private DeleteUserLastGroupManagerViewModelBuilder _builderToTest;
@@ -66,6 +71,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockGroupService = new Mock<IGroupService>();
             _mockAccountService = new Mock<IAccountService>();
             _lastGroupManager = UserModels.GetValidUser(2);
+            _notLastGroupManager = UserModels.GetValidUser(3);
+            var emptyGroupObject = new List<Group>();
             var groups = new List<Group>();
             for (int i = 0; i < 3; i++)
             {
@@ -79,6 +86,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
 
             _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_lastGroupManager, AccountRole.GroupManager)).Returns(groups.AsQueryable());
+            _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_notLastGroupManager, AccountRole.GroupManager)).Returns(emptyGroupObject.AsQueryable());
             _mockGroupService.Setup(s => s.GetAll(true)).Returns(groups.AsQueryable());
             _builderToTest = new DeleteUserLastGroupManagerViewModelBuilder(_mockLastGroupManagerValidator.Object, _mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
         }
@@ -190,9 +198,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestMethod]
         public void Build_GivenUserWithThatIsNotLastGroupManager_ReturnsViewModelWithoutRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(2);
             var viewModel = GetInstantiatedBuilder()
-                .SetUser(user)
+                .SetUser(_notLastGroupManager)
                 .Build();
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
@@ -223,9 +230,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestMethod]
         public void Build_GivenInvalidViewModel_ReturnsViewModelWithRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(2);
             var viewModel = GetInstantiatedBuilder()
-                .SetUser(user)
+                .SetUser(_notLastGroupManager)
                 .SetDomainModel(DeleteUserModels.GetLastGroupManagerRequest(false))
                 .Build();
             Assert.AreEqual(1, viewModel.ActionsRequired);

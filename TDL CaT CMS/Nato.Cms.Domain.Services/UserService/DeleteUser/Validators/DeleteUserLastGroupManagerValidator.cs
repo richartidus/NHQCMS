@@ -51,8 +51,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
             if (user.Accounts.Count == 0
                 || user.Accounts == null
                 || user.Accounts
-                .Any(a => (a.Role == Models.Enums.AccountRole.GroupManager
-                && a.Status == Models.Enums.AccountStatus.Activated) == false))
+                .Any(a => (a.Role == AccountRole.GroupManager
+                && a.Status == AccountStatus.Activated) == false))
             {
                 return true;
             }
@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
                 foreach (var group in groups)
                 {
                     if (group.Accounts
-                        .Count(a => a.Role == Models.Enums.AccountRole.GroupManager) < 2)
+                        .Count(a => a.Role == AccountRole.GroupManager) < 2)
                     {
                         return false;
                     }
