@@ -22,14 +22,19 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IDeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorCheckViewModelBuilder;
 
         /// <summary>.
-        /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>
+        /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.
         /// </summary>
         private readonly IDeleteUserHeadOfBranchViewModelBuilder _deleteUserHeadOfBranchViewModelBuilder;
 
         /// <summary>.
-        /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>
+        /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>.
         /// </summary>
         private readonly IDeleteUserLastGroupManagerViewModelBuilder _deleteUserLastGroupManagerViewModelBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserLastHeadOfDelegationViewModelBuilder _deleteUserLastHeadOfDelegationViewModelBuilder;
 
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
@@ -48,11 +53,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <param name="documentOriginatorViewModelBuilder">View model builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
         /// <param name="headOfBranchViewModelBuilder">View model builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
         /// <param name="lastGroupManagerViewModelBuilder">View model builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>.</param>
+        /// <param name="lastHeadOfDelegationViewModelBuilder">View model builder for building a <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.</param>
         public DeleteUserChecksViewModelBuilder(
             IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
             IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
             IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder,
-            IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder)
+            IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder,
+            IDeleteUserLastHeadOfDelegationViewModelBuilder lastHeadOfDelegationViewModelBuilder)
         {
             _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
@@ -62,6 +69,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 ?? throw new ArgumentNullException(nameof(headOfBranchViewModelBuilder), "Cannot be null");
             _deleteUserLastGroupManagerViewModelBuilder = lastGroupManagerViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(lastGroupManagerViewModelBuilder), "Cannot be null");
+            _deleteUserLastHeadOfDelegationViewModelBuilder = lastHeadOfDelegationViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(lastHeadOfDelegationViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -102,7 +111,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     GlobalRoleHolderViewModel = BuildGlobalRoleHolderViewModel(),
                     DocumentOriginatorViewModel = BuildDocumentOriginatorCheckViewModel(),
                     HeadOfBranchViewModel = BuildHeadOfBranchViewModel(),
-                    LastGroupManagerViewModel = BuildLastGroupManagerViewModel()
+                    LastGroupManagerViewModel = BuildLastGroupManagerViewModel(),
+                    LastHeadOfDelegationViewModel = BuildLastHeadOfDelegationViewModel()
                 };
             }
             else
@@ -203,6 +213,30 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 viewModel = _deleteUserLastGroupManagerViewModelBuilder
                     .SetUser(_user)
                     .SetDomainModel(_domainModel.LastGroupManagerCheck)
+                    .Build();
+            }
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Method for building and returning the <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.
+        /// </summary>
+        /// <returns>A built <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.</returns>
+        private DeleteUserLastHeadOfDelegationViewModel BuildLastHeadOfDelegationViewModel()
+        {
+            var viewModel = default(DeleteUserLastHeadOfDelegationViewModel);
+            if (_domainModel == null)
+            {
+                viewModel = _deleteUserLastHeadOfDelegationViewModelBuilder
+                    .SetUser(_user)
+                    .Build();
+            }
+            else
+            {
+                viewModel = _deleteUserLastHeadOfDelegationViewModelBuilder
+                    .SetUser(_user)
+                    .SetDomainModel(_domainModel.LastHeadOfDelegationCheck)
                     .Build();
             }
 

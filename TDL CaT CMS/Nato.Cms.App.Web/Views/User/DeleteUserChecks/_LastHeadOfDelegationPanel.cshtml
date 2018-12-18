@@ -1,0 +1,71 @@
+﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserLastHeadOfDelegationViewModel
+
+@if (Model.RequiresAction)
+{
+    <div class="panel panel-danger">
+        <div class="panel-heading clearfix lastHeadOfDelegation">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-remove"></span> Last Head of Delegation
+                <a href="#" class="actionsRequired" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
+                    <span class="badge action-badge hidden-xs">@Model.ActionsRequired</span>
+                </a>
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="lastHeadOfDelegationCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#lastHeadOfDelegationPanelBody" type="button">
+                    <span class="lastHeadOfDelegationCollapseExpandButtonText">Expand</span> <span id="lastHeadOfDelegationCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="lastHeadOfDelegationPanelBody">
+            <div class="col-md-12">
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-info-sign"></span> The user is the head of delegation for the following groups, please assign a new head of delegation to continue
+                </div>
+            </div>
+            <div class="col-md-12">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_lastHeadOfDelegationPanelBody.cshtml", Model.Groups); }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="panel panel-success">
+        <div class="panel-heading clearfix lastHeadOfDelegationPanel">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-ok"></span> Last Head of Delegation
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="lastHeadOfDelegationCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#lastHeadOfDelegationPanelBody" type="button">
+                    <span class="lastHeadOfDelegationrCollapseExpandButtonText">Expand</span> <span id="lastHeadOfDelegationCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="lastHeadOfDelegationPanelBody">
+            <div class="col-md-12">
+                <div class="alert alert-success" role="alert">
+                    <span class="glyphicon glyphicon-ok"></span> User is not a last head of delegation of any group
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        assignEventHandlers();
+    });
+
+    function assignEventHandlers() {
+        /// <summary>Assigns the event handlers.</summary>
+
+        $('.actionsRequired').tooltip();
+        $('#lastHeadOfDelegationCollapseExpandButton').click(function () {
+            $('#lastHeadOfDelegationCollapseExpandButton').find('#lastHeadOfDelegationCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
+            if ($('.lastHeadOfDelegationCollapseExpandButtonText').text() === 'Collapse') {
+                $('.lastHeadOfDelegationCollapseExpandButtonText').text('Expand');
+            } else {
+                $('.lastHeadOfDelegationCollapseExpandButtonText').text('Collapse');
+            }
+        });
+    }
+</script>

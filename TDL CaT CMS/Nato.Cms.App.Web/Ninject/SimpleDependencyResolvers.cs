@@ -108,6 +108,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserValidator>().To<DeleteUserHeadOfBranchValidator>();
             Bind<IDeleteUserHeadOfBranchValidator>().To<DeleteUserHeadOfBranchValidator>();
             Bind<IDeleteUserLastGroupManagerValidator>().To<DeleteUserLastGroupManagerValidator>();
+            Bind<IDeleteUserLastHeadOfDelegationValidator>().To<DeleteUserLastHeadOfDelegationValidator>();
 
             // Delete user domain model builders.
             Bind<IDeleteUserRequestBuilder>().To<DeleteUserRequestBuilder>();
@@ -115,6 +116,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserDocumentOriginatorRequestBuilder>().To<DeleteUserDocumentOriginatorRequestBuilder>();
             Bind<IDeleteUserHeadOfBranchRequestBuilder>().To<DeleteUserHeadOfBranchRequestBuilder>();
             Bind<IDeleteUserLastGroupManagerRequestBuilder>().To<DeleteUserLastGroupManagerRequestBuilder>();
+            Bind<IDeleteUserLastHeadOfDelegationRequestBuilder>().To<DeleteUserLastHeadOfDelegationRequestBuilder>();
 
             // Delete user view model builders.
             Bind<IDeleteUserDocumentOriginatorViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
@@ -122,10 +124,12 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserChecksViewModelBuilder>().To<DeleteUserChecksViewModelBuilder>();
             Bind<IDeleteUserHeadOfBranchViewModelBuilder>().To<DeleteUserHeadOfBranchViewModelBuilder>();
             Bind<IDeleteUserLastGroupManagerViewModelBuilder>().To<DeleteUserLastGroupManagerViewModelBuilder>();
+            Bind<IDeleteUserLastHeadOfDelegationViewModelBuilder>().To<DeleteUserLastHeadOfDelegationViewModelBuilder>();
             Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
             Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();
             Bind<IAssignNewGroupManagerViewModelBuilder>().To<AssignNewGroupManagerViewModelBuilder>();
+            Bind<IAssignNewHeadOfDelegationViewModelBuilder>().To<AssignNewHeadOfDelegationViewModelBuilder>();
         }
     }
 }

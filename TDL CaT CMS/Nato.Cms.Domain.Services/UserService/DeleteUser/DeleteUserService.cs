@@ -255,10 +255,33 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             var oldManagerAccount = group.Accounts
                 .FirstOrDefault(a => a.User.Id == oldManagerUser.Id);
 
-            var newAccount = CreateNeGroupManagerAccount(newManagerUser, group);
+            var newAccount = CreateNewGroupManagerAccount(newManagerUser, group);
             _accountService.Save(newAccount);
             NotifyNewGroupManager(newManagerUser, group);
             _accountService.Delete(oldManagerAccount);
+        }
+
+
+        /// <summary>
+        /// Method for assigning a new group head of delegation.
+        /// </summary>
+        /// <param name="group">The group to assign a new head of delegation for.</param>
+        /// <param name="oldHoDUser">Old group head of delegation user.</param>
+        /// <param name="newHoDUser">New group head of delegation user.</param>
+        public void AssignNewHeadOfDelegationUser(Group group, User oldHoDUser, User newHoDUser)
+        {
+            if (group == null)
+            {
+                throw new ArgumentNullException(nameof(group), "Cannot be null");
+            }
+
+            var oldHoDAccount = group.Accounts
+                .FirstOrDefault(a => a.User.Id == oldHoDUser.Id);
+
+            var newAccount = CreateNewHeadOfDelegationAccount(newHoDUser, group);
+            _accountService.Save(newAccount);
+            NotifyNewHeadOfDelegation(newHoDUser, group);
+            _accountService.Delete(oldHoDAccount);
         }
 
         /// <summary>
@@ -319,7 +342,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="newGroupManager">User to add account to.</param>
         /// <param name="group">Group to add account to.</param>
         /// <returns>New account with group manager role.</returns>
-        private Account CreateNeGroupManagerAccount(User newGroupManager, Group group)
+        private Account CreateNewGroupManagerAccount(User newGroupManager, Group group)
         {
             var account = new Account()
             {
@@ -336,10 +359,32 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Notifies the new document originator that they are the new document originator.
+        /// Creates new account with head of delegation role for the <see cref="Group"/> and the <see cref="User"/>.
+        /// </summary>
+        /// <param name="newHoDUser">User to add account to.</param>
+        /// <param name="group">Group to add account to.</param>
+        /// <returns>New account with head of delegation role.</returns>
+        private Account CreateNewHeadOfDelegationAccount(User newHoDUser, Group group)
+        {
+            var account = new Account()
+            {
+                Group = group,
+                Role = AccountRole.HeadOfDelegation,
+                Approved = true,
+                RequestReason = "User was assigned Head of Delegation role when last Head of Delegation had been deleted.",
+                ReceiveEmailActionNotifications = true,
+                ReceiveEmailInformationNotifications = true,
+                Status = AccountStatus.Activated,
+                User = newHoDUser
+            };
+            return account;
+        }
+
+        /// <summary>
+        /// Notifies the new group manager that they are the new group manager
         /// </summary>
         /// <param name="user">The user to notify.</param>
-        /// <param name="group">The document that the new user has been assigned to.</param>
+        /// <param name="group">The group that the new user has been assigned to.</param>
         private void NotifyNewGroupManager(User user, Group group)
         {
             _notificationService.SendNotification(
@@ -347,6 +392,23 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 group,
                 Notification.Categories.Action,
                 $"You have been assigned Group Manager role for the group: {group.FullName}",
+                "Groups",
+                "Index",
+                group.Id);
+        }
+
+        /// <summary>
+        /// Notifies the new head of delegation that they are the new head of delegation.
+        /// </summary>
+        /// <param name="user">The user to notify.</param>
+        /// <param name="group">The group that the new user has been assigned to.</param>
+        private void NotifyNewHeadOfDelegation(User user, Group group)
+        {
+            _notificationService.SendNotification(
+                user,
+                group,
+                Notification.Categories.Action,
+                $"You have been assigned Head of Delegation role for the group: {group.FullName}",
                 "Groups",
                 "Index",
                 group.Id);

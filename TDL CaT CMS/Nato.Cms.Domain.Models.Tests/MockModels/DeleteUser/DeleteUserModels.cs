@@ -127,6 +127,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     GlobalRoleCheck = GetGlobalRoleRequest(),
                     HeadOfBranchCheck = GetHeadOfBranchRequest(),
                     LastGroupManagerCheck = GetLastGroupManagerRequest(),
+                    LastHeadOfDelegationCheck = GetLastHeadOfDelegationRequest(),
                     User = UserModels.GetValidUserWithAccount(1)
                 };
             }
@@ -138,6 +139,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     GlobalRoleCheck = GetGlobalRoleRequest(false),
                     HeadOfBranchCheck = GetHeadOfBranchRequest(),
                     LastGroupManagerCheck = GetLastGroupManagerRequest(),
+                    LastHeadOfDelegationCheck = GetLastHeadOfDelegationRequest(),
                     User = UserModels.GetValidUserWithAccount(1)
                 };
             }

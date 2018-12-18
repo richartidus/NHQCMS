@@ -33,6 +33,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         void AssignNewGroupManagerUser(Group group, User oldManagerUser, User newManagerUser);
 
         /// <summary>
+        /// Method for assigning a new group head of delegation.
+        /// </summary>
+        /// <param name="group">The group to assign a new head of delegation for.</param>
+        /// <param name="oldHoDUser">Old group head of delegation user.</param>
+        /// <param name="newHoDUser">New group head of delegation user.</param>
+        void AssignNewHeadOfDelegationUser(Group group, User oldHoDUser, User newHoDUser);
+
+        /// <summary>
         /// Method for getting all the documents that the given user is the originator of.
         /// </summary>
         /// <param name="user">The user to get all the documents that they are the originator of.</param>
