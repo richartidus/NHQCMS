@@ -328,5 +328,40 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
 
             return returnResult;
         }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserLastHeadOfDelegationRequest"/> to be used in tests.
+        /// </summary>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
+        /// <returns>A <see cref="DeleteUserLastHeadOfDelegationRequest"/> for use in tests.</returns>
+        public static DeleteUserLastHeadOfDelegationRequest GetLastHeadOfDelegationRequest(bool validToBeDeleted = true)
+        {
+            var returnResult = new DeleteUserLastHeadOfDelegationRequest();
+            if (validToBeDeleted)
+            {
+                returnResult = new DeleteUserLastHeadOfDelegationRequest()
+                {
+                    GroupsUserIsLastHeadOfDelegationOf = new List<Group>(),
+                    UserId = 1,
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserLastHeadOfDelegationRequest()
+                {
+                    GroupsUserIsLastHeadOfDelegationOf = new List<Group>()
+                    {
+                        new Group("Test group")
+                        {
+                            Name = "N3C",
+                            Accounts = new List<Account>()
+                        }
+                    },
+                    UserId = 1
+                };
+            }
+
+            return returnResult;
+        }
     }
 }

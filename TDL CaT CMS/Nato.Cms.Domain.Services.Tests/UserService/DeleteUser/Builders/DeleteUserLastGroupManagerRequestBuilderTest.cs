@@ -29,6 +29,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         private Mock<IGroupService> _mockGroupService;
 
         /// <summary>
+        /// A mock <see cref="IAccountService"/> to use in tests.
+        /// </summary>
+        private Mock<IAccountService> _mockAccountService;
+
+        /// <summary>
         /// The last group manager of all the <see cref="Group"/>(s) for use in tests.
         /// </summary>
         private User _lastGroupManager;
@@ -41,6 +46,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         {
             _lastGroupManager = UserModels.GetValidUser(2);
             _mockGroupService = new Mock<IGroupService>();
+            _mockAccountService = new Mock<IAccountService>();
             var groups = new List<Group>();
             for (int i = 0; i < 3; i++)
             {
@@ -54,23 +60,41 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             }
 
             _mockGroupService.Setup(s => s.GetAll(true)).Returns(groups.AsQueryable());
-            _builderToTest = new DeleteUserLastGroupManagerRequestBuilder(_mockGroupService.Object);
+            _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_lastGroupManager, AccountRole.GroupManager)).Returns(groups.AsQueryable());
+            _builderToTest = new DeleteUserLastGroupManagerRequestBuilder(_mockGroupService.Object, _mockAccountService.Object);
         }
 
         /// <summary>
         /// Ensures that when instantiating the <see cref="DeleteUserLastGroupManagerRequestBuilder"/> and giving it null <see cref="IGroupService"/> it throws as <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullIbranchService_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullIGroupService_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new DeleteUserLastGroupManagerRequestBuilder(null);
+                var builder = new DeleteUserLastGroupManagerRequestBuilder(null, _mockAccountService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("groupService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserLastGroupManagerRequestBuilder"/> and giving it null <see cref="IUserService"/> it throws as <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullIAccountService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var builder = new DeleteUserLastGroupManagerRequestBuilder(_mockGroupService.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("accountService", ex.ParamName);
             }
         }
 
