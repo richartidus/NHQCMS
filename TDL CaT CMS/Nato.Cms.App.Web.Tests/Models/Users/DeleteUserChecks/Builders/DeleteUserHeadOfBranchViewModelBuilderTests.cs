@@ -185,7 +185,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetDomainModel(DeleteUserModels.GetHeadOfBranchRequest(true))
                 .Build();
             Assert.AreEqual(0, viewModel.ActionsRequired);
-            Assert.AreEqual(user.Id, viewModel.UserId);
             Assert.IsNotNull(viewModel.Branches.Count());
             Assert.AreEqual(viewModel.Branches.Count(), 0);
             Assert.IsFalse(viewModel.RequiresAction);
@@ -203,9 +202,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetDomainModel(DeleteUserModels.GetHeadOfBranchRequest(false))
                 .Build();
             Assert.AreEqual(1, viewModel.ActionsRequired);
-            Assert.AreEqual(user.Id, viewModel.UserId);
             Assert.IsNotNull(viewModel.Branches.Count());
-            Assert.AreEqual(viewModel.Branches.Count(), 1);
+            Assert.AreEqual(1, viewModel.Branches.Count());
             Assert.IsTrue(viewModel.RequiresAction);
         }
 

@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
 {
@@ -39,5 +40,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// Boolean value as to whether the provided <see cref="Account"/> is the last active Head of Delegation.
         /// </returns>
         bool IsLastHodOfParticipatingEntity(Account account);
+
+        /// <summary>
+        /// Method for returning all accounts where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <param name="role"><see cref="AccountRole"/> to check.</param>
+        /// <returns>All groups where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.</returns>
+        IQueryable<Group> GetGroupsWithLastInRoleForUser(User user, AccountRole role);
     }
 }

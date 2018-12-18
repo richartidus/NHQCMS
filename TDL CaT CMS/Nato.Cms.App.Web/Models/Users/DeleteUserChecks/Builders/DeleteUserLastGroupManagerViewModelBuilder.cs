@@ -31,6 +31,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private readonly IGroupService _groupService;
 
+
+        /// <summary>
+        /// Service for interaction with <see cref="Account"/> entitities.
+        /// </summary>
+        private readonly IAccountService _accountService;
+
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserLastGroupManagerRequest"/> for.
         /// </summary>
@@ -47,10 +53,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <param name="validator">The validator to get the check details from.</param>
         /// <param name="deleteUserService">Service for deleting a user.</param>
         /// <param name="groupService">Service to interact with <see cref="Group"/> entities.</param>
+        /// <param name="accountService">Service to interact with <see cref="Account"/> entities.</param>
         public DeleteUserLastGroupManagerViewModelBuilder(
             IDeleteUserLastGroupManagerValidator validator,
             IDeleteUserService deleteUserService,
-            IGroupService groupService)
+            IGroupService groupService,
+            IAccountService accountService)
         {
             _validator = validator
                 ?? throw new ArgumentNullException(nameof(validator), "Cannot be null");
@@ -58,6 +66,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
             _groupService = groupService
                 ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
+
         }
 
         /// <summary>
@@ -99,16 +110,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 };
                 if (_validator.IsValid(_user) == false)
                 {
-                    var usersManagerAccounts = _user.Accounts
-                        .Where(a => a.Status == AccountStatus.Activated
-                            && a.Role == AccountRole.GroupManager)
-                        .ToList();
-                    var groups = usersManagerAccounts
-                        .Select(g => g.Group)
-                        .Where(g => g.Accounts
-                            .Count(a => a.Role == AccountRole.GroupManager) < 2)
-                            .Select(group => new DeleteUserLastGroupManagerItemViewModel(group));
-                    viewModel.Groups = groups;
+                    var groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.GroupManager);
+                    viewModel.Groups = groups.Select(group => new DeleteUserLastGroupManagerItemViewModel(group));
                 }
             }
             else
