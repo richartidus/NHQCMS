@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <param name="group">The group to initialize the view model with.</param>
         public DeleteUserLastGroupManagerItemViewModel(Group group)
         {
-            group.EnsureNotNull("group");
+            group.EnsureNotNull(nameof(group));
 
             GroupId = group.Id;
             GroupName = group.Name;

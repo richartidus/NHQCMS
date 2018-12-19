@@ -339,7 +339,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             Assert.IsFalse(accountService.IsLastHodOfParticipatingEntity(account.Object));
         }
 
-
         /// <summary>
         /// Ensures that given <see cref="User"/> with no accounts in given role, returns empty collection.
         /// </summary>
@@ -385,6 +384,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var work = unitOfWork;
             var notification = notificationService;
+
             // If a unit of work has not been provided, use a populated mock one.
             if (unitOfWork == null)
             {
@@ -404,4 +404,3 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
     }
 }
-

@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <param name="deleteUserLastGroupManagerRequest">The domain level model to initialize the view model with.</param>
         public DeleteUserLastGroupManagerViewModel(DeleteUserLastGroupManagerRequest deleteUserLastGroupManagerRequest)
         {
-            deleteUserLastGroupManagerRequest.EnsureNotNull("deleteUserLastGroupManagerRequest");
+            deleteUserLastGroupManagerRequest.EnsureNotNull(nameof(deleteUserLastGroupManagerRequest));
 
             UserId = deleteUserLastGroupManagerRequest.UserId;
             Groups = deleteUserLastGroupManagerRequest.GroupsUserIsLastGroupManagerOf

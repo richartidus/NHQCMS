@@ -33,7 +33,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private Mock<IGroupService> _mockGroupService;
 
-
         /// <summary>
         /// Mock <see cref="IAccountService"/> for use in tests.
         /// </summary>
