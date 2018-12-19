@@ -68,6 +68,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         /// </summary>
         private Mock<IDocumentCollaborationService> _mockDocumentCollaborationService;
 
+
+        /// <summary>
+        /// Mock <see cref="=IGroupService"/> for use in tests.
+        /// </summary>
+        private Mock<IGroupService> _mockGroupService;
+
         /// <summary>
         /// Initializes the tests.
         /// </summary>
@@ -83,6 +89,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockPermissionChecker = new Mock<IPermissionChecker>();
             _mockNotificationService = new Mock<INotificationService>();
             _mockDocumentCollaborationService = new Mock<IDocumentCollaborationService>();
+            _mockGroupService = new Mock<IGroupService>();
         }
 
         /// <summary>
@@ -102,7 +109,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -128,7 +136,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -154,7 +163,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -180,7 +190,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -206,7 +217,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -232,7 +244,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     null,
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -258,7 +271,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     null,
                     _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -284,7 +298,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     _mockPermissionChecker.Object,
                     null,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -310,12 +325,40 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
-                    null);
+                    null,
+                    _mockGroupService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("documentCollaborationService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDocumentCollaborationService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIGroupService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object,
+                    null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("groupService", ex.ParamName);
             }
         }
 
@@ -557,6 +600,43 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
+        /// Ensures that when calling the <see cref="DeleteUserService.AssignNewGroupManagerUser(Group, User, User)"/> given null <see cref="Group"/>, it thrown an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AssignNewGroupManager_GivenNullGroup_ThrowsArgumentNullException()
+        {
+            var serviceToTest = GetInstantiatedService();
+            try
+            {
+                var newUser = UserModels.GetValidUser(1);
+                var oldUser = UserModels.GetValidUser(2);
+                serviceToTest.AssignNewGroupManagerUser(null, oldUser, newUser);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("group", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling the <see cref="DeleteUserService.AssignNewGroupManagerUser(Group, User, User)"/>, given correct parameters, it reassigns group manager role to new user.
+        /// </summary>
+        [TestMethod]
+        public void AssignNewGroupManager_GivenCorrectParameters_AssignsNewGroupManager()
+        {
+            var serviceToTest = GetInstantiatedService();
+            var oldUser = UserModels.GetValidUserWithAccount(10);
+            var newUser = UserModels.GetValidUser(11);
+            var group = new Group("test group");
+            var account = AccountModels.CreateUserAccountLinkedToGroup(group, AccountRole.GroupManager, oldUser.Id);
+
+            serviceToTest.AssignNewGroupManagerUser(group, oldUser, newUser);
+            _mockAccountService.Verify(s => s.Delete(account), Times.Once, "Delete was not called with the old account");
+            _mockAccountService.Verify(s => s.Save(It.IsAny<Account>()), Times.Once, "Save was not called with the new account");
+        }
+
+        /// <summary>
         /// Ensures that when calling <see cref="DeleteUserService.DeleteUser(User)"/> given a <see cref="User"/>, it deletes the <see cref="User"/>.
         /// </summary>
         [TestMethod]
@@ -607,7 +687,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockDeleteUserRequestValidator.Object,
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object);
         }
     }
 }

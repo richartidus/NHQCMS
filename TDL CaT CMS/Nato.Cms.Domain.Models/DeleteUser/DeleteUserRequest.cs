@@ -30,6 +30,11 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         public DeleteUserHeadOfBranchRequest HeadOfBranchCheck { get; set; }
 
         /// <summary>
+        /// Gets or sets an object containing details of all <see cref="Group"/>(s) where the <see cref="User"/> is the the last Group Manager
+        /// </summary>
+        public DeleteUserLastGroupManagerRequest LastGroupManagerCheck { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="User"/> the delete request object is for.
         /// </summary>
         public User User { get; set; }

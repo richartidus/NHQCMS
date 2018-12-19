@@ -69,6 +69,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IDocumentCollaborationService _documentCollaborationService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Group"/> entities.
+        /// </summary>
+        private readonly IGroupService _groupService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
@@ -80,6 +85,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="permissionChecker">Permission checker to check for user permissions.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
         /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
+        /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
         public DeleteUserService(
             IImsDocumentService imsDocumentService,
             IDeleteUserRequestBuilder deleteUserRequestBuilder,
@@ -89,7 +95,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IDeleteUserRequestValidator deleteUserRequestValidator,
             IPermissionChecker permissionChecker,
             INotificationService notificationService,
-            IDocumentCollaborationService documentCollaborationService)
+            IDocumentCollaborationService documentCollaborationService,
+            IGroupService groupService)
         {
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
@@ -109,6 +116,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
             _documentCollaborationService = documentCollaborationService
                 ?? throw new ArgumentNullException(nameof(documentCollaborationService), "Cannot be null");
+            _groupService = groupService
+                ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
         }
 
         /// <summary>
@@ -231,6 +240,28 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
+        /// Method for assigning new group manager
+        /// </summary>
+        /// <param name="group">Group to assign new group manager.</param>
+        /// <param name="oldManagerUser">The group manager <see cref="User"/> to be reassigned</param>
+        /// <param name="newManagerUser">The new user</param>
+        public void AssignNewGroupManagerUser(Group group, User oldManagerUser, User newManagerUser)
+        {
+            if (group == null)
+            {
+                throw new ArgumentNullException(nameof(group), "Cannot be null");
+            }
+
+            var oldManagerAccount = group.Accounts
+                .FirstOrDefault(a => a.User.Id == oldManagerUser.Id);
+
+            var newAccount = CreateNeGroupManagerAccount(newManagerUser, group);
+            _accountService.Save(newAccount);
+            NotifyNewGroupManager(newManagerUser, group);
+            _accountService.Delete(oldManagerAccount);
+        }
+
+        /// <summary>
         /// Validates that the new <see cref="User"/> being assigned meets the criteria to be assigned to the <see cref="ImsDocument"/>.
         /// </summary>
         /// <param name="imsDocument">The <see cref="ImsDocument"/> that the new <see cref="User"/> is being assigned to.</param>
@@ -280,6 +311,45 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 "Documents",
                 "Document",
                 document.Id);
+        }
+
+        /// <summary>
+        /// Creates new account with group manager role for the <see cref="Group"/> and the <see cref="User"/>.
+        /// </summary>
+        /// <param name="newGroupManager">User to add account to.</param>
+        /// <param name="group">Group to add account to.</param>
+        /// <returns>New account with group manager role.</returns>
+        private Account CreateNeGroupManagerAccount(User newGroupManager, Group group)
+        {
+            var account = new Account()
+            {
+                Group = group,
+                Role = AccountRole.GroupManager,
+                Approved = true,
+                RequestReason = "User was assigned Group Manager role when last Group Manager had been deleted.",
+                ReceiveEmailActionNotifications = true,
+                ReceiveEmailInformationNotifications = true,
+                Status = AccountStatus.Activated,
+                User = newGroupManager
+            };
+            return account;
+        }
+
+        /// <summary>
+        /// Notifies the new document originator that they are the new document originator.
+        /// </summary>
+        /// <param name="user">The user to notify.</param>
+        /// <param name="group">The document that the new user has been assigned to.</param>
+        private void NotifyNewGroupManager(User user, Group group)
+        {
+            _notificationService.SendNotification(
+                user,
+                group,
+                Notification.Categories.Action,
+                $"You have been assigned Group Manager role for the group: {group.FullName}",
+                "Group",
+                "Index",
+                group.Id);
         }
     }
 }

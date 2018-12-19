@@ -131,6 +131,22 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for returning all accounts where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <param name="role"><see cref="AccountRole"/> to check.</param>
+        /// <returns>All groups where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.</returns>
+        public IQueryable<Group> GetGroupsWithLastInRoleForUser(User user, AccountRole role)
+        {
+            var accountsInRole = GetAccountsWithRoleForUser(user, role);
+            var groups = accountsInRole
+                .Select(g => g.Group)
+                .Where(g => g.Accounts
+                .Count(a => a.Role == role) == 1);
+            return groups.AsQueryable<Group>();
+        }
+
+        /// <summary>
         /// Validate the provided new <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         /// <param name="accountToDelete">Account that is being deleted.</param>
@@ -213,6 +229,40 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 account.Group,
                 Notification.Categories.Information,
                 notificationMessage);
+        }
+
+        /// <summary>
+        /// Method for returning all accounts belonging to a <see cref="User"/> with a specified <see cref="AccountRole"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> that the accounts belong to.</param>
+        /// <param name="role">The <see cref="AccountRole"/> that the accounts have.</param>
+        /// <returns>Collections of <see cref="Account"/>s that the user has with specified <see cref="AccountRole"/>.</returns>
+        private IQueryable<Account> GetAccountsWithRoleForUser(User user, AccountRole role)
+        {
+            var accounts = user.Accounts
+                .Where(a => a.Status == AccountStatus.Activated
+                            && a.Role == role)
+                        .AsQueryable();
+            return accounts;
+        }
+
+        /// <summary>
+        /// Method for checking if given <see cref="User"/> has <see cref="Account"/>(s) that are the last ones in a given
+        /// <see cref="AccountRole"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <param name="role"><see cref="AccountRole"/> to check.</param>
+        /// <returns>Boolean value as whether given <see cref="User"/> has <see cref="Account"/>(s) that are the last ones in a given
+        /// <see cref="AccountRole"/>.</returns>
+        private bool IsUserLastInRole(User user, AccountRole role)
+        {
+            var accountsInRole = GetAccountsWithRoleForUser(user, role);
+            var groups = accountsInRole
+                .Select(g => g.Group)
+                .Where(g => g.Accounts
+                .Count(a => a.Role == role) == 1);
+            var result = (groups.Count() > 0) ? true : false;
+            return result;
         }
     }
 }
