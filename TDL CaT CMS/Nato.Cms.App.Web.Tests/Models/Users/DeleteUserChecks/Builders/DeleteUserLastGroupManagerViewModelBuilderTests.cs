@@ -12,7 +12,6 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
@@ -33,7 +32,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// Mock <see cref="IGroupService"/> for use in tests.
         /// </summary>
         private Mock<IGroupService> _mockGroupService;
-
 
         /// <summary>
         /// Mock <see cref="IAccountService"/> for use in tests.
