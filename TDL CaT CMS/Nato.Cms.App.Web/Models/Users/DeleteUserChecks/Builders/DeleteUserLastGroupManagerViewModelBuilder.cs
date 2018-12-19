@@ -27,13 +27,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IDeleteUserService _deleteUserService;
 
         /// <summary>
-        /// Service for interaction with <see cref="Group"/> entitities.
+        /// Service for interaction with <see cref="Group"/> entities.
         /// </summary>
         private readonly IGroupService _groupService;
 
-
         /// <summary>
-        /// Service for interaction with <see cref="Account"/> entitities.
+        /// Service for interaction with <see cref="Account"/> entities.
         /// </summary>
         private readonly IAccountService _accountService;
 
@@ -110,8 +109,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 };
                 if (_validator.IsValid(_user) == false)
                 {
-                    var groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.GroupManager);
-                    viewModel.Groups = groups.Select(group => new DeleteUserLastGroupManagerItemViewModel(group));
+                    viewModel.Groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.GroupManager)
+                        .Select(group => new DeleteUserLastGroupManagerItemViewModel(group));
                 }
             }
             else

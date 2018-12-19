@@ -347,7 +347,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 group,
                 Notification.Categories.Action,
                 $"You have been assigned Group Manager role for the group: {group.FullName}",
-                "Groups",
+                "Group",
                 "Index",
                 group.Id);
         }
