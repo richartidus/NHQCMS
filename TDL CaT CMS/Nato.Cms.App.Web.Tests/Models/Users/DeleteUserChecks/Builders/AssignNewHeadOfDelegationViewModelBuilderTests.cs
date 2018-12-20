@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -9,7 +8,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -71,6 +69,89 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             {
                 Assert.AreEqual("accountService", ex.ParamName);
             }
+        }
+
+        /// <summary>
+        /// Ensures that when you call <see cref="AssignNewHeadOfDelegationViewModelBuilder.Build"/>, without setting the <see cref="User"/>, it throws a <see cref="BuilderException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_WithoutSettingUser_ThrowsBuilderException()
+        {
+            try
+            {
+                var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
+                    .SetGroup(new Group("Test group"))
+                    .Build();
+                Assert.Fail($"{nameof(BuilderException)} was not thrown.");
+            }
+            catch (BuilderException ex)
+            {
+                Assert.AreEqual("_user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="AssignNewHeadOfDelegationViewModelBuilder.Build"/> and setting the <see cref="User"/>, it sets the <see cref="User"/> in the <see cref="AssignNewUserViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_SettingUser_SetsUser()
+        {
+            var user = UserModels.GetValidUserWithAccount(1);
+            var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
+                .SetGroup(new Group("Test group"))
+                .SetUserBeingDeleted(user)
+                .Build();
+            Assert.AreEqual(user.Id, viewModel.UserId);
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="AssignNewHeadOfDelegationViewModelBuilder.Build"/> without setting the <see cref="Group"/>, it throws a <see cref="BuilderException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_WithoutSettingGroup_ThrowsBuilderException()
+        {
+            var user = UserModels.GetValidUserWithAccount(1);
+            try
+            {
+                var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
+                    .SetUserBeingDeleted(user)
+                    .Build();
+                Assert.Fail($"{nameof(BuilderException)} was not thrown.");
+            }
+            catch (BuilderException ex)
+            {
+                Assert.AreEqual("_group", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="AssignNewHeadOfDelegationViewModelBuilder.Build"/> and setting the <see cref="Group"/>, it sets the <see cref="Group"/> in the <see cref="AssignNewUserViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_SettingGroup_SetsGroup()
+        {
+            var user = UserModels.GetValidUserWithAccount(1);
+            var group = new Group("Test group");
+            var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
+                .SetGroup(group)
+                .SetUserBeingDeleted(user)
+                .Build();
+            Assert.AreEqual(group.Id, viewModel.ContextId);
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="AssignNewHeadOfDelegationViewModelBuilder.Build"/>, given all correct parameters, it returns a built <see cref="AssignNewUserViewModel"/> with the <see cref="SelectList"/> set.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenAllParameters_BuildsViewModelSelectList()
+        {
+            var user = UserModels.GetValidUserWithAccount(1);
+            var group = new Group("Test group");
+            var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
+                .SetGroup(group)
+                .SetUserBeingDeleted(user)
+                .Build();
+            Assert.IsNotNull(viewModel.NewUsers);
         }
     }
 }
