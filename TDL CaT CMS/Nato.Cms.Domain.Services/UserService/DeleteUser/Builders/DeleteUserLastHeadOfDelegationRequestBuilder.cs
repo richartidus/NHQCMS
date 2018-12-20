@@ -9,17 +9,17 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserLastHeadOfDelegationRequest"/>
+    /// Builder for building a <see cref="DeleteUserLastHeadOfDelegationRequest"/>.
     /// </summary>
     public class DeleteUserLastHeadOfDelegationRequestBuilder : IDeleteUserLastHeadOfDelegationRequestBuilder
     {
         /// <summary>
-        /// Service for interaction with <see cref="Group"/> entitities.
+        /// Service for interaction with <see cref="Group"/> entities.
         /// </summary>
         private readonly IGroupService _groupService;
 
         /// <summary>
-        /// Service for interaction with <see cref="Account"/> entitities.
+        /// Service for interaction with <see cref="Account"/> entities.
         /// </summary>
         private readonly IAccountService _accountService;
 

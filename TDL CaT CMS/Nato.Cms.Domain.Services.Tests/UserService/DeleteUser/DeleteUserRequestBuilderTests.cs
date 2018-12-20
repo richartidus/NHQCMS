@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         /// Ensures that when you call <see cref="DeleteUserRequestBuilder"/> and give it null <see cref="IDeleteUserHeadOfBranchRequestBuilder"/> it throws a <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullDeleteUserHeadOfBranchRequestBuild_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullDeleteUserHeadOfBranchRequestBuilder_ThrowsArgumentNullException()
         {
             try
             {

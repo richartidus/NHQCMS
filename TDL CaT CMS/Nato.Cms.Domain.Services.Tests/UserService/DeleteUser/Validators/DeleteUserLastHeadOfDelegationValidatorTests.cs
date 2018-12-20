@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserLastHeadOfDelegationValidator"/> with null <see cref="GroupService"/> it throws an <see cref="ArgumentNullException"/>
+        /// Ensures that when instantiating the <see cref="DeleteUserLastHeadOfDelegationValidator"/> with null <see cref="GroupService"/> it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateValidator_GivenNullGroupService_ThrowsArgumentNullException()
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserLastHeadOfDelegationValidator"/> with null <see cref="AccountService"/> it throws an <see cref="ArgumentNullException"/>
+        /// Ensures that when instantiating the <see cref="DeleteUserLastHeadOfDelegationValidator"/> with null <see cref="AccountService"/> it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateValidator_GivenNullAccountService_ThrowsArgumentNullException()
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerValidator.IsValid(User)"></see> given <see cref="User"/> that is the last manager of the <see cref="Group"/>(s) it returns <see langword="false"/>.
+        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerValidator.IsValid(User)"/> given <see cref="User"/> that is last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/> it returns <see langword="false"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsGroupLastManager_ReturnsFalse()
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerValidator.IsValid(User)"></see> given <see cref="User"/> that is not the last manager of any <see cref="Group"/> it returns <see langword="true"/>.
+        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerValidator.IsValid(User)"></see> given <see cref="User"/> that is not last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/> it returns <see langword="true"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsNotGroupLastManager_ReturnsTrue()

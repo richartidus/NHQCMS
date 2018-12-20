@@ -240,10 +240,10 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Method for assigning new group manager.
+        /// Method for assigning new group's <see cref="AccountRole.GroupManager"/>.
         /// </summary>
         /// <param name="group">Group to assign new <see cref="AccountRole.GroupManager"/> for.</param>
-        /// <param name="oldManagerUser">The current <see cref="AccountRole.GroupManager"/> <see cref="User"/> to be reassigned.</param>
+        /// <param name="oldManagerUser">The <see cref="User"/> with the <see cref="AccountRole.GroupManager"/> to be reassigned.</param>
         /// <param name="newManagerUser">The new user to be assigned as <see cref="AccountRole.GroupManager"/>.</param>
         public void AssignNewGroupManagerUser(Group group, User oldManagerUser, User newManagerUser)
         {
@@ -271,11 +271,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Method for assigning a new group head of delegation.
+        /// Method for assigning a new group's head of delegation.
         /// </summary>
         /// <param name="group">The group to assign a new head of delegation for.</param>
-        /// <param name="oldHeadOfDelegationUser">Old group head of delegation user.</param>
-        /// <param name="newHeadOfDelegationUser">New group head of delegation user.</param>
+        /// <param name="oldHeadOfDelegationUser">Old <see cref="User"/> with.</param>
+        /// <param name="newHeadOfDelegationUser">New group's head of delegation user.</param>
         public void AssignNewHeadOfDelegationUser(Group group, User oldHeadOfDelegationUser, User newHeadOfDelegationUser)
         {
             if (group == null)
@@ -391,11 +391,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Creates new account with head of delegation role for the <see cref="Group"/> and the <see cref="User"/>.
+        /// Creates new <see cref="Account"/> with <see cref="AccountRole.HeadOfDelegation"/> for the <see cref="Group"/> and the <see cref="User"/>.
         /// </summary>
         /// <param name="newHoDUser">User to add account to.</param>
         /// <param name="group">Group to add account to.</param>
-        /// <returns>New account with head of delegation role.</returns>
+        /// <returns>New account with <see cref="AccountRole.HeadOfDelegation"/>.</returns>
         private Account CreateNewHeadOfDelegationAccount(User newHoDUser, Group group)
         {
             var account = new Account()
@@ -413,7 +413,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Notifies the new group manager that they are the new group manager
+        /// Notifies the new group manager that they are the new group manager for a given group.
         /// </summary>
         /// <param name="user">The user to notify.</param>
         /// <param name="group">The group that the new user has been assigned to.</param>
@@ -430,7 +430,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Notifies the new head of delegation that they are the new head of delegation.
+        /// Notifies the new head of delegation that they are the new head of delegation for a given group.
         /// </summary>
         /// <param name="user">The user to notify.</param>
         /// <param name="group">The group that the new user has been assigned to.</param>

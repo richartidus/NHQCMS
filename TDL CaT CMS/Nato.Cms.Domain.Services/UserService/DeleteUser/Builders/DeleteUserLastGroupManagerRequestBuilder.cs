@@ -14,12 +14,12 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     public class DeleteUserLastGroupManagerRequestBuilder : IDeleteUserLastGroupManagerRequestBuilder
     {
         /// <summary>
-        /// Service for interaction with <see cref="Group"/> entitities.
+        /// Service for interaction with <see cref="Group"/> entities.
         /// </summary>
         private readonly IGroupService _groupService;
 
         /// <summary>
-        /// Service for interaction with <see cref="Account"/> entitities.
+        /// Service for interaction with <see cref="Account"/> entities.
         /// </summary>
         private readonly IAccountService _accountService;
 

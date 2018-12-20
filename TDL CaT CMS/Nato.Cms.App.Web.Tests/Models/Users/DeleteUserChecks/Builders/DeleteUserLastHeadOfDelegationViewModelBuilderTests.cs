@@ -192,7 +192,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder.Build"/>, given a <see cref="User"/> that is not last <see cref="AccountRole.HeadOfDelegation"/>, it returns the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with no  actions required.
+        /// Ensures that when calling <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder.Build"/>, given a <see cref="User"/> that is not last <see cref="AccountRole.HeadOfDelegation"/>, it returns the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserWithThatIsNotLastHeadOfDelegation_ReturnsViewModelWithoutRequiredActions()

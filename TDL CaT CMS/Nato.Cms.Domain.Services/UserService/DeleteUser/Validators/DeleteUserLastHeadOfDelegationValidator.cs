@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
 {
     /// <summary>
-    /// Validator to ensure that the user being deleted is not last group manager of any <see cref="Group"/>.
+    /// Validator to ensure that the user being deleted is not last head of delegation of any <see cref="Group"/>.
     /// </summary>
     public class DeleteUserLastHeadOfDelegationValidator : BaseDeleteUserValidator, IDeleteUserValidator, IDeleteUserLastHeadOfDelegationValidator
     {
@@ -33,14 +33,13 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
                 ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
             _accountService = accountService
                 ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
-
         }
 
         /// <summary>
-        /// Method for checking  if the current <see cref="User"/> is not last manager of the <see cref="Group"/>.
+        /// Method for checking if the current <see cref="User"/> is not last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/>.
         /// </summary>
         /// <param name="user">User being deleted.</param>
-        /// <returns>Returns true if <see cref="User"/> is not the last manager of the <see cref="Group"/>.</returns>
+        /// <returns>Returns true if <see cref="User"/> is not the last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/>.</returns>
         public override bool IsValid(User user)
         {
             if (user == null)
