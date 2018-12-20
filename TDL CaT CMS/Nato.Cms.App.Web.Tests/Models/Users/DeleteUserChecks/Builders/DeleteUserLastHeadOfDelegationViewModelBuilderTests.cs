@@ -91,10 +91,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder"/> and giving it null <see cref="IDeleteUserLastGroupManagerValidator"/> it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder"/> and giving it null <see cref="IDeleteUserLastHeadOfDelegationValidator"/> it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullDeleteUserLastGroupManagerValidator_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullDeleteUserLastHeadOfDelegationValidator_ThrowsArgumentNullException()
         {
             try
             {
@@ -187,12 +187,12 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .Build();
             Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups);
-            Assert.AreEqual(viewModel.Groups.Count(), 3);
+            Assert.AreEqual(3, viewModel.Groups.Count());
             Assert.IsTrue(viewModel.RequiresAction);
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder.Build"/>, given a <see cref="User"/> that is not last <see cref="AccountRole.HeadOfDelegation"/>, it returns the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> without actions required.
+        /// Ensures that when calling <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder.Build"/>, given a <see cref="User"/> that is not last <see cref="AccountRole.HeadOfDelegation"/>, it returns the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with no  actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserWithThatIsNotLastHeadOfDelegation_ReturnsViewModelWithoutRequiredActions()
@@ -212,25 +212,24 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestMethod]
         public void Build_GivenValidViewModel_ReturnsViewModelWithoutRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(2);
             var viewModel = GetInstantiatedBuilder()
-                .SetUser(user)
+                .SetUser(_notLastHeadOfDelegation)
                 .SetDomainModel(DeleteUserModels.GetLastHeadOfDelegationRequest(true))
                 .Build();
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
-            Assert.AreEqual(viewModel.Groups.Count(), 0);
+            Assert.AreEqual(0, viewModel.Groups.Count());
             Assert.IsFalse(viewModel.RequiresAction);
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder.Build"/>, given an invalid <see cref="DeleteUserLastHeadOfDelegationRequest"/>, it returns the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with no actions required.
+        /// Ensures that when calling <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder.Build"/>, given an invalid <see cref="DeleteUserLastHeadOfDelegationRequest"/>, it returns the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenInvalidViewModel_ReturnsViewModelWithRequiredActions()
         {
             var viewModel = GetInstantiatedBuilder()
-                .SetUser(_notLastHeadOfDelegation)
+                .SetUser(_lastHeadOfDelegation)
                 .SetDomainModel(DeleteUserModels.GetLastHeadOfDelegationRequest(false))
                 .Build();
             Assert.AreEqual(1, viewModel.ActionsRequired);

@@ -5,12 +5,13 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="AssignNewUserViewModel"/>
+    /// Builder for building a <see cref="AssignNewUserViewModel"/>.
     /// </summary>
     public class AssignNewHeadOfDelegationViewModelBuilder : IAssignNewHeadOfDelegationViewModelBuilder
     {
@@ -20,7 +21,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IUserService _userService;
 
         /// <summary>
-        /// Group for reassigning head of delegation for.
+        /// Service to interact with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
+
+        /// <summary>
+        /// Group for reassigning <see cref="AccountRole.HeadOfDelegation"/> for.
         /// </summary>
         private Group _group;
 
@@ -38,11 +44,15 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// Initializes a new instance of the <see cref="AssignNewHeadOfDelegationViewModelBuilder"/> class.
         /// </summary>
         /// <param name="userService">Service for interacting with user instances.</param>
+        /// <param name="accountService">Service for inteacting with <see cref="Account"/> instances.</param>
         public AssignNewHeadOfDelegationViewModelBuilder(
-            IUserService userService)
+            IUserService userService,
+            IAccountService accountService)
         {
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
         }
 
         /// <summary>
@@ -57,9 +67,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for setting the group to reassign the head of delegation for.
+        /// Method for setting the <see cref="Group"/> to reassign the <see cref="AccountRole.HeadOfDelegation"/> for.
         /// </summary>
-        /// <param name="group">The group to reassign the head of delegation for.</param>
+        /// <param name="group">The <see cref="Group"/> to reassign the <see cref="AccountRole.HeadOfDelegation"/> for.</param>
         /// <returns>This builder.</returns>
         public AssignNewHeadOfDelegationViewModelBuilder SetGroup(Group group)
         {
@@ -89,11 +99,15 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>s to assign.
         /// </summary>
         /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
+        /// <remarks>Returned <see cref="SelectList"/> should not contain <see cref="User"/> that is the last
+        /// <see cref="AccountRole.GroupManager"/> for the given <see cref="Group"/>.</remarks>
         private SelectList BuildSelectList()
         {
             var eligibleUsers = _userService.GetAll()
                 .ToList()
-                .Where(user => user.IsNatoSupportStaff() && user != _user);
+                .Where(user => user.IsNatoSupportStaff()
+                && user != _user
+                && _accountService.IsUserLastInRoleForGivenGroup(user, AccountRole.GroupManager, _group) == false);
 
             if (eligibleUsers.Count() > 0)
             {

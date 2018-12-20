@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         AssignNewHeadOfDelegationViewModelBuilder SetUserBeingDeleted(User user);
 
         /// <summary>
-        /// Method for setthing the <see cref="Group"/> to reassign the head of delegation for.
+        /// Method for setting the <see cref="Group"/> to reassign the <see cref="AccountRole.HeadOfDelegation"/> for.
         /// </summary>
         /// <param name="group">The group to reassign the <see cref="AccountRole.HeadOfDelegation"/> for.</param>
         /// <returns>This builder.</returns>

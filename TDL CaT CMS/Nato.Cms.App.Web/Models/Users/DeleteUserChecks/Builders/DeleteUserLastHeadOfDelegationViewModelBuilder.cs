@@ -12,7 +12,7 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder"/>
+    /// Builder for building a <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder"/>.
     /// </summary>
     public class DeleteUserLastHeadOfDelegationViewModelBuilder : IDeleteUserLastHeadOfDelegationViewModelBuilder
     {
@@ -27,13 +27,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IDeleteUserService _deleteUserService;
 
         /// <summary>
-        /// Service for interaction with <see cref="Group"/> entitities.
+        /// Service for interaction with <see cref="Group"/> entities.
         /// </summary>
         private readonly IGroupService _groupService;
 
-
         /// <summary>
-        /// Service for interaction with <see cref="Account"/> entitities.
+        /// Service for interaction with <see cref="Account"/> entities.
         /// </summary>
         private readonly IAccountService _accountService;
 
@@ -83,7 +82,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserLastHeadOfDelegationRequest"/> to the view <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with,
+        /// Method for setting the <see cref="DeleteUserLastHeadOfDelegationRequest"/> to build the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with.
         /// </summary>
         /// <param name="deleteLastHeadOfDelegationRequest">The domain model.</param>
         /// <returns>This builder.</returns>
@@ -110,8 +109,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 };
                 if (_validator.IsValid(_user) == false)
                 {
-                    var groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.HeadOfDelegation);
-                    viewModel.Groups = groups.Select(group => new DeleteUserLastHeadOfDelegationItemViewModel(group));
+                    viewModel.Groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.HeadOfDelegation)
+                        .Select(group => new DeleteUserLastHeadOfDelegationItemViewModel(group));
                 }
             }
             else

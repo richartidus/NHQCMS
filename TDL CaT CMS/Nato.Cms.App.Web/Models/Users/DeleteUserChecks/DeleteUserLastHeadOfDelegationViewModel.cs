@@ -3,11 +3,12 @@ using System.Linq;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
-    /// View model for delete <see cref="User"/> - last head of delegation check.
+    /// View model for delete <see cref="User"/> - last <see cref="AccountRole.HeadOfDelegation"/> check.
     /// </summary>
     public class DeleteUserLastHeadOfDelegationViewModel : BaseDeleteUserChecksModel
     {
@@ -17,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <param name="deleteUserLastHeadOfDelegationRequest">The domain level model to initialize the view model with.</param>
         public DeleteUserLastHeadOfDelegationViewModel(DeleteUserLastHeadOfDelegationRequest deleteUserLastHeadOfDelegationRequest)
         {
-            deleteUserLastHeadOfDelegationRequest.EnsureNotNull("deleteUserLastHeadOfDelegationRequest");
+            deleteUserLastHeadOfDelegationRequest.EnsureNotNull(nameof(deleteUserLastHeadOfDelegationRequest));
 
             UserId = deleteUserLastHeadOfDelegationRequest.UserId;
             Groups = deleteUserLastHeadOfDelegationRequest.GroupsUserIsLastHeadOfDelegationOf
@@ -33,14 +34,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets the groups that the <see cref="User"/> is last head of delegation of.
+        /// Gets or sets the <see cref="Group"/>(s) that the <see cref="User"/> is last <see cref="AccountRole.HeadOfDelegation"/> of.
         /// </summary>
         public IEnumerable<DeleteUserLastHeadOfDelegationItemViewModel> Groups { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether the <see cref="User"/> is last head of delegation of any <see cref="Group"/>(s).
+        /// Gets a value indicating whether the <see cref="User"/> is the last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/>.
         /// </summary>
-        /// <returns>Value indicating whether the <see cref="User"/> is last head of delegation of any <see cref="Group"/>(s)</returns>
+        /// <returns>Value indicating whether the <see cref="User"/> is the last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/>.</returns>
         public override bool RequiresAction => Groups != null
                     && Groups.Any();
 

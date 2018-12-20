@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserLastGroupManagerRequest"/> to the view <see cref="DeleteUserLastGroupManagerViewModel"/> with,
+        /// Method for setting the <see cref="DeleteUserLastGroupManagerRequest"/> to build the <see cref="DeleteUserLastGroupManagerViewModel"/> with.
         /// </summary>
         /// <param name="deleteLastGroupManagerRequest">The domain model.</param>
         /// <returns>This builder.</returns>

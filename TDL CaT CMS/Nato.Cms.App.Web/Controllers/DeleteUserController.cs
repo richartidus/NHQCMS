@@ -219,7 +219,6 @@ namespace Nato.Cms.App.Web.Controllers
                     Response.StatusCode = 400;
                     returnResult = GetErrorAlertView("Unable to delete own user.");
                 }
-
             }
             else
             {
