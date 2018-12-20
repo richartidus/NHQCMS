@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
@@ -49,12 +50,12 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IAssignNewHeadOfBranchViewModelBuilder _assignNewHeadOfBranchViewModelBuilder;
 
         /// <summary>
-        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new group manager.
+        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new <see cref="AccountRole.GroupManager"/>.
         /// </summary>
         private readonly IAssignNewGroupManagerViewModelBuilder _assignNewGroupManagerViewModelBuilder;
 
         /// <summary>
-        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new head of delegation.
+        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         private readonly IAssignNewHeadOfDelegationViewModelBuilder _assignNewHeadOfDelegationViewModelBuilder;
 
@@ -284,7 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for getting AssignNewHeadOfBranchModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="id">The id of the <see cref="Branch"/> to assign a new head for.</param>
+        /// <param name="id">The id of the <see cref="Branch"/> to assign a new <see cref="Branch.BranchHead"/> for.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewBranchHeadUser(int id)
@@ -301,7 +302,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for getting AssignNewGroupManagerModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new group manager for.</param>
+        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new <see cref="AccountRole.GroupManager"/> for.</param>
         /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
@@ -318,7 +319,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for assigning a new <see cref="User"/> as a new group manager.
+        /// Method for assigning a new <see cref="User"/> as a new <see cref="AccountRole.GroupManager"/>.
         /// </summary>
         /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
         /// <returns>Delete <see cref="User"/> checks modal.</returns>
@@ -346,7 +347,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for getting AssignNewHeadOfDelegationModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new head of delegation for.</param>
+        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new <see cref="AccountRole.HeadOfDelegation"/> for.</param>
         /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
@@ -363,7 +364,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for assigning a new <see cref="User"/> as a new head of delegation.
+        /// Method for assigning a new <see cref="User"/> as a new <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
         /// <returns>Delete <see cref="User"/> checks modal.</returns>
@@ -374,10 +375,10 @@ namespace Nato.Cms.App.Web.Controllers
             var returnResult = default(ActionResult);
             if (ModelState.IsValid)
             {
-                var oldHoDUser = _userService.Get(viewModel.UserId.Value);
-                var newHoDUser = _userService.Get(viewModel.NewUserId.Value);
+                var oldHeadOfDelegationUser = _userService.Get(viewModel.UserId.Value);
+                var newHeadOfDelegationUser = _userService.Get(viewModel.NewUserId.Value);
                 var group = _groupService.Get(viewModel.ContextId, true);
-                _deleteUserService.AssignNewHeadOfDelegationUser(group, oldHoDUser, newHoDUser);
+                _deleteUserService.AssignNewHeadOfDelegationUser(group, oldHeadOfDelegationUser, newHeadOfDelegationUser);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else

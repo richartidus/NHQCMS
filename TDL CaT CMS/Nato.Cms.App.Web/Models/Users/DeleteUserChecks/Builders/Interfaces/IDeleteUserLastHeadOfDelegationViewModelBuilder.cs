@@ -24,9 +24,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
             DeleteUserLastHeadOfDelegationRequest deleteLastHeadOfDelegationRequest);
 
         /// <summary>
-        /// Builds and returns the <see cref="DeleteUserLastGroupManagerViewModel"/>
+        /// Builds and returns the <see cref="DeleteUserLastGroupManagerViewModel"/>.
         /// </summary>
-        /// <returns>The built <see cref="DeleteUserLastGroupManagerViewModel"/></returns>
+        /// <returns>The built <see cref="DeleteUserLastGroupManagerViewModel"/>.</returns>
         DeleteUserLastHeadOfDelegationViewModel Build();
     }
 }
