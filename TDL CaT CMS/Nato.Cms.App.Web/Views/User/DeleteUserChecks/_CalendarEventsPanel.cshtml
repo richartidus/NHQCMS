@@ -1,0 +1,21 @@
+﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserCalendarEventsViewModel
+@if (Model.NumberOfCalendarEvents > 0)
+{
+    <div class="panel-body">
+        <div class="col-md-12">
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign"></span> The user will be taken of @Model.NumberOfCalendarEvents calendar events.
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="panel-body">
+        <div class="col-md-12">
+            <div class="alert alert-success" role="alert">
+                <span class="glyphicon glyphicon-ok"></span> The user will be taken of @Model.NumberOfCalendarEvents calendar events.
+            </div>
+        </div>
+    </div>
+}
