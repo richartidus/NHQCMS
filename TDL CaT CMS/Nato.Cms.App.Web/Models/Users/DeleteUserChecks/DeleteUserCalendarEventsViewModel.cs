@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
@@ -17,14 +18,26 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="ICalendarEvent"/>(s) that the <see cref="User"/> created.
+        /// Gets or sets the <see cref="ICalendarEvent"/>(s) that the <see cref="User"/> is participant of.
         /// </summary>
-        public IEnumerable<ICalendarEvent> CalendarEvents { get; set; }
+        public IEnumerable<DeleteUserCalendarEventsItemViewModel> CalendarEvents { get; set; }
 
         /// <summary>
-        /// Gets or sets the number of <see cref="ICalendarEvent"/>s that the <see cref="User"/> created.
+        /// Gets the number of <see cref="ICalendarEvent"/>s that the <see cref="User"/> is participant of.
         /// </summary>
-        public int NumberOfCalendarEvents { get; set; }
+        public int NumberOfCalendarEvents
+        {
+            get
+            {
+                var returnResult = 0;
+                if (CalendarEvents != null)
+                {
+                    returnResult = CalendarEvents.Count();
+                }
+
+                return returnResult;
+            }
+        }
 
         /// <summary>
         /// Gets or sets the id of the <see cref="User"/> being deleted.

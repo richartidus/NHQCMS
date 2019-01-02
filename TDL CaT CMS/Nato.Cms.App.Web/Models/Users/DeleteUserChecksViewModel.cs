@@ -65,6 +65,11 @@ namespace Nato.Cms.App.Web.Models.Users
         public DeleteUserLastGroupManagerViewModel LastGroupManagerViewModel { get; set; }
 
         /// <summary>
+        /// Gets or sets the view model to be used for the calendar events warning panel.
+        /// </summary>
+        public DeleteUserCalendarEventsViewModel CalendarEventsViewModel { get; set; }
+
+        /// <summary>
         /// Gets the total number of actions required.
         /// </summary>
         public int TotalActionsRequired

@@ -22,14 +22,19 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IDeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorCheckViewModelBuilder;
 
         /// <summary>.
-        /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>
+        /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.
         /// </summary>
         private readonly IDeleteUserHeadOfBranchViewModelBuilder _deleteUserHeadOfBranchViewModelBuilder;
 
         /// <summary>.
-        /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>
+        /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>.
         /// </summary>
         private readonly IDeleteUserLastGroupManagerViewModelBuilder _deleteUserLastGroupManagerViewModelBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserCalendarEventsViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserCalendarEventsViewModelBuilder _deleteUserCalendarEventsViewModelBuilder;
 
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
@@ -48,11 +53,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <param name="documentOriginatorViewModelBuilder">View model builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
         /// <param name="headOfBranchViewModelBuilder">View model builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
         /// <param name="lastGroupManagerViewModelBuilder">View model builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>.</param>
+        /// <param name="calendarEventsViewModelBuilder">View model builder for building a <see cref="DeleteUserCalendarEventsViewModel"/>.</param>
         public DeleteUserChecksViewModelBuilder(
             IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
             IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
             IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder,
-            IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder)
+            IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder,
+            IDeleteUserCalendarEventsViewModelBuilder calendarEventsViewModelBuilder)
         {
             _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
@@ -62,6 +69,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 ?? throw new ArgumentNullException(nameof(headOfBranchViewModelBuilder), "Cannot be null");
             _deleteUserLastGroupManagerViewModelBuilder = lastGroupManagerViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(lastGroupManagerViewModelBuilder), "Cannot be null");
+            _deleteUserCalendarEventsViewModelBuilder = calendarEventsViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(calendarEventsViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -102,12 +111,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     GlobalRoleHolderViewModel = BuildGlobalRoleHolderViewModel(),
                     DocumentOriginatorViewModel = BuildDocumentOriginatorCheckViewModel(),
                     HeadOfBranchViewModel = BuildHeadOfBranchViewModel(),
-                    LastGroupManagerViewModel = BuildLastGroupManagerViewModel()
+                    LastGroupManagerViewModel = BuildLastGroupManagerViewModel(),
+                    CalendarEventsViewModel = BuildCalendarEventsViewModel()
                 };
             }
             else
             {
-                viewModel = new DeleteUserChecksViewModel(_domainModel);
+                viewModel = new DeleteUserChecksViewModel(_domainModel)
+                {
+                    CalendarEventsViewModel = BuildCalendarEventsViewModel()
+                };
             }
 
             return viewModel;
@@ -205,6 +218,20 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     .SetDomainModel(_domainModel.LastGroupManagerCheck)
                     .Build();
             }
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Method for building and returning the <see cref="DeleteUserCalendarEventsViewModel"/>.
+        /// </summary>
+        /// <returns>A built <see cref="DeleteUserCalendarEventsViewModel"/>.</returns>
+        private DeleteUserCalendarEventsViewModel BuildCalendarEventsViewModel()
+        {
+            var viewModel = default(DeleteUserCalendarEventsViewModel);
+            viewModel = _deleteUserCalendarEventsViewModelBuilder
+                .SetUser(_user)
+                .Build();
 
             return viewModel;
         }

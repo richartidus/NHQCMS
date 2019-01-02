@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_GivenUserWithThatIsNotLastGroupManager_ReturnsViewModelWithoutRequiredActions()
         {
             var viewModel = GetInstantiatedBuilder()
-                .SetUser( _notLastGroupManager)
+                .SetUser(_notLastGroupManager)
                 .Build();
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());

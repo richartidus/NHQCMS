@@ -1,21 +1,68 @@
 ﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserCalendarEventsViewModel
+
 @if (Model.NumberOfCalendarEvents > 0)
 {
-    <div class="panel-body">
-        <div class="col-md-12">
-            <div class="alert alert-info" role="alert">
-                <span class="glyphicon glyphicon-info-sign"></span> The user will be taken of @Model.NumberOfCalendarEvents calendar events.
+    <div class="panel panel-info">
+        <div class="panel-heading clearfix calendarEvents">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-info-sign"></span> Calendar Events
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="calendarEventsCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#calendarEventsPanelBody" type="button">
+                    <span class="calendarEventsCollapseExpandButtonText">Expand</span> <span id="calendarEventsCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="calendarEventsPanelBody">
+            <div class="col-md-12">
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-info-sign"></span> User will be taken off of @Model.NumberOfCalendarEvents calendar events
+                </div>
+            </div>
+            <div class="col-md-12">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_calendarEventsPanelBody.cshtml", Model.CalendarEvents); }
             </div>
         </div>
     </div>
 }
 else
 {
-    <div class="panel-body">
-        <div class="col-md-12">
-            <div class="alert alert-success" role="alert">
-                <span class="glyphicon glyphicon-ok"></span> The user will be taken of @Model.NumberOfCalendarEvents calendar events.
+    <div class="panel panel-success">
+        <div class="panel-heading clearfix calendarEventsPanel">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-ok"></span> Calendar Events
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="calendarEventsCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#calendarEventsPanelBody" type="button">
+                    <span class="calendarEventsrCollapseExpandButtonText">Expand</span> <span id="calendarEventsCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="calendarEventsPanelBody">
+            <div class="col-md-12">
+                <div class="alert alert-success" role="alert">
+                    <span class="glyphicon glyphicon-ok"></span> User does not have any active calendar events.
+                </div>
             </div>
         </div>
     </div>
 }
+<script type="text/javascript">
+    $(document).ready(function () {
+        assignEventHandlers();
+    });
+
+    function assignEventHandlers() {
+        /// <summary>Assigns the event handlers.</summary>
+
+        $('.actionsRequired').tooltip();
+        $('#calendarEventsCollapseExpandButton').click(function () {
+            $('#calendarEventsCollapseExpandButton').find('#calendarEventsCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
+            if ($('.calendarEventsCollapseExpandButtonText').text() === 'Collapse') {
+                $('.calendarEventsCollapseExpandButtonText').text('Expand');
+            } else {
+                $('.calendarEventsCollapseExpandButtonText').text('Collapse');
+            }
+        });
+    }
+</script>

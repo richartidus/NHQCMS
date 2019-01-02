@@ -1,15 +1,17 @@
-﻿using Nato.Cms.Common.Exceptions;
+﻿using System;
+using System.Linq;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
-using System;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
     /// Builder for building a <see cref="DeleteUserCalendarEventsViewModel"/>.
     /// </summary>
-    public class DeleteUserCalendarEventsViewModelBuilder
+    public class DeleteUserCalendarEventsViewModelBuilder : IDeleteUserCalendarEventsViewModelBuilder
     {
         /// <summary>
         /// Service for interacting with <see cref="ICalendarEvent"/> entities.
@@ -37,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserCalendarEventsViewModel"/> with.</param>
         /// <returns>This builder.</returns>
-        public DeleteUserCalendarEventsViewModelBuilder SetUser(User user)
+        public IDeleteUserCalendarEventsViewModelBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -54,7 +56,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             {
                 UserId = _user.Id,
                 CalendarEvents = _calendarService.GetCalendarEvents(_user, DateTime.Today, DateTime.MaxValue)
+                .Where(e => e.EventScope == CalendarEventScope.Calendar)
+                .Select(e => new DeleteUserCalendarEventsItemViewModel(e))
             };
+            _calendarService.CreateCalendarEvent
             return viewModel;
         }
 

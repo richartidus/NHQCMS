@@ -686,6 +686,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserHeadOfBranchViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserCalendarEventsItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserCalendarEventsViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorViewModel.cs" />
@@ -1623,6 +1624,7 @@
     <Content Include="Views\User\DeleteUserChecks\_LastGroupManagerPanel.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_AssignNewGroupManagerModal.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_CalendarEventsPanel.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_CalendarEventsPanelBody.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
