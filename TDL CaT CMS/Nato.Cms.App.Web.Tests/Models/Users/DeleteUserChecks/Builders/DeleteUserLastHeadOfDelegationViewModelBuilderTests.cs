@@ -33,7 +33,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private Mock<IGroupService> _mockGroupService;
 
-
         /// <summary>
         /// Mock <see cref="IAccountService"/> for use in tests.
         /// </summary>
@@ -234,7 +233,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .Build();
             Assert.AreEqual(1, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
-            Assert.AreEqual(viewModel.Groups.Count(), 1);
+            Assert.AreEqual(1, viewModel.Groups.Count());
             Assert.IsTrue(viewModel.RequiresAction);
         }
 
