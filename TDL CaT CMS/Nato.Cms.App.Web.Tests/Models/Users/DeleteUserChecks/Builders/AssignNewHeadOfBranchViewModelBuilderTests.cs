@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
     /// Tests for the <see cref="AssignNewHeadOfBranchViewModelBuilder"/>.
     /// </summary>
     [TestClass]
-    public class AssignNewHeadOfBranchViewModerlBuilderTests
+    public class AssignNewHeadOfBranchViewModelBuilderTests
     {
         /// <summary>
         /// The mocked <see cref="IUserService"/> to instantiate the <see cref="AssignNewHeadOfBranchViewModelBuilder"/> with.
