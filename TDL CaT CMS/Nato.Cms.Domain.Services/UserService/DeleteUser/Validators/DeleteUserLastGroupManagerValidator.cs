@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -42,10 +43,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>Returns true if <see cref="User"/> is not the last <see cref="AccountRole.GroupManager"/> of the <see cref="Group"/>.</returns>
         public override bool IsValid(User user)
         {
-            if (user == null)
-            {
-                throw new ArgumentNullException(nameof(user), "Cannot be null");
-            }
+            user.EnsureNotNull(nameof(user));
 
             if (user.Accounts.Count == 0
                 || user.Accounts == null
