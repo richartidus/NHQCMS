@@ -58,16 +58,19 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the view model to be used for the Head of Branch panel
         /// </summary>
+        [Required]
         public DeleteUserHeadOfBranchViewModel HeadOfBranchViewModel { get; set; }
 
         /// <summary>
         /// Gets or sets the view model to be used for the last group manager panel
         /// </summary>
+        [Required]
         public DeleteUserLastGroupManagerViewModel LastGroupManagerViewModel { get; set; }
 
         /// <summary>
         /// Gets or sets the view model to be used for the last head of delegation panel
         /// </summary>
+        [Required]
         public DeleteUserLastHeadOfDelegationViewModel LastHeadOfDelegationViewModel { get; set; }
 
         /// <summary>
