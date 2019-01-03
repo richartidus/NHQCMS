@@ -6,7 +6,7 @@ using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
-    /// View model for viewing a single calendar event that the <see cref="User"/> being deleted is the creator of.
+    /// View model for viewing a single calendar event that the <see cref="User"/> being deleted is the author of.
     /// </summary>
     public class DeleteUserCalendarEventsItemViewModel
     {

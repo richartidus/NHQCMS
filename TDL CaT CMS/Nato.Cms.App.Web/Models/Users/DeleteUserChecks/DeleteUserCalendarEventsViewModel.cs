@@ -18,12 +18,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="ICalendarEvent"/>(s) that the <see cref="User"/> is participant of.
+        /// Gets or sets the <see cref="ICalendarEvent"/>(s) that the <see cref="User"/> is author of.
         /// </summary>
         public IEnumerable<DeleteUserCalendarEventsItemViewModel> CalendarEvents { get; set; }
 
         /// <summary>
-        /// Gets the number of <see cref="ICalendarEvent"/>s that the <see cref="User"/> is participant of.
+        /// Gets the number of <see cref="ICalendarEvent"/>s that the <see cref="User"/> is author of.
         /// </summary>
         public int NumberOfCalendarEvents
         {
