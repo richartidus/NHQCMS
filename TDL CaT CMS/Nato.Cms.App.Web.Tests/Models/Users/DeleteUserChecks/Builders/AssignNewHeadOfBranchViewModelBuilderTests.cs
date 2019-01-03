@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -9,7 +8,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -17,7 +15,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
     /// Tests for the <see cref="AssignNewHeadOfBranchViewModelBuilder"/>.
     /// </summary>
     [TestClass]
-    public class AssignNewHeadOfBranchViewModerlBuilderTests
+    public class AssignNewHeadOfBranchViewModelBuilderTests
     {
         /// <summary>
         /// The mocked <see cref="IUserService"/> to instantiate the <see cref="AssignNewHeadOfBranchViewModelBuilder"/> with.

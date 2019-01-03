@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
@@ -49,9 +50,14 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IAssignNewHeadOfBranchViewModelBuilder _assignNewHeadOfBranchViewModelBuilder;
 
         /// <summary>
-        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new group manager.
+        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new <see cref="AccountRole.GroupManager"/>.
         /// </summary>
         private readonly IAssignNewGroupManagerViewModelBuilder _assignNewGroupManagerViewModelBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        private readonly IAssignNewHeadOfDelegationViewModelBuilder _assignNewHeadOfDelegationViewModelBuilder;
 
         /// <summary>
         /// Service for interaction with <see cref="CmsGlobalRole"/> entities.
@@ -91,6 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new document originator.</param>
         /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new head of branch.</param>
         /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new group manager.</param>
+        /// <param name="assignNewHeadOfDelegationViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new head of delegation.</param>
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
@@ -105,6 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
             IAssignNewDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
             IAssignNewHeadOfBranchViewModelBuilder assignNewHeadOfBranchViewModelBuilder,
             IAssignNewGroupManagerViewModelBuilder assignNewGroupManagerViewModelBuilder,
+            IAssignNewHeadOfDelegationViewModelBuilder assignNewHeadOfDelegationViewModelBuilder,
             IBranchService branchService,
             IDeleteUserService deleteUserService,
             IGroupService groupService)
@@ -124,6 +132,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
             _deleteUserService = deleteUserService
                 ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
+            _assignNewHeadOfDelegationViewModelBuilder = assignNewHeadOfDelegationViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(assignNewHeadOfDelegationViewModelBuilder), "Cannot be null");
             _branchService = branchService
                 ?? throw new ArgumentNullException(nameof(branchService), "Cannot be null");
             _assignNewHeadOfBranchViewModelBuilder = assignNewHeadOfBranchViewModelBuilder
@@ -274,7 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for getting AssignNewHeadOfBranchModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="id">The id of the <see cref="Branch"/> to assign a new head for.</param>
+        /// <param name="id">The id of the <see cref="Branch"/> to assign a new <see cref="Branch.BranchHead"/> for.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewBranchHeadUser(int id)
@@ -289,9 +299,35 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for assigning a new <see cref="User"/> as a new <see cref="Branch.BranchHead"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
+        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult AssignNewHeadOfBranchUser(AssignNewUserViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
+            var branch = _branchService.Get(viewModel.ContextId);
+            if (ModelState.IsValid)
+            {
+                branch.BranchHead = userToAssign;
+                _branchService.Save(branch);
+                returnResult = DeleteUserChecks(viewModel.UserId.Value);
+            }
+            else
+            {
+                returnResult = GetErrorAlertView("Unable to assign new user.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Method for getting AssignNewGroupManagerModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new group manager for.</param>
+        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new <see cref="AccountRole.GroupManager"/> for.</param>
         /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
@@ -308,7 +344,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for assigning a new <see cref="User"/> as a new group manager.
+        /// Method for assigning a new <see cref="User"/> as a new <see cref="AccountRole.GroupManager"/>.
         /// </summary>
         /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
         /// <returns>Delete <see cref="User"/> checks modal.</returns>
@@ -334,21 +370,40 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for assigning a new <see cref="User"/> as a new <see cref="Branch.BranchHead"/>.
+        /// Method for getting AssignNewHeadOfDelegationModal to assign a new <see cref="User"/> based on the context.
+        /// </summary>
+        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new <see cref="AccountRole.HeadOfDelegation"/> for.</param>
+        /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
+        /// <returns>Modal contents.</returns>
+        [HttpGet]
+        public ActionResult AssignNewHeadOfDelegationUser(int groupId, int userId)
+        {
+            var group = _groupService.Get(groupId, true);
+            var user = _userService.Get(userId);
+            var viewModel = _assignNewHeadOfDelegationViewModelBuilder
+                .SetUserBeingDeleted(user)
+                .SetGroup(group)
+                .Build();
+
+            return PartialView("~/Views/User/DeleteUserChecks/_AssignNewHeadOfDelegationModal.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for assigning a new <see cref="User"/> as a new <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
         /// <returns>Delete <see cref="User"/> checks modal.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult AssignNewHeadOfBranchUser(AssignNewUserViewModel viewModel)
+        public ActionResult AssignNewHeadOfDelegationUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
-            var branch = _branchService.Get(viewModel.ContextId);
             if (ModelState.IsValid)
             {
-                branch.BranchHead = userToAssign;
-                _branchService.Save(branch);
+                var oldHeadOfDelegationUser = _userService.Get(viewModel.UserId.Value);
+                var newHeadOfDelegationUser = _userService.Get(viewModel.NewUserId.Value);
+                var group = _groupService.Get(viewModel.ContextId, true);
+                _deleteUserService.AssignNewHeadOfDelegationUser(group, oldHeadOfDelegationUser, newHeadOfDelegationUser);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else
@@ -391,11 +446,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                if (viewModel.Context.Value == AssignNewUserContext.NewDocumentOriginator)
-                {
-                    _deleteUserService.AssignNewDocumentOriginatorUser(document, userToAssign);
-                }
-
+                _deleteUserService.AssignNewDocumentOriginatorUser(document, userToAssign);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else

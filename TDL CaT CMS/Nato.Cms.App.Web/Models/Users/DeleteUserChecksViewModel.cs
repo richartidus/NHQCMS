@@ -27,6 +27,7 @@ namespace Nato.Cms.App.Web.Models.Users
             DocumentOriginatorViewModel = new DeleteUserDocumentOriginatorViewModel(deleteUserRequest.DocumentOriginatorCheck);
             HeadOfBranchViewModel = new DeleteUserHeadOfBranchViewModel(deleteUserRequest.HeadOfBranchCheck);
             LastGroupManagerViewModel = new DeleteUserLastGroupManagerViewModel(deleteUserRequest.LastGroupManagerCheck);
+            LastHeadOfDelegationViewModel = new DeleteUserLastHeadOfDelegationViewModel(deleteUserRequest.LastHeadOfDelegationCheck);
         }
 
         /// <summary>
@@ -57,12 +58,20 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the view model to be used for the Head of Branch panel
         /// </summary>
+        [Required]
         public DeleteUserHeadOfBranchViewModel HeadOfBranchViewModel { get; set; }
 
         /// <summary>
         /// Gets or sets the view model to be used for the last group manager panel
         /// </summary>
+        [Required]
         public DeleteUserLastGroupManagerViewModel LastGroupManagerViewModel { get; set; }
+
+        /// <summary>
+        /// Gets or sets the view model to be used for the last head of delegation panel
+        /// </summary>
+        [Required]
+        public DeleteUserLastHeadOfDelegationViewModel LastHeadOfDelegationViewModel { get; set; }
 
         /// <summary>
         /// Gets or sets the view model to be used for the calendar events warning panel.
@@ -79,7 +88,8 @@ namespace Nato.Cms.App.Web.Models.Users
                 return GlobalRoleHolderViewModel.ActionsRequired +
                     DocumentOriginatorViewModel.ActionsRequired +
                     HeadOfBranchViewModel.ActionsRequired +
-                    LastGroupManagerViewModel.ActionsRequired;
+                    LastGroupManagerViewModel.ActionsRequired +
+                    LastHeadOfDelegationViewModel.ActionsRequired;
             }
         }
     }

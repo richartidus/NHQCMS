@@ -5,22 +5,28 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="AssignNewUserViewModel"/>
+    /// Builder for building a <see cref="AssignNewUserViewModel"/>.
     /// </summary>
     public class AssignNewGroupManagerViewModelBuilder : IAssignNewGroupManagerViewModelBuilder
     {
         /// <summary>
-        /// Service to interact with user entities.
+        /// Service to interact with <see cref="User"/> entities.
         /// </summary>
         private readonly IUserService _userService;
 
         /// <summary>
-        /// Group for reassigning group manager for.
+        /// Service to interact with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
+
+        /// <summary>
+        /// Group for reassigning <see cref="AccountRole.GroupManager"/> for.
         /// </summary>
         private Group _group;
 
@@ -37,12 +43,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewGroupManagerViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="userService">Service for interacting with user instances.</param>
+        /// <param name="userService">Service for interacting with <see cref="User"/> instances.</param>
+        /// <param name="accountService">Service for inteacting with <see cref="Account"/> instances.</param>
         public AssignNewGroupManagerViewModelBuilder(
-            IUserService userService)
+            IUserService userService,
+            IAccountService accountService)
         {
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
         }
 
         /// <summary>
@@ -57,9 +67,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for setting the group to reassign the group manager for.
+        /// Method for setting the <see cref="Group"/> to reassign the <see cref="AccountRole.GroupManager"/> for.
         /// </summary>
-        /// <param name="group">The group to reassign the manager for.</param>
+        /// <param name="group">The <see cref="Group"/> to reassign the <see cref="AccountRole.GroupManager"/> for.</param>
         /// <returns>This builder.</returns>
         public AssignNewGroupManagerViewModelBuilder SetGroup(Group group)
         {
@@ -88,12 +98,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>s to assign.
         /// </summary>
-        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
+        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select from.</returns>
+        /// <remarks>Returned <see cref="SelectList"/> should not contain <see cref="User"/> that is the last
+        /// <see cref="AccountRole.HeadOfDelegation"/> for the given <see cref="Group"/>.</remarks>
         private SelectList BuildSelectList()
         {
             var eligibleUsers = _userService.GetAll()
                 .ToList()
-                .Where(user => user.IsNatoSupportStaff() && user != _user);
+                .Where(user => user.IsNatoSupportStaff()
+                    && user != _user
+                    && _accountService.IsUserLastInRoleForGivenGroup(user, AccountRole.HeadOfDelegation, _group) == false);
 
             if (eligibleUsers.Count() > 0)
             {
@@ -124,7 +138,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 
             if (_group == null)
             {
-                throw new BuilderException($"{nameof(_group)} not called.", nameof(_group));
+                throw new BuilderException($"{nameof(SetGroup)} not called.", nameof(_group));
             }
         }
     }

@@ -56,6 +56,12 @@ namespace Nato.Cms.App.Web.Models.Users.Enums
         /// For assigning a new <see cref="AccountRole.GroupManager"/>.
         /// </summary>
         [Display(Name = "Group Manager")]
-        NewGroupManager = 8
+        NewGroupManager = 8,
+
+        /// <summary>
+        /// For assigning a new <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        [Display(Name = "Head of Delegation")]
+        NewHeadOfDelegation = 9
     }
 }

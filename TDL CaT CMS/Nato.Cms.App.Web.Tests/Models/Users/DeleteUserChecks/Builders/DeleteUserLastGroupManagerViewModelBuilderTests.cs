@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private User _lastGroupManager;
 
         /// <summary>
-        /// The user that is not the last group manager of any of the <see cref="Group"/>(s) for use in tests.
+        /// User that is not the last group manager of any <see cref="Group"/> for the use in tests.
         /// </summary>
         private User _notLastGroupManager;
 
@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given a <see cref="User"/> that is a <see cref="Branch.BranchHead"/>, it returns the <see cref="DeleteUserHeadOfBranchViewModel"/> with actions required.
+        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerViewModelBuilder.Build"/>, given a <see cref="User"/> that is last <see cref="AccountRole.GroupManager"/>, it returns the <see cref="DeleteUserLastGroupManagerItemViewModel"/> with actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserWithThatIsLastGroupManager_ReturnsViewModelWithRequiredActions()
@@ -191,7 +191,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given a <see cref="User"/> that is not a <see cref="Branch.BranchHead"/>, it returns the <see cref="DeleteUserHeadOfBranchViewModel"/> without actions required.
+        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerViewModelBuilder.Build"/>, given a <see cref="User"/> that is not last <see cref="AccountRole.GroupManager"/>, it returns the <see cref="DeleteUserLastGroupManagerItemViewModel"/> without actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserWithThatIsNotLastGroupManager_ReturnsViewModelWithoutRequiredActions()
@@ -206,7 +206,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given a valid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
+        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerViewModelBuilder.Build"/>, given a valid <see cref="DeleteUserLastGroupManagerRequest"/>, it returns the <see cref="DeleteUserLastGroupManagerItemViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenValidViewModel_ReturnsViewModelWithoutRequiredActions()
@@ -223,14 +223,13 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given an invalid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
+        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerViewModelBuilder.Build"/>, given an invalid <see cref="DeleteUserLastGroupManagerRequest"/>, it returns the <see cref="DeleteUserLastGroupManagerItemViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenInvalidViewModel_ReturnsViewModelWithRequiredActions()
         {
-            var user = UserModels.GetValidUserWithAccount(2);
             var viewModel = GetInstantiatedBuilder()
-                .SetUser(user)
+                .SetUser(_notLastGroupManager)
                 .SetDomainModel(DeleteUserModels.GetLastGroupManagerRequest(false))
                 .Build();
             Assert.AreEqual(1, viewModel.ActionsRequired);
@@ -240,9 +239,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Instantiates and returns the <see cref="DeleteUserHeadOfBranchViewModelBuilder"/> for use in tests.
+        /// Instantiates and returns the <see cref="DeleteUserLastGroupManagerViewModelBuilder"/> for use in tests.
         /// </summary>
-        /// <returns>An instantiated <see cref="DeleteUserHeadOfBranchViewModelBuilder"/>.</returns>
+        /// <returns>An instantiated <see cref="DeleteUserLastGroupManagerViewModelBuilder"/>.</returns>
         private DeleteUserLastGroupManagerViewModelBuilder GetInstantiatedBuilder()
         {
             return new DeleteUserLastGroupManagerViewModelBuilder(_mockLastGroupManagerValidator.Object, _mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
