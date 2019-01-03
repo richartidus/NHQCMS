@@ -299,6 +299,32 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for assigning a new <see cref="User"/> as a new <see cref="Branch.BranchHead"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
+        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult AssignNewHeadOfBranchUser(AssignNewUserViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
+            var branch = _branchService.Get(viewModel.ContextId);
+            if (ModelState.IsValid)
+            {
+                branch.BranchHead = userToAssign;
+                _branchService.Save(branch);
+                returnResult = DeleteUserChecks(viewModel.UserId.Value);
+            }
+            else
+            {
+                returnResult = GetErrorAlertView("Unable to assign new user.");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Method for getting AssignNewGroupManagerModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
         /// <param name="groupId">The id of the <see cref="Group"/> to assign a new <see cref="AccountRole.GroupManager"/> for.</param>
@@ -378,32 +404,6 @@ namespace Nato.Cms.App.Web.Controllers
                 var newHeadOfDelegationUser = _userService.Get(viewModel.NewUserId.Value);
                 var group = _groupService.Get(viewModel.ContextId, true);
                 _deleteUserService.AssignNewHeadOfDelegationUser(group, oldHeadOfDelegationUser, newHeadOfDelegationUser);
-                returnResult = DeleteUserChecks(viewModel.UserId.Value);
-            }
-            else
-            {
-                returnResult = GetErrorAlertView("Unable to assign new user.");
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Method for assigning a new <see cref="User"/> as a new <see cref="Branch.BranchHead"/>.
-        /// </summary>
-        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
-        /// <returns>Delete <see cref="User"/> checks modal.</returns>
-        [HttpPost]
-        [ValidateAjaxAntiForgeryToken]
-        public ActionResult AssignNewHeadOfBranchUser(AssignNewUserViewModel viewModel)
-        {
-            var returnResult = default(ActionResult);
-            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
-            var branch = _branchService.Get(viewModel.ContextId);
-            if (ModelState.IsValid)
-            {
-                branch.BranchHead = userToAssign;
-                _branchService.Save(branch);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else
