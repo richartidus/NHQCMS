@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             try
             {
                 var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
-                    .SetGroup(new Group("Test group"))
+                    .SetGroup(GroupModels.GetValidGroup())
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown.");
             }
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             var user = UserModels.GetValidUserWithAccount(1);
             var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
-                .SetGroup(new Group("Test group"))
+                .SetGroup(GroupModels.GetValidGroup())
                 .SetUserBeingDeleted(user)
                 .Build();
             Assert.AreEqual(user.Id, viewModel.UserId);
@@ -131,7 +131,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_SettingGroup_SetsGroup()
         {
             var user = UserModels.GetValidUserWithAccount(1);
-            var group = new Group("Test group");
+            var group = GroupModels.GetValidGroup();
             var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
                 .SetGroup(group)
                 .SetUserBeingDeleted(user)
@@ -146,7 +146,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_GivenAllParameters_BuildsViewModelSelectList()
         {
             var user = UserModels.GetValidUserWithAccount(1);
-            var group = new Group("Test group");
+            var group = GroupModels.GetValidGroup();
             var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
                 .SetGroup(group)
                 .SetUserBeingDeleted(user)

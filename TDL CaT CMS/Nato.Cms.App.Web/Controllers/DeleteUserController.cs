@@ -379,7 +379,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewHeadOfDelegationUser(int groupId, int userId)
         {
             var group = _groupService.Get(groupId, true);
-            var user = _userService.Get(userId, false);
+            var user = _userService.Get(userId);
             var viewModel = _assignNewHeadOfDelegationViewModelBuilder
                 .SetUserBeingDeleted(user)
                 .SetGroup(group)
