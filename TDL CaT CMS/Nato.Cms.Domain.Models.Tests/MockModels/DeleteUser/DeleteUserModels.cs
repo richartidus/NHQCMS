@@ -13,12 +13,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserChecksViewModel"/> for use in tests.
         /// </summary>
-        /// <param name="valid">Parameter to specify whether to return a validToBeDeleted model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserChecksViewModel"/> for use in tests.</returns>
-        public static DeleteUserChecksViewModel GetDeleteUserChecksViewModel(bool valid = true)
+        public static DeleteUserChecksViewModel GetDeleteUserChecksViewModel(bool validToBeDeleted = true)
         {
             var returnResult = default(DeleteUserChecksViewModel);
-            if (valid)
+            if (validToBeDeleted)
             {
                 returnResult = new DeleteUserChecksViewModel()
                 {
