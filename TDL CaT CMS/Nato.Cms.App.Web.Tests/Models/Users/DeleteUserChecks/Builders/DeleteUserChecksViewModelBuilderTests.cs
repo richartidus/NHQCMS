@@ -167,11 +167,12 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserCalendarEventsViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
+        [TestMethod]
         public void InstantiateBuilder_GivenNullCalendarEventsViewModelBuilder_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, null, _mockCalendarEventsModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)

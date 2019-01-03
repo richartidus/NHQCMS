@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserCalendarEventsViewModel"/>.
         /// </summary>
-        /// <returns> Built <see cref="DeleteUserCalendarEventsViewModel"/> model.</returns>
+        /// <returns>The built <see cref="DeleteUserCalendarEventsViewModel"/>.</returns>
         public DeleteUserCalendarEventsViewModel Build()
         {
             Validate();

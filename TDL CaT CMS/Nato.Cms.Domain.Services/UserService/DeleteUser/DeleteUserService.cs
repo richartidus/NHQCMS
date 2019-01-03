@@ -459,7 +459,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Delete <see cref="ICalendarEvent"/>s that the <see cref="User"/> is the author of.
+        /// Deletes <see cref="ICalendarEvent"/>s that the <see cref="User"/> is the author of.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to remove the <see cref="ICalendarEvent"/>s for.</param>
         private void DeleteCalendarEventsForAuthor(User user)
