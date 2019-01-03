@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
 {
     /// <summary>
-    /// Interface for the <see cref="AssignNewGroupManagerViewModelBuilder"/>
+    /// Interface for the <see cref="AssignNewGroupManagerViewModelBuilder"/>.
     /// </summary>
     public interface IAssignNewGroupManagerViewModelBuilder
     {

@@ -41,6 +41,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private Mock<IDeleteUserLastGroupManagerViewModelBuilder> _mockLastGroupManagerModelBuilder;
 
         /// <summary>
+        /// A mock <see cref="IDeleteUserLastHeadOfDelegationViewModelBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserLastHeadOfDelegationViewModelBuilder> _mockLastHeadOfDelegationModelBuilder;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
@@ -50,6 +55,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockDocumentOriginatorBuilder = new Mock<IDeleteUserDocumentOriginatorViewModelBuilder>();
             _mockHeadOfBranchModelBuilder = new Mock<IDeleteUserHeadOfBranchViewModelBuilder>();
             _mockLastGroupManagerModelBuilder = new Mock<IDeleteUserLastGroupManagerViewModelBuilder>();
+            _mockLastHeadOfDelegationModelBuilder = new Mock<IDeleteUserLastHeadOfDelegationViewModelBuilder>();
 
             _mockGlobalRoleHolderBuilder.CallBase = true;
             _mockDocumentOriginatorBuilder.CallBase = true;
@@ -62,6 +68,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockHeadOfBranchModelBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserHeadOfBranchRequest>())).Returns(_mockHeadOfBranchModelBuilder.Object);
             _mockLastGroupManagerModelBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockLastGroupManagerModelBuilder.Object);
             _mockLastGroupManagerModelBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserLastGroupManagerRequest>())).Returns(_mockLastGroupManagerModelBuilder.Object);
+            _mockLastHeadOfDelegationModelBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockLastHeadOfDelegationModelBuilder.Object);
+            _mockLastHeadOfDelegationModelBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserLastHeadOfDelegationRequest>())).Returns(_mockLastHeadOfDelegationModelBuilder.Object);
         }
 
         /// <summary>
@@ -72,7 +80,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(null, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(null, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -89,7 +97,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, null, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, null, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -99,14 +107,14 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserDocumentOriginatorViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserHeadOfBranchViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateBuilder_GivenNullHeadOfBranchViewModelBuilder_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, null, _mockLastGroupManagerModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, null, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -123,12 +131,29 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object,_mockHeadOfBranchModelBuilder.Object, null);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object,_mockHeadOfBranchModelBuilder.Object, null, _mockLastHeadOfDelegationModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("lastGroupManagerViewModelBuilder", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserLastHeadOfDelegationViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullLastHeadOfDelegationViewModelBuilder_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("lastHeadOfDelegationViewModelBuilder", ex.ParamName);
             }
         }
 
@@ -266,7 +291,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 _mockGlobalRoleHolderBuilder.Object,
                 _mockDocumentOriginatorBuilder.Object,
                 _mockHeadOfBranchModelBuilder.Object,
-                _mockLastGroupManagerModelBuilder.Object);
+                _mockLastGroupManagerModelBuilder.Object,
+                _mockLastHeadOfDelegationModelBuilder.Object);
         }
     }
 }

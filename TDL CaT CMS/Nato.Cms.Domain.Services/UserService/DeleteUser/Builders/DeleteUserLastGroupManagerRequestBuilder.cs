@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
@@ -15,9 +14,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     public class DeleteUserLastGroupManagerRequestBuilder : IDeleteUserLastGroupManagerRequestBuilder
     {
         /// <summary>
-        /// Service for interaction with <see cref="Group"/> entitities.
+        /// Service for interaction with <see cref="Group"/> entities.
         /// </summary>
         private readonly IGroupService _groupService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
 
         /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserLastGroupManagerRequest"/> for.
@@ -28,11 +32,15 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// Initializes a new instance of the <see cref="DeleteUserLastGroupManagerRequestBuilder"/> class.
         /// </summary>
         /// <param name="groupService">Service to interact with <see cref="Group"/> entities.</param>
+        /// <param name="accountService">Service to interact with <see cref="Account"/> entities.</param>
         public DeleteUserLastGroupManagerRequestBuilder(
-            IGroupService groupService)
+            IGroupService groupService,
+            IAccountService accountService)
         {
             _groupService = groupService
                 ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
         }
 
         /// <summary>
@@ -53,14 +61,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         public DeleteUserLastGroupManagerRequest Build()
         {
             Validate();
-            var usersManagerAccounts = _user.Accounts
-                .Where(a => a.Status == AccountStatus.Activated
-                    && a.Role == AccountRole.GroupManager)
-                .ToList();
-            var groups = usersManagerAccounts
-                .Select(g => g.Group)
-                .Where(g => g.Accounts
-                    .Count(a => a.Role == AccountRole.GroupManager) < 2);
+            var groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.GroupManager);
             return new DeleteUserLastGroupManagerRequest()
             {
                 GroupsUserIsLastGroupManagerOf = groups,

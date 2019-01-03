@@ -1,0 +1,28 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model IEnumerable<Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserLastHeadOfDelegationItemViewModel>
+
+<table class="table table-condensed">
+    <thead>
+        <tr>
+            <th>Group Name</th>
+            <th>Last Head of Delegation Name</th>
+            <th class="dt-no-sort"></th>
+        </tr>
+    </thead>
+    @foreach(var group in Model)
+    {
+        <tr>
+            <td>@group.GroupName</td>
+            <td>@group.LastHeadOfDelegationFullName</td>
+            <td>
+                @Ajax.ModalLink(
+                    "Resolve",
+                    "Assign new Head of Delegation",
+                    "AssignNewHeadOfDelegationUser",
+                    "DeleteUser",
+                    new { groupId = group.GroupId, userId = group.UserId },
+                    new { @class = "btn btn-danger btn-sm" })
+            </td>
+        </tr>
+    }
+</table>

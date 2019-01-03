@@ -13,12 +13,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserChecksViewModel"/> for use in tests.
         /// </summary>
-        /// <param name="valid">Parameter to specify whether to return a validToBeDeleted model or not.</param>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
         /// <returns>A <see cref="DeleteUserChecksViewModel"/> for use in tests.</returns>
-        public static DeleteUserChecksViewModel GetDeleteUserChecksViewModel(bool valid = true)
+        public static DeleteUserChecksViewModel GetDeleteUserChecksViewModel(bool validToBeDeleted = true)
         {
             var returnResult = default(DeleteUserChecksViewModel);
-            if (valid)
+            if (validToBeDeleted)
             {
                 returnResult = new DeleteUserChecksViewModel()
                 {
@@ -127,6 +127,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     GlobalRoleCheck = GetGlobalRoleRequest(),
                     HeadOfBranchCheck = GetHeadOfBranchRequest(),
                     LastGroupManagerCheck = GetLastGroupManagerRequest(),
+                    LastHeadOfDelegationCheck = GetLastHeadOfDelegationRequest(),
                     User = UserModels.GetValidUserWithAccount(1)
                 };
             }
@@ -138,6 +139,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     GlobalRoleCheck = GetGlobalRoleRequest(false),
                     HeadOfBranchCheck = GetHeadOfBranchRequest(),
                     LastGroupManagerCheck = GetLastGroupManagerRequest(),
+                    LastHeadOfDelegationCheck = GetLastHeadOfDelegationRequest(),
                     User = UserModels.GetValidUserWithAccount(1)
                 };
             }
@@ -316,11 +318,38 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 {
                     GroupsUserIsLastGroupManagerOf = new List<Group>()
                     {
-                        new Group("Test group")
-                        {
-                            Name = "N3C",
-                            Accounts = new List<Account>()
-                        }
+                        GroupModels.GetValidGroup()
+                    },
+                    UserId = 1
+                };
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserLastHeadOfDelegationRequest"/> to be used in tests.
+        /// </summary>
+        /// <param name="validToBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
+        /// <returns>A <see cref="DeleteUserLastHeadOfDelegationRequest"/> for use in tests.</returns>
+        public static DeleteUserLastHeadOfDelegationRequest GetLastHeadOfDelegationRequest(bool validToBeDeleted = true)
+        {
+            var returnResult = new DeleteUserLastHeadOfDelegationRequest();
+            if (validToBeDeleted)
+            {
+                returnResult = new DeleteUserLastHeadOfDelegationRequest()
+                {
+                    GroupsUserIsLastHeadOfDelegationOf = new List<Group>(),
+                    UserId = 1,
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserLastHeadOfDelegationRequest()
+                {
+                    GroupsUserIsLastHeadOfDelegationOf = new List<Group>()
+                    {
+                        GroupModels.GetValidGroup()
                     },
                     UserId = 1
                 };

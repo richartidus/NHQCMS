@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.DeleteUser;
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces
 {
     /// <summary>
-    /// Interface for the <see cref="DeleteLastGroupManagerRequestBuilder"/>
+    /// Interface for the <see cref="DeleteUserLastGroupManagerRequestBuilder"/>
     /// </summary>
     public interface IDeleteUserLastGroupManagerRequestBuilder
     {
