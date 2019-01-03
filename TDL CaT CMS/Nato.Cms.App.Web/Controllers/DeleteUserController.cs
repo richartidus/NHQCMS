@@ -446,11 +446,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                if (viewModel.Context.Value == AssignNewUserContext.NewDocumentOriginator)
-                {
-                    _deleteUserService.AssignNewDocumentOriginatorUser(document, userToAssign);
-                }
-
+                _deleteUserService.AssignNewDocumentOriginatorUser(document, userToAssign);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else
