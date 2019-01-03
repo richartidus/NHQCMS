@@ -318,11 +318,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 {
                     GroupsUserIsLastGroupManagerOf = new List<Group>()
                     {
-                        new Group("Test group")
-                        {
-                            Name = "N3C",
-                            Accounts = new List<Account>()
-                        }
+                        GroupModels.GetValidGroup()
                     },
                     UserId = 1
                 };
@@ -353,11 +349,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 {
                     GroupsUserIsLastHeadOfDelegationOf = new List<Group>()
                     {
-                        new Group("Test group")
-                        {
-                            Name = "N3C",
-                            Accounts = new List<Account>()
-                        }
+                        GroupModels.GetValidGroup()
                     },
                     UserId = 1
                 };
