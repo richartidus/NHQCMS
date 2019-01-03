@@ -37,6 +37,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IDeleteUserLastHeadOfDelegationRequestBuilder _lastHeadOfDelegationBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserMeetingAttendeeRequestBuilder _meetingAttendeeRequestBuilder;
+
+        /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserRequest"/> for.
         /// </summary>
         private User _user;
@@ -49,12 +54,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="deleteUserHeadOfBranchRequestBuilder">Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>.</param>
         /// <param name="deleteUserLastGroupManagerRequestBuilder">Builder for building a <see cref="DeleteUserLastGroupManagerRequest"/>.</param>
         /// <param name="deleteUserLastHeadOfDelegationRequestBuilder">Builder for building a <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</param>
+        /// <param name="deleteUserMeetingAttendeeRequestBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.</param>
         public DeleteUserRequestBuilder(
             IDeleteUserGlobalRoleRequestBuilder globalRoleRequestBuilder,
             IDeleteUserDocumentOriginatorRequestBuilder documentOriginatorRequestBuilder,
             IDeleteUserHeadOfBranchRequestBuilder deleteUserHeadOfBranchRequestBuilder,
             IDeleteUserLastGroupManagerRequestBuilder deleteUserLastGroupManagerRequestBuilder,
-            IDeleteUserLastHeadOfDelegationRequestBuilder deleteUserLastHeadOfDelegationRequestBuilder)
+            IDeleteUserLastHeadOfDelegationRequestBuilder deleteUserLastHeadOfDelegationRequestBuilder,
+            IDeleteUserMeetingAttendeeRequestBuilder deleteUserMeetingAttendeeRequestBuilder)
         {
             _globalRoleRequestBuilder = globalRoleRequestBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleRequestBuilder), "Cannot be null");
@@ -66,6 +73,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(deleteUserLastGroupManagerRequestBuilder), "Cannot be null");
             _lastHeadOfDelegationBuilder = deleteUserLastHeadOfDelegationRequestBuilder
                 ?? throw new ArgumentNullException(nameof(deleteUserLastHeadOfDelegationRequestBuilder), "Cannot be null");
+            _meetingAttendeeRequestBuilder = deleteUserMeetingAttendeeRequestBuilder
+                ?? throw new ArgumentNullException(nameof(deleteUserMeetingAttendeeRequestBuilder));
         }
 
         /// <summary>
@@ -93,7 +102,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 DocumentOriginatorCheck = BuildDocumentOriginatorRequest(),
                 HeadOfBranchCheck = BuildHeadOfBranchRequest(),
                 LastGroupManagerCheck = BuildLastGroupManagerRequest(),
-                LastHeadOfDelegationCheck = BuildLastHeadOfDelegationRequest()
+                LastHeadOfDelegationCheck = BuildLastHeadOfDelegationRequest(),
+                MeetingAttendeeCheck = BuildMeetingAttendeeRequrest()
             };
 
             return deleteUserRequest;
@@ -143,9 +153,24 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 .Build();
         }
 
+        /// <summary>
+        /// Builds and returns the <see cref="DeleteUserLastHeadOfDelegationRequest"/>.
+        /// </summary>
+        /// <returns>A <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</returns>
         private DeleteUserLastHeadOfDelegationRequest BuildLastHeadOfDelegationRequest()
         {
             return _lastHeadOfDelegationBuilder
+                .SetUser(_user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Build and returns the <see cref="DeleteUserMeetingAttendeeRequest"/>.
+        /// </summary>
+        /// <returns>A <see cref="DeleteUserMeetingAttendeeRequest"/>.</returns>
+        private DeleteUserMeetingAttendeeRequest BuildMeetingAttendeeRequrest()
+        {
+            return _meetingAttendeeRequestBuilder
                 .SetUser(_user)
                 .Build();
         }
