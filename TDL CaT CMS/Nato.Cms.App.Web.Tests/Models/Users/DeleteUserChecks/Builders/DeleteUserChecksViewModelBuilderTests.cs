@@ -155,7 +155,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, null);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, null, _mockCalendarEventsModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, null);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, null, _mockCalendarEventsModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)

@@ -65,8 +65,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
             IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder,
             IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder,
-            IDeleteUserLastHeadOfDelegationViewModelBuilder lastHeadOfDelegationViewModelBuilder)
-            IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder,
+            IDeleteUserLastHeadOfDelegationViewModelBuilder lastHeadOfDelegationViewModelBuilder,
             IDeleteUserCalendarEventsViewModelBuilder calendarEventsViewModelBuilder)
         {
             _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
