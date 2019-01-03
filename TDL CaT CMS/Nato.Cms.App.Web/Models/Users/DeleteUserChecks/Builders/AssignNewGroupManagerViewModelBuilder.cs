@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 
             if (_group == null)
             {
-                throw new BuilderException($"{nameof(_group)} not called.", nameof(_group));
+                throw new BuilderException($"{nameof(SetGroup)} not called.", nameof(_group));
             }
         }
     }
