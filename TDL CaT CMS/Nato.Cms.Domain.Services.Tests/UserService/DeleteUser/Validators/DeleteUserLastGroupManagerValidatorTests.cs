@@ -9,7 +9,6 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
 {
