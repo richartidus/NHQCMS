@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
@@ -52,11 +53,10 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         public DeleteUserMeetingAttendeeRequest Build()
         {
             Validate();
-            //// TODO Service method;
-            // var meetings = new IEnumerable<Meeting>();
+            var meetings = _meetingService.GetActiveMeetingsWhereUserIsAttendee(_user);
             return new DeleteUserMeetingAttendeeRequest()
             {
-                // MeetingsUserIsAttending = meetings,
+                ActiveMeetingsUserIsAttending = meetings,
                 UserId = _user.Id
             };
         }

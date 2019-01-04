@@ -677,6 +677,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserLastHeadOfDelegationViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserMeetingAttendeeViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewGroupManagerViewModelBuilder.cs" />
@@ -688,6 +689,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserLastHeadOfDelegationViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserMeetingAttendeeViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserGlobalRoleHolderViewModel.cs" />
@@ -697,6 +699,8 @@
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserLastGroupManagerViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserLastGroupManagerItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserLastHeadOfDelegationItemViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserMeetingAttendeeItemViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserMeetingAttendeeViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserViewModel.cs" />
     <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
     <Compile Include="Models\Users\Enums\AssignNewUserContext.cs" />
@@ -1628,6 +1632,8 @@
     <Content Include="Views\User\DeleteUserChecks\_LastHeadOfDelegationPanel.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_LastHeadOfDelegationPanelBody.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_AssignNewHeadOfDelegationModal.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_MeetingAttendeePanel.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_MeetingAttendeePanelBody.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

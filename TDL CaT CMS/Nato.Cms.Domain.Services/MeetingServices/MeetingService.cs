@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 
 namespace Nato.Cms.Domain.Services.MeetingServices
@@ -41,12 +43,12 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         /// </summary>
         /// <param name="user"><see cref="User"/> attending <see cref="Meeting"/>s.</param>
         /// <returns>All <see cref="Meeting"/>s where <see cref="User"/> in on the list of <see cref="Meeting.Attendees"/>.</returns>
-        public IQueryable<Meeting> GetActiveMeetingsWhereUserIsAttendee(User user)
+        public IEnumerable<Meeting> GetActiveMeetingsWhereUserIsAttendee(User user)
         {
             var meetings = GetAll()
-                .Where(meeting =>
-                _meetingAttendeeService.GetAttendanceStatus(user, meeting) == MeetingAttendance.MeetingAttendanceStatus.Going
-                && meeting.Status != Models.Enums.MeetingStatus.Closed);
+            .Where(meeting =>
+            _meetingAttendeeService.GetAttendanceStatus(user, meeting) == MeetingAttendanceStatus.Going
+            && meeting.Status != Models.Enums.MeetingStatus.Closed);
             return meetings;
         }
     }

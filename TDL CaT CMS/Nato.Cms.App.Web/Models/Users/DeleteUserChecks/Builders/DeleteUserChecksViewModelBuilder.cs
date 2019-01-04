@@ -37,6 +37,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IDeleteUserLastHeadOfDelegationViewModelBuilder _deleteUserLastHeadOfDelegationViewModelBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserMeetingAttendeeViewModelBuilder _deleteUserMeetingAttendeeViewModelBuilder;
+
+        /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
         /// </summary>
         private User _user;
@@ -54,12 +59,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <param name="headOfBranchViewModelBuilder">View model builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
         /// <param name="lastGroupManagerViewModelBuilder">View model builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>.</param>
         /// <param name="lastHeadOfDelegationViewModelBuilder">View model builder for building a <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.</param>
+        /// <param name="meetingAttendeeViewModelBuilder">View model builder for building a <see cref="DeleteUserMeetingAttendeeViewModelBuilder"/>.</param>
         public DeleteUserChecksViewModelBuilder(
             IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
             IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
             IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder,
             IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder,
-            IDeleteUserLastHeadOfDelegationViewModelBuilder lastHeadOfDelegationViewModelBuilder)
+            IDeleteUserLastHeadOfDelegationViewModelBuilder lastHeadOfDelegationViewModelBuilder,
+            IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder)
         {
             _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
@@ -71,6 +78,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 ?? throw new ArgumentNullException(nameof(lastGroupManagerViewModelBuilder), "Cannot be null");
             _deleteUserLastHeadOfDelegationViewModelBuilder = lastHeadOfDelegationViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(lastHeadOfDelegationViewModelBuilder), "Cannot be null");
+            _deleteUserMeetingAttendeeViewModelBuilder = meetingAttendeeViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(meetingAttendeeViewModelBuilder));
         }
 
         /// <summary>
@@ -112,7 +121,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     DocumentOriginatorViewModel = BuildDocumentOriginatorCheckViewModel(),
                     HeadOfBranchViewModel = BuildHeadOfBranchViewModel(),
                     LastGroupManagerViewModel = BuildLastGroupManagerViewModel(),
-                    LastHeadOfDelegationViewModel = BuildLastHeadOfDelegationViewModel()
+                    LastHeadOfDelegationViewModel = BuildLastHeadOfDelegationViewModel(),
+                    MeetingAttendeeViewModel = BuildMeetingAttendeeViewModel()
                 };
             }
             else
@@ -237,6 +247,26 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 viewModel = _deleteUserLastHeadOfDelegationViewModelBuilder
                     .SetUser(_user)
                     .SetDomainModel(_domainModel.LastHeadOfDelegationCheck)
+                    .Build();
+            }
+
+            return viewModel;
+        }
+
+        private DeleteUserMeetingAttendeeViewModel BuildMeetingAttendeeViewModel()
+        {
+            var viewModel = default(DeleteUserMeetingAttendeeViewModel);
+            if (_domainModel == null)
+            {
+                viewModel = _deleteUserMeetingAttendeeViewModelBuilder
+                    .SetUser(_user)
+                    .Build();
+            }
+            else
+            {
+                viewModel = _deleteUserMeetingAttendeeViewModelBuilder
+                    .SetUser(_user)
+                    .SetDomainModel(_domainModel.MeetingAttendeeCheck)
                     .Build();
             }
 

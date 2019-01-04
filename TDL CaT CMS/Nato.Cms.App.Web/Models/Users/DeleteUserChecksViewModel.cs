@@ -28,6 +28,7 @@ namespace Nato.Cms.App.Web.Models.Users
             HeadOfBranchViewModel = new DeleteUserHeadOfBranchViewModel(deleteUserRequest.HeadOfBranchCheck);
             LastGroupManagerViewModel = new DeleteUserLastGroupManagerViewModel(deleteUserRequest.LastGroupManagerCheck);
             LastHeadOfDelegationViewModel = new DeleteUserLastHeadOfDelegationViewModel(deleteUserRequest.LastHeadOfDelegationCheck);
+            MeetingAttendeeViewModel = new DeleteUserMeetingAttendeeViewModel(deleteUserRequest.MeetingAttendeeCheck);
         }
 
         /// <summary>
@@ -72,6 +73,12 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Required]
         public DeleteUserLastHeadOfDelegationViewModel LastHeadOfDelegationViewModel { get; set; }
+
+        /// <summary>
+        /// Gets or sets the view model to be used for the meeting attendee warning panel.
+        /// </summary>
+        [Required]
+        public DeleteUserMeetingAttendeeViewModel MeetingAttendeeViewModel { get; set; }
 
         /// <summary>
         /// Gets the total number of actions required.

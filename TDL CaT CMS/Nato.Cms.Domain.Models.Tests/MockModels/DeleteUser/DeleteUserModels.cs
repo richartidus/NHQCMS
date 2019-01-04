@@ -128,7 +128,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     HeadOfBranchCheck = GetHeadOfBranchRequest(),
                     LastGroupManagerCheck = GetLastGroupManagerRequest(),
                     LastHeadOfDelegationCheck = GetLastHeadOfDelegationRequest(),
-                    User = UserModels.GetValidUserWithAccount(1)
+                    User = UserModels.GetValidUserWithAccount(1),
+                    MeetingAttendeeCheck = GetMeetingAttendeeRequest()
                 };
             }
             else
@@ -140,7 +141,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     HeadOfBranchCheck = GetHeadOfBranchRequest(),
                     LastGroupManagerCheck = GetLastGroupManagerRequest(),
                     LastHeadOfDelegationCheck = GetLastHeadOfDelegationRequest(),
-                    User = UserModels.GetValidUserWithAccount(1)
+                    User = UserModels.GetValidUserWithAccount(1),
+                    MeetingAttendeeCheck = GetMeetingAttendeeRequest()
                 };
             }
 
@@ -351,6 +353,38 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                     {
                         GroupModels.GetValidGroup()
                     },
+                    UserId = 1
+                };
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserMeetingAttendeeRequest"/> to be used in tests.
+        /// </summary>
+        /// <param name="noMeetings">Parameter to specify whether to return empty list of <see cref="Meeting"/>s or not.</param>
+        /// <returns>A <see cref="DeleteUserMeetingAttendeeRequest"/> for use in tests.</returns>
+        public static DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(bool noMeetings = true)
+        {
+            var returnResult = new DeleteUserMeetingAttendeeRequest();
+            if (noMeetings)
+            {
+                returnResult = new DeleteUserMeetingAttendeeRequest()
+                {
+                    ActiveMeetingsUserIsAttending = new List<Meeting>(),
+                    UserId = 1
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserMeetingAttendeeRequest()
+                {
+                    ActiveMeetingsUserIsAttending = new List<Meeting>()
+                    {
+                        MeetingModels.GetValidMeeting()
+                    },
+
                     UserId = 1
                 };
             }
