@@ -425,7 +425,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDocumentCollaborationService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IMeetingAttendeeService"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateService_GivenNullIMeetingAttendeeService_ThrowsArgumentNullException()
