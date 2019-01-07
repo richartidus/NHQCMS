@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserCalendarEventsItemViewModel>
+
+<table class="table table-condensed">
+    <thead>
+        <tr>
+            <th>Author</th>
+            <th>Title</th>
+            <th>Event Type</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th class="dt-no-sort"></th>
+        </tr>
+    </thead>
+    @foreach (var calendarEvent in Model)
+    {
+        <tr>
+            <td>@calendarEvent.EventAuthor</td>
+            <td>@calendarEvent.EventTitle</td>
+            <td>@calendarEvent.EventType</td>
+            @if (calendarEvent.IsAllDay)
+            {
+                <td>@calendarEvent.EventStartDate.DateTime.ToString("dd/MM/yyyy")</td>
+                <td>@calendarEvent.EventEndDate.DateTime.ToString("dd/MM/yyyy")</td>
+            }
+            else
+            {
+                <td>@calendarEvent.EventStartDate.DateTime.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@calendarEvent.EventEndDate.DateTime.ToString("dd/MM/yyyy HH:mm")</td>
+            }
+        </tr>
+    }
+</table>
