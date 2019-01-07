@@ -76,7 +76,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the view model to be used for the calendar events warning panel.
         /// </summary>
-        [Required]
         public DeleteUserCalendarEventsViewModel CalendarEventsViewModel { get; set; }
 
         /// <summary>
