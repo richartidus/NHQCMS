@@ -63,6 +63,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockHeadOfBranchBuilder = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
             _mockLastGroupManagerBuilder = new Mock<IDeleteUserLastGroupManagerRequestBuilder>();
             _mockLastHeadOfDelegationBuilder = new Mock<IDeleteUserLastHeadOfDelegationRequestBuilder>();
+            _mockMeetingAttendeeRequestBuilder = new Mock<IDeleteUserMeetingAttendeeRequestBuilder>();
             _mockGlobalRoleBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockGlobalRoleBuilder.Object);
             _mockGlobalRoleBuilder.Setup(b => b.Build()).Returns(DeleteUserModels.GetGlobalRoleRequest());
             _mockDocumentOriginatorBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockDocumentOriginatorBuilder.Object);

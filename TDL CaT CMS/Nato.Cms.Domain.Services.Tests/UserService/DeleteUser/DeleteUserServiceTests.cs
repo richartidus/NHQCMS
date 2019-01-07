@@ -438,7 +438,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("groupService", ex.ParamName);
+                Assert.AreEqual("calendarService", ex.ParamName);
             }
         }
 
@@ -498,7 +498,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("calendarService", ex.ParamName);
+                Assert.AreEqual("meetingAttendeeService", ex.ParamName);
             }
         }
 

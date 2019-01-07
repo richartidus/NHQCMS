@@ -23,15 +23,26 @@
             @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_LastHeadOfDelegationPanel.cshtml", Model.LastHeadOfDelegationViewModel); }
         </div>
     </div>
-    @* TODO: hide warnings if there aren't any to show. *@
+    @if (Model.CalendarEventsViewModel.NumberOfCalendarEvents + Model.MeetingAttendeeViewModel.NumberOfMeetings > 0)
+    {
     <div class="col-md-12">
         <h4>Warnings</h4>
         <hr />
-        <div class="row">
-            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_CalendarEventsPanel.cshtml", Model.CalendarEventsViewModel); }
-            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_MeetingAttendeePanel.cshtml", Model.MeetingAttendeeViewModel); }
-        </div>
+        @if (Model.CalendarEventsViewModel.NumberOfCalendarEvents > 0)
+        {
+            <div class="row">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_CalendarEventsPanel.cshtml", Model.CalendarEventsViewModel); }
+            </div>
+        }
+        @if (Model.MeetingAttendeeViewModel.NumberOfMeetings > 0)
+        {
+            <div class="row">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_MeetingAttendeePanel.cshtml", Model.MeetingAttendeeViewModel); }
+            </div>
+        }
     </div>
+    }
+
 </div>
 <div class="modal-footer">
     <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>

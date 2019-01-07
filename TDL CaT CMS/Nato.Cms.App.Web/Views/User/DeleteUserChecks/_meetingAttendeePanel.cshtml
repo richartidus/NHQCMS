@@ -1,47 +1,44 @@
 ﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserMeetingAttendeeViewModel
 
-@if (Model.NumberOfMeetings > 0)
-{
-    <div class="panel panel-info">
-        <div class="panel-heading clearfix meetings">
-            <h4 class="panel-title pull-left panel-title-button">
-                <span class="glyphicon glyphicon-info-sign"></span> Meeting Attendee
-            </h4>
-            <div class="btn-group pull-right">
-                <a href="#" id="meetingsCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#meetingsPanelBody" type="button">
-                    <span class="meetingsCollapseExpandButtonText">Expand</span> <span id="meetingsCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
-                </a>
-            </div>
-        </div>
-        <div class="panel-body collapse" id="meetingsPanelBody">
-            <div class="col-md-12">
-                <div class="alert alert-info" role="alert">
-                    <span class="glyphicon glyphicon-info-sign"></span> User will be taken off of attendance list for @Model.NumberOfMeetings meeting(s):
-                </div>
-            </div>
-            <div class="col-md-12">
-                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_meetingAttendeePanelBody.cshtml", Model.Meetings); }
-            </div>
+<div class="panel panel-info">
+    <div class="panel-heading clearfix meetings">
+        <h4 class="panel-title pull-left panel-title-button">
+            <span class="glyphicon glyphicon-info-sign"></span> Meeting Attendee
+        </h4>
+        <div class="btn-group pull-right">
+            <a href="#" id="meetingsCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#meetingsPanelBody" type="button">
+                <span class="meetingsCollapseExpandButtonText">Expand</span> <span id="meetingsCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+            </a>
         </div>
     </div>
+    <div class="panel-body collapse" id="meetingsPanelBody">
+        <div class="col-md-12">
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign"></span> User will be taken off of attendance list for @Model.NumberOfMeetings meeting(s):
+            </div>
+        </div>
+        <div class="col-md-12">
+            @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_meetingAttendeePanelBody.cshtml", Model.Meetings); }
+        </div>
+    </div>
+</div>
 
-    <script type="text/javascript">
-        $(document).ready(function () {
-            assignEventHandlers();
+<script type="text/javascript">
+    $(document).ready(function () {
+        assignEventHandlers();
+    });
+
+    function assignEventHandlers() {
+        /// <summary>Assigns the event handlers.</summary>
+
+        $('.actionsRequired').tooltip();
+        $('#meetingsCollapseExpandButton').click(function () {
+            $('#meetingsCollapseExpandButton').find('#meetingsCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
+            if ($('.meetingsCollapseExpandButtonText').text() === 'Collapse') {
+                $('.meetingsCollapseExpandButtonText').text('Expand');
+            } else {
+                $('.meetingsCollapseExpandButtonText').text('Collapse');
+            }
         });
-
-        function assignEventHandlers() {
-            /// <summary>Assigns the event handlers.</summary>
-
-            $('.actionsRequired').tooltip();
-            $('#meetingsCollapseExpandButton').click(function () {
-                $('#meetingsCollapseExpandButton').find('#meetingsCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
-                if ($('.meetingsCollapseExpandButtonText').text() === 'Collapse') {
-                    $('.meetingsCollapseExpandButtonText').text('Expand');
-                } else {
-                    $('.meetingsCollapseExpandButtonText').text('Collapse');
-                }
-            });
-        }
-    </script>
-}
+    }
+</script>
