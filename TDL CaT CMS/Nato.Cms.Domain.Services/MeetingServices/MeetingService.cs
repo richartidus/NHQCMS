@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
@@ -46,9 +47,19 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         public IEnumerable<Meeting> GetActiveMeetingsWhereUserIsAttendee(User user)
         {
             var meetings = GetAll()
-            .Where(meeting =>
-            _meetingAttendeeService.GetAttendanceStatus(user, meeting) == MeetingAttendanceStatus.Going
-            && meeting.Status != Models.Enums.MeetingStatus.Closed);
+            .Where(meeting => meeting.Status != MeetingStatus.Closed)
+            .ToList();
+            var meetingsUserIsNotAttending = new List<Meeting>();
+            foreach (var meeting in meetings)
+            {
+                if (_meetingAttendeeService.GetAttendanceStatus(user, meeting) == MeetingAttendanceStatus.NotGoing)
+                {
+                    meetingsUserIsNotAttending.Add(meeting);
+                }
+            }
+
+            meetings.RemoveAll(meeting => meetingsUserIsNotAttending.Contains(meeting));
+
             return meetings;
         }
     }

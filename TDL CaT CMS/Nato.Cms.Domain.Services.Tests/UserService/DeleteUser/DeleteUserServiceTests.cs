@@ -9,6 +9,8 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.DeleteUser;
@@ -68,6 +70,15 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         /// </summary>
         private Mock<IDocumentCollaborationService> _mockDocumentCollaborationService;
 
+        /// <summary>
+        /// Mock <see cref="IMeetingService"/> for use in tests.
+        /// </summary>
+        private Mock<IMeetingService> _mockMeetingService;
+
+        /// <summary>
+        /// Mock <see cref="IMeetingAttendeeService"/> for use in tests.
+        /// </summary>
+        private Mock<IMeetingAttendeeService> _mockMeetingAttendeeService;
 
         /// <summary>
         /// Mock <see cref="=IGroupService"/> for use in tests.
@@ -90,6 +101,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockNotificationService = new Mock<INotificationService>();
             _mockDocumentCollaborationService = new Mock<IDocumentCollaborationService>();
             _mockGroupService = new Mock<IGroupService>();
+            _mockMeetingService = new Mock<IMeetingService>();
+            _mockMeetingAttendeeService = new Mock<IMeetingAttendeeService>();
         }
 
         /// <summary>
@@ -110,7 +123,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -137,7 +152,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -164,7 +181,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -191,7 +210,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -218,7 +239,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -245,7 +268,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -272,7 +297,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     null,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -299,7 +326,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     null,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -326,7 +355,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     null,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -353,6 +384,66 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
+                    null,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("groupService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IMeetingService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIMeetingService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object,
+                    null,
+                    _mockMeetingAttendeeService.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("meetingService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDocumentCollaborationService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIMeetingAttendeeService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockDeleteUserRequestBuilder.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
                     null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
@@ -688,7 +779,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockPermissionChecker.Object,
                     _mockNotificationService.Object,
                     _mockDocumentCollaborationService.Object,
-                    _mockGroupService.Object);
+                    _mockGroupService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object);
         }
     }
 }
