@@ -46,6 +46,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private Mock<IDeleteUserLastHeadOfDelegationViewModelBuilder> _mockLastHeadOfDelegationModelBuilder;
 
         /// <summary>
+        /// A mock <see cref="IDeleteUserCalendarEventsViewModelBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserCalendarEventsViewModelBuilder> _mockCalendarEventsModelBuilder;
+
+        /// <summary>
         /// A mock <see cref="IDeleteUserMeetingAttendeeViewModelBuilder"/> for user in tests.
         /// </summary>
         private Mock<IDeleteUserMeetingAttendeeViewModelBuilder> _mockMeetingAttendeeModelBuilder;
@@ -61,6 +66,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockHeadOfBranchModelBuilder = new Mock<IDeleteUserHeadOfBranchViewModelBuilder>();
             _mockLastGroupManagerModelBuilder = new Mock<IDeleteUserLastGroupManagerViewModelBuilder>();
             _mockLastHeadOfDelegationModelBuilder = new Mock<IDeleteUserLastHeadOfDelegationViewModelBuilder>();
+            _mockCalendarEventsModelBuilder = new Mock<IDeleteUserCalendarEventsViewModelBuilder>();
             _mockMeetingAttendeeModelBuilder = new Mock<IDeleteUserMeetingAttendeeViewModelBuilder>();
 
             _mockGlobalRoleHolderBuilder.CallBase = true;
@@ -76,6 +82,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockLastGroupManagerModelBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserLastGroupManagerRequest>())).Returns(_mockLastGroupManagerModelBuilder.Object);
             _mockLastHeadOfDelegationModelBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockLastHeadOfDelegationModelBuilder.Object);
             _mockLastHeadOfDelegationModelBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserLastHeadOfDelegationRequest>())).Returns(_mockLastHeadOfDelegationModelBuilder.Object);
+            _mockCalendarEventsModelBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockCalendarEventsModelBuilder.Object);
             _mockMeetingAttendeeModelBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockMeetingAttendeeModelBuilder.Object);
             _mockMeetingAttendeeModelBuilder.Setup(b => b.SetDomainModel(It.IsAny<DeleteUserMeetingAttendeeRequest>())).Returns(_mockMeetingAttendeeModelBuilder.Object);
         }
@@ -88,7 +95,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(null, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, _mockMeetingAttendeeModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(null, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, _mockCalendarEventsModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -105,7 +112,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, null, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, _mockMeetingAttendeeModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, null, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, _mockCalendarEventsModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, _mockMeetingAttendeeModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -122,7 +129,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, null, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, _mockMeetingAttendeeModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, null, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, _mockCalendarEventsModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -139,7 +146,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, null, _mockLastHeadOfDelegationModelBuilder.Object, _mockMeetingAttendeeModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object,_mockHeadOfBranchModelBuilder.Object, null, _mockLastHeadOfDelegationModelBuilder.Object, _mockCalendarEventsModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -156,7 +163,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, null, _mockMeetingAttendeeModelBuilder.Object);
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, null, _mockCalendarEventsModelBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -179,6 +186,23 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("meetingAttendeeViewModelBuilder", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserCalendarEventsViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullCalendarEventsViewModelBuilder_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var builder = new DeleteUserChecksViewModelBuilder(_mockGlobalRoleHolderBuilder.Object, _mockDocumentOriginatorBuilder.Object, _mockHeadOfBranchModelBuilder.Object, _mockLastGroupManagerModelBuilder.Object, _mockLastHeadOfDelegationModelBuilder.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("calendarEventsViewModelBuilder", ex.ParamName);
             }
         }
 
@@ -318,7 +342,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 _mockHeadOfBranchModelBuilder.Object,
                 _mockLastGroupManagerModelBuilder.Object,
                 _mockLastHeadOfDelegationModelBuilder.Object,
-                _mockMeetingAttendeeModelBuilder.Object);
+                _mockCalendarEventsModelBuilder.Object);
         }
     }
 }

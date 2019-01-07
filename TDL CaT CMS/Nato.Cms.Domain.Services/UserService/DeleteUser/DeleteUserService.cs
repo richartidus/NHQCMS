@@ -12,6 +12,8 @@ using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
@@ -76,6 +78,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IGroupService _groupService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ICalendarEvent"/> properties.
+        /// </summary>
+        private readonly ICalendarService _calendarService;
+
+        /// <summary>
         /// Service for interaction with <see cref="Meeting"/> entities.
         /// </summary>
         private readonly IMeetingService _meetingService;
@@ -98,6 +105,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
         /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
         /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
+        /// <param name="calendarService">Service for interaction with <see cref="ICalendarEvent"/> entities.</param>
         /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         /// <param name="meetingAttendeeService">Service for interaction with <see cref="Meeting.Attendees"/> entities.</param>
         public DeleteUserService(
@@ -111,6 +119,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             INotificationService notificationService,
             IDocumentCollaborationService documentCollaborationService,
             IGroupService groupService,
+            ICalendarService calendarService,
             IMeetingService meetingService,
             IMeetingAttendeeService meetingAttendeeService)
         {
@@ -134,6 +143,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(documentCollaborationService), "Cannot be null");
             _groupService = groupService
                 ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
+            _calendarService = calendarService
+                ?? throw new ArgumentNullException(nameof(calendarService), "Cannot be null");
             _meetingService = meetingService
                 ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null");
             _meetingAttendeeService = meetingAttendeeService
@@ -231,6 +242,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         public void DeleteUser(User userToDelete)
         {
             userToDelete.EnsureNotNull(nameof(userToDelete));
+            DeleteCalendarEventsForAuthor(userToDelete);
             RemoveUserFromMeetingAttendeeLists(userToDelete);
             userToDelete.SetArchivedEmail();
             _accountService.DeleteAll(userToDelete);
@@ -465,6 +477,30 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 "Group",
                 "Index",
                 group.Id);
+        }
+
+        /// <summary>
+        /// Deletes <see cref="ICalendarEvent"/>s that the <see cref="User"/> is the author of.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to remove the <see cref="ICalendarEvent"/>s for.</param>
+        private void DeleteCalendarEventsForAuthor(User user)
+        {
+            var calendarEventsToDelete = GetCalendarEventsForAuthor(user);
+            foreach (var calendarEvent in calendarEventsToDelete)
+            {
+                _calendarService.DeleteCalendarEvent(calendarEvent, user);
+            }
+        }
+
+        /// <summary>
+        /// Gets <see cref="ICalendarEvent"/>s that the <see cref="User"/> is the author of.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="ICalendarEvent"/>s for.</param>
+        /// <returns>The <see cref="ICalendarEvent"/>s that the <see cref="User"/> is the author of.</returns>
+        private IEnumerable<ICalendarEvent> GetCalendarEventsForAuthor(User user)
+        {
+            var calendarEvents = _calendarService.GetCalendarEventsForAuthor(user, DateTime.Now, DateTime.MaxValue);
+            return calendarEvents;
         }
 
         /// <summary>
