@@ -73,7 +73,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder,
             IDeleteUserLastHeadOfDelegationViewModelBuilder lastHeadOfDelegationViewModelBuilder,
             IDeleteUserCalendarEventsViewModelBuilder calendarEventsViewModelBuilder,
-            IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder))
+            IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder)
         {
             _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
