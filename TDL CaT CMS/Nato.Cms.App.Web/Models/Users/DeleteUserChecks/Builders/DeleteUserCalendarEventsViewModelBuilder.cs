@@ -26,19 +26,19 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserCalendarEventsViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="calendarService"> Service to interact with <see cref="ICalendarEvent"/> entities.</param>
+        /// <param name="calendarService">Service to interact with <see cref="ICalendarEvent"/> entities.</param>
         public DeleteUserCalendarEventsViewModelBuilder(
             ICalendarService calendarService)
         {
             _calendarService = calendarService
-                ?? throw new System.ArgumentNullException(nameof(calendarService), "Cannot be null");
+                ?? throw new ArgumentNullException(nameof(calendarService), "Cannot be null");
         }
 
         /// <summary>
         /// Method for setting the <see cref="User"/> being deleted.
         /// </summary>
         /// <param name="user"> The <see cref="User"/> to build the <see cref="DeleteUserCalendarEventsViewModel"/> with.</param>
-        /// <returns> This builder.</returns>
+        /// <returns>This builder.</returns>
         public IDeleteUserCalendarEventsViewModelBuilder SetUser(User user)
         {
             _user = user;
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             {
                 UserId = _user.Id,
                 CalendarEvents = _calendarService.GetCalendarEventsForAuthor(_user, DateTime.Today, DateTime.MaxValue)
-                .Select(e => new DeleteUserCalendarEventsItemViewModel(e))
+                .Select(calendarEvent => new DeleteUserCalendarEventsItemViewModel(calendarEvent))
             };
 
             return viewModel;

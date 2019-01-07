@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
@@ -29,7 +30,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets the Id of the event.
         /// </summary>
-        public int EventId { get; private set; }
+        [Required]
+        public int? EventId { get; private set; }
 
         /// <summary>
         /// Gets the event title.

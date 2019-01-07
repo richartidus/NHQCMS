@@ -13,6 +13,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserCalendarEventsViewModel"/> class.
         /// </summary>
+        /// <remarks>Required for EF model binding.</remarks>
         public DeleteUserCalendarEventsViewModel()
         {
         }
