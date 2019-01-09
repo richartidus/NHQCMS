@@ -6,13 +6,14 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -27,11 +28,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service for interaction with <see cref="User"/> entities.
         /// </summary>
         private readonly IUserService _userService;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserChecksViewModelBuilder"/>
-        /// </summary>
-        private readonly IDeleteUserChecksViewModelBuilder _deleteUserChecksViewModelBuilder;
 
         /// <summary>
         /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign a <see cref="User"/> to a <see cref="CmsGlobalRole"/>.
@@ -69,6 +65,41 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IBranchService _branchService;
 
         /// <summary>
+        /// Service for interaction with document revisions in the sharepoint.
+        /// </summary>
+        private readonly IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Document"/> entities.
+        /// </summary>
+        private readonly IDocumentService _documentService;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserDocumentCheckedOutViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserDocumentCheckedOutViewModelBuilder _documentCheckedOutViewModelBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserGlobalRoleHolderViewModelBuilder _globalRoleHolderViewModelBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorViewModelBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserHeadOfBranchViewModelBuilder _headOfBranchViewModelBuilder;
+
+        /// <summary>
+        /// The validator to ensure that the user can be deleted.
+        /// </summary>
+        private readonly IDeleteUserRequestValidator _deleteUserValidator;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -76,24 +107,36 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
         /// <param name="cmsGlobalRoleService">Service for interaction with <see cref="CmsGlobalRole"/> entities.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
-        /// <param name="deleteUserChecksViewModelBuilder">Builder for building a <see cref="DeleteUserChecksViewModel"/>.</param>
-        /// <param name="globalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new global role holder.</param>
-        /// <param name="documentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new document originator.</param>
+        /// <param name="assignNewGlobalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new global role holder.</param>
+        /// <param name="assignNewDocumentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new document originator.</param>
         /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new head of branch.</param>
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
+        /// <param name="documentRevisionService">Service for interaction with document revisions in the sharepoint.</param>
+        /// <param name="documentService">Service for interaction with <see cref="Document"/> entities.</param>
+        /// <param name="globalRoleHolderViewModelBuilder">Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</param>
+        /// <param name="documentOriginatorViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
+        /// <param name="headOfBranchViewModelBuilder">Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
+        /// <param name="documentCheckedOutViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutViewModel"/>.</param>
+        /// <param name="deleteUserValidator">The validator to ensure that the user can be deleted.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUserService userService,
             ICmsGlobalRoleService cmsGlobalRoleService,
             IImsDocumentService imsDocumentService,
-            IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder,
-            IAssignNewGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
-            IAssignNewDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
+            IAssignNewGlobalRoleHolderViewModelBuilder assignNewGlobalRoleHolderViewModelBuilder,
+            IAssignNewDocumentOriginatorViewModelBuilder assignNewDocumentOriginatorViewModelBuilder,
             IAssignNewHeadOfBranchViewModelBuilder assignNewHeadOfBranchViewModelBuilder,
             IBranchService branchService,
-            IDeleteUserService deleteUserService)
+            IDeleteUserService deleteUserService,
+            IDocumentRevisionService documentRevisionService,
+            IDocumentService documentService,
+            IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
+            IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
+            IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder,
+            IDeleteUserDocumentCheckedOutViewModelBuilder documentCheckedOutViewModelBuilder,
+            IDeleteUserRequestValidator deleteUserValidator)
             : base(logger, unitOfWork)
         {
             _userService = userService
@@ -102,18 +145,30 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(cmsGlobalRoleService), "Cannot be null");
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
-            _deleteUserChecksViewModelBuilder = deleteUserChecksViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(deleteUserChecksViewModelBuilder), "Cannot be null");
-            _assignNewGlobalRoleUserViewModelBuilder = globalRoleHolderViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
-            _assignNewDocumentOriginatorUserViewModelBuilder = documentOriginatorViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
+            _assignNewGlobalRoleUserViewModelBuilder = assignNewGlobalRoleHolderViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(assignNewGlobalRoleHolderViewModelBuilder), "Cannot be null");
+            _assignNewDocumentOriginatorUserViewModelBuilder = assignNewDocumentOriginatorViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(assignNewDocumentOriginatorViewModelBuilder), "Cannot be null");
             _deleteUserService = deleteUserService
                 ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
             _branchService = branchService
                 ?? throw new ArgumentNullException(nameof(branchService), "Cannot be null");
             _assignNewHeadOfBranchViewModelBuilder = assignNewHeadOfBranchViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(assignNewHeadOfBranchViewModelBuilder), "Cannot be null");
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null");
+            _documentService = documentService
+                ?? throw new ArgumentNullException(nameof(documentService), "Cannot be null");
+            _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
+            _documentOriginatorViewModelBuilder = documentOriginatorViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
+            _headOfBranchViewModelBuilder = headOfBranchViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(headOfBranchViewModelBuilder), "Cannot be null");
+            _documentCheckedOutViewModelBuilder = documentCheckedOutViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(documentCheckedOutViewModelBuilder), "Cannot be null");
+            _deleteUserValidator = deleteUserValidator
+                ?? throw new ArgumentNullException(nameof(deleteUserValidator), "Cannot be null");
         }
 
         /// <summary>
@@ -125,13 +180,124 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult DeleteUserChecks(int id)
         {
             var userToDelete = _userService.Get(id);
-            var deleteRequest = _deleteUserService.GetDeleteUserRequest(userToDelete);
-            var viewModel = _deleteUserChecksViewModelBuilder
-                .SetUser(userToDelete)
-                .SetDomainModel(deleteRequest)
+
+            return PartialView("~/Views/User/_DeleteUserChecksModal.cshtml", new DeleteUserChecksViewModel(userToDelete));
+        }
+
+        /// <summary>
+        /// Method for getting the global role holder panel.
+        /// </summary>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
+        /// <returns>The global role holder panel.</returns>
+        [HttpGet]
+        public ActionResult GetGlobalRolePanel(int userId)
+        {
+            var user = _userService.Get(userId);
+            var viewModel = _globalRoleHolderViewModelBuilder
+                .SetUser(user)
                 .Build();
 
-            return PartialView("~/Views/User/_DeleteUserChecksModal.cshtml", viewModel);
+            return PartialView("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for getting the document originator panel.
+        /// </summary>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
+        /// <returns>The document originator panel.</returns>
+        [HttpGet]
+        public ActionResult GetDocumentOriginatorPanel(int userId)
+        {
+            var user = _userService.Get(userId);
+            var viewModel = _documentOriginatorViewModelBuilder
+                .SetUser(user)
+                .Build();
+
+            return PartialView("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for getting the head of branch panel.
+        /// </summary>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
+        /// <returns>The head of branch panel.</returns>
+        [HttpGet]
+        public ActionResult GetHeadOfBranchPanel(int userId)
+        {
+            var user = _userService.Get(userId);
+            var viewModel = _headOfBranchViewModelBuilder
+                .SetUser(user)
+                .Build();
+
+            return PartialView("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for getting the document checked out panel.
+        /// </summary>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
+        /// <returns>The document checked out panel.</returns>
+        [HttpGet]
+        public ActionResult GetDocumentCheckedOutPanel(int userId)
+        {
+            var user = _userService.Get(userId);
+            var viewModel = _documentCheckedOutViewModelBuilder
+                .SetUser(user)
+                .Build();
+
+            return PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for getting the ForceDiscardModal to force a discard on a checked out document.
+        /// </summary>
+        /// <param name="id">The Id of the document that is having their check out discarded.</param>
+        /// <returns>The modal contents.</returns>
+        [HttpGet]
+        public ActionResult ForceDiscardCheckOut(int id)
+        {
+            var returnResult = default(ActionResult);
+            var document = UnitOfWork.GetRepository<Document>().Get(id);
+            if (_documentRevisionService.DraftCheckedOut(document.GetLatestCreatedRevision()))
+            {
+                var viewModel = new DeleteUserDocumentCheckedOutItemViewModel(document)
+                {
+                    CheckedOutUserId = _documentRevisionService.DraftCheckedOutTo(document.GetLatestCreatedRevision()).Id
+                };
+                returnResult = PartialView("~/Views/User/DeleteUserChecks/_ForceDiscardModal.cshtml", viewModel);
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                returnResult = GetErrorAlertView("This document is not checked out");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for forcing a discard on a checked out <see cref="Document"/>.
+        /// </summary>
+        /// <param name="documentId">The Id of the document to discard the check out for.</param>
+        /// <param name="userId">The Id of the user that the document is checked out.</param>
+        /// <returns>The delete user checks modal.</returns>
+        [HttpGet]
+        public ActionResult ForceCheckOutDocument(int documentId, int userId)
+        {
+            var returnResult = default(ActionResult);
+            var document = _documentService.Get(documentId);
+            if (_documentRevisionService.DraftCheckedOut(document.GetLatestCreatedRevision()))
+            {
+                _documentRevisionService.DraftCheckOutForceDiscard(document.GetLatestCreatedRevision());
+                var userToDelete = _userService.Get(userId);
+                returnResult = PartialView("~/Views/User/_DeleteUserChecksModal.cshtml", new DeleteUserChecksViewModel(userToDelete));
+            }
+            else
+            {
+                returnResult = GetErrorAlertView("Document is not checked out");
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -142,24 +308,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult ConfirmDeleteUser(int id)
         {
-            var returnResult = default(ActionResult);
             var userToDelete = _userService.Get(id);
-            if (userToDelete != GetCurrentUser() &&
-                _deleteUserService.CanUserBeDeleted(userToDelete))
-            {
-                var viewModel = new DeleteUserViewModel(userToDelete);
-                returnResult = PartialView("~/Views/User/_ConfirmDeleteUserModal.cshtml", viewModel);
-            }
-            else if (_deleteUserService.CanUserBeDeleted(userToDelete) == false)
-            {
-                returnResult = GetErrorAlertView("Actions have not been resolved.");
-            }
-            else if (id == GetCurrentUser().Id)
-            {
-                returnResult = GetErrorAlertView("You cannot delete yourself.");
-            }
+            var viewModel = new DeleteUserViewModel(userToDelete);
 
-            return returnResult;
+            return PartialView("~/Views/User/_ConfirmDeleteUserModal.cshtml", viewModel);
         }
 
         /// <summary>
@@ -184,12 +336,12 @@ namespace Nato.Cms.App.Web.Controllers
                 else if (_deleteUserService.CanUserBeDeleted(userToDelete) == false)
                 {
                     Response.StatusCode = 400;
-                    returnResult = GetErrorAlertView("User cannot be deleted until all actions have been resolved.");
+                    returnResult = GetErrorAlertView("User cannot be deleted until all actions have been resolved");
                 }
                 else if (userToDelete.Id == GetCurrentUser().Id)
                 {
                     Response.StatusCode = 400;
-                    returnResult = GetErrorAlertView("Unable to delete own user.");
+                    returnResult = GetErrorAlertView("Unable to delete own user");
                 }
 
             }
@@ -248,7 +400,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                returnResult = GetErrorAlertView("Unable to assign new user.");
+                returnResult = GetErrorAlertView("Unable to assign new user");
             }
 
             return returnResult;
@@ -291,7 +443,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                returnResult = GetErrorAlertView("Unable to assign new user.");
+                returnResult = GetErrorAlertView("Unable to assign new user");
             }
 
             return returnResult;
@@ -338,7 +490,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                returnResult = GetErrorAlertView("Unable to assign new user.");
+                returnResult = GetErrorAlertView("Unable to assign new user");
             }
 
             return returnResult;
