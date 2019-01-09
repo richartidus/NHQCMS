@@ -12,6 +12,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces
         /// </summary>
         /// <param name="user">The user to validate.</param>
         /// <returns>True if the user is valid to be deleted.</returns>
-        bool IsValid(User user);
+        bool CanBeDeleted(User user);
     }
 }
