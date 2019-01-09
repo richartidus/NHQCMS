@@ -5,13 +5,11 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
-using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
@@ -37,11 +35,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// Service for interaction with <see cref="ImsDocument"/> entities.
         /// </summary>
         private readonly IImsDocumentService _imsDocumentService;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserRequest"/>.
-        /// </summary>
-        private readonly IDeleteUserRequestBuilder _deleteUserRequestBuilder;
 
         /// <summary>
         /// Service for interaction with <see cref="User"/> entities.
@@ -72,7 +65,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
-        /// <param name="deleteUserRequestBuilder">Builder for building a <see cref="DeleteUserRequest"/>.</param>
         /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
         /// <param name="membershipService">Service for interaction with accounts in Extranet and SharePoint.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
@@ -82,7 +74,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
         public DeleteUserService(
             IImsDocumentService imsDocumentService,
-            IDeleteUserRequestBuilder deleteUserRequestBuilder,
             IAccountService accountService,
             IMembershipService membershipService,
             IUserService userService,
@@ -93,8 +84,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         {
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
-            _deleteUserRequestBuilder = deleteUserRequestBuilder
-                ?? throw new ArgumentNullException(nameof(deleteUserRequestBuilder), "Cannot be null");
             _accountService = accountService
                 ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
             _membershipService = membershipService
@@ -205,19 +194,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             userToDelete.SetArchivedEmail();
             _accountService.DeleteAll(userToDelete);
             _userService.Archive(userToDelete);
-        }
-
-        /// <summary>
-        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserRequest"/> for.</param>
-        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
-        public DeleteUserRequest GetDeleteUserRequest(User user)
-        {
-            user.EnsureNotNull(nameof(user));
-            return _deleteUserRequestBuilder
-                .SetUser(user)
-                .Build();
         }
 
         /// <summary>
