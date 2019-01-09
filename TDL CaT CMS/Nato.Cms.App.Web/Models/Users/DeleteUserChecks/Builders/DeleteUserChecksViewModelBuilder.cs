@@ -1,8 +1,6 @@
-﻿using System;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.DeleteUser;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
@@ -12,68 +10,25 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserChecksViewModelBuilder : IDeleteUserChecksViewModelBuilder
     {
         /// <summary>
-        /// Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserGlobalRoleHolderViewModelBuilder _globalRoleHolderViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorCheckViewModelBuilder;
-
-        /// <summary>.
-        /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>
-        /// </summary>
-        private readonly IDeleteUserHeadOfBranchViewModelBuilder _deleteUserHeadOfBranchViewModelBuilder;
-
-        /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
         /// </summary>
         private User _user;
 
         /// <summary>
-        /// The domain model to build the <see cref="DeleteUserChecksViewModel"/> with.
-        /// </summary>
-        private DeleteUserRequest _domainModel;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserChecksViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="globalRoleHolderViewModelBuilder">View model builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</param>
-        /// <param name="documentOriginatorViewModelBuilder">View model builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
-        /// <param name="deleteUserHeadOfBranchViewModelBuilder">View model builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
-        public DeleteUserChecksViewModelBuilder(
-            IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
-            IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
-            IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder)
+        public DeleteUserChecksViewModelBuilder()
         {
-            _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
-            _documentOriginatorCheckViewModelBuilder = documentOriginatorViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
-            _deleteUserHeadOfBranchViewModelBuilder = headOfBranchViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(headOfBranchViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to set</param>
+        /// <param name="user">The <see cref="User"/> to set.</param>
         /// <returns>This builder</returns>
         public DeleteUserChecksViewModelBuilder SetUser(User user)
         {
             _user = user;
-            return this;
-        }
-
-        /// <summary>
-        /// Method for setting the domain model to build the <see cref="DeleteUserChecksViewModel"/> with.
-        /// </summary>
-        /// <param name="deleteUserRequest">The domain model.</param>
-        /// <returns>This builder.</returns>
-        public DeleteUserChecksViewModelBuilder SetDomainModel(DeleteUserRequest deleteUserRequest)
-        {
-            _domainModel = deleteUserRequest;
             return this;
         }
 
@@ -84,95 +39,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         public DeleteUserChecksViewModel Build()
         {
             Validate();
-            var viewModel = default(DeleteUserChecksViewModel);
-            if (_domainModel == null)
-            {
-                viewModel = new DeleteUserChecksViewModel()
-                {
-                    UserId = _user.Id,
-                    GlobalRoleHolderViewModel = BuildGlobalRoleHolderViewModel(),
-                    DocumentOriginatorViewModel = BuildDocumentOriginatorCheckViewModel(),
-                    HeadOfBranchViewModel = BuildHeadOfBranchViewModel()
-                };
-            }
-            else
-            {
-                viewModel = new DeleteUserChecksViewModel(_domainModel);
-            }
-
-            return viewModel;
-        }
-
-        /// <summary>
-        /// Method for building and returning the <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
-        /// </summary>
-        /// <returns>A built <see cref="DeleteUserChecksViewModel"/>.</returns>
-        private DeleteUserGlobalRoleHolderViewModel BuildGlobalRoleHolderViewModel()
-        {
-            var viewModel = default(DeleteUserGlobalRoleHolderViewModel);
-            if (_domainModel == null)
-            {
-                viewModel = _globalRoleHolderViewModelBuilder
-                    .SetUser(_user)
-                    .Build();
-            }
-            else
-            {
-                viewModel = _globalRoleHolderViewModelBuilder
-                    .SetUser(_user)
-                    .SetDomainModel(_domainModel.GlobalRoleCheck)
-                    .Build();
-            }
-
-            return viewModel;
-        }
-
-        /// <summary>
-        /// Method for building and returning the <see cref="DeleteUserDocumentOriginatorViewModel"/>.
-        /// </summary>
-        /// <returns>A built <see cref="DeleteUserDocumentOriginatorViewModel"/>.</returns>
-        private DeleteUserDocumentOriginatorViewModel BuildDocumentOriginatorCheckViewModel()
-        {
-            var viewModel = default(DeleteUserDocumentOriginatorViewModel);
-            if (_domainModel == null)
-            {
-                viewModel = _documentOriginatorCheckViewModelBuilder
-                    .SetUser(_user)
-                    .Build();
-            }
-            else
-            {
-                viewModel = _documentOriginatorCheckViewModelBuilder
-                    .SetUser(_user)
-                    .SetDomainModel(_domainModel.DocumentOriginatorCheck)
-                    .Build();
-            }
-
-            return viewModel;
-        }
-
-        /// <summary>
-        /// Method for building and returning the <see cref="DeleteUserHeadOfBranchViewModel"/>.
-        /// </summary>
-        /// <returns>A built <see cref="DeleteUserHeadOfBranchViewModel"/>.</returns>
-        private DeleteUserHeadOfBranchViewModel BuildHeadOfBranchViewModel()
-        {
-            var viewModel = default(DeleteUserHeadOfBranchViewModel);
-            if (_domainModel == null)
-            {
-                viewModel = _deleteUserHeadOfBranchViewModelBuilder
-                    .SetUser(_user)
-                    .Build();
-            }
-            else
-            {
-                viewModel = _deleteUserHeadOfBranchViewModelBuilder
-                    .SetUser(_user)
-                    .SetDomainModel(_domainModel.HeadOfBranchCheck)
-                    .Build();
-            }
-
-            return viewModel;
+            return new DeleteUserChecksViewModel(_user);
         }
 
         /// <summary>
