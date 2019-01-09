@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             }
 
             UserId = deleteUserHeadOfBranchRequest.UserId;
-            Branches = deleteUserHeadOfBranchRequest.BranchesUserIsHeadOf
+            Branches = deleteUserHeadOfBranchRequest.Branches
                 .Select(branch => new DeleteUserHeadOfBranchItemViewModel(branch));
         }
 
@@ -44,8 +44,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Gets a value indicating whether the <see cref="User"/> is a head of any branch.
         /// </summary>
         /// <returns>Value indicating whether the <see cref="User"/> is a head of any branch</returns>
-        public override bool RequiresAction => Branches != null
-                    && Branches.Any();
+        public override bool CanBeDeleted => Branches == null
+                    || Branches.Any() == false;
 
         /// <summary>
         /// Gets the number of actions required.
