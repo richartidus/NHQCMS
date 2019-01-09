@@ -92,6 +92,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IGroupService>().To<GroupService>();
             Bind<IClassificationService>().To<ClassificationService>();
             Bind<IDeleteUserService>().To<DeleteUserService>();
+            Bind<IDocumentService>().To<DocumentService>();
         }
 
         /// <summary>
@@ -103,16 +104,18 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserRequestValidator>().To<DeleteUserValidator>();
             Bind<IDeleteUserValidator>().To<DeleteUserDocumentOriginatorValidator>();
             Bind<IDeleteUserValidator>().To<DeleteUserGlobalRoleValidator>();
+            Bind<IDeleteUserValidator>().To<DeleteUserHeadOfBranchValidator>();
+            Bind<IDeleteUserValidator>().To<DeleteUserDocumentCheckedOutValidator>();
             Bind<IDeleteUserDocumentOriginatorValidator>().To<DeleteUserDocumentOriginatorValidator>();
             Bind<IDeleteUserGlobalRoleValidator>().To<DeleteUserGlobalRoleValidator>();
-            Bind<IDeleteUserValidator>().To<DeleteUserHeadOfBranchValidator>();
             Bind<IDeleteUserHeadOfBranchValidator>().To<DeleteUserHeadOfBranchValidator>();
+            Bind<IDeleteUserDocumentCheckedOutValidator>().To<DeleteUserDocumentCheckedOutValidator>();
 
             // Delete user domain model builders.
-            Bind<IDeleteUserRequestBuilder>().To<DeleteUserRequestBuilder>();
             Bind<IDeleteUserGlobalRoleRequestBuilder>().To<DeleteUserGlobalRoleRequestBuilder>();
             Bind<IDeleteUserDocumentOriginatorRequestBuilder>().To<DeleteUserDocumentOriginatorRequestBuilder>();
             Bind<IDeleteUserHeadOfBranchRequestBuilder>().To<DeleteUserHeadOfBranchRequestBuilder>();
+            Bind<IDeleteUserDocumentCheckedOutRequestBuilder>().To<DeleteUserDocumentCheckedOutRequestBuilder>();
 
             // Delete user view model builders.
             Bind<IDeleteUserDocumentOriginatorViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
@@ -122,6 +125,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
             Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();
             Bind<IDeleteUserHeadOfBranchViewModelBuilder>().To<DeleteUserHeadOfBranchViewModelBuilder>();
+            Bind<IDeleteUserDocumentCheckedOutViewModelBuilder>().To<DeleteUserDocumentCheckedOutViewModelBuilder>();
         }
     }
 }
