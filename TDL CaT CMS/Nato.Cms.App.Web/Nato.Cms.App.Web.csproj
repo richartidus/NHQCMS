@@ -670,6 +670,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserChecksViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserDocumentCheckedOutViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserHeadOfBranchViewModelBuilder.cs" />
@@ -677,9 +678,12 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserChecksViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserDocumentCheckedOutViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserDocumentOriginatorViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserGlobalRoleHolderViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserHeadOfBranchViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentCheckedOutItemViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentCheckedOutViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserGlobalRoleHolderViewModel.cs" />
@@ -709,6 +713,7 @@
     <Compile Include="NTDLIP\Models\UpdatePlatformModalViewModel.cs" />
     <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ClassificationEditor.js" />
+    <Content Include="Scripts\Editors\DeleteUserEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
@@ -1610,6 +1615,9 @@
     <Content Include="Views\User\DeleteUserChecks\_HeadOfBranchPanel.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_HeadOfBranchPanelBody.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_AssignNewHeadOfBranchModal.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_DocumentCheckedOutPanel.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_DocumentCheckedOutPanelBody.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_ForceDiscardModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -2025,7 +2033,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>50869</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:50810/NATO CMS</IISUrl>
+          <IISUrl>https://localhost:44300/NATO CMS</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
