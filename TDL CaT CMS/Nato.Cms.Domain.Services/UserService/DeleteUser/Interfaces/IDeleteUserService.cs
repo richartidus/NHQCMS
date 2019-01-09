@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.DeleteUser;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
 {
@@ -36,13 +35,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         /// </summary>
         /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
         void DeleteUser(User userToDelete);
-
-        /// <summary>
-        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserRequest"/> for.</param>
-        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
-        DeleteUserRequest GetDeleteUserRequest(User user);
 
         /// <summary>
         /// Method for checking to see if a user can be deleted (I.E. all actions have been resolved).
