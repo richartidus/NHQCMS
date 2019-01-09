@@ -1,8 +1,6 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
+﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.DeleteUser;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -14,18 +12,12 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserChecksViewModel"/> class.
         /// </summary>
-        /// <param name="deleteUserRequest">The domain model to initialize the view model with.</param>
-        public DeleteUserChecksViewModel(DeleteUserRequest deleteUserRequest)
+        /// <param name="user">The <see cref="User"/> being deleted.</param>
+        public DeleteUserChecksViewModel(User user)
         {
-            if (deleteUserRequest == null)
-            {
-                throw new ArgumentNullException(nameof(deleteUserRequest), "Cannot be null");
-            }
+            user.EnsureNotNull(nameof(user));
 
-            UserId = deleteUserRequest.User.Id;
-            GlobalRoleHolderViewModel = new DeleteUserGlobalRoleHolderViewModel(deleteUserRequest.GlobalRoleCheck);
-            DocumentOriginatorViewModel = new DeleteUserDocumentOriginatorViewModel(deleteUserRequest.DocumentOriginatorCheck);
-            HeadOfBranchViewModel = new DeleteUserHeadOfBranchViewModel(deleteUserRequest.HeadOfBranchCheck);
+            UserId = user.Id;
         }
 
         /// <summary>
@@ -40,35 +32,5 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Required]
         public int? UserId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the view model to be used for the Global Role Holder panel.
-        /// </summary>
-        [Required]
-        public DeleteUserGlobalRoleHolderViewModel GlobalRoleHolderViewModel { get; set; }
-
-        /// <summary>
-        /// Gets or sets the view moel to be used for the Document Originator panel.
-        /// </summary>
-        [Required]
-        public DeleteUserDocumentOriginatorViewModel DocumentOriginatorViewModel { get; set; }
-
-        /// <summary>
-        /// Gets or sets the view model to be used for the Head of Branch panel
-        /// </summary>
-        public DeleteUserHeadOfBranchViewModel HeadOfBranchViewModel { get; set; }
-
-        /// <summary>
-        /// Gets the total number of actions required.
-        /// </summary>
-        public int TotalActionsRequired
-        {
-            get
-            {
-                return GlobalRoleHolderViewModel.ActionsRequired +
-                    DocumentOriginatorViewModel.ActionsRequired +
-                    HeadOfBranchViewModel.ActionsRequired;
-            }
-        }
     }
 }
