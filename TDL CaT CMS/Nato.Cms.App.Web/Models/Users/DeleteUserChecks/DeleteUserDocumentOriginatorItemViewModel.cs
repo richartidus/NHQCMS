@@ -1,4 +1,4 @@
-﻿using System;
+﻿using Nato.Cms.Common.Extensions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -16,10 +16,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <param name="document">The document to initialize the view model with.</param>
         public DeleteUserDocumentOriginatorItemViewModel(ImsDocument document)
         {
-            if (document == null)
-            {
-                throw new ArgumentNullException(nameof(document), "Cannot be null");
-            }
+            document.EnsureNotNull(nameof(document));
 
             DocumentId = document.Id;
             DocumentName = document.DocumentNumberBase;
