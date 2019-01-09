@@ -231,6 +231,17 @@ namespace Nato.Cms.Domain.Models
         public bool IsInitialRevision => RevisionNumber == InitialRevisionNumber;
 
         /// <summary>
+        /// Gets a value indicating whether this revision is the latest revision.
+        /// </summary>
+        public bool IsLatestRevision
+        {
+            get
+            {
+                return Document.Revisions.OrderBy(r => r.RevisionNumber).Last() == this;
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the <see cref="Meeting"/> the <see cref="Revision"/> was raised at.
         /// </summary>
         public virtual Meeting Meeting
