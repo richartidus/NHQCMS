@@ -23,6 +23,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
@@ -88,6 +89,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
 
         /// <summary>
+        /// Service for interaction with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UserController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -96,13 +102,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to <see cref="User"/>s.</param>
         /// <param name="sharePointWebService">Service for communicating with SharePoint.</param>
+        /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
         public UserController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IMembershipService membershipService,
             IUrlService urlService,
             IMailHandler mailHandler,
-            ISharePointWebService sharePointWebService)
+            ISharePointWebService sharePointWebService,
+            IUserService userService)
             : base(logger, unitOfWork)
         {
             _membershipService = membershipService
@@ -113,6 +121,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(mailHandler), "Cannot be null");
             _sharePointWebService = sharePointWebService
                 ?? throw new ArgumentNullException(nameof(sharePointWebService), "Cannot be null");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
 
@@ -729,6 +739,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         public override ActionResult Update(int id)
         {
+            _userService.Get(id);
             return base.Update(id);
         }
 
