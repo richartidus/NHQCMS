@@ -1,0 +1,137 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
+
+namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
+{
+    /// <summary>
+    /// Tests for the <see cref="DeleteUserDocumentCheckedOutRequestBuilder"/>.
+    /// </summary>
+    [TestClass]
+    public class DeleteUserDocumentCheckedOutRequestBuilderTests
+    {
+        /// <summary>
+        /// Mock <see cref="IDocumentService"/> for use in tests.
+        /// </summary>
+        private Mock<IDocumentService> _mockDocumentService;
+
+        /// <summary>
+        /// A <see cref="User"/> with documents checked out to them for use in tests.
+        /// </summary>
+        private User _checkOutUser;
+
+        /// <summary>
+        /// Initialises the tests.
+        /// </summary>
+        [TestInitialize]
+        public void Intialise()
+        {
+            _mockDocumentService = new Mock<IDocumentService>();
+            _checkOutUser = UserModels.GetValidUserWithAccount(5);
+            var documents = new List<Document>()
+            {
+                DocumentModels.GetValidChangeProposal(1),
+                DocumentModels.GetValidChangeProposal(2),
+                DocumentModels.GetValidChangeProposal(3),
+                DocumentModels.GetValidChangeProposal(4),
+                DocumentModels.GetValidChangeProposal(5)
+            };
+            _mockDocumentService.Setup(s => s.GetCheckedOutDocumentsForUser(_checkOutUser)).Returns(documents.AsEnumerable());
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the builder, given a null <see cref="IDocumentService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullDocumentService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var builder = new DeleteUserDocumentCheckedOutRequestBuilder(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("documentService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given null, it throws a <see cref="BuilderException"/>.
+        /// </summary>
+        [TestMethod]
+        public void SetUser_GivenNull_ThrowsBuilderException()
+        {
+            var builder = GetInstantiatedBuilder();
+            try
+            {
+                var model = builder
+                    .SetUser(null)
+                    .Build();
+                Assert.Fail($"{nameof(BuilderException)} was not thrown");
+            }
+            catch (BuilderException ex)
+            {
+                Assert.AreEqual("_user", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/>, it sets the user.
+        /// </summary>
+        [TestMethod]
+        public void SetUser_GivenUser_SetsUser()
+        {
+            var builder = GetInstantiatedBuilder();
+            var model = builder
+                .SetUser(_checkOutUser)
+                .Build();
+
+            Assert.AreEqual(_checkOutUser.Id, model.UserId);
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/> that has documents checked out to them, it returns an invalid model.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenUserThatHasDocumentsCheckedOut_ReturnsInvalidModel()
+        {
+            var builder = GetInstantiatedBuilder();
+            var model = builder
+                .SetUser(_checkOutUser)
+                .Build();
+
+            Assert.IsFalse(model.IsValid);
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/> that has no documents checked out to them, it returns a valid model.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenUserThatHasNoDocumentsCheckedOut_ReturnsValidModel()
+        {
+            var builder = GetInstantiatedBuilder();
+            var model = builder
+                .SetUser(UserModels.GetValidUserWithAccount(2))
+                .Build();
+
+            Assert.IsTrue(model.IsValid);
+        }
+
+        /// <summary>
+        /// Gets an instantiated <see cref="DeleteUserDocumentCheckedOutRequestBuilder"/> for use in tests.
+        /// </summary>
+        /// <returns>An instantiated <see cref="DeleteUserDocumentCheckedOutRequestBuilder"/>.</returns>
+        private DeleteUserDocumentCheckedOutRequestBuilder GetInstantiatedBuilder()
+        {
+            return new DeleteUserDocumentCheckedOutRequestBuilder(_mockDocumentService.Object);
+        }
+    }
+}
