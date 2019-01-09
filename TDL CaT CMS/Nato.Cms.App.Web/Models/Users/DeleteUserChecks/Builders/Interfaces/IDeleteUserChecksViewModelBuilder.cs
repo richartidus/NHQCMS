@@ -1,5 +1,4 @@
 ﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.DeleteUser;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
 {
@@ -14,13 +13,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// <param name="user">The <see cref="User"/> to set</param>
         /// <returns>This builder</returns>
         DeleteUserChecksViewModelBuilder SetUser(User user);
-
-        /// <summary>
-        /// Method for setting the domain model to build the <see cref="DeleteUserChecksViewModel"/> with.
-        /// </summary>
-        /// <param name="deleteUserRequest">The domain model.</param>
-        /// <returns>This builder.</returns>
-        DeleteUserChecksViewModelBuilder SetDomainModel(DeleteUserRequest deleteUserRequest);
 
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserChecksViewModel"/>.
