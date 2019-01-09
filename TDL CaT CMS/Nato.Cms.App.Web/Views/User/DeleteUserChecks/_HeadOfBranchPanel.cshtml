@@ -1,6 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserHeadOfBranchViewModel
 
-@if (Model.RequiresAction)
+@if (Model.CanBeDeleted == false)
 {
     <div class="panel panel-danger">
         <div class="panel-heading clearfix headOfBranch">
@@ -44,7 +44,7 @@ else
         <div class="panel-body collapse" id="headOfBranchPanelBody">
             <div class="col-md-12">
                 <div class="alert alert-success" role="alert">
-                    <span class="glyphicon glyphicon-ok"></span> User is not a head of any branch
+                    <span class="glyphicon glyphicon-ok"></span> The user is not a head of any branch
                 </div>
             </div>
         </div>
@@ -53,6 +53,7 @@ else
 <script type="text/javascript">
     $(document).ready(function () {
         assignEventHandlers();
+        $(document).trigger('deleteUserPanelLoaded', ['headOfBranchPanel', '@Model.CanBeDeleted']);
     });
 
     function assignEventHandlers() {

@@ -1,6 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserGlobalRoleHolderViewModel
 
-@if (Model.RequiresAction)
+@if (Model.CanBeDeleted == false)
 {
     <div class="panel panel-danger">
         <div class="panel-heading clearfix globalCmsRolePanel">
@@ -46,6 +46,7 @@ else
 <script type="text/javascript">
     $(document).ready(function () {
         assignEventHandlers();
+        $(document).trigger('deleteUserPanelLoaded', ['globalRolePanel', '@Model.CanBeDeleted']);
     });
 
     function assignEventHandlers() {
