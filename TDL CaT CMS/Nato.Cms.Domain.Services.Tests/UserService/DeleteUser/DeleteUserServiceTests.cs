@@ -29,11 +29,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private Mock<IImsDocumentService> _mockImsDocumentService;
 
         /// <summary>
-        /// Mock <see cref="IDeleteUserRequestBuilder"/> for use in tests.
-        /// </summary>
-        private Mock<IDeleteUserRequestBuilder> _mockDeleteUserRequestBuilder;
-
-        /// <summary>
         /// Mock <see cref="IAccountService"/> for use in tests.
         /// </summary>
         private Mock<IAccountService> _mockAccountService;
@@ -75,7 +70,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         public void Initialize()
         {
             _mockImsDocumentService = new Mock<IImsDocumentService>();
-            _mockDeleteUserRequestBuilder = new Mock<IDeleteUserRequestBuilder>();
             _mockAccountService = new Mock<IAccountService>();
             _mockMembershipService = new Mock<IMembershipService>();
             _mockUserService = new Mock<IUserService>();
@@ -95,7 +89,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             {
                 var service = new DeleteUserService(
                     null,
-                    _mockDeleteUserRequestBuilder.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
                     _mockUserService.Object,
@@ -112,32 +105,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDeleteUserRequestBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void InstantiateService_GivenNullIDeleteUserRequestBuilder_ThrowsArgumentNullException()
-        {
-            try
-            {
-                var service = new DeleteUserService(
-                    _mockImsDocumentService.Object,
-                    null,
-                    _mockAccountService.Object,
-                    _mockMembershipService.Object,
-                    _mockUserService.Object,
-                    _mockDeleteUserRequestValidator.Object,
-                    _mockPermissionChecker.Object,
-                    _mockNotificationService.Object,
-                    _mockDocumentCollaborationService.Object);
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("deleteUserRequestBuilder", ex.ParamName);
-            }
-        }
-
-        /// <summary>
         /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IAccountService"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
@@ -147,7 +114,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             {
                 var service = new DeleteUserService(
                     _mockImsDocumentService.Object,
-                    _mockDeleteUserRequestBuilder.Object,
                     null,
                     _mockMembershipService.Object,
                     _mockUserService.Object,
@@ -173,7 +139,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             {
                 var service = new DeleteUserService(
                     _mockImsDocumentService.Object,
-                    _mockDeleteUserRequestBuilder.Object,
                     _mockAccountService.Object,
                     null,
                     _mockUserService.Object,
@@ -199,7 +164,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             {
                 var service = new DeleteUserService(
                     _mockImsDocumentService.Object,
-                    _mockDeleteUserRequestBuilder.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
                     null,
@@ -225,7 +189,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             {
                 var service = new DeleteUserService(
                     _mockImsDocumentService.Object,
-                    _mockDeleteUserRequestBuilder.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
                     _mockUserService.Object,
@@ -251,7 +214,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             {
                 var service = new DeleteUserService(
                     _mockImsDocumentService.Object,
-                    _mockDeleteUserRequestBuilder.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
                     _mockUserService.Object,
@@ -277,7 +239,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             {
                 var service = new DeleteUserService(
                     _mockImsDocumentService.Object,
-                    _mockDeleteUserRequestBuilder.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
                     _mockUserService.Object,
@@ -303,7 +264,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             {
                 var service = new DeleteUserService(
                     _mockImsDocumentService.Object,
-                    _mockDeleteUserRequestBuilder.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
                     _mockUserService.Object,
@@ -316,32 +276,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("documentCollaborationService", ex.ParamName);
-            }
-        }
-
-        /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserService.GetDeleteUserRequest(User)"/> given a <see cref="User"/> that is an <see cref="ImsDocument.OriginatingUser"/>, It returns the <see cref="ImsDocument"/>s.
-        /// </summary>
-        [TestMethod]
-        public void GetOriginatorUserDocuments_GivenUserThatIsOriginator_ReturnsDocuments()
-        {
-            var user = DocumentModels.GetValidImsmDocument(1).OriginatingUser;
-            var returnDocuments = new List<ImsDocument>();
-            for (int i = 0; i < 3; i++)
-            {
-                var doc = DocumentModels.GetValidImsmDocument(i + 1);
-                doc.OriginatingUser = user;
-                returnDocuments.Add(doc);
-            }
-
-            _mockImsDocumentService.Setup(s => s.GetOriginatorUserDocuments(user)).Returns(returnDocuments.AsQueryable());
-
-            var serviceToTest = GetInstantiatedService();
-            var documents = serviceToTest.GetOriginatorUserDocuments(user);
-            Assert.AreEqual(3, documents.Count());
-            foreach (var document in documents)
-            {
-                Assert.AreEqual(user.Id, document.OriginatingUser.Id);
             }
         }
 
@@ -600,7 +534,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         {
             return new DeleteUserService(
                     _mockImsDocumentService.Object,
-                    _mockDeleteUserRequestBuilder.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
                     _mockUserService.Object,
