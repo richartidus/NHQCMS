@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             Validate();
             return new DeleteUserHeadOfBranchRequest()
             {
-                BranchesUserIsHeadOf = _branchService.GetAll(true)
+                Branches = _branchService.GetAll(true)
                 .Where(b => b.BranchHead.Id == _user.Id)
                 .ToList(),
                 UserId = _user.Id
