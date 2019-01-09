@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
             Assert.IsTrue(viewModel.IsDirector);
             Assert.AreEqual(1, viewModel.ActionsRequired);
         }
@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
             Assert.IsTrue(viewModel.IsDeputyDirector);
             Assert.AreEqual(1, viewModel.ActionsRequired);
         }
@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
             Assert.IsTrue(viewModel.IsNationalCoViceChairman);
             Assert.AreEqual(1, viewModel.ActionsRequired);
         }
@@ -150,7 +150,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
             Assert.IsTrue(viewModel.IsDgims);
             Assert.AreEqual(1, viewModel.ActionsRequired);
         }
@@ -168,7 +168,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
             Assert.IsTrue(viewModel.IsLastiHubPublishingMember);
             Assert.AreEqual(1, viewModel.ActionsRequired);
         }
@@ -189,7 +189,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
             Assert.IsTrue(viewModel.IsDirector);
             Assert.IsTrue(viewModel.IsDeputyDirector);
             Assert.IsTrue(viewModel.IsNationalCoViceChairman);
