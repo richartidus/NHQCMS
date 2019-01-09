@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// </summary>
         /// <param name="user">The <see cref="User"/> to check.</param>
         /// <returns>True if the <see cref="User"/> is a <see cref="GlobalRole"/> holder.</returns>
-        public override bool IsValid(User user)
+        public override bool CanBeDeleted(User user)
         {
             return _cmsGlobalRoleService
                 .GetAll()
