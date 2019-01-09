@@ -1,0 +1,96 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
+
+namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
+{
+    /// <summary>
+    /// Tests for the <see cref="DeleteUserDocumentCheckedOutValidator"/>.
+    /// </summary>
+    [TestClass]
+    public class DeleteUserDocumentCheckedOutValidatorTests
+    {
+        /// <summary>
+        /// Mock <see cref="IDocumentService"/> for use in tests.
+        /// </summary>
+        private Mock<IDocumentService> _mockDocumentService;
+
+        /// <summary>
+        /// A <see cref="User"/> with documents checked out to them for use in tests.
+        /// </summary>
+        private User _checkOutUser;
+
+        /// <summary>
+        /// Initializes the tests.
+        /// </summary>
+        [TestInitialize]
+        public void Initialise()
+        {
+            _mockDocumentService = new Mock<IDocumentService>();
+            _checkOutUser = UserModels.GetValidUserWithAccount(5);
+            var documents = new List<Document>()
+            {
+                DocumentModels.GetValidChangeProposal(1),
+                DocumentModels.GetValidChangeProposal(2),
+                DocumentModels.GetValidChangeProposal(3),
+                DocumentModels.GetValidChangeProposal(4),
+                DocumentModels.GetValidChangeProposal(5)
+            };
+
+            _mockDocumentService.Setup(s => s.GetCheckedOutDocumentsForUser(_checkOutUser)).Returns(documents.AsEnumerable());
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserDocumentCheckedOutValidator"/>, given a null <see cref="IDocumentService"/> it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateValidator_GivenNullIDocumentService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var validator = new DeleteUserDocumentCheckedOutValidator(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("documentService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutValidator.CanBeDeleted(User)"/> given a user that has documents checked out, it returns false.
+        /// </summary>
+        [TestMethod]
+        public void IsValid_GivenUserThatHasDocumentsCheckedOut_ReturnsFalse()
+        {
+            var validator = GetInstantiatedValidator();
+            Assert.IsFalse(validator.CanBeDeleted(_checkOutUser));
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutValidator.CanBeDeleted(User)"/> given a user that has no documents checked out, it returns true.
+        /// </summary>
+        [TestMethod]
+        public void IsValid_GivenUserThatHasNoDocumentsCheckedOut_ReturnsTrue()
+        {
+            var validator = GetInstantiatedValidator();
+            var user = UserModels.GetValidUserWithAccount(1);
+            Assert.IsTrue(validator.CanBeDeleted(user));
+        }
+
+        /// <summary>
+        /// Method for getting the instantiated validator for use in tests.
+        /// </summary>
+        /// <returns>An instantiated validator.</returns>
+        private DeleteUserDocumentCheckedOutValidator GetInstantiatedValidator()
+        {
+            return new DeleteUserDocumentCheckedOutValidator(_mockDocumentService.Object);
+        }
+    }
+}
