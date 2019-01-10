@@ -100,5 +100,23 @@ namespace Nato.Cms.App.Web.Models.Users
                     LastHeadOfDelegationViewModel.ActionsRequired;
             }
         }
+
+        /// <summary>
+        /// Gets a value indicating whether to show the warning panels on the delete user checks modal or not.
+        /// </summary>
+        public bool ShowWarnings
+        {
+            get
+            {
+                var returnResult = false;
+                if (MeetingAttendeeViewModel.NumberOfMeetings > 0 ||
+                    CalendarEventsViewModel.NumberOfCalendarEvents > 0)
+                {
+                    returnResult = true;
+                }
+
+                return returnResult;
+            }
+        }
     }
 }
