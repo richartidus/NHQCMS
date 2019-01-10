@@ -145,14 +145,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the DeleteUserChecksModal.
+        /// Method for getting the delete user checks modal.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="User"/> to delete.</param>
+        /// <param name="userId">The Id of the <see cref="User"/> to delete.</param>
         /// <returns>The delete <see cref="User"/> checks modal.</returns>
         [HttpGet]
-        public ActionResult DeleteUserChecks(int id)
+        public ActionResult DeleteUserChecks(int userId)
         {
-            var userToDelete = _userService.Get(id);
+            var userToDelete = _userService.Get(userId);
             var deleteRequest = _deleteUserService.GetDeleteUserRequest(userToDelete);
             var viewModel = _deleteUserChecksViewModelBuilder
                 .SetUser(userToDelete)
@@ -165,13 +165,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the confirm delete modal for deleting a <see cref="User"/>.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="User"/> to delete.</param>
-        /// <returns>A partial view.</returns>
+        /// <param name="userId">The Id of the <see cref="User"/> to delete.</param>
+        /// <returns>The modal contents.</returns>
         [HttpGet]
-        public ActionResult ConfirmDeleteUser(int id)
+        public ActionResult ConfirmDeleteUser(int userId)
         {
             var returnResult = default(ActionResult);
-            var userToDelete = _userService.Get(id);
+            var userToDelete = _userService.Get(userId);
             if (userToDelete != GetCurrentUser() &&
                 _deleteUserService.CanUserBeDeleted(userToDelete))
             {
@@ -182,7 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnResult = GetErrorAlertView("Actions have not been resolved.");
             }
-            else if (id == GetCurrentUser().Id)
+            else if (userId == GetCurrentUser().Id)
             {
                 returnResult = GetErrorAlertView("You cannot delete yourself.");
             }
@@ -193,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for deleting a <see cref="User"/>.
         /// </summary>
-        /// <param name="viewModel">The viewModel to get the <see cref="User"/> details from.</param>
+        /// <param name="viewModel">The view model to get the <see cref="User"/> details from.</param>
         /// <returns>ActionResult.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
@@ -230,20 +230,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the AssignNewGlobalRoleHolderModal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting the assign new global role holder modal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="User"/> being deleted.</param>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <param name="context">The context in which to reassign the global role holder.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
-        public ActionResult AssignNewGlobalRoleUser(int id, AssignNewUserContext context)
+        public ActionResult AssignNewGlobalRoleUser(int userId, AssignNewUserContext context)
         {
             if (context.IsNewGlobalRole() == false)
             {
                 throw new InvalidOperationException("The context must be a type of New CmsGlobalRole");
             }
 
-            var user = _userService.Get(id);
+            var user = _userService.Get(userId);
             var viewModel = _assignNewGlobalRoleUserViewModelBuilder
                 .SetUserBeingDeleted(user)
                 .SetBuildContext(context)
@@ -282,14 +282,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting AssignNewHeadOfBranchModal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting assign new head of branch modal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="id">The id of the <see cref="Branch"/> to assign a new <see cref="Branch.BranchHead"/> for.</param>
+        /// <param name="branchId">The Id of the <see cref="Branch"/> to assign a new <see cref="Branch.BranchHead"/> for.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
-        public ActionResult AssignNewBranchHeadUser(int id)
+        public ActionResult AssignNewBranchHeadUser(int branchId)
         {
-            var branch = _branchService.Get(id, true);
+            var branch = _branchService.Get(branchId, true);
             var viewModel = _assignNewHeadOfBranchViewModelBuilder
                 .SetUserBeingDeleted(branch.BranchHead)
                 .SetBranch(branch)
@@ -325,10 +325,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting AssignNewGroupManagerModal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting assign new group manager modal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new <see cref="AccountRole.GroupManager"/> for.</param>
-        /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
+        /// <param name="groupId">The Id of the <see cref="Group"/> to assign a new <see cref="AccountRole.GroupManager"/> for.</param>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewGroupManagerUser(int groupId, int userId)
@@ -370,10 +370,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting AssignNewHeadOfDelegationModal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting assign new head of delegation modal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="groupId">The id of the <see cref="Group"/> to assign a new <see cref="AccountRole.HeadOfDelegation"/> for.</param>
-        /// <param name="userId">The id of the <see cref="User"/> being deleted.</param>
+        /// <param name="groupId">The Id of the <see cref="Group"/> to assign a new <see cref="AccountRole.HeadOfDelegation"/> for.</param>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewHeadOfDelegationUser(int groupId, int userId)
@@ -415,14 +415,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the AssignNewDocumentOriginatorModal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting the assign new document originator modal to assign a new <see cref="User"/> based on the context.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="ImsDocument"/> to assign a new originator for.</param>
+        /// <param name="documentId">The Id of the <see cref="ImsDocument"/> to assign a new originator for.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
-        public ActionResult AssignNewDocumentOriginatorUser(int id)
+        public ActionResult AssignNewDocumentOriginatorUser(int documentId)
         {
-            var document = _imsDocumentService.Get(id);
+            var document = _imsDocumentService.Get(documentId);
             var viewModel = _assignNewDocumentOriginatorUserViewModelBuilder
                 .SetUserBeingDeleted(document.OriginatingUser)
                 .SetDocument(document)
