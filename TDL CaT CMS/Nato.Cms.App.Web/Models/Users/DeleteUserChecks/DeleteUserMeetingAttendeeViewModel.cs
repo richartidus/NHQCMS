@@ -14,12 +14,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserMeetingAttendeeViewModel"/> class.
         /// </summary>
-        /// <param name="deleteUserMeetingAttendeeRequest">The domain level model to initialize the view model with.</param>
-        public DeleteUserMeetingAttendeeViewModel(DeleteUserMeetingAttendeeRequest deleteUserMeetingAttendeeRequest)
+        /// <param name="meetingAttendeeRequest">The domain model to initialize the view model with.</param>
+        public DeleteUserMeetingAttendeeViewModel(DeleteUserMeetingAttendeeRequest meetingAttendeeRequest)
         {
-            deleteUserMeetingAttendeeRequest.EnsureNotNull(nameof(deleteUserMeetingAttendeeRequest));
-            UserId = deleteUserMeetingAttendeeRequest.UserId;
-            Meetings = deleteUserMeetingAttendeeRequest.ActiveMeetingsUserIsAttending
+            meetingAttendeeRequest.EnsureNotNull(nameof(meetingAttendeeRequest));
+            UserId = meetingAttendeeRequest.UserId;
+            Meetings = meetingAttendeeRequest.ActiveMeetingsUserIsAttending
                 .Select(meeting => new DeleteUserMeetingAttendeeItemViewModel(meeting))
                 .AsEnumerable();
         }
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         public IEnumerable<DeleteUserMeetingAttendeeItemViewModel> Meetings { get; set; }
 
         /// <summary>
-        /// Gets the number of the <see cref="Meeting"/>s.
+        /// Gets the number of <see cref="Meeting"/>(s) that the user being deleted is attending.
         /// </summary>
         public int NumberOfMeetings
         {
@@ -49,6 +49,23 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                     && Meetings.Any())
                 {
                     returnResult = Meetings.Count();
+                }
+
+                return returnResult;
+            }
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether to show the panel or not.
+        /// </summary>
+        public bool ShowPanel
+        {
+            get
+            {
+                var returnResult = false;
+                if (NumberOfMeetings > 0)
+                {
+                    returnResult = true;
                 }
 
                 return returnResult;
