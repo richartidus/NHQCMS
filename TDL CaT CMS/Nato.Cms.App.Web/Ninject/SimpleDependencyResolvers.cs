@@ -117,6 +117,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserHeadOfBranchRequestBuilder>().To<DeleteUserHeadOfBranchRequestBuilder>();
             Bind<IDeleteUserLastGroupManagerRequestBuilder>().To<DeleteUserLastGroupManagerRequestBuilder>();
             Bind<IDeleteUserLastHeadOfDelegationRequestBuilder>().To<DeleteUserLastHeadOfDelegationRequestBuilder>();
+            Bind<IDeleteUserMeetingAttendeeRequestBuilder>().To<DeleteUserMeetingAttendeeRequestBuilder>();
 
             // Delete user view model builders.
             Bind<IDeleteUserDocumentOriginatorViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
@@ -126,6 +127,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserLastGroupManagerViewModelBuilder>().To<DeleteUserLastGroupManagerViewModelBuilder>();
             Bind<IDeleteUserLastHeadOfDelegationViewModelBuilder>().To<DeleteUserLastHeadOfDelegationViewModelBuilder>();
             Bind<IDeleteUserCalendarEventsViewModelBuilder>().To<DeleteUserCalendarEventsViewModelBuilder>();
+            Bind<IDeleteUserMeetingAttendeeViewModelBuilder>().To<DeleteUserMeetingAttendeeViewModelBuilder>();
             Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
             Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();

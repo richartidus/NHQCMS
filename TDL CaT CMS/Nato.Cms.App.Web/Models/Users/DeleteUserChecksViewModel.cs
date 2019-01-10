@@ -28,6 +28,7 @@ namespace Nato.Cms.App.Web.Models.Users
             HeadOfBranchViewModel = new DeleteUserHeadOfBranchViewModel(deleteUserRequest.HeadOfBranchCheck);
             LastGroupManagerViewModel = new DeleteUserLastGroupManagerViewModel(deleteUserRequest.LastGroupManagerCheck);
             LastHeadOfDelegationViewModel = new DeleteUserLastHeadOfDelegationViewModel(deleteUserRequest.LastHeadOfDelegationCheck);
+            MeetingAttendeeViewModel = new DeleteUserMeetingAttendeeViewModel(deleteUserRequest.MeetingAttendeeCheck);
         }
 
         /// <summary>
@@ -80,6 +81,12 @@ namespace Nato.Cms.App.Web.Models.Users
         public DeleteUserCalendarEventsViewModel CalendarEventsViewModel { get; set; }
 
         /// <summary>
+        /// Gets or sets the view model to be used for the meeting attendee warning panel.
+        /// </summary>
+        [Required]
+        public DeleteUserMeetingAttendeeViewModel MeetingAttendeeViewModel { get; set; }
+
+        /// <summary>
         /// Gets the total number of actions required.
         /// </summary>
         public int TotalActionsRequired
@@ -91,6 +98,24 @@ namespace Nato.Cms.App.Web.Models.Users
                     HeadOfBranchViewModel.ActionsRequired +
                     LastGroupManagerViewModel.ActionsRequired +
                     LastHeadOfDelegationViewModel.ActionsRequired;
+            }
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether to show the warning panels on the delete user checks modal or not.
+        /// </summary>
+        public bool ShowWarnings
+        {
+            get
+            {
+                var returnResult = false;
+                if (MeetingAttendeeViewModel.NumberOfMeetings > 0 ||
+                    CalendarEventsViewModel.NumberOfCalendarEvents > 0)
+                {
+                    returnResult = true;
+                }
+
+                return returnResult;
             }
         }
     }

@@ -41,6 +41,23 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
+        /// Gets a value indicating whether to show the calendar event warning panel or not.
+        /// </summary>
+        public bool ShowPanel
+        {
+            get
+            {
+                var returnResult = false;
+                if (NumberOfCalendarEvents > 0)
+                {
+                    returnResult = true;
+                }
+
+                return returnResult;
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the id of the <see cref="User"/> being deleted.
         /// </summary>
         public int UserId { get; set; }

@@ -9,6 +9,8 @@ using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.MeetingServices.Interface;
+using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
@@ -81,6 +83,16 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly ICalendarService _calendarService;
 
         /// <summary>
+        /// Service for interaction with <see cref="Meeting"/> entities.
+        /// </summary>
+        private readonly IMeetingService _meetingService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="Meeting.Attendees"/> entities.
+        /// </summary>
+        private readonly IMeetingAttendeeService _meetingAttendeeService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
@@ -94,6 +106,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
         /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
         /// <param name="calendarService">Service for interaction with <see cref="ICalendarEvent"/> entities.</param>
+        /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
+        /// <param name="meetingAttendeeService">Service for interaction with <see cref="Meeting.Attendees"/> entities.</param>
         public DeleteUserService(
             IImsDocumentService imsDocumentService,
             IDeleteUserRequestBuilder deleteUserRequestBuilder,
@@ -105,7 +119,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             INotificationService notificationService,
             IDocumentCollaborationService documentCollaborationService,
             IGroupService groupService,
-            ICalendarService calendarService)
+            ICalendarService calendarService,
+            IMeetingService meetingService,
+            IMeetingAttendeeService meetingAttendeeService)
         {
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
@@ -129,6 +145,10 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
             _calendarService = calendarService
                 ?? throw new ArgumentNullException(nameof(calendarService), "Cannot be null");
+            _meetingService = meetingService
+                ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null");
+            _meetingAttendeeService = meetingAttendeeService
+                ?? throw new ArgumentNullException(nameof(meetingAttendeeService), "Cannot be null");
         }
 
         /// <summary>
@@ -223,6 +243,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         {
             userToDelete.EnsureNotNull(nameof(userToDelete));
             DeleteCalendarEventsForAuthor(userToDelete);
+            RemoveUserFromMeetingAttendeeLists(userToDelete);
             userToDelete.SetArchivedEmail();
             _accountService.DeleteAll(userToDelete);
             _userService.Archive(userToDelete);
@@ -480,6 +501,20 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         {
             var calendarEvents = _calendarService.GetCalendarEventsForAuthor(user, DateTime.Now, DateTime.MaxValue);
             return calendarEvents;
+        }
+
+        /// <summary>
+        /// Method for removing <see cref="User"/> from all active <see cref="Meeting.Attendees"/> lists he is currently on.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to be removed from all active <see cref="Meeting.Attendees"/> lists.</param>
+        private void RemoveUserFromMeetingAttendeeLists(User user)
+        {
+            var meetingsToRemoveUserFromAttendeeList = _meetingService.GetActiveMeetingsWhereUserIsAttendee(user);
+            foreach (var meeting in meetingsToRemoveUserFromAttendeeList)
+            {
+                var attendee = _meetingAttendeeService.GetAttendee(user, meeting);
+                _meetingAttendeeService.Delete(attendee.Id);
+            }
         }
     }
 }
