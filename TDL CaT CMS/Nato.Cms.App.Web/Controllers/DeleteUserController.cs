@@ -85,6 +85,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IGroupService _groupService;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserOriginatorOfCollaborationViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserOriginatorOfCollaborationViewModelBuilder _originatorOfCollaborationViewModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -101,6 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
+        /// <param name="originatorOfCollaborationViewModelBuilder">Builder for building a <see cref="DeleteUserOriginatorOfCollaborationViewModel"/>.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -115,7 +121,8 @@ namespace Nato.Cms.App.Web.Controllers
             IAssignNewHeadOfDelegationViewModelBuilder assignNewHeadOfDelegationViewModelBuilder,
             IBranchService branchService,
             IDeleteUserService deleteUserService,
-            IGroupService groupService)
+            IGroupService groupService,
+            IDeleteUserOriginatorOfCollaborationViewModelBuilder originatorOfCollaborationViewModelBuilder)
             : base(logger, unitOfWork)
         {
             _userService = userService
@@ -142,6 +149,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
             _assignNewGroupManagerViewModelBuilder = assignNewGroupManagerViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(assignNewGroupManagerViewModelBuilder), "Cannot be null");
+            _originatorOfCollaborationViewModelBuilder = originatorOfCollaborationViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(originatorOfCollaborationViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -160,6 +169,21 @@ namespace Nato.Cms.App.Web.Controllers
                 .Build();
 
             return PartialView("~/Views/User/_DeleteUserChecksModal.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for getting the originator of collaboration panel.
+        /// </summary>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
+        /// <returns>The originator of collaboration panel.</returns>
+        [HttpGet]
+        public ActionResult GetOriginatorOfCollaborationPanel(int userId)
+        {
+            var user = _userService.Get(userId);
+            var viewModel = _originatorOfCollaborationViewModelBuilder
+                .SetUser(user)
+                .Build();
+            return PartialView("~/Views/User/DeleteUserChecks/_OriginatorOfCollaborationPanel.cshtml", viewModel);
         }
 
         /// <summary>
