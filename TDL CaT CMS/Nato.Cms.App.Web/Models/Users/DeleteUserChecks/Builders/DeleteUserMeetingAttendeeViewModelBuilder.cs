@@ -46,20 +46,20 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             IMeetingService meetingService)
         {
             _deleteUserService = deleteUserService
-                ?? throw new ArgumentNullException(nameof(deleteUserService));
+                ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
             _meetingService = meetingService
-                ?? throw new ArgumentNullException(nameof(meetingService));
+                ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null");
         }
 
         /// <summary>
         /// Method for setting the <see cref="DeleteUserMeetingAttendeeRequest"/> to build the <see cref="DeleteUserMeetingAttendeeViewModel"/> with.
         /// </summary>
-        /// <param name="deleteUserMeetingAttendeeRequest">The domain model.</param>
+        /// <param name="meetingAttendeeRequest">The domain model.</param>
         /// <returns>This builder.</returns>
         public IDeleteUserMeetingAttendeeViewModelBuilder SetDomainModel(
-            DeleteUserMeetingAttendeeRequest deleteUserMeetingAttendeeRequest)
+            DeleteUserMeetingAttendeeRequest meetingAttendeeRequest)
         {
-            _domainModel = deleteUserMeetingAttendeeRequest;
+            _domainModel = meetingAttendeeRequest;
             return this;
         }
 
@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for ensureing the builder is in the correct state to build.
+        /// Method for ensuring the builder is in the correct state to build.
         /// </summary>
         private void Validate()
         {
