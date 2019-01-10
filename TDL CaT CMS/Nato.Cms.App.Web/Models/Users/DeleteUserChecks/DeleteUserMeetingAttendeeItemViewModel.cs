@@ -29,17 +29,17 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         public Group Group { get; private set; }
 
         /// <summary>
-        /// Gets the start date for the meeting.
+        /// Gets the start date for the <see cref="Meeting"/>.
         /// </summary>
         public DateTime Start { get; private set; }
 
         /// <summary>
-        /// Gets the end date for the meeting.
+        /// Gets the end date for the <see cref="Meeting"/>.
         /// </summary>
         public DateTime End { get; private set; }
 
         /// <summary>
-        /// Gets the location of the meeting.
+        /// Gets the location of the <see cref="Meeting"/>.
         /// </summary>
         public string Location { get; private set; }
 
