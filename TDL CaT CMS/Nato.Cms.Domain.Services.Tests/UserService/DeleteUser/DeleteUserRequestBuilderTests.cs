@@ -127,7 +127,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("deleteUserHeadOfBranchRequestBuilder", ex.ParamName);
+                Assert.AreEqual("headOfBranchRequestBuilder", ex.ParamName);
             }
         }
 
@@ -144,7 +144,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("deleteUserLastGroupManagerRequestBuilder", ex.ParamName);
+                Assert.AreEqual("lastGroupManagerRequestBuilder", ex.ParamName);
             }
         }
 
@@ -161,7 +161,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("deleteUserLastHeadOfDelegationRequestBuilder", ex.ParamName);
+                Assert.AreEqual("lastHeadOfDelegationRequestBuilder", ex.ParamName);
             }
         }
 
@@ -178,7 +178,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("deleteUserMeetingAttendeeRequestBuilder", ex.ParamName);
+                Assert.AreEqual("meetingAttendeeRequestBuilder", ex.ParamName);
             }
         }
 
