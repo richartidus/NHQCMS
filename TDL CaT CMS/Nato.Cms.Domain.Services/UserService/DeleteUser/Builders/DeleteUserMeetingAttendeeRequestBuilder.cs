@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
@@ -27,7 +25,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserMeetingAttendeeRequestBuilder"/> class.
         /// </summary>
-        /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entites.</param>
+        /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         public DeleteUserMeetingAttendeeRequestBuilder(
             IMeetingService meetingService)
         {
