@@ -209,6 +209,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(branchService), "Cannot be null");
             _assignNewHeadOfBranchViewModelBuilder = assignNewHeadOfBranchViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(assignNewHeadOfBranchViewModelBuilder), "Cannot be null");
+            _assignNewGroupManagerViewModelBuilder = assignNewGroupManagerViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(assignNewGroupManagerViewModelBuilder), "Cannot be null");
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null");
             _documentService = documentService
