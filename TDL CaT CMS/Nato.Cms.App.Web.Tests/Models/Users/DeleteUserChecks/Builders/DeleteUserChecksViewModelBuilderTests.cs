@@ -1,9 +1,12 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
+using System;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Moq;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -13,6 +16,50 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
     [TestClass]
     public class DeleteUserChecksViewModelBuilderTests
     {
+        /// <summary>
+        /// Mock <see cref="IDeleteUserCalendarEventsViewModelBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserCalendarEventsViewModelBuilder> _mockCalendarEventsViewModelBuilder;
+
+        /// <summary>
+        /// Mock <see cref="IDeleteUserMeetingAttendeeViewModelBuilder"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserMeetingAttendeeViewModelBuilder> _mockMeetingAttendeeViewModelBuilder;
+
+        /// <summary>
+        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserLastGroupManagerViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullIDeleteUserCalendarEventsViewModelBuilder_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var builder = new DeleteUserChecksViewModelBuilder(null, _mockMeetingAttendeeViewModelBuilder.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("calendarEventsViewModelBuilder", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserMeetingAttendeeViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateBuilder_GivenNullIDeleteUserMeetingAttendeeViewModelBuilder_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var builder = new DeleteUserChecksViewModelBuilder(_mockCalendarEventsViewModelBuilder.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("meetingAttendeeViewModelBuilder", ex.ParamName);
+            }
+        }
+
         /// <summary>
         /// Ensures that when calling <see cref="DeleteUserChecksViewModelBuilder.Build"/> without setting the <see cref="User"/>, it throws a <see cref="BuilderException"/>.
         /// </summary>
@@ -51,7 +98,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// <returns>An instantiated <see cref="DeleteUserChecksViewModelBuilder"/>.</returns>
         private DeleteUserChecksViewModelBuilder GetInstantiatedBuilder()
         {
-            return new DeleteUserChecksViewModelBuilder();
+            return new DeleteUserChecksViewModelBuilder(
+                _mockCalendarEventsViewModelBuilder.Object,
+                _mockMeetingAttendeeViewModelBuilder.Object);
         }
     }
 }

@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsFalse(request.IsValid);
+            Assert.IsFalse(request.CanBeDeleted);
             Assert.IsTrue(request.IsDirector);
             Assert.IsFalse(request.IsDeputyDirector);
             Assert.IsFalse(request.IsNationalCoViceChairman);
@@ -105,7 +105,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsFalse(request.IsValid);
+            Assert.IsFalse(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
             Assert.IsTrue(request.IsDeputyDirector);
             Assert.IsFalse(request.IsNationalCoViceChairman);
@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsFalse(request.IsValid);
+            Assert.IsFalse(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
             Assert.IsFalse(request.IsDeputyDirector);
             Assert.IsTrue(request.IsNationalCoViceChairman);
@@ -145,7 +145,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsFalse(request.IsValid);
+            Assert.IsFalse(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
             Assert.IsFalse(request.IsDeputyDirector);
             Assert.IsFalse(request.IsNationalCoViceChairman);
@@ -165,7 +165,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsFalse(request.IsValid);
+            Assert.IsFalse(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
             Assert.IsFalse(request.IsDeputyDirector);
             Assert.IsFalse(request.IsNationalCoViceChairman);
@@ -184,7 +184,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(request.IsValid);
+            Assert.IsTrue(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
             Assert.IsFalse(request.IsDeputyDirector);
             Assert.IsFalse(request.IsNationalCoViceChairman);

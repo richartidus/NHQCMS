@@ -11,6 +11,8 @@
              data-global-role-panel-endpoint="@Url.Action("GetGlobalRolePanel", "DeleteUser", new { userId = Model.UserId })"
              data-document-originator-panel-endpoint="@Url.Action("GetDocumentOriginatorPanel", "DeleteUser", new { userId = Model.UserId})"
              data-head-of-branch-panel-endpoint="@Url.Action("GetHeadOfBranchPanel", "DeleteUser", new { userId = Model.UserId })"
+             data-last-group-manager-panel-endpoint="@Url.Action("GetLastGroupManagerPanel", "DeleteUser", new { userId = Model.UserId })"
+             data-last-head-of-delegation-panel-endpoint="@Url.Action("GetLastHeadOfDelegationPanel", "DeleteUser", new { userId = Model.UserId })"
              data-document-checked-out-panel-endpoint="@Url.Action("GetDocumentCheckedOutPanel", "DeleteUser", new { userId = Model.UserId })">
             <div class="row">
                 <div id="globalRolePanel">
@@ -34,6 +36,20 @@
                 </div>
             </div>
             <div class="row">
+                <div id="lastGroupManagerPanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div id="lastHeadOfDelegationPanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                    </div>
+                </div>
+            </div>
+            <div class="row">
                 <div id="documentCheckedOutPanel">
                     <div class="well well-delete-user">
                         <i class="fa fa-spinner fa-spin"></i> Processing...
@@ -42,14 +58,26 @@
             </div>
         </div>
     </div>
-    @* TODO: hide warnings if there aren't any to show. *@
+    @if (Model.ShowWarnings)
+    {
     <div class="col-md-12">
         <h4>Warnings</h4>
         <hr />
-        <div class="row">
-
-        </div>
+        @if (Model.CalendarEventsViewModel.ShowPanel)
+        {
+            <div class="row">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_CalendarEventsPanel.cshtml", Model.CalendarEventsViewModel); }
+            </div>
+        }
+        @if (Model.MeetingAttendeeViewModel.ShowPanel)
+        {
+            <div class="row">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_MeetingAttendeePanel.cshtml", Model.MeetingAttendeeViewModel); }
+            </div>
+        }
     </div>
+    }
+
 </div>
 <div class="modal-footer">
     <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
@@ -58,7 +86,7 @@
         "Confirm Delete User?",
         "ConfirmDeleteUser",
         "DeleteUser",
-        new { id = Model.UserId },
+        new { userId = Model.UserId },
         new { @class = "btn btn-danger", @id = "confirmDeleteUserButton", @disabled = "disabled" })
 </div>
 

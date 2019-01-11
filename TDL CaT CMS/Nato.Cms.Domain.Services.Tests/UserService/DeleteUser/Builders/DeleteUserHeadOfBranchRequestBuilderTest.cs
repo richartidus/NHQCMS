@@ -5,7 +5,6 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
@@ -100,7 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             var request = _builderToTest
                 .SetUser(_headOfBranch)
                 .Build();
-            Assert.IsFalse(request.IsValid);
+            Assert.IsFalse(request.CanBeDeleted);
         }
 
         /// <summary>
@@ -113,7 +112,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             var request = _builderToTest
                 .SetUser(user)
                 .Build();
-            Assert.IsTrue(request.IsValid);
+            Assert.IsTrue(request.CanBeDeleted);
         }
     }
 }

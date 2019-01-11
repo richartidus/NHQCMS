@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         /// <summary>
         /// Gets a value indicating whether an action is required.
         /// </summary>
-        public override bool IsValid
+        public override bool CanBeDeleted
         {
             get
             {

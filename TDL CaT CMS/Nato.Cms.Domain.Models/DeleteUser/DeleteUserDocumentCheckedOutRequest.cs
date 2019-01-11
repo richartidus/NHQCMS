@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         /// <summary>
         /// Gets a value indicating whether the user is valid to be deleted in the context of having documents checked out to them.
         /// </summary>
-        public override bool IsValid
+        public override bool CanBeDeleted
         {
             get
             {

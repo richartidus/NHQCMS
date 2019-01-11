@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 
@@ -32,5 +33,37 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Required]
         public int? UserId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the view model to be used for the calendar events warning panel.
+        /// </summary>
+        [Required]
+        public DeleteUserCalendarEventsViewModel CalendarEventsViewModel { get; set; }
+
+        /// <summary>
+        /// Gets or sets the view model to be used for the meeting attendee warning panel.
+        /// </summary>
+        [Required]
+        public DeleteUserMeetingAttendeeViewModel MeetingAttendeeViewModel { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether to show the warning panels on the delete user checks modal or not.
+        /// </summary>
+        public bool ShowWarnings
+        {
+            get
+            {
+                var returnResult = false;
+                if ((MeetingAttendeeViewModel != null &&
+                    MeetingAttendeeViewModel.NumberOfMeetings > 0) ||
+                    (CalendarEventsViewModel != null &&
+                    CalendarEventsViewModel.NumberOfCalendarEvents > 0))
+                {
+                    returnResult = true;
+                }
+
+                return returnResult;
+            }
+        }
     }
 }

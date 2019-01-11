@@ -3,7 +3,7 @@
 @if (Model.CanBeDeleted == false)
 {
     <div class="panel panel-danger">
-        <div class="panel-heading clearfix globalCmsRolePanel">
+        <div class="panel-heading clearfix">
             <h4 class="panel-title pull-left panel-title-button">
                 <span class="glyphicon glyphicon-remove"></span> Global CMS Role 
                 <a href="#" class="actionsRequired" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
@@ -26,7 +26,7 @@
 else
 {
     <div class="panel panel-success">
-        <div class="panel-heading clearfix globalCmsRolePanel">
+        <div class="panel-heading clearfix">
             <h4 class="panel-title pull-left panel-title-button">
                 <span class="glyphicon glyphicon-ok"></span> Global CMS Role
             </h4>

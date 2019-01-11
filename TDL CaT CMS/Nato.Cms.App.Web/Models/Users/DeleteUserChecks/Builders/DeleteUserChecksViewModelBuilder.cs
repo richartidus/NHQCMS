@@ -1,6 +1,8 @@
-﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+﻿using System;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DeleteUser;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
@@ -10,6 +12,21 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserChecksViewModelBuilder : IDeleteUserChecksViewModelBuilder
     {
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserCalendarEventsViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserCalendarEventsViewModelBuilder _calendarEventsViewModelBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserMeetingAttendeeViewModelBuilder _meetingAttendeeViewModelBuilder;
+
+        /// <summary>
+        /// The domain model for the meeting attendee panel.
+        /// </summary>
+        private DeleteUserMeetingAttendeeRequest _meetingAttendeeDomainModel;
+
+        /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
         /// </summary>
         private User _user;
@@ -17,18 +34,37 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserChecksViewModelBuilder"/> class.
         /// </summary>
-        public DeleteUserChecksViewModelBuilder()
+        /// <param name="calendarEventsViewModelBuilder">View model builder for building a <see cref="DeleteUserCalendarEventsViewModel"/>.</param>
+        /// <param name="meetingAttendeeViewModelBuilder">View model builder for building a <see cref="DeleteUserMeetingAttendeeViewModelBuilder"/>.</param>
+        public DeleteUserChecksViewModelBuilder(
+            IDeleteUserCalendarEventsViewModelBuilder calendarEventsViewModelBuilder,
+            IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder)
         {
+            _calendarEventsViewModelBuilder = calendarEventsViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(calendarEventsViewModelBuilder), "Cannot be null");
+            _meetingAttendeeViewModelBuilder = meetingAttendeeViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(meetingAttendeeViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to set.</param>
+        /// <param name="user">The <see cref="User"/> to set</param>
         /// <returns>This builder</returns>
         public DeleteUserChecksViewModelBuilder SetUser(User user)
         {
             _user = user;
+            return this;
+        }
+
+        /// <summary>
+        /// Method for setting the domain model for the <see cref="DeleteUserMeetingAttendeeViewModel"/>.
+        /// </summary>
+        /// <param name="meetingAttendeeDomainModel">The domain model to build the view model with.</param>
+        /// <returns>This builder.</returns>
+        public DeleteUserChecksViewModelBuilder SetMeetingAttendeeDomainModel(DeleteUserMeetingAttendeeRequest meetingAttendeeDomainModel)
+        {
+            _meetingAttendeeDomainModel = meetingAttendeeDomainModel;
             return this;
         }
 
@@ -39,7 +75,48 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         public DeleteUserChecksViewModel Build()
         {
             Validate();
-            return new DeleteUserChecksViewModel(_user);
+
+            return new DeleteUserChecksViewModel()
+            {
+                UserId = _user.Id,
+                CalendarEventsViewModel = BuildCalendarEventsViewModel(),
+                MeetingAttendeeViewModel = BuildMeetingAttendeeViewModel()
+            };
+        }
+
+        /// <summary>
+        /// Method for building and returning the <see cref="DeleteUserCalendarEventsViewModel"/>.
+        /// </summary>
+        /// <returns>A built <see cref="DeleteUserCalendarEventsViewModel"/>.</returns>
+        private DeleteUserCalendarEventsViewModel BuildCalendarEventsViewModel()
+        {
+            return _calendarEventsViewModelBuilder
+                .SetUser(_user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for building and returning the <see cref="DeleteUserMeetingAttendeeViewModel"/>.
+        /// </summary>
+        /// <returns>A built <see cref="DeleteUserMeetingAttendeeViewModel"/>.</returns>
+        private DeleteUserMeetingAttendeeViewModel BuildMeetingAttendeeViewModel()
+        {
+            var returnResult = default(DeleteUserMeetingAttendeeViewModel);
+            if (_meetingAttendeeDomainModel == null)
+            {
+                returnResult = _meetingAttendeeViewModelBuilder
+                    .SetUser(_user)
+                    .Build();
+            }
+            else
+            {
+                returnResult = _meetingAttendeeViewModelBuilder
+                    .SetUser(_user)
+                    .SetDomainModel(_meetingAttendeeDomainModel)
+                    .Build();
+            }
+
+            return returnResult;
         }
 
         /// <summary>

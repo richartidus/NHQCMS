@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(_checkOutUser)
                 .Build();
 
-            Assert.IsFalse(model.IsValid);
+            Assert.IsFalse(model.CanBeDeleted);
         }
 
         /// <summary>
@@ -122,7 +122,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(UserModels.GetValidUserWithAccount(2))
                 .Build();
 
-            Assert.IsTrue(model.IsValid);
+            Assert.IsTrue(model.CanBeDeleted);
         }
 
         /// <summary>

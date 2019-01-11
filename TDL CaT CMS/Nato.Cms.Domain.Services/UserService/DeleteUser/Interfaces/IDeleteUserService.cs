@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DeleteUser;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
 {
@@ -8,6 +9,55 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
     /// </summary>
     public interface IDeleteUserService
     {
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserGlobalRoleRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserGlobalRoleRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserGlobalRoleRequest"/>.</returns>
+        DeleteUserGlobalRoleRequest GetGlobalRoleRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserDocumentOriginatorRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentOriginatorRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserDocumentOriginatorRequest"/>.</returns>
+        DeleteUserDocumentOriginatorRequest GetDocumentOriginatorRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserHeadOfBranchRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserHeadOfBranchRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserHeadOfBranchRequest"/>.</returns>
+        DeleteUserHeadOfBranchRequest GetHeadOfBranchRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserLastGroupManagerRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserLastGroupManagerRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserLastGroupManagerRequest"/>.</returns>
+        DeleteUserLastGroupManagerRequest GetLastGroupManagerRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserLastHeadOfDelegationRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserLastHeadOfDelegationRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</returns>
+        DeleteUserLastHeadOfDelegationRequest GetLastHeadOfDelegationRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserDocumentCheckedOutRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserDocumentCheckedOutRequest"/>.</returns>
+        DeleteUserDocumentCheckedOutRequest GetDocumentCheckedOutRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserMeetingAttendeeRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserMeetingAttendeeRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserMeetingAttendeeRequest"/>.</returns>
+        DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(User user);
+
         /// <summary>
         /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
@@ -22,6 +72,22 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         /// <param name="imsDocument">The document to assign a new originator user for.</param>
         /// <param name="user">The user to assign to the document as the new originator user.</param>
         void AssignNewDocumentOriginatorUser(ImsDocument imsDocument, User user);
+
+        /// <summary>
+        /// Method for assigning a new group manager
+        /// </summary>
+        /// <param name="group">The group to assign a new group manager for.</param>
+        /// <param name="oldManagerUser">Old group manager user.</param>
+        /// <param name="newManagerUser">New group manager user.</param>
+        void AssignNewGroupManagerUser(Group group, User oldManagerUser, User newManagerUser);
+
+        /// <summary>
+        /// Method for assigning a new group head of delegation.
+        /// </summary>
+        /// <param name="group">The group to assign a new head of delegation for.</param>
+        /// <param name="oldHoDUser">Old group head of delegation user.</param>
+        /// <param name="newHoDUser">New group head of delegation user.</param>
+        void AssignNewHeadOfDelegationUser(Group group, User oldHoDUser, User newHoDUser);
 
         /// <summary>
         /// Method for getting all the documents that the given user is the originator of.

@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsTrue(request.IsValid);
+            Assert.IsTrue(request.CanBeDeleted);
             Assert.AreEqual(0, request.OriginatorsDocuments.Count());
         }
 
@@ -105,7 +105,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .SetUser(user)
                 .Build();
 
-            Assert.IsFalse(request.IsValid);
+            Assert.IsFalse(request.CanBeDeleted);
             Assert.IsTrue(request.OriginatorsDocuments.Count() == 3);
         }
     }
