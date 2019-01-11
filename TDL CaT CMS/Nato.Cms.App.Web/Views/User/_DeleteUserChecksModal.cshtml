@@ -68,9 +68,11 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
-    $(document).ready(function() {
-        if (@Model.TotalActionsRequired === 0) {
+    $(document).ready(function () {
+        $(document).trigger('deleteUserInitialise', [ @Model.UserId, $('#deleteUserEditor')]);
+        $(document).on('deleteUserEnableDeleteUserButton', function (event) {
+            event.preventDefault();
             $('#confirmDeleteUserButton').removeAttr('disabled', 'disabled');
-        }
+        });
     });
 </script>

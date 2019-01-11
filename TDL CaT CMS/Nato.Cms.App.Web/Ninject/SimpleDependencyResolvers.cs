@@ -109,6 +109,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserHeadOfBranchValidator>().To<DeleteUserHeadOfBranchValidator>();
             Bind<IDeleteUserLastGroupManagerValidator>().To<DeleteUserLastGroupManagerValidator>();
             Bind<IDeleteUserLastHeadOfDelegationValidator>().To<DeleteUserLastHeadOfDelegationValidator>();
+            Bind<IDeleteUserOriginatorOfCollaborationValidator>().To<DeleteUserOriginatorOfCollaborationValidator>();
 
             // Delete user domain model builders.
             Bind<IDeleteUserRequestBuilder>().To<DeleteUserRequestBuilder>();
@@ -118,6 +119,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserLastGroupManagerRequestBuilder>().To<DeleteUserLastGroupManagerRequestBuilder>();
             Bind<IDeleteUserLastHeadOfDelegationRequestBuilder>().To<DeleteUserLastHeadOfDelegationRequestBuilder>();
             Bind<IDeleteUserMeetingAttendeeRequestBuilder>().To<DeleteUserMeetingAttendeeRequestBuilder>();
+            Bind<IDeleteUserOriginatorOfCollaborationBuilder>().To<DeleteUserOriginatorOfCollaborationBuilder>();
 
             // Delete user view model builders.
             Bind<IDeleteUserDocumentOriginatorViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
@@ -128,6 +130,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserLastHeadOfDelegationViewModelBuilder>().To<DeleteUserLastHeadOfDelegationViewModelBuilder>();
             Bind<IDeleteUserCalendarEventsViewModelBuilder>().To<DeleteUserCalendarEventsViewModelBuilder>();
             Bind<IDeleteUserMeetingAttendeeViewModelBuilder>().To<DeleteUserMeetingAttendeeViewModelBuilder>();
+            Bind<IDeleteUserOriginatorOfCollaborationViewModelBuilder>().To<DeleteUserOriginatorOfCollaborationViewModelBuilder>();
             Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
             Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();

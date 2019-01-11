@@ -275,6 +275,7 @@
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter")
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
+    @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
         function getUserDetailInputs() {
@@ -301,6 +302,16 @@
 
             var formHandler = new CoreUserDetailsFormHandler(getUserDetailInputs());
             formHandler.initialiseEditor();
+
+            $(document).on('deleteUserInitialise', function (event, userId, elementSelector) {
+                event.preventDefault();
+                initialiseDeleteUserCheckPanels(userId, elementSelector);
+            });
         });
+
+        function initialiseDeleteUserCheckPanels(userId, elementSelector) {
+            var editor = new DeleteUserEditor(elementSelector, userId);
+            editor.initialiseEditor();
+        }
     </script>
 }

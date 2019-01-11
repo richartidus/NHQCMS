@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// Initializes a new instance of the <see cref="DeleteUserOriginatorOfCollaborationValidator"/> class.
         /// </summary>
         /// <param name="collaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
-        private DeleteUserOriginatorOfCollaborationValidator(
+        public DeleteUserOriginatorOfCollaborationValidator(
             IDocumentCollaborationService collaborationService)
         {
             _collaborationService = collaborationService

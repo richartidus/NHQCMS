@@ -707,6 +707,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserLastHeadOfDelegationItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserMeetingAttendeeItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserMeetingAttendeeViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserOriginatorOfCollaborationItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserOriginatorOfCollaborationViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserViewModel.cs" />
     <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
@@ -732,6 +733,7 @@
     <Compile Include="NTDLIP\Models\UpdatePlatformModalViewModel.cs" />
     <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ClassificationEditor.js" />
+    <Content Include="Scripts\Editors\DeleteUserEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
