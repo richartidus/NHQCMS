@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups);
             Assert.AreEqual(viewModel.Groups.Count(), 3);
-            Assert.IsTrue(viewModel.CanBeDeleted);
+            Assert.IsFalse(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -178,7 +178,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
             Assert.AreEqual(0, viewModel.Groups.Count());
-            Assert.IsFalse(viewModel.CanBeDeleted);
+            Assert.IsTrue(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
             Assert.AreEqual(viewModel.Groups.Count(), 0);
-            Assert.IsFalse(viewModel.CanBeDeleted);
+            Assert.IsTrue(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -208,10 +208,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(_notLastGroupManager)
                 .SetDomainModel(DeleteUserModels.GetLastGroupManagerRequest(false))
                 .Build();
-            Assert.AreEqual(1, viewModel.ActionsRequired);
+            Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
-            Assert.AreEqual(viewModel.Groups.Count(), 1);
-            Assert.IsTrue(viewModel.CanBeDeleted);
+            Assert.AreEqual(viewModel.Groups.Count(), 3);
+            Assert.IsFalse(viewModel.CanBeDeleted);
         }
 
         /// <summary>

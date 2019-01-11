@@ -612,7 +612,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("globalRoleHolderRequestBuilder", ex.ParamName);
+                Assert.AreEqual("globalRoleRequestBuilder", ex.ParamName);
             }
         }
 

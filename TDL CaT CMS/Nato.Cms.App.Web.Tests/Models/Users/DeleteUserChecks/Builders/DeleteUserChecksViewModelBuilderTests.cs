@@ -1,12 +1,13 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
-using System;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
-using Moq;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -25,6 +26,23 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// Mock <see cref="IDeleteUserMeetingAttendeeViewModelBuilder"/> for use in tests.
         /// </summary>
         private Mock<IDeleteUserMeetingAttendeeViewModelBuilder> _mockMeetingAttendeeViewModelBuilder;
+
+        /// <summary>
+        /// Initializes the tests.
+        /// </summary>
+        [TestInitialize]
+        public void Initialise()
+        {
+            // Instantiate the builders.
+            _mockCalendarEventsViewModelBuilder = new Mock<IDeleteUserCalendarEventsViewModelBuilder>();
+            _mockMeetingAttendeeViewModelBuilder = new Mock<IDeleteUserMeetingAttendeeViewModelBuilder>();
+
+            // Setup builder methods.
+            _mockCalendarEventsViewModelBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockCalendarEventsViewModelBuilder.Object);
+            _mockCalendarEventsViewModelBuilder.Setup(b => b.Build()).Returns(new DeleteUserCalendarEventsViewModel());
+            _mockMeetingAttendeeViewModelBuilder.Setup(b => b.SetUser(It.IsAny<User>())).Returns(_mockMeetingAttendeeViewModelBuilder.Object);
+            _mockMeetingAttendeeViewModelBuilder.Setup(b => b.Build()).Returns(new DeleteUserMeetingAttendeeViewModel());
+        }
 
         /// <summary>
         /// Ensures that when you instantiate the <see cref="DeleteUserChecksViewModelBuilder"/> and give it a null <see cref="IDeleteUserLastGroupManagerViewModelBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
