@@ -671,6 +671,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewGroupManagerViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewHeadOfDelegationViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewOriginatorOfCollaborationViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserCalendarEventsViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserLastGroupManagerViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserChecksViewModelBuilder.cs" />
@@ -685,6 +686,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewGroupManagerViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewHeadOfDelegationViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewOriginatorOfCollaborationViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserCalendarEventsViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserLastGroupManagerViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserChecksViewModelBuilder.cs" />
