@@ -5,7 +5,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {

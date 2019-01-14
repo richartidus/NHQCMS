@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
-    /// Mocks branches for use in tests.
+    /// Mocks <see cref="Branch"/>(s) for use in tests.
     /// </summary>
     public static class BranchModels
     {
