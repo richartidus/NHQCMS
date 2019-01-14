@@ -24,6 +24,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             DocumentNumber = collaboration.Revision.DocumentNumber;
             TargetedEndDate = collaboration.TargetEndDate;
             Status = collaboration.Status;
+            UserId = collaboration.OriginatorUser.Id;
+            DocumentId = collaboration.Revision.Document.Id;
         }
 
         /// <summary>
@@ -51,5 +53,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Gets the current status of the <see cref="DocumentCollaboration"/>.
         /// </summary>
         public DocumentCollaborationStatus Status { get; private set; }
+
+        /// <summary>
+        /// Gets the DocumentId for the <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        public int DocumentId { get; private set; }
+
+        /// <summary>
+        /// Gets the userId of user being deleted.
+        /// </summary>
+        [Required]
+        public int? UserId { get; private set; }
     }
 }

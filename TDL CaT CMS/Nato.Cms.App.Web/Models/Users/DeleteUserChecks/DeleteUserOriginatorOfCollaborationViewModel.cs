@@ -51,7 +51,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         {
             get
             {
-                return Collaborations != null;
+                return Collaborations == null ||
+                    Collaborations.Count() == 0;
             }
         }
 

@@ -60,6 +60,13 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(User user);
 
         /// <summary>
+        /// Method for getting the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.</returns>
+        DeleteUserOriginatorOfCollaborationRequest GetOriginatorOfCollaborationRequest(User user);
+
+        /// <summary>
         /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
         /// <param name="imsDocument">The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.</param>

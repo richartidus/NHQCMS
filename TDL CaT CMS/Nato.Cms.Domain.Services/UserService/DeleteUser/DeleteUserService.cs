@@ -123,6 +123,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IDeleteUserMeetingAttendeeRequestBuilder _meetingAttendeeRequestBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserOriginatorOfCollaborationBuilder _originatorOfCollaborationRequestBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
@@ -144,6 +149,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="lastHeadOfDelegationRequestBuilder">Builder for building a <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</param>
         /// <param name="documentCheckedOutRequestBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutRequest"/>.</param>
         /// <param name="meetingAttendeeRequestBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.</param>
+        /// <param name="originatorOfCollaborationBuilder">Builder for buiding a <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.</param>
         public DeleteUserService(
             IImsDocumentService imsDocumentService,
             IAccountService accountService,
@@ -163,7 +169,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IDeleteUserLastGroupManagerRequestBuilder lastGroupManagerRequestBuilder,
             IDeleteUserLastHeadOfDelegationRequestBuilder lastHeadOfDelegationRequestBuilder,
             IDeleteUserDocumentCheckedOutRequestBuilder documentCheckedOutRequestBuilder,
-            IDeleteUserMeetingAttendeeRequestBuilder meetingAttendeeRequestBuilder)
+            IDeleteUserMeetingAttendeeRequestBuilder meetingAttendeeRequestBuilder,
+            IDeleteUserOriginatorOfCollaborationBuilder originatorOfCollaborationBuilder)
         {
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
@@ -203,6 +210,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(documentCheckedOutRequestBuilder), "Cannot be null");
             _meetingAttendeeRequestBuilder = meetingAttendeeRequestBuilder
                 ?? throw new ArgumentNullException(nameof(meetingAttendeeRequestBuilder), "Cannot be null");
+            _originatorOfCollaborationRequestBuilder = originatorOfCollaborationBuilder
+                ?? throw new ArgumentNullException(nameof(originatorOfCollaborationBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -297,6 +306,19 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
+        /// Method for getting the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.</returns>
+        public DeleteUserOriginatorOfCollaborationRequest GetOriginatorOfCollaborationRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _originatorOfCollaborationRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
         /// Method for getting all the documents that the given user is the originator of.
         /// </summary>
         /// <param name="user">The user to get all the documents that they are the originator of.</param>
@@ -320,6 +342,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
 
             var returnResult = new List<User>();
             var eligibleUsers = _userService.GetAll()
+                .ToList()
                 .Where(collarboration => collaboration.Revision.Document.CanStartCollaborationOnDocument(user));
             return returnResult;
         }

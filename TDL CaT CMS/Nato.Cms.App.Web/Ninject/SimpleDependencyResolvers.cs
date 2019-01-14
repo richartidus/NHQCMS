@@ -142,6 +142,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();
             Bind<IAssignNewGroupManagerViewModelBuilder>().To<AssignNewGroupManagerViewModelBuilder>();
             Bind<IAssignNewHeadOfDelegationViewModelBuilder>().To<AssignNewHeadOfDelegationViewModelBuilder>();
+            Bind<IAssignNewOriginatorOfCollaborationViewModelBuilder>().To<AssignNewOriginatorOfCollaborationViewModelBuilder>();
         }
     }
 }

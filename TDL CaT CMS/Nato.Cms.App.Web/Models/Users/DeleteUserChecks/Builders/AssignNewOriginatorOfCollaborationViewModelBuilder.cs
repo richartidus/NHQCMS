@@ -106,6 +106,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     user.Id,
                     user.DisplayName
                 });
+
             return new SelectList(usersToSelect, "Id", "DisplayName");
         }
 

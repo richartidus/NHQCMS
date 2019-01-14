@@ -56,7 +56,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             return new DeleteUserOriginatorOfCollaborationRequest()
             {
                 Collaborations = _collaborationService.GetAll()
-                    .Where(collaboration => collaboration.OriginatorUser.Id == _user.Id),
+                    .Where(collaboration => collaboration.OriginatorUser.Id == _user.Id)
+                    .ToList(),
                 UserId = _user.Id
             };
         }

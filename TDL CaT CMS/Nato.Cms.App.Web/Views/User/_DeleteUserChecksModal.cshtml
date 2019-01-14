@@ -8,12 +8,12 @@
         <h4>Prerequisite Checks</h4>
         <hr />
         <div id="deleteUserEditor"
-             data-global-role-panel-endpoint="@Url.Action(" GetGlobalRolePanel", "DeleteUser" , new { userId=Model.UserId })"
-             data-document-originator-panel-endpoint="@Url.Action(" GetDocumentOriginatorPanel", "DeleteUser" , new { userId=Model.UserId})"
-             data-head-of-branch-panel-endpoint="@Url.Action(" GetHeadOfBranchPanel", "DeleteUser" , new { userId=Model.UserId })"
-             data-last-group-manager-panel-endpoint="@Url.Action(" GetLastGroupManagerPanel", "DeleteUser" , new { userId=Model.UserId })"
-             data-last-head-of-delegation-panel-endpoint="@Url.Action(" GetLastHeadOfDelegationPanel", "DeleteUser" , new { userId=Model.UserId })"
-             data-document-checked-out-panel-endpoint="@Url.Action(" GetDocumentCheckedOutPanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-global-role-panel-endpoint="@Url.Action("GetGlobalRolePanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-document-originator-panel-endpoint="@Url.Action("GetDocumentOriginatorPanel", "DeleteUser" , new { userId=Model.UserId})"
+             data-head-of-branch-panel-endpoint="@Url.Action("GetHeadOfBranchPanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-last-group-manager-panel-endpoint="@Url.Action("GetLastGroupManagerPanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-last-head-of-delegation-panel-endpoint="@Url.Action("GetLastHeadOfDelegationPanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-document-checked-out-panel-endpoint="@Url.Action("GetDocumentCheckedOutPanel", "DeleteUser" , new { userId=Model.UserId })"
              data-originator-of-collaboration-panel-endpoint="@Url.Action("GetOriginatorOfCollaborationPanel", "DeleteUser", new { userId = Model.UserId })">
             <div class="row">
                 <div id="globalRolePanel">

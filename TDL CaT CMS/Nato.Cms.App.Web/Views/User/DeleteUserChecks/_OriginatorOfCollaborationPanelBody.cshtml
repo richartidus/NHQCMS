@@ -14,7 +14,7 @@
     @foreach (var collaboration in Model)
     {
         <tr>
-            <td>@Html.ActionLink(collaboration.DocumentName, "Collaboration", "collaborations", new { id = collaboration.CollaborationId }, null)</td>
+            <td>@Html.ActionLink(collaboration.DocumentName, "Document", "Documents", new { id = collaboration.DocumentId }, null)</td>
             <td>@collaboration.DocumentName</td>
             <td>@collaboration.TargetedEndDate</td>
             <td>@collaboration.Status</td>
@@ -22,9 +22,9 @@
                 @Ajax.ModalLink(
                     "Resolve",
                     "Assign new Originator of Collaboration",
-                    "AssignNewOriginatorOfCollaboratinonUser",
+                    "AssignNewOriginatorOfCollaborationUser",
                     "DeleteUser",
-                    new { collaborationId = collaboration.CollaborationId, userId = User.Identity },
+                    new { collaborationId = collaboration.CollaborationId, userId = collaboration.UserId },
                     new { @class = "btn btn-danger btn-sm" })
             </td>
         </tr>
