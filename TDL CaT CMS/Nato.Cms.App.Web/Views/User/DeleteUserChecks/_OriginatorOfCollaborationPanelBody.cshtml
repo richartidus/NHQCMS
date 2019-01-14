@@ -18,6 +18,15 @@
             <td>@collaboration.DocumentName</td>
             <td>@collaboration.TargetedEndDate</td>
             <td>@collaboration.Status</td>
+            <td>
+                @Ajax.ModalLink(
+                    "Resolve",
+                    "Assign new Originator of Collaboration",
+                    "AssignNewOriginatorOfCollaboratinonUser",
+                    "DeleteUser",
+                    new { collaborationId = collaboration.CollaborationId, userId = User.Identity },
+                    new { @class = "btn btn-danger btn-sm" })
+            </td>
         </tr>
     }
 </table>

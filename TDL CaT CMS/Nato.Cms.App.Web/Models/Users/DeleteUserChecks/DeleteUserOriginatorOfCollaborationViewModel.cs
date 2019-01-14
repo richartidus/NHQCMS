@@ -27,7 +27,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 ?? throw new ArgumentNullException(nameof(originatorOfCollaborationRequest), "Cannot be null");
 
             UserId = _domainModelRequest.UserId;
-            Collaborations = _domainModelRequest.Collaborations;
+            Collaborations = _domainModelRequest.Collaborations
+                .Select(collaboration => new DeleteUserOriginatorOfCollaborationItemViewModel(collaboration));
         }
 
         /// <summary>
@@ -41,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets or sets the <see cref="DocumentCollaboration"/>s that the user is the <see cref="DocumentCollaboration.OriginatorUser"/> for.
         /// </summary>
-        public IEnumerable<DocumentCollaboration> Collaborations { get; set; }
+        public IEnumerable<DeleteUserOriginatorOfCollaborationItemViewModel> Collaborations { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether the <see cref="User"/> is <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>.
@@ -50,8 +51,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         {
             get
             {
-                return Collaborations == null ||
-                    Collaborations.Any() == false;
+                return Collaborations != null;
             }
         }
 
@@ -63,8 +63,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             get
             {
                 var returnResult = 0;
-                if (Collaborations != null &&
-                    Collaborations.Any())
+                if (Collaborations != null)
                 {
                     returnResult = Collaborations.Count();
                 }

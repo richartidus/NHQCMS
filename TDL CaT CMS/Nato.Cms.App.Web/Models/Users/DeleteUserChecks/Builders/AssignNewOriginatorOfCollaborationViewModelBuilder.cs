@@ -69,11 +69,60 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
+        /// Builds the <see cref="AssignNewUserContext"/>.
+        /// </summary>
+        /// <returns>This builder.</returns>
+        public AssignNewUserViewModel Build()
+        {
+            Validate();
+            _modelBeingBuilt = new AssignNewUserViewModel()
+            {
+                Context = AssignNewUserContext.NewOriginatorOfCollaboration,
+                UserId = _user.Id,
+                ContextId = _collaboration.Id
+            };
+            _modelBeingBuilt.NewUsers = BuildSelectList();
+
+            return _modelBeingBuilt;
+        }
+
+        /// <summary>
+        /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>s to assign.
+        /// </summary>
+        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
+        private SelectList BuildSelectList()
+        {
+            var eligibleUsers = _deleteUserService.GetUsersForNewOriginatorOfCollaboration(_collaboration, _user);
+            if (eligibleUsers.Count() > 0)
+            {
+                _modelBeingBuilt.HasEligibleUsers = true;
+            }
+
+            var usersToSelect = eligibleUsers
+                .Select(
+                user =>
+                new
+                {
+                    user.Id,
+                    user.DisplayName
+                });
+            return new SelectList(usersToSelect, "Id", "DisplayName");
+        }
+
+        /// <summary>
         /// Ensures that the builder is in the correct state to build.
         /// </summary>
-        private Validate()
+        private void Validate()
         {
+            if (_user == null)
+            {
+                throw new BuilderException($"{nameof(SetUserBeingDeleted)} not called.", nameof(_user));
+            }
 
+            if (_collaboration == null)
+            {
+                throw new BuilderException($"{nameof(_collaboration)} not called.", nameof(_collaboration));
+            }
         }
     }
 }

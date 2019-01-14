@@ -83,10 +83,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 {
                     UserId = _user.Id
                 };
+
                 if (_validator.IsValid(_user) == false)
                 {
                     viewModel.Collaborations = _collaborationService.GetAll()
-                        .Where(collaboration => collaboration.OriginatorUser.Id == _user.Id);
+                        .Where(collaboration => collaboration.OriginatorUser.Id == _user.Id)
+                        .Select(collaboration => new DeleteUserOriginatorOfCollaborationItemViewModel(collaboration));
                 }
             }
             else

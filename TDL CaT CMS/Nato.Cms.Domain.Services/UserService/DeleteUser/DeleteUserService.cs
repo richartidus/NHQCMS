@@ -163,6 +163,23 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
+        /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
+        /// <param name="user">The <see cref="User"/> being deleted.</param>
+        /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="DocumentCollaboration.OriginatorUser"/>.</returns>
+        public IEnumerable<User> GetUsersForNewOriginatorOfCollaboration(DocumentCollaboration collaboration, User user)
+        {
+            collaboration.EnsureNotNull(nameof(collaboration));
+            user.EnsureNotNull(nameof(user));
+
+            var returnResult = new List<User>();
+            var eligibleUsers = _userService.GetAll()
+                .Where(collarboration => collaboration.Revision.Document.CanStartCollaborationOnDocument(user));
+            return returnResult;
+        }
+
+        /// <summary>
         /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
         /// <param name="imsDocument">The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.</param>
