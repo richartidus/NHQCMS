@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IDocumentService _documentService;
 
         /// <summary>
-        /// The user being deleted.
+        /// The <see cref="User"/> being deleted.
         /// </summary>
         private User _user;
 
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentCheckedOutViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="deleteUserDocumentCheckedOutValidator">Validator to validate that the user being deleted has no documents checked out to them.</param>
+        /// <param name="deleteUserDocumentCheckedOutValidator">Validator to validate that the <see cref="User"/> being deleted has no <see cref="Document"/>(s) checked out to them.</param>
         /// <param name="documentService">Service for interaction with <see cref="Document"/> entities.</param>
         public DeleteUserDocumentCheckedOutViewModelBuilder(
             IDeleteUserDocumentCheckedOutValidator deleteUserDocumentCheckedOutValidator,

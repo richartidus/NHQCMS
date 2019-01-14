@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         private Mock<IDocumentService> _mockDocumentService;
 
         /// <summary>
-        /// A <see cref="User"/> with documents checked out to them for use in tests.
+        /// A <see cref="User"/> with <see cref="Document"/>(s) checked out to them for use in tests.
         /// </summary>
         private User _checkOutUser;
 
@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutValidator.CanBeDeleted(User)"/> given a user that has documents checked out, it returns false.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that has <see cref="Document"/>(s) checked out, it returns <see langword="false"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatHasDocumentsCheckedOut_ReturnsFalse()
@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutValidator.CanBeDeleted(User)"/> given a user that has no documents checked out, it returns true.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that has no <see cref="Document"/>(s) checked out, it returns <see langword="true"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatHasNoDocumentsCheckedOut_ReturnsTrue()
@@ -85,9 +85,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Method for getting the instantiated validator for use in tests.
+        /// Method for getting the instantiated <see cref="DeleteUserDocumentCheckedOutValidator"/> for use in tests.
         /// </summary>
-        /// <returns>An instantiated validator.</returns>
+        /// <returns>An instantiated <see cref="DeleteUserDocumentCheckedOutValidator"/>.</returns>
         private DeleteUserDocumentCheckedOutValidator GetInstantiatedValidator()
         {
             return new DeleteUserDocumentCheckedOutValidator(_mockDocumentService.Object);

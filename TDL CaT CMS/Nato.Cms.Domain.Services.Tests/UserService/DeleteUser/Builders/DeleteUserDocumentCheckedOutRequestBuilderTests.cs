@@ -5,6 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
@@ -23,7 +24,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         private Mock<IDocumentService> _mockDocumentService;
 
         /// <summary>
-        /// A <see cref="User"/> with documents checked out to them for use in tests.
+        /// A <see cref="User"/> with <see cref="Document"/>(s) checked out to them for use in tests.
         /// </summary>
         private User _checkOutUser;
 
@@ -47,7 +48,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when instantiating the builder, given a null <see cref="IDocumentService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserDocumentCheckedOutRequestBuilder"/>, given a null <see cref="IDocumentService"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateBuilder_GivenNullDocumentService_ThrowsArgumentNullException()
@@ -84,7 +85,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/>, it sets the user.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/>, it sets the <see cref="User"/>.
         /// </summary>
         [TestMethod]
         public void SetUser_GivenUser_SetsUser()
@@ -98,7 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/> that has documents checked out to them, it returns an invalid model.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/> that has <see cref="Document"/>(s) checked out to them, it returns an invalid <see cref="DeleteUserDocumentCheckedOutRequest"/>.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserThatHasDocumentsCheckedOut_ReturnsInvalidModel()
@@ -112,7 +113,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/> that has no documents checked out to them, it returns a valid model.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutRequestBuilder.SetUser(User)"/>, given a <see cref="User"/> that has no <see cref="Document"/>(s) checked out to them, it returns a valid <see cref="DeleteUserDocumentCheckedOutRequest"/>.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserThatHasNoDocumentsCheckedOut_ReturnsValidModel()

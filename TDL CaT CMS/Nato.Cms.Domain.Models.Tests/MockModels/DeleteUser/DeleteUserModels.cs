@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in tests.
         /// </summary>
-        /// <param name="canBeDeleted">Parameter to specify wwhether to return a valid to be deleted model or not.</param>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
         /// <returns>A <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in test.</returns>
         public static DeleteUserHeadOfBranchViewModel GetHeadOfBranchViewModel(bool canBeDeleted = true)
         {

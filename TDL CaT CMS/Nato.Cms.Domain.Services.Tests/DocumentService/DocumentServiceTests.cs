@@ -20,17 +20,17 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
     public class DocumentServiceTests
     {
         /// <summary>
-        /// Mock service for interaction with <see cref="Revision"/> entities in the sharepoint.
+        /// Mock <see cref="IDocumentRevisionService"/> for interaction with <see cref="Revision"/> entities in the sharepoint.
         /// </summary>
         private Mock<IDocumentRevisionService> _mockDocumentRevisionService;
 
         /// <summary>
-        /// Mock unit of work for use in tests.
+        /// Mock <see cref="UnitOfWork"/> for use in tests.
         /// </summary>
         private Mock<UnitOfWork> _mockUnitOfWork;
 
         /// <summary>
-        /// A user with documents checked out to them for use in tests.
+        /// A <see cref="User"/> with <see cref="Document"/>(s) checked out to them for use in tests.
         /// </summary>
         private User _checkOutUser;
 
@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         }
 
         /// <summary>
-        /// Ensures that when instantiating the service, given a null <see cref="UnitOfWork"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DocumentEntityService"/>, given a null <see cref="UnitOfWork"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateService_GivenNullUnitOfWork_ThrowsArgumentNullException()
@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         }
 
         /// <summary>
-        /// Ensures that when instantiating the service, given a null <see cref="IDocumentRevisionService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DocumentEntityService"/>, given a null <see cref="IDocumentRevisionService"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateService_GivenNullDocumentRevisionService_ThrowsArgumentNullException()
@@ -124,7 +124,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DocumentEntityService.GetCheckedOutDocumentsForUser(User)"/> given a user that has doucments checked out to them, it returns the documents checked out to them.
+        /// Ensures that when calling <see cref="DocumentEntityService.GetCheckedOutDocumentsForUser(User)"/> given a <see cref="User"/> that has <see cref="Document"/>(s) checked out to them, it returns the <see cref="Document"/>(s) checked out to them.
         /// </summary>
         [TestMethod]
         public void GetCheckedOutDocumentsForUser_GivenUserThatHasDocumentsCheckedOut_ReturnsDocuments()
@@ -135,7 +135,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DocumentEntityService.GetCheckedOutDocumentsForUser(User)"/> given a user that has no documents checked out to them, it returns no documents.
+        /// Ensures that when calling <see cref="DocumentEntityService.GetCheckedOutDocumentsForUser(User)"/> given a <see cref="User"/> that has no <see cref="Document"/>(s) checked out to them, it returns no <see cref="Document"/>s.
         /// </summary>
         [TestMethod]
         public void GetCheckedOutDocumentsForUser_GivenUserThatHasNoDocumentsCheckedOut_ReturnsNoDocuments()

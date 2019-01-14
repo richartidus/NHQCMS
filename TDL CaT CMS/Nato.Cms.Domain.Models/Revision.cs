@@ -2,27 +2,28 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Revision of a document
+    /// The <see cref="Revision"/> of a <see cref="Document"/>
     /// </summary>
     public class Revision : DataStoreEntityBase
     {
         /// <summary>
-        /// The number of the first revision of a document.
+        /// The number of the first <see cref="Revision"/> of a <see cref="Document"/>.
         /// </summary>
         private const int InitialRevisionNumber = 0;
 
         /// <summary>
-        /// <see cref="Classification"/> of the revision.
+        /// The <see cref="Classification"/> of the <see cref="Revision"/>.
         /// </summary>
         private Classification _classification;
 
         /// <summary>
-        /// <see cref="Releasability"/> of the revision.
+        /// The <see cref="Releasability"/> of the <see cref="Revision"/>.
         /// </summary>
         private Releasability _releasability;
 
@@ -34,16 +35,16 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="Revision"/> class.
         /// </summary>
-        /// <param name="revisionNumber">Number for this revision.</param>
+        /// <param name="revisionNumber">Number for this <see cref="Revision"/>.</param>
         /// <param name="meeting">The <see cref="Meeting"/> the <see cref="Revision"/> is raised at.</param>
         /// <param name="classification">The <see cref="Classification"/> of the <see cref="Revision"/>.</param>
         /// <param name="releasability">The <see cref="Releasability"/> of the <see cref="Revision"/>.</param>
-        /// <param name="document">Document revision is against.</param>
-        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// <param name="document"><see cref="Document"/> <see cref="Revision"/> is against.</param>
+        /// <param name="id">The Id of the <see cref="Revision"/> of the <see cref="Document"/>. Set to a default int as this is created by Entity Framework.</param>
         /// <remarks>
-        /// Called when a new document revision is created (that is not a working paper).
-        /// The Revision is set up with the current date as the approved date, the meeting
-        /// that the revision belongs to, the Classification, Releasability and the Id which
+        /// Called when a new <see cref="Document"/> <see cref="Revision"/> is created (that is not a <see cref="PaperType.WorkingPaper"/>).
+        /// The <see cref="Revision"/> is set up with the current date as the approved date, the <see cref="Meeting"/>
+        /// that the <see cref="Revision"/> belongs to, the <see cref="Classification"/>, <see cref="Releasability"/> and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
         /// </remarks>
         public Revision(
@@ -72,15 +73,15 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="Revision"/> class.
         /// </summary>
-        /// <param name="revisionNumber">Number for this revision.</param>
+        /// <param name="revisionNumber">Number for this <see cref="Revision"/>.</param>
         /// <param name="classification">The <see cref="Classification"/> of the <see cref="Revision"/>.</param>
         /// <param name="releasability">The <see cref="Releasability"/> of the <see cref="Revision"/>.</param>
-        /// <param name="document">Document revision is against.</param>
-        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// <param name="document"><see cref="Document"/> <see cref="Revision"/> is against.</param>
+        /// <param name="id">The Id of the <see cref="Revision"/> of the <see cref="Document"/>. Set to a default int as this is created by Entity Framework.</param>
         /// <remarks>
-        /// Called when a new document revision is created (that is not a working paper).
-        /// The Revision is set up with the current date as the approved date, the meeting
-        /// that the revision belongs to, the Classification, Releasability and the Id which
+        /// Called when a new <see cref="Document"/> <see cref="Revision"/> is created (that is not a <see cref="PaperType.WorkingPaper"/>).
+        /// The <see cref="Revision"/> is set up with the current date as the approved date, the <see cref="Meeting"/>
+        /// that the <see cref="Revision"/> belongs to, the <see cref="Classification"/>, <see cref="Releasability"/> and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
         /// </remarks>
         public Revision(
@@ -115,47 +116,47 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets time the revision was approved for community viewing.
+        /// Gets time the <see cref="Revision"/> was approved for community viewing.
         /// </summary>
         public DateTime? ApprovedDate { get; private set; }
 
         /// <summary>
-        /// Gets revision number of the document.
+        /// Gets <see cref="Revision"/> number of the <see cref="Document"/>.
         /// </summary>
         public int RevisionNumber { get; private set; }
 
         /// <summary>
-        /// Gets the document number of the revision.
+        /// Gets the <see cref="Document.DocumentNumber"/> number of the <see cref="Revision"/>.
         /// </summary>
         public string DocumentNumber => Document.RevisionDocumentNumber(RevisionNumber);
 
         /// <summary>
-        /// Gets the document name of the revision.
+        /// Gets the <see cref="Document.DocumentName"/> of the <see cref="Revision"/>.
         /// </summary>
         public string DocumentName => Document.RevisionDocumentName(RevisionNumber);
 
         /// <summary>
-        /// Gets the status of the revision.
+        /// Gets the <see cref="RevisionStatus"/> of the <see cref="Revision"/>.
         /// </summary>
         public RevisionStatus Status { get; private set; }
 
         /// <summary>
-        /// Gets or sets the draft <see cref="File"/> for the revision.
+        /// Gets or sets the draft <see cref="File"/> for the <see cref="Revision"/>.
         /// </summary>
         public virtual File DraftFile { get; set; }
 
         /// <summary>
-        /// Gets or sets the published <see cref="File"/> for the revision.
+        /// Gets or sets the published <see cref="File"/> for the <see cref="Revision"/>.
         /// </summary>
         public virtual File PublishedFile { get; set; }
 
         /// <summary>
-        /// Gets or sets the original published <see cref="File"/> (before conversion to PDF) for the revision.
+        /// Gets or sets the original published <see cref="File"/> (before conversion to PDF) for the <see cref="Revision"/>.
         /// </summary>
         public virtual File PublishedOriginalFile { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="Classification"/> of the revision.
+        /// Gets or sets the <see cref="Classification"/> of the <see cref="Revision"/>.
         /// </summary>
         public virtual Classification Classification
         {
@@ -176,7 +177,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="Releasability"/> of the revision.
+        /// Gets or sets the <see cref="Releasability"/> of the <see cref="Revision"/>.
         /// </summary>
         public virtual Releasability Releasability
         {
@@ -197,17 +198,17 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the document this revision belongs to.
+        /// Gets the <see cref="Document"/> this <see cref="Revision"/> belongs to.
         /// </summary>
         public virtual Document Document { get; private set; }
 
         /// <summary>
-        /// Gets or sets all collaborations for this revision.
+        /// Gets or sets all collaborations for this <see cref="Revision"/>.
         /// </summary>
         public virtual ICollection<DocumentCollaboration> Collaborations { get; set; }
 
         /// <summary>
-        /// Gets the active collaboration for the revision (or null if one does not exist).
+        /// Gets the active <see cref="DocumentCollaboration"/> for the <see cref="Revision"/> (or null if one does not exist).
         /// </summary>
         public DocumentCollaboration ActiveCollaboration
         {
@@ -226,12 +227,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets a value indicating whether the revision is the first revision for a document.
+        /// Gets a value indicating whether the <see cref="Revision"/> is the first <see cref="Revision"/> for a <see cref="Document"/>.
         /// </summary>
         public bool IsInitialRevision => RevisionNumber == InitialRevisionNumber;
 
         /// <summary>
-        /// Gets a value indicating whether this revision is the latest revision.
+        /// Gets a value indicating whether this <see cref="Revision"/> is the latest <see cref="Revision"/>.
         /// </summary>
         public bool IsLatestRevision
         {
@@ -263,11 +264,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Sets the date the revision was approved.
-        /// As the date is set when the <see cref="RevisionStatus"/> is set to approved, the <see cref="Status"/>
-        /// is also set to Approved.
+        /// Sets to <see cref="RevisionStatus.Approved"/> and the date of the approval.
         /// </summary>
-        /// <param name="approvedDate">The date that the revision was approved.</param>
+        /// <param name="approvedDate">The date that the <see cref="Revision"/> was <see cref="RevisionStatus.Approved"/>.</param>
         public void SetToApproved(DateTime approvedDate)
         {
             Status = RevisionStatus.Approved;
@@ -275,7 +274,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Sets the status of the revision to <see cref="RevisionStatus.ApprovedForComments"/>.
+        /// Set to <see cref="RevisionStatus.ApprovedForComments"/>.
         /// </summary>
         public void SetToApprovedForComments()
         {
@@ -283,7 +282,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Rejects the revision sending it back to draft
+        /// Set to <see cref="RevisionStatus.ApprovalPending"/>.
         /// </summary>
         public void SetToDraft()
         {
@@ -291,7 +290,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Request that the document is published
+        /// Set to <see cref="RevisionStatus.ApprovalPending"/>.
         /// </summary>
         public void SetToApprovalPending()
         {
@@ -299,7 +298,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Set to start collaboration
+        /// Set to <see cref="RevisionStatus.UnderCollaboration"/>.
         /// </summary>
         public void SetToUnderCollaboration()
         {
@@ -307,7 +306,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Set to Under Review
+        /// Set to <see cref="RevisionStatus.UnderReview"/>.
         /// </summary>
         public void SetToUnderReview()
         {

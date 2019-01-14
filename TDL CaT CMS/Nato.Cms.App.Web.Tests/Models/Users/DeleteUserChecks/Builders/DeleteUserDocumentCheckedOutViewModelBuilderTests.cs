@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private Mock<IDocumentService> _mockDocumentService;
 
         /// <summary>
-        /// <see cref="User"/> with documents checked out to them.
+        /// <see cref="User"/> with <see cref="Document"/>(s) checked out to them.
         /// </summary>
         private User _checkOutUser;
 
@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.Build()"/> with calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.SetUser(User)"/>, it throws a <see cref="BuilderException"/>.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.Build()"/> without calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.SetUser(User)"/>, it throws a <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
         public void Build_WithoutCallingSetUser_ThrowsBuilderException()
@@ -144,7 +144,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.Build()"/>, given a <see cref="User"/> that has documents checked out to them, it returns a view model with actions required.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.Build()"/>, given a <see cref="User"/> that has <see cref="Document"/>(s) checked out to them, it returns a <see cref="DeleteUserDocumentCheckedOutViewModel"/> with actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserThatHasDocumentsCheckedOut_ReturnsViewModelWithActionsRequired()
@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.Build()"/>, given a <see cref="User"/> that has no documents checked out to them, it returns a view model with no actions required.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.Build()"/>, given a <see cref="User"/> that has no <see cref="Document"/>(s) checked out to them, it returns a <see cref="DeleteUserDocumentCheckedOutViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserThatHasNoDocumentsCheckedOut_ReturnsViewModelWithNoActionsRequired()
@@ -178,7 +178,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.SetDomainModel(DeleteUserDocumentCheckedOutRequest)"/>, given a domain model, it builds the <see cref="DeleteUserDocumentCheckedOutViewModel"/> using the domain model.
+        /// Ensures that when calling <see cref="DeleteUserDocumentCheckedOutViewModelBuilder.SetDomainModel(DeleteUserDocumentCheckedOutRequest)"/>, given a domain model, it builds the <see cref="DeleteUserDocumentCheckedOutViewModel"/> using the <see cref="DeleteUserDocumentCheckedOutRequest"/>.
         /// </summary>
         [TestMethod]
         public void Build_GivenDomainModel_BuildsViewModelUsingDomainModel()

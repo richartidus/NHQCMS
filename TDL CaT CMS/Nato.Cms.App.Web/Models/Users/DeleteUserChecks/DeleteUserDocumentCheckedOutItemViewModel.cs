@@ -7,14 +7,14 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
-    /// View model for viewing a single document that the <see cref="User"/> being deleted has checked out to them.
+    /// View model for viewing a single <see cref="Document"/> that the <see cref="User"/> being deleted has checked out to them.
     /// </summary>
     public class DeleteUserDocumentCheckedOutItemViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentCheckedOutItemViewModel"/> class.
         /// </summary>
-        /// <param name="document">The document to initialize the view model with.</param>
+        /// <param name="document">The <see cref="Document"/> to initialize the view model with.</param>
         public DeleteUserDocumentCheckedOutItemViewModel(Document document)
         {
             document.EnsureNotNull(nameof(document));
@@ -35,34 +35,34 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets the Id of the document.
+        /// Gets the Id of the <see cref="Document"/>.
         /// </summary>
         [Required]
         public int? DocumentId { get; private set; }
 
         /// <summary>
-        /// Gets the Id of the user that the document is checked out to.
+        /// Gets the Id of the <see cref="User"/> that the <see cref="Document"/> is checked out to.
         /// </summary>
         [Required]
         public int? CheckedOutUserId { get; internal set; }
 
         /// <summary>
-        /// Gets the name of the document.
+        /// Gets the name of the <see cref="Document"/>.
         /// </summary>
         public string DocumentName { get; private set; }
 
         /// <summary>
-        /// Gets the name of the <see cref="Group"/> that the document belongs to.
+        /// Gets the name of the <see cref="Group"/> that the <see cref="Document"/> belongs to.
         /// </summary>
         public string GroupName { get; private set; }
 
         /// <summary>
-        /// Gets the paper type of the document.
+        /// Gets the paper type of the <see cref="Document"/>.
         /// </summary>
         public string PaperType { get; private set; }
 
         /// <summary>
-        /// Gets the revision status of the document.
+        /// Gets the <see cref="RevisionStatus"/> of the <see cref="Document"/>.
         /// </summary>
         public string Status { get; private set; }
     }

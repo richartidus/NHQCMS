@@ -34,10 +34,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Method to find and return all of the documents that are checked out to the given user.
+        /// Method to find and return all of the <see cref="Document"/>(s) that are checked out to the given <see cref="User"/>.
         /// </summary>
-        /// <param name="user">The user to get all the checked out documents for.</param>
-        /// <returns>All the documents that are checked out to the user.</returns>
+        /// <param name="user">The <see cref="User"/> to get all the checked out <see cref="Document"/>(s) for.</param>
+        /// <returns>All the <see cref="Document"/>(s) that are checked out to the <see cref="User"/>.</returns>
         public IEnumerable<Document> GetCheckedOutDocumentsForUser(User user)
         {
             user.EnsureNotNull(nameof(user));

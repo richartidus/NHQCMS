@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerValidator.CanBeDeleted(User)"/> given <see cref="User"/> that is last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/> it returns <see langword="false"/>.
+        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerValidator.CanBeDeleted(User)"/> given <see cref="User"/> that is last <see cref="AccountRole.GroupManager"/> of any <see cref="Group"/> it returns <see langword="false"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsGroupLastManager_ReturnsFalse()
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerValidator.CanBeDeleted(User)"></see> given <see cref="User"/> that is not last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/> it returns <see langword="true"/>.
+        /// Ensures that when calling <see cref="DeleteUserLastGroupManagerValidator.CanBeDeleted(User)"></see> given <see cref="User"/> that is not last <see cref="AccountRole.GroupManager"/> of any <see cref="Group"/> it returns <see langword="true"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsNotGroupLastManager_ReturnsTrue()
