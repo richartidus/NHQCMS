@@ -66,20 +66,20 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets a value indicating whether an action is required.
         /// </summary>
-        public override bool RequiresAction
+        public override bool CanBeDeleted
         {
             get
             {
                 var actions = new List<bool>()
                 {
-                    IsDirector == true,
-                    IsDeputyDirector == true,
-                    IsNationalCoViceChairman == true,
-                    IsDgims == true,
-                    IsLastiHubPublishingMember == true
+                    IsDirector == false,
+                    IsDeputyDirector == false,
+                    IsNationalCoViceChairman == false,
+                    IsDgims == false,
+                    IsLastiHubPublishingMember == false
                 };
 
-                return actions.Any(action => action);
+                return actions.All(action => action);
             }
         }
 

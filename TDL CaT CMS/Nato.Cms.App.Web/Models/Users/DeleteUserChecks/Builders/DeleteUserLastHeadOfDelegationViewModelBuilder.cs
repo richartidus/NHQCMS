@@ -7,7 +7,6 @@ using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
@@ -16,11 +15,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     /// </summary>
     public class DeleteUserLastHeadOfDelegationViewModelBuilder : IDeleteUserLastHeadOfDelegationViewModelBuilder
     {
-        /// <summary>
-        /// The validator to check the details from.
-        /// </summary>
-        private readonly IDeleteUserLastHeadOfDelegationValidator _validator;
-
         /// <summary>
         /// Service for deleting users.
         /// </summary>
@@ -49,18 +43,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="validator">The validator to get the check details from.</param>
         /// <param name="deleteUserService">Service for deleting a user.</param>
         /// <param name="groupService">Service to interact with <see cref="Group"/> entities.</param>
         /// <param name="accountService">Service to interact with <see cref="Account"/> entities.</param>
         public DeleteUserLastHeadOfDelegationViewModelBuilder(
-            IDeleteUserLastHeadOfDelegationValidator validator,
             IDeleteUserService deleteUserService,
             IGroupService groupService,
             IAccountService accountService)
         {
-            _validator = validator
-                ?? throw new ArgumentNullException(nameof(validator), "Cannot be null");
             _deleteUserService = deleteUserService
                 ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
             _groupService = groupService
@@ -105,13 +95,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             {
                 viewModel = new DeleteUserLastHeadOfDelegationViewModel()
                 {
-                    UserId = _user.Id
+                    UserId = _user.Id,
+                    Groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.HeadOfDelegation)
+                        .Select(group => new DeleteUserLastHeadOfDelegationItemViewModel(group))
                 };
-                if (_validator.IsValid(_user) == false)
-                {
-                    viewModel.Groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.HeadOfDelegation)
-                        .Select(group => new DeleteUserLastHeadOfDelegationItemViewModel(group));
-                }
             }
             else
             {

@@ -13,7 +13,6 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -39,11 +38,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private Mock<IAccountService> _mockAccountService;
 
         /// <summary>
-        /// Mock <see cref="IDeleteUserLastGroupManagerValidator"/> for use in tests.
-        /// </summary>
-        private Mock<IDeleteUserLastGroupManagerValidator> _mockLastGroupManagerValidator;
-
-        /// <summary>
         /// The last group manager of all the <see cref="Group"/>(s) for use in tests.
         /// </summary>
         private User _lastGroupManager;
@@ -64,7 +58,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestInitialize]
         public void Initialize()
         {
-            _mockLastGroupManagerValidator = new Mock<IDeleteUserLastGroupManagerValidator>();
             _mockDeleteUserService = new Mock<IDeleteUserService>();
             _mockGroupService = new Mock<IGroupService>();
             _mockAccountService = new Mock<IAccountService>();
@@ -86,23 +79,23 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_lastGroupManager, AccountRole.GroupManager)).Returns(groups.AsQueryable());
             _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_notLastGroupManager, AccountRole.GroupManager)).Returns(emptyGroupObject.AsQueryable());
             _mockGroupService.Setup(s => s.GetAll(true)).Returns(groups.AsQueryable());
-            _builderToTest = new DeleteUserLastGroupManagerViewModelBuilder(_mockLastGroupManagerValidator.Object, _mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
+            _builderToTest = new DeleteUserLastGroupManagerViewModelBuilder(_mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserLastGroupManagerViewModelBuilder"/> and giving it null <see cref="IDeleteUserLastGroupManagerValidator"/> it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserLastGroupManagerViewModelBuilder"/> and giving it null <see cref="IDeleteUserService"/> it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullDeleteUserLastGroupManagerValidator_ThrowsArgumentNullException()
+        public void InstantiateBuilder_GivenNullDeleteUserService_ThrowsArgumentNullException()
         {
             try
             {
-                var builder = new DeleteUserLastGroupManagerViewModelBuilder(null, _mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
+                var builder = new DeleteUserLastGroupManagerViewModelBuilder(null, _mockGroupService.Object, _mockAccountService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("validator", ex.ParamName);
+                Assert.AreEqual("deleteUserService", ex.ParamName);
             }
         }
 
@@ -114,29 +107,12 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserLastGroupManagerViewModelBuilder(_mockLastGroupManagerValidator.Object, _mockDeleteUserService.Object, null, _mockAccountService.Object);
+                var builder = new DeleteUserLastGroupManagerViewModelBuilder(_mockDeleteUserService.Object, null, _mockAccountService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("groupService", ex.ParamName);
-            }
-        }
-
-        /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserLastGroupManagerViewModelBuilder"/> and giving it null <see cref="IDeleteUserService"/> it throws an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void InstantiateBuilder_GivenNullDeleteUserService_ThrowsArgumentNullException()
-        {
-            try
-            {
-                var builder = new DeleteUserLastGroupManagerViewModelBuilder(_mockLastGroupManagerValidator.Object, null, _mockGroupService.Object, _mockAccountService.Object);
-                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("deleteUserService", ex.ParamName);
             }
         }
 
@@ -148,7 +124,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserLastGroupManagerViewModelBuilder(_mockLastGroupManagerValidator.Object, _mockDeleteUserService.Object, _mockGroupService.Object, null);
+                var builder = new DeleteUserLastGroupManagerViewModelBuilder(_mockDeleteUserService.Object, _mockGroupService.Object, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
@@ -187,7 +163,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups);
             Assert.AreEqual(viewModel.Groups.Count(), 3);
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -202,7 +178,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
             Assert.AreEqual(0, viewModel.Groups.Count());
-            Assert.IsFalse(viewModel.RequiresAction);
+            Assert.IsTrue(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -219,7 +195,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
             Assert.AreEqual(viewModel.Groups.Count(), 0);
-            Assert.IsFalse(viewModel.RequiresAction);
+            Assert.IsTrue(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -232,10 +208,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(_notLastGroupManager)
                 .SetDomainModel(DeleteUserModels.GetLastGroupManagerRequest(false))
                 .Build();
-            Assert.AreEqual(1, viewModel.ActionsRequired);
+            Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
-            Assert.AreEqual(viewModel.Groups.Count(), 1);
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.AreEqual(viewModel.Groups.Count(), 3);
+            Assert.IsFalse(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -244,7 +220,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// <returns>An instantiated <see cref="DeleteUserLastGroupManagerViewModelBuilder"/>.</returns>
         private DeleteUserLastGroupManagerViewModelBuilder GetInstantiatedBuilder()
         {
-            return new DeleteUserLastGroupManagerViewModelBuilder(_mockLastGroupManagerValidator.Object, _mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
+            return new DeleteUserLastGroupManagerViewModelBuilder(_mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
         }
     }
 }

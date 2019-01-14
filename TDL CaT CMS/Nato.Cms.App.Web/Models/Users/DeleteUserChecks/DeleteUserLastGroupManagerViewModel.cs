@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             deleteUserLastGroupManagerRequest.EnsureNotNull(nameof(deleteUserLastGroupManagerRequest));
 
             UserId = deleteUserLastGroupManagerRequest.UserId;
-            Groups = deleteUserLastGroupManagerRequest.GroupsUserIsLastGroupManagerOf
+            Groups = deleteUserLastGroupManagerRequest.Groups
                 .Select(group => new DeleteUserLastGroupManagerItemViewModel(group));
         }
 
@@ -41,8 +41,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Gets a value indicating whether the <see cref="User"/> is last group manager of any <see cref="Group"/>(s).
         /// </summary>
         /// <returns>Value indicating whether the <see cref="User"/> is last group manager of any <see cref="Group"/>(s)</returns>
-        public override bool RequiresAction => Groups != null
-                    && Groups.Any();
+        public override bool CanBeDeleted => Groups == null
+                    || Groups.Any() == false;
 
         /// <summary>
         /// Gets the number of actions required.

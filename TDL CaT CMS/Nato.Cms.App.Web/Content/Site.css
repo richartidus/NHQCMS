@@ -494,6 +494,11 @@ input[type=file] {
     margin-left: 5px;
 }
 
+.well-delete-user {
+    padding-top: 16px;
+    padding-bottom: 15px;
+}
+
 .date-time-picker-styling {
     position: relative;
 }

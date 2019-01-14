@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             deleteUserLastHeadOfDelegationRequest.EnsureNotNull(nameof(deleteUserLastHeadOfDelegationRequest));
 
             UserId = deleteUserLastHeadOfDelegationRequest.UserId;
-            Groups = deleteUserLastHeadOfDelegationRequest.GroupsUserIsLastHeadOfDelegationOf
+            Groups = deleteUserLastHeadOfDelegationRequest.Groups
                 .Select(group => new DeleteUserLastHeadOfDelegationItemViewModel(group));
         }
 
@@ -42,8 +42,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Gets a value indicating whether the <see cref="User"/> is the last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/>.
         /// </summary>
         /// <returns>Value indicating whether the <see cref="User"/> is the last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/>.</returns>
-        public override bool RequiresAction => Groups != null
-                    && Groups.Any();
+        public override bool CanBeDeleted => Groups == null
+                    || Groups.Any() == false;
 
         /// <summary>
         /// Gets the number of actions required.

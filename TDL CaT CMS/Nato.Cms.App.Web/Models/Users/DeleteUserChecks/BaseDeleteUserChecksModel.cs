@@ -22,6 +22,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets a value indicating whether an action is required.
         /// </summary>
-        public abstract bool RequiresAction { get; }
+        public abstract bool CanBeDeleted { get; }
     }
 }

@@ -18,17 +18,17 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         /// <summary>
         /// Gets or sets the <see cref="Group"/>s where the <see cref="User"/> is the last group manager.
         /// </summary>
-        public IEnumerable<Group> GroupsUserIsLastGroupManagerOf { get; set; }
+        public IEnumerable<Group> Groups { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether an action is required.
         /// </summary>
-        public override bool IsValid
+        public override bool CanBeDeleted
         {
             get
             {
-                return GroupsUserIsLastGroupManagerOf == null
-                    || GroupsUserIsLastGroupManagerOf.Count() == 0;
+                return Groups == null
+                    || Groups.Count() == 0;
             }
         }
     }

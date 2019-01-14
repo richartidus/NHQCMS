@@ -1,11 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -18,10 +16,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Initializes a new instance of the <see cref="UserService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
-        /// <param name="deleteUserRequestBuilder">Builder for building a <see cref="DeleteUserRequest"/>.</param>
         public UserService(
-            UnitOfWork unitOfWork,
-            IDeleteUserRequestBuilder deleteUserRequestBuilder)
+            UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
         }

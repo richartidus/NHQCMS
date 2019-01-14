@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             var groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.GroupManager);
             return new DeleteUserLastGroupManagerRequest()
             {
-                GroupsUserIsLastGroupManagerOf = groups,
+                Groups = groups,
                 UserId = _user.Id
             };
         }

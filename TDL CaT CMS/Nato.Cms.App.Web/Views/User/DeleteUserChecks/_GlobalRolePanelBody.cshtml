@@ -8,7 +8,7 @@
     @if (Model.IsDirector)
     {
         <div class="alert alert-danger" role="alert">
-            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User has the Director role
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user has the Director role
                 @Ajax.ModalLink(
                     "Resolve",
                     "Assign new Director",
@@ -21,7 +21,7 @@
     else
     {
         <div class="alert alert-success" role="alert">
-            <span class="glyphicon glyphicon-ok"></span> User does not have the Director role
+            <span class="glyphicon glyphicon-ok"></span> The user does not have the Director role
             
         </div>
     }
@@ -30,7 +30,7 @@
     @if (Model.IsDeputyDirector)
     {
         <div class="alert alert-danger" role="alert">
-            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User has the Deputy Director role
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user has the Deputy Director role
             @Ajax.ModalLink(
                 "Resolve",
                 "Assign new Deputy Director",
@@ -43,7 +43,7 @@
     else
     {
         <div class="alert alert-success" role="alert">
-            <span class="glyphicon glyphicon-ok"></span> User does not have the Deputy Director role
+            <span class="glyphicon glyphicon-ok"></span> The user does not have the Deputy Director role
         </div>
     }
 </div>
@@ -51,7 +51,7 @@
     @if (Model.IsNationalCoViceChairman)
     {
         <div class="alert alert-danger" role="alert">
-            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User has the National Co Vice Chairman role
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user has the National Co Vice Chairman role
             @Ajax.ModalLink(
                 "Resolve",
                 "Assign new National Co Vice Chairman",
@@ -64,7 +64,7 @@
     else
     {
         <div class="alert alert-success" role="alert">
-            <span class="glyphicon glyphicon-ok"></span> User does not have the National Co Vice Chairman role
+            <span class="glyphicon glyphicon-ok"></span> The user does not have the National Co Vice Chairman role
         </div>
     }
 </div>
@@ -72,7 +72,7 @@
     @if (Model.IsDgims)
     {
         <div class="alert alert-danger" role="alert">
-            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User has the Dgims role
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user has the Dgims role
             @Ajax.ModalLink(
                 "Resolve",
                 "Assign new Dgims",
@@ -85,7 +85,7 @@
     else
     {
         <div class="alert alert-success" role="alert">
-            <span class="glyphicon glyphicon-ok"></span> User does not have the Dgims role
+            <span class="glyphicon glyphicon-ok"></span> The user does not have the Dgims role
         </div>
     }
 </div>
@@ -93,7 +93,7 @@
     @if (Model.IsLastiHubPublishingMember)
     {
         <div class="alert alert-danger" role="alert">
-            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> User is the last member of iHub Publishing
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user is the last member of iHub Publishing
             @Ajax.ModalLink(
                 "Resolve",
                 "Assign new iHub Publisher",
@@ -106,7 +106,7 @@
     else
     {
         <div class="alert alert-success" role="alert">
-            <span class="glyphicon glyphicon-ok"></span> User is not the last member of iHub Publishing
+            <span class="glyphicon glyphicon-ok"></span> The user is not the last member of iHub Publishing
         </div>
     }
 </div>
