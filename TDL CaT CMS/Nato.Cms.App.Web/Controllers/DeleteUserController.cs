@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IBranchService _branchService;
 
         /// <summary>
-        /// Service for interaction with document revisions in the sharepoint.
+        /// Service for interaction with <see cref="Document.Revisions"/> in the sharepoint.
         /// </summary>
         private readonly IDocumentRevisionService _documentRevisionService;
 
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDeleteUserMeetingAttendeeViewModelBuilder _meetingAttendeeViewModelBuilder;
 
         /// <summary>
-        /// The validator to ensure that the user can be deleted.
+        /// The validator to ensure that the <see cref="User"/> can be deleted.
         /// </summary>
         private readonly IDeleteUserRequestValidator _deleteUserValidator;
 
@@ -141,17 +141,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
-        /// <param name="groupService">Service</param>
+        /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
         /// <param name="cmsGlobalRoleService">Service for interaction with <see cref="CmsGlobalRole"/> entities.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
-        /// <param name="assignNewGlobalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new global role holder.</param>
-        /// <param name="assignNewDocumentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new document originator.</param>
-        /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new head of branch.</param>
-        /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new group manager.</param>
-        /// <param name="assignNewHeadOfDelegationViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new head of delegation.</param>
+        /// <param name="assignNewGlobalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="CmsGlobalRole"/>.</param>
+        /// <param name="assignNewDocumentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="ImsDocument.OriginatingUser"/>.</param>
+        /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="Branch.BranchHead"/>.</param>
+        /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="AccountRole.GroupManager"/>.</param>
+        /// <param name="assignNewHeadOfDelegationViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="AccountRole.HeadOfDelegation"/>.</param>
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
-        /// <param name="documentRevisionService">Service for interaction with document revisions in the sharepoint.</param>
+        /// <param name="documentRevisionService">Service for interaction with <see cref="Document.Revisions"/> in the sharepoint.</param>
         /// <param name="documentService">Service for interaction with <see cref="Document"/> entities.</param>
         /// <param name="globalRoleHolderViewModelBuilder">Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</param>
         /// <param name="documentOriginatorViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
@@ -160,7 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="lastHeadOfDelegationViewModelBuilder">Builder for building a <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.</param>
         /// <param name="documentCheckedOutViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutViewModel"/>.</param>
         /// <param name="meetingAttendeeViewModelBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.</param>
-        /// <param name="deleteUserValidator">The validator to ensure that the user can be deleted.</param>
+        /// <param name="deleteUserValidator">The validator to ensure that the <see cref="User"/> can be deleted.</param>
         /// <param name="deleteUserChecksViewModelBuilder">Builder for building a <see cref="DeleteUserChecksViewModel"/>.</param>
         public DeleteUserController(
             ILogger logger,
@@ -236,10 +236,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the delete user checks modal.
+        /// Method for getting the _DeleteUserChecksModal.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> to delete.</param>
-        /// <returns>The delete <see cref="User"/> checks modal.</returns>
+        /// <returns>The modal contents.</returns>
         [HttpGet]
         public ActionResult DeleteUserChecks(int userId)
         {
@@ -254,10 +254,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the global role holder panel.
+        /// Method for getting the _GlobalRoleHolderPanel.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>The global role holder panel.</returns>
+        /// <returns>The panel contents.</returns>
         [HttpGet]
         public ActionResult GetGlobalRolePanel(int userId)
         {
@@ -272,10 +272,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the document originator panel.
+        /// Method for getting the _DocumentOriginatorPanel.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>The document originator panel.</returns>
+        /// <returns>The panel contents.</returns>
         [HttpGet]
         public ActionResult GetDocumentOriginatorPanel(int userId)
         {
@@ -290,10 +290,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the head of branch panel.
+        /// Method for getting the _HeadOfBranchPanel.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>The head of branch panel.</returns>
+        /// <returns>The panel contents.</returns>
         [HttpGet]
         public ActionResult GetHeadOfBranchPanel(int userId)
         {
@@ -308,10 +308,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the last group manager panel.
+        /// Method for getting the _LastGroupManagerPanel.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>The last group manager panel.</returns>
+        /// <returns>The panel contents.</returns>
         [HttpGet]
         public ActionResult GetLastGroupManagerPanel(int userId)
         {
@@ -326,10 +326,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the last head of delegation panel.
+        /// Method for getting the _LastHeadOfDelegationPanel.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>The last head of delegation panel.</returns>
+        /// <returns>The panel contents.</returns>
         [HttpGet]
         public ActionResult GetLastHeadOfDelegationPanel(int userId)
         {
@@ -344,10 +344,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the document checked out panel.
+        /// Method for getting the _DocumentCheckedOutPanel.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>The document checked out panel.</returns>
+        /// <returns>The panel contents.</returns>
         [HttpGet]
         public ActionResult GetDocumentCheckedOutPanel(int userId)
         {
@@ -362,9 +362,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the ForceDiscardModal to force a discard on a checked out document.
+        /// Method for getting the _ForceDiscardModal to force a discard on a checked out <see cref="Document"/>.
         /// </summary>
-        /// <param name="id">The Id of the document that is having their check out discarded.</param>
+        /// <param name="id">The Id of the <see cref="Document"/> that is having their check out discarded.</param>
         /// <returns>The modal contents.</returns>
         [HttpGet]
         public ActionResult ForceDiscardCheckOut(int id)
@@ -391,9 +391,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for forcing a discard on a checked out <see cref="Document"/>.
         /// </summary>
-        /// <param name="documentId">The Id of the document to discard the check out for.</param>
-        /// <param name="userId">The Id of the user that the document is checked out.</param>
-        /// <returns>The delete user checks modal.</returns>
+        /// <param name="documentId">The Id of the <see cref="Document"/> to discard the check out for.</param>
+        /// <param name="userId">The Id of the <see cref="User"/> that the <see cref="Document"/> is checked out.</param>
+        /// <returns>The _DeleteUserChecksModal.</returns>
         [HttpGet]
         public ActionResult ForceCheckOutDocument(int documentId, int userId)
         {
@@ -414,10 +414,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the confirm delete modal for deleting a <see cref="User"/>.
+        /// Gets the _ConfirmDeleteUserModal for deleting a <see cref="User"/>.
         /// </summary>
         /// <param name="id">The Id of the <see cref="User"/> to delete.</param>
-        /// <returns>A partial view.</returns>
+        /// <returns>The modal contents.</returns>
         [HttpGet]
         public ActionResult ConfirmDeleteUser(int id)
         {
@@ -430,7 +430,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for deleting a <see cref="User"/>.
         /// </summary>
-        /// <param name="viewModel">The view model to get the <see cref="User"/> details from.</param>
+        /// <param name="viewModel">The <see cref="DeleteUserViewModel"/> to get the <see cref="User"/> details from.</param>
         /// <returns>ActionResult.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
@@ -467,10 +467,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the assign new global role holder modal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting the _AssignNewGlobalRoleHolderPanel to assign a new <see cref="User"/>.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <param name="context">The context in which to reassign the global role holder.</param>
+        /// <param name="context">The context in which to reassign the <see cref="CmsGlobalRole"/> holder.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewGlobalRoleUser(int userId, AssignNewUserContext context)
@@ -492,8 +492,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for assigning a new <see cref="User"/> to a <see cref="CmsGlobalRole"/>.
         /// </summary>
-        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
-        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the new <see cref="User"/> details from.</param>
+        /// <returns>_DeleteUserChecksModal.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         public ActionResult AssignNewGlobalRoleUser(AssignNewUserViewModel viewModel)
@@ -519,10 +519,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting assign new head of branch modal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting _AssignNewHeadOfBranchModal to assign a new <see cref="User"/> based on the context.
         /// </summary>
         /// <param name="branchId">The Id of the <see cref="Branch"/> to assign a new <see cref="Branch.BranchHead"/> for.</param>
-        /// <returns>Modal contents.</returns>
+        /// <returns>The modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewBranchHeadUser(int branchId)
         {
@@ -538,8 +538,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for assigning a new <see cref="User"/> as a new <see cref="Branch.BranchHead"/>.
         /// </summary>
-        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
-        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the new <see cref="User"/> details from.</param>
+        /// <returns>_DeleteUserChecksModal.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         public ActionResult AssignNewHeadOfBranchUser(AssignNewUserViewModel viewModel)
@@ -562,11 +562,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting assign new group manager modal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting _AssignNewGroupManagerModal to assign a new <see cref="User"/>.
         /// </summary>
         /// <param name="groupId">The Id of the <see cref="Group"/> to assign a new <see cref="AccountRole.GroupManager"/> for.</param>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>Modal contents.</returns>
+        /// <returns>The modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewGroupManagerUser(int groupId, int userId)
         {
@@ -583,8 +583,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for assigning a new <see cref="User"/> as a new <see cref="AccountRole.GroupManager"/>.
         /// </summary>
-        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
-        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the new <see cref="User"/> details from.</param>
+        /// <returns>_DeleteUserChecksModal.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         public ActionResult AssignNewGroupManagerUser(AssignNewUserViewModel viewModel)
@@ -607,11 +607,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting assign new head of delegation modal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting _AssignNewHeadOfDelegationModal to assign a new <see cref="User"/>.
         /// </summary>
         /// <param name="groupId">The Id of the <see cref="Group"/> to assign a new <see cref="AccountRole.HeadOfDelegation"/> for.</param>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>Modal contents.</returns>
+        /// <returns>The modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewHeadOfDelegationUser(int groupId, int userId)
         {
@@ -628,8 +628,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Method for assigning a new <see cref="User"/> as a new <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
-        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
-        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the new <see cref="User"/> details from.</param>
+        /// <returns>_DeleteUserChecksModal.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         public ActionResult AssignNewHeadOfDelegationUser(AssignNewUserViewModel viewModel)
@@ -652,10 +652,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the assign new document originator modal to assign a new <see cref="User"/> based on the context.
+        /// Method for getting the _AssignNewDocumentOriginatorModal to assign a new <see cref="User"/>.
         /// </summary>
-        /// <param name="documentId">The Id of the <see cref="ImsDocument"/> to assign a new originator for.</param>
-        /// <returns>Modal contents.</returns>
+        /// <param name="documentId">The Id of the <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> for.</param>
+        /// <returns>The modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewDocumentOriginatorUser(int documentId)
         {
@@ -669,10 +669,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for assigning a new <see cref="User"/> to a document as an originator.
+        /// Method for assigning a new <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
-        /// <param name="viewModel">The view model to get the new <see cref="User"/> details from.</param>
-        /// <returns>Delete <see cref="User"/> checks modal.</returns>
+        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the new <see cref="User"/> details from.</param>
+        /// <returns>_DeleteUserChecksModal.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         public ActionResult AssignNewDocumentOriginatorUser(AssignNewUserViewModel viewModel)
