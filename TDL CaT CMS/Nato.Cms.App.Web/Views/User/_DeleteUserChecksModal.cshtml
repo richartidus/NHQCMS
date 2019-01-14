@@ -8,21 +8,54 @@
         <h4>Prerequisite Checks</h4>
         <hr />
         <div id="deleteUserEditor"
-            data-originator-of-collaboration-panel-endpoint="@Url.Action("GetOriginatorOfCollaborationPanel", "DeleteUser", new { userId = Model.UserId })">
+             data-global-role-panel-endpoint="@Url.Action(" GetGlobalRolePanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-document-originator-panel-endpoint="@Url.Action(" GetDocumentOriginatorPanel", "DeleteUser" , new { userId=Model.UserId})"
+             data-head-of-branch-panel-endpoint="@Url.Action(" GetHeadOfBranchPanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-last-group-manager-panel-endpoint="@Url.Action(" GetLastGroupManagerPanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-last-head-of-delegation-panel-endpoint="@Url.Action(" GetLastHeadOfDelegationPanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-document-checked-out-panel-endpoint="@Url.Action(" GetDocumentCheckedOutPanel", "DeleteUser" , new { userId=Model.UserId })"
+             data-originator-of-collaboration-panel-endpoint="@Url.Action("GetOriginatorOfCollaborationPanel", "DeleteUser", new { userId = Model.UserId })">
             <div class="row">
-                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", Model.GlobalRoleHolderViewModel); }
+                <div id="globalRolePanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                    </div>
+                </div>
             </div>
             <div class="row">
-                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", Model.DocumentOriginatorViewModel); }
+                <div id="documentOriginatorPanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                    </div>
+                </div>
             </div>
             <div class="row">
-                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", Model.HeadOfBranchViewModel); }
+                <div id="headOfBranchPanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                    </div>
+                </div>
             </div>
             <div class="row">
-                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_LastGroupManagerPanel.cshtml", Model.LastGroupManagerViewModel); }
+                <div id="lastGroupManagerPanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                    </div>
+                </div>
             </div>
             <div class="row">
-                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_LastHeadOfDelegationPanel.cshtml", Model.LastHeadOfDelegationViewModel); }
+                <div id="lastHeadOfDelegationPanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div id="documentCheckedOutPanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                    </div>
+                </div>
             </div>
             <div class="row">
                 <div id="originatorOfCollaborationPanel">
@@ -64,8 +97,6 @@
         new { userId = Model.UserId },
         new { @class = "btn btn-danger", @id = "confirmDeleteUserButton", @disabled = "disabled" })
 </div>
-
-@Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
     $(document).ready(function () {

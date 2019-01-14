@@ -11,6 +11,55 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
     public interface IDeleteUserService
     {
         /// <summary>
+        /// Method for getting the <see cref="DeleteUserGlobalRoleRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserGlobalRoleRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserGlobalRoleRequest"/>.</returns>
+        DeleteUserGlobalRoleRequest GetGlobalRoleRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserDocumentOriginatorRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentOriginatorRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserDocumentOriginatorRequest"/>.</returns>
+        DeleteUserDocumentOriginatorRequest GetDocumentOriginatorRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserHeadOfBranchRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserHeadOfBranchRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserHeadOfBranchRequest"/>.</returns>
+        DeleteUserHeadOfBranchRequest GetHeadOfBranchRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserLastGroupManagerRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserLastGroupManagerRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserLastGroupManagerRequest"/>.</returns>
+        DeleteUserLastGroupManagerRequest GetLastGroupManagerRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserLastHeadOfDelegationRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserLastHeadOfDelegationRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</returns>
+        DeleteUserLastHeadOfDelegationRequest GetLastHeadOfDelegationRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserDocumentCheckedOutRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserDocumentCheckedOutRequest"/>.</returns>
+        DeleteUserDocumentCheckedOutRequest GetDocumentCheckedOutRequest(User user);
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserMeetingAttendeeRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserMeetingAttendeeRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserMeetingAttendeeRequest"/>.</returns>
+        DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(User user);
+
+        /// <summary>
         /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
         /// <param name="imsDocument">The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.</param>
@@ -61,13 +110,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         /// </summary>
         /// <param name="userToDelete">The <see cref="User"/> to delete.</param>
         void DeleteUser(User userToDelete);
-
-        /// <summary>
-        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserRequest"/> for.</param>
-        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
-        DeleteUserRequest GetDeleteUserRequest(User user);
 
         /// <summary>
         /// Method for checking to see if a user can be deleted (I.E. all actions have been resolved).

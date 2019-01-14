@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// </summary>
         /// <param name="user">User being deleted.</param>
         /// <returns>Returns true if <see cref="User"/> is not the last <see cref="AccountRole.GroupManager"/> of the <see cref="Group"/>.</returns>
-        public override bool IsValid(User user)
+        public override bool CanBeDeleted(User user)
         {
             user.EnsureNotNull(nameof(user));
 

@@ -48,10 +48,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private DeleteUserHeadOfBranchViewModelBuilder _builderToTest;
 
         /// <summary>
-        /// Initializes the tests.
+        /// Initialises the tests.
         /// </summary>
         [TestInitialize]
-        public void Initialize()
+        public void Initialise()
         {
             _mockHeadOfBranchValidator = new Mock<IDeleteUserHeadOfBranchValidator>();
             _mockDeleteUserService = new Mock<IDeleteUserService>();
@@ -134,7 +134,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 var builder = GetInstantiatedBuilder()
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown");
-            }catch (BuilderException ex)
+            }
+            catch (BuilderException ex)
             {
                 Assert.AreEqual("_user", ex.ParamName);
             }
@@ -149,11 +150,11 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             var viewModel = _builderToTest
                 .SetUser(_headOfBranch)
                 .Build();
+
             Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.AreEqual(_headOfBranch.Id, viewModel.UserId);
-            Assert.IsNotNull(viewModel.Branches);
-            Assert.AreEqual(viewModel.Branches.Count(), 3);
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.AreEqual(3, viewModel.Branches.Count());
+            Assert.IsFalse(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -166,45 +167,49 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
                 .Build();
+
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.AreEqual(user.Id, viewModel.UserId);
-            Assert.IsNotNull(viewModel.Branches.Count());
-            Assert.AreEqual(viewModel.Branches.Count(), 0);
-            Assert.IsFalse(viewModel.RequiresAction);
+            Assert.AreEqual(0, viewModel.Branches.Count());
+            Assert.IsTrue(viewModel.CanBeDeleted);
         }
 
         /// <summary>
         /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given a valid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
-        public void Build_GivenValidViewModel_ReturnsViewModelWithoutRequiredActions()
+        public void Build_GivenValidDomainModel_ReturnsViewModelWithoutRequiredActions()
         {
             var user = UserModels.GetValidUserWithAccount(2);
+            var domainModel = DeleteUserModels.GetHeadOfBranchRequest(true);
             var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
-                .SetDomainModel(DeleteUserModels.GetHeadOfBranchRequest(true))
+                .SetDomainModel(domainModel)
                 .Build();
+
             Assert.AreEqual(0, viewModel.ActionsRequired);
-            Assert.IsNotNull(viewModel.Branches.Count());
-            Assert.AreEqual(viewModel.Branches.Count(), 0);
-            Assert.IsFalse(viewModel.RequiresAction);
+            Assert.AreEqual(domainModel.UserId, viewModel.UserId);
+            Assert.AreEqual(0, viewModel.Branches.Count());
+            Assert.IsTrue(viewModel.CanBeDeleted);
         }
 
         /// <summary>
         /// Ensures that when calling <see cref="DeleteUserHeadOfBranchViewModelBuilder.Build"/>, given aa invalid <see cref="DeleteUserHeadOfBranchRequest"/>, it returns the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with no actions required.
         /// </summary>
         [TestMethod]
-        public void Build_GivenInValidViewModel_ReturnsViewModelWitRequiredActions()
+        public void Build_GivenInvalidDomainModel_ReturnsViewModelWithRequiredActions()
         {
             var user = UserModels.GetValidUserWithAccount(2);
+            var domainModel = DeleteUserModels.GetHeadOfBranchRequest(false);
             var viewModel = GetInstantiatedBuilder()
                 .SetUser(user)
-                .SetDomainModel(DeleteUserModels.GetHeadOfBranchRequest(false))
+                .SetDomainModel(domainModel)
                 .Build();
-            Assert.AreEqual(1, viewModel.ActionsRequired);
-            Assert.IsNotNull(viewModel.Branches.Count());
-            Assert.AreEqual(1, viewModel.Branches.Count());
-            Assert.IsTrue(viewModel.RequiresAction);
+
+            Assert.AreEqual(3, viewModel.ActionsRequired);
+            Assert.AreEqual(domainModel.UserId, viewModel.UserId);
+            Assert.AreEqual(3, viewModel.Branches.Count());
+            Assert.IsFalse(viewModel.CanBeDeleted);
         }
 
         /// <summary>

@@ -1,9 +1,9 @@
 ﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentOriginatorViewModel
 
-@if (Model.RequiresAction)
+@if (Model.CanBeDeleted == false)
 {
     <div class="panel panel-danger">
-        <div class="panel-heading clearfix documentOriginatorPanel">
+        <div class="panel-heading clearfix">
             <h4 class="panel-title pull-left panel-title-button">
                 <span class="glyphicon glyphicon-remove"></span> Document Originator
                 <a href="#" class="actionsRequired" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
@@ -31,7 +31,7 @@
 else
 {
     <div class="panel panel-success">
-        <div class="panel-heading clearfix documentOriginatorPanel">
+        <div class="panel-heading clearfix">
             <h4 class="panel-title pull-left panel-title-button">
                 <span class="glyphicon glyphicon-ok"></span> Document Originator
             </h4>
@@ -44,7 +44,7 @@ else
         <div class="panel-body collapse" id="documentOriginatorPanelBody">
             <div class="col-md-12">
                 <div class="alert alert-success" role="alert">
-                    <span class="glyphicon glyphicon-ok"></span> User is not an originator of any documents
+                    <span class="glyphicon glyphicon-ok"></span> The user is not an originator of any documents
                 </div>
             </div>
         </div>
@@ -53,6 +53,7 @@ else
 <script type="text/javascript">
     $(document).ready(function () {
         assignEventHandlers();
+        $(document).trigger('deleteUserPanelLoaded', ['documentOriginatorPanel', '@Model.CanBeDeleted']);
     });
 
     function assignEventHandlers() {

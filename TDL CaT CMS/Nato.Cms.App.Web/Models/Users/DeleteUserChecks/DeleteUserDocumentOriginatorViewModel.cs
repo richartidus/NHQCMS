@@ -1,6 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 
@@ -17,10 +17,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <param name="deleteUserDocumentOriginatorRequest">The domain model to initialize the view model with.</param>
         public DeleteUserDocumentOriginatorViewModel(DeleteUserDocumentOriginatorRequest deleteUserDocumentOriginatorRequest)
         {
-            if (deleteUserDocumentOriginatorRequest == null)
-            {
-                throw new ArgumentNullException(nameof(deleteUserDocumentOriginatorRequest), "Cannot be null");
-            }
+            deleteUserDocumentOriginatorRequest.EnsureNotNull(nameof(deleteUserDocumentOriginatorRequest));
 
             UserId = deleteUserDocumentOriginatorRequest.UserId;
             Documents = deleteUserDocumentOriginatorRequest
@@ -44,12 +41,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets a value indicating whether the <see cref="User"/> is an originator of a document.
         /// </summary>
-        public override bool RequiresAction
+        public override bool CanBeDeleted
         {
             get
             {
-                return Documents != null &&
-                    Documents.Any();
+                return Documents == null ||
+                    Documents.Any() == false;
             }
         }
 

@@ -125,7 +125,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             var request = _builderToTest
                 .SetUser(_lastGroupManager)
                 .Build();
-            Assert.IsFalse(request.IsValid);
+            Assert.IsFalse(request.CanBeDeleted);
         }
 
         /// <summary>
@@ -138,7 +138,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             var request = _builderToTest
                 .SetUser(user)
                 .Build();
-            Assert.IsTrue(request.IsValid);
+            Assert.IsTrue(request.CanBeDeleted);
         }
     }
 }
