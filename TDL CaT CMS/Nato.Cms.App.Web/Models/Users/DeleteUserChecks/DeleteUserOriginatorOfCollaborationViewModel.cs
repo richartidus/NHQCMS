@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets a value indicating whether the <see cref="User"/> is <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>.
         /// </summary>
-        public override bool RequiresAction
+        public override bool CanBeDeleted
         {
             get
             {

@@ -193,8 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
             IDeleteUserDocumentCheckedOutViewModelBuilder documentCheckedOutViewModelBuilder,
             IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder,
             IDeleteUserRequestValidator deleteUserValidator,
-            IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder)
-            IGroupService groupService,
+            IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder,
             IDeleteUserOriginatorOfCollaborationViewModelBuilder originatorOfCollaborationViewModelBuilder)
             : base(logger, unitOfWork)
         {

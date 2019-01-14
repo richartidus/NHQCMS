@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// </summary>
         /// <param name="user"><see cref="User"/> being deleted.</param>
         /// <returns>Returns true if <see cref="User"/> is not <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>.</returns>
-        public override bool IsValid(User user)
+        public override bool CanBeDeleted(User user)
         {
             user.EnsureNotNull(nameof(user));
             var isCollaborationOriginator = _collaborationService.GetAll()
