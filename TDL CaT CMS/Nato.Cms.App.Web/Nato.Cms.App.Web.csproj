@@ -1656,6 +1656,7 @@
     <Content Include="Views\User\DeleteUserChecks\_MeetingAttendeePanelBody.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_OriginatorOfCollaborationPanel.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_OriginatorOfCollaborationPanelBody.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_AssignNewOriginatorOfCollaborationModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

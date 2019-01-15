@@ -756,7 +756,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetCollaboration(collaboration)
                 .Build();
 
-            return PartialView("~/Views/User/DeleteUserChecks/_AssignNewDocumentOriginatorModal.cshtml", viewModel);
+            return PartialView("~/Views/User/DeleteUserChecks/_AssignNewOriginatorOfCollaborationModal.cshtml", viewModel);
         }
 
         /// <summary>
