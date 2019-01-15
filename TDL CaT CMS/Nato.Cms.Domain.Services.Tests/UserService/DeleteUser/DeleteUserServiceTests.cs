@@ -196,6 +196,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -676,6 +677,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
