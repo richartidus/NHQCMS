@@ -40,7 +40,8 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             _mockArchivedUserDetailsRepo = new Mock<GenericRepository<ArchivedUserDetails>>();
             _mockArchivedUserDetailsRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ArchivedUserDetails>, ArchivedUserDetails>(
-                new List<ArchivedUserDetails>() {
+                new List<ArchivedUserDetails>()
+                {
                     ArchivedUserDetailsModels.GetArchivedUserDetails(1),
                     ArchivedUserDetailsModels.GetArchivedUserDetails(2),
                     ArchivedUserDetailsModels.GetArchivedUserDetails(3)

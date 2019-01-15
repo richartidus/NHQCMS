@@ -195,18 +195,18 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.IsValid(User)"/> and given a <see cref="User"/> that does have any <see cref="CmsGlobalRole"/>s, it returns true.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that does have any <see cref="CmsGlobalRole"/>s, it returns true.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserWithoutAnyRoles_ReturnsTrue()
         {
             var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
-            Assert.IsTrue(validator.IsValid(user));
+            Assert.IsTrue(validator.CanBeDeleted(user));
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.IsValid(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.Director"/> role, it returns false.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.Director"/> role, it returns false.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserWithDirectorRole_ReturnsFalse()
@@ -217,11 +217,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
             }.AsQueryable());
             var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
-            Assert.IsFalse(validator.IsValid(user));
+            Assert.IsFalse(validator.CanBeDeleted(user));
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.IsValid(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.DeputyDirector"/> role, it returns false.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.DeputyDirector"/> role, it returns false.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserWithDeputyDirectorRole_ReturnsFalse()
@@ -232,11 +232,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
             }.AsQueryable());
             var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
-            Assert.IsFalse(validator.IsValid(user));
+            Assert.IsFalse(validator.CanBeDeleted(user));
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.IsValid(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.NationalCoViceChairman"/> role, it returns false.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.NationalCoViceChairman"/> role, it returns false.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserWithNationalCoViceChairmanRole_ReturnsFalse()
@@ -247,11 +247,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
             }.AsQueryable());
             var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
-            Assert.IsFalse(validator.IsValid(user));
+            Assert.IsFalse(validator.CanBeDeleted(user));
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.IsValid(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.Dgims"/> role, it returns false.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.Dgims"/> role, it returns false.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserWithDgimsRole_ReturnsFalse()
@@ -262,11 +262,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
             }.AsQueryable());
             var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
-            Assert.IsFalse(validator.IsValid(user));
+            Assert.IsFalse(validator.CanBeDeleted(user));
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.IsValid(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.iHubPublishing"/> role but is not the last member of <see cref="GlobalRole.iHubPublishing"/>, it returns true.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.iHubPublishing"/> role but is not the last member of <see cref="GlobalRole.iHubPublishing"/>, it returns true.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserWithIHubPublishingRole_WithManyIHubPublishers_ReturnsTrue()
@@ -278,11 +278,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
             }.AsQueryable());
             var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
-            Assert.IsTrue(validator.IsValid(user));
+            Assert.IsTrue(validator.CanBeDeleted(user));
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.IsValid(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.iHubPublishing"/> role and is the last member of <see cref="GlobalRole.iHubPublishing"/>, it returns false.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that has the <see cref="GlobalRole.iHubPublishing"/> role and is the last member of <see cref="GlobalRole.iHubPublishing"/>, it returns false.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserWithIHubPublishingRole_WithOneIHubPublisher_ReturnsFalse()
@@ -293,7 +293,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
             }.AsQueryable());
             var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
-            Assert.IsFalse(validator.IsValid(user));
+            Assert.IsFalse(validator.CanBeDeleted(user));
         }
     }
 }

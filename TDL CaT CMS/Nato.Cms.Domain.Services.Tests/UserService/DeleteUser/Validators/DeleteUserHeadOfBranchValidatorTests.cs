@@ -68,22 +68,22 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchValidator.IsValid(User)"/> given <see cref="User"/> that is <see cref="Branch.BranchHead"/> it returns <see langword="false"/>.
+        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchValidator.CanBeDeleted(User)"/> given <see cref="User"/> that is <see cref="Branch.BranchHead"/> it returns <see langword="false"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsHeadOfBranch_ReturnsFalse()
         {
-            Assert.IsFalse(_validatorToTest.IsValid(_headOfBranch));
+            Assert.IsFalse(_validatorToTest.CanBeDeleted(_headOfBranch));
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchValidator.IsValid(User)"/> given <see cref="User"/> that is <see cref="Branch.BranchHead"/> it returns <see langword="true"/>.
+        /// Ensures that when calling <see cref="DeleteUserHeadOfBranchValidator.CanBeDeleted(User)"/> given <see cref="User"/> that is <see cref="Branch.BranchHead"/> it returns <see langword="true"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsNotHeadOfBranch_ReturnsTrue()
         {
             var user = UserModels.GetValidUserWithAccount(1);
-            Assert.IsTrue(_validatorToTest.IsValid(user));
+            Assert.IsTrue(_validatorToTest.CanBeDeleted(user));
         }
     }
 }

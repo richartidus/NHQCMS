@@ -16,11 +16,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         DeleteUserChecksViewModelBuilder SetUser(User user);
 
         /// <summary>
-        /// Method for setting the domain model to build the <see cref="DeleteUserChecksViewModel"/> with.
+        /// Method for setting the <see cref="DeleteUserMeetingAttendeeRequest"/> to initialize the view model with.
         /// </summary>
-        /// <param name="deleteUserRequest">The domain model.</param>
+        /// <param name="meetingAttendeeDomainModel">The domain model for the <see cref="DeleteUserMeetingAttendeeViewModel"/>.</param>
         /// <returns>This builder.</returns>
-        DeleteUserChecksViewModelBuilder SetDomainModel(DeleteUserRequest deleteUserRequest);
+        DeleteUserChecksViewModelBuilder SetMeetingAttendeeDomainModel(DeleteUserMeetingAttendeeRequest meetingAttendeeDomainModel);
 
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserChecksViewModel"/>.

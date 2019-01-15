@@ -5,7 +5,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
@@ -14,11 +13,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     /// </summary>
     public class DeleteUserDocumentOriginatorViewModelBuilder : IDeleteUserDocumentOriginatorViewModelBuilder
     {
-        /// <summary>
-        /// The validator to get the check details from.
-        /// </summary>
-        private readonly IDeleteUserDocumentOriginatorValidator _validator;
-
         /// <summary>
         /// Service for deleting a user.
         /// </summary>
@@ -37,14 +31,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentOriginatorViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="deleteUserDocumentOriginatorValidator">The validator to get the check details from.</param>
         /// <param name="deleteUserService">Service for deleting a user.</param>
         public DeleteUserDocumentOriginatorViewModelBuilder(
-            IDeleteUserDocumentOriginatorValidator deleteUserDocumentOriginatorValidator,
             IDeleteUserService deleteUserService)
         {
-            _validator = deleteUserDocumentOriginatorValidator
-                ?? throw new ArgumentNullException(nameof(deleteUserDocumentOriginatorValidator), "Cannot be null");
             _deleteUserService = deleteUserService
                 ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
         }
@@ -84,13 +74,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             {
                 viewModel = new DeleteUserDocumentOriginatorViewModel
                 {
-                    UserId = _user.Id
+                    UserId = _user.Id,
+                    Documents = _deleteUserService.GetOriginatorUserDocuments(_user)
+                        .Select(document => new DeleteUserDocumentOriginatorItemViewModel(document))
                 };
-                if (_validator.IsValid(_user) == false)
-                {
-                    viewModel.Documents = _deleteUserService.GetOriginatorUserDocuments(_user)
-                        .Select(document => new DeleteUserDocumentOriginatorItemViewModel(document));
-                }
             }
             else
             {

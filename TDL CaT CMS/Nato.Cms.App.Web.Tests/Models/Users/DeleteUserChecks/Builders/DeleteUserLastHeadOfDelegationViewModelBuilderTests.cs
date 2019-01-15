@@ -13,7 +13,6 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -39,11 +38,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private Mock<IAccountService> _mockAccountService;
 
         /// <summary>
-        /// Mock <see cref="IDeleteUserLastHeadOfDelegationValidator"/> for use in tests.
-        /// </summary>
-        private Mock<IDeleteUserLastHeadOfDelegationValidator> _mockLastHeadOfDelegationValidator;
-
-        /// <summary>
         /// The last head of delegation of all the <see cref="Group"/>(s) for use in tests.
         /// </summary>
         private User _lastHeadOfDelegation;
@@ -64,7 +58,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestInitialize]
         public void Initialize()
         {
-            _mockLastHeadOfDelegationValidator = new Mock<IDeleteUserLastHeadOfDelegationValidator>();
             _mockDeleteUserService = new Mock<IDeleteUserService>();
             _mockGroupService = new Mock<IGroupService>();
             _mockAccountService = new Mock<IAccountService>();
@@ -86,24 +79,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_lastHeadOfDelegation, AccountRole.HeadOfDelegation)).Returns(groups.AsQueryable());
             _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_notLastHeadOfDelegation, AccountRole.HeadOfDelegation)).Returns(emptyGroupObject.AsQueryable());
             _mockGroupService.Setup(s => s.GetAll(true)).Returns(groups.AsQueryable());
-            _builderToTest = new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockLastHeadOfDelegationValidator.Object, _mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
-        }
-
-        /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserLastHeadOfDelegationViewModelBuilder"/> and giving it null <see cref="IDeleteUserLastHeadOfDelegationValidator"/> it throws an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void InstantiateBuilder_GivenNullDeleteUserLastHeadOfDelegationValidator_ThrowsArgumentNullException()
-        {
-            try
-            {
-                var builder = new DeleteUserLastHeadOfDelegationViewModelBuilder(null, _mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
-                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("validator", ex.ParamName);
-            }
+            _builderToTest = new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
         }
 
         /// <summary>
@@ -114,7 +90,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockLastHeadOfDelegationValidator.Object, _mockDeleteUserService.Object, null, _mockAccountService.Object);
+                var builder = new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockDeleteUserService.Object, null, _mockAccountService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
@@ -131,7 +107,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockLastHeadOfDelegationValidator.Object, null, _mockGroupService.Object, _mockAccountService.Object);
+                var builder = new DeleteUserLastHeadOfDelegationViewModelBuilder(null, _mockGroupService.Object, _mockAccountService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
@@ -148,7 +124,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockLastHeadOfDelegationValidator.Object, _mockDeleteUserService.Object, _mockGroupService.Object, null);
+                var builder = new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockDeleteUserService.Object, _mockGroupService.Object, null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
@@ -187,7 +163,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups);
             Assert.AreEqual(3, viewModel.Groups.Count());
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -202,7 +178,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
             Assert.AreEqual(0, viewModel.Groups.Count());
-            Assert.IsFalse(viewModel.RequiresAction);
+            Assert.IsTrue(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -218,7 +194,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
             Assert.AreEqual(0, viewModel.Groups.Count());
-            Assert.IsFalse(viewModel.RequiresAction);
+            Assert.IsTrue(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -231,10 +207,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .SetUser(_lastHeadOfDelegation)
                 .SetDomainModel(DeleteUserModels.GetLastHeadOfDelegationRequest(false))
                 .Build();
-            Assert.AreEqual(1, viewModel.ActionsRequired);
+            Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Groups.Count());
-            Assert.AreEqual(1, viewModel.Groups.Count());
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.AreEqual(3, viewModel.Groups.Count());
+            Assert.IsFalse(viewModel.CanBeDeleted);
         }
 
         /// <summary>
@@ -243,7 +219,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// <returns>An instantiated <see cref="DeleteUserHeadOfBranchViewModelBuilder"/>.</returns>
         private DeleteUserLastHeadOfDelegationViewModelBuilder GetInstantiatedBuilder()
         {
-            return new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockLastHeadOfDelegationValidator.Object, _mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
+            return new DeleteUserLastHeadOfDelegationViewModelBuilder(_mockDeleteUserService.Object, _mockGroupService.Object, _mockAccountService.Object);
         }
     }
 }

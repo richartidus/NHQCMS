@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         public bool CanUserBeDeleted(User user)
         {
             return _validators
-                .All(validator => validator.IsValid(user));
+                .All(validator => validator.CanBeDeleted(user));
         }
     }
 }

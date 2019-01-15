@@ -1,0 +1,33 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model IEnumerable<Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentCheckedOutItemViewModel>
+
+<table class="table table-condensed">
+    <thead>
+        <tr>
+            <th>Document Number</th>
+            <th>Document Group</th>
+            <th>Paper Type</th>
+            <th>Revision Status</th>
+            <th class="dt-no-sort"></th>
+        </tr>
+    </thead>
+    @foreach (var document in Model)
+    {
+        Html.HiddenFor(model => document.DocumentId);
+        <tr>
+            <td>@Html.ActionLink(document.DocumentName, "Document", "Documents", new { id = document.DocumentId }, null)</td>
+            <td>@document.GroupName</td>
+            <td>@document.PaperType</td>
+            <td>@document.Status</td>
+            <td>
+                @Ajax.ModalLink(
+                    "Force Discard",
+                    $"Force Discard {document.DocumentName}?",
+                    "ForceDiscardCheckOut",
+                    "DeleteUser",
+                    new { id = document.DocumentId },
+                    new { @class = "btn btn-danger btn-sm" })
+            </td>
+        </tr>
+    }
+</table>

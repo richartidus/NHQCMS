@@ -10,7 +10,6 @@ using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -26,35 +25,12 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         private Mock<IDeleteUserService> _mockDeleteUserService;
 
         /// <summary>
-        /// Mock <see cref="IDeleteUserDocumentOriginatorValidator"/> for use in tests.
-        /// </summary>
-        private Mock<IDeleteUserDocumentOriginatorValidator> _mockDocumentOriginatorValidator;
-
-        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
         public void Initialize()
         {
-            _mockDocumentOriginatorValidator = new Mock<IDeleteUserDocumentOriginatorValidator>();
             _mockDeleteUserService = new Mock<IDeleteUserService>();
-        }
-
-        /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserDocumentOriginatorViewModelBuilder"/> and giving it a null <see cref="IDeleteUserDocumentOriginatorValidator"/>, it throws an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void InstantiateBuilder_GivenNullIDeleteUserDocumentOriginatorValidator_ThrowsArgumentNullException()
-        {
-            try
-            {
-                var builder = new DeleteUserDocumentOriginatorViewModelBuilder(null, new Mock<IDeleteUserService>().Object);
-                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("deleteUserDocumentOriginatorValidator", ex.ParamName);
-            }
         }
 
         /// <summary>
@@ -65,7 +41,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var builder = new DeleteUserDocumentOriginatorViewModelBuilder(new Mock<IDeleteUserDocumentOriginatorValidator>().Object, null);
+                var builder = new DeleteUserDocumentOriginatorViewModelBuilder(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
@@ -117,7 +93,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_GivenUserWithThatIsDocumentOriginator_ReturnsViewModelWithRequiredActions()
         {
             var user = UserModels.GetValidUserWithAccount(1);
-            _mockDocumentOriginatorValidator.Setup(v => v.IsValid(user)).Returns(false);
             _mockDeleteUserService.Setup(s => s.GetOriginatorUserDocuments(user)).Returns(new[]
             {
                 DocumentModels.GetValidImsmDocument(1),
@@ -131,7 +106,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 
             Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.IsNotNull(viewModel.Documents);
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
             Assert.AreEqual(user.Id, viewModel.UserId);
         }
 
@@ -147,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.AreEqual(0, viewModel.Documents.Count());
-            Assert.IsFalse(viewModel.RequiresAction);
+            Assert.IsTrue(viewModel.CanBeDeleted);
             Assert.AreEqual(1, viewModel.UserId);
         }
 
@@ -165,7 +140,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 
             Assert.AreEqual(3, viewModel.ActionsRequired);
             Assert.AreEqual(3, viewModel.Documents.Count());
-            Assert.IsTrue(viewModel.RequiresAction);
+            Assert.IsFalse(viewModel.CanBeDeleted);
             Assert.AreEqual(user.Id, viewModel.UserId);
         }
 
@@ -183,7 +158,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 
             Assert.AreEqual(0, viewModel.ActionsRequired);
             Assert.AreEqual(0, viewModel.Documents.Count());
-            Assert.IsFalse(viewModel.RequiresAction);
+            Assert.IsTrue(viewModel.CanBeDeleted);
             Assert.AreEqual(1, viewModel.UserId);
         }
 
@@ -193,7 +168,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// <returns>An instantiated <see cref="DeleteUserDocumentOriginatorViewModelBuilder"/></returns>
         private DeleteUserDocumentOriginatorViewModelBuilder GetInstantiatedBuilder()
         {
-            return new DeleteUserDocumentOriginatorViewModelBuilder(_mockDocumentOriginatorValidator.Object, _mockDeleteUserService.Object);
+            return new DeleteUserDocumentOriginatorViewModelBuilder(_mockDeleteUserService.Object);
         }
     }
 }

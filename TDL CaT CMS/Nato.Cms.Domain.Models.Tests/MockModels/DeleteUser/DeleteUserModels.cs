@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
 {
@@ -11,46 +11,14 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
     public static class DeleteUserModels
     {
         /// <summary>
-        /// Gets a <see cref="DeleteUserChecksViewModel"/> for use in tests.
-        /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
-        /// <returns>A <see cref="DeleteUserChecksViewModel"/> for use in tests.</returns>
-        public static DeleteUserChecksViewModel GetDeleteUserChecksViewModel(bool validToBeDeleted = true)
-        {
-            var returnResult = default(DeleteUserChecksViewModel);
-            if (validToBeDeleted)
-            {
-                returnResult = new DeleteUserChecksViewModel()
-                {
-                    DocumentOriginatorViewModel = GetDocumentOriginatorViewModel(),
-                    GlobalRoleHolderViewModel = GetGlobalRoleHolderViewModel(),
-                    HeadOfBranchViewModel = GetHeadOfBranchViewModel(),
-                    UserId = 1
-                };
-            }
-            else
-            {
-                returnResult = new DeleteUserChecksViewModel()
-                {
-                    DocumentOriginatorViewModel = GetDocumentOriginatorViewModel(false),
-                    GlobalRoleHolderViewModel = GetGlobalRoleHolderViewModel(false),
-                    HeadOfBranchViewModel = GetHeadOfBranchViewModel(),
-                    UserId = 1
-                };
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
         /// Gets a <see cref="DeleteUserGlobalRoleHolderViewModel"/> for use in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
         /// <returns>A <see cref="DeleteUserGlobalRoleHolderViewModel"/> for use in tests.</returns>
-        public static DeleteUserGlobalRoleHolderViewModel GetGlobalRoleHolderViewModel(bool validToBeDeleted = true)
+        public static DeleteUserGlobalRoleHolderViewModel GetGlobalRoleHolderViewModel(bool canBeDeleted = true)
         {
             var returnResult = default(DeleteUserGlobalRoleHolderViewModel);
-            if (validToBeDeleted)
+            if (canBeDeleted)
             {
                 returnResult = new DeleteUserGlobalRoleHolderViewModel()
                 {
@@ -81,12 +49,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserDocumentOriginatorViewModel"/> for use in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid model or not.</param>
         /// <returns>A <see cref="DeleteUserDocumentOriginatorViewModel"/> for use in tests.</returns>
-        public static DeleteUserDocumentOriginatorViewModel GetDocumentOriginatorViewModel(bool validToBeDeleted = true)
+        public static DeleteUserDocumentOriginatorViewModel GetDocumentOriginatorViewModel(bool canBeDeleted = true)
         {
             var returnResult = default(DeleteUserDocumentOriginatorViewModel);
-            if (validToBeDeleted)
+            if (canBeDeleted)
             {
                 returnResult = new DeleteUserDocumentOriginatorViewModel()
                 {
@@ -112,37 +80,65 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         }
 
         /// <summary>
-        /// Gets a <see cref="DeleteUserRequest"/> for use in tests.
+        /// Gets a <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
-        /// <returns>A <see cref="DeleteUserRequest"/> for use in tests.</returns>
-        public static DeleteUserRequest GetDeleteUserRequest(bool validToBeDeleted = true)
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
+        /// <returns>A <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in test.</returns>
+        public static DeleteUserHeadOfBranchViewModel GetHeadOfBranchViewModel(bool canBeDeleted = true)
         {
-            var returnResult = default(DeleteUserRequest);
-            if (validToBeDeleted)
+            var returnResult = new DeleteUserHeadOfBranchViewModel();
+            if (canBeDeleted)
             {
-                returnResult = new DeleteUserRequest()
+                returnResult = new DeleteUserHeadOfBranchViewModel()
                 {
-                    DocumentOriginatorCheck = GetDocumentOriginatorRequest(),
-                    GlobalRoleCheck = GetGlobalRoleRequest(),
-                    HeadOfBranchCheck = GetHeadOfBranchRequest(),
-                    LastGroupManagerCheck = GetLastGroupManagerRequest(),
-                    LastHeadOfDelegationCheck = GetLastHeadOfDelegationRequest(),
-                    User = UserModels.GetValidUserWithAccount(1),
-                    MeetingAttendeeCheck = GetMeetingAttendeeRequest()
+                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>(),
+                    UserId = 1
                 };
             }
             else
             {
-                returnResult = new DeleteUserRequest()
+                returnResult = new DeleteUserHeadOfBranchViewModel()
                 {
-                    DocumentOriginatorCheck = GetDocumentOriginatorRequest(false),
-                    GlobalRoleCheck = GetGlobalRoleRequest(false),
-                    HeadOfBranchCheck = GetHeadOfBranchRequest(),
-                    LastGroupManagerCheck = GetLastGroupManagerRequest(),
-                    LastHeadOfDelegationCheck = GetLastHeadOfDelegationRequest(),
-                    User = UserModels.GetValidUserWithAccount(1),
-                    MeetingAttendeeCheck = GetMeetingAttendeeRequest()
+                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>()
+                    {
+                        new DeleteUserHeadOfBranchItemViewModel(BranchModels.GetBranch(1)),
+                        new DeleteUserHeadOfBranchItemViewModel(BranchModels.GetBranch(2)),
+                        new DeleteUserHeadOfBranchItemViewModel(BranchModels.GetBranch(3))
+                    },
+                    UserId = 1
+                };
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserDocumentCheckedOutViewModel"/> for use in tests.
+        /// </summary>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid model or not.</param>
+        /// <returns>A <see cref="DeleteUserDocumentCheckedOutViewModel"/> for use in tests.</returns>
+        public static DeleteUserDocumentCheckedOutViewModel GetDocumentCheckedOutViewModel(bool canBeDeleted = true)
+        {
+            var returnResult = default(DeleteUserDocumentCheckedOutViewModel);
+            if (canBeDeleted)
+            {
+                returnResult = new DeleteUserDocumentCheckedOutViewModel()
+                {
+                    Documents = new List<DeleteUserDocumentCheckedOutItemViewModel>(),
+                    UserId = 1
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserDocumentCheckedOutViewModel()
+                {
+                    Documents = new List<DeleteUserDocumentCheckedOutItemViewModel>()
+                    {
+                        new DeleteUserDocumentCheckedOutItemViewModel(DocumentModels.GetValidChangeProposal(1)),
+                        new DeleteUserDocumentCheckedOutItemViewModel(DocumentModels.GetValidChangeProposal(2)),
+                        new DeleteUserDocumentCheckedOutItemViewModel(DocumentModels.GetValidChangeProposal(3))
+                    },
+                    UserId = 1
                 };
             }
 
@@ -152,12 +148,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserGlobalRoleRequest"/> for use in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
         /// <returns>A <see cref="DeleteUserGlobalRoleRequest"/> for use in tests.</returns>
-        public static DeleteUserGlobalRoleRequest GetGlobalRoleRequest(bool validToBeDeleted = true)
+        public static DeleteUserGlobalRoleRequest GetGlobalRoleRequest(bool canBeDeleted = true)
         {
             var returnResult = default(DeleteUserGlobalRoleRequest);
-            if (validToBeDeleted)
+            if (canBeDeleted)
             {
                 returnResult = new DeleteUserGlobalRoleRequest()
                 {
@@ -188,12 +184,12 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify whether to return a validToBeDeleted model or not.</param>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
         /// <returns>A <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.</returns>
-        public static DeleteUserDocumentOriginatorRequest GetDocumentOriginatorRequest(bool validToBeDeleted = true)
+        public static DeleteUserDocumentOriginatorRequest GetDocumentOriginatorRequest(bool canBeDeleted = true)
         {
             var returnResult = default(DeleteUserDocumentOriginatorRequest);
-            if (validToBeDeleted)
+            if (canBeDeleted)
             {
                 returnResult = new DeleteUserDocumentOriginatorRequest()
                 {
@@ -221,16 +217,16 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserHeadOfBranchRequest"/> to be used in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a validToBeDeleted model or not.</param>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
         /// <returns>A <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.</returns>
-        public static DeleteUserHeadOfBranchRequest GetHeadOfBranchRequest(bool validToBeDeleted = true)
+        public static DeleteUserHeadOfBranchRequest GetHeadOfBranchRequest(bool canBeDeleted = true)
         {
-            var returnResult = new DeleteUserHeadOfBranchRequest();
-            if (validToBeDeleted)
+            var returnResult = default(DeleteUserHeadOfBranchRequest);
+            if (canBeDeleted)
             {
                 returnResult = new DeleteUserHeadOfBranchRequest()
                 {
-                    BranchesUserIsHeadOf = new List<Branch>(),
+                    Branches = new List<Branch>(),
                     UserId = 1
                 };
             }
@@ -238,13 +234,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             {
                 returnResult = new DeleteUserHeadOfBranchRequest()
                 {
-                    BranchesUserIsHeadOf = new List<Branch>()
+                    Branches = new List<Branch>()
                     {
-                        new Branch()
-                        {
-                            Name = "N3C",
-                            BranchHead = UserModels.GetValidUserWithAccount(2)
-                        }
+                        BranchModels.GetBranch(1),
+                        BranchModels.GetBranch(2),
+                        BranchModels.GetBranch(3)
                     },
                     UserId = 1
                 };
@@ -254,73 +248,30 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         }
 
         /// <summary>
-        /// Gets a <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in tests.
+        /// Gets a <see cref="DeleteUserLastGroupManagerRequest"/> for use in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify wwhether to return a validToBeDeleted model or not.</param>
-        /// <returns>A <see cref="DeleteUserHeadOfBranchViewModel"/> to be used in test.</returns>
-        public static DeleteUserHeadOfBranchViewModel GetHeadOfBranchViewModel(bool validToBeDeleted = true)
+        /// <param name="canBeDeleted">Optional parameter to determine whether a valid or invalid request object gets returned.</param>
+        /// <returns>A <see cref="DeleteUserLastGroupManagerRequest"/> for use in tests.</returns>
+        public static DeleteUserLastGroupManagerRequest GetLastGroupManagerRequest(bool canBeDeleted = true)
         {
-            var returnResult = new DeleteUserHeadOfBranchViewModel();
-            if (validToBeDeleted)
-            {
-                returnResult = new DeleteUserHeadOfBranchViewModel()
-                {
-                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>(),
-                    UserId = 1
-                };
-            }
-            else
-            {
-                returnResult = new DeleteUserHeadOfBranchViewModel()
-                {
-                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>()
-                    {
-                        new DeleteUserHeadOfBranchItemViewModel(new Branch()
-                        {
-                            Name = "N3C",
-                            BranchHead = UserModels.GetValidUserWithAccount(2)
-                        }),
-                        new DeleteUserHeadOfBranchItemViewModel(new Branch()
-                        {
-                            Name = "N3B",
-                            BranchHead = UserModels.GetValidUserWithAccount(2)
-                        }),
-                        new DeleteUserHeadOfBranchItemViewModel(new Branch()
-                        {
-                            Name = "N3C",
-                            BranchHead = UserModels.GetValidUserWithAccount(2)
-                        })
-                    },
-                    UserId = 1
-                };
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
-        /// Gets a <see cref="DeleteUserLastGroupManagerRequest"/> to be used in tests.
-        /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
-        /// <returns>A <see cref="DeleteUserDocumentOriginatorRequest"/> for use in tests.</returns>
-        public static DeleteUserLastGroupManagerRequest GetLastGroupManagerRequest(bool validToBeDeleted = true)
-        {
-            var returnResult = new DeleteUserLastGroupManagerRequest();
-            if (validToBeDeleted)
+            var returnResult = default(DeleteUserLastGroupManagerRequest);
+            if (canBeDeleted)
             {
                 returnResult = new DeleteUserLastGroupManagerRequest()
                 {
-                    GroupsUserIsLastGroupManagerOf = new List<Group>(),
-                    UserId = 1,
+                    Groups = new List<Group>(),
+                    UserId = 1
                 };
             }
             else
             {
                 returnResult = new DeleteUserLastGroupManagerRequest()
                 {
-                    GroupsUserIsLastGroupManagerOf = new List<Group>()
+                    Groups = new List<Group>()
                     {
-                        GroupModels.GetValidGroup()
+                        GetGroupWithLastRole(1, AccountRole.GroupManager),
+                        GetGroupWithLastRole(2, AccountRole.GroupManager),
+                        GetGroupWithLastRole(3, AccountRole.GroupManager)
                     },
                     UserId = 1
                 };
@@ -330,28 +281,30 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         }
 
         /// <summary>
-        /// Gets a <see cref="DeleteUserLastHeadOfDelegationRequest"/> to be used in tests.
+        /// Gets a <see cref="DeleteUserLastHeadOfDelegationRequest"/> for use in tests.
         /// </summary>
-        /// <param name="validToBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
+        /// <param name="canBeDeleted">Optional parameter to determine whether a valid or invalid request object gets returned.</param>
         /// <returns>A <see cref="DeleteUserLastHeadOfDelegationRequest"/> for use in tests.</returns>
-        public static DeleteUserLastHeadOfDelegationRequest GetLastHeadOfDelegationRequest(bool validToBeDeleted = true)
+        public static DeleteUserLastHeadOfDelegationRequest GetLastHeadOfDelegationRequest(bool canBeDeleted = true)
         {
-            var returnResult = new DeleteUserLastHeadOfDelegationRequest();
-            if (validToBeDeleted)
+            var returnResult = default(DeleteUserLastHeadOfDelegationRequest);
+            if (canBeDeleted)
             {
                 returnResult = new DeleteUserLastHeadOfDelegationRequest()
                 {
-                    GroupsUserIsLastHeadOfDelegationOf = new List<Group>(),
-                    UserId = 1,
+                    Groups = new List<Group>(),
+                    UserId = 1
                 };
             }
             else
             {
                 returnResult = new DeleteUserLastHeadOfDelegationRequest()
                 {
-                    GroupsUserIsLastHeadOfDelegationOf = new List<Group>()
+                    Groups = new List<Group>()
                     {
-                        GroupModels.GetValidGroup()
+                        GetGroupWithLastRole(1, AccountRole.HeadOfDelegation),
+                        GetGroupWithLastRole(2, AccountRole.HeadOfDelegation),
+                        GetGroupWithLastRole(3, AccountRole.HeadOfDelegation)
                     },
                     UserId = 1
                 };
@@ -361,35 +314,50 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         }
 
         /// <summary>
-        /// Gets a <see cref="DeleteUserMeetingAttendeeRequest"/> to be used in tests.
+        /// Gets a <see cref="DeleteUserDocumentCheckedOutRequest"/> to be used in tests.
         /// </summary>
-        /// <param name="noMeetings">Parameter to specify whether to return empty list of <see cref="Meeting"/>s or not.</param>
-        /// <returns>A <see cref="DeleteUserMeetingAttendeeRequest"/> for use in tests.</returns>
-        public static DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(bool noMeetings = true)
+        /// <param name="canBeDeleted">Optional parameter to determine whether a valid or invalid request object gets returned.</param>
+        /// <returns>A <see cref="DeleteUserDocumentCheckedOutRequest"/> for use in tests.</returns>
+        public static DeleteUserDocumentCheckedOutRequest GetDocumentCheckedOutRequest(bool canBeDeleted = true)
         {
-            var returnResult = new DeleteUserMeetingAttendeeRequest();
-            if (noMeetings)
+            var returnResult = default(DeleteUserDocumentCheckedOutRequest);
+            if (canBeDeleted)
             {
-                returnResult = new DeleteUserMeetingAttendeeRequest()
+                returnResult = new DeleteUserDocumentCheckedOutRequest()
                 {
-                    ActiveMeetingsUserIsAttending = new List<Meeting>(),
+                    CheckedOutDocuments = new List<Document>(),
                     UserId = 1
                 };
             }
             else
             {
-                returnResult = new DeleteUserMeetingAttendeeRequest()
+                returnResult = new DeleteUserDocumentCheckedOutRequest()
                 {
-                    ActiveMeetingsUserIsAttending = new List<Meeting>()
+                    CheckedOutDocuments = new List<Document>()
                     {
-                        MeetingModels.GetValidMeeting()
+                        DocumentModels.GetValidChangeProposal(1),
+                        DocumentModels.GetValidChangeProposal(2),
+                        DocumentModels.GetValidChangeProposal(3)
                     },
-
                     UserId = 1
                 };
             }
 
             return returnResult;
+        }
+
+        /// <summary>
+        /// Method for getting a <see cref="Group"/> with only 1 account role.
+        /// </summary>
+        /// <param name="groupId">The Id of the <see cref="Group"/>.</param>
+        /// <param name="role">The role to give the <see cref="Group"/> <see cref="User"/>.</param>
+        /// <returns>A <see cref="Group"/>.</returns>
+        private static Group GetGroupWithLastRole(int groupId, AccountRole role)
+        {
+            var group = new Group($"Group {groupId}", groupId);
+            var user = UserModels.GetValidUser();
+            user.Accounts.Add(AccountModels.CreateUserAccountLinkedToGroup(group, role));
+            return group;
         }
     }
 }

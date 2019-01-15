@@ -43,11 +43,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IImsDocumentService _imsDocumentService;
 
         /// <summary>
-        /// Builder for building a <see cref="DeleteUserRequest"/>.
-        /// </summary>
-        private readonly IDeleteUserRequestBuilder _deleteUserRequestBuilder;
-
-        /// <summary>
         /// Service for interaction with <see cref="User"/> entities.
         /// </summary>
         private readonly IUserService _userService;
@@ -93,6 +88,41 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IMeetingAttendeeService _meetingAttendeeService;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserGlobalRoleRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserGlobalRoleRequestBuilder _globalRoleRequestBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserDocumentOriginatorRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserDocumentOriginatorRequestBuilder _documentOriginatorRequestBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserHeadOfBranchRequestBuilder _headOfBranchRequestBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserLastGroupManagerRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserLastGroupManagerRequestBuilder _lastGroupManagerRequestBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserLastHeadOfDelegationRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserLastHeadOfDelegationRequestBuilder _lastHeadOfDelegationRequestBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="IDeleteUserDocumentCheckedOutRequestBuilder"/>.
+        /// </summary>
+        private readonly IDeleteUserDocumentCheckedOutRequestBuilder _documentCheckedOutRequestBuilder;
+
+        /// <summary>
+        /// Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserMeetingAttendeeRequestBuilder _meetingAttendeeRequestBuilder;
+
+        /// <summary>
         /// Service for interaction with <see cref="ArchivedUserDetails"/> entities.
         /// </summary>
         private readonly IArchivedUserDetailsService _archivedUserDetailsService;
@@ -101,7 +131,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
-        /// <param name="deleteUserRequestBuilder">Builder for building a <see cref="DeleteUserRequest"/>.</param>
         /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
         /// <param name="membershipService">Service for interaction with accounts in Extranet and SharePoint.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
@@ -113,10 +142,16 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="calendarService">Service for interaction with <see cref="ICalendarEvent"/> entities.</param>
         /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         /// <param name="meetingAttendeeService">Service for interaction with <see cref="Meeting.Attendees"/> entities.</param>
+        /// <param name="globalRoleRequestBuilder">Builder for building a <see cref="DeleteUserGlobalRoleRequest"/>.</param>
+        /// <param name="documentOriginatorRequestBuilder">Builder for building a <see cref="DeleteUserDocumentOriginatorRequest"/>.</param>
+        /// <param name="headOfBranchRequestBuilder">Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>.</param>
+        /// <param name="lastGroupManagerRequestBuilder">Builder for building a <see cref="DeleteUserLastGroupManagerRequest"/>.</param>
+        /// <param name="lastHeadOfDelegationRequestBuilder">Builder for building a <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</param>
+        /// <param name="documentCheckedOutRequestBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutRequest"/>.</param>
+        /// <param name="meetingAttendeeRequestBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.</param>
         /// <param name="archivedUserDetailsService">Service for interaction with <see cref="ArchivedUserDetails"/> entities.</param>
         public DeleteUserService(
             IImsDocumentService imsDocumentService,
-            IDeleteUserRequestBuilder deleteUserRequestBuilder,
             IAccountService accountService,
             IMembershipService membershipService,
             IUserService userService,
@@ -128,12 +163,17 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             ICalendarService calendarService,
             IMeetingService meetingService,
             IMeetingAttendeeService meetingAttendeeService,
-            IArchivedUserDetailsService archivedUserDetailsService)
+            IArchivedUserDetailsService archivedUserDetailsService,
+            IDeleteUserGlobalRoleRequestBuilder globalRoleRequestBuilder,
+            IDeleteUserDocumentOriginatorRequestBuilder documentOriginatorRequestBuilder,
+            IDeleteUserHeadOfBranchRequestBuilder headOfBranchRequestBuilder,
+            IDeleteUserLastGroupManagerRequestBuilder lastGroupManagerRequestBuilder,
+            IDeleteUserLastHeadOfDelegationRequestBuilder lastHeadOfDelegationRequestBuilder,
+            IDeleteUserDocumentCheckedOutRequestBuilder documentCheckedOutRequestBuilder,
+            IDeleteUserMeetingAttendeeRequestBuilder meetingAttendeeRequestBuilder)
         {
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
-            _deleteUserRequestBuilder = deleteUserRequestBuilder
-                ?? throw new ArgumentNullException(nameof(deleteUserRequestBuilder), "Cannot be null");
             _accountService = accountService
                 ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
             _membershipService = membershipService
@@ -158,6 +198,111 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(meetingAttendeeService), "Cannot be null");
             _archivedUserDetailsService = archivedUserDetailsService
                 ?? throw new ArgumentNullException(nameof(archivedUserDetailsService), "Cannot be null");
+            _globalRoleRequestBuilder = globalRoleRequestBuilder
+                ?? throw new ArgumentNullException(nameof(globalRoleRequestBuilder), "Cannot be null");
+            _documentOriginatorRequestBuilder = documentOriginatorRequestBuilder
+                ?? throw new ArgumentNullException(nameof(documentOriginatorRequestBuilder), "Cannot be null");
+            _headOfBranchRequestBuilder = headOfBranchRequestBuilder
+                ?? throw new ArgumentNullException(nameof(headOfBranchRequestBuilder), "Cannot be null");
+            _lastGroupManagerRequestBuilder = lastGroupManagerRequestBuilder
+                ?? throw new ArgumentNullException(nameof(lastGroupManagerRequestBuilder), "Cannot be null");
+            _lastHeadOfDelegationRequestBuilder = lastHeadOfDelegationRequestBuilder
+                ?? throw new ArgumentNullException(nameof(lastHeadOfDelegationRequestBuilder), "Cannot be null");
+            _documentCheckedOutRequestBuilder = documentCheckedOutRequestBuilder
+                ?? throw new ArgumentNullException(nameof(documentCheckedOutRequestBuilder), "Cannot be null");
+            _meetingAttendeeRequestBuilder = meetingAttendeeRequestBuilder
+                ?? throw new ArgumentNullException(nameof(meetingAttendeeRequestBuilder), "Cannot be null");
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserGlobalRoleRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserGlobalRoleRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserGlobalRoleRequest"/>.</returns>
+        public DeleteUserGlobalRoleRequest GetGlobalRoleRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _globalRoleRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserDocumentOriginatorRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentOriginatorRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserDocumentOriginatorRequest"/>.</returns>
+        public DeleteUserDocumentOriginatorRequest GetDocumentOriginatorRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _documentOriginatorRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserHeadOfBranchRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserHeadOfBranchRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserHeadOfBranchRequest"/>.</returns>
+        public DeleteUserHeadOfBranchRequest GetHeadOfBranchRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _headOfBranchRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserLastGroupManagerRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserLastGroupManagerRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserLastGroupManagerRequest"/>.</returns>
+        public DeleteUserLastGroupManagerRequest GetLastGroupManagerRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _lastGroupManagerRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserLastHeadOfDelegationRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserLastHeadOfDelegationRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</returns>
+        public DeleteUserLastHeadOfDelegationRequest GetLastHeadOfDelegationRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _lastHeadOfDelegationRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserDocumentCheckedOutRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserDocumentCheckedOutRequest"/>.</returns>
+        public DeleteUserDocumentCheckedOutRequest GetDocumentCheckedOutRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _documentCheckedOutRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="DeleteUserMeetingAttendeeRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserMeetingAttendeeRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserMeetingAttendeeRequest"/>.</returns>
+        public DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _meetingAttendeeRequestBuilder
+                .SetUser(user)
+                .Build();
         }
 
         /// <summary>
@@ -257,19 +402,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             userToDelete.SetArchivedEmail();
             _accountService.DeleteAll(userToDelete);
             _userService.Archive(userToDelete);
-        }
-
-        /// <summary>
-        /// Method for getting and returning the <see cref="DeleteUserRequest"/> object.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserRequest"/> for.</param>
-        /// <returns>The <see cref="DeleteUserRequest"/>.</returns>
-        public DeleteUserRequest GetDeleteUserRequest(User user)
-        {
-            user.EnsureNotNull(nameof(user));
-            return _deleteUserRequestBuilder
-                .SetUser(user)
-                .Build();
         }
 
         /// <summary>
