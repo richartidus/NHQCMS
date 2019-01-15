@@ -646,7 +646,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastGroupManagerRequestBuilder.Object,
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
-                    _mockMeetingAttendeeRequestBuilder.Object);
+                    _mockMeetingAttendeeRequestBuilder.Object,
+                    _mockOriginatorOfCollaborationRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -942,6 +943,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
