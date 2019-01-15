@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.MeetingServices.MeetingAttendance.Interfaces;
@@ -131,6 +132,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private Mock<ICalendarService> _mockCalendarService;
 
         /// <summary>
+        /// Mock <see cref="IArchivedUserDetailsService"/> for use in tests.
+        /// </summary>
+        private Mock<IArchivedUserDetailsService> _mockArchivedUserDetailsService;
+
+        /// <summary>
         /// Initializes the tests.
         /// </summary>
         [TestInitialize]
@@ -149,6 +155,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockCalendarService = new Mock<ICalendarService>();
             _mockMeetingService = new Mock<IMeetingService>();
             _mockMeetingAttendeeService = new Mock<IMeetingAttendeeService>();
+            _mockArchivedUserDetailsService = new Mock<IArchivedUserDetailsService>();
+
             _mockGlobalRoleRequestBuilder = new Mock<IDeleteUserGlobalRoleRequestBuilder>();
             _mockDocumentOriginatorRequestBuilder = new Mock<IDeleteUserDocumentOriginatorRequestBuilder>();
             _mockHeadOfBranchRequestBuilder = new Mock<IDeleteUserHeadOfBranchRequestBuilder>();
@@ -225,6 +233,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -262,6 +271,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -299,6 +309,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -336,6 +347,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -373,6 +385,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -410,6 +423,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -447,6 +461,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -484,6 +499,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -521,6 +537,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -558,6 +575,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     null,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -595,6 +613,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     null,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -632,6 +651,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     null,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -644,6 +664,43 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("meetingAttendeeService", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IArchivedUserDetailsService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullIArchivedUserDetailsService_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    _mockImsDocumentService.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object,
+                    _mockCalendarService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object,
+                    null,
+                    _mockGlobalRoleRequestBuilder.Object,
+                    _mockDocumentOriginatorRequestBuilder.Object,
+                    _mockHeadOfBranchRequestBuilder.Object,
+                    _mockLastGroupManagerRequestBuilder.Object,
+                    _mockLastHeadOfDelegationRequestBuilder.Object,
+                    _mockDocumentCheckedOutRequestBuilder.Object,
+                    _mockMeetingAttendeeRequestBuilder.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("archivedUserDetailsService", ex.ParamName);
             }
         }
 
@@ -669,6 +726,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     null,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -706,6 +764,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     null,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -743,6 +802,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     null,
@@ -780,6 +840,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -817,6 +878,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -854,6 +916,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -891,6 +954,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockCalendarService.Object,
                     _mockMeetingService.Object,
                     _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
                     _mockGlobalRoleRequestBuilder.Object,
                     _mockDocumentOriginatorRequestBuilder.Object,
                     _mockHeadOfBranchRequestBuilder.Object,
@@ -1172,6 +1236,19 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
+        /// Ensures that when calling <see cref="DeleteUserService.DeleteUser(User)"/>, it creates an <see cref="ArchivedUserDetails"/> entity for the deleted <see cref="User"/>.
+        /// </summary>
+        [TestMethod]
+        public void DeleteUser_GivenUser_CreatesArchivedUserDetails()
+        {
+            var serviceToTest = GetInstantiatedService();
+            var user = UserModels.GetValidUserWithAccount();
+
+            serviceToTest.DeleteUser(user);
+            _mockArchivedUserDetailsService.Verify(s => s.StoreArchivedUserDetails(user), Times.Once, "Archived user details entity was not created.");
+        }
+
+        /// <summary>
         /// Ensures that when calling <see cref="DeleteUserService.DeleteUser(User)"/> given null, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
@@ -1197,26 +1274,27 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private DeleteUserService GetInstantiatedService()
         {
             return new DeleteUserService(
-                _mockUnitOfWork.Object,
-                _mockImsDocumentService.Object,
-                _mockAccountService.Object,
-                _mockMembershipService.Object,
-                _mockUserService.Object,
-                _mockDeleteUserRequestValidator.Object,
-                _mockPermissionChecker.Object,
-                _mockNotificationService.Object,
-                _mockDocumentCollaborationService.Object,
-                _mockGroupService.Object,
-                _mockCalendarService.Object,
-                _mockMeetingService.Object,
-                _mockMeetingAttendeeService.Object,
-                _mockGlobalRoleRequestBuilder.Object,
-                _mockDocumentOriginatorRequestBuilder.Object,
-                _mockHeadOfBranchRequestBuilder.Object,
-                _mockLastGroupManagerRequestBuilder.Object,
-                _mockLastHeadOfDelegationRequestBuilder.Object,
-                _mockDocumentCheckedOutRequestBuilder.Object,
-                _mockMeetingAttendeeRequestBuilder.Object);
+                    _mockUnitOfWork.Object,
+                    _mockImsDocumentService.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object,
+                    _mockCalendarService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
+                    _mockGlobalRoleRequestBuilder.Object,
+                    _mockDocumentOriginatorRequestBuilder.Object,
+                    _mockHeadOfBranchRequestBuilder.Object,
+                    _mockLastGroupManagerRequestBuilder.Object,
+                    _mockLastHeadOfDelegationRequestBuilder.Object,
+                    _mockDocumentCheckedOutRequestBuilder.Object,
+                    _mockMeetingAttendeeRequestBuilder.Object);
         }
     }
 }
