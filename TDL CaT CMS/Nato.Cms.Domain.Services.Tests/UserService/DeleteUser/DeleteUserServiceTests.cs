@@ -5,8 +5,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -18,6 +21,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.DeleteUser;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
 {
@@ -27,6 +31,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
     [TestClass]
     public class DeleteUserServiceTests
     {
+        /// <summary>
+        /// Mock <see cref="UnitOfWork"/> for use in tests.
+        /// </summary>
+        private Mock<UnitOfWork> _mockUnitOfWork;
+
         /// <summary>
         /// Mock <see cref="IImsDocumentService"/> for use in tests.
         /// </summary>
@@ -138,6 +147,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         [TestInitialize]
         public void Initialize()
         {
+            _mockUnitOfWork = new Mock<UnitOfWork>();
             _mockImsDocumentService = new Mock<IImsDocumentService>();
             _mockAccountService = new Mock<IAccountService>();
             _mockMembershipService = new Mock<IMembershipService>();
@@ -160,6 +170,52 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockDocumentCheckedOutRequestBuilder = new Mock<IDeleteUserDocumentCheckedOutRequestBuilder>();
             _mockMeetingAttendeeRequestBuilder = new Mock<IDeleteUserMeetingAttendeeRequestBuilder>();
             _mockOriginatorOfCollaborationRequestBuilder = new Mock<IDeleteUserOriginatorOfCollaborationBuilder>();
+
+            var mockReviewLineRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DgwmWorkflowReviewLine>, DgwmWorkflowReviewLine>(new List<DgwmWorkflowReviewLine>()
+            {
+                DgwmWorkflowModels.GetValidDgwmWorkflowReviewLine(1),
+                DgwmWorkflowModels.GetValidDgwmWorkflowReviewLine(2),
+                DgwmWorkflowModels.GetValidDgwmWorkflowReviewLine(3)
+            });
+            _mockUnitOfWork.RegisterMockRepository(mockReviewLineRepo.Object);
+        }
+
+        /// <summary>
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="UnitOfWork"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void InstantiateService_GivenNullUnitOfWork_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var service = new DeleteUserService(
+                    null,
+                    _mockImsDocumentService.Object,
+                    _mockAccountService.Object,
+                    _mockMembershipService.Object,
+                    _mockUserService.Object,
+                    _mockDeleteUserRequestValidator.Object,
+                    _mockPermissionChecker.Object,
+                    _mockNotificationService.Object,
+                    _mockDocumentCollaborationService.Object,
+                    _mockGroupService.Object,
+                    _mockCalendarService.Object,
+                    _mockMeetingService.Object,
+                    _mockMeetingAttendeeService.Object,
+                    _mockArchivedUserDetailsService.Object,
+                    _mockGlobalRoleRequestBuilder.Object,
+                    _mockDocumentOriginatorRequestBuilder.Object,
+                    _mockHeadOfBranchRequestBuilder.Object,
+                    _mockLastGroupManagerRequestBuilder.Object,
+                    _mockLastHeadOfDelegationRequestBuilder.Object,
+                    _mockDocumentCheckedOutRequestBuilder.Object,
+                    _mockMeetingAttendeeRequestBuilder.Object);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("unitOfWork", ex.ParamName);
+            }
         }
 
         /// <summary>
@@ -171,6 +227,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     null,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -209,6 +266,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     null,
                     _mockMembershipService.Object,
@@ -247,6 +305,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     null,
@@ -285,6 +344,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -323,6 +383,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -361,6 +422,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -399,6 +461,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -437,6 +500,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -475,6 +539,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -513,6 +578,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -551,6 +617,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -589,6 +656,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -627,6 +695,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -665,6 +734,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -703,6 +773,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -741,6 +812,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -779,6 +851,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -817,6 +890,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -855,6 +929,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -893,6 +968,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             try
             {
                 var service = new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,
@@ -1264,6 +1340,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private DeleteUserService GetInstantiatedService()
         {
             return new DeleteUserService(
+                    _mockUnitOfWork.Object,
                     _mockImsDocumentService.Object,
                     _mockAccountService.Object,
                     _mockMembershipService.Object,

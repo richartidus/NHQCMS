@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models.DGWMWorkflow;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
@@ -26,6 +27,23 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             return new DgwmWorkflow(
                 document,
                 UserModels.GetValidUser());
+        }
+
+        /// <summary>
+        /// Gets a valid <see cref="DgwmWorkflowReviewLine"/> for use in tests.
+        /// </summary>
+        /// <param name="id">Optional Id to set on the <see cref="DgwmWorkflowReviewLine"/>.</param>
+        /// <returns>A valid <see cref="DgwmWorkflowReviewLine"/> for use in tests.</returns>
+        public static DgwmWorkflowReviewLine GetValidDgwmWorkflowReviewLine(int id = 1)
+        {
+            return new DgwmWorkflowReviewLine(id)
+            {
+                Workflow = GetValidDgwmWorkflow(DocumentModels.GetValidImsmDocument()),
+                Reviewer = UserModels.GetValidUserWithAccount(1),
+                ReviewerType = DgwmReviewerType.Contributor,
+                ReviewLineState = DgwmWorkflowReviewLineState.Reviewing,
+                Order = 2
+            };
         }
     }
 }
