@@ -92,6 +92,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IGroupService>().To<GroupService>();
             Bind<IClassificationService>().To<ClassificationService>();
             Bind<IDeleteUserService>().To<DeleteUserService>();
+            Bind<IArchivedUserDetailsService>().To<ArchivedUserDetailsService>();
         }
 
         /// <summary>
