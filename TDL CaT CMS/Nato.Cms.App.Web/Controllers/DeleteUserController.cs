@@ -462,12 +462,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the _ConfirmDeleteUserModal for deleting a <see cref="User"/>.
         /// </summary>
-        /// <param name="id">The Id of the <see cref="User"/> to delete.</param>
+        /// <param name="userId">The Id of the <see cref="User"/> to delete.</param>
         /// <returns>The modal contents.</returns>
         [HttpGet]
-        public ActionResult ConfirmDeleteUser(int id)
+        public ActionResult ConfirmDeleteUser(int userId)
         {
-            var userToDelete = _userService.Get(id);
+            var userToDelete = _userService.Get(userId);
             var viewModel = new DeleteUserViewModel(userToDelete);
 
             return PartialView("~/Views/User/_ConfirmDeleteUserModal.cshtml", viewModel);
