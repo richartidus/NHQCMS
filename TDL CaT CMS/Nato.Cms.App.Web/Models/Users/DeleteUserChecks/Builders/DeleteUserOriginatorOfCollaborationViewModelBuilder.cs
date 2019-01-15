@@ -76,6 +76,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <returns>The built <see cref="DeleteUserOriginatorOfCollaborationViewModel"/>.</returns>
         public DeleteUserOriginatorOfCollaborationViewModel Build()
         {
+            Validate();
             var viewModel = default(DeleteUserOriginatorOfCollaborationViewModel);
             if (_domainModel == null)
             {

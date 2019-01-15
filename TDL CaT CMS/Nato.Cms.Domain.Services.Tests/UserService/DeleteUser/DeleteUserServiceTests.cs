@@ -890,7 +890,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("originatorOfCollaborationRequestBuilder", ex.ParamName);
+                Assert.AreEqual("originatorOfCollaborationBuilder", ex.ParamName);
             }
         }
 

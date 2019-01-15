@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Service for interacting with <see cref="User"/> entities.
         /// </summary>
-        private IUserService _userService;
+        private IDeleteUserService _deleteUserService;
 
         /// <summary>
         /// The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/> to. to.
@@ -39,12 +39,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewOriginatorOfCollaborationViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="userService">Service for interacting with <see cref="User"/> entities.</param>
+        /// <param name="deleteUserService">Service for deleting <see cref="User"/>.</param>
         public AssignNewOriginatorOfCollaborationViewModelBuilder(
-            IUserService userService)
+            IDeleteUserService deleteUserService)
         {
-            _userService = userService
-                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
+            _deleteUserService = deleteUserService
+                ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
         }
 
         /// <summary>
@@ -93,9 +93,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
         private SelectList BuildSelectList()
         {
-            var eligibleUsers = _userService.GetAll().
-                Where(user => user.Id != _user.Id)
-                .ToList();
+            var eligibleUsers = _deleteUserService.GetUsersForNewOriginatorOfCollaboration(_collaboration, _user);
             if (eligibleUsers.Count() > 0)
             {
                 _modelBeingBuilt.HasEligibleUsers = true;

@@ -341,8 +341,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             user.EnsureNotNull(nameof(user));
 
             var eligibleUsers = _userService.GetAll()
-                 .Where(usr => usr.Id != user.Id
-                 && collaboration.Collaborators.Any(collaborator => collaborator.User.Id != user.Id))
+                 .Where(usr => usr.Id != user.Id)
                  .ToList();
             return eligibleUsers;
         }

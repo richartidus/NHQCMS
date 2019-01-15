@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
     public class DeleteUserOriginatorOfCollaborationValidator : BaseDeleteUserValidator, IDeleteUserValidator, IDeleteUserOriginatorOfCollaborationValidator
     {
         /// <summary>
-        /// Service for interaction with <see cref="DocumentCollaboration"/> entitites.
+        /// Service for interaction with <see cref="DocumentCollaboration"/> entities.
         /// </summary>
         private readonly IDocumentCollaborationService _collaborationService;
 
