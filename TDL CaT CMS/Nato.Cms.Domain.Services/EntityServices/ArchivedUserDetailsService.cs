@@ -35,14 +35,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Method for getting the <see cref="ArchivedUserDetails"/> entity for the given archived <see cref="User"/>.
         /// </summary>
-        /// <param name="user">The archived <see cref="User"/> to get the archived details for.</param>
+        /// <param name="userId">The Id of the archived <see cref="User"/> to get the archived details for.</param>
         /// <returns>The <see cref="ArchivedUserDetails"/> entity for the given archived <see cref="User"/>.</returns>
-        public ArchivedUserDetails GetForArchivedUser(User user)
+        public ArchivedUserDetails GetForArchivedUser(int userId)
         {
-            user.EnsureNotNull(nameof(user));
             return GetAll()
-                .ToList()
-                .Single(a => a.ArchivedUserEntity.Id == user.Id);
+                .SingleOrDefault(archive => archive.ArchivedUserEntity.Id == userId);
         }
 
         /// <summary>
