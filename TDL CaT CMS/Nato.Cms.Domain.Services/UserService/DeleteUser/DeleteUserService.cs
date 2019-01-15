@@ -93,6 +93,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IMeetingAttendeeService _meetingAttendeeService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ArchivedUserDetails"/> entities.
+        /// </summary>
+        private readonly IArchivedUserDetailsService _archivedUserDetailsService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
@@ -100,7 +105,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
         /// <param name="membershipService">Service for interaction with accounts in Extranet and SharePoint.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
-        /// <param name="deleteUserRequestValidator">Validator to validate whether a use can be deleted or not.</param>
+        /// <param name="deleteUserRequestValidator">Validator to validate whether a <see cref="User"/> can be deleted or not.</param>
         /// <param name="permissionChecker">Permission checker to check for user permissions.</param>
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
         /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
@@ -108,6 +113,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="calendarService">Service for interaction with <see cref="ICalendarEvent"/> entities.</param>
         /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         /// <param name="meetingAttendeeService">Service for interaction with <see cref="Meeting.Attendees"/> entities.</param>
+        /// <param name="archivedUserDetailsService">Service for interaction with <see cref="ArchivedUserDetails"/> entities.</param>
         public DeleteUserService(
             IImsDocumentService imsDocumentService,
             IDeleteUserRequestBuilder deleteUserRequestBuilder,
@@ -121,16 +127,17 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IGroupService groupService,
             ICalendarService calendarService,
             IMeetingService meetingService,
-            IMeetingAttendeeService meetingAttendeeService)
+            IMeetingAttendeeService meetingAttendeeService,
+            IArchivedUserDetailsService archivedUserDetailsService)
         {
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
             _deleteUserRequestBuilder = deleteUserRequestBuilder
                 ?? throw new ArgumentNullException(nameof(deleteUserRequestBuilder), "Cannot be null");
             _accountService = accountService
-                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
             _membershipService = membershipService
-                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null.");
+                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null");
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
             _deleteUserRequestValidator = deleteUserRequestValidator
@@ -149,6 +156,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(meetingService), "Cannot be null");
             _meetingAttendeeService = meetingAttendeeService
                 ?? throw new ArgumentNullException(nameof(meetingAttendeeService), "Cannot be null");
+            _archivedUserDetailsService = archivedUserDetailsService
+                ?? throw new ArgumentNullException(nameof(archivedUserDetailsService), "Cannot be null");
         }
 
         /// <summary>
@@ -244,6 +253,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             userToDelete.EnsureNotNull(nameof(userToDelete));
             DeleteCalendarEventsForAuthor(userToDelete);
             RemoveUserFromMeetingAttendeeLists(userToDelete);
+            _archivedUserDetailsService.StoreArchivedUserDetails(userToDelete);
             userToDelete.SetArchivedEmail();
             _accountService.DeleteAll(userToDelete);
             _userService.Archive(userToDelete);
