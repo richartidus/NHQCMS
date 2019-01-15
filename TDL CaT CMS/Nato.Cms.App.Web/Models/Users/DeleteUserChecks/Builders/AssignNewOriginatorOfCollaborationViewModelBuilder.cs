@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private IDeleteUserService _deleteUserService;
 
         /// <summary>
-        /// The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/> to. to.
+        /// The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/> to.
         /// </summary>
         private DocumentCollaboration _collaboration;
 

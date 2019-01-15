@@ -585,7 +585,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <summary>
         /// Notifies the new <see cref="DocumentCollaboration.OriginatorUser"/> that they are the new <see cref="DocumentCollaboration.OriginatorUser"/>.
         /// </summary>
-        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that the user has been assigned as new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that the <see cref="User"/> has been assigned as new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
         /// <param name="user">The <see cref="User"/> to notify.</param>
         private void NotifyNewCollaborationOriginator(DocumentCollaboration collaboration, User user)
         {

@@ -11,7 +11,6 @@ using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
@@ -81,7 +80,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserOriginatorOfCollaborationViewModelBuilder.Build"/> without setting the <see cref="User"/> it throws a <see cref="BuilderException"/>
+        /// Ensures that when calling <see cref="DeleteUserOriginatorOfCollaborationViewModelBuilder.Build"/> without setting the <see cref="User"/>, it throws a <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
         public void Build_WithoutSettingUser_ThrowsBuilderException()
@@ -99,7 +98,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserOriginatorOfCollaborationViewModelBuilder.Build"/> without setting the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> it throws a <see cref="BuilderException"/>
+        /// Ensures that when calling <see cref="DeleteUserOriginatorOfCollaborationViewModelBuilder.Build"/>, without setting the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> it throws a <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
         public void Build_WithoutSettingDomainModel_ThrowsBuilderException()
@@ -172,7 +171,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Instantiates and returns the <see cref="DeleteUserOriginatorOfCollaborationViewModelBuilder"/> for use in tests.
         /// </summary>
-        /// <returns>An instantiated <see cref="DeleteUserOriginatorOfCollaborationViewModelBuilder"/></returns>
+        /// <returns>An instantiated <see cref="DeleteUserOriginatorOfCollaborationViewModelBuilder"/>.</returns>
         private DeleteUserOriginatorOfCollaborationViewModelBuilder GetInstantiatedBuilder()
         {
             return new DeleteUserOriginatorOfCollaborationViewModelBuilder(

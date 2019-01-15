@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="DocumentCollaboration"/>s that the user is the <see cref="DocumentCollaboration.OriginatorUser"/> for.
+        /// Gets or sets the <see cref="DocumentCollaboration"/>s that the <see cref="User"/> is the <see cref="DocumentCollaboration.OriginatorUser"/> for.
         /// </summary>
         public IEnumerable<DeleteUserOriginatorOfCollaborationItemViewModel> Collaborations { get; set; }
 

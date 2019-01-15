@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         public int DocumentId { get; private set; }
 
         /// <summary>
-        /// Gets the userId of user being deleted.
+        /// Gets the userId of the <see cref="User"/> being deleted.
         /// </summary>
         [Required]
         public int? UserId { get; private set; }

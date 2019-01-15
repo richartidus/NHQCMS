@@ -744,7 +744,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Method for getting the _AssignNewOriginatorOfCollaborationModal to assign a new <see cref="User"/>.
         /// </summary>
         /// <param name="collaborationId">The Id of the <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
-        /// <param name="userId">The Id of the <see cref="User"/> who is current <see cref="DocumentCollaboration.OriginatorUser"/> .</param>
+        /// <param name="userId">The Id of the <see cref="User"/> who is current <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
         /// <returns>The modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewOriginatorOfCollaborationUser(int collaborationId, int userId)

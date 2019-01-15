@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
 
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserOriginatorOfCollaborationValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is not <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>, it returns <see langword="false"/>.
+        /// Ensures that when calling <see cref="DeleteUserOriginatorOfCollaborationValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is not <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>, it returns <see langword="true"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsCollaborationOriginator_ReturnsTrue()

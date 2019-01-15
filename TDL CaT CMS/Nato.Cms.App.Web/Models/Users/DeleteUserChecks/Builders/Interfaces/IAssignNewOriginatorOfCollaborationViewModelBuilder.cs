@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// Method for setting the <see cref="DocumentCollaboration"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.
         /// </summary>
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
-        /// <returns>This buidler.</returns>
+        /// <returns>This builder.</returns>
         AssignNewOriginatorOfCollaborationViewModelBuilder SetCollaboration(DocumentCollaboration collaboration);
 
         /// <summary>
