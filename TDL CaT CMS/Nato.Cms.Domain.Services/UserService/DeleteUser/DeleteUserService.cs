@@ -6,7 +6,9 @@ using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
@@ -26,6 +28,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
     /// </summary>
     public class DeleteUserService : IDeleteUserService
     {
+        /// <summary>
+        /// The pipeline to the database.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
         /// <summary>
         /// Service for interaction with <see cref="Account"/> entities.
         /// </summary>
@@ -125,6 +132,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
         /// </summary>
+        /// <param name="unitOfWork">The pipeline to the database.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
         /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
         /// <param name="membershipService">Service for interaction with accounts in Extranet and SharePoint.</param>
@@ -145,6 +153,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="documentCheckedOutRequestBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutRequest"/>.</param>
         /// <param name="meetingAttendeeRequestBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.</param>
         public DeleteUserService(
+            UnitOfWork unitOfWork,
             IImsDocumentService imsDocumentService,
             IAccountService accountService,
             IMembershipService membershipService,
@@ -165,12 +174,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IDeleteUserDocumentCheckedOutRequestBuilder documentCheckedOutRequestBuilder,
             IDeleteUserMeetingAttendeeRequestBuilder meetingAttendeeRequestBuilder)
         {
+            _unitOfWork = unitOfWork
+                ?? throw new ArgumentNullException(nameof(unitOfWork), "Cnanot be null");
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
             _accountService = accountService
-                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null.");
+                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
             _membershipService = membershipService
-                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null.");
+                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null");
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
             _deleteUserRequestValidator = deleteUserRequestValidator
@@ -375,6 +386,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 _documentCollaborationService.Save(collaboration);
             }
 
+            UpdateImsReviewWorkflows(imsDocument.OriginatingUser, user);
             imsDocument.OriginatingUser = user;
             _imsDocumentService.Save(imsDocument);
             NotifyNewOriginator(user, imsDocument);
@@ -646,6 +658,29 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             {
                 var attendee = _meetingAttendeeService.GetAttendee(user, meeting);
                 _meetingAttendeeService.Delete(attendee.Id);
+            }
+        }
+
+        /// <summary>
+        /// Method to find and update all the <see cref="DgwmWorkflow"/>(s) where the <see cref="User"/> being deleted is a reviewer.
+        /// </summary>
+        /// <param name="userBeingDeleted">The <see cref="User"/> being deleted.</param>
+        /// <param name="reassignedUser">The <see cref="User"/> to reassign as the reviewer.</param>
+        private void UpdateImsReviewWorkflows(User userBeingDeleted, User reassignedUser)
+        {
+            var reviewLines = _unitOfWork.GetRepository<DgwmWorkflowReviewLine>()
+                .UnderlyingDbSet()
+                .ToList()
+                .Where(line =>
+                    line.Reviewer.Id == userBeingDeleted.Id);
+
+            if (reviewLines.Any())
+            {
+                foreach (var reviewLine in reviewLines)
+                {
+                    reviewLine.Reviewer = reassignedUser;
+                    _unitOfWork.GetRepository<DgwmWorkflowReviewLine>().Save(reviewLine);
+                }
             }
         }
     }
