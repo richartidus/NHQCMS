@@ -670,9 +670,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         {
             var reviewLines = _unitOfWork.GetRepository<DgwmWorkflowReviewLine>()
                 .UnderlyingDbSet()
-                .ToList()
                 .Where(line =>
-                    line.Reviewer.Id == userBeingDeleted.Id);
+                    line.Reviewer.Id == userBeingDeleted.Id)
+                .ToList();
 
             if (reviewLines.Any())
             {
