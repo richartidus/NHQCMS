@@ -98,6 +98,13 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         void AssignNewHeadOfDelegationUser(Group group, User oldHoDUser, User newHoDUser);
 
         /// <summary>
+        /// Method for assigning a new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        /// <param name="user">The <see cref="User"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        void AssignNewCollaborationOriginatorUser(DocumentCollaboration collaboration, User user);
+
+        /// <summary>
         /// Method for getting all the documents that the given user is the originator of.
         /// </summary>
         /// <param name="user">The user to get all the documents that they are the originator of.</param>

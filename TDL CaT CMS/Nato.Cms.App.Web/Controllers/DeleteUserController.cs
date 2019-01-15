@@ -714,6 +714,31 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("~/Views/User/DeleteUserChecks/_AssignNewDocumentOriginatorModal.cshtml", viewModel);
         }
 
+        /// <summary>
+        /// Method for assigning a new <see cref="ImsDocument.OriginatingUser"/>.
+        /// </summary>
+        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the new <see cref="User"/> details from.</param>
+        /// <returns>_DeleteUserChecksModal.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult AssignNewDocumentOriginatorUser(AssignNewUserViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
+            var document = _imsDocumentService.Get(viewModel.ContextId);
+
+            if (ModelState.IsValid)
+            {
+                _deleteUserService.AssignNewDocumentOriginatorUser(document, userToAssign);
+                returnResult = DeleteUserChecks(viewModel.UserId.Value);
+            }
+            else
+            {
+                returnResult = GetErrorAlertView("Unable to assign new user");
+            }
+
+            return returnResult;
+        }
 
         /// <summary>
         /// Method for getting the _AssignNewOriginatorOfCollaborationModal to assign a new <see cref="User"/>.
@@ -735,21 +760,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for assigning a new <see cref="ImsDocument.OriginatingUser"/>.
+        /// Method for assigning new <see cref="DocumentCollaboration.OriginatorUser"/>.
         /// </summary>
-        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the new <see cref="User"/> details from.</param>
+        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the <see cref="User"/> details from.</param>
         /// <returns>_DeleteUserChecksModal.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult AssignNewDocumentOriginatorUser(AssignNewUserViewModel viewModel)
+        public ActionResult AssignNewOriginatorOfCollaborationUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
             var userToAssign = _userService.Get(viewModel.NewUserId.Value);
-            var document = _imsDocumentService.Get(viewModel.ContextId);
+            var collaboration = _collaborationService.Get(viewModel.ContextId);
 
             if (ModelState.IsValid)
             {
-                _deleteUserService.AssignNewDocumentOriginatorUser(document, userToAssign);
+                _deleteUserService.AssignNewCollaborationOriginatorUser(collaboration, userToAssign);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else

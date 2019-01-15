@@ -6,6 +6,7 @@ using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
@@ -16,9 +17,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class AssignNewOriginatorOfCollaborationViewModelBuilder : IAssignNewOriginatorOfCollaborationViewModelBuilder
     {
         /// <summary>
-        /// Service for deleting a <see cref="User"/>.
+        /// Service for interacting with <see cref="User"/> entities.
         /// </summary>
-        private IDeleteUserService _deleteUserService;
+        private IUserService _userService;
 
         /// <summary>
         /// The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/> to. to.
@@ -38,12 +39,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewOriginatorOfCollaborationViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
+        /// <param name="userService">Service for interacting with <see cref="User"/> entities.</param>
         public AssignNewOriginatorOfCollaborationViewModelBuilder(
-            IDeleteUserService deleteUserService)
+            IUserService userService)
         {
-            _deleteUserService = deleteUserService
-                ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
         }
 
         /// <summary>
@@ -92,7 +93,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
         private SelectList BuildSelectList()
         {
-            var eligibleUsers = _deleteUserService.GetUsersForNewOriginatorOfCollaboration(_collaboration, _user);
+            var eligibleUsers = _userService.GetAll().
+                Where(user => user.Id != _user.Id)
+                .ToList();
             if (eligibleUsers.Count() > 0)
             {
                 _modelBeingBuilt.HasEligibleUsers = true;

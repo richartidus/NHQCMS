@@ -340,11 +340,10 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             collaboration.EnsureNotNull(nameof(collaboration));
             user.EnsureNotNull(nameof(user));
 
-            var returnResult = new List<User>();
             var eligibleUsers = _userService.GetAll()
-                .ToList()
-                .Where(collarboration => collaboration.Revision.Document.CanStartCollaborationOnDocument(user));
-            return returnResult;
+                 .Where((usr => usr.Id != user.Id))
+                 .ToList();
+            return eligibleUsers;
         }
 
         /// <summary>
@@ -418,6 +417,20 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             imsDocument.OriginatingUser = user;
             _imsDocumentService.Save(imsDocument);
             NotifyNewOriginator(user, imsDocument);
+        }
+
+        /// <summary>
+        /// Method for assigning a new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        /// <param name="user">The <see cref="User"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        public void AssignNewCollaborationOriginatorUser(DocumentCollaboration collaboration, User user)
+        {
+            collaboration.EnsureNotNull(nameof(collaboration));
+            user.EnsureNotNull(nameof(user));
+            collaboration.OriginatorUser = user;
+            _documentCollaborationService.Save(collaboration);
+            NotifyNewCollaborationOriginator(collaboration, user);
         }
 
         /// <summary>
@@ -557,6 +570,23 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 "Documents",
                 "Document",
                 document.Id);
+        }
+
+        /// <summary>
+        /// Notifies the new <see cref="DocumentCollaboration.OriginatorUser"/> that they are the new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that the user has been assigned as new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
+        /// <param name="user">The <see cref="User"/> to notify.</param>
+        private void NotifyNewCollaborationOriginator(DocumentCollaboration collaboration, User user)
+        {
+            _notificationService.SendNotification(
+                user,
+                collaboration.Revision.Document.Group,
+                Notification.Categories.Action,
+                $"You have been assigned to the document: {collaboration.Revision.Document.DocumentName}, as the new collaboration originator",
+                "Documents",
+                "Document",
+                collaboration.Revision.Document.Id);
         }
 
         /// <summary>
