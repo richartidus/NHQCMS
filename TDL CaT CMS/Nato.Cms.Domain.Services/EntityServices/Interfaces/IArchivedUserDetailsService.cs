@@ -16,8 +16,8 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <summary>
         /// Method for getting the <see cref="ArchivedUserDetails"/> entity for the given archived <see cref="User"/>.
         /// </summary>
-        /// <param name="user">The archived <see cref="User"/> to get the archived details for.</param>
+        /// <param name="userId">The Id of the archived <see cref="User"/> to get the archived details for.</param>
         /// <returns>The <see cref="ArchivedUserDetails"/> entity for the given archived <see cref="User"/>.</returns>
-        ArchivedUserDetails GetForArchivedUser(User user);
+        ArchivedUserDetails GetForArchivedUser(int userId);
     }
 }
