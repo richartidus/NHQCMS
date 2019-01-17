@@ -82,6 +82,103 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
+        /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s for the <see cref="User"/>.
+        /// </summary>
+        /// <param name="openWorkflows">List of <see cref="DgwmWorkflow"/>s to check.</param>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <returns>List of <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.</returns>
+        public List<DgwmWorkflowReviewLine> GetCurrentReviewerLines(List<DgwmWorkflow> openWorkflows, User user)
+        {
+            var reviewLines = new List<DgwmWorkflowReviewLine>();
+            foreach (var workflow in openWorkflows)
+            {
+                var currentReviewedLine = workflow.GetReviewingReviewLine();
+                if (currentReviewedLine.Reviewer.Id == user.Id)
+                {
+                    reviewLines.Add(currentReviewedLine);
+                }
+            }
+
+            return reviewLines;
+        }
+
+        /// <summary>
+        /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <returns>List of <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.</returns>
+        public List<DgwmWorkflowReviewLine> GetCurrentReviewerLines(User user)
+        {
+            var openWorkflows = GetOpenWorkflowsForUser(user);
+            var reviewLines = new List<DgwmWorkflowReviewLine>();
+            foreach (var workflow in openWorkflows)
+            {
+                var currentReviewedLine = workflow.GetReviewingReviewLine();
+                if (currentReviewedLine.Reviewer.Id == user.Id)
+                {
+                    reviewLines.Add(currentReviewedLine);
+                }
+            }
+
+            return reviewLines;
+        }
+
+        /// <summary>
+        /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/>
+        /// is part of a workflow where their decision will be needed.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <returns>List of <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/>
+        /// is part of a workflow where their decision will be needed.</returns>
+        public List<DgwmWorkflowReviewLine> GetReviewerLines(User user)
+        {
+            var openWorkflows = GetOpenWorkflowsForUser(user);
+            var reviewLines = new List<DgwmWorkflowReviewLine>();
+            foreach (var workflow in openWorkflows)
+            {
+                foreach (var reviewLine in workflow.ReviewerLines)
+                {
+                    if (reviewLine.Reviewer.Id == user.Id)
+                    {
+                        reviewLines.Add(reviewLine);
+                    }
+                }
+            }
+
+            return reviewLines;
+        }
+
+        /// <summary>
+        /// Method for getting all open <see cref="DgwmWorkflow"/>s for a given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to get the <see cref="DgwmWorkflow"/>s for.</param>
+        /// <returns>All open <see cref="DgwmWorkflow"/>s for a given <see cref="User"/>.</returns>
+        private List<DgwmWorkflow> GetOpenWorkflowsForUser(User user)
+        {
+            var workflowsToReturn = new List<DgwmWorkflow>();
+            var dgwmWorkflows = GetAll()
+                .Where(workflow => workflow.State != DgwmWorkflowState.Closed)
+                .ToList();
+
+            foreach (var workFlow in dgwmWorkflows)
+            {
+                // We only care about the DgwmWorkflow object, but in order to check if the current user is included in a work-flow
+                // we need to check each of the review lines.
+                // Thus if any of the review lines contains the current user, return the DgwmWorkflow and break.
+                foreach (var reviewLine in workFlow.ReviewerLines)
+                {
+                    if (reviewLine.Reviewer != null && reviewLine.Reviewer.Id == user.Id)
+                    {
+                        workflowsToReturn.Add(workFlow);
+                        break;
+                    }
+                }
+            }
+
+            return workflowsToReturn;
+        }
+
+        /// <summary>
         /// Method for updating the global cms roles for workflows.
         /// </summary>
         /// <param name="globalCmsRoleUsers">The global role users.</param>
