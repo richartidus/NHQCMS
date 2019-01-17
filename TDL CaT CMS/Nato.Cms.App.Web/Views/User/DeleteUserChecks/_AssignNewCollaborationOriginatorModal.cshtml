@@ -12,7 +12,7 @@
         OnFailure = "onFailureFormAjax"
     };
 }
-@using (Ajax.BeginForm("AssignNewOriginatorOfCollaborationUser", "DeleteUser", ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("AssignNewCollaborationOriginatorUser", "DeleteUser", ajaxOptions, new { id = formId }))
 {
     { Html.RenderPartial("~/Views/User/DeleteUserChecks/_AssignNewUserModalBody.cshtml", Model); }
 }

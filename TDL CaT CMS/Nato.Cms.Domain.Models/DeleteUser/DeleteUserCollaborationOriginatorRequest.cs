@@ -7,12 +7,12 @@ namespace Nato.Cms.Domain.Models.DeleteUser
     /// <summary>
     /// The request object with details of all the <see cref="DocumentCollaboration"/>s where the <see cref="User"/> is the <see cref="DocumentCollaboration.OriginatorUser"/>.
     /// </summary>
-    public class DeleteUserOriginatorOfCollaborationRequest : BaseDeleteUserRequest
+    public class DeleteUserCollaborationOriginatorRequest : BaseDeleteUserRequest
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> class.
+        /// Initializes a new instance of the <see cref="DeleteUserCollaborationOriginatorRequest"/> class.
         /// </summary>
-        public DeleteUserOriginatorOfCollaborationRequest()
+        public DeleteUserCollaborationOriginatorRequest()
         {
         }
 

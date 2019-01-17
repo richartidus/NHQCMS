@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new <see cref="DocumentCollaboration.OriginatorUser"/>.
         /// </summary>
-        private readonly IAssignNewOriginatorOfCollaborationViewModelBuilder _assignNewOriginatorOfCollaborationViewModelBuilder;
+        private readonly IAssignNewCollaborationOriginatorViewModelBuilder _assignNewCollaborationOriginatorViewModelBuilder;
 
         /// <summary>
         /// Service for interaction with <see cref="CmsGlobalRole"/> entities.
@@ -147,9 +147,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDeleteUserChecksViewModelBuilder _deleteUserChecksViewModelBuilder;
 
         /// <summary>
-        /// Builder for building a <see cref="DeleteUserOriginatorOfCollaborationViewModel"/>.
+        /// Builder for building a <see cref="DeleteUserCollaborationOriginatorViewModel"/>.
         /// </summary>
-        private readonly IDeleteUserOriginatorOfCollaborationViewModelBuilder _originatorOfCollaborationViewModelBuilder;
+        private readonly IDeleteUserCollaborationOriginatorViewModelBuilder _collaborationOriginatorViewModelBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
@@ -165,7 +165,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="Branch.BranchHead"/>.</param>
         /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="AccountRole.GroupManager"/>.</param>
         /// <param name="assignNewHeadOfDelegationViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="AccountRole.HeadOfDelegation"/>.</param>
-        /// <param name="assignNewOriginatorOfCollaborationViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
+        /// <param name="assignNewCollaborationOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         /// <param name="documentRevisionService">Service for interaction with <see cref="Document.Revisions"/> in the sharepoint.</param>
@@ -180,7 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingAttendeeViewModelBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.</param>
         /// <param name="deleteUserValidator">The validator to ensure that the <see cref="User"/> can be deleted.</param>
         /// <param name="deleteUserChecksViewModelBuilder">Builder for building a <see cref="DeleteUserChecksViewModel"/>.</param>
-        /// <param name="originatorOfCollaborationViewModelBuilder">Builder for building a <see cref="DeleteUserOriginatorOfCollaborationViewModel"/>.</param>
+        /// <param name="collaborationOriginatorViewModelBuilder">Builder for building a <see cref="DeleteUserCollaborationOriginatorViewModel"/>.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -193,7 +193,7 @@ namespace Nato.Cms.App.Web.Controllers
             IAssignNewHeadOfBranchViewModelBuilder assignNewHeadOfBranchViewModelBuilder,
             IAssignNewGroupManagerViewModelBuilder assignNewGroupManagerViewModelBuilder,
             IAssignNewHeadOfDelegationViewModelBuilder assignNewHeadOfDelegationViewModelBuilder,
-            IAssignNewOriginatorOfCollaborationViewModelBuilder assignNewOriginatorOfCollaborationViewModelBuilder,
+            IAssignNewCollaborationOriginatorViewModelBuilder assignNewCollaborationOriginatorViewModelBuilder,
             IBranchService branchService,
             IDeleteUserService deleteUserService,
             IDocumentRevisionService documentRevisionService,
@@ -208,7 +208,7 @@ namespace Nato.Cms.App.Web.Controllers
             IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder,
             IDeleteUserRequestValidator deleteUserValidator,
             IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder,
-            IDeleteUserOriginatorOfCollaborationViewModelBuilder originatorOfCollaborationViewModelBuilder)
+            IDeleteUserCollaborationOriginatorViewModelBuilder collaborationOriginatorViewModelBuilder)
             : base(logger, unitOfWork)
         {
             _userService = userService
@@ -233,8 +233,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(assignNewHeadOfBranchViewModelBuilder), "Cannot be null");
             _assignNewGroupManagerViewModelBuilder = assignNewGroupManagerViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(assignNewGroupManagerViewModelBuilder), "Cannot be null");
-            _assignNewOriginatorOfCollaborationViewModelBuilder = assignNewOriginatorOfCollaborationViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(assignNewOriginatorOfCollaborationViewModelBuilder), "Cannot be null");
+            _assignNewCollaborationOriginatorViewModelBuilder = assignNewCollaborationOriginatorViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(assignNewCollaborationOriginatorViewModelBuilder), "Cannot be null");
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null");
             _documentService = documentService
@@ -259,8 +259,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(deleteUserValidator), "Cannot be null");
             _deleteUserChecksViewModelBuilder = deleteUserChecksViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(deleteUserChecksViewModelBuilder), "Cannot be null");
-            _originatorOfCollaborationViewModelBuilder = originatorOfCollaborationViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(originatorOfCollaborationViewModelBuilder), "Cannot be null");
+            _collaborationOriginatorViewModelBuilder = collaborationOriginatorViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(collaborationOriginatorViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -390,20 +390,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the originator of collaboration panel.
+        /// Method for getting the _CollaborationOriginatorPanel.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <returns>The originator of collaboration panel.</returns>
+        /// <returns>The panel contents.</returns>
         [HttpGet]
-        public ActionResult GetOriginatorOfCollaborationPanel(int userId)
+        public ActionResult GetCollaborationOriginatorPanel(int userId)
         {
             var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetOriginatorOfCollaborationRequest(user);
-            var viewModel = _originatorOfCollaborationViewModelBuilder
+            var domainModel = _deleteUserService.GetCollaborationOriginatorRequest(user);
+            var viewModel = _collaborationOriginatorViewModelBuilder
                 .SetUser(user)
                 .SetDomainModel(domainModel)
                 .Build();
-            return PartialView("~/Views/User/DeleteUserChecks/_OriginatorOfCollaborationPanel.cshtml", viewModel);
+            return PartialView("~/Views/User/DeleteUserChecks/_CollaborationOriginatorPanel.cshtml", viewModel);
         }
 
         /// <summary>
@@ -741,22 +741,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for getting the _AssignNewOriginatorOfCollaborationModal to assign a new <see cref="User"/>.
+        /// Method for getting the _AssignNewCollaborationOriginatorModal to assign a new <see cref="User"/>.
         /// </summary>
         /// <param name="collaborationId">The Id of the <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
         /// <param name="userId">The Id of the <see cref="User"/> who is current <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
         /// <returns>The modal contents.</returns>
         [HttpGet]
-        public ActionResult AssignNewOriginatorOfCollaborationUser(int collaborationId, int userId)
+        public ActionResult AssignNewCollaborationOriginatorUser(int collaborationId, int userId)
         {
             var user = _userService.Get(userId);
             var collaboration = _collaborationService.Get(collaborationId);
-            var viewModel = _assignNewOriginatorOfCollaborationViewModelBuilder
+            var viewModel = _assignNewCollaborationOriginatorViewModelBuilder
                 .SetUserBeingDeleted(user)
                 .SetCollaboration(collaboration)
                 .Build();
 
-            return PartialView("~/Views/User/DeleteUserChecks/_AssignNewOriginatorOfCollaborationModal.cshtml", viewModel);
+            return PartialView("~/Views/User/DeleteUserChecks/_AssignNewCollaborationOriginatorModal.cshtml", viewModel);
         }
 
         /// <summary>
@@ -766,7 +766,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>_DeleteUserChecksModal.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        public ActionResult AssignNewOriginatorOfCollaborationUser(AssignNewUserViewModel viewModel)
+        public ActionResult AssignNewCollaborationOriginatorUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
             var userToAssign = _userService.Get(viewModel.NewUserId.Value);

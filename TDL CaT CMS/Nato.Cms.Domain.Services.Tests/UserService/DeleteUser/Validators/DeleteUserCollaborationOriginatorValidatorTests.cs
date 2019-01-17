@@ -13,10 +13,10 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
 {
     /// <summary>
-    /// Tests for the <see cref="DeleteUserOriginatorOfCollaborationValidator"/>.
+    /// Tests for the <see cref="DeleteUserCollaborationOriginatorValidator"/>.
     /// </summary>
     [TestClass]
-    public class DeleteUserOriginatorOfCollaborationValidatorTests
+    public class DeleteUserCollaborationOriginatorValidatorTests
     {
         /// <summary>
         /// Mock <see cref="IDocumentCollaborationService"/> for use in tests.
@@ -54,14 +54,14 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserOriginatorOfCollaborationValidator"/> with null <see cref="IDocumentCollaborationService"/> it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserCollaborationOriginatorValidator"/> with null <see cref="IDocumentCollaborationService"/> it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateValidator_GivenNullIDocumentCollaborationService_ThrowsArgumentNullException()
         {
             try
             {
-                var validator = new DeleteUserOriginatorOfCollaborationValidator(null);
+                var validator = new DeleteUserCollaborationOriginatorValidator(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserOriginatorOfCollaborationValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is <see cref="DocumentCollaboration.OriginatorUser"/>, it returns <see langword="false"/>.
+        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is <see cref="DocumentCollaboration.OriginatorUser"/>, it returns <see langword="false"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsCollaborationOriginator_ReturnsFalse()
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
 
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserOriginatorOfCollaborationValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is not <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>, it returns <see langword="true"/>.
+        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is not <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>, it returns <see langword="true"/>.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserThatIsCollaborationOriginator_ReturnsTrue()
@@ -93,12 +93,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Method for getting the instantiated <see cref="DeleteUserOriginatorOfCollaborationValidator"/> for use in tests.
+        /// Method for getting the instantiated <see cref="DeleteUserCollaborationOriginatorValidator"/> for use in tests.
         /// </summary>
-        /// <returns>An instantiated <see cref="DeleteUserOriginatorOfCollaborationValidator"/>.</returns>
-        private DeleteUserOriginatorOfCollaborationValidator GetInstantiatedValidator()
+        /// <returns>An instantiated <see cref="DeleteUserCollaborationOriginatorValidator"/>.</returns>
+        private DeleteUserCollaborationOriginatorValidator GetInstantiatedValidator()
         {
-            return new DeleteUserOriginatorOfCollaborationValidator(_mockCollaborationService.Object);
+            return new DeleteUserCollaborationOriginatorValidator(_mockCollaborationService.Object);
         }
     }
 }

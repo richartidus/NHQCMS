@@ -10,9 +10,9 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.
+    /// Builder for building a <see cref="DeleteUserCollaborationOriginatorRequest"/>.
     /// </summary>
-    public class DeleteUserOriginatorOfCollaborationBuilder : IDeleteUserOriginatorOfCollaborationBuilder
+    public class DeleteUserCollaborationOriginatorBuilder : IDeleteUserCollaborationOriginatorBuilder
     {
         /// <summary>
         /// Service for interaction with <see cref="DocumentCollaboration"/> entities.
@@ -20,15 +20,15 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         private readonly IDocumentCollaborationService _collaborationService;
 
         /// <summary>
-        /// The <see cref="User"/> to build the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> with.
+        /// The <see cref="User"/> to build the <see cref="DeleteUserCollaborationOriginatorRequest"/> with.
         /// </summary>
         private User _user;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserOriginatorOfCollaborationBuilder"/> class.
+        /// Initializes a new instance of the <see cref="DeleteUserCollaborationOriginatorBuilder"/> class.
         /// </summary>
         /// <param name="collaborationService">Service for interaction with <see cref="DocumentCollaboration" /> entities.</param>
-        public DeleteUserOriginatorOfCollaborationBuilder(
+        public DeleteUserCollaborationOriginatorBuilder(
             IDocumentCollaborationService collaborationService)
         {
             _collaborationService = collaborationService
@@ -36,24 +36,24 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> object for.
+        /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserCollaborationOriginatorRequest"/> object for.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for.</param>
+        /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserCollaborationOriginatorRequest"/> for.</param>
         /// <returns>This builder.</returns>
-        public IDeleteUserOriginatorOfCollaborationBuilder SetUser(User user)
+        public IDeleteUserCollaborationOriginatorBuilder SetUser(User user)
         {
             _user = user;
             return this;
         }
 
         /// <summary>
-        /// Builds and returns the <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.
+        /// Builds and returns the <see cref="DeleteUserCollaborationOriginatorRequest"/>.
         /// </summary>
-        /// <returns>A <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.</returns>
-        public DeleteUserOriginatorOfCollaborationRequest Build()
+        /// <returns>A <see cref="DeleteUserCollaborationOriginatorRequest"/>.</returns>
+        public DeleteUserCollaborationOriginatorRequest Build()
         {
             Validate();
-            return new DeleteUserOriginatorOfCollaborationRequest()
+            return new DeleteUserCollaborationOriginatorRequest()
             {
                 Collaborations = _collaborationService.GetAll()
                     .Where(collaboration => collaboration.OriginatorUser.Id == _user.Id)

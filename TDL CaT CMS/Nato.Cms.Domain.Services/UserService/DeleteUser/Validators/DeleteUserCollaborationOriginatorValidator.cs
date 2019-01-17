@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
     /// <summary>
     /// Validator to ensure that the <see cref="User"/> being deleted is not an <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>.
     /// </summary>
-    public class DeleteUserOriginatorOfCollaborationValidator : BaseDeleteUserValidator, IDeleteUserValidator, IDeleteUserOriginatorOfCollaborationValidator
+    public class DeleteUserCollaborationOriginatorValidator : BaseDeleteUserValidator, IDeleteUserValidator, IDeleteUserCollaborationOriginatorValidator
     {
         /// <summary>
         /// Service for interaction with <see cref="DocumentCollaboration"/> entities.
@@ -19,10 +19,10 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         private readonly IDocumentCollaborationService _collaborationService;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserOriginatorOfCollaborationValidator"/> class.
+        /// Initializes a new instance of the <see cref="DeleteUserCollaborationOriginatorValidator"/> class.
         /// </summary>
         /// <param name="collaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
-        public DeleteUserOriginatorOfCollaborationValidator(
+        public DeleteUserCollaborationOriginatorValidator(
             IDocumentCollaborationService collaborationService)
         {
             _collaborationService = collaborationService
