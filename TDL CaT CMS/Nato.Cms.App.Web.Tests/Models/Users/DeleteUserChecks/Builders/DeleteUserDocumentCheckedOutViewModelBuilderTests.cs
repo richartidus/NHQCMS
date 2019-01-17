@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("deleteUserDocumentCheckedOutValidator", ex.ParamName);
+                Assert.AreEqual("documentCheckedOutValidator", ex.ParamName);
             }
         }
 
