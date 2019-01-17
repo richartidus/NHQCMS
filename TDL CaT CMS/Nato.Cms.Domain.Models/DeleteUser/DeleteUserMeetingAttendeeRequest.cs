@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         public IEnumerable<Meeting> ActiveMeetingsUserIsAttending { get; set; }
 
         /// <summary>
-        /// Gets or sets the id of the <see cref="User"/>.
+        /// Gets or sets the Id of the <see cref="User"/>.
         /// </summary>
         public int UserId { get; set; }
     }

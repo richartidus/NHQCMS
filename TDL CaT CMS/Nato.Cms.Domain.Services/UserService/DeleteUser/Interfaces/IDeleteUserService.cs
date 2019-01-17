@@ -60,11 +60,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(User user);
 
         /// <summary>
-        /// Method for getting the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for the given <see cref="User"/>.
+        /// Method for getting the <see cref="DeleteUserCollaborationOriginatorRequest"/> for the given <see cref="User"/>.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.</returns>
-        DeleteUserOriginatorOfCollaborationRequest GetOriginatorOfCollaborationRequest(User user);
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserCollaborationOriginatorRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserCollaborationOriginatorRequest"/>.</returns>
+        DeleteUserCollaborationOriginatorRequest GetCollaborationOriginatorRequest(User user);
 
         /// <summary>
         /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
@@ -117,7 +117,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="DocumentCollaboration.OriginatorUser"/>.</returns>
-        IEnumerable<User> GetUsersForNewOriginatorOfCollaboration(DocumentCollaboration collaboration, User user);
+        IEnumerable<User> GetUsersForNewCollaborationOriginator(DocumentCollaboration collaboration, User user);
 
         /// <summary>
         /// Method for deleting a <see cref="User"/>.

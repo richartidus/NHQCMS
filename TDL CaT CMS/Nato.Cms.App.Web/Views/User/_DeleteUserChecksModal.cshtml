@@ -14,7 +14,7 @@
              data-last-group-manager-panel-endpoint="@Url.Action("GetLastGroupManagerPanel", "DeleteUser" , new { userId=Model.UserId })"
              data-last-head-of-delegation-panel-endpoint="@Url.Action("GetLastHeadOfDelegationPanel", "DeleteUser" , new { userId=Model.UserId })"
              data-document-checked-out-panel-endpoint="@Url.Action("GetDocumentCheckedOutPanel", "DeleteUser" , new { userId=Model.UserId })"
-             data-originator-of-collaboration-panel-endpoint="@Url.Action("GetOriginatorOfCollaborationPanel", "DeleteUser", new { userId = Model.UserId })">
+             data-collaboration-originator-panel-endpoint="@Url.Action("GetCollaborationOriginatorPanel", "DeleteUser", new { userId = Model.UserId })">
             <div class="row">
                 <div id="globalRolePanel">
                     <div class="well well-delete-user">
@@ -58,7 +58,7 @@
                 </div>
             </div>
             <div class="row">
-                <div id="originatorOfCollaborationPanel">
+                <div id="collaborationOriginatorPanel">
                     <div class="well well-delete-user">
                         <i class="fa fa-spinner fa-spin"></i> Processing...
                     </div>

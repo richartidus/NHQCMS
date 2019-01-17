@@ -130,9 +130,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IDeleteUserMeetingAttendeeRequestBuilder _meetingAttendeeRequestBuilder;
 
         /// <summary>
-        /// Builder for building a <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.
+        /// Builder for building a <see cref="DeleteUserCollaborationOriginatorRequest"/>.
         /// </summary>
-        private readonly IDeleteUserOriginatorOfCollaborationBuilder _originatorOfCollaborationRequestBuilder;
+        private readonly IDeleteUserCollaborationOriginatorBuilder _collaborationOriginatorRequestBuilder;
 
         /// <summary>
         /// Service for interaction with <see cref="ArchivedUserDetails"/> entities.
@@ -163,7 +163,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="documentCheckedOutRequestBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutRequest"/>.</param>
         /// <param name="meetingAttendeeRequestBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.</param>
         /// <param name="archivedUserDetailsService">Service for interaction with <see cref="ArchivedUserDetails"/> entities.</param>
-        /// <param name="originatorOfCollaborationBuilder">Builder for buiding a <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.</param>
+        /// <param name="collaborationOriginatorRequestBuilder">Builder for buiding a <see cref="DeleteUserCollaborationOriginatorRequest"/>.</param>
         public DeleteUserService(
             UnitOfWork unitOfWork,
             IImsDocumentService imsDocumentService,
@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IDeleteUserLastHeadOfDelegationRequestBuilder lastHeadOfDelegationRequestBuilder,
             IDeleteUserDocumentCheckedOutRequestBuilder documentCheckedOutRequestBuilder,
             IDeleteUserMeetingAttendeeRequestBuilder meetingAttendeeRequestBuilder,
-            IDeleteUserOriginatorOfCollaborationBuilder originatorOfCollaborationBuilder)
+            IDeleteUserCollaborationOriginatorBuilder collaborationOriginatorRequestBuilder)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cnanot be null");
@@ -230,8 +230,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(documentCheckedOutRequestBuilder), "Cannot be null");
             _meetingAttendeeRequestBuilder = meetingAttendeeRequestBuilder
                 ?? throw new ArgumentNullException(nameof(meetingAttendeeRequestBuilder), "Cannot be null");
-            _originatorOfCollaborationRequestBuilder = originatorOfCollaborationBuilder
-                ?? throw new ArgumentNullException(nameof(originatorOfCollaborationBuilder), "Cannot be null");
+            _collaborationOriginatorRequestBuilder = collaborationOriginatorRequestBuilder
+                ?? throw new ArgumentNullException(nameof(collaborationOriginatorRequestBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -326,14 +326,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Method for getting the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for the given <see cref="User"/>.
+        /// Method for getting the <see cref="DeleteUserCollaborationOriginatorRequest"/> for the given <see cref="User"/>.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserOriginatorOfCollaborationRequest"/>.</returns>
-        public DeleteUserOriginatorOfCollaborationRequest GetOriginatorOfCollaborationRequest(User user)
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserCollaborationOriginatorRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserCollaborationOriginatorRequest"/>.</returns>
+        public DeleteUserCollaborationOriginatorRequest GetCollaborationOriginatorRequest(User user)
         {
             user.EnsureNotNull(nameof(user));
-            return _originatorOfCollaborationRequestBuilder
+            return _collaborationOriginatorRequestBuilder
                 .SetUser(user)
                 .Build();
         }
@@ -355,7 +355,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="DocumentCollaboration.OriginatorUser"/>.</returns>
-        public IEnumerable<User> GetUsersForNewOriginatorOfCollaboration(DocumentCollaboration collaboration, User user)
+        public IEnumerable<User> GetUsersForNewCollaborationOriginator(DocumentCollaboration collaboration, User user)
         {
             collaboration.EnsureNotNull(nameof(collaboration));
             user.EnsureNotNull(nameof(user));
@@ -437,7 +437,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             UpdateImsReviewWorkflows(imsDocument.OriginatingUser, user);
             imsDocument.OriginatingUser = user;
             _imsDocumentService.Save(imsDocument);
-            NotifyNewOriginator(user, imsDocument);
+            NotifyNewDocumentOriginator(user, imsDocument);
         }
 
         /// <summary>
@@ -582,7 +582,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// </summary>
         /// <param name="user">The user to notify.</param>
         /// <param name="document">The document that the new user has been assigned to.</param>
-        private void NotifyNewOriginator(User user, ImsDocument document)
+        private void NotifyNewDocumentOriginator(User user, ImsDocument document)
         {
             _notificationService.SendNotification(
                 user,
@@ -605,7 +605,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 user,
                 collaboration.Revision.Document.Group,
                 Notification.Categories.Action,
-                $"You have been assigned to the document: {collaboration.Revision.Document.DocumentName}, as the new collaboration originator",
+                $"You have been assigned to be the new originator of the collaboration on document: {collaboration.Revision.Document.DocumentName} (Revision: {collaboration.Revision.RevisionNumber})",
                 "Documents",
                 "Document",
                 collaboration.Revision.Document.Id);

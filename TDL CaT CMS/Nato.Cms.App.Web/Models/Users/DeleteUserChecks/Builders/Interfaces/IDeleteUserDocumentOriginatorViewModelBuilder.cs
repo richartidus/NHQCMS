@@ -18,10 +18,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// <summary>
         /// Method for setting the <see cref="DeleteUserDocumentOriginatorRequest"/> to build the view <see cref="DeleteUserDocumentOriginatorViewModel"/> with.
         /// </summary>
-        /// <param name="deleteUserDocumentOriginatorRequest">The domain model.</param>
+        /// <param name="domainModel">The <see cref="DeleteUserDocumentOriginatorRequest"/> to intialize the <see cref="DeleteUserDocumentOriginatorViewModel"/> with.</param>
         /// <returns>This builder.</returns>
         IDeleteUserDocumentOriginatorViewModelBuilder SetDomainModel(
-            DeleteUserDocumentOriginatorRequest deleteUserDocumentOriginatorRequest);
+            DeleteUserDocumentOriginatorRequest domainModel);
 
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserDocumentOriginatorViewModel"/>.

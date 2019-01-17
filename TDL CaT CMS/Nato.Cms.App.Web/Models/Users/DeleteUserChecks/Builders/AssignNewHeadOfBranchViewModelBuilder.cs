@@ -6,8 +6,6 @@ using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
-using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
@@ -17,17 +15,17 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class AssignNewHeadOfBranchViewModelBuilder : IAssignNewHeadOfBranchViewModelBuilder
     {
         /// <summary>
-        /// Service to interact with user entitites.
+        /// Service to interact with <see cref="User"/> entities.
         /// </summary>
         private readonly IUserService _userService;
 
         /// <summary>
-        /// Branch for reasigning head of.
+        /// The <see cref="Branch"/> to reassign the <see cref="Branch.BranchHead"/> for.
         /// </summary>
-        private BranchEntity _branch;
+        private Branch _branch;
 
         /// <summary>
-        /// The model being built.
+        /// The <see cref="AssignNewUserViewModel"/> being built.
         /// </summary>
         private AssignNewUserViewModel _modelBeingBuilt;
 
@@ -39,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewHeadOfBranchViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="userService">Service for interacting with a user.</param>
+        /// <param name="userService">Service for interacting with a <see cref="User"/>.</param>
         public AssignNewHeadOfBranchViewModelBuilder(
             IUserService userService)
         {
@@ -52,18 +50,18 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        public AssignNewHeadOfBranchViewModelBuilder SetUserBeingDeleted(User user)
+        public IAssignNewHeadOfBranchViewModelBuilder SetUserBeingDeleted(User user)
         {
             _user = user;
             return this;
         }
 
         /// <summary>
-        /// Method for setting the branch to reassign the head for.
+        /// Method for setting the <see cref="Branch"/> to reassign the <see cref="Branch.BranchHead"/> for.
         /// </summary>
-        /// <param name="branch">The branch to reassign the head for.</param>
+        /// <param name="branch">The <see cref="Branch"/> to reassign the <see cref="Branch.BranchHead"/> for.</param>
         /// <returns>This builder.</returns>
-        public AssignNewHeadOfBranchViewModelBuilder SetBranch(BranchEntity branch)
+        public IAssignNewHeadOfBranchViewModelBuilder SetBranch(Branch branch)
         {
             _branch = branch;
             return this;
@@ -88,9 +86,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>s to assign.
+        /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>(s) to assign.
         /// </summary>
-        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
+        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>(s) to select.</returns>
         private SelectList BuildSelectList()
         {
             var eligibleUsers = _userService.GetAll()

@@ -122,9 +122,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private Mock<IDeleteUserMeetingAttendeeRequestBuilder> _mockMeetingAttendeeRequestBuilder;
 
         /// <summary>
-        /// A mock <see cref="IDeleteUserOriginatorOfCollaborationBuilder"/> for use in tests.
+        /// A mock <see cref="IDeleteUserCollaborationOriginatorBuilder"/> for use in tests.
         /// </summary>
-        private Mock<IDeleteUserOriginatorOfCollaborationBuilder> _mockOriginatorOfCollaborationRequestBuilder;
+        private Mock<IDeleteUserCollaborationOriginatorBuilder> _mockCollaborationOriginatorRequestBuilder;
 
         /// <summary>
         /// Mock <see cref="=IGroupService"/> for use in tests.
@@ -169,7 +169,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockLastHeadOfDelegationRequestBuilder = new Mock<IDeleteUserLastHeadOfDelegationRequestBuilder>();
             _mockDocumentCheckedOutRequestBuilder = new Mock<IDeleteUserDocumentCheckedOutRequestBuilder>();
             _mockMeetingAttendeeRequestBuilder = new Mock<IDeleteUserMeetingAttendeeRequestBuilder>();
-            _mockOriginatorOfCollaborationRequestBuilder = new Mock<IDeleteUserOriginatorOfCollaborationBuilder>();
+            _mockCollaborationOriginatorRequestBuilder = new Mock<IDeleteUserCollaborationOriginatorBuilder>();
 
             var mockReviewLineRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DgwmWorkflowReviewLine>, DgwmWorkflowReviewLine>(new List<DgwmWorkflowReviewLine>()
             {
@@ -210,7 +210,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -249,7 +249,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -288,7 +288,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -327,7 +327,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -366,7 +366,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -405,7 +405,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -444,7 +444,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -483,7 +483,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -522,7 +522,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -561,7 +561,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -600,7 +600,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -639,7 +639,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -678,7 +678,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -717,7 +717,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -756,7 +756,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -795,7 +795,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -834,7 +834,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -873,7 +873,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -912,7 +912,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     null,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -951,7 +951,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     null,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -990,7 +990,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     null,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -1000,10 +1000,10 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDeleteUserOriginatorOfCollaborationBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDeleteUserCollaborationOriginatorBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateService_GivenNullIDeleteUserOriginatorOfCollaborationRequestBuilder_ThrowsArgumentNullException()
+        public void InstantiateService_GivenNullIDeleteUserCollaborationOriginatorRequestBuilder_ThrowsArgumentNullException()
         {
             try
             {
@@ -1034,7 +1034,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("originatorOfCollaborationBuilder", ex.ParamName);
+                Assert.AreEqual("collaborationOriginatorRequestBuilder", ex.ParamName);
             }
         }
 
@@ -1363,7 +1363,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockLastHeadOfDelegationRequestBuilder.Object,
                     _mockDocumentCheckedOutRequestBuilder.Object,
                     _mockMeetingAttendeeRequestBuilder.Object,
-                    _mockOriginatorOfCollaborationRequestBuilder.Object);
+                    _mockCollaborationOriginatorRequestBuilder.Object);
         }
     }
 }

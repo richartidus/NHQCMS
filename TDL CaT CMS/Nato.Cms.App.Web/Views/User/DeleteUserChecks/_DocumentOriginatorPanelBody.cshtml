@@ -15,7 +15,7 @@
     {
         Html.HiddenFor(model => document.DocumentId);
         <tr>
-            <td>@Html.ActionLink(document.DocumentName, "Document", "Documents", new { id = document.DocumentId }, null)</td>
+            <td>@Html.ActionLink(document.DocumentNumber, "Document", "Documents", new { id = document.DocumentId }, null)</td>
             <td>@document.GroupName</td>
             <td>@document.PaperType</td>
             <td>@document.Status</td>

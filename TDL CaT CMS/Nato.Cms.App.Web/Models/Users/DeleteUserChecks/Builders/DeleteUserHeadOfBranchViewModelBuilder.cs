@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
@@ -16,12 +17,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserHeadOfBranchViewModelBuilder : IDeleteUserHeadOfBranchViewModelBuilder
     {
         /// <summary>
-        /// The validator to check the details from.
+        /// The <see cref="DeleteUserHeadOfBranchValidator"/> to check the details from.
         /// </summary>
         private readonly IDeleteUserHeadOfBranchValidator _validator;
 
         /// <summary>
-        /// Service for deleting users.
+        /// Service for deleting a <see cref="User"/>.
         /// </summary>
         private readonly IDeleteUserService _deleteUserService;
 
@@ -31,7 +32,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IBranchService _branchService;
 
         /// <summary>
-        /// The domain model to build the <see cref="DeleteUserHeadOfBranchViewModel"/> with.
+        /// The <see cref="DeleteUserHeadOfBranchRequest"/> to build the <see cref="DeleteUserHeadOfBranchViewModel"/> with.
         /// </summary>
         private DeleteUserHeadOfBranchRequest _domainModel;
 
@@ -43,8 +44,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserHeadOfBranchViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="validator">The validator to get the check details from .</param>
-        /// <param name="deleteUserService">Service for deleting a user.</param>
+        /// <param name="validator">The <see cref="DeleteUserHeadOfBranchValidator"/> to get the check details from .</param>
+        /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         /// <param name="branchService">Service to interact with <see cref="Branch"/> entities.</param>
         public DeleteUserHeadOfBranchViewModelBuilder(
             IDeleteUserHeadOfBranchValidator validator,
@@ -71,14 +72,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserHeadOfBranchRequest"/> to the view <see cref="DeleteUserHeadOfBranchViewModel"/> with.
+        /// Method for setting the <see cref="DeleteUserHeadOfBranchRequest"/> to initialize the <see cref="DeleteUserHeadOfBranchViewModel"/> with.
         /// </summary>
-        /// <param name="deleteUserHeadOfBranchRequest">The domain model.</param>
+        /// <param name="domainModel">The <see cref="DeleteUserHeadOfBranchRequest"/> to initialize the <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
         /// <returns>This builder.</returns>
         public IDeleteUserHeadOfBranchViewModelBuilder SetDomainModel(
-            DeleteUserHeadOfBranchRequest deleteUserHeadOfBranchRequest)
+            DeleteUserHeadOfBranchRequest domainModel)
         {
-            _domainModel = deleteUserHeadOfBranchRequest;
+            _domainModel = domainModel;
             return this;
         }
 

@@ -1,25 +1,21 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
-using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
-    /// View model for viewing a single branch that the <see cref="User"/> being deletedd is a head of.
+    /// View model for viewing a single <see cref="Branch"/> that the <see cref="User"/> being deleted is a <see cref="Branch.BranchHead"/> of.
     /// </summary>
     public class DeleteUserHeadOfBranchItemViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserHeadOfBranchItemViewModel"/> class.
         /// </summary>
-        /// <param name="branch">The branch to initialize the view model with.</param>
-        public DeleteUserHeadOfBranchItemViewModel(BranchEntity branch)
+        /// <param name="branch">The <see cref="Branch"/> to initialize the <see cref="DeleteUserHeadOfBranchItemViewModel"/> with.</param>
+        public DeleteUserHeadOfBranchItemViewModel(Branch branch)
         {
-            if (branch == null)
-            {
-                throw new ArgumentNullException(nameof(branch), "Cannot be null");
-            }
+            branch.EnsureNotNull(nameof(branch));
 
             BranchId = branch.Id;
             BranchName = branch.Name;
@@ -28,18 +24,18 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets the Id of the branch.
+        /// Gets the Id of the <see cref="Branch"/>.
         /// </summary>
         [Required]
         public int? BranchId { get; private set; }
 
         /// <summary>
-        /// Gets the Name of the branch
+        /// Gets the <see cref="Branch"/>.
         /// </summary>
         public string BranchName { get; private set; }
 
         /// <summary>
-        /// Gets the full name of the head of the branch
+        /// Gets the name of the <see cref="Branch.BranchHead"/>.
         /// </summary>
         public string HeadOfBranchFullName { get; private set; }
 

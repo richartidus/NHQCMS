@@ -16,11 +16,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         IDeleteUserGlobalRoleHolderViewModelBuilder SetUser(User user);
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserGlobalRoleRequest"/> to build the view <see cref="DeleteUserGlobalRoleHolderViewModel"/> with.
+        /// Method for setting the <see cref="DeleteUserGlobalRoleRequest"/> to initialize the <see cref="DeleteUserGlobalRoleHolderViewModel"/> with.
         /// </summary>
-        /// <param name="deleteUserGlobalRoleRequest">The domain model.</param>
+        /// <param name="domainModel">The <see cref="DeleteUserGlobalRoleRequest"/> to intialize the <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</param>
         /// <returns>This builder.</returns>
-        IDeleteUserGlobalRoleHolderViewModelBuilder SetDomainModel(DeleteUserGlobalRoleRequest deleteUserGlobalRoleRequest);
+        IDeleteUserGlobalRoleHolderViewModelBuilder SetDomainModel(DeleteUserGlobalRoleRequest domainModel);
 
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserGlobalRoleHolderViewModel"/>.

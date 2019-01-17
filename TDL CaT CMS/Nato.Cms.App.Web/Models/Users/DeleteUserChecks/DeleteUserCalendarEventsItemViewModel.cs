@@ -7,14 +7,14 @@ using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
-    /// View model for viewing a single calendar event that the <see cref="User"/> being deleted is the author of.
+    /// View model for viewing a single <see cref="ICalendarEvent"/> that the <see cref="User"/> being deleted is the <see cref="ICalendarEvent.Author"/> of.
     /// </summary>
     public class DeleteUserCalendarEventsItemViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserCalendarEventsItemViewModel"/> class.
         /// </summary>
-        /// <param name="calendarEvent">The calendar event to initialize the view model with.</param>
+        /// <param name="calendarEvent">The <see cref="Calendar"/> to initialize the <see cref="DeleteUserCalendarEventsItemViewModel"/> with.</param>
         public DeleteUserCalendarEventsItemViewModel(ICalendarEvent calendarEvent)
         {
             calendarEvent.EnsureNotNull(nameof(calendarEvent));
@@ -28,33 +28,33 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets the Id of the event.
+        /// Gets the Id of the <see cref="ICalendarEvent"/>.
         /// </summary>
         [Required]
         public int? EventId { get; private set; }
 
         /// <summary>
-        /// Gets the event title.
+        /// Gets the <see cref="ICalendarEvent.Title"/>.
         /// </summary>
         public string EventTitle { get; private set; }
 
         /// <summary>
-        /// Gets the event start date.
+        /// Gets the <see cref="ICalendarEvent.StartTime"/>.
         /// </summary>
         public DateTimeOffset EventStartDate { get; private set; }
 
         /// <summary>
-        /// Gets the event end date.
+        /// Gets the <see cref="ICalendarEvent.EndTime"/>.
         /// </summary>
         public DateTimeOffset EventEndDate { get; private set; }
 
         /// <summary>
-        /// Gets the event type.
+        /// Gets the <see cref="ICalendarEvent.EventType"/>.
         /// </summary>
         public string EventType { get; private set; }
 
         /// <summary>
-        /// Gets the event author name.
+        /// Gets the event <see cref="ICalendarEvent.Author"/>.
         /// </summary>
         public string EventAuthor { get; private set; }
 

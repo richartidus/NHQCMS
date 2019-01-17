@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         public SelectList NewUsers { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether there are eligible users to assign.
+        /// Gets or sets a value indicating whether there are eligible <see cref="User"/>(s) to assign.
         /// </summary>
         public bool HasEligibleUsers { get; set; }
     }

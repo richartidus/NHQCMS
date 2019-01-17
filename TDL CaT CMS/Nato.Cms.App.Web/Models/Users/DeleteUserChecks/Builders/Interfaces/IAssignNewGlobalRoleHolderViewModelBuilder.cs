@@ -13,14 +13,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// </summary>
         /// <param name="context">The context in which to build the <see cref="AssignNewUserViewModel"/> for.</param>
         /// <returns>This builder.</returns>
-        AssignNewGlobalRoleHolderViewModelBuilder SetBuildContext(AssignNewUserContext context);
+        IAssignNewGlobalRoleHolderViewModelBuilder SetBuildContext(AssignNewUserContext context);
 
         /// <summary>
         /// Method for setting the <see cref="User"/> being deleted.
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        AssignNewGlobalRoleHolderViewModelBuilder SetUserBeingDeleted(User user);
+        IAssignNewGlobalRoleHolderViewModelBuilder SetUserBeingDeleted(User user);
 
         /// <summary>
         /// Builds the <see cref="AssignNewUserViewModel"/>.

@@ -218,16 +218,16 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         }
 
         /// <summary>
-        /// Gets a <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for use in tests.
+        /// Gets a <see cref="DeleteUserCollaborationOriginatorRequest"/> for use in tests.
         /// </summary>
         /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
-        /// <returns>A <see cref="DeleteUserOriginatorOfCollaborationRequest"/> for use in tests.</returns>
-        public static DeleteUserOriginatorOfCollaborationRequest GetCollaborationtOriginatorRequest(bool canBeDeleted = true)
+        /// <returns>A <see cref="DeleteUserCollaborationOriginatorRequest"/> for use in tests.</returns>
+        public static DeleteUserCollaborationOriginatorRequest GetCollaborationtOriginatorRequest(bool canBeDeleted = true)
         {
-            var returnResult = default(DeleteUserOriginatorOfCollaborationRequest);
+            var returnResult = default(DeleteUserCollaborationOriginatorRequest);
             if (canBeDeleted)
             {
-                returnResult = new DeleteUserOriginatorOfCollaborationRequest()
+                returnResult = new DeleteUserCollaborationOriginatorRequest()
                 {
                     Collaborations = new List<DocumentCollaboration>(),
                     UserId = 1
@@ -235,7 +235,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             }
             else
             {
-                returnResult = new DeleteUserOriginatorOfCollaborationRequest()
+                returnResult = new DeleteUserCollaborationOriginatorRequest()
                 {
                     Collaborations = new List<DocumentCollaboration>()
                     {
