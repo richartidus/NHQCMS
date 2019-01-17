@@ -2,7 +2,6 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
-using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
 namespace Nato.Cms.App.Web.Models.Users.Enums
 {
@@ -48,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.Users.Enums
         NewDocumentOriginator = 6,
 
         /// <summary>
-        /// For assigning a new <see cref="BranchEntity.BranchHead"/>.
+        /// For assigning a new <see cref="Branch.BranchHead"/>.
         /// </summary>
         [Display(Name = "Branch Head")]
         NewBranchHead = 7,
@@ -69,6 +68,6 @@ namespace Nato.Cms.App.Web.Models.Users.Enums
         /// For assigning a new <see cref="DocumentCollaboration.OriginatorUser"/>.
         /// </summary>
         [Display(Name = "Collaboration Originator")]
-        NewOriginatorOfCollaboration = 10
+        NewCollaborationOriginator = 10
     }
 }

@@ -1,20 +1,19 @@
 ﻿using System;
 using System.ComponentModel;
 using Nato.Cms.Domain.Models;
-using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
-namespace Nato.Cms.App.Web.Models.Branch
+namespace Nato.Cms.App.Web.Models.Branches
 {
     /// <summary>
-    /// View model for a <see cref="BranchEntity"/>
+    /// View model for a <see cref="Branch"/>
     /// </summary>
     public class BranchViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="BranchViewModel"/> class.
         /// </summary>
-        /// <param name="branch">The <see cref="BranchEntity"/> to build the view model with.</param>
-        public BranchViewModel(BranchEntity branch)
+        /// <param name="branch">The <see cref="Branch"/> to build the view model with.</param>
+        public BranchViewModel(Branch branch)
         {
             if (branch == null)
             {
@@ -37,12 +36,12 @@ namespace Nato.Cms.App.Web.Models.Branch
         }
 
         /// <summary>
-        /// Gets or sets the Id of the <see cref="BranchEntity"/>.
+        /// Gets or sets the Id of the <see cref="Branch"/>.
         /// </summary>
         public int? Id { get; set; }
 
         /// <summary>
-        /// Gets the display name of the <see cref="Branch"/> head.
+        /// Gets the name of the <see cref="Branch.BranchHead"/>.
         /// </summary>
         public string HeadOfBranchDisplayName
         {
@@ -63,12 +62,12 @@ namespace Nato.Cms.App.Web.Models.Branch
         }
 
         /// <summary>
-        /// Gets or sets the Name of the <see cref="BranchEntity"/>.
+        /// Gets or sets the <see cref="Branch.Name"/>.
         /// </summary>
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or sets the branch head.
+        /// Gets or sets the <see cref="Branch.BranchHead"/>.
         /// </summary>
         [DisplayName("Head of Branch")]
         public User BranchHead { get; set; }

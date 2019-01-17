@@ -1,8 +1,9 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.App.Web.Models.Editors.SearchTypeAheadEditor;
+using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Branch
+namespace Nato.Cms.App.Web.Models.Branches
 {
     /// <summary>
     /// View model for creating a new <see cref="Branch"/>.
@@ -24,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Branch
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or sets the search typeahead for the head of branch.
+        /// Gets or sets the search typeahead for the <see cref="Branch.BranchHead"/>.
         /// </summary>
         [Required]
         [DisplayName("Head of Branch")]
