@@ -82,27 +82,6 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s for the <see cref="User"/>.
-        /// </summary>
-        /// <param name="openWorkflows">List of <see cref="DgwmWorkflow"/>s to check.</param>
-        /// <param name="user"><see cref="User"/> to check.</param>
-        /// <returns>List of <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.</returns>
-        public List<DgwmWorkflowReviewLine> GetCurrentReviewerLines(List<DgwmWorkflow> openWorkflows, User user)
-        {
-            var reviewLines = new List<DgwmWorkflowReviewLine>();
-            foreach (var workflow in openWorkflows)
-            {
-                var currentReviewedLine = workflow.GetReviewingReviewLine();
-                if (currentReviewedLine.Reviewer.Id == user.Id)
-                {
-                    reviewLines.Add(currentReviewedLine);
-                }
-            }
-
-            return reviewLines;
-        }
-
-        /// <summary>
         /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.
         /// </summary>
         /// <param name="user"><see cref="User"/> to check.</param>

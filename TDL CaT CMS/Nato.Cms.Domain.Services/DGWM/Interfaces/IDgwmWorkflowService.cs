@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
-using System.Collections.Generic;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
 namespace Nato.Cms.Domain.Services.DGWM.Interfaces

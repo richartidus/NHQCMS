@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentReviewerRequestBuilder"/> class.
         /// </summary>
-        /// <param name="dgwmWorkflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
+        /// <param name="dgwmWorkflowService">Service for interacting with <see cref="DgwmWorkflow"/> entities.</param>
         public DeleteUserDocumentReviewerRequestBuilder(
             IDgwmWorkflowService dgwmWorkflowService)
         {
@@ -61,12 +61,24 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             };
         }
 
+        /// <summary>
+        /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <returns>List of <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.</returns>
         private IEnumerable<DgwmWorkflowReviewLine> GetCurrentReviewerLines(User user)
         {
             var currentReviewerLines = _reviewWorkflowService.GetCurrentReviewerLines(user);
             return currentReviewerLines;
         }
 
+        /// <summary>
+        /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/>
+        /// is part of a workflow where their decision will be needed, but they are not current reviewer.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <returns>List of <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/>
+        /// is part of a workflow where their decision will be needed, but they are not current reviewer.</returns>
         private IEnumerable<DgwmWorkflowReviewLine> GetReviewerLines(User user)
         {
             var reviewerLines = _reviewWorkflowService.GetReviewerLines(user)
