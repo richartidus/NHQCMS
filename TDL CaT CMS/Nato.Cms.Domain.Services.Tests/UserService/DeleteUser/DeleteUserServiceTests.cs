@@ -122,9 +122,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private Mock<IDeleteUserMeetingAttendeeRequestBuilder> _mockMeetingAttendeeRequestBuilder;
 
         /// <summary>
-        /// A mock <see cref="IDeleteUserCollaborationOriginatorBuilder"/> for use in tests.
+        /// A mock <see cref="IDeleteUserCollaborationOriginatorRequestBuilder"/> for use in tests.
         /// </summary>
-        private Mock<IDeleteUserCollaborationOriginatorBuilder> _mockCollaborationOriginatorRequestBuilder;
+        private Mock<IDeleteUserCollaborationOriginatorRequestBuilder> _mockCollaborationOriginatorRequestBuilder;
 
         /// <summary>
         /// Mock <see cref="=IGroupService"/> for use in tests.
@@ -169,7 +169,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockLastHeadOfDelegationRequestBuilder = new Mock<IDeleteUserLastHeadOfDelegationRequestBuilder>();
             _mockDocumentCheckedOutRequestBuilder = new Mock<IDeleteUserDocumentCheckedOutRequestBuilder>();
             _mockMeetingAttendeeRequestBuilder = new Mock<IDeleteUserMeetingAttendeeRequestBuilder>();
-            _mockCollaborationOriginatorRequestBuilder = new Mock<IDeleteUserCollaborationOriginatorBuilder>();
+            _mockCollaborationOriginatorRequestBuilder = new Mock<IDeleteUserCollaborationOriginatorRequestBuilder>();
 
             var mockReviewLineRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DgwmWorkflowReviewLine>, DgwmWorkflowReviewLine>(new List<DgwmWorkflowReviewLine>()
             {
@@ -1000,7 +1000,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDeleteUserCollaborationOriginatorBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserService"/>, given a null <see cref="IDeleteUserCollaborationOriginatorRequestBuilder"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateService_GivenNullIDeleteUserCollaborationOriginatorRequestBuilder_ThrowsArgumentNullException()

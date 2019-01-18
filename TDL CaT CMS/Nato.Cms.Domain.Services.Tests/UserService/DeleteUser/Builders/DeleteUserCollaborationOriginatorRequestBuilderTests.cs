@@ -15,7 +15,7 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders;
 namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
 {
     /// <summary>
-    /// Tests for the <see cref="DeleteUserCollaborationOriginatorBuilder"/>.
+    /// Tests for the <see cref="DeleteUserCollaborationOriginatorRequestBuilder"/>.
     /// </summary>
     [TestClass]
     public class DeleteUserCollaborationOriginatorRequestBuilderTests
@@ -52,18 +52,18 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 collaboration.OriginatorUser = _collaborationOriginatorUser;
             }
 
-            _mockCollaborationService.Setup(service => service.GetAll(false)).Returns(collaborations.AsQueryable);
+            _mockCollaborationService.Setup(service => service.GetAllOpenCollaborationsForOriginator(_collaborationOriginatorUser)).Returns(collaborations.AsQueryable);
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserCollaborationOriginatorBuilder"/> with null <see cref="IDocumentCollaborationService"/> it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserCollaborationOriginatorRequestBuilder"/> with null <see cref="IDocumentCollaborationService"/> it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateBuilder_GivenNullIDocumentCollaborationService_ThrowsArgumentNullException()
         {
             try
             {
-                var validator = new DeleteUserCollaborationOriginatorBuilder(null);
+                var validator = new DeleteUserCollaborationOriginatorRequestBuilder(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorBuilder.SetUser(User)"/>, given null, it throws a <see cref="BuilderException"/>.
+        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorRequestBuilder.SetUser(User)"/>, given null, it throws a <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
         public void SetUser_GivenNull_ThrowsBuilderException()
@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorBuilder.SetUser(User)"/>, given a <see cref="User"/>, it sets the <see cref="User"/>.
+        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorRequestBuilder.SetUser(User)"/>, given a <see cref="User"/>, it sets the <see cref="User"/>.
         /// </summary>
         [TestMethod]
         public void SetUser_GivenUser_SetsUser()
@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorBuilder.SetUser(User)"/>, given a <see cref="User"/> that is an <see cref="DocumentCollaboration.OriginatorUser"/>, it returns an invalid <see cref="DeleteUserCollaborationOriginatorRequest"/>.
+        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorRequestBuilder.SetUser(User)"/>, given a <see cref="User"/> that is an <see cref="DocumentCollaboration.OriginatorUser"/>, it returns an invalid <see cref="DeleteUserCollaborationOriginatorRequest"/>.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserThatIsCollaborationOriginator_ReturnsInvalidModel()
@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorBuilder.SetUser(User)"/>, given a <see cref="User"/> that is not <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>, it returns a valid <see cref="DeleteUserCollaborationOriginatorRequest"/>.
+        /// Ensures that when calling <see cref="DeleteUserCollaborationOriginatorRequestBuilder.SetUser(User)"/>, given a <see cref="User"/> that is not <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>, it returns a valid <see cref="DeleteUserCollaborationOriginatorRequest"/>.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserThatIsNotCollaborationOriginator_ReturnsInvalidModel()
@@ -136,12 +136,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Gets an instantiated <see cref="DeleteUserCollaborationOriginatorBuilder"/> for use in tests.
+        /// Gets an instantiated <see cref="DeleteUserCollaborationOriginatorRequestBuilder"/> for use in tests.
         /// </summary>
-        /// <returns>An instantiated <see cref="DeleteUserCollaborationOriginatorBuilder"/>.</returns>
-        private DeleteUserCollaborationOriginatorBuilder GetInstantiatedBuilder()
+        /// <returns>An instantiated <see cref="DeleteUserCollaborationOriginatorRequestBuilder"/>.</returns>
+        private DeleteUserCollaborationOriginatorRequestBuilder GetInstantiatedBuilder()
         {
-            return new DeleteUserCollaborationOriginatorBuilder(_mockCollaborationService.Object);
+            return new DeleteUserCollaborationOriginatorRequestBuilder(_mockCollaborationService.Object);
         }
     }
 }

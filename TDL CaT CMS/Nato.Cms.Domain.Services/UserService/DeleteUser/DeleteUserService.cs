@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <summary>
         /// Builder for building a <see cref="DeleteUserCollaborationOriginatorRequest"/>.
         /// </summary>
-        private readonly IDeleteUserCollaborationOriginatorBuilder _collaborationOriginatorRequestBuilder;
+        private readonly IDeleteUserCollaborationOriginatorRequestBuilder _collaborationOriginatorRequestBuilder;
 
         /// <summary>
         /// Service for interaction with <see cref="ArchivedUserDetails"/> entities.
@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IDeleteUserLastHeadOfDelegationRequestBuilder lastHeadOfDelegationRequestBuilder,
             IDeleteUserDocumentCheckedOutRequestBuilder documentCheckedOutRequestBuilder,
             IDeleteUserMeetingAttendeeRequestBuilder meetingAttendeeRequestBuilder,
-            IDeleteUserCollaborationOriginatorBuilder collaborationOriginatorRequestBuilder)
+            IDeleteUserCollaborationOriginatorRequestBuilder collaborationOriginatorRequestBuilder)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cnanot be null");

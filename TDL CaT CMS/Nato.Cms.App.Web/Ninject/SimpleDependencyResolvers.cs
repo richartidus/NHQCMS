@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserLastHeadOfDelegationRequestBuilder>().To<DeleteUserLastHeadOfDelegationRequestBuilder>();
             Bind<IDeleteUserDocumentCheckedOutRequestBuilder>().To<DeleteUserDocumentCheckedOutRequestBuilder>();
             Bind<IDeleteUserMeetingAttendeeRequestBuilder>().To<DeleteUserMeetingAttendeeRequestBuilder>();
-            Bind<IDeleteUserCollaborationOriginatorBuilder>().To<DeleteUserCollaborationOriginatorBuilder>();
+            Bind<IDeleteUserCollaborationOriginatorRequestBuilder>().To<DeleteUserCollaborationOriginatorRequestBuilder>();
 
             // Delete user view model builders.
             Bind<IDeleteUserChecksViewModelBuilder>().To<DeleteUserChecksViewModelBuilder>();

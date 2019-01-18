@@ -4,6 +4,7 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     /// <summary>
     /// Builder for building a <see cref="DeleteUserCollaborationOriginatorRequest"/>.
     /// </summary>
-    public class DeleteUserCollaborationOriginatorBuilder : IDeleteUserCollaborationOriginatorBuilder
+    public class DeleteUserCollaborationOriginatorRequestBuilder : IDeleteUserCollaborationOriginatorRequestBuilder
     {
         /// <summary>
         /// Service for interaction with <see cref="DocumentCollaboration"/> entities.
@@ -25,10 +26,10 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         private User _user;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserCollaborationOriginatorBuilder"/> class.
+        /// Initializes a new instance of the <see cref="DeleteUserCollaborationOriginatorRequestBuilder"/> class.
         /// </summary>
         /// <param name="collaborationService">Service for interaction with <see cref="DocumentCollaboration" /> entities.</param>
-        public DeleteUserCollaborationOriginatorBuilder(
+        public DeleteUserCollaborationOriginatorRequestBuilder(
             IDocumentCollaborationService collaborationService)
         {
             _collaborationService = collaborationService
@@ -40,7 +41,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserCollaborationOriginatorRequest"/> for.</param>
         /// <returns>This builder.</returns>
-        public IDeleteUserCollaborationOriginatorBuilder SetUser(User user)
+        public IDeleteUserCollaborationOriginatorRequestBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -55,9 +56,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             Validate();
             return new DeleteUserCollaborationOriginatorRequest()
             {
-                Collaborations = _collaborationService.GetAll()
-                    .Where(collaboration => collaboration.OriginatorUser.Id == _user.Id)
-                    .ToList(),
+                Collaborations = _collaborationService.GetAllOpenCollaborationsForOriginator(_user),
                 UserId = _user.Id
             };
         }
