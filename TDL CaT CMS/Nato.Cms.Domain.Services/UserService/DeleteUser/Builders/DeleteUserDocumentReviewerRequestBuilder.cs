@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -31,7 +32,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         public DeleteUserDocumentReviewerRequestBuilder(
             IDgwmWorkflowService dgwmWorkflowService)
         {
-            _reviewWorkflowService = dgwmWorkflowService;
+            _reviewWorkflowService = dgwmWorkflowService
+                ?? throw new ArgumentNullException(nameof(dgwmWorkflowService), "Cannot be null");
         }
 
 
