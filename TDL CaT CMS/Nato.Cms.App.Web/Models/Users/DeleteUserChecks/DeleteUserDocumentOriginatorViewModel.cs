@@ -14,13 +14,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentOriginatorViewModel"/> class.
         /// </summary>
-        /// <param name="deleteUserDocumentOriginatorRequest">The domain model to initialize the view model with.</param>
-        public DeleteUserDocumentOriginatorViewModel(DeleteUserDocumentOriginatorRequest deleteUserDocumentOriginatorRequest)
+        /// <param name="domainModel">The <see cref="DeleteUserDocumentOriginatorRequest"/> to initialize the <see cref="DeleteUserDocumentOriginatorViewModel"/> with.</param>
+        public DeleteUserDocumentOriginatorViewModel(DeleteUserDocumentOriginatorRequest domainModel)
         {
-            deleteUserDocumentOriginatorRequest.EnsureNotNull(nameof(deleteUserDocumentOriginatorRequest));
+            domainModel.EnsureNotNull(nameof(domainModel));
 
-            UserId = deleteUserDocumentOriginatorRequest.UserId;
-            Documents = deleteUserDocumentOriginatorRequest
+            UserId = domainModel.UserId;
+            Documents = domainModel
                 .OriginatorsDocuments
                 .Select(document => new DeleteUserDocumentOriginatorItemViewModel(document));
         }
@@ -34,12 +34,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets the Documents that the <see cref="User"/> is an originator of.
+        /// Gets or sets the <see cref="ImsDocument"/>(s) that the <see cref="User"/> is the <see cref="ImsDocument.OriginatingUser"/> for.
         /// </summary>
         public IEnumerable<DeleteUserDocumentOriginatorItemViewModel> Documents { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether the <see cref="User"/> is an originator of a document.
+        /// Gets a value indicating whether the <see cref="User"/> is an <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
         public override bool CanBeDeleted
         {

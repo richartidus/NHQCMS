@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("deleteUserGlobalRoleValidator", ex.ParamName);
+                Assert.AreEqual("globalRoleValidator", ex.ParamName);
             }
         }
 

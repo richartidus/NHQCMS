@@ -26,25 +26,25 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IAccountService _accountService;
 
         /// <summary>
-        /// Group for reassigning <see cref="AccountRole.GroupManager"/> for.
+        /// The <see cref="Group"/> for reassigning <see cref="AccountRole.GroupManager"/> for.
         /// </summary>
         private Group _group;
 
         /// <summary>
-        /// The model being built.
+        /// The <see cref="AssignNewUserViewModel"/> being built.
         /// </summary>
         private AssignNewUserViewModel _modelBeingBuilt;
 
         /// <summary>
-        /// User being deleted.
+        /// The <see cref="User"/> being deleted.
         /// </summary>
         private User _user;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewGroupManagerViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="userService">Service for interacting with <see cref="User"/> instances.</param>
-        /// <param name="accountService">Service for inteacting with <see cref="Account"/> instances.</param>
+        /// <param name="userService">Service for interacting with <see cref="User"/> entities.</param>
+        /// <param name="accountService">Service for inteacting with <see cref="Account"/> entities.</param>
         public AssignNewGroupManagerViewModelBuilder(
             IUserService userService,
             IAccountService accountService)
@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        public AssignNewGroupManagerViewModelBuilder SetUserBeingDeleted(User user)
+        public IAssignNewGroupManagerViewModelBuilder SetUserBeingDeleted(User user)
         {
             _user = user;
             return this;
@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="group">The <see cref="Group"/> to reassign the <see cref="AccountRole.GroupManager"/> for.</param>
         /// <returns>This builder.</returns>
-        public AssignNewGroupManagerViewModelBuilder SetGroup(Group group)
+        public IAssignNewGroupManagerViewModelBuilder SetGroup(Group group)
         {
             _group = group;
             return this;

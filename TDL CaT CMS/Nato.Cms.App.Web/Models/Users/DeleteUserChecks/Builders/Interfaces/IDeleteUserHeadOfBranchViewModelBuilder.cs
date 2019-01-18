@@ -16,12 +16,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         IDeleteUserHeadOfBranchViewModelBuilder SetUser(User user);
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserHeadOfBranchRequest"/> to build the view <see cref="DeleteUserHeadOfBranchViewModel"/>.
+        /// Method for setting the <see cref="DeleteUserHeadOfBranchRequest"/> to initialize the <see cref="DeleteUserHeadOfBranchViewModel"/>.
         /// </summary>
-        /// <param name="deleteUserHeadOfBranchRequest">The domain model.</param>
+        /// <param name="domainModel">The <see cref="DeleteUserHeadOfBranchRequest"/> to initialize the <see cref="DeleteUserHeadOfBranchViewModel"/> with.</param>
         /// <returns>This builder.</returns>
         IDeleteUserHeadOfBranchViewModelBuilder SetDomainModel(
-            DeleteUserHeadOfBranchRequest deleteUserHeadOfBranchRequest);
+            DeleteUserHeadOfBranchRequest domainModel);
 
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserHeadOfBranchViewModel"/>

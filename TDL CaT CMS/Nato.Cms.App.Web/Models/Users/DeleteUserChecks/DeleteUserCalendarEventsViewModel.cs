@@ -19,12 +19,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="ICalendarEvent"/>(s) that the <see cref="User"/> is the author of.
+        /// Gets or sets the <see cref="ICalendarEvent"/>(s) that the <see cref="User"/> is the <see cref="ICalendarEvent.Author"/> of.
         /// </summary>
         public IEnumerable<DeleteUserCalendarEventsItemViewModel> CalendarEvents { get; set; }
 
         /// <summary>
-        /// Gets the number of <see cref="ICalendarEvent"/>s that the <see cref="User"/> is the author of.
+        /// Gets the number of <see cref="ICalendarEvent"/>s that the <see cref="User"/> is the <see cref="ICalendarEvent.Author"/> of.
         /// </summary>
         public int NumberOfCalendarEvents
         {
@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets a value indicating whether to show the calendar event warning panel or not.
+        /// Gets a value indicating whether to show the <see cref="ICalendarEvent"/>(s) warning panel or not.
         /// </summary>
         public bool ShowPanel
         {
@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets the id of the <see cref="User"/> being deleted.
+        /// Gets or sets the Id of the <see cref="User"/> being deleted.
         /// </summary>
         public int UserId { get; set; }
     }

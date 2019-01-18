@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserDocumentOriginatorViewModelBuilder : IDeleteUserDocumentOriginatorViewModelBuilder
     {
         /// <summary>
-        /// Service for deleting a user.
+        /// Service for deleting a <see cref="User"/>.
         /// </summary>
         private readonly IDeleteUserService _deleteUserService;
 
@@ -24,14 +24,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private User _user;
 
         /// <summary>
-        /// The domain model to build the <see cref="DeleteUserDocumentOriginatorViewModel"/> with.
+        /// The <see cref="DeleteUserDocumentOriginatorRequest"/>The <see cref="DeleteUserDocumentOriginatorRequest"/>to initialize the <see cref="DeleteUserDocumentOriginatorViewModel"/> with.
         /// </summary>
         private DeleteUserDocumentOriginatorRequest _domainModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentOriginatorViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="deleteUserService">Service for deleting a user.</param>
+        /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         public DeleteUserDocumentOriginatorViewModelBuilder(
             IDeleteUserService deleteUserService)
         {
@@ -51,14 +51,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserDocumentOriginatorRequest"/> to build the view <see cref="DeleteUserDocumentOriginatorViewModel"/> with.
+        /// Method for setting the <see cref="DeleteUserDocumentOriginatorRequest"/> to initialize the <see cref="DeleteUserDocumentOriginatorViewModel"/> with.
         /// </summary>
-        /// <param name="deleteUserDocumentOriginatorRequest">The domain model.</param>
+        /// <param name="domainModel">The <see cref="DeleteUserDocumentOriginatorRequest"/> to initialize the <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
         /// <returns>This builder.</returns>
         public IDeleteUserDocumentOriginatorViewModelBuilder SetDomainModel(
-            DeleteUserDocumentOriginatorRequest deleteUserDocumentOriginatorRequest)
+            DeleteUserDocumentOriginatorRequest domainModel)
         {
-            _domainModel = deleteUserDocumentOriginatorRequest;
+            _domainModel = domainModel;
             return this;
         }
 

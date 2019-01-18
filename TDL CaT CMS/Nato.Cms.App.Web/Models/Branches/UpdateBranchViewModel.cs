@@ -2,20 +2,20 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.App.Web.Models.Editors.SearchTypeAheadEditor;
-using BranchEntity = Nato.Cms.Domain.Models.Branch;
+using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models.Branch
+namespace Nato.Cms.App.Web.Models.Branches
 {
     /// <summary>
-    /// View model for updating a <see cref="BranchEntity"/>.
+    /// View model for updating a <see cref="Branch"/>.
     /// </summary>
     public class UpdateBranchViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateBranchViewModel"/> class.
         /// </summary>
-        /// <param name="branch">The <see cref="BranchEntity"/> to build the view model with.</param>
-        public UpdateBranchViewModel(BranchEntity branch)
+        /// <param name="branch">The <see cref="Branch"/> to initialize the <see cref="UpdateBranchViewModel"/> with.</param>
+        public UpdateBranchViewModel(Branch branch)
         {
             if (branch == null)
             {
@@ -34,21 +34,19 @@ namespace Nato.Cms.App.Web.Models.Branch
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateBranchViewModel"/> class.
         /// </summary>
-        /// <remarks>
-        /// Parameterless constructor required by EF for model binding.
-        /// </remarks>
+        /// <remarks>Parameterless constructor required by EF for model binding.</remarks>
         public UpdateBranchViewModel()
         {
         }
 
         /// <summary>
-        /// Gets or sets the Id of the <see cref="BranchEntity"/>.
+        /// Gets or sets the Id of the <see cref="Branch"/>.
         /// </summary>
         [Required]
         public int? Id { get; set; }
 
         /// <summary>
-        /// Gets or sets the Name of the <see cref="BranchEntity"/> to update.
+        /// Gets or sets the <see cref="Branch.Name"/>.
         /// </summary>
         [Required]
         [MaxLength(20)]
@@ -56,12 +54,12 @@ namespace Nato.Cms.App.Web.Models.Branch
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or sets the name of the branch head.
+        /// Gets or sets the name of the <see cref="Branch.BranchHead"/>.
         /// </summary>
         public string HeadOfBranchName { get; set; }
 
         /// <summary>
-        /// Gets or sets the search typeahead for the head of branch.
+        /// Gets or sets the search typeahead for the <see cref="Branch.BranchHead"/>.
         /// </summary>
         [Required]
         [DisplayName("Head of Branch")]

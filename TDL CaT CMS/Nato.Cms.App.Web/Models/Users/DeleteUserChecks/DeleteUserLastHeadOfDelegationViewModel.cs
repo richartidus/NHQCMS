@@ -15,13 +15,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> class.
         /// </summary>
-        /// <param name="deleteUserLastHeadOfDelegationRequest">The domain level model to initialize the view model with.</param>
-        public DeleteUserLastHeadOfDelegationViewModel(DeleteUserLastHeadOfDelegationRequest deleteUserLastHeadOfDelegationRequest)
+        /// <param name="domainModel">The <see cref="DeleteUserLastHeadOfDelegationRequest"/> to initialize the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with.</param>
+        public DeleteUserLastHeadOfDelegationViewModel(DeleteUserLastHeadOfDelegationRequest domainModel)
         {
-            deleteUserLastHeadOfDelegationRequest.EnsureNotNull(nameof(deleteUserLastHeadOfDelegationRequest));
+            domainModel.EnsureNotNull(nameof(domainModel));
 
-            UserId = deleteUserLastHeadOfDelegationRequest.UserId;
-            Groups = deleteUserLastHeadOfDelegationRequest.Groups
+            UserId = domainModel.UserId;
+            Groups = domainModel.Groups
                 .Select(group => new DeleteUserLastHeadOfDelegationItemViewModel(group));
         }
 

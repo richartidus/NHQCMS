@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
@@ -61,6 +62,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IAssignNewHeadOfDelegationViewModelBuilder _assignNewHeadOfDelegationViewModelBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        private readonly IAssignNewCollaborationOriginatorViewModelBuilder _assignNewCollaborationOriginatorViewModelBuilder;
+
+        /// <summary>
         /// Service for interaction with <see cref="CmsGlobalRole"/> entities.
         /// </summary>
         private readonly ICmsGlobalRoleService _cmsGlobalRoleService;
@@ -89,6 +95,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service for interaction with <see cref="Document"/> entities.
         /// </summary>
         private readonly IDocumentService _documentService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="DocumentCollaboration"/> entities.
+        /// </summary>
+        private readonly IDocumentCollaborationService _collaborationService;
 
         /// <summary>
         /// Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
@@ -136,6 +147,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDeleteUserChecksViewModelBuilder _deleteUserChecksViewModelBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserCollaborationOriginatorViewModel"/>.
+        /// </summary>
+        private readonly IDeleteUserCollaborationOriginatorViewModelBuilder _collaborationOriginatorViewModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -149,10 +165,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="Branch.BranchHead"/>.</param>
         /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="AccountRole.GroupManager"/>.</param>
         /// <param name="assignNewHeadOfDelegationViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="AccountRole.HeadOfDelegation"/>.</param>
+        /// <param name="assignNewCollaborationOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
         /// <param name="branchService">Service for interaction with <see cref="Branch"/> entitites.</param>
         /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         /// <param name="documentRevisionService">Service for interaction with <see cref="Document.Revisions"/> in the sharepoint.</param>
         /// <param name="documentService">Service for interaction with <see cref="Document"/> entities.</param>
+        /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
         /// <param name="globalRoleHolderViewModelBuilder">Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</param>
         /// <param name="documentOriginatorViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
         /// <param name="headOfBranchViewModelBuilder">Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
@@ -162,6 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingAttendeeViewModelBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.</param>
         /// <param name="deleteUserValidator">The validator to ensure that the <see cref="User"/> can be deleted.</param>
         /// <param name="deleteUserChecksViewModelBuilder">Builder for building a <see cref="DeleteUserChecksViewModel"/>.</param>
+        /// <param name="collaborationOriginatorViewModelBuilder">Builder for building a <see cref="DeleteUserCollaborationOriginatorViewModel"/>.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -174,10 +193,12 @@ namespace Nato.Cms.App.Web.Controllers
             IAssignNewHeadOfBranchViewModelBuilder assignNewHeadOfBranchViewModelBuilder,
             IAssignNewGroupManagerViewModelBuilder assignNewGroupManagerViewModelBuilder,
             IAssignNewHeadOfDelegationViewModelBuilder assignNewHeadOfDelegationViewModelBuilder,
+            IAssignNewCollaborationOriginatorViewModelBuilder assignNewCollaborationOriginatorViewModelBuilder,
             IBranchService branchService,
             IDeleteUserService deleteUserService,
             IDocumentRevisionService documentRevisionService,
             IDocumentService documentService,
+            IDocumentCollaborationService documentCollaborationService,
             IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
             IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
             IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder,
@@ -186,7 +207,8 @@ namespace Nato.Cms.App.Web.Controllers
             IDeleteUserDocumentCheckedOutViewModelBuilder documentCheckedOutViewModelBuilder,
             IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder,
             IDeleteUserRequestValidator deleteUserValidator,
-            IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder)
+            IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder,
+            IDeleteUserCollaborationOriginatorViewModelBuilder collaborationOriginatorViewModelBuilder)
             : base(logger, unitOfWork)
         {
             _userService = userService
@@ -211,10 +233,14 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(assignNewHeadOfBranchViewModelBuilder), "Cannot be null");
             _assignNewGroupManagerViewModelBuilder = assignNewGroupManagerViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(assignNewGroupManagerViewModelBuilder), "Cannot be null");
+            _assignNewCollaborationOriginatorViewModelBuilder = assignNewCollaborationOriginatorViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(assignNewCollaborationOriginatorViewModelBuilder), "Cannot be null");
             _documentRevisionService = documentRevisionService
                 ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null");
             _documentService = documentService
                 ?? throw new ArgumentNullException(nameof(documentService), "Cannot be null");
+            _collaborationService = documentCollaborationService
+                ?? throw new ArgumentNullException(nameof(documentCollaborationService), "Cannot be null");
             _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
             _documentOriginatorViewModelBuilder = documentOriginatorViewModelBuilder
@@ -233,6 +259,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(deleteUserValidator), "Cannot be null");
             _deleteUserChecksViewModelBuilder = deleteUserChecksViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(deleteUserChecksViewModelBuilder), "Cannot be null");
+            _collaborationOriginatorViewModelBuilder = collaborationOriginatorViewModelBuilder
+                ?? throw new ArgumentNullException(nameof(collaborationOriginatorViewModelBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -362,6 +390,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for getting the _CollaborationOriginatorPanel.
+        /// </summary>
+        /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
+        /// <returns>The panel contents.</returns>
+        [HttpGet]
+        public ActionResult GetCollaborationOriginatorPanel(int userId)
+        {
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService.GetCollaborationOriginatorRequest(user);
+            var viewModel = _collaborationOriginatorViewModelBuilder
+                .SetUser(user)
+                .SetDomainModel(domainModel)
+                .Build();
+            return PartialView("~/Views/User/DeleteUserChecks/_CollaborationOriginatorPanel.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Gets the confirm delete modal for deleting a <see cref="User"/>.
         /// Method for getting the _ForceDiscardModal to force a discard on a checked out <see cref="Document"/>.
         /// </summary>
         /// <param name="id">The Id of the <see cref="Document"/> that is having their check out discarded.</param>
@@ -684,6 +730,51 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 _deleteUserService.AssignNewDocumentOriginatorUser(document, userToAssign);
+                returnResult = DeleteUserChecks(viewModel.UserId.Value);
+            }
+            else
+            {
+                returnResult = GetErrorAlertView("Unable to assign new user");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for getting the _AssignNewCollaborationOriginatorModal to assign a new <see cref="User"/>.
+        /// </summary>
+        /// <param name="collaborationId">The Id of the <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        /// <param name="userId">The Id of the <see cref="User"/> who is current <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
+        /// <returns>The modal contents.</returns>
+        [HttpGet]
+        public ActionResult AssignNewCollaborationOriginatorUser(int collaborationId, int userId)
+        {
+            var user = _userService.Get(userId);
+            var collaboration = _collaborationService.Get(collaborationId);
+            var viewModel = _assignNewCollaborationOriginatorViewModelBuilder
+                .SetUserBeingDeleted(user)
+                .SetCollaboration(collaboration)
+                .Build();
+
+            return PartialView("~/Views/User/DeleteUserChecks/_AssignNewCollaborationOriginatorModal.cshtml", viewModel);
+        }
+
+        /// <summary>
+        /// Method for assigning new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the <see cref="User"/> details from.</param>
+        /// <returns>_DeleteUserChecksModal.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult AssignNewCollaborationOriginatorUser(AssignNewUserViewModel viewModel)
+        {
+            var returnResult = default(ActionResult);
+            var userToAssign = _userService.Get(viewModel.NewUserId.Value);
+            var collaboration = _collaborationService.Get(viewModel.ContextId);
+
+            if (ModelState.IsValid)
+            {
+                _deleteUserService.AssignNewCollaborationOriginatorUser(collaboration, userToAssign);
                 returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else
