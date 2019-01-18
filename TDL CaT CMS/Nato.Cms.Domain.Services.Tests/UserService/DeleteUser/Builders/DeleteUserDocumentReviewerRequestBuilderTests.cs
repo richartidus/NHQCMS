@@ -113,11 +113,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerRequestBuilder.Build"/> given a <see cref="User"/> that is not current <see cref="DgwmWorkflowReviewLine.Reviewer"/>,
+        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerRequestBuilder.Build"/> given a <see cref="User"/> that is not current <see cref="DgwmWorkflowReviewLine.Reviewer"/>.
         /// it returns valid <see cref="DeleteUserDocumentReviewerRequest"/> object.
         /// </summary>
         [TestMethod]
-        public void Build_GivenUserThatIsNoCurrenttReviewer_ReturnsValidRequestObject()
+        public void Build_GivenUserThatIsNotCurrenttReviewer_ReturnsValidRequestObject()
         {
             var request = _builderToTest
                 .SetUser(_notReviewerUser)
@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         /// it returns invalid <see cref="DeleteUserDocumentReviewerRequest"/> object.
         /// </summary>
         [TestMethod]
-        public void Build_GivenUserThatIsCurrentReviewer_ReturnsInValidRequestObject()
+        public void Build_GivenUserThatIsCurrentReviewer_ReturnsInvalidRequestObject()
         {
             var request = _builderToTest
                 .SetUser(_currentReviewerUser)

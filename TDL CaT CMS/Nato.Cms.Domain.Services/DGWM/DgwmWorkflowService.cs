@@ -136,8 +136,8 @@ namespace Nato.Cms.Domain.Services.DGWM
         {
             var workflowsToReturn = new List<DgwmWorkflow>();
             var dgwmWorkflows = GetAll()
-                .Where(workflow => workflow.State != DgwmWorkflowState.Closed)
                 .ToList();
+                //.Where(workflow => workflow.State != DgwmWorkflowState.Closed);
 
             foreach (var workFlow in dgwmWorkflows)
             {

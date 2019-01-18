@@ -66,7 +66,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserDocumentReviewerValidator"/> given null <see cref="IDgwmWorkflowService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserDocumentReviewerValidator"/> given null <see cref="IDgwmWorkflowService"/>,
+        /// it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
         public void InstantiateValidator_GivenNullIDgwmWorkflowService_ThrowsArgumentNullExcetpion()
@@ -83,7 +84,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is not current <see cref="DgwmWorkflowReviewLine.Reviewer"/>, it returns <see langword="true"/>.
+        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is not current <see cref="DgwmWorkflowReviewLine.Reviewer"/>,
+        /// it returns <see langword="true"/>.
         /// </summary>
         [TestMethod]
         public void CanBeDeleted_GivenUserThatIsNotReviewer_ReturnsTrue()
@@ -92,7 +94,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is current <see cref="DgwmWorkflowReviewLine.Reviewer"/>, it returns <see langword="false"/>.
+        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerValidator.CanBeDeleted(User)"/> given a <see cref="User"/> that is current <see cref="DgwmWorkflowReviewLine.Reviewer"/>,
+        /// it returns <see langword="false"/>.
         /// </summary>
         [TestMethod]
         public void CanBeDeleted_GivenUserThatIReviewer_ReturnsFalse()
