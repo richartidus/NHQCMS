@@ -58,10 +58,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public IEnumerable<DocumentCollaboration> GetAllOpenCollaborationsForOriginator(User user)
         {
             return GetAll()
-                .Where(collaboration =>
-                    collaboration.OriginatorUser.Id == user.Id &&
-                    collaboration.Status != DocumentCollaborationStatus.Closed)
-                .ToList();
+                .Where(collaboration => collaboration.OriginatorUser.Id == user.Id)
+                .ToList()
+                .Where(collaboration => collaboration.Status != DocumentCollaborationStatus.Closed);
         }
 
         /// <summary>
