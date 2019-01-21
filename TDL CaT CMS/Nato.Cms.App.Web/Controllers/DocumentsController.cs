@@ -305,6 +305,15 @@ namespace Nato.Cms.App.Web.Controllers
                     };
                     result = errorView.ErrorViewResult;
                 }
+                else if (exception.ServerErrorCode == SharePointErrorCode.CouldNotSyncMetadata)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Document Not Checked In",
+                        Message = "The document is not conformant to metadata tags required."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
                 else
                 {
                     throw;

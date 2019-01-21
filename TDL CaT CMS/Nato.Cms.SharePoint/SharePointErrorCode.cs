@@ -40,5 +40,10 @@ namespace Nato.Cms.SharePoint
         /// List Item not found on the server.
         /// </summary>
         public const int ItemNotFound = -2147024809;
+
+        /// <summary>
+        /// Could not sync metadata
+        /// </summary>
+        public const int CouldNotSyncMetadata = -2130575312;
     }
 }
