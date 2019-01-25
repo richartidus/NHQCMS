@@ -491,7 +491,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             FormsAuthentication.SignOut();
             Session.Abandon();
-            Response.Cookies.Add(new System.Web.HttpCookie ( "ASP.NET_SessionId", string.Empty));
+            Response.Cookies.Add(new System.Web.HttpCookie("ASP.NET_SessionId", string.Empty));
 
             return RedirectToAction("LogIn", "User");
         }
