@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserHeadOfBranchViewModel"/> class.
         /// </summary>
-        /// <param name="deleteUserHeadOfBranchRequest">The domain level model to initialize the view model with.</param>
+        /// <param name="deleteUserHeadOfBranchRequest">The <see cref="DeleteUserHeadOfBranchRequest"/> to initialize the <see cref="DeleteUserHeadOfBranchViewModel"/> with.</param>
         public DeleteUserHeadOfBranchViewModel(DeleteUserHeadOfBranchRequest deleteUserHeadOfBranchRequest)
         {
             if (deleteUserHeadOfBranchRequest == null)
@@ -36,14 +36,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets the branches that the <see cref="User"/> is the head of.
+        /// Gets or sets the <see cref="Branch"/>(s) that the <see cref="User"/> is the <see cref="Branch.BranchHead"/> for.
         /// </summary>
         public IEnumerable<DeleteUserHeadOfBranchItemViewModel> Branches { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether the <see cref="User"/> is a head of any branch.
+        /// Gets a value indicating whether the <see cref="User"/> is a <see cref="Branch.BranchHead"/>.
         /// </summary>
-        /// <returns>Value indicating whether the <see cref="User"/> is a head of any branch</returns>
+        /// <returns>Value indicating whether the <see cref="User"/> is a <see cref="Branch.BranchHead"/></returns>
         public override bool CanBeDeleted => Branches == null
                     || Branches.Any() == false;
 

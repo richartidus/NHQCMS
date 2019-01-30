@@ -5,6 +5,7 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
@@ -15,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserDocumentCheckedOutViewModelBuilder : IDeleteUserDocumentCheckedOutViewModelBuilder
     {
         /// <summary>
-        /// Validator to validate that the <see cref="User"/> has no documents checked out to them.
+        /// <see cref="DeleteUserDocumentCheckedOutValidator"/> to validate that the <see cref="User"/> has no <see cref="Document"/>(s) checked out to them.
         /// </summary>
         private readonly IDeleteUserDocumentCheckedOutValidator _validator;
 
@@ -30,21 +31,21 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private User _user;
 
         /// <summary>
-        /// The domain model to build the view model with.
+        /// The <see cref="DeleteUserDocumentCheckedOutRequest"/> to initialize the <see cref="DeleteUserDocumentCheckedOutViewModel"/> with.
         /// </summary>
         private DeleteUserDocumentCheckedOutRequest _domainModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentCheckedOutViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="deleteUserDocumentCheckedOutValidator">Validator to validate that the <see cref="User"/> being deleted has no <see cref="Document"/>(s) checked out to them.</param>
+        /// <param name="documentCheckedOutValidator"><see cref="DeleteUserDocumentCheckedOutValidator"/> to validate that the <see cref="User"/> being deleted has no <see cref="Document"/>(s) checked out to them.</param>
         /// <param name="documentService">Service for interaction with <see cref="Document"/> entities.</param>
         public DeleteUserDocumentCheckedOutViewModelBuilder(
-            IDeleteUserDocumentCheckedOutValidator deleteUserDocumentCheckedOutValidator,
+            IDeleteUserDocumentCheckedOutValidator documentCheckedOutValidator,
             IDocumentService documentService)
         {
-            _validator = deleteUserDocumentCheckedOutValidator
-                ?? throw new ArgumentNullException(nameof(deleteUserDocumentCheckedOutValidator), "Cannot be null");
+            _validator = documentCheckedOutValidator
+                ?? throw new ArgumentNullException(nameof(documentCheckedOutValidator), "Cannot be null");
             _documentService = documentService
                 ?? throw new ArgumentNullException(nameof(documentService), "Cannot be null");
         }
@@ -52,7 +53,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Method for setting the <see cref="User"/> being deleted.
         /// </summary>
-        /// <param name="user">The user being deleted.</param>
+        /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
         public IDeleteUserDocumentCheckedOutViewModelBuilder SetUser(User user)
         {
@@ -61,9 +62,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserDocumentCheckedOutRequest"/> to build the <see cref="DeleteUserDocumentCheckedOutViewModel"/> with.
+        /// Method for setting the <see cref="DeleteUserDocumentCheckedOutRequest"/> to initialize the <see cref="DeleteUserDocumentCheckedOutViewModel"/> with.
         /// </summary>
-        /// <param name="domainModel">The domain model to build the view model with.</param>
+        /// <param name="domainModel">The <see cref="DeleteUserDocumentCheckedOutRequest"/> to initialize the <see cref="DeleteUserDocumentCheckedOutViewModel"/> with.</param>
         /// <returns>This builder.</returns>
         public IDeleteUserDocumentCheckedOutViewModelBuilder SetDomainModel(DeleteUserDocumentCheckedOutRequest domainModel)
         {

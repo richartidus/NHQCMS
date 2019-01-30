@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// <summary>
         /// Method for setting the <see cref="DeleteUserMeetingAttendeeRequest"/> to initialize the view model with.
         /// </summary>
-        /// <param name="meetingAttendeeDomainModel">The domain model for the <see cref="DeleteUserMeetingAttendeeViewModel"/>.</param>
+        /// <param name="meetingAttendeeDomainModel">The <see cref="DeleteUserMeetingAttendeeRequest"/> to initialize the <see cref="DeleteUserMeetingAttendeeViewModel"/> with.</param>
         /// <returns>This builder.</returns>
         IDeleteUserChecksViewModelBuilder SetMeetingAttendeeDomainModel(DeleteUserMeetingAttendeeRequest meetingAttendeeDomainModel);
 

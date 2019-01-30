@@ -1,0 +1,18 @@
+﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.AssignNewUserViewModel
+@{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
+    const string formId = "assignNewUserModalForm";
+
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+@using (Ajax.BeginForm("AssignNewCollaborationOriginatorUser", "DeleteUser", ajaxOptions, new { id = formId }))
+{
+    { Html.RenderPartial("~/Views/User/DeleteUserChecks/_AssignNewUserModalBody.cshtml", Model); }
+}

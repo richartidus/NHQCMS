@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserMeetingAttendeeItemViewModel"/> class.
         /// </summary>
-        /// <param name="meeting">The meeting to initialize the view model with.</param>
+        /// <param name="meeting">The <see cref="Meeting"/> to initialize the <see cref="DeleteUserMeetingAttendeeItemViewModel"/> with.</param>
         public DeleteUserMeetingAttendeeItemViewModel(Meeting meeting)
         {
             meeting.EnsureNotNull(nameof(meeting));
@@ -29,22 +29,22 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         public Group Group { get; private set; }
 
         /// <summary>
-        /// Gets the start date for the <see cref="Meeting"/>.
+        /// Gets the <see cref="Meeting.Start"/>.
         /// </summary>
         public DateTime Start { get; private set; }
 
         /// <summary>
-        /// Gets the end date for the <see cref="Meeting"/>.
+        /// Gets the <see cref="Meeting.End"/>.
         /// </summary>
         public DateTime End { get; private set; }
 
         /// <summary>
-        /// Gets the location of the <see cref="Meeting"/>.
+        /// Gets the <see cref="Meeting.Location"/>.
         /// </summary>
         public string Location { get; private set; }
 
         /// <summary>
-        /// Gets the id of the <see cref="Meeting"/>.
+        /// Gets the Id of the <see cref="Meeting"/>.
         /// </summary>
         [Required]
         public int? Id { get; private set; }

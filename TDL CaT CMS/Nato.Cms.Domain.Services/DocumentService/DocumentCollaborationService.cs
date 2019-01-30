@@ -6,6 +6,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -47,6 +48,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 ?? throw new ArgumentNullException(nameof(mailSender), "Cannot be null.");
             _logger = logger
                 ?? throw new ArgumentNullException(nameof(logger), "Cannot be null.");
+        }
+
+        /// <summary>
+        /// Method for getting all the open <see cref="DocumentCollaboration"/>(s) where the given <see cref="User"/> is the <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DocumentCollaboration"/>(s).</param>
+        /// <returns>All the <see cref="DocumentCollaboration"/>(s) where the given <see cref="User"/> is the <see cref="DocumentCollaboration.OriginatorUser"/>.</returns>
+        public IEnumerable<DocumentCollaboration> GetAllOpenCollaborationsForOriginator(User user)
+        {
+            return GetAll()
+                .Where(collaboration => collaboration.OriginatorUser.Id == user.Id)
+                .ToList()
+                .Where(collaboration => collaboration.Status != DocumentCollaborationStatus.Closed);
         }
 
         /// <summary>

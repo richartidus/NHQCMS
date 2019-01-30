@@ -16,6 +16,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     public interface IDocumentCollaborationService : IBaseDbEntityService<DocumentCollaboration>
     {
         /// <summary>
+        /// Method for getting all the open <see cref="DocumentCollaboration"/>(s) where the given <see cref="User"/> is the <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DocumentCollaboration"/>(s).</param>
+        /// <returns>All the <see cref="DocumentCollaboration"/>(s) where the given <see cref="User"/> is the <see cref="DocumentCollaboration.OriginatorUser"/>.</returns>
+        IEnumerable<DocumentCollaboration> GetAllOpenCollaborationsForOriginator(User user);
+
+        /// <summary>
         /// Acknowledge a <see cref="DocumentCollaboration"/>, allowing it to expire.
         /// </summary>
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that is due to expire.</param>

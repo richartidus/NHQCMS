@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DeleteUser;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
@@ -59,7 +60,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(User user);
 
         /// <summary>
-        /// Method for getting the <see cref="DeleteUserDocumentReviewerRequest"/> for the given <see cref="User"/>.
+        /// Method for getting the <see cref="DeleteUserCollaborationOriginatorRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserCollaborationOriginatorRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserCollaborationOriginatorRequest"/>.</returns>
+        DeleteUserCollaborationOriginatorRequest GetCollaborationOriginatorRequest(User user);
+
+        /// <summary>
+        /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentReviewerRequest"/> for.</param>
         /// <returns>A built <see cref="DeleteUserDocumentReviewerRequest"/>.</returns>
@@ -87,6 +95,13 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         /// <param name="oldHoDUser">Old group head of delegation user.</param>
         /// <param name="newHoDUser">New group head of delegation user.</param>
         void AssignNewHeadOfDelegationUser(Group group, User oldHoDUser, User newHoDUser);
+
+        /// <summary>
+        /// Method for assigning a new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        /// <param name="user">The <see cref="User"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        void AssignNewCollaborationOriginatorUser(DocumentCollaboration collaboration, User user);
 
         /// <summary>
         /// Method for getting all the documents that the given user is the originator of.

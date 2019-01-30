@@ -135,6 +135,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IDeleteUserDocumentReviewerRequestBuilder _documentReviewerRequestBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserCollaborationOriginatorRequest"/>.
+        /// </summary>
+        private readonly IDeleteUserCollaborationOriginatorRequestBuilder _collaborationOriginatorRequestBuilder;
+
+        /// <summary>
         /// Service for interaction with <see cref="ArchivedUserDetails"/> entities.
         /// </summary>
         private readonly IArchivedUserDetailsService _archivedUserDetailsService;
@@ -164,6 +169,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="documentCheckedOutRequestBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutRequest"/>.</param>
         /// <param name="meetingAttendeeRequestBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.</param>
         /// <param name="documentReviewerRequestBuilder">Builder for building a <see cref="DeleteUserDocumentReviewerRequest"/></param>
+        /// <param name="collaborationOriginatorRequestBuilder">Builder for buiding a <see cref="DeleteUserCollaborationOriginatorRequest"/>.</param>
         public DeleteUserService(
             UnitOfWork unitOfWork,
             IImsDocumentService imsDocumentService,
@@ -186,7 +192,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IDeleteUserLastHeadOfDelegationRequestBuilder lastHeadOfDelegationRequestBuilder,
             IDeleteUserDocumentCheckedOutRequestBuilder documentCheckedOutRequestBuilder,
             IDeleteUserMeetingAttendeeRequestBuilder meetingAttendeeRequestBuilder,
-            IDeleteUserDocumentReviewerRequestBuilder documentReviewerRequestBuilder)
+            IDeleteUserDocumentReviewerRequestBuilder documentReviewerRequestBuilder,
+            IDeleteUserCollaborationOriginatorRequestBuilder collaborationOriginatorRequestBuilder)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cnanot be null");
@@ -232,6 +239,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(meetingAttendeeRequestBuilder), "Cannot be null");
             _documentReviewerRequestBuilder = documentReviewerRequestBuilder
                 ?? throw new ArgumentNullException(nameof(documentReviewerRequestBuilder), "Cannot be null");
+            _collaborationOriginatorRequestBuilder = collaborationOriginatorRequestBuilder
+                ?? throw new ArgumentNullException(nameof(collaborationOriginatorRequestBuilder), "Cannot be null");
         }
 
         /// <summary>
@@ -326,7 +335,20 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Method for getting the <see cref="DeleteUserDocumentReviewerRequest"/> for the given <see cref="User"/>.
+        /// Method for getting the <see cref="DeleteUserCollaborationOriginatorRequest"/> for the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserCollaborationOriginatorRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserCollaborationOriginatorRequest"/>.</returns>
+        public DeleteUserCollaborationOriginatorRequest GetCollaborationOriginatorRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _collaborationOriginatorRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for getting all the documents that the given user is the originator of.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentReviewerRequest"/> for.</param>
         /// <returns>A built <see cref="DeleteUserDocumentReviewerRequest"/>.</returns>
@@ -370,7 +392,21 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             UpdateImsReviewWorkflowsForOriginator(imsDocument.OriginatingUser, user);
             imsDocument.OriginatingUser = user;
             _imsDocumentService.Save(imsDocument);
-            NotifyNewOriginator(user, imsDocument);
+            NotifyNewDocumentOriginator(user, imsDocument);
+        }
+
+        /// <summary>
+        /// Method for assigning a new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        /// <param name="user">The <see cref="User"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.</param>
+        public void AssignNewCollaborationOriginatorUser(DocumentCollaboration collaboration, User user)
+        {
+            collaboration.EnsureNotNull(nameof(collaboration));
+            user.EnsureNotNull(nameof(user));
+            collaboration.OriginatorUser = user;
+            _documentCollaborationService.Save(collaboration);
+            NotifyNewCollaborationOriginator(collaboration, user);
         }
 
         /// <summary>
@@ -462,31 +498,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Method for checking to see if the given <see cref="PermissionRole"/> has the correct permissions to be the new <see cref="ImsDocument.OriginatingUser"/>.
-        /// </summary>
-        /// <param name="role">The <see cref="PermissionRole"/> to check the permissions for.</param>
-        /// <returns>True if the <see cref="PermissionRole"/> has <see cref="Permission"/>.</returns>
-        private bool RoleHasDocumentPermission(PermissionRole role)
-        {
-            var permissionsToValidate = new List<bool>()
-            {
-                _permissionChecker.RoleHasPermission(role, Permission.CheckOutInDgwmDraft),
-                _permissionChecker.RoleHasPermission(role, Permission.CreateDgwmDocument),
-                _permissionChecker.RoleHasPermission(role, Permission.NewDgwmDocumentRevision),
-                _permissionChecker.RoleHasPermission(role, Permission.ViewDgwmDraft),
-                _permissionChecker.RoleHasPermission(role, Permission.ViewPublishedDgwmDocumentMetadata),
-                _permissionChecker.RoleHasPermission(role, Permission.ViewPublishedDgwmDocumentRevision)
-            };
-
-            return permissionsToValidate.TrueForAll(perm => perm);
-        }
-
-        /// <summary>
         /// Notifies the new document originator that they are the new document originator.
         /// </summary>
         /// <param name="user">The user to notify.</param>
         /// <param name="document">The document that the new user has been assigned to.</param>
-        private void NotifyNewOriginator(User user, ImsDocument document)
+        private void NotifyNewDocumentOriginator(User user, ImsDocument document)
         {
             _notificationService.SendNotification(
                 user,
@@ -496,6 +512,23 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 "Documents",
                 "Document",
                 document.Id);
+        }
+
+        /// <summary>
+        /// Notifies the new <see cref="DocumentCollaboration.OriginatorUser"/> that they are the new <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that the <see cref="User"/> has been assigned as new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
+        /// <param name="user">The <see cref="User"/> to notify.</param>
+        private void NotifyNewCollaborationOriginator(DocumentCollaboration collaboration, User user)
+        {
+            _notificationService.SendNotification(
+                user,
+                collaboration.Revision.Document.Group,
+                Notification.Categories.Action,
+                $"You have been assigned to be the new originator of the collaboration on document: {collaboration.Revision.Document.DocumentName} (Revision: {collaboration.Revision.RevisionNumber})",
+                "Documents",
+                "Document",
+                collaboration.Revision.Document.Id);
         }
 
         /// <summary>

@@ -16,12 +16,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         IDeleteUserLastHeadOfDelegationViewModelBuilder SetUser(User user);
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserLastHeadOfDelegationRequest"/> to build the <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.
+        /// Method for setting the <see cref="DeleteUserLastHeadOfDelegationRequest"/> to initialize the <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.
         /// </summary>
-        /// <param name="deleteLastHeadOfDelegationRequest">The domain model.</param>
+        /// <param name="domainModel">The <see cref="DeleteUserLastHeadOfDelegationRequest"/> to initialize the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> with.</param>
         /// <returns>This builder.</returns>
         IDeleteUserLastHeadOfDelegationViewModelBuilder SetDomainModel(
-            DeleteUserLastHeadOfDelegationRequest deleteLastHeadOfDelegationRequest);
+            DeleteUserLastHeadOfDelegationRequest domainModel);
 
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserLastGroupManagerViewModel"/>.

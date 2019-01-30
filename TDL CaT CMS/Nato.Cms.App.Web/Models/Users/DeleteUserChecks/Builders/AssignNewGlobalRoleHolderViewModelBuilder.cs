@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
@@ -21,12 +22,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         private readonly IUserService _userService;
 
         /// <summary>
-        /// The context in which to build.
+        /// The <see cref="AssignNewUserContext"/> in which to build.
         /// </summary>
         private AssignNewUserContext _context;
 
         /// <summary>
-        /// The model being built.
+        /// The <see cref="AssignNewUserViewModel"/> being built.
         /// </summary>
         private AssignNewUserViewModel _modelBeingBuilt;
 
@@ -48,9 +49,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Method for setting the <see cref="AssignNewUserContext"/>.
         /// </summary>
-        /// <param name="context">The context in which to build the <see cref="AssignNewUserViewModel"/> for.</param>
+        /// <param name="context">The <see cref="AssignNewUserContext"/> in which to build the <see cref="AssignNewUserViewModel"/> for.</param>
         /// <returns>This builder.</returns>
-        public AssignNewGlobalRoleHolderViewModelBuilder SetBuildContext(AssignNewUserContext context)
+        public IAssignNewGlobalRoleHolderViewModelBuilder SetBuildContext(AssignNewUserContext context)
         {
             _context = context;
             return this;
@@ -61,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        public AssignNewGlobalRoleHolderViewModelBuilder SetUserBeingDeleted(User user)
+        public IAssignNewGlobalRoleHolderViewModelBuilder SetUserBeingDeleted(User user)
         {
             _user = user;
             return this;
@@ -91,6 +92,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
             if (_user == null)
             {
                 throw new BuilderException($"{nameof(SetUserBeingDeleted)} not called.", nameof(_user));
+            }
+
+            if (!_context.IsNewGlobalRole())
+            {
+                throw new BuilderException($"{nameof(SetBuildContext)} was given an incorrect context", nameof(_context));
             }
         }
     }

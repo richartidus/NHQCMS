@@ -34,9 +34,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Method for setting the <see cref="User"/> to build the request for.
+        /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to build the request for.</param>
+        /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.</param>
         /// <returns>This builder.</returns>
         public IDeleteUserDocumentCheckedOutRequestBuilder SetUser(User user)
         {
@@ -45,9 +45,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Builds and returns the request object.
+        /// Builds and returns the <see cref="DeleteUserDocumentCheckedOutRequest"/>.
         /// </summary>
-        /// <returns>A built request object.</returns>
+        /// <returns>A built <see cref="DeleteUserDocumentCheckedOutRequest"/>.</returns>
         public DeleteUserDocumentCheckedOutRequest Build()
         {
             Validate();

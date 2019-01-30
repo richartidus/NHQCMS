@@ -23,7 +23,7 @@ function AjaxPanel(panelElement, title, endpoint) {
 
     /// <field name="_xhr" type="Object">XHR object associated with the AJAX request that loads the panel.</field>
     var _xhr = null;
-    
+
     this.loadPanel = function (requestData, showProcessing = true) {
         /// <summary>Begins the AJAX call to load the content of the panel from the server.</summary>
         /// <param name="requestData" type="Object">Data to send in the GET request to the server.</param>

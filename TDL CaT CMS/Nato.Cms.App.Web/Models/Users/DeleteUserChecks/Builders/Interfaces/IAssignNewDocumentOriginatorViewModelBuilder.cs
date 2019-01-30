@@ -12,14 +12,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        AssignNewDocumentOriginatorViewModelBuilder SetUserBeingDeleted(User user);
+        IAssignNewDocumentOriginatorViewModelBuilder SetUserBeingDeleted(User user);
 
         /// <summary>
-        /// Method for setting the document to reassign the originator for.
+        /// Method for setting the <see cref="ImsDocument"/> to reassign the <see cref="ImsDocument.OriginatingUser"/> for.
         /// </summary>
-        /// <param name="document">The document to reassign the user for.</param>
+        /// <param name="document">The <see cref="ImsDocument"/> to reassign the <see cref="User"/> for.</param>
         /// <returns>This builder.</returns>
-        AssignNewDocumentOriginatorViewModelBuilder SetDocument(ImsDocument document);
+        IAssignNewDocumentOriginatorViewModelBuilder SetDocument(ImsDocument document);
 
         /// <summary>
         /// Builds the <see cref="AssignNewUserViewModel"/>.

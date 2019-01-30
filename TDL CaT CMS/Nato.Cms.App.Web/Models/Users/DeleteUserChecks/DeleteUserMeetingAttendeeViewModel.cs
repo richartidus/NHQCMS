@@ -14,12 +14,12 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserMeetingAttendeeViewModel"/> class.
         /// </summary>
-        /// <param name="meetingAttendeeRequest">The domain model to initialize the view model with.</param>
-        public DeleteUserMeetingAttendeeViewModel(DeleteUserMeetingAttendeeRequest meetingAttendeeRequest)
+        /// <param name="domainModel">The <see cref="DeleteUserMeetingAttendeeRequest"/> to initialize the <see cref="DeleteUserMeetingAttendeeViewModel"/> with.</param>
+        public DeleteUserMeetingAttendeeViewModel(DeleteUserMeetingAttendeeRequest domainModel)
         {
-            meetingAttendeeRequest.EnsureNotNull(nameof(meetingAttendeeRequest));
-            UserId = meetingAttendeeRequest.UserId;
-            Meetings = meetingAttendeeRequest.ActiveMeetingsUserIsAttending
+            domainModel.EnsureNotNull(nameof(domainModel));
+            UserId = domainModel.UserId;
+            Meetings = domainModel.ActiveMeetingsUserIsAttending
                 .Select(meeting => new DeleteUserMeetingAttendeeItemViewModel(meeting))
                 .AsEnumerable();
         }
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         public IEnumerable<DeleteUserMeetingAttendeeItemViewModel> Meetings { get; set; }
 
         /// <summary>
-        /// Gets the number of <see cref="Meeting"/>(s) that the user being deleted is attending.
+        /// Gets the number of <see cref="Meeting"/>(s) that the <see cref="User"/> being deleted is attending.
         /// </summary>
         public int NumberOfMeetings
         {

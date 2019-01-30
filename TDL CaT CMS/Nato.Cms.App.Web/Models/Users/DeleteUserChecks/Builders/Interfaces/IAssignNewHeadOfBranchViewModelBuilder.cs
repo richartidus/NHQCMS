@@ -1,5 +1,4 @@
 ﻿using Nato.Cms.Domain.Models;
-using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
 {
@@ -13,14 +12,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        AssignNewHeadOfBranchViewModelBuilder SetUserBeingDeleted(User user);
+        IAssignNewHeadOfBranchViewModelBuilder SetUserBeingDeleted(User user);
 
         /// <summary>
-        /// Method for setting the branch to reassign the head for.
+        /// Method for setting the <see cref="Branch"/> to reassign the <see cref="Branch.BranchHead"/> for.
         /// </summary>
-        /// <param name="branch">The branch to reassign the user for.</param>
+        /// <param name="branch">The <see cref="Branch"/> to reassign the <see cref="Branch.BranchHead"/> for.</param>
         /// <returns>This builder.</returns>
-        AssignNewHeadOfBranchViewModelBuilder SetBranch(BranchEntity branch);
+        IAssignNewHeadOfBranchViewModelBuilder SetBranch(Branch branch);
 
         /// <summary>
         /// Builds the <see cref="AssignNewUserViewModel"/>.

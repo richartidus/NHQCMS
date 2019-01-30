@@ -1,9 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
 {
@@ -15,14 +11,14 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// <summary>
         /// Method for setting the <see cref="User"/> being deleted.
         /// </summary>
-        /// <param name="user">The user being deleted.</param>
+        /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
         IDeleteUserDocumentCheckedOutViewModelBuilder SetUser(User user);
 
         /// <summary>
         /// Method for setting the <see cref="DeleteUserDocumentCheckedOutRequest"/> to build the <see cref="DeleteUserDocumentCheckedOutViewModel"/> with.
         /// </summary>
-        /// <param name="domainModel">The domain model to build the view model with.</param>
+        /// <param name="domainModel">The <see cref="DeleteUserDocumentCheckedOutRequest"/> to initialize the <see cref="DeleteUserDocumentCheckedOutViewModel"/> with.</param>
         /// <returns>This builder.</returns>
         IDeleteUserDocumentCheckedOutViewModelBuilder SetDomainModel(DeleteUserDocumentCheckedOutRequest domainModel);
 

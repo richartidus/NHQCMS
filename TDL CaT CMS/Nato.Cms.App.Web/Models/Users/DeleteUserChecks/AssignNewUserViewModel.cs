@@ -39,5 +39,29 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// </summary>
         [Required]
         public SearchTypeAheadEditorModel NewUser { get; set; } = new SearchTypeAheadEditorModel();
+
+        /// <summary>
+        /// Gets a value indicating whether the context in which to reassign a user
+        /// </summary>
+        public bool IsGlobalRole
+        {
+            get
+            {
+                var returnResult = false;
+
+                switch (Context)
+                {
+                    case AssignNewUserContext.NewDirector:
+                    case AssignNewUserContext.NewDeputyDirector:
+                    case AssignNewUserContext.NewNationalCoViceChairman:
+                    case AssignNewUserContext.NewDgims:
+                    case AssignNewUserContext.NewiHubPublisher:
+                        returnResult = true;
+                        break;
+                }
+
+                return returnResult;
+            }
+        }
     }
 }

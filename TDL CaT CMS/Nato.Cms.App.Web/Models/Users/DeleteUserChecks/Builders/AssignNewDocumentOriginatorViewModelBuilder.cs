@@ -15,17 +15,17 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     public class AssignNewDocumentOriginatorViewModelBuilder : IAssignNewDocumentOriginatorViewModelBuilder
     {
         /// <summary>
-        /// Service for deleting a user.
+        /// Service for deleting a <see cref="User"/>.
         /// </summary>
         private IDeleteUserService _deleteUserService;
 
         /// <summary>
-        /// The document to assign a new originator to.
+        /// The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.
         /// </summary>
         private ImsDocument _document;
 
         /// <summary>
-        /// The model being built.
+        /// The <see cref="AssignNewUserViewModel"/> being built.
         /// </summary>
         private AssignNewUserViewModel _modelBeingBuilt;
 
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewDocumentOriginatorViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="deleteUserService">Service for deleting a user.</param>
+        /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
         public AssignNewDocumentOriginatorViewModelBuilder(
             IDeleteUserService deleteUserService)
         {
@@ -50,18 +50,18 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        public AssignNewDocumentOriginatorViewModelBuilder SetUserBeingDeleted(User user)
+        public IAssignNewDocumentOriginatorViewModelBuilder SetUserBeingDeleted(User user)
         {
             _user = user;
             return this;
         }
 
         /// <summary>
-        /// Method for setting the document to reassign the originator for.
+        /// Method for setting the <see cref="ImsDocument"/> to reassign the <see cref="ImsDocument.OriginatingUser"/> for.
         /// </summary>
-        /// <param name="document">The document to reassign the user for.</param>
+        /// <param name="document">The <see cref="ImsDocument"/> to reassign the <see cref="ImsDocument.OriginatorUser"/> for.</param>
         /// <returns>This builder.</returns>
-        public AssignNewDocumentOriginatorViewModelBuilder SetDocument(ImsDocument document)
+        public IAssignNewDocumentOriginatorViewModelBuilder SetDocument(ImsDocument document)
         {
             _document = document;
             return this;

@@ -11,7 +11,7 @@
         public abstract bool CanBeDeleted { get; }
 
         /// <summary>
-        /// Gets or sets the Id of the user being deleted.
+        /// Gets or sets the Id of the <see cref="User"/> being deleted.
         /// </summary>
         public int UserId { get; set; }
     }

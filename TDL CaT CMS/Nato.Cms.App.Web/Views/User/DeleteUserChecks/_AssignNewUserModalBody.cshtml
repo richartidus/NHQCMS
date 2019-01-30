@@ -42,7 +42,14 @@
 <script type="text/javascript">
     $(document).ready(function () {
         /// <summary>Initializes the search type ahead for assigning a new user.</summary>
-        SearchTypeAheadEditor.initialise('#@Html.IdFor(model => model.NewUser)', '@Url.Action("SearchForNewUser", "DeleteUser")', { placeholder: "Search for user..." });
+        var url = '';
+        if ('@Model.IsGlobalRole' === 'True') {
+            console.log('Global role panel search');
+            url = '@Url.Action("SearchForNhqc3sUser", "DeleteUser")';
+        } else {
+            url = '@Url.Action("SearchForUser", "DeleteUser")';
+        }
+        SearchTypeAheadEditor.initialise('#@Html.IdFor(model => model.NewUser)', url, { placeholder: "Search for user..." });
     });
 
     function onBeginFormAjax() {

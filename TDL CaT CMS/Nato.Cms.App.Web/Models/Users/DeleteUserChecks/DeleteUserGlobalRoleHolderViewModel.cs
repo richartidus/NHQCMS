@@ -1,6 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Enums;
@@ -15,20 +15,17 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserGlobalRoleHolderViewModel"/> class.
         /// </summary>
-        /// <param name="deleteUserGlobalRoleRequest">The domain model to initialize the view model with.</param>
-        public DeleteUserGlobalRoleHolderViewModel(DeleteUserGlobalRoleRequest deleteUserGlobalRoleRequest)
+        /// <param name="domainModel">The <see cref="DeleteUserGlobalRoleRequest"/> to initialize the <see cref="DeleteUserGlobalRoleHolderViewModel"/> with.</param>
+        public DeleteUserGlobalRoleHolderViewModel(DeleteUserGlobalRoleRequest domainModel)
         {
-            if (deleteUserGlobalRoleRequest == null)
-            {
-                throw new ArgumentNullException(nameof(deleteUserGlobalRoleRequest), "Cannot be null");
-            }
+            domainModel.EnsureNotNull(nameof(domainModel));
 
-            UserId = deleteUserGlobalRoleRequest.UserId;
-            IsDirector = deleteUserGlobalRoleRequest.IsDirector;
-            IsDeputyDirector = deleteUserGlobalRoleRequest.IsDeputyDirector;
-            IsNationalCoViceChairman = deleteUserGlobalRoleRequest.IsNationalCoViceChairman;
-            IsDgims = deleteUserGlobalRoleRequest.IsDgims;
-            IsLastiHubPublishingMember = deleteUserGlobalRoleRequest.IsLastiHubPublishingMember;
+            UserId = domainModel.UserId;
+            IsDirector = domainModel.IsDirector;
+            IsDeputyDirector = domainModel.IsDeputyDirector;
+            IsNationalCoViceChairman = domainModel.IsNationalCoViceChairman;
+            IsDgims = domainModel.IsDgims;
+            IsLastiHubPublishingMember = domainModel.IsLastiHubPublishingMember;
         }
 
         /// <summary>
@@ -90,34 +87,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         {
             get
             {
-                var returnResult = 0;
-
-                if (IsDirector)
+                var rulesToValidate = new List<bool>()
                 {
-                    returnResult++;
-                }
+                    IsDirector,
+                    IsDeputyDirector,
+                    IsNationalCoViceChairman,
+                    IsDgims,
+                    IsLastiHubPublishingMember
+                };
 
-                if (IsDeputyDirector)
-                {
-                    returnResult++;
-                }
-
-                if (IsNationalCoViceChairman)
-                {
-                    returnResult++;
-                }
-
-                if (IsDgims)
-                {
-                    returnResult++;
-                }
-
-                if (IsLastiHubPublishingMember)
-                {
-                    returnResult++;
-                }
-
-                return returnResult;
+                return rulesToValidate.Count(rule => rule);
             }
         }
     }

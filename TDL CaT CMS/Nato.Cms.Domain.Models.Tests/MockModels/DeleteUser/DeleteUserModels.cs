@@ -1,8 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
+using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels.Collaborations;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
 {
@@ -192,6 +195,39 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                         DocumentModels.GetValidImsmDocument(1),
                         DocumentModels.GetValidImsmDocument(2),
                         DocumentModels.GetValidImsmDocument(3)
+                    },
+                    UserId = 1
+                };
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserCollaborationOriginatorRequest"/> for use in tests.
+        /// </summary>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
+        /// <returns>A <see cref="DeleteUserCollaborationOriginatorRequest"/> for use in tests.</returns>
+        public static DeleteUserCollaborationOriginatorRequest GetCollaborationtOriginatorRequest(bool canBeDeleted = true)
+        {
+            var returnResult = default(DeleteUserCollaborationOriginatorRequest);
+            if (canBeDeleted)
+            {
+                returnResult = new DeleteUserCollaborationOriginatorRequest()
+                {
+                    Collaborations = new List<DocumentCollaboration>(),
+                    UserId = 1
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserCollaborationOriginatorRequest()
+                {
+                    Collaborations = new List<DocumentCollaboration>()
+                    {
+                        DocumentCollaborationModels.GetCollaboration(DateTime.Now, 1),
+                        DocumentCollaborationModels.GetCollaboration(DateTime.Now, 2),
+                        DocumentCollaborationModels.GetCollaboration(DateTime.Now, 3)
                     },
                     UserId = 1
                 };
