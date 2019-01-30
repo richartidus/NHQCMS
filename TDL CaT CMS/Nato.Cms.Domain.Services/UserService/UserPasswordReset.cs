@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.UserService
 {
@@ -64,6 +65,11 @@ namespace Nato.Cms.Domain.Services.UserService
         private User _user;
 
         /// <summary>
+        /// Service for interaction with <see cref="UserSession"/> entities.
+        /// </summary>
+        private IUserSessionService _userSessionService;
+
+        /// <summary>
         /// The mail message that is to be sent to the user.
         /// </summary>
         private MailMessage _mailMessage;
@@ -76,18 +82,21 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="urlService">Service for creating URLs.</param>
         /// <param name="logger">Service for logging.</param>
         /// <param name="membershipService">Service for memberships.</param>
+        /// <param name="userSessionService">Service for interaction with <see cref="UserSession"/> entities.</param>
         public UserPasswordReset(
             UnitOfWork unitOfWork,
             IMailHandler mailHandler,
             IUrlService urlService,
             ILogger logger,
-            IMembershipService membershipService)
+            IMembershipService membershipService,
+            IUserSessionService userSessionService)
         {
             _unitOfWork = unitOfWork;
             _mailHandler = mailHandler;
             _urlService = urlService;
             _logger = logger;
             _membershipService = membershipService;
+            _userSessionService = userSessionService;
         }
 
         /// <summary>
@@ -104,7 +113,7 @@ namespace Nato.Cms.Domain.Services.UserService
                 .GetRepository<User>()
                 .Get(user => (user.Email.ToLower() == email.ToLower()))
                 .FirstOrDefault();
- 
+
             if (_user == null)
             {
                 throw new UserNotFoundException();
@@ -192,6 +201,9 @@ namespace Nato.Cms.Domain.Services.UserService
             {
                 // Remove the key so that it cannot be used more than once.
                 ExpireCurrentPasswordReset(key);
+
+                // Remove existing user session from the database to invalidate sessions with old password.
+                _userSessionService.DeleteAllForUser(_user);
             }
         }
 

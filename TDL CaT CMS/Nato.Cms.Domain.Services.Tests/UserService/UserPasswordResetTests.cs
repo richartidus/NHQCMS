@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.Tests.UserService
 {
@@ -373,7 +374,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
                 GetMockMailHandler().Object,
                 new Mock<IUrlService>().Object,
                 new Mock<ILogger>().Object,
-                new Mock<IMembershipService>().Object);
+                new Mock<IMembershipService>().Object,
+                new Mock<IUserSessionService>().Object);
         }
     }
 }

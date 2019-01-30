@@ -18,6 +18,8 @@ using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserSessionService;
+using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
 using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject
@@ -68,6 +70,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
             Bind<INatoBodyService>().To<NatoBodyService>();
             Bind<IImsDocumentViewConfigurationService>().To<ImsDocumentViewConfigurationService>();
+            Bind<IUserSessionService>().To<UserSessionService>();
         }
     }
 }
