@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.SearchTypeAheadEditor;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
 
@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
-        /// Gets or sets an Id based on the context assigning a new user.
+        /// Gets or sets an Id based on the context assigning a new <see cref="User"/>.
         /// </summary>
         public int ContextId { get; set; }
 
@@ -29,25 +29,15 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         public int? UserId { get; set; }
 
         /// <summary>
-        /// Gets or sets the Id of the new <see cref="User"/>.
-        /// </summary>
-        [Required]
-        public int? NewUserId { get; set; }
-
-        /// <summary>
         /// Gets or sets the the context of what the new <see cref="User"/> is being assigned to.
         /// </summary>
         [Required]
         public AssignNewUserContext? Context { get; set; }
 
         /// <summary>
-        /// Gets or sets a select of new <see cref="User"/>s to be selected.
+        /// Gets or sets the <see cref="SearchTypeAheadEditorModel"/> to select a new <see cref="User"/>.
         /// </summary>
-        public SelectList NewUsers { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether there are eligible users to assign.
-        /// </summary>
-        public bool HasEligibleUsers { get; set; }
+        [Required]
+        public SearchTypeAheadEditorModel NewUser { get; set; } = new SearchTypeAheadEditorModel();
     }
 }

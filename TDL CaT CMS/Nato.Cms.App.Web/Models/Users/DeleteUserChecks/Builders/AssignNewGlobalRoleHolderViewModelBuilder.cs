@@ -79,45 +79,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 Context = _context,
                 UserId = _user.Id
             };
-            _modelBeingBuilt.NewUsers = BuildSelectList();
 
             return _modelBeingBuilt;
-        }
-
-        /// <summary>
-        /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>s to assign.
-        /// </summary>
-        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>s to select.</returns>
-        private SelectList BuildSelectList()
-        {
-            var usersToSelect = GetUsersForNewGlobalRole()
-                .Select(
-                user =>
-                new
-                {
-                    user.Id,
-                    user.DisplayName
-                });
-
-            return new SelectList(usersToSelect, "Id", "DisplayName");
-        }
-
-        /// <summary>
-        /// Method for getting all the <see cref="User"/>s who can be assigned to a <see cref="CmsGlobalRole"/>.
-        /// </summary>
-        /// <returns>A list of <see cref="User"/>s that can be assigned to a <see cref="CmsGlobalRole"/>.</returns>
-        private IEnumerable<User> GetUsersForNewGlobalRole()
-        {
-            var users = _userService.GetAll()
-                .ToList()
-                .Where(user => user.Id != _user.Id && user.IsNatoSupportStaff());
-
-            if (users.Count() > 0)
-            {
-                _modelBeingBuilt.HasEligibleUsers = true;
-            }
-
-            return users;
         }
 
         /// <summary>

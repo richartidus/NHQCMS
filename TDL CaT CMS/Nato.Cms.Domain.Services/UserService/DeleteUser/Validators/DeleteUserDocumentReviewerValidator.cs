@@ -2,42 +2,46 @@
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Services.DGWM.Interfaces;
-
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
 {
     /// <summary>
-    /// Validator to ensure that the given <see cref="User"/> is not a current <see cref="DgwmWorkflowReviewLine.Reviewer"/> of any <see cref="Document"/>s.
+    /// Validator to see if the given <see cref="User"/> is a reviewer of any <see cref="Document"/>s.
     /// </summary>
     public class DeleteUserDocumentReviewerValidator : BaseDeleteUserValidator, IDeleteUserValidator, IDeleteUserDocumentReviewerValidator
     {
         /// <summary>
         /// Service for interacting with <see cref="DgwmWorkflow"/> entities.
         /// </summary>
-        private readonly IDgwmWorkflowService _reviewWorkflowService;
+        private readonly IDgwmWorkflowReviewLineService _workflowReviewLineService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentReviewerValidator"/> class.
         /// </summary>
-        /// <param name="dgwmWorkflowService">Service for interacting with <see cref="DgwmWorkflow"/> entities.</param>
+        /// <param name="workflowReviewLineService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
         public DeleteUserDocumentReviewerValidator(
-            IDgwmWorkflowService dgwmWorkflowService)
+            IDgwmWorkflowReviewLineService workflowReviewLineService)
         {
-            _reviewWorkflowService = dgwmWorkflowService
-                ?? throw new ArgumentNullException(nameof(dgwmWorkflowService), "Cannot be null");
+            _workflowReviewLineService = workflowReviewLineService
+                ?? throw new ArgumentNullException(nameof(workflowReviewLineService), "Cannot be null");
         }
 
         /// <summary>
-        /// Method to check if the given <see cref="User"/> is a <see cref="DgwmWorkflowReviewLine.Reviewer"/> of any <see cref="Document"/>s.
+        /// Method to check and see if the given <see cref="User"/> is a reviewer of any <see cref="Document"/>s.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to check.</param>
-        /// <returns>True if the <see cref="User"/> is not a <see cref="DgwmWorkflowReviewLine.Reviewer"/> of any <see cref="Document"/>s.</returns>
+        /// <returns>True if the <see cref="User"/> is not a reviewer of any <see cref="Document"/>s.</returns>
         public override bool CanBeDeleted(User user)
         {
-            var currentReviewerLines = _reviewWorkflowService.GetCurrentReviewerLines(user);
-            return currentReviewerLines.Count() == 0 || currentReviewerLines == null;
+            var currentReviewerLines = _workflowReviewLineService
+                .GetDgwmWorkflowReviewLinesForReviewer(user)
+                .Only(DgwmWorkflowReviewLineState.Reviewing);
+            return currentReviewerLines == null ||
+                currentReviewerLines.Any() == false;
         }
     }
 }

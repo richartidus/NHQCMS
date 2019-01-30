@@ -69,4 +69,8 @@ else
             }
         });
     }
+
+    function cancelAjaxRequests() {
+        $(document).trigger('deleteUserCancelRequest');
+    }
 </script>

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Builders.Collaborations;
 using Nato.Cms.App.Web.Models.Collaborations;
 using Nato.Cms.App.Web.Models.Documents.Enums;
@@ -18,7 +17,6 @@ using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -70,7 +68,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Gets the user that is interacting with the document.
         /// </summary>
-        protected CmsUser User { get; private set; }
+        protected User User { get; private set; }
 
         /// <summary>
         /// Gets the view model that is being constructed.
@@ -102,7 +100,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             IImsDocumentService imsDocumentService,
             ImsDocumentPermissionService imsDocumentPermissionService,
             Document document,
-            CmsUser user,
+            User user,
             UnitOfWork unitOfWork)
         {
             _documentRevisionService = documentRevisionService

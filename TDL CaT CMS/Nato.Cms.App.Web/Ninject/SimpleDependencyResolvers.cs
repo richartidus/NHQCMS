@@ -94,6 +94,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserService>().To<DeleteUserService>();
             Bind<IArchivedUserDetailsService>().To<ArchivedUserDetailsService>();
             Bind<IDocumentService>().To<DocumentService>();
+            Bind<IDgwmWorkflowReviewLineService>().To<DgwmWorkflowReviewLineService>();
         }
 
         /// <summary>
@@ -119,6 +120,7 @@ namespace Nato.Cms.App.Web.Ninject
             // Delete user domain model builders.
             Bind<IDeleteUserGlobalRoleRequestBuilder>().To<DeleteUserGlobalRoleRequestBuilder>();
             Bind<IDeleteUserDocumentOriginatorRequestBuilder>().To<DeleteUserDocumentOriginatorRequestBuilder>();
+            Bind<IDeleteUserDocumentReviewerRequestBuilder>().To<DeleteUserDocumentReviewerRequestBuilder>();
             Bind<IDeleteUserHeadOfBranchRequestBuilder>().To<DeleteUserHeadOfBranchRequestBuilder>();
             Bind<IDeleteUserLastGroupManagerRequestBuilder>().To<DeleteUserLastGroupManagerRequestBuilder>();
             Bind<IDeleteUserLastHeadOfDelegationRequestBuilder>().To<DeleteUserLastHeadOfDelegationRequestBuilder>();
@@ -135,6 +137,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserDocumentCheckedOutViewModelBuilder>().To<DeleteUserDocumentCheckedOutViewModelBuilder>();
             Bind<IDeleteUserCalendarEventsViewModelBuilder>().To<DeleteUserCalendarEventsViewModelBuilder>();
             Bind<IDeleteUserMeetingAttendeeViewModelBuilder>().To<DeleteUserMeetingAttendeeViewModelBuilder>();
+            Bind<IDeleteUserDocumentReviewerViewModelBuilder>().To<DeleteUserDocumentReviewerViewModelBuilder>();
             Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
             Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();

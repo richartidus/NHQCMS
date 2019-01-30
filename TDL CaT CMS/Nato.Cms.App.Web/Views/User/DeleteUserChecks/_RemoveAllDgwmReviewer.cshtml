@@ -1,0 +1,29 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model int?
+
+<div class="modal-body">
+    <div class="row-fluid">
+        <div class="alert alert-info" role="alert" aria-describedby="alert">
+            <span class="glyphicon glyphicon-info-sign"></span> Are you sure you wish to remove all of this user's review lines?
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+        "Cancel",
+        "Delete User Checks",
+        "DeleteUserChecks",
+        "DeleteUser",
+        new { userId = Model },
+        new { @class = "btn btn-default" },
+        AjaxModalSize.Large)
+
+    @Ajax.ModalLink(
+        "Remove All",
+        "Delete User Checks",
+        "RemoveAllDgwmReviewLines",
+        "DeleteUser",
+        new { userId = Model },
+        new { @class = "btn btn-danger" },
+        AjaxModalSize.Large)
+</div>

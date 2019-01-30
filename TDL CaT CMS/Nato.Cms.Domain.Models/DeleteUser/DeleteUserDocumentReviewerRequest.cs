@@ -17,15 +17,9 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         }
 
         /// <summary>
-        /// Gets or sets <see cref="DgwmWorkflowReviewLine"/>s where <see cref="User"/> is a current <see cref="DgwmWorkflowReviewLine.Reviewer"/>.
+        /// Gets or sets <see cref="DgwmWorkflowReviewLine"/>s where <see cref="User"/> is a <see cref="DgwmWorkflowReviewLine.Reviewer"/>.
         /// </summary>
-        public IEnumerable<DgwmWorkflowReviewLine> CurrentReviewerLines { get; set; }
-
-        /// <summary>
-        /// Gets or sets <see cref="DgwmWorkflowReviewLine"/>s where <see cref="User"/> is not current <see cref="DgwmWorkflowReviewLine.Reviewer"/>.
-        /// but they are part of the <see cref="DgwmWorkflow"/> where their decision will be needed.
-        /// </summary>
-        public IEnumerable<DgwmWorkflowReviewLine> ReviewerLines { get; set; }
+        public IEnumerable<DgwmWorkflowReviewLine> ReviewLines { get; set; }
 
         /// <summary>
         /// Gets a value indicating whether the <see cref="User"/> is valid to be deleted in the context of being current <see cref="DgwmWorkflowReviewLine.Reviewer"/>.
@@ -34,8 +28,8 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         {
             get
             {
-                return CurrentReviewerLines == null ||
-                    CurrentReviewerLines.Count() == 0;
+                return ReviewLines == null ||
+                    ReviewLines.Count() == 0;
             }
         }
     }

@@ -13,46 +13,54 @@
              data-head-of-branch-panel-endpoint="@Url.Action("GetHeadOfBranchPanel", "DeleteUser", new { userId = Model.UserId })"
              data-last-group-manager-panel-endpoint="@Url.Action("GetLastGroupManagerPanel", "DeleteUser", new { userId = Model.UserId })"
              data-last-head-of-delegation-panel-endpoint="@Url.Action("GetLastHeadOfDelegationPanel", "DeleteUser", new { userId = Model.UserId })"
-             data-document-checked-out-panel-endpoint="@Url.Action("GetDocumentCheckedOutPanel", "DeleteUser", new { userId = Model.UserId })">
+             data-document-checked-out-panel-endpoint="@Url.Action("GetDocumentCheckedOutPanel", "DeleteUser", new { userId = Model.UserId })"
+             data-current-reviewer-panel-endpoint="@Url.Action("GetCurrentReviewerPanel", "DeleteUser", new { userId = Model.UserId })">
             <div class="row">
                 <div id="globalRolePanel">
                     <div class="well well-delete-user">
-                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                        <i class="fa fa-spinner fa-spin"></i> Processing global role panel...
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div id="documentOriginatorPanel">
                     <div class="well well-delete-user">
-                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                        <i class="fa fa-spinner fa-spin"></i> Processing document originator panel...
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div id="headOfBranchPanel">
                     <div class="well well-delete-user">
-                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                        <i class="fa fa-spinner fa-spin"></i> Processing head of branch panel...
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div id="lastGroupManagerPanel">
                     <div class="well well-delete-user">
-                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                        <i class="fa fa-spinner fa-spin"></i> Processing last group manager panel...
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div id="lastHeadOfDelegationPanel">
                     <div class="well well-delete-user">
-                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                        <i class="fa fa-spinner fa-spin"></i> Processing head of delegation panel...
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div id="documentCheckedOutPanel">
                     <div class="well well-delete-user">
-                        <i class="fa fa-spinner fa-spin"></i> Processing...
+                        <i class="fa fa-spinner fa-spin"></i> Processing document checked out panel...
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div id="currentReviewerPanel">
+                    <div class="well well-delete-user">
+                        <i class="fa fa-spinner fa-spin"></i> Processing current reviewer panel...
                     </div>
                 </div>
             </div>
@@ -75,19 +83,25 @@
                 @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_MeetingAttendeePanel.cshtml", Model.MeetingAttendeeViewModel); }
             </div>
         }
+        @if (Model.DocumentReviewerViewModel.CanBeDeleted == false)
+        {
+            <div class="row">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentReviewerPanel.cshtml", Model.DocumentReviewerViewModel); }
+            </div>
+        }
     </div>
     }
 
 </div>
 <div class="modal-footer">
-    <button class="btn btn-default" type="button" data-dismiss="modal">Cancel</button>
+    <button class="btn btn-default" type="button" data-dismiss="modal" onclick="cancelAjaxRequests()">Cancel</button>
     @Ajax.ModalLink(
         "Delete User",
         "Confirm Delete User?",
         "ConfirmDeleteUser",
         "DeleteUser",
         new { userId = Model.UserId },
-        new { @class = "btn btn-danger", @id = "confirmDeleteUserButton", @disabled = "disabled" })
+        new { @class = "btn btn-danger", @id = "confirmDeleteUserButton", @disabled = "disabled", @onclick = "cancelAjaxRequests()" })
 </div>
 
 <script type="text/javascript">
@@ -98,4 +112,9 @@
             $('#confirmDeleteUserButton').removeAttr('disabled', 'disabled');
         });
     });
+
+    function cancelAjaxRequests() {
+        console.log('CancelAjaxRequest was called');
+        $(document).trigger('deleteUserCancelRequest');
+    }
 </script>

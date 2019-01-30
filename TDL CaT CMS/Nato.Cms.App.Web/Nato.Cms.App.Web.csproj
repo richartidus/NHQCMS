@@ -672,6 +672,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\AssignNewHeadOfDelegationViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserCalendarEventsViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserDocumentReviewerViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserLastGroupManagerViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserChecksViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\DeleteUserDocumentCheckedOutViewModelBuilder.cs" />
@@ -686,6 +687,7 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewHeadOfBranchViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IAssignNewHeadOfDelegationViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserCalendarEventsViewModelBuilder.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserDocumentReviewerViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserLastGroupManagerViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserChecksViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserDocumentCheckedOutViewModelBuilder.cs" />
@@ -700,6 +702,8 @@
     <Compile Include="Models\Users\DeleteUserChecks\Builders\Interfaces\IDeleteUserMeetingAttendeeViewModelBuilder.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentOriginatorViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentReviewerItemViewModel.cs" />
+    <Compile Include="Models\Users\DeleteUserChecks\DeleteUserDocumentReviewerViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserGlobalRoleHolderViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserHeadOfBranchItemViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserHeadOfBranchViewModel.cs" />
@@ -731,6 +735,7 @@
     <Compile Include="Extensions\ClassificationExtensions.cs" />
     <Compile Include="NTDLIP\Models\DataLinkImplementationListItemViewModel.cs" />
     <Compile Include="NTDLIP\Models\UpdatePlatformModalViewModel.cs" />
+    <Content Include="Content\DeleteUser.css" />
     <Content Include="Scripts\DataTables-Plugins\selecting\multiSelectDatatable.js" />
     <Content Include="Scripts\Editors\ClassificationEditor.js" />
     <Content Include="Scripts\Editors\DeleteUserEditor.js" />
@@ -1648,6 +1653,13 @@
     <Content Include="Views\User\DeleteUserChecks\_CalendarEventsPanelBody.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_MeetingAttendeePanel.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_MeetingAttendeePanelBody.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_CurrentReviewerPanel.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_CurrentReviewerPanelBody.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_RemoveDgwmReviewer.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_RemoveAllDgwmReviewer.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_DocumentReviewerPanel.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_DocumentReviewerPanelBody.cshtml" />
+    <Content Include="Views\User\DeleteUserChecks\_ForceDiscardAllModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

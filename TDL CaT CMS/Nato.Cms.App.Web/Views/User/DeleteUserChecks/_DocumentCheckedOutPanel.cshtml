@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentCheckedOutViewModel
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentCheckedOutViewModel
 
 @if (Model.CanBeDeleted == false)
 {
@@ -17,11 +18,29 @@
             </div>
         </div>
         <div class="panel-body collapse" id="documentCheckedOutPanelBody">
-            <div class="col-md-12">
-                <div class="alert alert-info" role="alert">
-                    <span class="glyphicon glyphicon-info-sign"></span> The user has the following documents checked out to them, please force discard to continue
+            @if (Model.ActionsRequired > 1)
+            {
+                <div class="col-md-12">
+                    <div class="alert alert-info" role="alert">
+                        <span class="glyphicon glyphicon-info-sign"></span> The user has the following documents checked out to them, please force discard to continue
+                          @Ajax.ModalLink(
+                              "Resolve All",
+                              "Force Discard All Checked Out",
+                              "ForceDiscardAllCheckedOut",
+                              "DeleteUser",
+                              new { userId = Model.UserId },
+                              new { @class = "btn btn-danger btn-sm pull-right alert-button", @onclick = "cancelAjaxRequests()" })
+                    </div>
                 </div>
-            </div>
+            }
+            else
+            {
+                <div class="col-md-12">
+                    <div class="alert alert-info" role="alert">
+                        <span class="glyphicon glyphicon-info-sign"></span> The user has the following documents checked out to them, please force discard to continue
+                    </div>
+                </div>
+            }
             <div class="col-md-12">
                 @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanelBody.cshtml", Model.Documents); }
             </div>
@@ -68,5 +87,9 @@ else
                 $('.documentCheckedOutCollapseExpandButtonText').text('Collapse');
             }
         });
+    }
+
+    function cancelAjaxRequests() {
+        $(document).trigger('deleteUserCancelRequest');
     }
 </script>

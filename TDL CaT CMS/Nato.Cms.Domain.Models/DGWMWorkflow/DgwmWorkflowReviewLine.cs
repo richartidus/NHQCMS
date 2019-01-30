@@ -84,6 +84,16 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         public int Order { get; set; }
 
         /// <summary>
+        /// Gets a value indicating whether this <see cref="DgwmWorkflowReviewLine"/> is the first review line in the <see cref="DgwmWorkflow"/>.
+        /// </summary>
+        public bool IsFirstReviewer => Order == 1;
+
+        /// <summary>
+        /// Gets a value indicating whether this <see cref="DgwmWorkflowReviewLine"/> is the last review line in the <see cref="DgwmWorkflow"/>.
+        /// </summary>
+        public bool IsLastReviewer => Order == Workflow.ReviewerLines.Select(line => line.Order).Max();
+
+        /// <summary>
         /// Gets the <see cref="DgwmWorkflowReviewLine"/> that came before this one.
         /// </summary>
         /// <returns>Previous review line (or null if this is the first line).</returns>

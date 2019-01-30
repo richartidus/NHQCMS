@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
@@ -20,27 +21,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             var returnResult = default(DeleteUserGlobalRoleHolderViewModel);
             if (canBeDeleted)
             {
-                returnResult = new DeleteUserGlobalRoleHolderViewModel()
-                {
-                    IsDirector = false,
-                    IsDeputyDirector = false,
-                    IsNationalCoViceChairman = false,
-                    IsDgims = false,
-                    IsLastiHubPublishingMember = false,
-                    UserId = 1
-                };
+                returnResult = new DeleteUserGlobalRoleHolderViewModel(GetGlobalRoleRequest(true));
             }
             else
             {
-                returnResult = new DeleteUserGlobalRoleHolderViewModel()
-                {
-                    IsDirector = true,
-                    IsDeputyDirector = true,
-                    IsNationalCoViceChairman = true,
-                    IsDgims = true,
-                    IsLastiHubPublishingMember = true,
-                    UserId = 1
-                };
+                returnResult = new DeleteUserGlobalRoleHolderViewModel(GetGlobalRoleRequest(false));
             }
 
             return returnResult;
@@ -56,24 +41,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             var returnResult = default(DeleteUserDocumentOriginatorViewModel);
             if (canBeDeleted)
             {
-                returnResult = new DeleteUserDocumentOriginatorViewModel()
-                {
-                    Documents = new List<DeleteUserDocumentOriginatorItemViewModel>(),
-                    UserId = 1
-                };
+                returnResult = new DeleteUserDocumentOriginatorViewModel(GetDocumentOriginatorRequest(true));
             }
             else
             {
-                returnResult = new DeleteUserDocumentOriginatorViewModel()
-                {
-                    Documents = new List<DeleteUserDocumentOriginatorItemViewModel>()
-                    {
-                        new DeleteUserDocumentOriginatorItemViewModel(DocumentModels.GetValidImsmDocument(1)),
-                        new DeleteUserDocumentOriginatorItemViewModel(DocumentModels.GetValidImsmDocument(2)),
-                        new DeleteUserDocumentOriginatorItemViewModel(DocumentModels.GetValidImsmDocument(3))
-                    },
-                    UserId = 1
-                };
+                returnResult = new DeleteUserDocumentOriginatorViewModel(GetDocumentOriginatorRequest(false));
             }
 
             return returnResult;
@@ -89,24 +61,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             var returnResult = new DeleteUserHeadOfBranchViewModel();
             if (canBeDeleted)
             {
-                returnResult = new DeleteUserHeadOfBranchViewModel()
-                {
-                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>(),
-                    UserId = 1
-                };
+                returnResult = new DeleteUserHeadOfBranchViewModel(GetHeadOfBranchRequest(true));
             }
             else
             {
-                returnResult = new DeleteUserHeadOfBranchViewModel()
-                {
-                    Branches = new List<DeleteUserHeadOfBranchItemViewModel>()
-                    {
-                        new DeleteUserHeadOfBranchItemViewModel(BranchModels.GetBranch(1)),
-                        new DeleteUserHeadOfBranchItemViewModel(BranchModels.GetBranch(2)),
-                        new DeleteUserHeadOfBranchItemViewModel(BranchModels.GetBranch(3))
-                    },
-                    UserId = 1
-                };
+                returnResult = new DeleteUserHeadOfBranchViewModel(GetHeadOfBranchRequest(false));
             }
 
             return returnResult;
@@ -122,24 +81,51 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
             var returnResult = default(DeleteUserDocumentCheckedOutViewModel);
             if (canBeDeleted)
             {
-                returnResult = new DeleteUserDocumentCheckedOutViewModel()
-                {
-                    Documents = new List<DeleteUserDocumentCheckedOutItemViewModel>(),
-                    UserId = 1
-                };
+                returnResult = new DeleteUserDocumentCheckedOutViewModel(GetDocumentCheckedOutRequest(true));
             }
             else
             {
-                returnResult = new DeleteUserDocumentCheckedOutViewModel()
-                {
-                    Documents = new List<DeleteUserDocumentCheckedOutItemViewModel>()
-                    {
-                        new DeleteUserDocumentCheckedOutItemViewModel(DocumentModels.GetValidChangeProposal(1)),
-                        new DeleteUserDocumentCheckedOutItemViewModel(DocumentModels.GetValidChangeProposal(2)),
-                        new DeleteUserDocumentCheckedOutItemViewModel(DocumentModels.GetValidChangeProposal(3))
-                    },
-                    UserId = 1
-                };
+                returnResult = new DeleteUserDocumentCheckedOutViewModel(GetDocumentCheckedOutRequest(false));
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserDocumentReviewerViewModel"/> for use in tests.
+        /// </summary>
+        /// <param name="canBeDeleted">Optional parameter to specify whether or not to return a valid <see cref="DeleteUserDocumentReviewerViewModel"/> or not.</param>
+        /// <returns>A <see cref="DeleteUserDocumentReviewerViewModel"/> for use in tests.</returns>
+        public static DeleteUserDocumentReviewerViewModel GetDocumentReviewerViewModel(bool canBeDeleted = true)
+        {
+            var returnResult = default(DeleteUserDocumentReviewerViewModel);
+            if (canBeDeleted)
+            {
+                returnResult = new DeleteUserDocumentReviewerViewModel(GetDocumentReviewerRequest(true));
+            }
+            else
+            {
+                returnResult = new DeleteUserDocumentReviewerViewModel(GetDocumentReviewerRequest(false));
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserMeetingAttendeeViewModel"/> for use in tests.
+        /// </summary>
+        /// <param name="withMeeting">Optional parameter to specify whether to build the <see cref="DeleteUserMeetingAttendeeViewModel"/> with <see cref="Meeting"/>(s) associated.</param>
+        /// <returns>A <see cref="DeleteUserMeetingAttendeeViewModel"/> for use in tests.</returns>
+        public static DeleteUserMeetingAttendeeViewModel GetMeetingAttendeeViewModel(bool withMeeting = true)
+        {
+            var returnResult = default(DeleteUserMeetingAttendeeViewModel);
+            if (withMeeting)
+            {
+                returnResult = new DeleteUserMeetingAttendeeViewModel(GetMeetingAttendeeRequest(true));
+            }
+            else
+            {
+                returnResult = new DeleteUserMeetingAttendeeViewModel(GetMeetingAttendeeRequest(false));
             }
 
             return returnResult;
@@ -340,6 +326,72 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                         DocumentModels.GetValidChangeProposal(3)
                     },
                     UserId = 1
+                };
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserDocumentReviewerRequest"/> for use in tests.
+        /// </summary>
+        /// <param name="canBeDeleted">Optional parameter to specify whether to return a valid to be deleted <see cref="DeleteUserDocumentReviewerRequest"/> or not.</param>
+        /// <returns>A <see cref="DeleteUserDocumentReviewerRequest"/> for use in tests.</returns>
+        public static DeleteUserDocumentReviewerRequest GetDocumentReviewerRequest(bool canBeDeleted = true)
+        {
+            var returnResult = default(DeleteUserDocumentReviewerRequest);
+            if (canBeDeleted)
+            {
+                returnResult = new DeleteUserDocumentReviewerRequest()
+                {
+                    UserId = 1,
+                    ReviewLines = new List<DgwmWorkflowReviewLine>()
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserDocumentReviewerRequest()
+                {
+                    UserId = 1,
+                    ReviewLines = new List<DgwmWorkflowReviewLine>()
+                    {
+                        DgwmWorkflowModels.GetValidDgwmWorkflowReviewLine(1),
+                        DgwmWorkflowModels.GetValidDgwmWorkflowReviewLine(2),
+                        DgwmWorkflowModels.GetValidDgwmWorkflowReviewLine(3)
+                    },
+                };
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserMeetingAttendeeRequest"/> for use in tests.
+        /// </summary>
+        /// <param name="withMeetings">Optional parameter to specify whether to build the <see cref="DeleteUserMeetingAttendeeRequest"/> with <see cref="Meeting"/>(s) associated.</param>
+        /// <returns>A <see cref="DeleteUserMeetingAttendeeRequest"/> for use in tests.</returns>
+        public static DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(bool withMeetings = true)
+        {
+            var returnResult = default(DeleteUserMeetingAttendeeRequest);
+            if (withMeetings)
+            {
+                returnResult = new DeleteUserMeetingAttendeeRequest()
+                {
+                    UserId = 1,
+                    ActiveMeetingsUserIsAttending = new List<Meeting>()
+                    {
+                        MeetingModels.GetValidMeeting(1),
+                        MeetingModels.GetValidMeeting(2),
+                        MeetingModels.GetValidMeeting(3)
+                    }
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserMeetingAttendeeRequest()
+                {
+                    UserId = 1,
+                    ActiveMeetingsUserIsAttending = new List<Meeting>()
                 };
             }
 

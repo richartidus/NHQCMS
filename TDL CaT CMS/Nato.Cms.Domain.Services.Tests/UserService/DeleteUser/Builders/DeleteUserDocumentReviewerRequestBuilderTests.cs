@@ -25,9 +25,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         private DeleteUserDocumentReviewerRequestBuilder _builderToTest;
 
         /// <summary>
-        /// Mock <see cref="IDgwmWorkflowService"/> for use in tests.
+        /// Mock <see cref="IDgwmWorkflowReviewLineService"/> for use in tests.
         /// </summary>
-        private Mock<IDgwmWorkflowService> _mockReviewWorkflowService;
+        private Mock<IDgwmWorkflowReviewLineService> _mockWorkflowReviewLineService;
 
         /// <summary>
         /// A <see cref="User"/> that is current <see cref="DgwmWorkflowReviewLine.Reviewer"/>.
@@ -40,11 +40,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         private User _notReviewerUser;
 
         /// <summary>
-        /// A <see cref="User"/> that is a <see cref="DgwmWorkflowReviewLine.Reviewer"/> in the <see cref="DgwmWorkflow"/>.
-        /// </summary>
-        private User _reviewerInWorkflowUser;
-
-        /// <summary>
         /// Initialises the tests.
         /// </summary>
         [TestInitialize]
@@ -52,8 +47,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         {
             _currentReviewerUser = UserModels.GetValidUserWithAccount(1);
             _notReviewerUser = UserModels.GetValidUserWithAccount(10);
-            _reviewerInWorkflowUser = UserModels.GetValidUserWithAccount(20);
-            _mockReviewWorkflowService = new Mock<IDgwmWorkflowService>();
+            _mockWorkflowReviewLineService = new Mock<IDgwmWorkflowReviewLineService>();
             var workflow = DgwmWorkflowModels.GetValidDgwmWorkflow();
             workflow.ReviewerLines = new List<DgwmWorkflowReviewLine>()
             {
@@ -67,14 +61,10 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 reviewLine.Reviewer = _currentReviewerUser;
             }
 
-            _mockReviewWorkflowService.Setup(service => service.GetReviewerLines(_currentReviewerUser)).Returns(new List<DgwmWorkflowReviewLine>());
-            _mockReviewWorkflowService.Setup(service => service.GetReviewerLines(_notReviewerUser)).Returns(new List<DgwmWorkflowReviewLine>());
-            _mockReviewWorkflowService.Setup(service => service.GetReviewerLines(_reviewerInWorkflowUser)).Returns(workflow.ReviewerLines.ToList());
-            _mockReviewWorkflowService.Setup(service => service.GetCurrentReviewerLines(_currentReviewerUser)).Returns(workflow.ReviewerLines.ToList());
-            _mockReviewWorkflowService.Setup(service => service.GetCurrentReviewerLines(_notReviewerUser)).Returns(new List<DgwmWorkflowReviewLine>());
-            _mockReviewWorkflowService.Setup(service => service.GetCurrentReviewerLines(_reviewerInWorkflowUser)).Returns(new List<DgwmWorkflowReviewLine>());
+            _mockWorkflowReviewLineService.Setup(service => service.GetDgwmWorkflowReviewLinesForReviewer(_currentReviewerUser)).Returns(workflow.ReviewerLines.ToList());
+            _mockWorkflowReviewLineService.Setup(service => service.GetDgwmWorkflowReviewLinesForReviewer(_notReviewerUser)).Returns(new List<DgwmWorkflowReviewLine>());
 
-            _builderToTest = new DeleteUserDocumentReviewerRequestBuilder(_mockReviewWorkflowService.Object);
+            _builderToTest = new DeleteUserDocumentReviewerRequestBuilder(_mockWorkflowReviewLineService.Object);
         }
 
         /// <summary>
@@ -90,7 +80,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             }
             catch (ArgumentNullException exception)
             {
-                Assert.AreEqual("dgwmWorkflowService", exception.ParamName);
+                Assert.AreEqual("workflowReviewLineService", exception.ParamName);
             }
         }
 
@@ -117,14 +107,14 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         /// it returns valid <see cref="DeleteUserDocumentReviewerRequest"/> object.
         /// </summary>
         [TestMethod]
-        public void Build_GivenUserThatIsNotCurrenttReviewer_ReturnsValidRequestObject()
+        public void Build_GivenUserThatIsNotCurrentReviewer_ReturnsValidRequestObject()
         {
             var request = _builderToTest
                 .SetUser(_notReviewerUser)
                 .Build();
 
             Assert.IsTrue(request.CanBeDeleted);
-            Assert.AreEqual(0, request.CurrentReviewerLines.Count());
+            Assert.AreEqual(0, request.ReviewLines.Count());
         }
 
         /// <summary>
@@ -139,23 +129,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
                 .Build();
 
             Assert.IsFalse(request.CanBeDeleted);
-            Assert.AreEqual(3, request.CurrentReviewerLines.Count());
-        }
-
-
-        /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerRequestBuilder.Build"/> given a <see cref="User"/> that is in the <see cref="DgwmWorkflow"/> as a future <see cref="DgwmWorkflowReviewLine.Reviewer"/>.
-        /// it sets <see cref="DeleteUserDocumentReviewerRequest.ReviewerLines"/> correctly.
-        /// </summary>
-        [TestMethod]
-        public void Build_GivenUserThatIsReviewerInWorkflow_SetsReviewLinesInRequestObject()
-        {
-            var request = _builderToTest
-                .SetUser(_reviewerInWorkflowUser)
-                .Build();
-
-            Assert.IsTrue(request.CanBeDeleted);
-            Assert.AreEqual(3, request.ReviewerLines.Count());
+            Assert.AreEqual(3, request.ReviewLines.Count());
         }
     }
 }

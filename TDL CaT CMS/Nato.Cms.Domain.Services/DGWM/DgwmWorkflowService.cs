@@ -16,12 +16,22 @@ namespace Nato.Cms.Domain.Services.DGWM
     public class DgwmWorkflowService : BaseDbEntityService<DgwmWorkflow>, IDgwmWorkflowService
     {
         /// <summary>
+        /// Service for interaction with <see cref="DgwmWorkflowReviewLine"/> entities.
+        /// </summary>
+        private readonly IDgwmWorkflowReviewLineService _reviewLineService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DgwmWorkflowService"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
-        public DgwmWorkflowService(UnitOfWork unitOfWork)
+        /// <param name="reviewLineService">Service for interaction with <see cref="DgwmWorkflowReviewLine"/> entities.</param>
+        public DgwmWorkflowService(
+            UnitOfWork unitOfWork,
+            IDgwmWorkflowReviewLineService reviewLineService)
             : base(unitOfWork)
         {
+            _reviewLineService = reviewLineService
+                ?? throw new ArgumentNullException(nameof(reviewLineService), "Cannot be null");
         }
 
         /// <summary>
@@ -59,6 +69,69 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
+        /// Method for removing a <see cref="DgwmWorkflowReviewLine"/> from a <see cref="DgwmWorkflow"/>.
+        /// </summary>
+        /// <param name="reviewLineToRemove">The <see cref="DgwmWorkflowReviewLine"/> to remove.</param>
+        public void RemoveReviewLineFromWorkflow(DgwmWorkflowReviewLine reviewLineToRemove)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    var workflow = reviewLineToRemove.Workflow;
+                    if (reviewLineToRemove.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                    {
+                        workflow.NextReviewer(true);
+                    }
+
+                    workflow.ReviewerLines.Remove(reviewLineToRemove);
+                    UnitOfWork.GetRepository<DgwmWorkflowReviewLine>().Delete(reviewLineToRemove.Id);
+                    workflow.UpdateReviewLineOrder();
+                    Repository.Save(workflow);
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Method for removing all given <see cref="DgwmWorkflowReviewLine"/>(s) from the <see cref="DgwmWorkflow"/>.
+        /// </summary>
+        /// <param name="reviewLinesToRemove">The <see cref="DgwmWorkflowReviewLine"/>(s) to remove.</param>
+        public void RemoveAllReviewLinesFromWorkflow(IEnumerable<DgwmWorkflowReviewLine> reviewLinesToRemove)
+        {
+            foreach (var reviewLine in reviewLinesToRemove)
+            {
+                using (var transaction = Repository.BeginTransaction())
+                {
+                    try
+                    {
+                        var workflow = reviewLine.Workflow;
+                        if (reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                        {
+                            workflow.NextReviewer(true);
+                        }
+
+                        workflow.ReviewerLines.Remove(reviewLine);
+                        UnitOfWork.GetRepository<DgwmWorkflowReviewLine>().Delete(reviewLine.Id);
+                        workflow.UpdateReviewLineOrder();
+                        Repository.Save(workflow);
+                        transaction.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
         /// Method for deleting a workflow.
         /// </summary>
         /// <param name="workflow">The workflow to delete.</param>
@@ -79,82 +152,6 @@ namespace Nato.Cms.Domain.Services.DGWM
                     throw;
                 }
             }
-        }
-
-        /// <summary>
-        /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.
-        /// </summary>
-        /// <param name="user"><see cref="User"/> to check.</param>
-        /// <returns>List of <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/> is current reviewer.</returns>
-        public List<DgwmWorkflowReviewLine> GetCurrentReviewerLines(User user)
-        {
-            var openWorkflows = GetOpenWorkflowsForUser(user);
-            var reviewLines = new List<DgwmWorkflowReviewLine>();
-            foreach (var workflow in openWorkflows)
-            {
-                var currentReviewedLine = workflow.GetReviewingReviewLine();
-                if (currentReviewedLine.Reviewer.Id == user.Id)
-                {
-                    reviewLines.Add(currentReviewedLine);
-                }
-            }
-
-            return reviewLines;
-        }
-
-        /// <summary>
-        /// Method for getting all <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/>
-        /// is part of a workflow where their decision will be needed.
-        /// </summary>
-        /// <param name="user"><see cref="User"/> to check.</param>
-        /// <returns>List of <see cref="DgwmWorkflowReviewLine"/>s where given <see cref="User"/>
-        /// is part of a workflow where their decision will be needed.</returns>
-        public List<DgwmWorkflowReviewLine> GetReviewerLines(User user)
-        {
-            var openWorkflows = GetOpenWorkflowsForUser(user);
-            var reviewLines = new List<DgwmWorkflowReviewLine>();
-            foreach (var workflow in openWorkflows)
-            {
-                foreach (var reviewLine in workflow.ReviewerLines)
-                {
-                    if (reviewLine.Reviewer.Id == user.Id)
-                    {
-                        reviewLines.Add(reviewLine);
-                    }
-                }
-            }
-
-            return reviewLines;
-        }
-
-        /// <summary>
-        /// Method for getting all open <see cref="DgwmWorkflow"/>s for a given <see cref="User"/>.
-        /// </summary>
-        /// <param name="user"><see cref="User"/> to get the <see cref="DgwmWorkflow"/>s for.</param>
-        /// <returns>All open <see cref="DgwmWorkflow"/>s for a given <see cref="User"/>.</returns>
-        private List<DgwmWorkflow> GetOpenWorkflowsForUser(User user)
-        {
-            var workflowsToReturn = new List<DgwmWorkflow>();
-            var dgwmWorkflows = GetAll()
-                .ToList();
-                //.Where(workflow => workflow.State != DgwmWorkflowState.Closed);
-
-            foreach (var workFlow in dgwmWorkflows)
-            {
-                // We only care about the DgwmWorkflow object, but in order to check if the current user is included in a work-flow
-                // we need to check each of the review lines.
-                // Thus if any of the review lines contains the current user, return the DgwmWorkflow and break.
-                foreach (var reviewLine in workFlow.ReviewerLines)
-                {
-                    if (reviewLine.Reviewer != null && reviewLine.Reviewer.Id == user.Id)
-                    {
-                        workflowsToReturn.Add(workFlow);
-                        break;
-                    }
-                }
-            }
-
-            return workflowsToReturn;
         }
 
         /// <summary>

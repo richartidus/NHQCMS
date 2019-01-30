@@ -623,3 +623,7 @@ input[type=file] {
 .alert-button {
     margin-top: -4px;
 }
+
+.search-type-ahead-editor-topmost {
+    z-index: 1051;
+}

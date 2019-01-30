@@ -6,14 +6,14 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces
     /// <summary>
     /// Interface for the <see cref="DeleteUserDocumentReviewerRequestBuilder"/>.
     /// </summary>
-    public interface IDeleteuserDocumentReviewerRequestBuilder
+    public interface IDeleteUserDocumentReviewerRequestBuilder
     {
         /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserDocumentReviewerRequest"/> for.
         /// </summary>
         /// <param name="user"><see cref="User"/> to build the <see cref="DeleteUserDocumentReviewerRequest"/> for.</param>
         /// <returns>This builder.</returns>
-        IDeleteuserDocumentReviewerRequestBuilder SetUser(User user);
+        IDeleteUserDocumentReviewerRequestBuilder SetUser(User user);
 
         /// <summary>
         /// Builds and returns the <see cref="DeleteUserDocumentReviewerRequest"/> object.
