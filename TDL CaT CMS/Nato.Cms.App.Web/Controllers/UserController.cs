@@ -1297,7 +1297,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates new <see cref="UserSession"/> for current <see cref="User"/>.
+        /// Creates new <see cref="UserSession"/> for given <see cref="User"/>.
         /// </summary>
         /// <param name="user"><see cref="User"/> to create <see cref="UserSession"/> for.</param>
         /// <returns>UserSessionId</returns>

@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Services.UserSessionService
         }
 
         /// <summary>
-        /// Deletes <see cref="UserService"/> with given Id.
+        /// Deletes <see cref="UserSession"/> with given Id.
         /// </summary>
         /// <param name="sessionId">Id of the <see cref="UserService"/> to delete.</param>
         public void Delete(int sessionId)
@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.UserSessionService
         }
 
         /// <summary>
-        /// Deletes all <see cref="UserService"/>s for given <see cref="User"/>.
+        /// Deletes all <see cref="UserSession"/>s for given <see cref="User"/>.
         /// </summary>
         /// <param name="user"><see cref="User"/> to delete all <see cref="UserSession"/>s for.</param>
         public void DeleteAllForUser(User user)
