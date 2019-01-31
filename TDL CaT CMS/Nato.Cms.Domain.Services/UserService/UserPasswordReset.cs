@@ -3,14 +3,14 @@ using System.Linq;
 using System.Net.Mail;
 using System.Text;
 using System.Web.Security;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.UserService
 {
