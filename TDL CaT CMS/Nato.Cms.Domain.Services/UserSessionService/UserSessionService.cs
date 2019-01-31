@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
@@ -27,8 +26,7 @@ namespace Nato.Cms.Domain.Services.UserSessionService
         /// <param name="sessionId">Id of the <see cref="UserService"/> to delete.</param>
         public void Delete(int sessionId)
         {
-            var repository = UnitOfWork.GetRepository<UserSession>();
-            repository.Delete(sessionId);
+            Repository.Delete(sessionId);
         }
 
         /// <summary>
@@ -37,13 +35,12 @@ namespace Nato.Cms.Domain.Services.UserSessionService
         /// <param name="user"><see cref="User"/> to delete all <see cref="UserSession"/>s for.</param>
         public void DeleteAllForUser(User user)
         {
-            var repository = UnitOfWork.GetRepository<UserSession>();
-            var userSessionsToDelete = repository.UnderlyingDbSet()
+            var userSessionsToDelete = Repository.UnderlyingDbSet()
                 .Where(userSession => userSession.User.Id == user.Id)
                 .ToList();
             foreach (var userSession in userSessionsToDelete)
             {
-                repository.Delete(userSession.Id);
+                Repository.Delete(userSession.Id);
             }
         }
     }
