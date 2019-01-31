@@ -1328,7 +1328,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var user = _userService.GetValidUsers()
                 .Where(userQuery => userQuery.Email == userName)
-                .SingleOrDefault();
+                .Single();
             return user;
         }
 
