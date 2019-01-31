@@ -1283,10 +1283,14 @@ namespace Nato.Cms.App.Web.Controllers
             var userSessionId = CreateUserSession(user);
             DateTime dateIssued = DateTime.Now;
             var ticket = new FormsAuthenticationTicket(1, user.Email, dateIssued, dateIssued.Add(FormsAuthentication.Timeout), false, userSessionId.ToString());
-            HttpCookie cookie = new HttpCookie(
-            FormsAuthentication.FormsCookieName,
-            FormsAuthentication.Encrypt(ticket));
-            cookie.Expires = ticket.Expiration;
+            var cookie = new HttpCookie(
+                FormsAuthentication.FormsCookieName,
+                FormsAuthentication.Encrypt(ticket))
+            {
+                Expires = ticket.Expiration,
+                HttpOnly = true
+            };
+
             if (FormsAuthentication.CookieDomain != null)
             {
                 cookie.Domain = FormsAuthentication.CookieDomain;
