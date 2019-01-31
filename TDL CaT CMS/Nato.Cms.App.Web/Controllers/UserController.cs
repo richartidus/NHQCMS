@@ -1281,7 +1281,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var user = GetUserFromDb(userName);
             var userSessionId = CreateUserSession(user);
-            DateTime dateIssued = DateTime.Now;
+            var dateIssued = DateTime.Now;
             var ticket = new FormsAuthenticationTicket(1, user.Email, dateIssued, dateIssued.Add(FormsAuthentication.Timeout), false, userSessionId.ToString());
             var cookie = new HttpCookie(
                 FormsAuthentication.FormsCookieName,
@@ -1307,7 +1307,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>UserSessionId</returns>
         private int CreateUserSession(User user)
         {
-            DateTime dateIssued = DateTime.Now;
+            var dateIssued = DateTime.Now;
             var userSession = new UserSession()
             {
                 User = user,
@@ -1337,7 +1337,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void RemoveCurrentUserSession()
         {
-            FormsIdentity identity = User.Identity as FormsIdentity;
+            var identity = User.Identity as FormsIdentity;
             var sessionId = int.Parse(identity.Ticket.UserData);
             _userSessionService.Delete(sessionId);
         }
