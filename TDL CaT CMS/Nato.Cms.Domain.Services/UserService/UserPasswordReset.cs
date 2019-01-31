@@ -55,6 +55,11 @@ namespace Nato.Cms.Domain.Services.UserService
         private readonly StringBuilder _emailBodyBuilder = new StringBuilder();
 
         /// <summary>
+        /// Service for interaction with <see cref="UserSession"/> entities.
+        /// </summary>
+        private readonly IUserSessionService _userSessionService;
+
+        /// <summary>
         /// The key that identifies the password reset request.
         /// </summary>
         private string _key;
@@ -63,11 +68,6 @@ namespace Nato.Cms.Domain.Services.UserService
         /// The user that has requested the password reset.
         /// </summary>
         private User _user;
-
-        /// <summary>
-        /// Service for interaction with <see cref="UserSession"/> entities.
-        /// </summary>
-        private IUserSessionService _userSessionService;
 
         /// <summary>
         /// The mail message that is to be sent to the user.
