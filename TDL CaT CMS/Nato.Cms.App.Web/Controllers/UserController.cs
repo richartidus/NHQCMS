@@ -1312,12 +1312,7 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             _userSessionService.Save(userSession);
-            var sessionId = _userSessionService.GetAll()
-                .ToList()
-                .Where(session => session.CreatedDate == dateIssued)
-                .Select(session => session.Id)
-                .SingleOrDefault();
-            return sessionId;
+            return userSession.Id;
         }
 
         /// <summary>
