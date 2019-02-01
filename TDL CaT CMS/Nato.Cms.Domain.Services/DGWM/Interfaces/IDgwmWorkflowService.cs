@@ -9,9 +9,9 @@ namespace Nato.Cms.Domain.Services.DGWM.Interfaces
     public interface IDgwmWorkflowService : IBaseDbEntityService<DgwmWorkflow>
     {
         /// <summary>
-        /// Method for updating all the global cms roles in all current workflows.
+        /// Method for updating all the global nhqc3s roles in all current workflows.
         /// </summary>
-        void UpdateGlobalCmsRoles();
+        void UpdateGlobalNhqc3sRoles();
 
         /// <summary>
         /// Method for cancelling a <see cref="DgwmWorkflow"/> entity.

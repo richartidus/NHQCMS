@@ -1,7 +1,7 @@
-﻿@model Nato.Cms.App.Web.Models.CmsGlobalRoles.CmsGlobalRoleManageViewModel
+﻿@model Nato.Cms.App.Web.Models.Nhqc3sGlobalRoles.Nhqc3sGlobalRoleManageViewModel
 
 @{
-    ViewBag.Title = "Global CMS Role Management";
+    ViewBag.Title = "Global NHQC3S Role Management";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -104,7 +104,7 @@
                     <div class="row">
                         <div class="col-md-8">
                             <div id="iHubPublishingUsers">
-                                @Html.Partial("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", Model.IHubUsers)
+                                @Html.Partial("~/Views/Nhqc3sGlobalRole/_IHubPublishing.cshtml", Model.IHubUsers)
                             </div>
                         </div>
                     </div>
@@ -132,7 +132,7 @@
         if (userId) {
             $.ajax({
                 type: "POST",
-                url: '@Url.Action("AddUserToIHub", "CmsGlobalRole")',
+                url: '@Url.Action("AddUserToIHub", "Nhqc3sGlobalRole")',
                 dataType: 'html',
                 data: { usertoAdd: userId },
                 success: function (response) {
@@ -146,7 +146,7 @@
         if (userId) {
             $.ajax({
                 type: "POST",
-                url: '@Url.Action("DeleteUserFromIHub", "CmsGlobalRole")',
+                url: '@Url.Action("DeleteUserFromIHub", "Nhqc3sGlobalRole")',
                 dataType: 'html',
                 data: { userToDelete: userId },
                 success: function (response) {

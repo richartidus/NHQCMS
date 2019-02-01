@@ -78,11 +78,11 @@
                         <li>@Html.ActionLink("Distribution Lists", "Index", "DistributionList")</li>
                         @if (Model.CurrentUserIsSuperUser)
                         {
-                            <li>@Html.ActionLink("Global CMS Roles", "Manage", "CmsGlobalRole")</li>
+                            <li>@Html.ActionLink("Global NHQC3S Roles", "Manage", "Nhqc3sGlobalRole")</li>
                         }
                         else
                         {
-                            <li>@Html.ActionLink("Global CMS Roles", "Index", "CmsGlobalRole")</li>
+                            <li>@Html.ActionLink("Global NHQC3S Roles", "Index", "Nhqc3sGlobalRole")</li>
                         }
                         <li>@Html.ActionLink("Groups", "Manage", "Group")</li>
                         <li>@Html.ActionLink("IMS Header Logos", "Index", "ImsHeaderLogo")</li>

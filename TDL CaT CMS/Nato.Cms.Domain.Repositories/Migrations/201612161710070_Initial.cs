@@ -929,7 +929,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => new { t.Role, t.Permission }, unique: true, name: "ix_role_permission_unique");
             
             CreateTable(
-                "dbo.CmsGlobalRole",
+                "dbo.Nhqc3sGlobalRole",
                 c => new
                     {
                         Id = c.Int(nullable: false, identity: true),
@@ -1523,7 +1523,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.DgwmWorkflowComments", "DgwmWorkflowReviewLine_Id", "dbo.DgwmWorkflowReviewLines");
             DropForeignKey("dbo.DgwmWorkflowComments", "User_Id", "dbo.User");
             DropForeignKey("dbo.DgwmWorkflow", "Document_Id", "dbo.ImsDocument");
-            DropForeignKey("dbo.CmsGlobalRole", "UserId", "dbo.User");
+            DropForeignKey("dbo.Nhqc3sGlobalRole", "UserId", "dbo.User");
             DropForeignKey("dbo.HomeGroupLinkModel", "HomeGroupModelID", "dbo.HomeGroupModel");
             DropForeignKey("dbo.HomeGroupModel", "GroupId", "dbo.Group");
             DropForeignKey("dbo.Platform", "ServiceId", "dbo.Service");
@@ -1695,7 +1695,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.DgwmWorkflowReviewLines", new[] { "DgwmWorkflow_Id" });
             DropIndex("dbo.DgwmWorkflowReviewLines", new[] { "ReviewerId" });
             DropIndex("dbo.DgwmWorkflow", new[] { "Document_Id" });
-            DropIndex("dbo.CmsGlobalRole", "ix_cmswiderole_user_role_unique");
+            DropIndex("dbo.Nhqc3sGlobalRole", "ix_cmswiderole_user_role_unique");
             DropIndex("dbo.GlobalPermission", "ix_role_permission_unique");
             DropIndex("dbo.HomeGroupLinkModel", new[] { "HomeGroupModelID" });
             DropIndex("dbo.HomeGroupModel", "unique_group");
@@ -1823,7 +1823,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropTable("dbo.DgwmWorkflowComments");
             DropTable("dbo.DgwmWorkflowReviewLines");
             DropTable("dbo.DgwmWorkflow");
-            DropTable("dbo.CmsGlobalRole");
+            DropTable("dbo.Nhqc3sGlobalRole");
             DropTable("dbo.GlobalPermission");
             DropTable("dbo.HomeGroupLinkModel");
             DropTable("dbo.HomeGroupModel");

@@ -648,7 +648,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUserId = GetCurrentUser().Id;
             if (reviewLine.ReviewerType == DgwmReviewerType.IHubPublishing)
             {
-                userCanAddComment = GetRepository<CmsGlobalRole>().Get(user => user.Id == currentUserId).Any();
+                userCanAddComment = GetRepository<Nhqc3sGlobalRole>().Get(user => user.Id == currentUserId).Any();
             }
             else
             {
@@ -722,7 +722,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnResult = GenerateErrorView(
                     "Global Roles Not Configured",
-                    "Global CMS Roles have not been fully configured. Please make sure that all Global Roles have users associated.");
+                    "Global NHQC3S Roles have not been fully configured. Please make sure that all Global Roles have users associated.");
             }
             else if (DocumentCheckedOutToUser(document))
             {
@@ -757,7 +757,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
+                    var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
 
                     var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser());
                     newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
@@ -813,7 +813,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var rolesNotConfigured = false;
 
-            var globalRoles = GetRepository<CmsGlobalRole>().Get();
+            var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get();
 
             // Check to ensure only one user exists for each role.
             if (globalRoles.SingleOrDefault(globalRole => globalRole.Role == GlobalRole.DeputyDirector) == null)
@@ -948,7 +948,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private IEnumerable<User> GetIHubUsers()
         {
-            var iHubUsers = GetRepository<CmsGlobalRole>()
+            var iHubUsers = GetRepository<Nhqc3sGlobalRole>()
                 .Get(m => m.Role == GlobalRole.iHubPublishing)
                 .Select(r => GetRepository<User>().Get(r.UserId.Value));
             return iHubUsers;
@@ -1041,7 +1041,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value as to whether the current user is within the iHubPublishing roles</returns>
         private bool UserIsIniHub()
         {
-            var users = GetRepository<CmsGlobalRole>()
+            var users = GetRepository<Nhqc3sGlobalRole>()
                 .Get(m => m.Role == GlobalRole.iHubPublishing)
                 .Select(r => GetRepository<User>().Get(r.UserId.Value));
             return users.Any(m => m.Id == GetCurrentUser().Id);

@@ -205,6 +205,10 @@
     <Compile Include="Migrations\201901291408098_AddUserSessionTable.Designer.cs">
       <DependentUpon>201901291408098_AddUserSessionTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs" />
+    <Compile Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.Designer.cs">
+      <DependentUpon>201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -251,7 +255,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\AgendaMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
-    <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
     <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
@@ -443,6 +447,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201901291408098_AddUserSessionTable.resx">
       <DependentUpon>201901291408098_AddUserSessionTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.resx">
+      <DependentUpon>201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

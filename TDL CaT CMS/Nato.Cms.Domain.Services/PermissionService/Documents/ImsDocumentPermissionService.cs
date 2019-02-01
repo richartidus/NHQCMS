@@ -259,7 +259,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Boolean value as to whether the current user is within the iHubPublishing roles</returns>
         private bool UserIsIniHub()
         {
-            var users = m_unitOfWork.GetRepository<CmsGlobalRole>()
+            var users = m_unitOfWork.GetRepository<Nhqc3sGlobalRole>()
                 .Get(m => m.Role == GlobalRole.iHubPublishing)
                 .Select(r => m_unitOfWork.GetRepository<User>().Get(r.UserId.Value));
             return users.Any(m => m.Id == User.Id);

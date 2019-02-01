@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 isActive = currentViewLine.Reviewer?.Id == user.Id;
                 if (process.Workflow.State == DgwmWorkflowState.iHubPublishing && isActive == false)
                 {
-                    var iHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>()
+                    var iHubUsers = m_unitOfWork.GetRepository<Nhqc3sGlobalRole>()
                         .Get(m => m.Role == GlobalRole.iHubPublishing)
                         .Select(m => m_unitOfWork.GetRepository<User>().Get(m.UserId.Value));
                     isActive = iHubUsers.Any(m => m.Id == user.Id);

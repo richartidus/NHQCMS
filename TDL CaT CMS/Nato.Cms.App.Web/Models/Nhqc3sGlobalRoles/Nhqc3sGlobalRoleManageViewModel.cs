@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using System.Web.Mvc;
 
-namespace Nato.Cms.App.Web.Models.CmsGlobalRoles
+namespace Nato.Cms.App.Web.Models.Nhqc3sGlobalRoles
 {
     /// <summary>
     /// View model for managing global roles throughout the system
     /// </summary>
-    public class CmsGlobalRoleManageViewModel
+    public class Nhqc3sGlobalRoleManageViewModel
     {
         /// <summary>
         /// Gets or sets the database Id of the DirectorUserRoleId

@@ -5,7 +5,7 @@ namespace Nato.Cms.App.Web.Helpers
     /// <summary>
     /// Used to aid in the management of Cms-wide roles in the system
     /// </summary>
-    public static class CmsGlobalRoleHelper
+    public static class Nhqc3sGlobalRoleHelper
     {
         /// <summary>
         /// Return a boolean value as to whether a specific global role is allowed multiple users.

@@ -5,8 +5,8 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.CmsGlobalRoles;
 using Nato.Cms.App.Web.Models.Converters;
+using Nato.Cms.App.Web.Models.Nhqc3sGlobalRoles;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
@@ -18,9 +18,9 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller responsible for handling request for Cms-wide role management
+    /// Controller responsible for handling request for Nhqc3s global role management
     /// </summary>
-    public class CmsGlobalRoleController : CmsController
+    public class Nhqc3sGlobalRoleController : CmsController
     {
         /// <summary>
         /// Service for interaction with <see cref="DgwmWorkflow"/> entities.
@@ -28,12 +28,12 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDgwmWorkflowService _dgwmWorkflowService;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CmsGlobalRoleController"/> class.
+        /// Initializes a new instance of the <see cref="Nhqc3sGlobalRoleController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="dgwmWorkflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
-        public CmsGlobalRoleController(
+        public Nhqc3sGlobalRoleController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IDgwmWorkflowService dgwmWorkflowService)
@@ -50,8 +50,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var globalRoles = GetRepository<CmsGlobalRole>().Get()
-                .Select(role => new CmsGlobalRoleItemViewModel(role));
+            var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get()
+                .Select(role => new Nhqc3sGlobalRoleItemViewModel(role));
 
             return View("Index", globalRoles);
         }
@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Manage()
         {
-            var roles = GetRepository<CmsGlobalRole>().Get();
+            var roles = GetRepository<Nhqc3sGlobalRole>().Get();
             var viewModel = ConvertRolesToManageViewModel(roles);
             return View(viewModel);
         }
@@ -80,17 +80,17 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnView = default(PartialViewResult);
             var role =
-                GetRepository<CmsGlobalRole>()
+                GetRepository<Nhqc3sGlobalRole>()
                     .Get(r => r.UserId == userToDelete && r.Role == GlobalRole.iHubPublishing)
                     .FirstOrDefault();
             if (role != null)
             {
-                GetRepository<CmsGlobalRole>().Delete(role.Id);
+                GetRepository<Nhqc3sGlobalRole>().Delete(role.Id);
             }
 
-            var globalRoles = GetRepository<CmsGlobalRole>().Get();
+            var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get();
             var iHubUsers = RetrieveIHubUsers(globalRoles);
-            returnView = PartialView("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", iHubUsers);
+            returnView = PartialView("~/Views/Nhqc3sGlobalRole/_IHubPublishing.cshtml", iHubUsers);
             return returnView;
         }
 
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddUsertoIHub(int userToAdd)
         {
             var returnView = default(PartialViewResult);
-            var roleRepo = GetRepository<CmsGlobalRole>();
+            var roleRepo = GetRepository<Nhqc3sGlobalRole>();
             var user = GetRepository<User>().Get(userToAdd);
             if (user != null)
             {
@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var ihubUsers = RetrieveIHubUsers(globalRoles);
                 if (!ihubUsers.Any(u => u.UserId == user.Id))
                 {
-                    var newRole = new CmsGlobalRole()
+                    var newRole = new Nhqc3sGlobalRole()
                     {
                         Role = GlobalRole.iHubPublishing,
                         User = user,
@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var roles = roleRepo.Get();
             var iHubUsers = RetrieveIHubUsers(roles);
-            returnView = PartialView("~/Views/CmsGlobalRole/_IHubPublishing.cshtml", iHubUsers);
+            returnView = PartialView("~/Views/Nhqc3sGlobalRole/_IHubPublishing.cshtml", iHubUsers);
             return returnView;
         }
 
@@ -135,13 +135,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Management view, containg the success and error messages where necessary </returns>
         [HttpPost]
         [RequireSuperUser]
-        public ActionResult Manage(CmsGlobalRoleManageViewModel viewModel)
+        public ActionResult Manage(Nhqc3sGlobalRoleManageViewModel viewModel)
         {
             viewModel.SaveSuccess = false;
-            var roleRepo = GetRepository<CmsGlobalRole>();
+            var roleRepo = GetRepository<Nhqc3sGlobalRole>();
             if (ModelState.IsValid)
             {
-                var converter = new CmsGlobalRoleConverter();
+                var converter = new Nhqc3sGlobalRoleConverter();
                 var roleDomainModels = converter.ToDomainModel(viewModel);
                 foreach (var role in roleDomainModels)
                 {
@@ -152,7 +152,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
 
-                _dgwmWorkflowService.UpdateGlobalCmsRoles();
+                _dgwmWorkflowService.UpdateGlobalNhqc3sRoles();
             }
 
             var returnViewModel = ConvertRolesToManageViewModel(roleRepo.Get());
@@ -167,10 +167,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="roles">Roles to convert to a manage view model</param>
         /// <returns>A manage view model</returns>
-        private CmsGlobalRoleManageViewModel ConvertRolesToManageViewModel(IEnumerable<CmsGlobalRole> roles)
+        private Nhqc3sGlobalRoleManageViewModel ConvertRolesToManageViewModel(IEnumerable<Nhqc3sGlobalRole> roles)
         {
-            var globalRoles = GetRepository<CmsGlobalRole>().Get();
-            var manageViewModel = new CmsGlobalRoleManageViewModel()
+            var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get();
+            var manageViewModel = new Nhqc3sGlobalRoleManageViewModel()
             {
                 DeputyDirectoryUserRoleId = RetrieveUserRoleId(GlobalRole.DeputyDirector, globalRoles),
                 DeputyDirectorId = RetrieveIdForRole(GlobalRole.DeputyDirector, globalRoles),
@@ -210,7 +210,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="roles">Roles that contain the users</param>
         /// <returns>List of users that have the IHubPublishing role</returns>
-        private List<iHubPublishingUserViewModel> RetrieveIHubUsers(IEnumerable<CmsGlobalRole> roles)
+        private List<iHubPublishingUserViewModel> RetrieveIHubUsers(IEnumerable<Nhqc3sGlobalRole> roles)
         {
             var users = new List<iHubPublishingUserViewModel>();
             var iHubUsers = roles
@@ -244,7 +244,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="role">Role to retrieve base user role id for</param>
         /// <param name="roles">List of roles to search for the base user role id </param>
         /// <returns>Base user role id for a role</returns>
-        private int RetrieveUserRoleId(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
+        private int RetrieveUserRoleId(GlobalRole role, IEnumerable<Nhqc3sGlobalRole> roles)
         {
             var id = 0;
             var userRole = roles.FirstOrDefault(r => r.Role == role);
@@ -263,7 +263,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="role">Role to find the user for</param>
         /// <param name="roles">List of role associations currently within the system</param>
         /// <returns>Id value of the user that owns the provided role</returns>
-        private int? RetrieveIdForRole(GlobalRole role, IEnumerable<CmsGlobalRole> roles)
+        private int? RetrieveIdForRole(GlobalRole role, IEnumerable<Nhqc3sGlobalRole> roles)
         {
             int? id = 0;
             var retrievedRole = roles.FirstOrDefault(r => r.Role == role);

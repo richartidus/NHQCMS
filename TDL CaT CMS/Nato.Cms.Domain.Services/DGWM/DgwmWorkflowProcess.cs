@@ -168,10 +168,10 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// Modify the list of reviewers to associate roles from the Global CMS Roles
+        /// Modify the list of reviewers to associate roles from the Global Nhqc3s Roles
         /// </summary>
         /// <param name="globalRoles">List of global roles to append to list of reviewers</param>
-        public void ConstructDefaultReviewersFromGlobalRoles(IEnumerable<CmsGlobalRole> globalRoles)
+        public void ConstructDefaultReviewersFromGlobalRoles(IEnumerable<Nhqc3sGlobalRole> globalRoles)
         {
             if (globalRoles == null || globalRoles.Any(m => m == null))
             {

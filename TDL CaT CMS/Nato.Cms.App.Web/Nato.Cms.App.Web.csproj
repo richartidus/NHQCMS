@@ -262,7 +262,7 @@
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\Branch\BranchViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
-    <Compile Include="Models\CmsGlobalRoles\CmsGlobalRoleItemViewModel.cs" />
+    <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleItemViewModel.cs" />
     <Compile Include="Models\Communities\CommunityViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
@@ -289,7 +289,7 @@
     <Compile Include="Controllers\CalendarController.cs" />
     <Compile Include="Controllers\ChangeProposalConverterController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
-    <Compile Include="Controllers\CmsGlobalRoleController.cs" />
+    <Compile Include="Controllers\Nhqc3sGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DocumentActionCommentController.cs" />
     <Compile Include="Controllers\MultinationalOrganisationController.cs" />
@@ -799,7 +799,7 @@
     <Content Include="Views\Documents\_BreakSilenceModal.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\MyGroupCollaborationsPartial.cshtml" />
     <Content Include="Views\Documents\_DocumentUnderCommentOrSilenceRowPartial.cshtml" />
-    <Content Include="Views\CmsGlobalRole\Index.cshtml" />
+    <Content Include="Views\Nhqc3sGlobalRole\Index.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModelReadonly.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModelReadonly.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModelReadonly.cshtml" />
@@ -1246,15 +1246,15 @@
     <Compile Include="Helpers\BundleExtensions.cs" />
     <Compile Include="Models\GroupsLogo\Logo.cs" />
     <Compile Include="Models\DgwmCommentViewModel.cs" />
-    <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
+    <Compile Include="Helpers\Nhqc3sGlobalRoleHelper.cs" />
     <Compile Include="Helpers\UserHelper.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />
     <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
-    <Compile Include="Models\CmsGlobalRoles\CmsGlobalRoleManageViewModel.cs" />
-    <Compile Include="Models\Converters\CmsGlobalRoleConverter.cs" />
+    <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleManageViewModel.cs" />
+    <Compile Include="Models\Converters\Nhqc3sGlobalRoleConverter.cs" />
     <Compile Include="Models\Converters\DgwmWorkflowProcessConverter.cs" />
     <Compile Include="Models\Converters\DgwmWorkflowReviewLineConverter.cs" />
     <Compile Include="Models\DgwmWorkflowReviewLineViewModel.cs" />
@@ -1771,8 +1771,8 @@
     <Content Include="Views\Classification\New.cshtml" />
     <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />
     <Content Include="Views\CloseMeeting\Success.cshtml" />
-    <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
-    <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
+    <Content Include="Views\Nhqc3sGlobalRole\Manage.cshtml" />
+    <Content Include="Views\Nhqc3sGlobalRole\_IHubPublishing.cshtml" />
     <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
