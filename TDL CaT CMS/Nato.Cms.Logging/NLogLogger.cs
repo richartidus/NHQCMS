@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Web;
 using NLog;
 using NLog.Common;
 
@@ -109,7 +110,7 @@ namespace Nato.Cms.Logging
         {
             var logMessage = string.Format(
                 "Uncaught exception | {0}\n{1}",
-                unhandledException.Message,
+                HttpUtility.UrlEncode(unhandledException.Message),
                 unhandledException.StackTrace ?? "Null stack trace");
             var errorId = Guid.NewGuid();
 
@@ -128,6 +129,7 @@ namespace Nato.Cms.Logging
             {
                 try
                 {
+                    //logEntryInfo.Message = HttpUtility.UrlEncode(logEntryInfo.Message);
                     _logger.Log(logEntryInfo);
                 }
                 catch (Exception)
