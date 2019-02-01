@@ -129,7 +129,6 @@ namespace Nato.Cms.Logging
             {
                 try
                 {
-                    //logEntryInfo.Message = HttpUtility.UrlEncode(logEntryInfo.Message);
                     _logger.Log(logEntryInfo);
                 }
                 catch (Exception)
