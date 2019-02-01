@@ -464,6 +464,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             DeleteCalendarEventsForAuthor(userToDelete);
             RemoveUserFromMeetingAttendeeLists(userToDelete);
             _archivedUserDetailsService.StoreArchivedUserDetails(userToDelete);
+            _membershipService.DeleteUser(userToDelete.Email);
             userToDelete.SetArchivedEmail();
             _accountService.DeleteAll(userToDelete);
             _userService.Archive(userToDelete);
