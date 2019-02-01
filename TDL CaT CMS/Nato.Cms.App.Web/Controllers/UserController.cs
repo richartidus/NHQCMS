@@ -1326,7 +1326,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns><see cref="User"/> for given <see cref="User.Email"/>.</returns>
         private User GetUserFromDb(string userName)
         {
-            var user = _userService.GetValidUsers()
+            var user = _userService.GetAll()
                 .Where(userQuery => userQuery.Email == userName)
                 .Single();
             return user;
