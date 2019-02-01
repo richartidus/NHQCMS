@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
+using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
 using Microsoft.SharePoint.Client;
@@ -23,11 +24,13 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
@@ -88,6 +91,16 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
 
         /// <summary>
+        /// Service for interaction with <see cref="UserSession"/> entities.
+        /// </summary>
+        private readonly IUserSessionService _userSessionService;
+
+        /// <summary>
+        /// Service for interaction with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UserController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -96,13 +109,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="sharePointWebService">Service for communicating with SharePoint.</param>
+        /// <param name="userSessionService">Service for interaction with <see cref="UserSession"/> entities.</param>
+        /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
         public UserController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IMembershipService membershipService,
             IUrlService urlService,
             IMailHandler mailHandler,
-            ISharePointWebService sharePointWebService)
+            ISharePointWebService sharePointWebService,
+            IUserSessionService userSessionService,
+            IUserService userService)
             : base(logger, unitOfWork)
         {
             _membershipService = membershipService;
@@ -110,6 +127,8 @@ namespace Nato.Cms.App.Web.Controllers
             _mailHandler = mailHandler;
             _sharePointWebService = sharePointWebService;
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
+            _userSessionService = userSessionService;
+            _userService = userService;
         }
 
         /// <summary>
@@ -464,7 +483,8 @@ namespace Nato.Cms.App.Web.Controllers
                         return View(model);
                     }
 
-                    FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
+                    // New manual cookie
+                    CreateAuthCookie(model.UserName);
                     Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
 
                     result = GetRedirectAuthenticatedUserResult();
@@ -488,7 +508,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult LogOut()
         {
-
+            RemoveCurrentUserSession();
             FormsAuthentication.SignOut();
             Session.Abandon();
             Response.Cookies.Add(new System.Web.HttpCookie("ASP.NET_SessionId", string.Empty));
@@ -1251,6 +1271,75 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 TempData[TempDataPendingAccountApprovalErrorKey] = "Actual User Type is required.";
             }
+        }
+
+        /// <summary>
+        /// Creates a <see cref="HttpCookie"/> for authentication.
+        /// </summary>
+        /// <param name="userName"><see cref="User.Email"/> to create the <see cref="HttpCookie"/> for.</param>
+        private void CreateAuthCookie(string userName)
+        {
+            var user = GetUserFromDb(userName);
+            var userSessionId = CreateUserSession(user);
+            var dateIssued = DateTime.Now;
+            var ticket = new FormsAuthenticationTicket(1, user.Email, dateIssued, dateIssued.Add(FormsAuthentication.Timeout), false, userSessionId.ToString());
+            var cookie = new HttpCookie(
+                FormsAuthentication.FormsCookieName,
+                FormsAuthentication.Encrypt(ticket))
+            {
+                Expires = ticket.Expiration,
+                HttpOnly = true
+            };
+
+            if (FormsAuthentication.CookieDomain != null)
+            {
+                cookie.Domain = FormsAuthentication.CookieDomain;
+            }
+
+            cookie.Path = FormsAuthentication.FormsCookiePath;
+            Response.Cookies.Add(cookie);
+        }
+
+        /// <summary>
+        /// Creates new <see cref="UserSession"/> for given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to create <see cref="UserSession"/> for.</param>
+        /// <returns>UserSessionId</returns>
+        private int CreateUserSession(User user)
+        {
+            var dateIssued = DateTime.Now;
+            var userSession = new UserSession()
+            {
+                User = user,
+                CreatedDate = dateIssued,
+                UpdatedDate = dateIssued
+            };
+
+            _userSessionService.Save(userSession);
+            return userSession.Id;
+        }
+
+        /// <summary>
+        /// Gets <see cref="User"/> for given username.
+        /// </summary>
+        /// <param name="userName"><see cref="User.Email"/> to get the <see cref="User"/> from database.</param>
+        /// <returns><see cref="User"/> for given <see cref="User.Email"/>.</returns>
+        private User GetUserFromDb(string userName)
+        {
+            var user = _userService.GetValidUsers()
+                .Where(userQuery => userQuery.Email == userName)
+                .Single();
+            return user;
+        }
+
+        /// <summary>
+        /// Removed <see cref="UserSession"/> for current <see cref="User"/>.
+        /// </summary>
+        private void RemoveCurrentUserSession()
+        {
+            var identity = User.Identity as FormsIdentity;
+            var sessionId = int.Parse(identity.Ticket.UserData);
+            _userSessionService.Delete(sessionId);
         }
     }
 }
