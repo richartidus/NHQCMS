@@ -201,6 +201,10 @@
     <Compile Include="Migrations\201810250832066_UpdateViewConfiguration.Designer.cs">
       <DependentUpon>201810250832066_UpdateViewConfiguration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201901291408098_AddUserSessionTable.cs" />
+    <Compile Include="Migrations\201901291408098_AddUserSessionTable.Designer.cs">
+      <DependentUpon>201901291408098_AddUserSessionTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -280,6 +284,7 @@
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentMap.cs" />
+    <Compile Include="ModelMapping\UserSessionMap.cs" />
     <Compile Include="ModelMapping\Voting\RevisionVotingPeriodLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingMap.cs" />
@@ -435,6 +440,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201810250832066_UpdateViewConfiguration.resx">
       <DependentUpon>201810250832066_UpdateViewConfiguration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901291408098_AddUserSessionTable.resx">
+      <DependentUpon>201901291408098_AddUserSessionTable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
