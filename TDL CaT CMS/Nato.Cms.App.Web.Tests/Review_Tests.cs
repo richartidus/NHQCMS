@@ -8,13 +8,13 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -157,14 +157,14 @@ namespace Nato.Cms.App.Web.Tests
             mockDgwmWorkflowRepository.Setup(set => set.Get(It.IsAny<bool>()))
                 .Returns(GetWorkflow());
 
-            var mockCmsGlobalRoles = new Mock<GenericRepository<CmsGlobalRole>>();
-            mockCmsGlobalRoles.Setup(set => set.Get(It.IsAny<bool>()))
-                .Returns(new List<CmsGlobalRole>());
+            var mockNhqc3sGlobalRoles = new Mock<GenericRepository<Nhqc3sGlobalRole>>();
+            mockNhqc3sGlobalRoles.Setup(set => set.Get(It.IsAny<bool>()))
+                .Returns(new List<Nhqc3sGlobalRole>());
 
             // Add mock repositories to the unit of work
             unitOfWork.RegisterMockRepository(mockUserRepository.Object);
             unitOfWork.RegisterMockRepository(mockDgwmWorkflowRepository.Object);
-            unitOfWork.RegisterMockRepository(mockCmsGlobalRoles.Object);
+            unitOfWork.RegisterMockRepository(mockNhqc3sGlobalRoles.Object);
             var reviewController = new ReviewController(
                 It.IsAny<ILogger>(),
                 unitOfWork.Object);

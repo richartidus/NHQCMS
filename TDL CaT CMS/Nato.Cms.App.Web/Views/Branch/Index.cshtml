@@ -62,13 +62,13 @@
                         }
                     </td>
                     <td>
-                        @if (branch.HeadOfBranchDisplayName == "(To be determined)")
+                        @if (branch.BranchHead == "(To be determined)")
                         {
-                            <i>@branch.HeadOfBranchDisplayName</i>
+                            <i>@branch.BranchHead</i>
                         }
                         else
                         {
-                            @branch.HeadOfBranchDisplayName
+                            @branch.BranchHead
                         }
                     </td>
                     @if (Model.IsSuperUser)

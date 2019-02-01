@@ -5,11 +5,11 @@ using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class CmsGlobalRoleMap : EntityTypeConfiguration<CmsGlobalRole>
+    internal class Nhqc3sGlobalRoleMap : EntityTypeConfiguration<Nhqc3sGlobalRole>
     {
-        public CmsGlobalRoleMap()
+        public Nhqc3sGlobalRoleMap()
         {
-            ToTable(nameof(CmsGlobalRole));
+            ToTable(nameof(Nhqc3sGlobalRole));
 
             HasKey(role => role.Id);
 

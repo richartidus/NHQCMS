@@ -4,18 +4,18 @@ using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.App.Web.Models.CmsGlobalRoles
+namespace Nato.Cms.App.Web.Models.Nhqc3sGlobalRoles
 {
     /// <summary>
-    /// View model for viewing the Cms Global Roles.
+    /// View model for viewing the Nhqc3s Global Roles.
     /// </summary>
-    public class CmsGlobalRoleItemViewModel
+    public class Nhqc3sGlobalRoleItemViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="CmsGlobalRoleItemViewModel"/> class.
+        /// Initializes a new instance of the <see cref="Nhqc3sGlobalRoleItemViewModel"/> class.
         /// </summary>
         /// <param name="globalRole">The global role to build the view model with.</param>
-        public CmsGlobalRoleItemViewModel(CmsGlobalRole globalRole)
+        public Nhqc3sGlobalRoleItemViewModel(Nhqc3sGlobalRole globalRole)
         {
             if (globalRole == null)
             {
@@ -27,10 +27,10 @@ namespace Nato.Cms.App.Web.Models.CmsGlobalRoles
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CmsGlobalRoleItemViewModel"/> class.
+        /// Initializes a new instance of the <see cref="Nhqc3sGlobalRoleItemViewModel"/> class.
         /// </summary>
         /// <remarks>Required for EF model binding.</remarks>
-        public CmsGlobalRoleItemViewModel()
+        public Nhqc3sGlobalRoleItemViewModel()
         {
         }
 

@@ -5,10 +5,10 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
     /// <summary>
-    /// Class for testing the CmsGlobalRoleHelper class
+    /// Class for testing the Nhqc3sGlobalRoleHelper class
     /// </summary>
     [TestClass]
-    public class CmsGlobalRoleHelper_Tests
+    public class Nhqc3sGlobalRoleHelper_Tests
     {
         /// <summary>
         /// Tests that the iHubPublishing role can have multiple users associated to it
@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void IsAllowedMultipleUsersIHubPublishing()
         {
             var expectedValue = true;
-            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.iHubPublishing));
+            Assert.AreEqual(expectedValue, Nhqc3sGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.iHubPublishing));
         }
 
         /// <summary>
@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void IsAllowedMultipleUsersDeputyDirector()
         {
             var expectedValue = false;
-            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.DeputyDirector));
+            Assert.AreEqual(expectedValue, Nhqc3sGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.DeputyDirector));
         }
 
         /// <summary>
@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             var expectedValue = false;
             Assert.AreEqual(
                 expectedValue,
-                CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.NationalCoViceChairman));
+                Nhqc3sGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.NationalCoViceChairman));
         }
 
         /// <summary>
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void IsAllowedMultipleUsersDirector()
         {
             var expectedValue = false;
-            Assert.AreEqual(expectedValue, CmsGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.Director));
+            Assert.AreEqual(expectedValue, Nhqc3sGlobalRoleHelper.IsAllowedMultipleUsers(GlobalRole.Director));
         }
     }
 }

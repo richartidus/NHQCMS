@@ -1,6 +1,5 @@
 ﻿using System;
 using System.ComponentModel;
-using Nato.Cms.Domain.Models;
 using BranchEntity = Nato.Cms.Domain.Models.Branch;
 
 namespace Nato.Cms.App.Web.Models.Branch
@@ -23,7 +22,14 @@ namespace Nato.Cms.App.Web.Models.Branch
 
             Id = branch.Id;
             Name = branch.Name;
-            BranchHead = branch.BranchHead;
+            if (branch.BranchHead == null)
+            {
+               BranchHead = branch.BranchHead.DisplayName;
+            }
+            else
+            {
+                BranchHead = "(To be determined)";
+            }
         }
 
         /// <summary>
@@ -42,27 +48,6 @@ namespace Nato.Cms.App.Web.Models.Branch
         public int? Id { get; set; }
 
         /// <summary>
-        /// Gets the display name of the <see cref="Branch"/> head.
-        /// </summary>
-        public string HeadOfBranchDisplayName
-        {
-            get
-            {
-                var returnString = string.Empty;
-                if (BranchHead == null)
-                {
-                    returnString = "(To be determined)";
-                }
-                else
-                {
-                    returnString = BranchHead.DisplayName;
-                }
-
-                return returnString;
-            }
-        }
-
-        /// <summary>
         /// Gets or sets the Name of the <see cref="BranchEntity"/>.
         /// </summary>
         public string Name { get; set; }
@@ -71,6 +56,6 @@ namespace Nato.Cms.App.Web.Models.Branch
         /// Gets or sets the branch head.
         /// </summary>
         [DisplayName("Head of Branch")]
-        public User BranchHead { get; set; }
+        public string BranchHead { get; set; }
     }
 }

@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Contains a list of users who are members of the iHubPublishing
         /// </summary>
-        private CmsGlobalRole m_iHubPublishinguser;
+        private Nhqc3sGlobalRole m_iHubPublishinguser;
 
         /// <summary>
         /// The view model item to build up <see cref="GetViewModel()"/>
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         /// <param name="workFlows">Domain Model</param>
         /// <param name="user">User making the request</param>
-        public ReviewViewModel(List<DgwmWorkflow> workFlows, User user, List<CmsGlobalRole> iHubPublishingUsers)
+        public ReviewViewModel(List<DgwmWorkflow> workFlows, User user, List<Nhqc3sGlobalRole> iHubPublishingUsers)
         {
             WorkFlows = workFlows;
             User = user;
