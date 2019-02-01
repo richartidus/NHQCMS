@@ -94,7 +94,6 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserService>().To<DeleteUserService>();
             Bind<IArchivedUserDetailsService>().To<ArchivedUserDetailsService>();
             Bind<IDocumentService>().To<DocumentService>();
-            Bind<IDgwmWorkflowReviewLineService>().To<DgwmWorkflowReviewLineService>();
         }
 
         /// <summary>

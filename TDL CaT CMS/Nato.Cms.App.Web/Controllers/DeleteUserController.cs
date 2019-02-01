@@ -151,11 +151,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDeleteUserChecksViewModelBuilder _deleteUserChecksViewModelBuilder;
 
         /// <summary>
-        /// Service for interaction with <see cref="DgwmWorkflowReviewLine"/> entities.
-        /// </summary>
-        private readonly IDgwmWorkflowReviewLineService _workflowReviewLineService;
-
-        /// <summary>
         /// Service for interaction with <see cref="DgwmWorkflow"/> entities.
         /// </summary>
         private readonly IDgwmWorkflowService _workflowService;
@@ -194,7 +189,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingAttendeeViewModelBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.</param>
         /// <param name="documentReviewerViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentReviewerViewModel"/>.</param>
         /// <param name="deleteUserChecksViewModelBuilder">Builder for building a <see cref="DeleteUserChecksViewModel"/>.</param>
-        /// <param name="workflowReviewLineService">Service for interaction with <see cref="DgwmWorkflowReviewLine"/> entities.</param>
         /// <param name="workflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
         /// <param name="collaborationOriginatorViewModelBuilder">Builder for building a <see cref="DeleteUserCollaborationOriginatorViewModel"/>.</param>
         public DeleteUserController(
@@ -224,7 +218,6 @@ namespace Nato.Cms.App.Web.Controllers
             IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder,
             IDeleteUserDocumentReviewerViewModelBuilder documentReviewerViewModelBuilder,
             IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder,
-            IDgwmWorkflowReviewLineService workflowReviewLineService,
             IDgwmWorkflowService workflowService,
             IDeleteUserCollaborationOriginatorViewModelBuilder collaborationOriginatorViewModelBuilder)
             : base(logger, unitOfWork)
@@ -277,8 +270,6 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(documentReviewerViewModelBuilder), "Cannot be null");
             _deleteUserChecksViewModelBuilder = deleteUserChecksViewModelBuilder
                 ?? throw new ArgumentNullException(nameof(deleteUserChecksViewModelBuilder), "Cannot be null");
-            _workflowReviewLineService = workflowReviewLineService
-                ?? throw new ArgumentNullException(nameof(workflowReviewLineService), "Cannot be null");
             _workflowService = workflowService
                 ?? throw new ArgumentNullException(nameof(workflowService), "Cannot be null");
             _collaborationOriginatorViewModelBuilder = collaborationOriginatorViewModelBuilder
@@ -607,7 +598,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult RemoveDgwmReviewerModal(int reviewLineId)
         {
-            var reviewLine = _workflowReviewLineService.Get(reviewLineId);
+            var reviewLine = _workflowService.GetReviewLine(reviewLineId);
             return PartialView("~/Views/User/DeleteUserChecks/_RemoveDgwmReviewer.cshtml", new DeleteUserDocumentReviewerItemViewModel(reviewLine));
         }
 
@@ -620,7 +611,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult RemoveDgwmReviewer(int reviewLineId)
         {
             var returnResult = default(ActionResult);
-            var reviewLine = _workflowReviewLineService.Get(reviewLineId);
+            var reviewLine = _workflowService.GetReviewLine(reviewLineId);
             var userToDelete = reviewLine.Reviewer;
             _workflowService.RemoveReviewLineFromWorkflow(reviewLine);
             returnResult = DeleteUserChecks(userToDelete.Id);

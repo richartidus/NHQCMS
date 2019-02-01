@@ -17,17 +17,17 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <summary>
         /// Service for interacting with <see cref="DgwmWorkflow"/> entities.
         /// </summary>
-        private readonly IDgwmWorkflowReviewLineService _workflowReviewLineService;
+        private readonly IDgwmWorkflowService _workflowService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentReviewerValidator"/> class.
         /// </summary>
-        /// <param name="workflowReviewLineService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
+        /// <param name="workflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
         public DeleteUserDocumentReviewerValidator(
-            IDgwmWorkflowReviewLineService workflowReviewLineService)
+            IDgwmWorkflowService workflowService)
         {
-            _workflowReviewLineService = workflowReviewLineService
-                ?? throw new ArgumentNullException(nameof(workflowReviewLineService), "Cannot be null");
+            _workflowService = workflowService
+                ?? throw new ArgumentNullException(nameof(workflowService), "Cannot be null");
         }
 
         /// <summary>
@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> is not a reviewer of any <see cref="Document"/>s.</returns>
         public override bool CanBeDeleted(User user)
         {
-            var currentReviewerLines = _workflowReviewLineService
+            var currentReviewerLines = _workflowService
                 .GetDgwmWorkflowReviewLinesForReviewer(user)
                 .Only(DgwmWorkflowReviewLineState.Reviewing);
             return currentReviewerLines == null ||
