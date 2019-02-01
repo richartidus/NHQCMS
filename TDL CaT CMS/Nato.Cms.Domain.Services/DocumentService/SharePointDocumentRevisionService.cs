@@ -997,7 +997,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Get associated ImsDocument object
             var imsDocument = document as ImsDocument;
 
-            // Get assocaited document view configuration from the database
+            // Get associated document view configuration from the database
             if (imsDocument != null)
             {
                 var viewConfiguration = _imsDocumentViewConfigurationService.GetConfiguration(imsDocument);
