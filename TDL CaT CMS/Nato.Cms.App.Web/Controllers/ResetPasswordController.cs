@@ -3,11 +3,13 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -32,12 +34,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Service to work with ASP.NET membership.</param>
         /// <param name="mailHandler">Service to send email.</param>
         /// <param name="urlService">Service to create URLs.</param>
+        /// <param name="userSessionService">Service for interaction with <see cref="UserSession"/> entities. </param>
         public ResetPasswordController(
                 ILogger logger,
                 UnitOfWork unitOfWork,
                 IMembershipService membershipService,
                 IMailHandler mailHandler,
-                IUrlService urlService)
+                IUrlService urlService,
+                IUserSessionService userSessionService)
             : base(logger, unitOfWork)
         {
             _userPasswordReset = new UserPasswordReset(
@@ -45,7 +49,8 @@ namespace Nato.Cms.App.Web.Controllers
                 mailHandler,
                 urlService,
                 logger,
-                membershipService);
+                membershipService,
+                userSessionService);
         }
 
         /// <summary>

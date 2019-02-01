@@ -22,6 +22,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Base class from which other MVC controllers in the application can inherit from.
     /// </summary>
+    [OutputCache(NoStore = true, Location = System.Web.UI.OutputCacheLocation.None)]
     public abstract class CmsController : Controller
     {
         /// <summary>

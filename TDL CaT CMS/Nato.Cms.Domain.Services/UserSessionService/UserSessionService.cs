@@ -1,0 +1,47 @@
+﻿using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
+
+namespace Nato.Cms.Domain.Services.UserSessionService
+{
+    /// <summary>
+    /// Service for interaction with <see cref="UserSession"/> entities.
+    /// </summary>
+    public class UserSessionService : BaseDbEntityService<UserSession>, IUserSessionService
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserSessionService"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Pipeline to the database.</param>
+        public UserSessionService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
+        {
+        }
+
+        /// <summary>
+        /// Deletes <see cref="UserSession"/> with given Id.
+        /// </summary>
+        /// <param name="sessionId">Id of the <see cref="UserService"/> to delete.</param>
+        public void Delete(int sessionId)
+        {
+            Repository.Delete(sessionId);
+        }
+
+        /// <summary>
+        /// Deletes all <see cref="UserSession"/>s for given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to delete all <see cref="UserSession"/>s for.</param>
+        public void DeleteAllForUser(User user)
+        {
+            var userSessionsToDelete = Repository.UnderlyingDbSet()
+                .Where(userSession => userSession.User.Id == user.Id)
+                .ToList();
+            foreach (var userSession in userSessionsToDelete)
+            {
+                Repository.Delete(userSession.Id);
+            }
+        }
+    }
+}
