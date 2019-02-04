@@ -1,6 +1,4 @@
 ﻿using System.Collections.Generic;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -43,6 +41,17 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets a value the ID of the current user in the CMS database.
         /// </summary>
         public int CurrentUserId { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the current user is either a super user or Nato hq staff
+        /// </summary>
+        public bool CurrentUserIsSuperUserOrNatoHqStaff
+        {
+            get
+            {
+                return CurrentUserIsSuperUser == true || CurrentUserIsSuperUserOrNatoHqStaff == true;
+            }
+        }
     }
 
     /// <summary>
