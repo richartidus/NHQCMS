@@ -615,7 +615,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult DeleteDraftForDocument(int documentId)
         {
-            var document = GetRepository<Document>().Get(documentId);
+            var document = UnitOfWork.GetRepository<Document>().Get(documentId);
             var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess");
 
             var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
