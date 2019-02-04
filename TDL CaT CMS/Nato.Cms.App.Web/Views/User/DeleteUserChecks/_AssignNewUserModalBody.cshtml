@@ -44,7 +44,6 @@
         /// <summary>Initializes the search type ahead for assigning a new user.</summary>
         var url = '';
         if ('@Model.IsGlobalRole' === 'True') {
-            console.log('Global role panel search');
             url = '@Url.Action("SearchForNhqc3sUser", "DeleteUser")';
         } else {
             url = '@Url.Action("SearchForUser", "DeleteUser")';

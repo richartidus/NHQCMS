@@ -310,14 +310,20 @@ namespace Nato.Cms.App.Web.Controllers
         public async Task<ActionResult> GetGlobalRolePanel(int userId)
         {
             await Task.Delay(100);
-            var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetGlobalRoleRequest(user);
-            var viewModel = _globalRoleHolderViewModelBuilder
-                .SetUser(user)
-                .SetDomainModel(domainModel)
-                .Build();
+            var returnResult = default(ActionResult);
+            while (Response.IsClientConnected)
+            {
+                var user = _userService.Get(userId);
+                var domainModel = _deleteUserService.GetGlobalRoleRequest(user);
+                var viewModel = _globalRoleHolderViewModelBuilder
+                    .SetUser(user)
+                    .SetDomainModel(domainModel)
+                    .Build();
+                returnResult = PartialView("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", viewModel);
+                break;
+            }
 
-            return PartialView("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", viewModel);
+            return returnResult;
         }
 
         /// <summary>
@@ -329,14 +335,20 @@ namespace Nato.Cms.App.Web.Controllers
         public async Task<ActionResult> GetDocumentOriginatorPanel(int userId)
         {
             await Task.Delay(100);
-            var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetDocumentOriginatorRequest(user);
-            var viewModel = _documentOriginatorViewModelBuilder
-                .SetUser(user)
-                .SetDomainModel(domainModel)
-                .Build();
+            var returnResult = default(ActionResult);
+            while (Response.IsClientConnected)
+            {
+                var user = _userService.Get(userId);
+                var domainModel = _deleteUserService.GetDocumentOriginatorRequest(user);
+                var viewModel = _documentOriginatorViewModelBuilder
+                    .SetUser(user)
+                    .SetDomainModel(domainModel)
+                    .Build();
+                returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", viewModel);
+                break;
+            }
 
-            return PartialView("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", viewModel);
+            return returnResult;
         }
 
         /// <summary>
@@ -348,14 +360,20 @@ namespace Nato.Cms.App.Web.Controllers
         public async Task<ActionResult> GetHeadOfBranchPanel(int userId)
         {
             await Task.Delay(100);
-            var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetHeadOfBranchRequest(user);
-            var viewModel = _headOfBranchViewModelBuilder
-                .SetUser(user)
-                .SetDomainModel(domainModel)
-                .Build();
+            var returnResult = default(ActionResult);
+            while (Response.IsClientConnected)
+            {
+                var user = _userService.Get(userId);
+                var domainModel = _deleteUserService.GetHeadOfBranchRequest(user);
+                var viewModel = _headOfBranchViewModelBuilder
+                    .SetUser(user)
+                    .SetDomainModel(domainModel)
+                    .Build();
+                returnResult = PartialView("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", viewModel);
+                break;
+            }
 
-            return PartialView("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", viewModel);
+            return returnResult;
         }
 
         /// <summary>
@@ -367,14 +385,20 @@ namespace Nato.Cms.App.Web.Controllers
         public async Task<ActionResult> GetLastGroupManagerPanel(int userId)
         {
             await Task.Delay(100);
-            var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetLastGroupManagerRequest(user);
-            var viewModel = _lastGroupManagerViewModelBuilder
-                .SetUser(user)
-                .SetDomainModel(domainModel)
-                .Build();
+            var returnResult = default(ActionResult);
+            while (Response.IsClientConnected)
+            {
+                var user = _userService.Get(userId);
+                var domainModel = _deleteUserService.GetLastGroupManagerRequest(user);
+                var viewModel = _lastGroupManagerViewModelBuilder
+                    .SetUser(user)
+                    .SetDomainModel(domainModel)
+                    .Build();
+                returnResult = PartialView("~/Views/user/DeleteUserChecks/_LastGroupManagerPanel.cshtml", viewModel);
+                break;
+            }
 
-            return PartialView("~/Views/user/DeleteUserChecks/_LastGroupManagerPanel.cshtml", viewModel);
+            return returnResult;
         }
 
         /// <summary>
@@ -386,14 +410,20 @@ namespace Nato.Cms.App.Web.Controllers
         public async Task<ActionResult> GetLastHeadOfDelegationPanel(int userId)
         {
             await Task.Delay(100);
-            var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetLastHeadOfDelegationRequest(user);
-            var viewModel = _lastHeadOfDelegationViewModelBuilder
-                .SetUser(user)
-                .SetDomainModel(domainModel)
-                .Build();
+            var returnResult = default(ActionResult);
+            while (Response.IsClientConnected)
+            {
+                var user = _userService.Get(userId);
+                var domainModel = _deleteUserService.GetLastHeadOfDelegationRequest(user);
+                var viewModel = _lastHeadOfDelegationViewModelBuilder
+                    .SetUser(user)
+                    .SetDomainModel(domainModel)
+                    .Build();
+                returnResult = PartialView("~/Views/user/DeleteUserChecks/_LastHeadOfDelegationPanel.cshtml", viewModel);
+                break;
+            }
 
-            return PartialView("~/Views/user/DeleteUserChecks/_LastHeadOfDelegationPanel.cshtml", viewModel);
+            return returnResult;
         }
 
         /// <summary>
@@ -405,14 +435,20 @@ namespace Nato.Cms.App.Web.Controllers
         public async Task<ActionResult> GetDocumentCheckedOutPanel(int userId)
         {
             await Task.Delay(2000);
-            var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetDocumentCheckedOutRequest(user);
-            var viewModel = _documentCheckedOutViewModelBuilder
-                .SetUser(user)
-                .SetDomainModel(domainModel)
-                .Build();
+            var returnResult = default(ActionResult);
+            while (Response.IsClientConnected)
+            {
+                var user = _userService.Get(userId);
+                var domainModel = _deleteUserService.GetDocumentCheckedOutRequest(user);
+                var viewModel = _documentCheckedOutViewModelBuilder
+                    .SetUser(user)
+                    .SetDomainModel(domainModel)
+                    .Build();
+                returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
+                break;
+            }
 
-            return PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
+            return returnResult;
         }
 
         /// <summary>
@@ -424,14 +460,20 @@ namespace Nato.Cms.App.Web.Controllers
         public async Task<ActionResult> GetCurrentReviewerPanel(int userId)
         {
             await Task.Delay(100);
-            var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetDocumentReviewerRequest(user);
-            domainModel.ReviewLines = domainModel.ReviewLines.Only(DgwmWorkflowReviewLineState.Reviewing);
-            var viewModel = _documentReviewerViewModelBuilder
-                .SetDomainModel(domainModel)
-                .Build();
+            var returnResult = default(ActionResult);
+            while (Response.IsClientConnected)
+            {
+                var user = _userService.Get(userId);
+                var domainModel = _deleteUserService.GetDocumentReviewerRequest(user);
+                domainModel.ReviewLines = domainModel.ReviewLines.Only(DgwmWorkflowReviewLineState.Reviewing);
+                var viewModel = _documentReviewerViewModelBuilder
+                    .SetDomainModel(domainModel)
+                    .Build();
+                returnResult = PartialView("~/Views/User/DeleteUserChecks/_CurrentReviewerPanel.cshtml", viewModel);
+                break;
+            }
 
-            return PartialView("~/Views/User/DeleteUserChecks/_CurrentReviewerPanel.cshtml", viewModel);
+            return returnResult;
         }
 
         /// <summary>
@@ -443,13 +485,19 @@ namespace Nato.Cms.App.Web.Controllers
         public async Task<ActionResult> GetCollaborationOriginatorPanel(int userId)
         {
             await Task.Delay(100);
-            var user = _userService.Get(userId);
-            var domainModel = _deleteUserService.GetCollaborationOriginatorRequest(user);
-            var viewModel = _collaborationOriginatorViewModelBuilder
-                .SetUser(user)
-                .SetDomainModel(domainModel)
-                .Build();
-            return PartialView("~/Views/User/DeleteUserChecks/_CollaborationOriginatorPanel.cshtml", viewModel);
+            var returnResult = default(ActionResult);
+            while (Response.IsClientConnected)
+            {
+                var user = _userService.Get(userId);
+                var domainModel = _deleteUserService.GetCollaborationOriginatorRequest(user);
+                var viewModel = _collaborationOriginatorViewModelBuilder
+                    .SetUser(user)
+                    .SetDomainModel(domainModel)
+                    .Build();
+                returnResult = PartialView("~/Views/User/DeleteUserChecks/_CollaborationOriginatorPanel.cshtml", viewModel);
+                break;
+            }
+            return returnResult;
         }
 
         /// <summary>
@@ -683,12 +731,17 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                if (viewModel.Context.Value.IsNewGlobalRole())
+                if (viewModel.Context.Value.IsNewGlobalRole() &&
+                    userToAssign.IsNatoSupportStaff())
                 {
                     _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, viewModel.Context.Value.ToGlobalRole());
+                    returnResult = DeleteUserChecks(viewModel.UserId.Value);
+                }
+                else
+                {
+                    returnResult = GetErrorAlertView("New user must be an NHQC3S user");
                 }
 
-                returnResult = DeleteUserChecks(viewModel.UserId.Value);
             }
             else
             {

@@ -13,7 +13,7 @@
     @foreach (var collaboration in Model)
     {
         <tr>
-            <td>@Html.ActionLink(collaboration.DocumentNumber, "Document", "Documents", new { id = collaboration.DocumentId }, null)</td>
+            <td>@Html.ActionLink(collaboration.DocumentNumber, "Document", "Documents", new { id = collaboration.DocumentId }, new { @onclick = "cancelAjaxRequests()" })</td>
             <td>@collaboration.TargetedEndDate</td>
             <td>@collaboration.Status</td>
             <td>
