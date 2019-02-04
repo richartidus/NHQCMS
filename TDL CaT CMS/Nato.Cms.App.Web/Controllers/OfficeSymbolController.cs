@@ -14,6 +14,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for actions related to <see cref="OfficeSymbol"/>.
     /// </summary>
+    [RequireSuperUserOrIsNatoSupportStaff]
     public class OfficeSymbolController : CmsController
     {
         /// <summary>

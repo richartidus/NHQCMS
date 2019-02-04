@@ -39,6 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Loads the Index view containing a list of Classifications.
         /// </summary>
         /// <returns>View containing Index page.</returns>
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Index()
         {
             var classifications = _classificationService.GetAll()

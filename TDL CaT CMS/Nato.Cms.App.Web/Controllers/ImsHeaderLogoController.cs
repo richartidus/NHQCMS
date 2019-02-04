@@ -16,6 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for managing IMS header logos.
     /// </summary>
+    [RequireSuperUserOrIsNatoSupportStaff]
     [OutputCache(Location = OutputCacheLocation.None)]
     public class ImsHeaderLogoController : CmsController
     {

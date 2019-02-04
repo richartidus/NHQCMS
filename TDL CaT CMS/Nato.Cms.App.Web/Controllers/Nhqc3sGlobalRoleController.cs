@@ -48,6 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>A view for viewing the cms-wide roles within the system.</returns>
         [HttpGet]
+        [RequireIsNatoSupportStaff]
         public ActionResult Index()
         {
             var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get()
