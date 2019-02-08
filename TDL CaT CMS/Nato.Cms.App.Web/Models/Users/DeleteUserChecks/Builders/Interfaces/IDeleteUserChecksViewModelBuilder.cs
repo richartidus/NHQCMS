@@ -23,6 +23,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         IDeleteUserChecksViewModelBuilder SetMeetingAttendeeDomainModel(DeleteUserMeetingAttendeeRequest meetingAttendeeDomainModel);
 
         /// <summary>
+        /// Method for setting the domain model for the <see cref="DeleteUserDocumentReviewerViewModel"/>.
+        /// </summary>
+        /// <param name="documentReviewerDomainModel">The <see cref="DeleteUserDocumentReviewerRequest"/> to initialize the <see cref="DeleteUserDocumentReviewerViewModel"/> with.</param>
+        /// <returns>This builder.</returns>
+        IDeleteUserChecksViewModelBuilder SetDocumentReviewerDomainModel(DeleteUserDocumentReviewerRequest documentReviewerDomainModel);
+
+        /// <summary>
         /// Builds and returns the <see cref="DeleteUserChecksViewModel"/>.
         /// </summary>
         /// <returns>A built <see cref="DeleteUserChecksViewModel"/>.</returns>

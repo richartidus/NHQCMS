@@ -130,6 +130,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IDeleteUserMeetingAttendeeRequestBuilder _meetingAttendeeRequestBuilder;
 
         /// <summary>
+        /// Builder for building a <see cref="DeleteUserDocumentReviewerRequest"/>
+        /// </summary>
+        private readonly IDeleteUserDocumentReviewerRequestBuilder _documentReviewerRequestBuilder;
+
+        /// <summary>
         /// Builder for building a <see cref="DeleteUserCollaborationOriginatorRequest"/>.
         /// </summary>
         private readonly IDeleteUserCollaborationOriginatorRequestBuilder _collaborationOriginatorRequestBuilder;
@@ -155,6 +160,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="calendarService">Service for interaction with <see cref="ICalendarEvent"/> entities.</param>
         /// <param name="meetingService">Service for interaction with <see cref="Meeting"/> entities.</param>
         /// <param name="meetingAttendeeService">Service for interaction with <see cref="Meeting.Attendees"/> entities.</param>
+        /// <param name="archivedUserDetailsService">Service for interaction with <see cref="ArchivedUserDetails"/> entities.</param>
         /// <param name="globalRoleRequestBuilder">Builder for building a <see cref="DeleteUserGlobalRoleRequest"/>.</param>
         /// <param name="documentOriginatorRequestBuilder">Builder for building a <see cref="DeleteUserDocumentOriginatorRequest"/>.</param>
         /// <param name="headOfBranchRequestBuilder">Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>.</param>
@@ -162,7 +168,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="lastHeadOfDelegationRequestBuilder">Builder for building a <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</param>
         /// <param name="documentCheckedOutRequestBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutRequest"/>.</param>
         /// <param name="meetingAttendeeRequestBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.</param>
-        /// <param name="archivedUserDetailsService">Service for interaction with <see cref="ArchivedUserDetails"/> entities.</param>
+        /// <param name="documentReviewerRequestBuilder">Builder for building a <see cref="DeleteUserDocumentReviewerRequest"/></param>
         /// <param name="collaborationOriginatorRequestBuilder">Builder for buiding a <see cref="DeleteUserCollaborationOriginatorRequest"/>.</param>
         public DeleteUserService(
             UnitOfWork unitOfWork,
@@ -186,6 +192,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IDeleteUserLastHeadOfDelegationRequestBuilder lastHeadOfDelegationRequestBuilder,
             IDeleteUserDocumentCheckedOutRequestBuilder documentCheckedOutRequestBuilder,
             IDeleteUserMeetingAttendeeRequestBuilder meetingAttendeeRequestBuilder,
+            IDeleteUserDocumentReviewerRequestBuilder documentReviewerRequestBuilder,
             IDeleteUserCollaborationOriginatorRequestBuilder collaborationOriginatorRequestBuilder)
         {
             _unitOfWork = unitOfWork
@@ -230,6 +237,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(documentCheckedOutRequestBuilder), "Cannot be null");
             _meetingAttendeeRequestBuilder = meetingAttendeeRequestBuilder
                 ?? throw new ArgumentNullException(nameof(meetingAttendeeRequestBuilder), "Cannot be null");
+            _documentReviewerRequestBuilder = documentReviewerRequestBuilder
+                ?? throw new ArgumentNullException(nameof(documentReviewerRequestBuilder), "Cannot be null");
             _collaborationOriginatorRequestBuilder = collaborationOriginatorRequestBuilder
                 ?? throw new ArgumentNullException(nameof(collaborationOriginatorRequestBuilder), "Cannot be null");
         }
@@ -341,78 +350,25 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <summary>
         /// Method for getting all the documents that the given user is the originator of.
         /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentReviewerRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserDocumentReviewerRequest"/>.</returns>
+        public DeleteUserDocumentReviewerRequest GetDocumentReviewerRequest(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            return _documentReviewerRequestBuilder
+                .SetUser(user)
+                .Build();
+        }
+
+        /// <summary>
+        /// Method for getting all the documents that the given user is the originator of.
+        /// </summary>
         /// <param name="user">The user to get all the documents that they are the originator of.</param>
         /// <returns>All the documents that the given user is the originator of.</returns>
         public IEnumerable<ImsDocument> GetOriginatorUserDocuments(User user)
         {
             user.EnsureNotNull(nameof(user));
             return _imsDocumentService.GetOriginatorUserDocuments(user);
-        }
-
-        /// <summary>
-        /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="DocumentCollaboration.OriginatorUser"/>.
-        /// </summary>
-        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
-        /// <param name="user">The <see cref="User"/> being deleted.</param>
-        /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="DocumentCollaboration.OriginatorUser"/>.</returns>
-        public IEnumerable<User> GetUsersForNewCollaborationOriginator(DocumentCollaboration collaboration, User user)
-        {
-            collaboration.EnsureNotNull(nameof(collaboration));
-            user.EnsureNotNull(nameof(user));
-
-            var eligibleUsers = _userService.GetAll()
-                 .Where(usr => usr.Id != user.Id)
-                 .ToList();
-            return eligibleUsers;
-        }
-
-        /// <summary>
-        /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
-        /// </summary>
-        /// <param name="imsDocument">The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.</param>
-        /// <param name="user">The <see cref="User"/> being deleted.</param>
-        /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="ImsDocument.OriginatingUser"/>.</returns>
-        public List<User> GetUsersForNewDocumentOriginator(ImsDocument imsDocument, User user)
-        {
-            imsDocument.EnsureNotNull(nameof(imsDocument));
-            user.EnsureNotNull(nameof(user));
-
-            var returnResult = new List<User>();
-            var eligibleUsers = _userService.GetAll()
-                .ToList()
-                .Where(usr =>
-                    usr.Id != user.Id &&
-                    usr.GetUserOwner().Id == imsDocument.Originator.Id);
-
-            if (RoleHasDocumentPermission(PermissionRole.Administrator))
-            {
-                returnResult.AddRange(eligibleUsers
-                    .Where(usr => usr.Accounts.Any(account => account.Role == AccountRole.Administrator &&
-                    account.Status == AccountStatus.Activated)));
-            }
-
-            if (RoleHasDocumentPermission(PermissionRole.GroupManager))
-            {
-                returnResult.AddRange(eligibleUsers
-                    .Where(usr => usr.Accounts.Any(account => account.Role == AccountRole.GroupManager &&
-                    account.Status == AccountStatus.Activated)));
-            }
-
-            if (RoleHasDocumentPermission(PermissionRole.HeadOfDelegation))
-            {
-                returnResult.AddRange(eligibleUsers
-                    .Where(usr => usr.Accounts.Any(account => account.Role == AccountRole.HeadOfDelegation &&
-                    account.Status == AccountStatus.Activated)));
-            }
-
-            if (RoleHasDocumentPermission(PermissionRole.User))
-            {
-                returnResult.AddRange(eligibleUsers
-                    .Where(usr => usr.Accounts.Any(account => account.Role == AccountRole.User &&
-                    account.Status == AccountStatus.Activated)));
-            }
-
-            return returnResult;
         }
 
         /// <summary>
@@ -425,7 +381,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             imsDocument.EnsureNotNull(nameof(imsDocument));
             user.EnsureNotNull(nameof(user));
 
-            ValidateNewUserAssigned(imsDocument, user);
             if (_documentCollaborationService.HasCollaboration(imsDocument))
             {
                 var collaboration = _documentCollaborationService.GetAll()
@@ -434,7 +389,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 _documentCollaborationService.Save(collaboration);
             }
 
-            UpdateImsReviewWorkflows(imsDocument.OriginatingUser, user);
+            UpdateImsReviewWorkflowsForOriginator(imsDocument.OriginatingUser, user);
             imsDocument.OriginatingUser = user;
             _imsDocumentService.Save(imsDocument);
             NotifyNewDocumentOriginator(user, imsDocument);
@@ -541,41 +496,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
 
             NotifyNewHeadOfDelegation(newHeadOfDelegationUser, group);
             _accountService.Delete(oldHoDAccount);
-        }
-
-        /// <summary>
-        /// Validates that the new <see cref="User"/> being assigned meets the criteria to be assigned to the <see cref="ImsDocument"/>.
-        /// </summary>
-        /// <param name="imsDocument">The <see cref="ImsDocument"/> that the new <see cref="User"/> is being assigned to.</param>
-        /// <param name="user">The <see cref="User"/> being assigned to the <see cref="ImsDocument"/>.</param>
-        private void ValidateNewUserAssigned(ImsDocument imsDocument, User user)
-        {
-            var eligibleUsers = GetUsersForNewDocumentOriginator(imsDocument, imsDocument.OriginatingUser);
-
-            if (eligibleUsers.Contains(user) == false)
-            {
-                throw new InvalidUserAssignedException("The user is not valid to be the new document originator", nameof(user));
-            }
-        }
-
-        /// <summary>
-        /// Method for checking to see if the given <see cref="PermissionRole"/> has the correct permissions to be the new <see cref="ImsDocument.OriginatingUser"/>.
-        /// </summary>
-        /// <param name="role">The <see cref="PermissionRole"/> to check the permissions for.</param>
-        /// <returns>True if the <see cref="PermissionRole"/> has <see cref="Permission"/>.</returns>
-        private bool RoleHasDocumentPermission(PermissionRole role)
-        {
-            var permissionsToValidate = new List<bool>()
-            {
-                _permissionChecker.RoleHasPermission(role, Permission.CheckOutInDgwmDraft),
-                _permissionChecker.RoleHasPermission(role, Permission.CreateDgwmDocument),
-                _permissionChecker.RoleHasPermission(role, Permission.NewDgwmDocumentRevision),
-                _permissionChecker.RoleHasPermission(role, Permission.ViewDgwmDraft),
-                _permissionChecker.RoleHasPermission(role, Permission.ViewPublishedDgwmDocumentMetadata),
-                _permissionChecker.RoleHasPermission(role, Permission.ViewPublishedDgwmDocumentRevision)
-            };
-
-            return permissionsToValidate.TrueForAll(perm => perm);
         }
 
         /// <summary>
@@ -747,13 +667,15 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// </summary>
         /// <param name="userBeingDeleted">The <see cref="User"/> being deleted.</param>
         /// <param name="reassignedUser">The <see cref="User"/> to reassign as the reviewer.</param>
-        private void UpdateImsReviewWorkflows(User userBeingDeleted, User reassignedUser)
+        private void UpdateImsReviewWorkflowsForOriginator(User userBeingDeleted, User reassignedUser)
         {
             var reviewLines = _unitOfWork.GetRepository<DgwmWorkflowReviewLine>()
                 .UnderlyingDbSet()
                 .Where(line =>
                     line.Reviewer.Id == userBeingDeleted.Id)
-                .ToList();
+                .ToList()
+                .Where(line =>
+                    line.ReviewerType == DgwmReviewerType.Originator);
 
             if (reviewLines.Any())
             {

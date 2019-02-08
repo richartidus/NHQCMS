@@ -30,8 +30,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Initialize()
         {
             _mockDeleteUserService = new Mock<IDeleteUserService>();
-            _mockDeleteUserService.Setup(s => s.GetUsersForNewDocumentOriginator(It.IsAny<ImsDocument>(), It.IsAny<User>()))
-                .Returns(GetListOfUsers());
         }
 
         /// <summary>
@@ -117,21 +115,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .Build();
 
             Assert.AreEqual(document.Id, viewModel.ContextId);
-        }
-
-        /// <summary>
-        /// Ensures that when you call <see cref="AssignNewDocumentOriginatorViewModelBuilder.Build"/>, given all the correct parameters, it returns a built <see cref="AssignNewUserViewModel"/> with the <see cref="SelectList"/> built as well.
-        /// </summary>
-        [TestMethod]
-        public void Build_GivenAllParameters_BuildsViewModelSelectList()
-        {
-            var user = UserModels.GetValidUserWithAccount(1);
-            var viewModel = new AssignNewDocumentOriginatorViewModelBuilder(_mockDeleteUserService.Object)
-                .SetDocument(DocumentModels.GetValidImsmDocument())
-                .SetUserBeingDeleted(user)
-                .Build();
-
-            Assert.IsNotNull(viewModel.NewUsers);
         }
 
         /// <summary>

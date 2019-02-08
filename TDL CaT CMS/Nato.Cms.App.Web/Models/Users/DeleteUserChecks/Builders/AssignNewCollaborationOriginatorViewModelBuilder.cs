@@ -1,12 +1,8 @@
-﻿using System;
-using System.Linq;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
@@ -15,11 +11,6 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
     /// </summary>
     public class AssignNewCollaborationOriginatorViewModelBuilder : IAssignNewCollaborationOriginatorViewModelBuilder
     {
-        /// <summary>
-        /// Service for interacting with <see cref="User"/> entities.
-        /// </summary>
-        private IDeleteUserService _deleteUserService;
-
         /// <summary>
         /// The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/> to.
         /// </summary>
@@ -38,12 +29,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Initializes a new instance of the <see cref="AssignNewCollaborationOriginatorViewModelBuilder"/> class.
         /// </summary>
-        /// <param name="deleteUserService">Service for deleting <see cref="User"/>.</param>
-        public AssignNewCollaborationOriginatorViewModelBuilder(
-            IDeleteUserService deleteUserService)
+        public AssignNewCollaborationOriginatorViewModelBuilder()
         {
-            _deleteUserService = deleteUserService
-                ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
         }
 
         /// <summary>
@@ -62,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        public IAssignNewCollaborationOriginatorViewModelBuilder SetUserBeingDeleted(User user)
+        public IAssignNewCollaborationOriginatorViewModelBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -81,33 +68,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 UserId = _user.Id,
                 ContextId = _collaboration.Id
             };
-            _modelBeingBuilt.NewUsers = BuildSelectList();
 
             return _modelBeingBuilt;
-        }
-
-        /// <summary>
-        /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>(s) to assign.
-        /// </summary>
-        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>(s) to select.</returns>
-        private SelectList BuildSelectList()
-        {
-            var eligibleUsers = _deleteUserService.GetUsersForNewCollaborationOriginator(_collaboration, _user);
-            if (eligibleUsers.Count() > 0)
-            {
-                _modelBeingBuilt.HasEligibleUsers = true;
-            }
-
-            var usersToSelect = eligibleUsers
-                .Select(
-                user =>
-                new
-                {
-                    user.Id,
-                    user.DisplayName
-                });
-
-            return new SelectList(usersToSelect, "Id", "DisplayName");
         }
 
         /// <summary>
@@ -117,7 +79,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         {
             if (_user == null)
             {
-                throw new BuilderException($"{nameof(SetUserBeingDeleted)} not called.", nameof(_user));
+                throw new BuilderException($"{nameof(SetUser)} not called.", nameof(_user));
             }
 
             if (_collaboration == null)

@@ -107,12 +107,9 @@ function DeleteUserEditor(editor, userId) {
      * @function initialiseEditor - Initialises the editor and adds event handlers.
      */
     this.initialiseEditor = function () {
-
-        // Initialises variables and events.
         _self.initialiseAjaxPanels();
         _self.addEventHandlers();
 
-        _editor.trigger('deleteUserShowPanels');
         _editor.trigger('deleteUserLoadPanels');
     }
 
@@ -120,19 +117,14 @@ function DeleteUserEditor(editor, userId) {
      * @function initialiseAjaxPanels - Initialises the ajax panels.
      */
     this.initialiseAjaxPanels = function () {
-        // Instantiates all the panels.
         _globalRoleAjaxPanel = new AjaxPanel($('#globalRolePanel'), '', _editor.data('globalRolePanelEndpoint'));
         _documentOriginatorAjaxPanel = new AjaxPanel($('#documentOriginatorPanel'), '', _editor.data('documentOriginatorPanelEndpoint'));
         _headOfBranchAjaxPanel = new AjaxPanel($('#headOfBranchPanel'), '', _editor.data('headOfBranchPanelEndpoint'));
         _lastGroupManagerAjaxPanel = new AjaxPanel($('#lastGroupManagerPanel'), '', _editor.data('lastGroupManagerPanelEndpoint'));
         _lastHeadOfDelegationAjaxPanel = new AjaxPanel($('#lastHeadOfDelegationPanel'), '', _editor.data('lastHeadOfDelegationPanelEndpoint'));
+        _currentReviewerAjaxPanel = new AjaxPanel($('#currentReviewerPanel'), '', _editor.data('currentReviewerPanelEndpoint'));
         _documentCheckedOutAjaxPanel = new AjaxPanel($('#documentCheckedOutPanel'), '', _editor.data('documentCheckedOutPanelEndpoint'));
         _collaborationOriginatorAjaxPanel = new AjaxPanel($('#collaborationOriginatorPanel'), '', _editor.data('collaborationOriginatorPanelEndpoint'));
-
-        // TODO: Uncomment when implemented.
-        /*
-        _currentReviewerAjaxPanel = new AjaxPanel($('#currentReviewerPanel'), 'Current reviewer check', _editor.data('currentReviewerPanelEndpoint'));
-        */
     }
 
     /**
@@ -177,26 +169,36 @@ function DeleteUserEditor(editor, userId) {
                     _collaborationOriginatorPanelState = true;
                 }
                 break;
-            // TODO: Uncomment when implemented.
-            /*
             case 'currentReviewerPanel':
-                if (panelState === 'False') {
+                if (panelState === 'True') {
                     _currentReviewerPanelState = true;
                 }
                 break;
-            */
         }
 
         _self.checkPanelStates();
     }
 
     /**
+     * @function cancelRequest - Cancels the AJAX requests for the panels.
+     */
+    this.cancelRequest = function () {
+        _globalRoleAjaxPanel.cancelXhr();
+        _documentOriginatorAjaxPanel.cancelXhr();
+        _headOfBranchAjaxPanel.cancelXhr();
+        _lastGroupManagerAjaxPanel.cancelXhr();
+        _lastHeadOfDelegationAjaxPanel.cancelXhr();
+        _documentCheckedOutAjaxPanel.cancelXhr();
+        _currentReviewerAjaxPanel.cancelXhr();
+        _collaborationOriginatorAjaxPanel.cancelXhr();
+    }
+
+    /**
      * @function addEventHandlers - Adds the event handlers.
      */
     this.addEventHandlers = function () {
-        _editor.on('deleteUserShowPanels', _self.showPanels);
         _editor.on('deleteUserLoadPanels', _self.loadPanels);
-        _editor.on('deleteUserSetToProcessing', _self.setToProcessing);
+        $(document).on('deleteUserCancelRequest', _self.cancelRequest);
         $(document).on('deleteUserPanelLoaded', function (event, panelName, panelState) {
             event.preventDefault();
             _self.onPanelLoad(panelName, panelState);
@@ -207,33 +209,16 @@ function DeleteUserEditor(editor, userId) {
      * @function checkPanelStates - Checks all the panel states to ensure that they are all true.
      */
     this.checkPanelStates = function () {
-        // TODO: implement the other panel state checks when implemented.
         if (_globalRolePanelState === true &&
             _documentOriginatorPanelState === true &&
             _headOfBranchPanelState === true &&
             _lastGroupManagerPanelState === true &&
             _lastHeadOfDelegationPanelState === true &&
             _documentCheckedOutPanelState === true &&
+            _currentReviewerPanelState === true &&
             _collaborationOriginatorPanelState === true) {
             $(document).trigger('deleteUserEnableDeleteUserButton');
         }
-    }
-
-    /**
-     * @function showPanels - shows the panels.
-     */
-    this.showPanels = function () {
-        _globalRoleAjaxPanel.showPanel();
-        _documentOriginatorAjaxPanel.showPanel();
-        _headOfBranchAjaxPanel.showPanel();
-        _lastGroupManagerAjaxPanel.showPanel();
-        _lastHeadOfDelegationAjaxPanel.showPanel();
-        _documentCheckedOutAjaxPanel.showPanel();
-        _collaborationOriginatorAjaxPanel.showPanel()
-        // TODO: Uncomment when implemented.
-        /*
-        _currentReviewerAjaxPanel.showPanel();
-        */
     }
 
     /**
@@ -245,11 +230,8 @@ function DeleteUserEditor(editor, userId) {
         _headOfBranchAjaxPanel.loadPanel(_userId, false);
         _lastGroupManagerAjaxPanel.loadPanel(_userId, false);
         _lastHeadOfDelegationAjaxPanel.loadPanel(_userId, false);
+        _currentReviewerAjaxPanel.loadPanel(_userId, false);
         _documentCheckedOutAjaxPanel.loadPanel(_userId, false);
         _collaborationOriginatorAjaxPanel.loadPanel(_userId, false);
-        // TODO: Uncomment when implemented.
-        /*
-        _currentReviewerAjaxPanel.loadPanel(_userId, false);
-        */
     }
 }

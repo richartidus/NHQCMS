@@ -138,20 +138,5 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .Build();
             Assert.AreEqual(group.Id, viewModel.ContextId);
         }
-
-        /// <summary>
-        /// Ensures that when calling <see cref="AssignNewHeadOfDelegationViewModelBuilder.Build"/>, given all correct parameters, it returns a built <see cref="AssignNewUserViewModel"/> with the <see cref="SelectList"/> set.
-        /// </summary>
-        [TestMethod]
-        public void Build_GivenAllParameters_BuildsViewModelSelectList()
-        {
-            var user = UserModels.GetValidUserWithAccount(1);
-            var group = GroupModels.GetValidGroup();
-            var viewModel = new AssignNewHeadOfDelegationViewModelBuilder(_mockUserService.Object, _mockAccountService.Object)
-                .SetGroup(group)
-                .SetUserBeingDeleted(user)
-                .Build();
-            Assert.IsNotNull(viewModel.NewUsers);
-        }
     }
 }

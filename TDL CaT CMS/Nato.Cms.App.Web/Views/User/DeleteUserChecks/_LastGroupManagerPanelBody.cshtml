@@ -21,8 +21,14 @@
                     "AssignNewGroupManagerUser",
                     "DeleteUser",
                     new { groupId = group.GroupId, userId = group.UserId },
-                    new { @class = "btn btn-danger btn-sm" })
+                    new { @class = "btn btn-danger btn-sm", @onclick = "cancelAjaxRequests()" })
             </td>
         </tr>
     }
 </table>
+
+<script type="text/javascript">
+    function cancelAjaxRequests() {
+        $(document).trigger('deleteUserCancelRequest');
+    }
+</script>

@@ -98,20 +98,5 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 
             Assert.AreEqual(AssignNewUserContext.NewDirector, viewModel.Context);
         }
-
-        /// <summary>
-        /// Ensures that when you call <see cref="AssignNewGlobalRoleHolderViewModelBuilder.Build"/>, given all the correct parameters, it returns a built <see cref="AssignNewUserViewModel"/> with the <see cref="SelectList"/> built as well.
-        /// </summary>
-        [TestMethod]
-        public void Build_GivenAllParameters_BuildsViewModelSelectList()
-        {
-            var user = UserModels.GetValidUserWithAccount(1);
-            var viewModel = _builderToTest
-                .SetBuildContext(AssignNewUserContext.NewDirector)
-                .SetUserBeingDeleted(user)
-                .Build();
-
-            Assert.IsNotNull(viewModel.NewUsers);
-        }
     }
 }

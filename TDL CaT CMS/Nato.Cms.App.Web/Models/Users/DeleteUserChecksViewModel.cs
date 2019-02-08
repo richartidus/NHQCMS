@@ -47,6 +47,12 @@ namespace Nato.Cms.App.Web.Models.Users
         public DeleteUserMeetingAttendeeViewModel MeetingAttendeeViewModel { get; set; }
 
         /// <summary>
+        /// Gets or sets the view model to be used for the document reviewer warning panel.
+        /// </summary>
+        [Required]
+        public DeleteUserDocumentReviewerViewModel DocumentReviewerViewModel { get; set; }
+
+        /// <summary>
         /// Gets a value indicating whether to show the warning panels on the delete user checks modal or not.
         /// </summary>
         public bool ShowWarnings
@@ -57,7 +63,9 @@ namespace Nato.Cms.App.Web.Models.Users
                 if ((MeetingAttendeeViewModel != null &&
                     MeetingAttendeeViewModel.NumberOfMeetings > 0) ||
                     (CalendarEventsViewModel != null &&
-                    CalendarEventsViewModel.NumberOfCalendarEvents > 0))
+                    CalendarEventsViewModel.NumberOfCalendarEvents > 0) ||
+                    (DocumentReviewerViewModel != null &&
+                    DocumentReviewerViewModel.NumberOfReviewLines > 0))
                 {
                     returnResult = true;
                 }

@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.Common.Exceptions;
@@ -10,7 +8,6 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Collaborations;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -21,39 +18,6 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
     public class AssignNewCollaborationOriginatorViewModelBuilderTests
     {
         /// <summary>
-        /// The mocked <see cref="IDeleteUserService"/> to instantiate the <see cref="AssignNewCollaborationOriginatorViewModelBuilder"/> with.
-        /// </summary>
-        private Mock<IDeleteUserService> _mockDeleteUserService;
-
-        /// <summary>
-        /// Initializes the tests.
-        /// </summary>
-        [TestInitialize]
-        public void Initialize()
-        {
-            _mockDeleteUserService = new Mock<IDeleteUserService>();
-            _mockDeleteUserService.Setup(s => s.GetUsersForNewCollaborationOriginator(It.IsAny<DocumentCollaboration>(), It.IsAny<User>()))
-                .Returns(GetListOfUsers());
-        }
-
-        /// <summary>
-        /// Ensures that when you instantiate the <see cref="AssignNewCollaborationOriginatorViewModelBuilder"/> and give it a null <see cref="IDeleteUserService"/>, it throws an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void InstantiateBuilder_GivenNullIDeleteUserService_ThrowsArgumentNullException()
-        {
-            try
-            {
-                var builder = new AssignNewCollaborationOriginatorViewModelBuilder(null);
-                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("deleteUserService", ex.ParamName);
-            }
-        }
-
-        /// <summary>
         /// Ensures that when you call <see cref="AssignNewCollaborationOriginatorViewModelBuilder.Build"/>, without setting the <see cref="User"/>, it throws a <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
@@ -61,7 +25,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder(_mockDeleteUserService.Object)
+                var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder()
                     .SetCollaboration(DocumentCollaborationModels.GetCollaboration(DateTime.Today))
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown.");
@@ -79,9 +43,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_SettingUser_SetsUser()
         {
             var user = UserModels.GetValidUserWithAccount(1);
-            var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder(_mockDeleteUserService.Object)
+            var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder()
                 .SetCollaboration(DocumentCollaborationModels.GetCollaboration(DateTime.Today))
-                .SetUserBeingDeleted(user)
+                .SetUser(user)
                 .Build();
 
             Assert.AreEqual(user.Id, viewModel.UserId);
@@ -95,8 +59,8 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         {
             try
             {
-                var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder(_mockDeleteUserService.Object)
-                    .SetUserBeingDeleted(UserModels.GetValidUserWithAccount(1))
+                var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder()
+                    .SetUser(UserModels.GetValidUserWithAccount(1))
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown.");
             }
@@ -113,27 +77,12 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         public void Build_SettingCollaboration_SetsDocument()
         {
             var collaboration = DocumentCollaborationModels.GetCollaboration(DateTime.Today);
-            var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder(_mockDeleteUserService.Object)
+            var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder()
                 .SetCollaboration(collaboration)
-                .SetUserBeingDeleted(UserModels.GetValidUserWithAccount(1))
+                .SetUser(UserModels.GetValidUserWithAccount(1))
                 .Build();
 
             Assert.AreEqual(collaboration.Id, viewModel.ContextId);
-        }
-
-        /// <summary>
-        /// Ensures that when you call <see cref="AssignNewCollaborationOriginatorViewModelBuilder.Build"/>, given all the correct parameters, it returns a built <see cref="AssignNewUserViewModel"/> with the <see cref="SelectList"/> built as well.
-        /// </summary>
-        [TestMethod]
-        public void Build_GivenAllParameters_BuildsViewModelSelectList()
-        {
-            var user = UserModels.GetValidUserWithAccount(1);
-            var viewModel = new AssignNewCollaborationOriginatorViewModelBuilder(_mockDeleteUserService.Object)
-                .SetCollaboration(DocumentCollaborationModels.GetCollaboration(DateTime.Today))
-                .SetUserBeingDeleted(user)
-                .Build();
-
-            Assert.IsNotNull(viewModel.NewUsers);
         }
 
         /// <summary>

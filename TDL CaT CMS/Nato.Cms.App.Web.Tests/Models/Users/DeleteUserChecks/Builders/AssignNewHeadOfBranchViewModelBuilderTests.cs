@@ -117,22 +117,5 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
                 .Build();
             Assert.AreEqual(viewModel.ContextId, branch.Id);
         }
-
-        /// <summary>
-        /// Ensures that when calling <see cref="AssignNewHeadOfBranchViewModelBuilder"/>, given all the correct parameters, it returns a built <see cref="AssignNewUserViewModel"/> with the <see cref="SelectList"/> set.
-        /// </summary>
-        [TestMethod]
-        public void Build_GivenAllParameters_BuildsViewModelSelectList()
-        {
-            var branch = new Branch()
-            {
-                Name = "W3C"
-            };
-            var viewModel = new AssignNewHeadOfBranchViewModelBuilder(_mockUserService.Object)
-                .SetUserBeingDeleted(UserModels.GetValidUserWithAccount(1))
-                .SetBranch(branch)
-                .Build();
-            Assert.IsNotNull(viewModel.NewUsers);
-        }
     }
 }

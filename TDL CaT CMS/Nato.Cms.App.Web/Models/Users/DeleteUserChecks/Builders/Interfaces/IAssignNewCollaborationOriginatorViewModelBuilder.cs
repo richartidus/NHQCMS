@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// </summary>
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         /// <returns>This builder.</returns>
-        IAssignNewCollaborationOriginatorViewModelBuilder SetUserBeingDeleted(User user);
+        IAssignNewCollaborationOriginatorViewModelBuilder SetUser(User user);
 
         /// <summary>
         /// Method for setting the <see cref="DocumentCollaboration"/> to reassign the <see cref="DocumentCollaboration.OriginatorUser"/> for.

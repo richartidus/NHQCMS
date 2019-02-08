@@ -69,10 +69,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         /// <summary>
         /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
         /// </summary>
-        /// <param name="imsDocument">The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.</param>
-        /// <param name="user">The <see cref="User"/> being deleted.</param>
-        /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="ImsDocument.OriginatingUser"/>.</returns>
-        List<User> GetUsersForNewDocumentOriginator(ImsDocument imsDocument, User user);
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentReviewerRequest"/> for.</param>
+        /// <returns>A built <see cref="DeleteUserDocumentReviewerRequest"/>.</returns>
+        DeleteUserDocumentReviewerRequest GetDocumentReviewerRequest(User user);
 
         /// <summary>
         /// Method for assigning a new document originator user.
@@ -110,14 +109,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         /// <param name="user">The user to get all the documents that they are the originator of.</param>
         /// <returns>All the documents that the given user is the originator of.</returns>
         IEnumerable<ImsDocument> GetOriginatorUserDocuments(User user);
-
-        /// <summary>
-        /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="DocumentCollaboration.OriginatorUser"/>.
-        /// </summary>
-        /// <param name="collaboration">The <see cref="DocumentCollaboration"/> to assign a new <see cref="DocumentCollaboration.OriginatorUser"/>.</param>
-        /// <param name="user">The <see cref="User"/> being deleted.</param>
-        /// <returns>A list of eligible <see cref="User"/>s to be the new <see cref="DocumentCollaboration.OriginatorUser"/>.</returns>
-        IEnumerable<User> GetUsersForNewCollaborationOriginator(DocumentCollaboration collaboration, User user);
 
         /// <summary>
         /// Method for deleting a <see cref="User"/>.

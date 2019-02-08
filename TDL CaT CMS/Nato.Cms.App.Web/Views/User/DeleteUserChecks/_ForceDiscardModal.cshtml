@@ -13,16 +13,16 @@
 <div class="modal-footer">
     @Ajax.ModalLink(
         "Cancel",
-        $"Delete User Checks",
+        "Delete User Checks",
         "DeleteUserChecks",
         "DeleteUser",
-        new { id = Model.CheckedOutUserId },
+        new { userId = Model.CheckedOutUserId },
         new { @class = "btn btn-default" },
         AjaxModalSize.Large)
 
     @Ajax.ModalLink(
         "Discard Check Out",
-        $"Delete User Checks",
+        "Delete User Checks",
         "ForceCheckOutDocument",
         "DeleteUser",
         new { documentId = Model.DocumentId, userId = Model.CheckedOutUserId },

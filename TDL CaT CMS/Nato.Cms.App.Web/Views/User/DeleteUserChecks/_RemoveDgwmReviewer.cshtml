@@ -1,0 +1,31 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentReviewerItemViewModel
+@Html.HiddenFor(model => model.UserId)
+@Html.HiddenFor(model => model.ReviewLineId)
+
+<div class="modal-body">
+    <div class="row-fluid">
+        <div class="alert alert-info" role="alert" aria-describedby="alert">
+            <span class="glyphicon glyphicon-info-sign"></span> Are you sure you wish to remove this review line from the workflow on document: @Model.DocumentNumber?
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+        "Cancel",
+        "Delete User Checks",
+        "DeleteUserChecks",
+        "DeleteUser",
+        new { userId = Model.UserId },
+        new { @class = "btn btn-default" },
+        AjaxModalSize.Large)
+
+    @Ajax.ModalLink(
+        "Remove",
+        "Delete User Checks",
+        "RemoveDgwmReviewer",
+        "DeleteUser",
+        new { reviewLineId = Model.ReviewLineId },
+        new { @class = "btn btn-danger" },
+        AjaxModalSize.Large)
+</div>

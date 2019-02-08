@@ -28,6 +28,8 @@ function AjaxPanel(panelElement, title, endpoint) {
         /// <summary>Begins the AJAX call to load the content of the panel from the server.</summary>
         /// <param name="requestData" type="Object">Data to send in the GET request to the server.</param>
 
+        $.ajaxSetup({ async: true });
+
         // Ensure no other requests are already running.
         this.cancelXhr();
 
@@ -48,6 +50,7 @@ function AjaxPanel(panelElement, title, endpoint) {
         /// <param name="response" type="String">The data returned from the server.</param>
 
         _self.setPanelHtml(response);
+        _self.cancelXhr();
     };
 
     this.cancelXhr = function () {

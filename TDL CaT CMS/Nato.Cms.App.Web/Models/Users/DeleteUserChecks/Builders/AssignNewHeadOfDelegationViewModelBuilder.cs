@@ -90,38 +90,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                 UserId = _user.Id,
                 ContextId = _group.Id
             };
-            _modelBeingBuilt.NewUsers = BuildSelectList();
 
             return _modelBeingBuilt;
-        }
-
-        /// <summary>
-        /// Method for building the <see cref="SelectList"/> of new <see cref="User"/>s to assign.
-        /// </summary>
-        /// <returns>A built <see cref="SelectList"/> of new <see cref="User"/>(s) to select.</returns>
-        private SelectList BuildSelectList()
-        {
-            var eligibleUsers = _userService.GetAll()
-                .ToList()
-                .Where(user => user.IsNatoSupportStaff()
-                && user != _user
-                && _accountService.IsUserLastInRoleForGivenGroup(user, AccountRole.GroupManager, _group) == false);
-
-            if (eligibleUsers.Count() > 0)
-            {
-                _modelBeingBuilt.HasEligibleUsers = true;
-            }
-
-            var usersToSelect = eligibleUsers
-                .Select(
-                user =>
-                new
-                {
-                    user.Id,
-                    user.DisplayName
-                });
-
-            return new SelectList(usersToSelect, "Id", "DisplayName");
         }
 
         /// <summary>

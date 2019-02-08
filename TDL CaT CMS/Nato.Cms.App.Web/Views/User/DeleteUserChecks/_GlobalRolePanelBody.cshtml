@@ -15,7 +15,7 @@
                     "AssignNewGlobalRoleUser",
                     "DeleteUser",
                     new { userId = Model.UserId, context = AssignNewUserContext.NewDirector },
-                    new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
+                    new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
         </div>
     }
     else
@@ -37,7 +37,7 @@
                 "AssignNewGlobalRoleUser",
                 "DeleteUser",
                 new { userId = Model.UserId, context = AssignNewUserContext.NewDeputyDirector },
-                new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
         </div>
     }
     else
@@ -58,7 +58,7 @@
                 "AssignNewGlobalRoleUser",
                 "DeleteUser",
                 new { userId = Model.UserId, context = AssignNewUserContext.NewNationalCoViceChairman },
-                new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
         </div>
     }
     else
@@ -79,7 +79,7 @@
                 "AssignNewGlobalRoleUser",
                 "DeleteUser",
                 new { userId = Model.UserId, context = AssignNewUserContext.NewDgims },
-                new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
         </div>
     }
     else
@@ -100,7 +100,7 @@
                 "AssignNewGlobalRoleUser",
                 "DeleteUser",
                 new { userId = Model.UserId, context = AssignNewUserContext.NewiHubPublisher },
-                new { @class = "btn pull-right btn-sm btn-danger middle alert-button" })
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
         </div>
     }
     else
@@ -110,3 +110,9 @@
         </div>
     }
 </div>
+
+<script type="text/javascript">
+    function cancelAjaxRequests() {
+        $(document).trigger('deleteUserCancelRequest');
+    }
+</script>
