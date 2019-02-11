@@ -6,6 +6,7 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Nations;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -88,7 +89,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
-            var model = view.Model as NationViewModel;
+            var model = view.Model as NationItemViewModel;
 
             Assert.IsNotNull(model);
             var isEmpty = model.Id == default(int) && model.Name == default(string) &&
@@ -104,7 +105,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void NewActionModelSupplied_Test()
         {
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "UK",
@@ -132,7 +133,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void NewActionFailValidation_Test()
         {
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Communities = new List<CheckableListTableViewModel>()
                 {
@@ -157,13 +158,20 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void IndexAction_Test()
         {
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+            mockRepositoryFacade.RegisterMockRepository(userRepo.Object);
             var controller = NewNationController(mockRepositoryFacade.Object);
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
-            var model = view.Model as IEnumerable<NationViewModel>;
+            var model = view.Model as NationViewModel;
             Assert.IsNotNull(model);
-            Assert.AreEqual(5, model.Count());
+            Assert.AreEqual(5, model.Nations.Count());
         }
 
         /// <summary>
@@ -172,7 +180,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void UpdateNation_Test()
         {
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Id = 1,
                 Name = "United Kingdom",
@@ -202,7 +210,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void UpdateNationModelFailsValidation_Test()
         {
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Communities = new List<CheckableListTableViewModel>()
                 {
@@ -235,7 +243,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Setup(service => service.Update(It.IsAny<Nation>(), It.IsAny<string>()))
                 .Throws<ModelInvalidException>();
 
-            var viewModel = new NationViewModel()
+            var viewModel = new NationItemViewModel()
             {
                 Id = 1,
                 Name = "Test",

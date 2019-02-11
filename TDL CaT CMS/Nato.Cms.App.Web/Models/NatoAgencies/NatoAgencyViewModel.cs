@@ -1,43 +1,40 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.NatoAgencies
 {
     /// <summary>
-    /// View model for the NATO agency object
+    /// View model for viewing all the <see cref="NatoAgency"/>s.
     /// </summary>
     public class NatoAgencyViewModel
     {
         /// <summary>
-        /// Gets or sets the Id of the view model.
+        /// Initializes a new instance of the <see cref="NatoAgencyViewModel"/> class.
         /// </summary>
-        public int Id { get; set; }
+        /// <param name="agencies">The agencies to display.</param>
+        public NatoAgencyViewModel(IEnumerable<NatoAgencyItemViewModel> agencies)
+        {
+            Agencies = agencies
+                ?? throw new ArgumentNullException(nameof(agencies), "Cannot be null");
+        }
 
         /// <summary>
-        /// Gets or sets the name of the view model.
+        /// Initializes a new instance of the <see cref="NatoAgencyViewModel"/> class.
         /// </summary>
-        [Required]
-        [MaxLength(NatoWorkingStructure.NameMaxLength)]
-        public string Name { get; set; }
+        /// <remarks>Required for EF model binding.</remarks>
+        public NatoAgencyViewModel()
+        {
+        }
 
         /// <summary>
-        /// Gets or sets the Id of the <see cref="NatoBody"/> associated with the <see cref="NatoAgency"/>.
+        /// Gets the agencies to display.
         /// </summary>
-        [Required]
-        [DisplayName("Senior Body")]
-        public int SeniorBodyId { get; set; }
+        public IEnumerable<NatoAgencyItemViewModel> Agencies { get; private set; }
 
         /// <summary>
-        /// Gets or sets the name of the <see cref="NatoBody"/> associated with the <see cref="NatoAgency"/>.
+        /// Gets or sets a value indicating whether the current user is a super user.
         /// </summary>
-        [DisplayName("Senior Body")]
-        public string SeniorBodyName { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of <see cref="NatoBody"/> entities.
-        /// </summary>
-        public SelectList NatoBodies { get; set; }
+        public bool IsSuperUser { get; set; }
     }
 }

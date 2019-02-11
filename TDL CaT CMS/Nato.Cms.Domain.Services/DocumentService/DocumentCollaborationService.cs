@@ -28,6 +28,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ICollaborationMailSender _collaborationMailSender;
 
         /// <summary>
+        /// Service for interaction with <see cref="Document.Revisions"/>.
+        /// </summary>
+        private readonly IDocumentRevisionService _documentRevisionService;
+
+        /// <summary>
         /// Used for logging messages.
         /// </summary>
         private readonly ILogger _logger;
@@ -38,16 +43,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
+        /// <param name="documentRevisionService">Service for interaction with <see cref="Document.Revisions"/>.</param>
         public DocumentCollaborationService(
             UnitOfWork unitOfWork,
             ICollaborationMailSender mailSender,
-            ILogger logger)
+            ILogger logger,
+            IDocumentRevisionService documentRevisionService)
             : base(unitOfWork)
         {
             _collaborationMailSender = mailSender
                 ?? throw new ArgumentNullException(nameof(mailSender), "Cannot be null.");
             _logger = logger
                 ?? throw new ArgumentNullException(nameof(logger), "Cannot be null.");
+            _documentRevisionService = documentRevisionService
+                ?? throw new ArgumentNullException(nameof(documentRevisionService), "Cannot be null");
         }
 
         /// <summary>
@@ -148,10 +157,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="currentUser">The current user performing the action.</param>
         public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason, User currentUser = null)
         {
+            documentCollaboration.EnsureNotNull(nameof(documentCollaboration));
+
             using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
+                    if (_documentRevisionService.DraftCheckedOut(documentCollaboration.Revision) &&
+                        _documentRevisionService.DraftCheckedOutTo(documentCollaboration.Revision) != documentCollaboration.OriginatorUser)
+                    {
+                        _documentRevisionService.DraftCheckOutForceDiscard(documentCollaboration.Revision);
+                    }
+
                     documentCollaboration.Revision.SetToDraft();
                     documentCollaboration.EndDate = DateTime.UtcNow;
 

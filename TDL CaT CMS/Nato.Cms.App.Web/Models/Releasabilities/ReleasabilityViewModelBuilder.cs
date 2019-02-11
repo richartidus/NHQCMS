@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.App.Web.Models.Releasabilities
 {
     /// <summary>
-    /// Builder for constructing <see cref="ReleasabilityViewModel"/> entities.
+    /// Builder for constructing <see cref="ReleasabilityItemViewModel"/> entities.
     /// </summary>
     public class ReleasabilityViewModelBuilder
     {
@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// <summary>
         /// Existing view model to base the new view model on.
         /// </summary>
-        private ReleasabilityViewModel _existingModel;
+        private ReleasabilityItemViewModel _existingModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityViewModelBuilder"/> class.
@@ -49,17 +49,17 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// </summary>
         /// <param name="existingModel">Existing model.</param>
         /// <returns>The current builder object.</returns>
-        public ReleasabilityViewModelBuilder WithViewModel(ReleasabilityViewModel existingModel)
+        public ReleasabilityViewModelBuilder WithViewModel(ReleasabilityItemViewModel existingModel)
         {
             _existingModel = existingModel;
             return this;
         }
 
         /// <summary>
-        /// Builds a new <see cref="ReleasabilityViewModel"/>.
+        /// Builds a new <see cref="ReleasabilityItemViewModel"/>.
         /// </summary>
-        /// <returns>A new <see cref="ReleasabilityViewModel"/>.</returns>
-        public ReleasabilityViewModel Build()
+        /// <returns>A new <see cref="ReleasabilityItemViewModel"/>.</returns>
+        public ReleasabilityItemViewModel Build()
         {
             var releasabilitiesMembersViewModel = _releasabilityMembersViewModelBuilder
                 .SetExistingReleasability(_releasability)
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
                 .SetForceEditorUsersNationality(false)
                 .Build();
 
-            return new ReleasabilityViewModel
+            return new ReleasabilityItemViewModel
             {
                 Id = _releasability == null ? default(int) : _releasability.Id,
                 Name = GetReleasabilityName(),
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         }
 
         /// <summary>
-        /// Gets the name to use for <see cref="ReleasabilityViewModel.Name"/>.
+        /// Gets the name to use for <see cref="ReleasabilityItemViewModel.Name"/>.
         /// </summary>
         /// <returns>Name to use.</returns>
         private string GetReleasabilityName()

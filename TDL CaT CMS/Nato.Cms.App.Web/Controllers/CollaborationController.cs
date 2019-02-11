@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
-        /// Document service the controller will use
+        /// Document service the controller will use.
         /// </summary>
         private readonly IDocumentCollaborationService _collaborationService;
 
@@ -385,7 +385,8 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentId = document.Id
             };
 
-            if (IsRevisionCheckedOut(revision))
+            if (IsRevisionCheckedOut(revision) &&
+                GetDocumentCheckedOutTo(document.GetUnpublishedRevision()) != GetCurrentUser())
             {
                 result = PartialView("_StopCollaborationRevisionCheckedOutModal", viewModel);
             }
@@ -414,6 +415,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Stops the collaboration and produces an appropriate action result.
         /// </summary>
         /// <param name="id">Document Id.</param>
+        /// <returns>A redirect result.</returns>
         public RedirectToRouteResult Stop(int id)
         {
             RequireUserCanStartCollaboration(id);
@@ -421,7 +423,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Document>().Get(id);
-                if (IsRevisionCheckedOut(document.GetUnpublishedRevision()))
+                if (IsRevisionCheckedOut(document.GetUnpublishedRevision()) &&
+                    GetDocumentCheckedOutTo(document.GetUnpublishedRevision()) != GetCurrentUser())
                 {
                     _documentRevisionService.DraftCheckOutForceDiscard(document.GetUnpublishedRevision(), GetCurrentUser());
                 }
@@ -530,13 +533,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Query method that determines if current user can perform collaboration on a document.
+        /// Query method that determines if current <see cref="User"/> can perform collaboration on a <see cref="Document"/>.
         /// </summary>
-        /// <param name="document"></param>
-        /// <returns></returns>
+        /// <param name="document">The <see cref="Document"/> to check.</param>
+        /// <returns>True if the current <see cref="User"/> can start a <see cref="DocumentCollaboration"/> on the given <see cref="Document"/></returns>
         protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
         {
             return document.CanStartCollaborationOnDocument(GetCurrentUser());
+        }
+
+        /// <summary>
+        /// Method for getting the <see cref="User"/> that the <see cref="Document"/> is checked out to.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to check.</param>
+        /// <returns>The <see cref="User"/> that the <see cref="Document"/> is checked out to or null if the <see cref="Document"/> is not checked out.</returns>
+        private User GetDocumentCheckedOutTo(Revision revision)
+        {
+            return _documentRevisionService.DraftCheckedOutTo(revision);
         }
 
         /// <summary>

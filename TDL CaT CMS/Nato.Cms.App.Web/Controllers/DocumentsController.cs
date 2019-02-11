@@ -305,6 +305,15 @@ namespace Nato.Cms.App.Web.Controllers
                     };
                     result = errorView.ErrorViewResult;
                 }
+                else if (exception.ServerErrorCode == SharePointErrorCode.CouldNotSyncMetadata)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Document Not Checked In",
+                        Message = "The document is not conformant to metadata tags required."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
                 else
                 {
                     throw;
@@ -606,7 +615,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult DeleteDraftForDocument(int documentId)
         {
-            var document = GetRepository<Document>().Get(documentId);
+            var document = UnitOfWork.GetRepository<Document>().Get(documentId);
             var returnResult = PartialView("DeleteDraftModal/DeleteDraftModalSuccess");
 
             var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());

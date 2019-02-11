@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
         /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
-        void SetDocumentAnnexesEnclosurse(Ac322Document documentWithAnnexesEnclosures);
+        void SetDocumentAnnexesEnclosures(Ac322Document documentWithAnnexesEnclosures);
 
         /// <summary>
         /// Sets the HeaderLogo metadata.

@@ -15,10 +15,9 @@ namespace Nato.Cms.App.Web.Models.Branches
         /// <param name="branch">The <see cref="Branch"/> to build the view model with.</param>
         public BranchViewModel(Branch branch)
         {
-            if (branch == null)
-            {
-                throw new ArgumentNullException(nameof(branch), "Cannot be null.");
-            }
+            Branches = branches
+                ?? throw new ArgumentNullException(nameof(branches), "Cannot be null.");
+        }
 
             Id = branch.Id;
             Name = branch.Name;
@@ -38,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Branches
         /// <summary>
         /// Gets or sets the Id of the <see cref="Branch"/>.
         /// </summary>
-        public int? Id { get; set; }
+        public IEnumerable<BranchItemViewModel> Branches { get; private set; }
 
         /// <summary>
         /// Gets the name of the <see cref="Branch.BranchHead"/>.

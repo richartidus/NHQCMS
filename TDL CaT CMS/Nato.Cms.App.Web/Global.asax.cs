@@ -1,12 +1,17 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Reflection;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
+using System.Web.Security;
 using Nato.Cms.App.Web.App_Start;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserSessionService;
+using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
 using Ninject;
 using Ninject.Web.Common;
 using Ninject.Web.Mvc.FilterBindingSyntax;
@@ -19,16 +24,79 @@ namespace Nato.Cms.App.Web
     public class MvcApplication : NinjectHttpApplication
     {
         /// <summary>
+        /// Authenticates a user.
+        /// Fired when the security module has established the current user's identity as valid. At this point, the user's credentials have been validated.
+        /// </summary>
+        /// <param name="sender">http application object.</param>
+        /// <param name="e">events data.</param>
+        protected void Application_AuthenticateRequest(object sender, EventArgs e)
+        {
+            var user = User;
+
+            // If user is not authenticated via cookie return. Form auth will invoke default policy for anonymous users.
+            if (user == null)
+            {
+                return;
+            }
+
+            // Intrinsic User object exists for current request - valid cookie provided.
+            // Additional check if user session exists in the database needs to be performed before allowing any further access.
+            // First create pipeline to database.
+            CmsDbContextFactory contentFactory = new CmsDbContextFactory();
+            CmsDbContext databaseContext = contentFactory.Create();
+            UnitOfWork unitOfWork = new UnitOfWork(databaseContext);
+            IUserSessionService userSessionService = new UserSessionService(unitOfWork);
+
+            // Check if user has existing session in the database.
+            FormsIdentity formsIdentity = user.Identity as FormsIdentity;
+            int userSessionID = int.Parse(formsIdentity.Ticket.UserData);
+            UserSession validSession = new UserSession();
+            try
+            {
+                validSession = userSessionService.Get(userSessionID);
+                if (validSession.Id != 0)
+                {
+                    // valid session exists - return and allow access.
+                    return;
+                }
+            }
+
+            // If user session doesn't exist in the database exception will be thrown by repository.
+            catch (Exception)
+            {
+                // no valid session - invalidate user access and redirect to login page.
+                Response.Clear();
+                Response.Redirect(FormsAuthentication.LoginUrl, true);
+            }
+        }
+
+        /// <summary>
         /// Called when the application is started.
         /// </summary>
         protected override void OnApplicationStarted()
         {
             base.OnApplicationStarted();
+            MvcHandler.DisableMvcResponseHeader = true;
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
             HangfireBootstrapper.Instance.Start();
+        }
+
+        /// <summary>
+        /// Removes server header.
+        /// </summary>
+        /// <param name="sender">http application object.</param>
+        /// <param name="e">events data.</param>
+        protected void Application_PreSendRequestHeaders(object sender, EventArgs e)
+        {
+            var app = sender as HttpApplication;
+            if (app != null &&
+                app.Context != null)
+            {
+                app.Context.Response.Headers.Remove("Server");
+            }
         }
 
         /// <summary>
@@ -72,6 +140,20 @@ namespace Nato.Cms.App.Web
         protected void Application_EndRequest()
         {
             var context = new HttpContextWrapper(Context);
+
+            // this code will mark the forms authentication cookie and the
+            // session cookie as Secure.
+            if (Response.Cookies.Count > 0)
+            {
+                foreach (var cookieName in Response.Cookies.AllKeys)
+                {
+                    if (cookieName == System.Web.Security.FormsAuthentication.FormsCookieName ||
+                        cookieName.ToLower() == "asp.net_sessionid")
+                    {
+                        Response.Cookies[cookieName].Secure = true;
+                    }
+                }
+            }
 
             // If this is an AJAX request, and it is currently returning 302 Redirect,
             // this actually needs to return 401 Unauthorized for the login page to be correctly displayed.

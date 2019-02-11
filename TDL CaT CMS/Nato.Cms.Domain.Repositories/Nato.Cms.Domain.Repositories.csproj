@@ -201,6 +201,14 @@
     <Compile Include="Migrations\201810250832066_UpdateViewConfiguration.Designer.cs">
       <DependentUpon>201810250832066_UpdateViewConfiguration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201901291408098_AddUserSessionTable.cs" />
+    <Compile Include="Migrations\201901291408098_AddUserSessionTable.Designer.cs">
+      <DependentUpon>201901291408098_AddUserSessionTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs" />
+    <Compile Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.Designer.cs">
+      <DependentUpon>201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201901140954512_CreateArchivedUserDetailsTable.cs" />
     <Compile Include="Migrations\201901140954512_CreateArchivedUserDetailsTable.Designer.cs">
       <DependentUpon>201901140954512_CreateArchivedUserDetailsTable.cs</DependentUpon>
@@ -252,7 +260,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\AgendaMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
-    <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
     <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
@@ -285,6 +293,7 @@
     <Compile Include="ModelMapping\ChangeProposalMap.cs" />
     <Compile Include="ModelMapping\CommentSheetMap.cs" />
     <Compile Include="ModelMapping\DocumentMap.cs" />
+    <Compile Include="ModelMapping\UserSessionMap.cs" />
     <Compile Include="ModelMapping\Voting\RevisionVotingPeriodLinkMap.cs" />
     <Compile Include="ModelMapping\FileTypeMap.cs" />
     <Compile Include="ModelMapping\MeetingMap.cs" />
@@ -440,6 +449,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201810250832066_UpdateViewConfiguration.resx">
       <DependentUpon>201810250832066_UpdateViewConfiguration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201901291408098_AddUserSessionTable.resx">
+      <DependentUpon>201901291408098_AddUserSessionTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.resx">
+      <DependentUpon>201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201901140954512_CreateArchivedUserDetailsTable.resx">
       <DependentUpon>201901140954512_CreateArchivedUserDetailsTable.cs</DependentUpon>

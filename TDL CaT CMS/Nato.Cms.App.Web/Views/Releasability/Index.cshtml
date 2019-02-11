@@ -1,23 +1,33 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.Releasabilities.ReleasabilityViewModel>
+﻿@model Nato.Cms.App.Web.Models.Releasabilities.ReleasabilityViewModel
 
 @{
-    ViewBag.Title = "Releasability Management";
+    if (Model.IsSuperUser)
+    {
+        ViewBag.Title = "Releasability Management";
+    }
+    else
+    {
+        ViewBag.Title = "Releasabilities";
+    }
 }
 
 <div class="row-fluid">
     <h2 class="inline-block">@ViewBag.Title</h2>
-    <div class="pull-right btn-toolbar">
-        <div class="btn-group">
-            @Html.ActionLink("New", "New", null, new { @class = "btn btn-primary" })
+    @if (Model.IsSuperUser)
+    {
+        <div class="pull-right btn-toolbar">
+            <div class="btn-group">
+                @Html.ActionLink("New", "New", null, new { @class = "btn btn-primary" })
+            </div>
+            <div class="btn-group">
+                @Html.ActionLink("View Archived", "Archived", null, new { @class = "btn btn-default" })
+            </div>
         </div>
-        <div class="btn-group">
-            @Html.ActionLink("View Archived", "Archived", null, new { @class = "btn btn-default" })
-        </div>
-    </div>
+    }
 </div>
 
 <div class="row-fluid">
-    @if (Model.Any() == false)
+    @if (Model.Releasabilities.Any() == false)
     {
         <div class="alert alert-info" role="alert">
             <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
@@ -30,20 +40,30 @@
         <table class="table table-hover table-middle sortable-table">
             <thead>
             <tr>
-                <th>@Html.DisplayNameFor(model => model.Name)</th>
-                <th class="dt-no-sort"></th>
+                <th>@Html.DisplayNameFor(model => model.Releasabilities.First().Name)</th>
+                @if (Model.IsSuperUser)
+                {
+                    <th class="dt-no-sort"></th>
+                }
             </tr>
             </thead>
 
             <tbody>
-            @foreach (var item in Model)
+            @foreach (var item in Model.Releasabilities)
             {
                 if (item.CanModify)
                 {
-                    <tr>
+                <tr>
+                    @if (Model.IsSuperUser)
+                    {
                         <td>@Html.ActionLink(item.Name, "Update", new { item.Id })</td>
                         <td class="text-right">@Html.ActionLink("Archive", "Archive", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
-                    </tr>
+                    }
+                    else
+                    {
+                        <td>@item.Name</td>
+                    }
+                </tr>
                 }
             }
             </tbody>

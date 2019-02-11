@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Repositories;
 namespace Nato.Cms.App.Web.Models.Nations
 {
     /// <summary>
-    /// Builder for constructing <see cref="Nation"/> objects from <see cref="NationViewModel"/>.
+    /// Builder for constructing <see cref="Nation"/> objects from <see cref="NationItemViewModel"/>.
     /// </summary>
     public class NationDomainModelBuilder
     {
@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models.Nations
         /// <summary>
         /// The view model that the <see cref="Nation"/> will be constructed from.
         /// </summary>
-        private NationViewModel _viewModel;
+        private NationItemViewModel _viewModel;
 
         /// <summary>
         /// The domain model that the <see cref="Nation"/> will be constructed from.
@@ -42,11 +42,11 @@ namespace Nato.Cms.App.Web.Models.Nations
         }
 
         /// <summary>
-        /// Set the <see cref="NationViewModel"/> model.
+        /// Set the <see cref="NationItemViewModel"/> model.
         /// </summary>
         /// <param name="viewModel">The model to set.</param>
-        /// <returns>The builder, with the <see cref="NationViewModel"/> model set.</returns>
-        public NationDomainModelBuilder WithViewModel(NationViewModel viewModel)
+        /// <returns>The builder, with the <see cref="NationItemViewModel"/> model set.</returns>
+        public NationDomainModelBuilder WithViewModel(NationItemViewModel viewModel)
         {
             _viewModel = viewModel;
 

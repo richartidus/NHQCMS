@@ -38,13 +38,13 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// <summary>
         /// Method for updating all the global cms roles in all current workflows.
         /// </summary>
-        public void UpdateGlobalCmsRoles()
+        public void UpdateGlobalNhqc3sRoles()
         {
             var workflows = GetAll()
                 .Where(workflow => workflow.State != DgwmWorkflowState.Closed)
                 .ToList();
 
-            var globalCmsRoleUsers = UnitOfWork.GetRepository<CmsGlobalRole>()
+            var globalNhqc3sRoleUsers = UnitOfWork.GetRepository<Nhqc3sGlobalRole>()
                 .UnderlyingDbSet()
                 .Where(role => role.Role != GlobalRole.iHubPublishing)
                 .ToList();
@@ -55,10 +55,10 @@ namespace Nato.Cms.Domain.Services.DGWM
                 {
                     var reviewLinesToUpdate = workflow.ReviewerLines;
 
-                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.DeputyDirector, GlobalRole.DeputyDirector);
-                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.NationalCoViceChairman, GlobalRole.NationalCoViceChairman);
-                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Director, GlobalRole.Director);
-                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Dgims, GlobalRole.Dgims);
+                    UpdateReviewGlobalRoles(globalNhqc3sRoleUsers, reviewLinesToUpdate, DgwmReviewerType.DeputyDirector, GlobalRole.DeputyDirector);
+                    UpdateReviewGlobalRoles(globalNhqc3sRoleUsers, reviewLinesToUpdate, DgwmReviewerType.NationalCoViceChairman, GlobalRole.NationalCoViceChairman);
+                    UpdateReviewGlobalRoles(globalNhqc3sRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Director, GlobalRole.Director);
+                    UpdateReviewGlobalRoles(globalNhqc3sRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Dgims, GlobalRole.Dgims);
 
                     workflow.ReviewerLines = reviewLinesToUpdate;
 
@@ -176,12 +176,12 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// <summary>
         /// Method for updating the global cms roles for workflows.
         /// </summary>
-        /// <param name="globalCmsRoleUsers">The global role users.</param>
+        /// <param name="nhqc3sglobalRoleUsers">The global role users.</param>
         /// <param name="reviewLinesToUpdate">The review lines to update.</param>
         /// <param name="reviewerType">The reviewer type.</param>
         /// <param name="globalRole">The global role.</param>
         private void UpdateReviewGlobalRoles(
-            List<CmsGlobalRole> globalCmsRoleUsers,
+            List<Nhqc3sGlobalRole> nhqc3sglobalRoleUsers,
             ICollection<DgwmWorkflowReviewLine> reviewLinesToUpdate,
             DgwmReviewerType reviewerType,
             GlobalRole globalRole)
@@ -191,7 +191,7 @@ namespace Nato.Cms.Domain.Services.DGWM
             // Reviewers can be removed from roles, so only update if the line has a reviewer assigned.
             if (reviewLineForRole?.Reviewer != null)
             {
-                var user = UnitOfWork.GetRepository<User>().Get(globalCmsRoleUsers.Single(role => role.Role == globalRole).UserId.Value);
+                var user = UnitOfWork.GetRepository<User>().Get(nhqc3sglobalRoleUsers.Single(role => role.Role == globalRole).UserId.Value);
                 reviewLineForRole.Reviewer = user;
             }
         }

@@ -25,6 +25,11 @@ namespace Nato.Cms.App.Web.Models.Permissions
         public MatrixTableEditorModel PermissionsMatrix { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the current <see cref="User"/> is a super user.
+        /// </summary>
+        public bool IsSuperUser { get; set; }
+
+        /// <summary>
         /// Gets selected matrix permissions as GlobalPermission domain objects.
         /// </summary>
         public IEnumerable<GlobalPermission> SelectedGlobalPermissions

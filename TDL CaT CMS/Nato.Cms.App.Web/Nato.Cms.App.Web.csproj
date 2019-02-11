@@ -76,14 +76,14 @@
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Hangfire.Core, Version=1.6.14.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Hangfire.Core.1.6.14\lib\net45\Hangfire.Core.dll</HintPath>
+    <Reference Include="Hangfire.Core, Version=1.6.21.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Hangfire.Core.1.6.21\lib\net45\Hangfire.Core.dll</HintPath>
     </Reference>
     <Reference Include="Hangfire.Ninject, Version=1.2.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Hangfire.Ninject.1.2.0\lib\net45\Hangfire.Ninject.dll</HintPath>
     </Reference>
-    <Reference Include="Hangfire.SqlServer, Version=1.6.14.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Hangfire.SqlServer.1.6.14\lib\net45\Hangfire.SqlServer.dll</HintPath>
+    <Reference Include="Hangfire.SqlServer, Version=1.6.21.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Hangfire.SqlServer.1.6.21\lib\net45\Hangfire.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
@@ -262,6 +262,11 @@
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
+    <Compile Include="Models\Branch\BranchViewModel.cs" />
+    <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleItemViewModel.cs" />
+    <Compile Include="Models\Communities\CommunityViewModel.cs" />
+    <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
     <Compile Include="Models\DocumentReview\CancelWorkflowViewModel.cs" />
     <Compile Include="Models\Documents\DocumentsUnderCommentOrSilenceViewModel.cs" />
     <Compile Include="Models\Documents\ShowHideImsDocumentViewModel.cs" />
@@ -286,7 +291,7 @@
     <Compile Include="Controllers\CalendarController.cs" />
     <Compile Include="Controllers\ChangeProposalConverterController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
-    <Compile Include="Controllers\CmsGlobalRoleController.cs" />
+    <Compile Include="Controllers\Nhqc3sGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\DocumentActionCommentController.cs" />
     <Compile Include="Controllers\MultinationalOrganisationController.cs" />
@@ -380,7 +385,7 @@
     <Compile Include="Models\ConfigurationItems\ConfigurationItemNewViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\ArchiveDistributionListViewModel.cs" />
-    <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
+    <Compile Include="Models\DistributionLists\DistributionListItemViewModel.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListDomainModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\NewDistributionListDomainModelBuilder.cs" />
     <Compile Include="Models\DistributionLists\UpdateDistributionListViewModel.cs" />
@@ -446,7 +451,9 @@
     <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleMultipleUserViewModelBuilder.cs" />
     <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModel.cs" />
     <Compile Include="Models\Groups\AdditionalRoles\UpdateAdditionalRoleSingleUserViewModelBuilder.cs" />
+    <Compile Include="Models\Groups\GroupViewModel.cs" />
     <Compile Include="Models\Groups\Participants\ParticipantsViewModel.cs" />
+    <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceIndexViewModel.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendeeJson.cs" />
     <Compile Include="Models\MeetingAttendance\MeetingAttendanceStatusResponseViewModel.cs" />
@@ -561,11 +568,18 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\PanelPartial\AgendaSectionHeaderPartialViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\UpdateModal\UpdateAgendaSectionHeaderDomainModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\Agenda\UpdateModal\UpdateAgendaSectionHeaderViewModel.cs" />
+    <Compile Include="Models\MilitaryServices\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\MissingFile\UploadMissingFileViewModel.cs" />
+    <Compile Include="Models\MultinationalOrganisations\MultinationalOrganisationItemViewModel.cs" />
     <Compile Include="Models\MultinationalOrganisations\MultinationalOrganisationViewModel.cs" />
+    <Compile Include="Models\Nations\NationViewModel.cs" />
+    <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\NatoBodies\NatoBodyViewModel.cs" />
+    <Compile Include="Models\NatoRankTitles\NatoRankTitleViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
+    <Compile Include="Models\OfficeSymbols\OfficeSymbolViewModel.cs" />
     <Compile Include="Models\RecordActionComments\DeleteCommentModalViewModel.cs" />
     <Compile Include="Models\RecordActionComments\CommentViewModel.cs" />
     <Compile Include="Models\RecordActionComments\ManageModalViewModel.cs" />
@@ -580,7 +594,7 @@
     <Compile Include="Models\NatoAgencies\NatoAgencyViewModelBuilder.cs" />
     <Compile Include="Models\Collaborations\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoDomainModelBuilder.cs" />
-    <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoItemViewModel.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogos\ImsHeaderLogoViewModelBuilder.cs" />
     <Compile Include="Models\ImsHeaderLogos\UpdateImsHeaderLogoViewModel.cs" />
@@ -589,6 +603,7 @@
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewPaperNumberJsonRequest.cs" />
     <Compile Include="Models\OfficeSymbols\NonNatoOrganisationException.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\MissingFile\MissingFileStatesViewModel.cs" />
     <Compile Include="Models\MissingFile\RevisionFileStateViewModel.cs" />
@@ -599,6 +614,7 @@
     <Compile Include="Models\SharePointExplorer\RootFolderWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\ContentTypeWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\NodeType.cs" />
+    <Compile Include="Models\SupportStaffs\SupportStaffViewModel.cs" />
     <Compile Include="Models\Users\AccountApprovalConfirmationModel.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -618,11 +634,11 @@
     <Compile Include="Models\JoinGroupViewModel.cs" />
     <Compile Include="Models\Logs\LogsFilterViewModel.cs" />
     <Compile Include="Models\McmDocumentViewModel.cs" />
-    <Compile Include="Models\MilitaryServiceViewModel.cs" />
+    <Compile Include="Models\MilitaryServices\MilitaryServiceItemViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsChangeProposalViewModel.cs" />
     <Compile Include="Models\Nations\NationDomainModelBuilder.cs" />
-    <Compile Include="Models\Nations\NationViewModel.cs" />
-    <Compile Include="Models\Nations\NationViewModelBuilder.cs" />
+    <Compile Include="Models\Nations\NationItemViewModel.cs" />
+    <Compile Include="Models\Nations\NationItemViewModelBuilder.cs" />
     <Compile Include="Models\NavBarNotificationsViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsCommentSheetViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsDocumentViewModelBase.cs" />
@@ -653,7 +669,7 @@
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolDomainModelBuilder.cs" />
-    <Compile Include="Models\OfficeSymbols\OfficeSymbolViewModel.cs" />
+    <Compile Include="Models\OfficeSymbols\OfficeSymbolItemViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
@@ -721,7 +737,6 @@
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserCollaborationOriginatorViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserViewModel.cs" />
     <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
-    <Compile Include="Models\Users\Enums\AssignNewUserContext.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependencyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoFileServiceDependencyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
@@ -844,6 +859,10 @@
     <Content Include="Views\Documents\_BreakSilenceModal.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\MyGroupCollaborationsPartial.cshtml" />
     <Content Include="Views\Documents\_DocumentUnderCommentOrSilenceRowPartial.cshtml" />
+    <Content Include="Views\Nhqc3sGlobalRole\Index.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModelReadonly.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModelReadonly.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModelReadonly.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -1287,15 +1306,15 @@
     <Compile Include="Helpers\BundleExtensions.cs" />
     <Compile Include="Models\GroupsLogo\Logo.cs" />
     <Compile Include="Models\DgwmCommentViewModel.cs" />
-    <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
+    <Compile Include="Helpers\Nhqc3sGlobalRoleHelper.cs" />
     <Compile Include="Helpers\UserHelper.cs" />
     <Compile Include="Helpers\MeetingDatesHelper.cs" />
     <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
     <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
     <Compile Include="Models\AgreeAgendaViewModel.cs" />
     <Compile Include="Models\ChangeProposalViewModel.cs" />
-    <Compile Include="Models\CmsGlobalRoleManageViewModel.cs" />
-    <Compile Include="Models\Converters\CmsGlobalRoleConverter.cs" />
+    <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleManageViewModel.cs" />
+    <Compile Include="Models\Converters\Nhqc3sGlobalRoleConverter.cs" />
     <Compile Include="Models\Converters\DgwmWorkflowProcessConverter.cs" />
     <Compile Include="Models\Converters\DgwmWorkflowReviewLineConverter.cs" />
     <Compile Include="Models\DgwmWorkflowReviewLineViewModel.cs" />
@@ -1389,7 +1408,7 @@
     <Compile Include="Models\DocumentSearchViewModel.cs" />
     <Compile Include="Models\SearchViewModelBase.cs" />
     <Compile Include="Models\RespondActionItemViewModel.cs" />
-    <Compile Include="Models\NatoAgencies\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\NatoAgencies\NatoAgencyItemViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependencyResolver.cs" />
@@ -1397,7 +1416,7 @@
     <Compile Include="Models\ReportViewModel.cs" />
     <Compile Include="Models\SaveResultViewModel.cs" />
     <Compile Include="Models\SideBarViewModel.cs" />
-    <Compile Include="Models\SupportStaffViewModel.cs" />
+    <Compile Include="Models\SupportStaffs\SupportStaffItemViewModel.cs" />
     <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
     <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
     <Compile Include="Models\VoteResultsViewModel.cs" />
@@ -1405,7 +1424,7 @@
     <Compile Include="Models\VotingPeriodIndexViewModel.cs" />
     <Compile Include="Models\VotingPeriodViewModel.cs" />
     <Compile Include="Models\VotingResultsViewModel.cs" />
-    <Compile Include="Models\NatoBodyViewModel.cs" />
+    <Compile Include="Models\NatoBodies\NatoBodyItemViewModel.cs" />
     <Compile Include="Models\JoinGroupListViewModel.cs" />
     <Compile Include="Models\RequestAccountViewModel.cs" />
     <Compile Include="Models\Groups\Participants\ParticipantsUserViewModel.cs" />
@@ -1442,22 +1461,22 @@
     <Compile Include="Models\CommentSheetViewModel.cs" />
     <Compile Include="Models\LogInViewModel.cs" />
     <Compile Include="Models\CheckableListTableViewModel.cs" />
-    <Compile Include="Models\CommunityViewModel.cs" />
-    <Compile Include="Models\ClassificationViewModel.cs" />
+    <Compile Include="Models\Communities\CommunityItemViewModel.cs" />
+    <Compile Include="Models\Classifications\ClassificationItemViewModel.cs" />
     <Compile Include="Models\ConfigurationItemEditionViewModel.cs" />
     <Compile Include="Models\ConfigurationItemViewModel.cs" />
     <Compile Include="Models\Converters\ConfigurationItemEditionModelConverter.cs" />
     <Compile Include="Models\Converters\ConfigurationItemModelConverter.cs" />
-    <Compile Include="Models\GroupViewModel.cs" />
+    <Compile Include="Models\Groups\GroupItemViewModel.cs" />
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingListViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingViewModel.cs" />
     <Compile Include="Models\MovementHistoryViewModel.cs" />
     <Compile Include="Models\PendingAccountsViewModel.cs" />
     <Compile Include="Models\PendingAccountActionViewModel.cs" />
-    <Compile Include="Models\NatoRankTitleViewModel.cs" />
+    <Compile Include="Models\NatoRankTitles\NatoRankTitleItemViewModel.cs" />
     <Compile Include="Models\NavBarModel.cs" />
-    <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityItemViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsViewModel.cs" />
     <Compile Include="Models\Users\UserDetailsInfoViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -1847,8 +1866,8 @@
     <Content Include="Views\Classification\New.cshtml" />
     <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />
     <Content Include="Views\CloseMeeting\Success.cshtml" />
-    <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
-    <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
+    <Content Include="Views\Nhqc3sGlobalRole\Manage.cshtml" />
+    <Content Include="Views\Nhqc3sGlobalRole\_IHubPublishing.cshtml" />
     <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
     <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />

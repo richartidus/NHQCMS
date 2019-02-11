@@ -1,6 +1,13 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.Users.UserRowViewModel>
+﻿@model Nato.Cms.App.Web.Models.Users.UserViewModel
 @{
-    ViewBag.Title = "User Management";
+    if (Model.IsSuperUser)
+    {
+        ViewBag.Title = "User Management";
+    }
+    else
+    {
+        ViewBag.Title = "Users";
+    }
 }
 
 <h2>@ViewBag.Title</h2>
@@ -11,19 +18,19 @@
     <table class="table table-middle table-hover sortable-table">
         <thead>
             <tr>
-                <th>@Html.DisplayNameFor(model => model.Nation)</th>
-                <th>@Html.DisplayNameFor(model => model.Status)</th>
-                <th>@Html.DisplayNameFor(model => model.Name)</th>
-                <th>@Html.DisplayNameFor(model => model.Email)</th>
-                <th>@Html.DisplayNameFor(model => model.Phone)</th>
-                <th>@Html.DisplayNameFor(model => model.Organisation)</th>
-                <th>@Html.DisplayNameFor(model => model.Position)</th>
+                <th>@Html.DisplayNameFor(model => model.Users.First().Nation)</th>
+                <th>@Html.DisplayNameFor(model => model.Users.First().Status)</th>
+                <th>@Html.DisplayNameFor(model => model.Users.First().Name)</th>
+                <th>@Html.DisplayNameFor(model => model.Users.First().Email)</th>
+                <th>@Html.DisplayNameFor(model => model.Users.First().Phone)</th>
+                <th>@Html.DisplayNameFor(model => model.Users.First().Organisation)</th>
+                <th>@Html.DisplayNameFor(model => model.Users.First().Position)</th>
                 <th class="dt-no-sort"></th>
             </tr>
         </thead>
 
         <tbody>
-            @foreach (var user in Model)
+            @foreach (var user in Model.Users)
             {
                 <tr>
                     <td>@user.Nation</td>
@@ -34,16 +41,23 @@
                     <td>@user.Organisation</td>
                     <td>@user.Position</td>
                     <td class="text-right">
-                        <div class="btn-group">
-                            <button type="button" class="btn btn-default pull-left dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Actions <span class="caret"></span>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-right dropdown-menu-small">
-                                <li><a href="@Url.Action("CheckUserStatus", "User", new { id = user.Id })">Status</a></li>
-                                <li><a href="@Url.Action("Update", "User", new { id = user.Id })">Edit</a></li>
-                                <li><a href="@Url.Action("Details", "User", new { id = user.Id })">Details</a></li>
-                            </ul>
-                        </div>
+                        @if (Model.IsSuperUser)
+                        {
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-default pull-left dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Actions <span class="caret"></span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-right dropdown-menu-small">
+                                    <li><a href="@Url.Action("CheckUserStatus", "User", new { id = user.Id })">Status</a></li>
+                                    <li><a href="@Url.Action("Update", "User", new { id = user.Id })">Edit</a></li>
+                                    <li><a href="@Url.Action("Details", "User", new { id = user.Id })">Details</a></li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            @Html.ActionLink("Details", "Details", "User", new { @id = user.Id }, new { @class = "btn btn-default" })
+                        }
                     </td>
                 </tr>
             }

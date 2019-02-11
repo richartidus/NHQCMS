@@ -1,19 +1,33 @@
 ﻿@model Nato.Cms.App.Web.Models.Permissions.GlobalPermissionsMatrixViewModel
 @{
-    ViewBag.Title = "Permissions Matrix Management";
+    if (Model.IsSuperUser)
+    {
+        ViewBag.Title = "Permissions Matrix Management";
+    }
+    else
+    {
+        ViewBag.Title = "Permissions Matrix";
+    }
 }
 
 <h2>@ViewBag.Title</h2>
 
-@using (Html.BeginForm())
+@if (Model.IsSuperUser)
 {
-    @Html.ValidationSummary(true, "Unable to update permission matrix.", new { @class = "alert alert-danger" }, "strong")
-    @Html.AntiForgeryToken()
+    using (Html.BeginForm())
+    {
+        Html.ValidationSummary(true, "Unable to update permission matrix.", new { @class = "alert alert-danger" }, "strong");
+        Html.AntiForgeryToken();
 
-    <p>
-        <input type="submit" class="btn btn-primary" value="Save"/>
-    </p>
-    @Html.EditorFor(model => model.PermissionsMatrix)
+        <p>
+            <input type="submit" class="btn btn-primary" value="Save" />
+        </p>
+        @Html.EditorFor(model => model.PermissionsMatrix, "MatrixTableEditorModel")
+    }
+}
+else
+{
+    @Html.EditorFor(model => model.PermissionsMatrix, "MatrixTableEditorModelReadonly")
 }
 
 @section Scripts {

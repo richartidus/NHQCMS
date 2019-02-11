@@ -2,7 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.SupportStaffs;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
@@ -16,7 +16,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for managing Support Staff.
     /// </summary>
-    [RequireSuperUser]
     public class SupportStaffController : CmsController
     {
         /// <summary>
@@ -48,10 +47,16 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var supportStaffs = _supportStaffService.Get()
-                .Select(supportStaff => new SupportStaffViewModel(supportStaff));
+            var supportStaffs = _supportStaffService.GetAll()
+                .ToList()
+                .Select(supportStaff => new SupportStaffItemViewModel(supportStaff));
 
-            return View("Index", supportStaffs);
+            var viewModel = new SupportStaffViewModel(supportStaffs)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Index", viewModel);
         }
 
         /// <summary>
@@ -59,9 +64,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing the form to create a new Support Staff group.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
-            return View(new SupportStaffViewModel());
+            return View(new SupportStaffItemViewModel());
         }
 
         /// <summary>
@@ -70,8 +76,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Form data from the view.</param>
         /// <returns>View containing the saving result.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")] SupportStaffViewModel viewModel)
+        public ActionResult New([Bind(Exclude = "Id")] SupportStaffItemViewModel viewModel)
         {
             ActionResult result = View("New", viewModel);
 
@@ -96,11 +103,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing table of results.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedSupportStaff = _supportStaffService
-                .GetArchivedEntities()
-                .Select(supportStaff => new SupportStaffViewModel(supportStaff));
+                .GetAllArchived()
+                .Select(supportStaff => new SupportStaffItemViewModel(supportStaff));
 
             return View(archivedSupportStaff);
         }
@@ -111,10 +119,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="SupportStaff"/> to retrieve for archiving.</param>
         /// <returns>Confirmation view to archive a <see cref="SupportStaff"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedSupportStaff = _supportStaffService.Get(id);
-            return View(new SupportStaffViewModel(unarchivedSupportStaff));
+            return View(new SupportStaffItemViewModel(unarchivedSupportStaff));
         }
 
         /// <summary>
@@ -123,8 +132,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the Support Staff to archive.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(SupportStaffViewModel model)
+        public ActionResult Archive(SupportStaffItemViewModel model)
         {
             var supportStaff = _supportStaffService.Get(model.Id);
             _supportStaffService.Archive(supportStaff);
@@ -138,10 +148,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the Support Staff to update.</param>
         /// <returns>View containing form to update Support Staff.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var supportStaff = _supportStaffService.Get(id);
-            return View(new SupportStaffViewModel(supportStaff));
+            return View(new SupportStaffItemViewModel(supportStaff));
         }
 
         /// <summary>
@@ -150,8 +161,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">The form data to use for the update.</param>
         /// <returns>Redirect to index on success, update form with error otherwise.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(SupportStaffViewModel viewModel)
+        public ActionResult Update(SupportStaffItemViewModel viewModel)
         {
             ActionResult result = View(viewModel);
 
@@ -182,10 +194,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="SupportStaff"/> to reinstate.</param>
         /// <returns>Confirmation view for reinstating a <see cref="SupportStaff"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedSupportStaff = _supportStaffService.Get(id, true);
-            return View(new SupportStaffViewModel(archivedSupportStaff));
+            return View(new SupportStaffItemViewModel(archivedSupportStaff));
         }
 
         /// <summary>
@@ -193,7 +206,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Details of teh <see cref="SupportStaff"/> to reinstate.</param>
         /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
-        public ActionResult Reinstate(SupportStaffViewModel model)
+        [HttpPost]
+        [RequireSuperUser]
+        public ActionResult Reinstate(SupportStaffItemViewModel model)
         {
             var archivedSupportStaff = _supportStaffService.Get(model.Id, true);
             _supportStaffService.Archive(archivedSupportStaff, false);

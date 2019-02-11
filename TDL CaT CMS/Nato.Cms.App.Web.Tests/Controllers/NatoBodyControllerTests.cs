@@ -5,8 +5,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.NatoBodies;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -30,7 +33,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <summary>
         /// View model used within tests
         /// </summary>
-        private NatoBodyViewModel AlliedCommandTransformationViewModel { get; set; }
+        private NatoBodyItemViewModel AlliedCommandTransformationViewModel { get; set; }
 
         /// <summary>
         /// ACT domain model for use in tests
@@ -47,7 +50,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             const string alliedCommandTransformationSystemName = "Allied Command Transformations";
             const string alliedCommandTransformationSystemAbbreviation = "ACT";
 
-            AlliedCommandTransformationViewModel = new NatoBodyViewModel()
+            AlliedCommandTransformationViewModel = new NatoBodyItemViewModel()
             {
                 Id = alliedCommandTransformationSystemId,
                 Name = alliedCommandTransformationSystemName,
@@ -79,15 +82,23 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var repository = new Mock<GenericRepository<NatoBody>>();
             repository
-                .Setup(r => r.Get(false))
-                .Returns(natoBodies);
+                .Setup(r => r.UnderlyingDbSet(false))
+                .Returns(natoBodies.AsQueryable());
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
+            _mockUnitOfWork.RegisterMockRepository(userRepo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var viewResult = controller.Index() as ViewResult;
-            var viewModel = viewResult.Model as IEnumerable<NatoBodyViewModel>;
+            var viewModel = viewResult.Model as NatoBodyViewModel;
 
-            Assert.AreEqual(2, viewModel.Count());
+            Assert.AreEqual(2, viewModel.Bodies.Count());
         }
 
         /// <summary>
@@ -103,15 +114,23 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var repository = new Mock<GenericRepository<NatoBody>>();
             repository
-                .Setup(r => r.Get(false))
-                .Returns(natoBodies);
+                .Setup(r => r.UnderlyingDbSet(false))
+                .Returns(natoBodies.AsQueryable());
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User>
+                {
+                    UserModels.GetValidUser()
+                });
+
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
+            _mockUnitOfWork.RegisterMockRepository(userRepo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
             var viewResult = controller.Index() as ViewResult;
-            var viewModel = viewResult.Model as IEnumerable<NatoBodyViewModel>;
+            var viewModel = viewResult.Model as NatoBodyViewModel;
 
-            var item = viewModel.First();
+            var item = viewModel.Bodies.First();
 
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Id, item.Id);
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Name, item.Name);
@@ -208,7 +227,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
 
             var view = controller.Update(expectedId) as ViewResult;
-            var model = view.Model as NatoBodyViewModel;
+            var model = view.Model as NatoBodyItemViewModel;
             Assert.AreEqual(expectedId, model.Id);
             Assert.AreEqual(expectedName, model.Name);
             Assert.AreEqual(expectedAbbreviation, model.Abbreviation);
@@ -286,7 +305,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
             var actionResult = controller.Archive(AlliedCommandTransformationViewModel.Id) as ViewResult;
-            var viewModel = actionResult.Model as NatoBodyViewModel;
+            var viewModel = actionResult.Model as NatoBodyItemViewModel;
 
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Id, viewModel.Id);
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Abbreviation, viewModel.Abbreviation);

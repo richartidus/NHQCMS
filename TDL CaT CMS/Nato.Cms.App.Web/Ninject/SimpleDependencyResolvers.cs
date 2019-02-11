@@ -26,6 +26,8 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
+using Nato.Cms.Domain.Services.UserSessionService;
+using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
 using Ninject.Modules;
 
 namespace Nato.Cms.App.Web.Ninject

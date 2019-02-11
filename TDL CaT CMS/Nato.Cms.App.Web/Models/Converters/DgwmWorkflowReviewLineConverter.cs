@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             if (viewModel.ReviewerType == DgwmReviewerType.IHubPublishing)
             {
                 var iHubPublishingReviewers =
-                    _unitOfWork.GetRepository<CmsGlobalRole>()
+                    _unitOfWork.GetRepository<Nhqc3sGlobalRole>()
                         .Get(roles => roles.Role == GlobalRole.iHubPublishing)
                         .Select(r => r.User);
                 viewModel.iHubPublishingReviewerNames = new List<string>();
@@ -225,7 +225,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         }
 
         /// <summary>
-        /// Retrieve a <see cref="SelectList"/> populated with the corresponding <see cref="CmsGlobalRole"/>.
+        /// Retrieve a <see cref="SelectList"/> populated with the corresponding <see cref="Nhqc3sGlobalRole"/>.
         /// </summary>
         /// <param name="actionOfficers">The action officers to build the select list with.</param>
         /// <returns>A <see cref="SelectList"/> populated with the action officers.</returns>
@@ -243,13 +243,13 @@ namespace Nato.Cms.App.Web.Models.Converters
         }
 
         /// <summary>
-        /// Retrieve a <see cref="SelectList"/> populated with the corresponding <see cref="CmsGlobalRole"/>.
+        /// Retrieve a <see cref="SelectList"/> populated with the corresponding <see cref="Nhqc3sGlobalRole"/>.
         /// </summary>
         /// <param name="globalRole">The <see cref="GlobalRole"/> type to retrieve.</param>
-        /// <returns>A <see cref="SelectList"/> populated with the corresponding <see cref="CmsGlobalRole"/>.</returns>
+        /// <returns>A <see cref="SelectList"/> populated with the corresponding <see cref="Nhqc3sGlobalRole"/>.</returns>
         private SelectList GetGlobalRoleUserSelectList(GlobalRole globalRole)
         {
-            var user = _unitOfWork.GetRepository<CmsGlobalRole>()
+            var user = _unitOfWork.GetRepository<Nhqc3sGlobalRole>()
                 .Get(m => m.Role == globalRole)
                 .Select(
                     role => new

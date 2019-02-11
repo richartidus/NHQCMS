@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Collaborations;
+using Nato.Cms.App.Web.Models.Groups;
 using Nato.Cms.App.Web.Models.Groups.Participants;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
@@ -95,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
             var groups = GetRepository<Group>()
                 .Get()
                 .Where(group => group.HasActiveGroupManager() == false)
-                .Select(group => new GroupViewModel
+                .Select(group => new GroupItemViewModel
                 {
                     Id = group.Id,
                     Name = group.Name
@@ -125,11 +126,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns the index view for the groups
         /// </summary>
         /// <returns>View with list of all groups.</returns>
-        [RequireSuperUser]
+        [HttpGet]
         public ActionResult Manage()
         {
             var groups = GetRepository<Group>().Get().Select(ConvertToViewModel);
-            return View("Manage", groups);
+
+            var viewModel = new GroupViewModel(groups)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Manage", viewModel);
         }
 
         /// <summary>
@@ -140,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult New()
         {
-            var viewModel = new GroupViewModel
+            var viewModel = new GroupItemViewModel
             {
                 AvailableParentGroups = GetAvailableParentsSelectList(),
                 AvailableSupportStaffs = GetAvailableSupportStaffSelectList(null)
@@ -157,7 +164,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")] GroupViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")] GroupItemViewModel model)
         {
             ValidateAlgorithmAndPrefixChoice(model);
 
@@ -235,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireSuperUser]
-        public ActionResult Update(GroupViewModel model)
+        public ActionResult Update(GroupItemViewModel model)
         {
             ValidateAlgorithmAndPrefixChoice(model);
             ValidateGroupChoiceSelection(model);
@@ -293,6 +300,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the entity to archive.</param>
         /// <returns>Confirmation view to archive entity.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedGroup = _groupService.GetActiveGroup(id);
@@ -305,8 +313,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the symbol to archive.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(GroupViewModel model)
+        public ActionResult Archive(GroupItemViewModel model)
         {
             var group = _groupService.GetActiveGroup(model.Id);
             _groupService.Archive(group);
@@ -319,6 +328,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing table of results.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedGroups = _groupService
@@ -334,6 +344,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the entity to reinstate.</param>
         /// <returns>Confirmation view to reinstate.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedGroup = GetRepository<Group>().Get(id);
@@ -346,8 +357,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the group to reinstate.</param>
         /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(GroupViewModel model)
+        public ActionResult Reinstate(GroupItemViewModel model)
         {
             var group = GetRepository<Group>().Get(model.Id);
             _groupService.Archive(group, false);
@@ -843,7 +855,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to update</param>
         /// <param name="model">Model containing updated values</param>
-        private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
+        private void UpdateGroupWithNewProperties(Group group, GroupItemViewModel model)
         {
             group.GroupType = model.GroupType.Value;
             group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
@@ -869,11 +881,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">View model to validate.</param>
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
-        private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
+        private void ValidateAlgorithmAndPrefixChoice(GroupItemViewModel model)
         {
             if (model.GroupType != GroupType.NHQC3S && string.IsNullOrEmpty(model.DocumentPrefix))
             {
-                AddErrorToModelState<GroupViewModel>(
+                AddErrorToModelState<GroupItemViewModel>(
                     m => m.DocumentPrefix,
                     "Only groups with no group type can have no document prefix.");
             }
@@ -893,21 +905,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// Checks that the group type selected by the user is valid
         /// </summary>
         /// <param name="model">Model to check</param>
-        private void ValidateGroupChoiceSelection(GroupViewModel model)
+        private void ValidateGroupChoiceSelection(GroupItemViewModel model)
         {
             var currentModelType = GetRepository<Group>().Get(model.Id).GroupType;
             if (model.GroupType != currentModelType)
             {
                 if (model.GroupType == GroupType.CATLevel)
                 {
-                    AddErrorToModelState<GroupViewModel, GroupType?>(
+                    AddErrorToModelState<GroupItemViewModel, GroupType?>(
                         m => m.GroupType,
                         "System does not support conversion to Capability Team");
                 }
 
                 if (currentModelType == GroupType.CATLevel)
                 {
-                    AddErrorToModelState<GroupViewModel, GroupType?>(
+                    AddErrorToModelState<GroupItemViewModel, GroupType?>(
                         m => m.GroupType,
                         "System does not support conversion from Capability Team to another type");
                 }
@@ -919,9 +931,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to change</param>
         /// <returns>View model for group.</returns>
-        private GroupViewModel ConvertToViewModel(Group group)
+        private GroupItemViewModel ConvertToViewModel(Group group)
         {
-            var viewGroup = new GroupViewModel
+            var viewGroup = new GroupItemViewModel
             {
                 Id = group.Id,
                 Name = group.Name,
@@ -945,7 +957,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model to convert</param>
         /// <returns>Convert domain object</returns>
-        private Group ConvertToDomainModel(GroupViewModel viewModel)
+        private Group ConvertToDomainModel(GroupItemViewModel viewModel)
         {
             var group = ConstructGroupObject(viewModel);
 
@@ -967,7 +979,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model with data</param>
         /// <returns>Constructed group</returns>
-        private Group ConstructGroupObject(GroupViewModel viewModel)
+        private Group ConstructGroupObject(GroupItemViewModel viewModel)
         {
             return new Group(viewModel.Name, viewModel.Id)
             {

@@ -1,6 +1,6 @@
 ﻿@model IEnumerable<Nato.Cms.App.Web.Models.Branches.BranchViewModel>
 @{
-    ViewBag.Title = "Archived Branch Management";
+    ViewBag.Title = "Archived NHQC3S Branch Management";
 }
 
 <div class="row-fluid">
@@ -17,12 +17,12 @@
 </div>
 
 <div class="row-fluid">
-    @if (!Model.Any())
+    @if (!Model.Branches.Any())
     {
         <div class="alert alert-info" role="alert">
             <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
             <span class="sr-only">Information:</span>
-            No archived Branches exist.
+            No archived NHQC3S Branches exist.
         </div>
     }
     else
@@ -30,17 +30,17 @@
         <table class="table table-hover table-middle sortable-table">
             <thead>
                 <tr>
-                    <th>@Html.DisplayNameFor(model => model.Name)</th>
-                    <th>@Html.DisplayNameFor(model => model.BranchHead)</th>
+                    <th>@Html.DisplayNameFor(model => model.Branches.First().Name)</th>
+                    <th>@Html.DisplayNameFor(model => model.Branches.First().BranchHead)</th>
                     <th class="dt-no-sort"></th>
                 </tr>
             </thead>
             <tbody>
-                @foreach (var branch in Model)
+                @foreach (var branch in Model.Branches)
                 {
                     <tr>
                         <td>@branch.Name</td>
-                        <td>@branch.HeadOfBranchDisplayName</td>
+                        <td>@branch.BranchHead</td>
                         <td class="text-right">
                             @Html.ActionLink(
                                 "Reinstate",

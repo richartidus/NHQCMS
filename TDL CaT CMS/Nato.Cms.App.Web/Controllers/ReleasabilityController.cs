@@ -15,7 +15,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for Releasability actions
     /// </summary>
-    [RequireSuperUser]
     public class ReleasabilityController : CmsController
     {
         /// <summary>
@@ -24,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IReleasabilityService _releasabilityService;
 
         /// <summary>
-        /// Builder for constructing <see cref="ReleasabilityViewModel"/>s.
+        /// Builder for constructing <see cref="ReleasabilityItemViewModel"/>s.
         /// </summary>
         private readonly ReleasabilityViewModelBuilder _releasabilityViewModelBuilder;
 
@@ -39,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="releasabilityService">Service for interacting with <see cref="Releasability"/> entities.</param>
-        /// <param name="releasabilityViewModelBuilder">Builder for constructing <see cref="ReleasabilityViewModel"/>s.</param>
+        /// <param name="releasabilityViewModelBuilder">Builder for constructing <see cref="ReleasabilityItemViewModel"/>s.</param>
         /// <param name="releasabilityDomainModelBuilder">Builder for constructing <see cref="Releasability"/> models.</param>
         public ReleasabilityController(
             ILogger logger,
@@ -70,7 +69,12 @@ namespace Nato.Cms.App.Web.Controllers
                         .Build())
                 .OrderBy(releasability => releasability.Name);
 
-            return View("Index", releasabilities);
+            var viewModel = new ReleasabilityViewModel(releasabilities)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Index", viewModel);
         }
 
         /// <summary>
@@ -78,6 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing the New page.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
             var viewModel = _releasabilityViewModelBuilder.Build();
@@ -91,8 +96,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing details for the new <see cref="Releasability"/>.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New(ReleasabilityViewModel viewModel)
+        public ActionResult New(ReleasabilityItemViewModel viewModel)
         {
             var rebuiltModel = _releasabilityViewModelBuilder
                 .WithViewModel(viewModel)
@@ -124,6 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Releasability"/> to update.</param>
         /// <returns>The view for updating a <see cref="Releasability"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var releasabilityToUpdate = _releasabilityService.Get(id);
@@ -140,8 +147,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model the form will bind to</param>
         /// <returns>Redirect to index on success, view with errors otherwise</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Update(ReleasabilityViewModel viewModel)
+        public ActionResult Update(ReleasabilityItemViewModel viewModel)
         {
             var releasabilityToUpdate = _releasabilityService.Get(viewModel.Id);
             var rebuiltModel = _releasabilityViewModelBuilder
@@ -177,6 +185,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View for showing all archived <see cref="Releasability"/> entities.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedReleasabilities = _releasabilityService.GetArchivedEntities()
@@ -193,6 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Releasability"/> entity to archive.</param>
         /// <returns>View for archiving a <see cref="Releasability"/> entity.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedReleasability = _releasabilityService.Get(id);
@@ -209,8 +219,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing details of the <see cref="Releasability"/> to archive.</param>
         /// <returns>Redirects to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(ReleasabilityViewModel viewModel)
+        public ActionResult Archive(ReleasabilityItemViewModel viewModel)
         {
             var entity = _releasabilityService.Get(viewModel.Id);
             _releasabilityService.Archive(entity, true);
@@ -224,6 +235,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Releasability"/> to reinstate.</param>
         /// <returns>View for reinstating a <see cref="Releasability"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var releasabilityToReinstate = _releasabilityService.Get(id, true);
@@ -240,8 +252,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing details of the <see cref="Releasability"/> to update.</param>
         /// <returns>Redirect to Archived on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(ReleasabilityViewModel viewModel)
+        public ActionResult Reinstate(ReleasabilityItemViewModel viewModel)
         {
             var releasabilityToReinstate = _releasabilityService.Get(viewModel.Id, true);
            _releasabilityService.Archive(releasabilityToReinstate, false);

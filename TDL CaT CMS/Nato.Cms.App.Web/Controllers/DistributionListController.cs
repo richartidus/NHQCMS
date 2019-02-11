@@ -18,7 +18,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for actions related to <see cref="DistributionList"/>.
     /// </summary>
-    [RequireSuperUser]
     public class DistributionListController : CmsController
     {
         /// <summary>
@@ -63,10 +62,16 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var distributionLists = _distributionListService
-                .Get()
-                .Select(distributionList => new DistributionListViewModel(distributionList));
+                .GetAll()
+                .ToList()
+                .Select(distributionList => new DistributionListItemViewModel(distributionList));
 
-            return View(distributionLists);
+            var viewModel = new DistributionListViewModel(distributionLists)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Index", viewModel);
         }
 
         /// <summary>
@@ -74,6 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing form to create a new distribution list.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
             var viewModel = new NewDistributionListViewModelBuilder(_userService, _urlService)
@@ -87,6 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the new <see cref="DistributionList"/> to create.</param>
         /// <returns>Redirect to <see cref="Index"/> on success. View with errors otherwise.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult New(NewDistributionListViewModel viewModel)
         {
@@ -121,6 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Data store ID of the list to update.</param>
         /// <returns>View containing form to update an existing list.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var listToUpdate = _distributionListService.Get(id);
@@ -136,6 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the <see cref="DistributionList"/> to update.</param>
         /// <returns>Redirect to <see cref="Index"/> on success. View with errors otherwise.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult Update(UpdateDistributionListViewModel viewModel)
         {
@@ -170,6 +179,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the list to archive.</param>
         /// <returns>Confirmation view to archive list.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedList = _distributionListService.Get(id);
@@ -182,6 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the list to archive.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult Archive(ArchiveDistributionListViewModel model)
         {
@@ -196,11 +207,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing table of results.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedDistributionLists = _distributionListService
-                .GetArchivedEntities()
-                .Select(archivedList => new DistributionListViewModel(archivedList));
+                .GetAllArchived()
+                .Select(archivedList => new DistributionListItemViewModel(archivedList));
 
             return View(archivedDistributionLists);
         }
@@ -211,6 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the list to reinstate.</param>
         /// <returns>Confirmation view to reinstate list.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedDistributionList = _distributionListService.Get(id, true);
@@ -223,6 +236,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details of the list to reinstate.</param>
         /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult Reinstate(ArchiveDistributionListViewModel model)
         {
@@ -259,6 +273,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Data store ID of the <see cref="User"/> to add to the list.</param>
         /// <returns>Partial view containing row to append to people picker.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public PartialViewResult GetIncludedUserRow(int id)
         {
             var viewModel = new PeoplePickerItemViewModel(_userService.Get(id));

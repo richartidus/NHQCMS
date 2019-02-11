@@ -3,7 +3,6 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Classifications;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -16,7 +15,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for Classification actions.
     /// </summary>
-    [RequireSuperUser]
     public class ClassificationController : CmsController
     {
         /// <summary>
@@ -46,9 +44,14 @@ namespace Nato.Cms.App.Web.Controllers
             var classifications = _classificationService.GetAll()
                 .OrderBy(classification => classification.Position)
                 .ToList()
-                .Select(classification => new ClassificationViewModel(classification));
+                .Select(classification => new ClassificationItemViewModel(classification));
 
-            return View("Index", classifications);
+            var viewModel = new ClassificationViewModel(classifications)
+            {
+                IsSuperUser = GetCurrentUser().SuperUser
+            };
+
+            return View("Index", viewModel);
         }
 
         /// <summary>
@@ -58,6 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="classificationBId">Id of the second <see cref="Classification"/> to swap.</param>
         /// <returns>OK result.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAjaxAntiForgeryToken]
         public HttpStatusCodeResult SwapPositions(int classificationAId, int classificationBId)
         {
@@ -74,6 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View with a blank new form.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult New()
         {
             return View("New", new NewClassificationViewModel());
@@ -85,6 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing details to create the new <see cref="Classification"/> from.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult New(NewClassificationViewModel viewModel)
         {
@@ -114,11 +120,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>All archived <see cref="Classification"/> entities within a view.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archived()
         {
             var archivedClassifications = _classificationService
-                .GetArchivedEntities()
-                .Select(archivedClassification => new ClassificationViewModel(archivedClassification));
+                .GetAllArchived()
+                .Select(archivedClassification => new ClassificationItemViewModel(archivedClassification));
 
             return View(archivedClassifications);
         }
@@ -129,11 +136,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the  <see cref="Classification"/> to archive.</param>
         /// <returns>Confirmation view to archive the <see cref="Classification"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Archive(int id)
         {
             var unarchivedClassification = _classificationService.Get(id);
 
-            return View(new ClassificationViewModel(unarchivedClassification));
+            return View(new ClassificationItemViewModel(unarchivedClassification));
         }
 
         /// <summary>
@@ -142,8 +150,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the <see cref="Classification"/> to archive.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive(ClassificationViewModel viewModel)
+        public ActionResult Archive(ClassificationItemViewModel viewModel)
         {
             var returnResult = Archive(viewModel.Id);
             try
@@ -167,11 +176,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of the <see cref="Classification"/> to reinstate.</param>
         /// <returns>Confirmation view to reinstate symbol.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Reinstate(int id)
         {
             var archivedClassification = _classificationService.Get(id, true);
 
-            return View(new ClassificationViewModel(archivedClassification));
+            return View(new ClassificationItemViewModel(archivedClassification));
         }
 
         /// <summary>
@@ -180,8 +190,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the <see cref="Classification"/> to reinstate.</param>
         /// <returns>Redirect to Archived view on success.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult Reinstate(ClassificationViewModel viewModel)
+        public ActionResult Reinstate(ClassificationItemViewModel viewModel)
         {
             var returnResult = default(ActionResult);
             try
@@ -205,6 +216,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Classification"/> to update.</param>
         /// <returns>Form to update the requested <see cref="Classification"/>.</returns>
         [HttpGet]
+        [RequireSuperUser]
         public ActionResult Update(int id)
         {
             var classification = _classificationService.Get(id);
@@ -218,6 +230,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details to update the requested <see cref="Classification"/> with.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
+        [RequireSuperUser]
         [ValidateAntiForgeryToken]
         public ActionResult Update(UpdateClassificationViewModel viewModel)
         {
