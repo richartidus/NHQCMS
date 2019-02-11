@@ -209,9 +209,9 @@
     <Compile Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.Designer.cs">
       <DependentUpon>201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201901140954512_CreateArchivedUserDetailsTable.cs" />
-    <Compile Include="Migrations\201901140954512_CreateArchivedUserDetailsTable.Designer.cs">
-      <DependentUpon>201901140954512_CreateArchivedUserDetailsTable.cs</DependentUpon>
+    <Compile Include="Migrations\201902111028440_CreateArchivedUserDetailsTable.cs" />
+    <Compile Include="Migrations\201902111028440_CreateArchivedUserDetailsTable.Designer.cs">
+      <DependentUpon>201902111028440_CreateArchivedUserDetailsTable.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -456,8 +456,8 @@
     <EmbeddedResource Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.resx">
       <DependentUpon>201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201901140954512_CreateArchivedUserDetailsTable.resx">
-      <DependentUpon>201901140954512_CreateArchivedUserDetailsTable.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201902111028440_CreateArchivedUserDetailsTable.resx">
+      <DependentUpon>201902111028440_CreateArchivedUserDetailsTable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IGroupService _groupService;
 
         /// <summary>
-        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign a <see cref="User"/> to a <see cref="CmsGlobalRole"/>.
+        /// Builder for building a <see cref="AssignNewUserViewModel"/> to assign a <see cref="User"/> to a <see cref="Nhqc3sGlobalRole"/>.
         /// </summary>
         private readonly IAssignNewGlobalRoleHolderViewModelBuilder _assignNewGlobalRoleUserViewModelBuilder;
 
@@ -71,9 +71,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IAssignNewCollaborationOriginatorViewModelBuilder _assignNewCollaborationOriginatorViewModelBuilder;
 
         /// <summary>
-        /// Service for interaction with <see cref="CmsGlobalRole"/> entities.
+        /// Service for interaction with <see cref="Nhqc3sGlobalRole"/> entities.
         /// </summary>
-        private readonly ICmsGlobalRoleService _cmsGlobalRoleService;
+        private readonly INhqc3sGlobalRoleService _nhqc3sGlobalRoleService;
 
         /// <summary>
         /// Service for interaction with <see cref="ImsDocument"/> entities.
@@ -167,9 +167,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
         /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
-        /// <param name="cmsGlobalRoleService">Service for interaction with <see cref="CmsGlobalRole"/> entities.</param>
+        /// <param name="nhqc3sGlobalRoleService">Service for interaction with <see cref="Nhqc3sGlobalRole"/> entities.</param>
         /// <param name="imsDocumentService">Service for interaction with <see cref="ImsDocument"/> entities.</param>
-        /// <param name="assignNewGlobalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="CmsGlobalRole"/>.</param>
+        /// <param name="assignNewGlobalRoleHolderViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="Nhqc3sGlobalRole"/>.</param>
         /// <param name="assignNewDocumentOriginatorViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="ImsDocument.OriginatingUser"/>.</param>
         /// <param name="assignNewHeadOfBranchViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="Branch.BranchHead"/>.</param>
         /// <param name="assignNewGroupManagerViewModelBuilder">Builder for building an <see cref="AssignNewUserViewModel"/> to assign a new <see cref="AccountRole.GroupManager"/>.</param>
@@ -196,7 +196,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork,
             IUserService userService,
             IGroupService groupService,
-            ICmsGlobalRoleService cmsGlobalRoleService,
+            INhqc3sGlobalRoleService nhqc3sGlobalRoleService,
             IImsDocumentService imsDocumentService,
             IAssignNewGlobalRoleHolderViewModelBuilder assignNewGlobalRoleHolderViewModelBuilder,
             IAssignNewDocumentOriginatorViewModelBuilder assignNewDocumentOriginatorViewModelBuilder,
@@ -226,8 +226,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
             _groupService = groupService
                 ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
-            _cmsGlobalRoleService = cmsGlobalRoleService
-                ?? throw new ArgumentNullException(nameof(cmsGlobalRoleService), "Cannot be null");
+            _nhqc3sGlobalRoleService = nhqc3sGlobalRoleService
+                ?? throw new ArgumentNullException(nameof(nhqc3sGlobalRoleService), "Cannot be null");
             _imsDocumentService = imsDocumentService
                 ?? throw new ArgumentNullException(nameof(imsDocumentService), "Cannot be null");
             _assignNewGlobalRoleUserViewModelBuilder = assignNewGlobalRoleHolderViewModelBuilder
@@ -698,14 +698,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// Method for getting the _AssignNewGlobalRoleHolderPanel to assign a new <see cref="User"/>.
         /// </summary>
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
-        /// <param name="context">The context in which to reassign the <see cref="CmsGlobalRole"/> holder.</param>
+        /// <param name="context">The context in which to reassign the <see cref="Nhqc3sGlobalRole"/> holder.</param>
         /// <returns>Modal contents.</returns>
         [HttpGet]
         public ActionResult AssignNewGlobalRoleUser(int userId, AssignNewUserContext context)
         {
             if (context.IsNewGlobalRole() == false)
             {
-                throw new InvalidOperationException("The context must be a type of New CmsGlobalRole");
+                throw new InvalidOperationException("The context must be a type of New Nhqc3sGlobalRole");
             }
 
             var user = _userService.Get(userId);
@@ -718,7 +718,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Method for assigning a new <see cref="User"/> to a <see cref="CmsGlobalRole"/>.
+        /// Method for assigning a new <see cref="User"/> to a <see cref="Nhqc3sGlobalRole"/>.
         /// </summary>
         /// <param name="viewModel">The <see cref="AssignNewUserViewModel"/> to get the new <see cref="User"/> details from.</param>
         /// <returns>_DeleteUserChecksModal.</returns>
@@ -734,7 +734,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (viewModel.Context.Value.IsNewGlobalRole() &&
                     userToAssign.IsNatoSupportStaff())
                 {
-                    _cmsGlobalRoleService.AssignNewGlobalRole(userToAssign, viewModel.Context.Value.ToGlobalRole());
+                    _nhqc3sGlobalRoleService.AssignNewGlobalRole(userToAssign, viewModel.Context.Value.ToGlobalRole());
                     returnResult = DeleteUserChecks(viewModel.UserId.Value);
                 }
                 else

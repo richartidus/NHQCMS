@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201901140954512_CreateArchivedUserDetailsTable"; }
+            get { return "201902111028440_CreateArchivedUserDetailsTable"; }
         }
         
         string IMigrationMetadata.Source

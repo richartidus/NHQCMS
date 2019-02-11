@@ -8,23 +8,23 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
 {
     /// <summary>
-    /// Validator for <see cref="CmsGlobalRole"/>s.
+    /// Validator for <see cref="Nhqc3sGlobalRole"/>s.
     /// </summary>
     public class DeleteUserGlobalRoleValidator : BaseDeleteUserValidator, IDeleteUserGlobalRoleValidator
     {
         /// <summary>
-        /// Service for interaction with <see cref="CmsGlobalRole"/> entities.
+        /// Service for interaction with <see cref="Nhqc3sGlobalRole"/> entities.
         /// </summary>
-        private readonly ICmsGlobalRoleService _cmsGlobalRoleService;
+        private readonly INhqc3sGlobalRoleService _nhqc3sGlobalRoleService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserGlobalRoleValidator"/> class.
         /// </summary>
-        /// <param name="cmsGlobalRoleService">Service for interaction with <see cref="CmsGlobalRole"/> entities.</param>
-        public DeleteUserGlobalRoleValidator(ICmsGlobalRoleService cmsGlobalRoleService)
+        /// <param name="nhqc3sGlobalRoleService">Service for interaction with <see cref="Nhqc3sGlobalRole"/> entities.</param>
+        public DeleteUserGlobalRoleValidator(INhqc3sGlobalRoleService nhqc3sGlobalRoleService)
         {
-            _cmsGlobalRoleService = cmsGlobalRoleService
-                ?? throw new ArgumentNullException(nameof(cmsGlobalRoleService), "Cannot be null");
+            _nhqc3sGlobalRoleService = nhqc3sGlobalRoleService
+                ?? throw new ArgumentNullException(nameof(nhqc3sGlobalRoleService), "Cannot be null");
         }
 
         /// <summary>
@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> is a <see cref="GlobalRole"/> holder.</returns>
         public override bool CanBeDeleted(User user)
         {
-            return _cmsGlobalRoleService
+            return _nhqc3sGlobalRoleService
                 .GetAll()
                 .Any(role => role.UserId == user.Id &&
                 role.Role != GlobalRole.iHubPublishing) == false &&
@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> is a <see cref="GlobalRole.Director"/>.</returns>
         public bool IsDirector(User user)
         {
-            return _cmsGlobalRoleService
+            return _nhqc3sGlobalRoleService
                 .GetAll()
                 .Any(role => role.UserId == user.Id &&
                 role.Role == GlobalRole.Director);
@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> is a <see cref="GlobalRole.DeputyDirector"/>.</returns>
         public bool IsDeputyDirector(User user)
         {
-            return _cmsGlobalRoleService
+            return _nhqc3sGlobalRoleService
                 .GetAll()
                 .Any(role => role.UserId == user.Id &&
                 role.Role == GlobalRole.DeputyDirector);
@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> is a <see cref="GlobalRole.NationalCoViceChairman"/>.</returns>
         public bool IsNationalCoViceChairman(User user)
         {
-            return _cmsGlobalRoleService
+            return _nhqc3sGlobalRoleService
                 .GetAll()
                 .Any(role => role.UserId == user.Id &&
                 role.Role == GlobalRole.NationalCoViceChairman);
@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> has the <see cref="GlobalRole.Dgims"/> role.</returns>
         public bool IsDgims(User user)
         {
-            return _cmsGlobalRoleService
+            return _nhqc3sGlobalRoleService
                 .GetAll()
                 .Any(role => role.UserId == user.Id &&
                 role.Role == GlobalRole.Dgims);
@@ -100,12 +100,12 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> is the last member of <see cref="GlobalRole.iHubPublishing"/>.</returns>
         public bool IsLastMemberOfIHubPublishing(User user)
         {
-            return _cmsGlobalRoleService
+            return _nhqc3sGlobalRoleService
                 .GetAll()
                 .Where(role => role.Role == GlobalRole.iHubPublishing)
                 .ToList()
                 .Count == 1 &&
-                _cmsGlobalRoleService
+                _nhqc3sGlobalRoleService
                 .GetAll()
                 .Any(role => role.UserId == user.Id &&
                 role.Role == GlobalRole.iHubPublishing);

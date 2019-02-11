@@ -174,7 +174,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleRequestBuilder.Build"/> given a <see cref="User"/> that has no <see cref="CmsGlobalRole"/>, it returns a valid <see cref="DeleteUserGlobalRoleRequest"/> object.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleRequestBuilder.Build"/> given a <see cref="User"/> that has no <see cref="Nhqc3sGlobalRole"/>, it returns a valid <see cref="DeleteUserGlobalRoleRequest"/> object.
         /// </summary>
         [TestMethod]
         public void Build_GivenUserWithoutAnyRoles_ReturnsValidRequest()

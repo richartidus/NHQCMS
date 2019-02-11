@@ -133,8 +133,10 @@ namespace Nato.Cms.App.Web.Controllers
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
-            _userSessionService = userSessionService;
-            _userService = userService;
+            _userSessionService = userSessionService
+                ?? throw new ArgumentNullException(nameof(userSessionService), "Cannot be null");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
         }
 
         /// <summary>

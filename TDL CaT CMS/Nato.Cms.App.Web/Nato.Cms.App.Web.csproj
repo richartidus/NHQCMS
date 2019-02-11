@@ -262,7 +262,7 @@
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
-    <Compile Include="Models\Branch\BranchViewModel.cs" />
+    <Compile Include="Models\Branches\BranchItemViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
     <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleItemViewModel.cs" />
     <Compile Include="Models\Communities\CommunityViewModel.cs" />
@@ -737,6 +737,8 @@
     <Compile Include="Models\Users\DeleteUserChecks\DeleteUserCollaborationOriginatorViewModel.cs" />
     <Compile Include="Models\Users\DeleteUserViewModel.cs" />
     <Compile Include="Models\Users\Enums\AccountApprovalActionType.cs" />
+    <Compile Include="Models\Users\Enums\AssignNewUserContext.cs" />
+    <Compile Include="Models\Users\UserViewModel.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependencyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoFileServiceDependencyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />

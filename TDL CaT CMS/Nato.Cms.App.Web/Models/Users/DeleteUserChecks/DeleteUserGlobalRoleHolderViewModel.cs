@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
-    /// View model for delete <see cref="User"/> - <see cref="CmsGlobalRole"/> holder check.
+    /// View model for delete <see cref="User"/> - <see cref="Nhqc3sGlobalRole"/> holder check.
     /// </summary>
     public class DeleteUserGlobalRoleHolderViewModel : BaseDeleteUserChecksModel
     {

@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// Method for updating all the global cms roles in all current workflows.
+        /// Method for updating all the global nhqc3s roles in all current workflows.
         /// </summary>
         public void UpdateGlobalNhqc3sRoles()
         {
@@ -174,7 +174,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// Method for updating the global cms roles for workflows.
+        /// Method for updating the global nhqc3s roles for workflows.
         /// </summary>
         /// <param name="nhqc3sglobalRoleUsers">The global role users.</param>
         /// <param name="reviewLinesToUpdate">The review lines to update.</param>

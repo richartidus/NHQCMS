@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.Domain.Models.DeleteUser
 {
     /// <summary>
-    /// The request object with details of the <see cref="CmsGlobalRole"/>s the <see cref="User"/> has.
+    /// The request object with details of the <see cref="Nhqc3sGlobalRole"/>s the <see cref="User"/> has.
     /// </summary>
     public class DeleteUserGlobalRoleRequest : BaseDeleteUserRequest
     {

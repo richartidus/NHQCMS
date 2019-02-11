@@ -5,7 +5,6 @@ using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 
@@ -18,9 +17,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
     public class DeleteUserGlobalRoleValidatorTests
     {
         /// <summary>
-        /// Mock <see cref="ICmsGlobalRoleService"/> for use in tests.
+        /// Mock <see cref="INhqc3sGlobalRoleService"/> for use in tests.
         /// </summary>
-        private Mock<ICmsGlobalRoleService> _mockCmsGlobalRoleService;
+        private Mock<INhqc3sGlobalRoleService> _mockNhqc3sGlobalRoleService;
 
         /// <summary>
         /// Initializes the tests.
@@ -28,14 +27,14 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestInitialize]
         public void Initialize()
         {
-            _mockCmsGlobalRoleService = new Mock<ICmsGlobalRoleService>();
+            _mockNhqc3sGlobalRoleService = new Mock<INhqc3sGlobalRoleService>();
         }
 
         /// <summary>
-        /// Ensures that when instantiating the <see cref="DeleteUserGlobalRoleValidator"/> and giving it a null <see cref="ICmsGlobalRoleService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when instantiating the <see cref="DeleteUserGlobalRoleValidator"/> and giving it a null <see cref="INhqc3sGlobalRoleService"/>, it throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateValidator_GivenNullICmsGlobalRoleService_ThrowsArgumentNullException()
+        public void InstantiateValidator_GivenNullINhqc3sGlobalRoleService_ThrowsArgumentNullException()
         {
             try
             {
@@ -44,7 +43,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("cmsGlobalRoleService", ex.ParamName);
+                Assert.AreEqual("nhqc3sGlobalRoleService", ex.ParamName);
             }
         }
 
@@ -54,7 +53,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsDirector_GivenUserWithoutDirectorRole_ReturnsFalse()
         {
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.IsDirector(user));
         }
@@ -65,11 +64,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsDirector_GivenUserWithDirectorRole_ReturnsTrue()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.Director)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.Director)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(validator.IsDirector(user));
         }
@@ -80,7 +79,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsDeputyDirector_GivenUserWithoutDeputyDirectorRole_ReturnsFalse()
         {
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.IsDeputyDirector(user));
         }
@@ -91,11 +90,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsDeputyDirector_GivenUserWithDeputyDirectorRole_ReturnsTrue()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.DeputyDirector)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.DeputyDirector)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(validator.IsDeputyDirector(user));
         }
@@ -106,7 +105,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsNationalCoViceChairman_GivenUserWithoutNationalCoViceChairmanRole_ReturnsFalse()
         {
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.IsNationalCoViceChairman(user));
         }
@@ -117,11 +116,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsNationalCoViceChairman_GivenUserWithNationalCoViceChairmanRole_ReturnsTrue()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.NationalCoViceChairman)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.NationalCoViceChairman)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(validator.IsNationalCoViceChairman(user));
         }
@@ -132,7 +131,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsDgims_GivenUserWithoutDgimsRole_ReturnsFalse()
         {
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.IsDgims(user));
         }
@@ -143,11 +142,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsDgims_GivenUserWithDgimsRole_ReturnsTrue()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.Dgims)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.Dgims)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(validator.IsDgims(user));
         }
@@ -158,7 +157,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsLastMemberOfIHubPublishing_GivenUserWithoutIHubPublishingRole_ReturnsFalse()
         {
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.IsLastMemberOfIHubPublishing(user));
         }
@@ -169,12 +168,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsLastMemberOfIHubPublishing_GivenUserWithIHubPublishingRole_WithMultipleIHubPublishers_ReturnsFalse()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.iHubPublishing),
-                CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.iHubPublishing)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.iHubPublishing),
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(5, GlobalRole.iHubPublishing)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.IsLastMemberOfIHubPublishing(user));
         }
@@ -185,22 +184,22 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsLastMemberOfIHubPublishing_GivenUserWithIHubPublishingRole_WithOneIHubPublisher_ReturnsTrue()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.iHubPublishing)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.iHubPublishing)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(validator.IsLastMemberOfIHubPublishing(user));
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that does have any <see cref="CmsGlobalRole"/>s, it returns true.
+        /// Ensures that when calling <see cref="DeleteUserGlobalRoleValidator.CanBeDeleted(User)"/> and given a <see cref="User"/> that does have any <see cref="Nhqc3sGlobalRole"/>s, it returns true.
         /// </summary>
         [TestMethod]
         public void IsValid_GivenUserWithoutAnyRoles_ReturnsTrue()
         {
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(validator.CanBeDeleted(user));
         }
@@ -211,11 +210,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsValid_GivenUserWithDirectorRole_ReturnsFalse()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.Director)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.Director)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.CanBeDeleted(user));
         }
@@ -226,11 +225,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsValid_GivenUserWithDeputyDirectorRole_ReturnsFalse()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.DeputyDirector)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.DeputyDirector)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.CanBeDeleted(user));
         }
@@ -241,11 +240,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsValid_GivenUserWithNationalCoViceChairmanRole_ReturnsFalse()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.NationalCoViceChairman)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.NationalCoViceChairman)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.CanBeDeleted(user));
         }
@@ -256,11 +255,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsValid_GivenUserWithDgimsRole_ReturnsFalse()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.Dgims)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.Dgims)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.CanBeDeleted(user));
         }
@@ -271,12 +270,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsValid_GivenUserWithIHubPublishingRole_WithManyIHubPublishers_ReturnsTrue()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.iHubPublishing),
-                CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.iHubPublishing)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.iHubPublishing),
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(5, GlobalRole.iHubPublishing)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(validator.CanBeDeleted(user));
         }
@@ -287,11 +286,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsValid_GivenUserWithIHubPublishingRole_WithOneIHubPublisher_ReturnsFalse()
         {
-            _mockCmsGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
+            _mockNhqc3sGlobalRoleService.Setup(s => s.GetAll(false)).Returns(new[]
             {
-                CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.iHubPublishing)
+                Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.iHubPublishing)
             }.AsQueryable());
-            var validator = new DeleteUserGlobalRoleValidator(_mockCmsGlobalRoleService.Object);
+            var validator = new DeleteUserGlobalRoleValidator(_mockNhqc3sGlobalRoleService.Object);
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsFalse(validator.CanBeDeleted(user));
         }

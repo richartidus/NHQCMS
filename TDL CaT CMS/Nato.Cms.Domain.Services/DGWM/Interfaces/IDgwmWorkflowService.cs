@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Services.DGWM.Interfaces
         DgwmWorkflowReviewLine GetReviewLine(int reviewLineId);
 
         /// <summary>
-        /// Method for updating all the global cms roles in all current workflows.
+        /// Method for updating all the global nhqc3s roles in all current workflows.
         /// </summary>
         void UpdateGlobalNhqc3sRoles();
 

@@ -15,20 +15,20 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
-    /// Tests for the <see cref="CmsGlobalRoleService"/>.
+    /// Tests for the <see cref="Nhqc3sGlobalRoleService"/>.
     /// </summary>
     [TestClass]
-    public class CmsGlobalRoleServiceTests
+    public class Nhqc3sGlobalRoleServiceTests
     {
         /// <summary>
         /// The service to test.
         /// </summary>
-        private CmsGlobalRoleService _serviceToTest;
+        private Nhqc3sGlobalRoleService _serviceToTest;
 
         /// <summary>
         /// The mock service to test.
         /// </summary>
-        private Mock<CmsGlobalRoleService> _mockServiceToTest;
+        private Mock<Nhqc3sGlobalRoleService> _mockServiceToTest;
 
         /// <summary>
         /// Initializes the tests.
@@ -37,18 +37,18 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void Initialize()
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var mockCmsGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CmsGlobalRole>, CmsGlobalRole>(
-                new List<CmsGlobalRole>
+            var mockNhqc3sGlobalRoleRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nhqc3sGlobalRole>, Nhqc3sGlobalRole>(
+                new List<Nhqc3sGlobalRole>
                 {
-                    CmsGlobalRoleModels.GetCmsGlobalRole(1, GlobalRole.Director),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(2, GlobalRole.DeputyDirector),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(3, GlobalRole.NationalCoViceChairman),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(4, GlobalRole.Dgims),
-                    CmsGlobalRoleModels.GetCmsGlobalRole(5, GlobalRole.iHubPublishing),
+                    Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(1, GlobalRole.Director),
+                    Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(2, GlobalRole.DeputyDirector),
+                    Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(3, GlobalRole.NationalCoViceChairman),
+                    Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(4, GlobalRole.Dgims),
+                    Nhqc3sGlobalRoleModels.GetNhqc3sGlobalRole(5, GlobalRole.iHubPublishing),
                 });
-            mockUnitOfWork.RegisterMockRepository(mockCmsGlobalRoleRepo.Object);
-            _serviceToTest = new CmsGlobalRoleService(mockUnitOfWork.Object);
-            _mockServiceToTest = new Mock<CmsGlobalRoleService>(mockUnitOfWork.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNhqc3sGlobalRoleRepo.Object);
+            _serviceToTest = new Nhqc3sGlobalRoleService(mockUnitOfWork.Object);
+            _mockServiceToTest = new Mock<Nhqc3sGlobalRoleService>(mockUnitOfWork.Object);
         }
 
         /// <summary>
@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             try
             {
-                var service = new CmsGlobalRoleService(null);
+                var service = new Nhqc3sGlobalRoleService(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
-        /// Ensures that when calling AssignNewGlobalRole() given a valid <see cref="User"/>, it assigns the <see cref="CmsGlobalRole"/> to that <see cref="User"/>.
+        /// Ensures that when calling AssignNewGlobalRole() given a valid <see cref="User"/>, it assigns the <see cref="Nhqc3sGlobalRole"/> to that <see cref="User"/>.
         /// </summary>
         [TestMethod]
         public void AssignNewGlobalRole_GivenValidUser_AssignsRoleToGivenUser()
@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var userToAssignRole = UserModels.GetValidSupportStaffUser(15);
             _mockServiceToTest.Object.AssignNewGlobalRole(userToAssignRole, GlobalRole.iHubPublishing);
-            _mockServiceToTest.Verify(service => service.Save(It.Is<CmsGlobalRole>(role => role.User == userToAssignRole && role.Role == GlobalRole.iHubPublishing)), Times.Once, "Save was not called with a new iHub publisher.");
+            _mockServiceToTest.Verify(service => service.Save(It.Is<Nhqc3sGlobalRole>(role => role.User == userToAssignRole && role.Role == GlobalRole.iHubPublishing)), Times.Once, "Save was not called with a new iHub publisher.");
         }
 
         /// <summary>

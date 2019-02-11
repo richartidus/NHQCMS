@@ -11,10 +11,10 @@ namespace Nato.Cms.Domain.Models.Extensions
     public static class DgwmWorkflowReviewLineExtensions
     {
         /// <summary>
-        /// Method for filtering out all the <see cref="DgwmWorkflowReviewLine"/>(s) where the <see cref="DgwmWorkflowReviewLine.ReviewerType"/> is a <see cref="CmsGlobalRole"/>.
+        /// Method for filtering out all the <see cref="DgwmWorkflowReviewLine"/>(s) where the <see cref="DgwmWorkflowReviewLine.ReviewerType"/> is a <see cref="Nhqc3sGlobalRole"/>.
         /// </summary>
         /// <param name="reviewLines">The <see cref="DgwmWorkflowReviewLine"/>(s) to filter.</param>
-        /// <returns><see cref="DgwmWorkflowReviewLine"/>(s) where the <see cref="DgwmWorkflowReviewLine.ReviewerType"/> is not a <see cref="CmsGlobalRole"/> holder.</returns>
+        /// <returns><see cref="DgwmWorkflowReviewLine"/>(s) where the <see cref="DgwmWorkflowReviewLine.ReviewerType"/> is not a <see cref="Nhqc3sGlobalRole"/> holder.</returns>
         public static IEnumerable<DgwmWorkflowReviewLine> ExcludeGlobalRoleReviewers(this IEnumerable<DgwmWorkflowReviewLine> reviewLines)
         {
             return reviewLines

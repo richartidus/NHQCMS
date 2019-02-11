@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<ISupportStaffService>().To<SupportStaffService>();
             Bind<IMultinationalOrganisationService>().To<MultinationalOrganisationService>();
             Bind<INatoBodyService>().To<NatoBodyService>();
-            Bind<ICmsGlobalRoleService>().To<CmsGlobalRoleService>();
+            Bind<INhqc3sGlobalRoleService>().To<Nhqc3sGlobalRoleService>();
             Bind<IFormsAuthenticationService>().To<FormsAuthenticationService>();
             Bind<IMembershipService>().To<AspMembershipService>();
             Bind<IMissingFileService>().To<MissingFileService>();
@@ -96,6 +96,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserService>().To<DeleteUserService>();
             Bind<IArchivedUserDetailsService>().To<ArchivedUserDetailsService>();
             Bind<IDocumentService>().To<DocumentService>();
+            Bind<IUserSessionService>().To<UserSessionService>();
         }
 
         /// <summary>

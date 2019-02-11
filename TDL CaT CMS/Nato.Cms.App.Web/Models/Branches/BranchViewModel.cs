@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Branches
@@ -12,16 +14,13 @@ namespace Nato.Cms.App.Web.Models.Branches
         /// <summary>
         /// Initializes a new instance of the <see cref="BranchViewModel"/> class.
         /// </summary>
-        /// <param name="branch">The <see cref="Branch"/> to build the view model with.</param>
-        public BranchViewModel(Branch branch)
+        /// <param name="branches">The <see cref="Branch"/>es to build the view model with.</param>
+        public BranchViewModel(IEnumerable<BranchItemViewModel> branches)
         {
-            Branches = branches
-                ?? throw new ArgumentNullException(nameof(branches), "Cannot be null.");
-        }
+            branches.EnsureNotNull(nameof(branches));
 
-            Id = branch.Id;
-            Name = branch.Name;
-            BranchHead = branch.BranchHead;
+            Branches = branches
+                ?? throw new ArgumentNullException(nameof(branches), "Cannot be null");
         }
 
         /// <summary>
@@ -35,40 +34,13 @@ namespace Nato.Cms.App.Web.Models.Branches
         }
 
         /// <summary>
-        /// Gets or sets the Id of the <see cref="Branch"/>.
+        /// Gets the <see cref="Branch"/>es.
         /// </summary>
         public IEnumerable<BranchItemViewModel> Branches { get; private set; }
 
         /// <summary>
-        /// Gets the name of the <see cref="Branch.BranchHead"/>.
+        /// Gets or sets a value indicating whether the current <see cref="User"/> is a super user or not.
         /// </summary>
-        public string HeadOfBranchDisplayName
-        {
-            get
-            {
-                var returnString = string.Empty;
-                if (BranchHead == null)
-                {
-                    returnString = "(To be determined)";
-                }
-                else
-                {
-                    returnString = BranchHead.DisplayName;
-                }
-
-                return returnString;
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the <see cref="Branch.Name"/>.
-        /// </summary>
-        public string Name { get; set; }
-
-        /// <summary>
-        /// Gets or sets the <see cref="Branch.BranchHead"/>.
-        /// </summary>
-        [DisplayName("Head of Branch")]
-        public User BranchHead { get; set; }
+        public bool IsSuperUser { get; set; }
     }
 }
