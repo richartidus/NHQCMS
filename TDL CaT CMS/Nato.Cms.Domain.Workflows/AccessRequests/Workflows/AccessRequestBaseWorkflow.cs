@@ -677,10 +677,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Checks if a request is to join a NHQC3S group or not.
+        /// Checks if a request is to join nhqc3s group or not.
         /// </summary>
         /// <param name="request">The request to check.</param>
-        /// <returns>True if the request is for a NHQC3S group, false otherwise.</returns>
+        /// <returns>True if the request is for nhqc3s group, false otherwise.</returns>
         private bool RequestIsForNHQC3S(IAccessRequestViewModel request)
         {
             return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;

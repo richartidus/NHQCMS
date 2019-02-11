@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 
@@ -30,7 +29,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (branch.BranchHead != null &&
                 !branch.BranchHead.IsNatoSupportStaff())
             {
-                modelErrors.Add(nameof(branch.BranchHead), "Head of branch must be an NHQC3S staff member.");
+                modelErrors.Add(nameof(branch.BranchHead), "Head of branch must be NHQC3S staff member.");
             }
         }
     }

@@ -3,7 +3,7 @@
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Represents an Nhqc3s Global Role.
+    /// Represents nhqc3s Global Role.
     /// </summary>
     public class Nhqc3sGlobalRole : DataStoreEntityBase
     {

@@ -8,7 +8,7 @@ using Ninject;
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
     /// <summary>
-    /// Authorize attribute to require the current <see cref="User"/> to be either a super user or an Nhqc3s staff.
+    /// Authorize attribute to require the current <see cref="User"/> to be either a super user or Nhqc3s staff.
     /// </summary>
     public class RequireSuperUserOrIsNatoSupportStaffAttribute : BaseAuthorizeAttribute
     {

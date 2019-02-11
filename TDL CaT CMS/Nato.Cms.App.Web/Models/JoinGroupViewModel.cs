@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Models
         public IEnumerable<JoinGroupListViewModel> Groups { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the current user is an NHQC3S user.
+        /// Gets or sets a value indicating whether the current user is nhqc3s user.
         /// </summary>
         public bool IsNhqc3SUser { get; set; }
 
