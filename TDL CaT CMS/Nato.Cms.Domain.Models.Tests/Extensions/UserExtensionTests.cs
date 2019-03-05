@@ -1,4 +1,5 @@
-﻿using System;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
@@ -13,54 +14,13 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
     public class UserExtensionTests
     {
         /// <summary>
-        /// Ensures that when calling HasActiveAccount with a null user, it throws an <see cref="ArgumentNullException"/>.
-        /// </summary>
-        [TestMethod]
-        public void HasActiveAccount_WithNullUser_ThrowsArgumentNullException()
-        {
-            var user = default(User);
-            try
-            {
-                user.HasActiveAccount();
-                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("user", ex.ParamName);
-            }
-        }
-
-        /// <summary>
-        /// Ensures that when calling HasActiveAccount with a user with an active account, it returns true.
-        /// </summary>
-        [TestMethod]
-        public void HasActiveAccount_WithUseWithAnActiveAccount_ReturnsTrue()
-        {
-            var user = UserModels.GetValidUserWithAccount(5);
-            Assert.IsTrue(user.HasActiveAccount());
-        }
-
-        /// <summary>
-        /// Ensures that when calling HasActiveAccount with a user without an active account, it returns false.
-        /// </summary>
-        [TestMethod]
-        public void HasActiveAccount_WithUserWithoutAnActiveAccount_ReturnsFalse()
-        {
-            var user = UserModels.GetValidUser(5);
-            var account = AccountModels.GetValidAccount();
-            account.Status = AccountStatus.AwaitingApproval;
-            user.Accounts.Add(account);
-            Assert.IsFalse(user.HasActiveAccount());
-        }
-
-        /// <summary>
         /// Ensures that a valid status is returned.
         /// </summary>
         [TestMethod]
         public void GetUserStatus_WithValidStatus_ReturnStatus()
         {
             var mockUser = UserModels.GetValidUser(1);
-            mockUser.Status = Enums.Statuses.Industry;
+            mockUser.Status = Statuses.Industry;
 
             const string expectedOutput = "Nation (GBR)";
 
@@ -85,7 +45,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetUserStatus_WithStatusAsNational_ReturnsStatusString()
         {
             var mockUser = UserModels.GetValidUser(1);
-            mockUser.Status = Enums.Statuses.National;
+            mockUser.Status = Statuses.National;
             Assert.AreEqual($"Nation ({mockUser.Nationality.Abbreviation})", mockUser.GetUserStatus());
         }
 
@@ -96,7 +56,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetUserStatus_WithStatusAsNATO_ReturnsStatusString()
         {
             var mockUser = UserModels.GetValidUser(1);
-            mockUser.Status = Enums.Statuses.NATO;
+            mockUser.Status = Statuses.NATO;
             Assert.AreEqual("NATO", mockUser.GetUserStatus());
         }
 
@@ -107,7 +67,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetUserStatus_WithStatusAsIndustry_ReturnsStatusString()
         {
             var mockUser = UserModels.GetValidUser(1);
-            mockUser.Status = Enums.Statuses.Industry;
+            mockUser.Status = Statuses.Industry;
             Assert.AreEqual($"Nation ({mockUser.Nationality.Abbreviation})", mockUser.GetUserStatus());
         }
 
@@ -120,8 +80,8 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var mockUser = UserModels.GetValidUser(395);
             var multiNationalOrganisation = MultinationalOrganisationModels.GetValidMultinationalOrganisation();
             mockUser.MultinationalOrganisation = multiNationalOrganisation;
-            mockUser.Status = Enums.Statuses.MultinationalOrganisation;
-            Assert.AreEqual($"Multi-National ({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
+            mockUser.Status = Statuses.MultinationalOrganisation;
+            Assert.AreEqual($"Non-NATO ({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
         }
 
         /// <summary>

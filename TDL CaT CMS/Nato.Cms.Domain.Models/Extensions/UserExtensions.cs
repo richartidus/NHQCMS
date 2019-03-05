@@ -137,7 +137,7 @@ namespace Nato.Cms.Domain.Models
                     break;
 
                 case (Statuses.MultinationalOrganisation):
-                    returnStatus = $"Multi-National ({user.MultinationalOrganisation.Abbreviation})";
+                    returnStatus = $"Non-NATO ({user.MultinationalOrganisation.Abbreviation})";
                     break;
 
                 default:
