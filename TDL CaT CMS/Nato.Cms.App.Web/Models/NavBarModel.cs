@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Models
         {
             get
             {
-                return CurrentUserIsSuperUser == true || CurrentUserIsSuperUserOrNatoHqStaff == true;
+                return CurrentUserIsSuperUser == true || CurrentUserIsNatoHqStaff == true;
             }
         }
     }
