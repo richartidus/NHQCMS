@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Linq;
-using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Exceptions;
