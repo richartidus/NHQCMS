@@ -100,7 +100,7 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
                 if (reviewingLines.ElementAt(i).ReviewLineState == DgwmWorkflowReviewLineState.PendingAction ||
                     reviewingLines.ElementAt(i).ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
                 {
-                    if (skipSameReviewer = true &&
+                    if (skipSameReviewer == true &&
                         reviewingLines.ElementAt(i).Reviewer == reviewingLine.Reviewer)
                     {
                         continue;
