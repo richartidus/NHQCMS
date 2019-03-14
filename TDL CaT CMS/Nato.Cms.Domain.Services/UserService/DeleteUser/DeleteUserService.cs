@@ -348,7 +348,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         }
 
         /// <summary>
-        /// Method for getting all the documents that the given user is the originator of.
+        /// Method for getting the <see cref="DeleteUserDocumentReviewerRequest"/> for the given <see cref="User"/>.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentReviewerRequest"/> for.</param>
         /// <returns>A built <see cref="DeleteUserDocumentReviewerRequest"/>.</returns>

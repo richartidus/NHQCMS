@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserLastGroupManagerRequest"/>
+    /// Builder for building a <see cref="DeleteUserLastGroupManagerRequest"/>.
     /// </summary>
     public class DeleteUserLastGroupManagerRequestBuilder : IDeleteUserLastGroupManagerRequestBuilder
     {

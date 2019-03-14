@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
         void AssignNewDocumentOriginatorUser(ImsDocument imsDocument, User user);
 
         /// <summary>
-        /// Method for assigning a new group manager
+        /// Method for assigning a new group manager.
         /// </summary>
         /// <param name="group">The group to assign a new group manager for.</param>
         /// <param name="oldManagerUser">Old group manager user.</param>

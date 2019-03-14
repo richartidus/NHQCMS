@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Method for setting the <see cref="ImsDocument"/> to reassign the <see cref="ImsDocument.OriginatingUser"/> for.
         /// </summary>
-        /// <param name="document">The <see cref="ImsDocument"/> to reassign the <see cref="ImsDocument.OriginatorUser"/> for.</param>
+        /// <param name="document">The <see cref="ImsDocument"/> to reassign the <see cref="ImsDocument.OriginatingUser"/> for.</param>
         /// <returns>This builder.</returns>
         public IAssignNewDocumentOriginatorViewModelBuilder SetDocument(ImsDocument document)
         {

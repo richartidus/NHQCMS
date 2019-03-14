@@ -9,12 +9,12 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>
+    /// Builder for building a <see cref="DeleteUserHeadOfBranchRequest"/>.
     /// </summary>
     public class DeleteUserHeadOfBranchRequestBuilder : IDeleteUserHeadOfBranchRequestBuilder
     {
         /// <summary>
-        /// Service for interaction with <see cref="Branch"/> entitities.
+        /// Service for interaction with <see cref="Branch"/> entities.
         /// </summary>
         private readonly IBranchService _branchService;
 

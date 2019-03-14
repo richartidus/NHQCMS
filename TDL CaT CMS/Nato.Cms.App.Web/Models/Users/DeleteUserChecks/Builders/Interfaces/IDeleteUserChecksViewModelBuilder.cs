@@ -11,8 +11,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces
         /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserChecksViewModel"/> for.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to set</param>
-        /// <returns>This builder</returns>
+        /// <param name="user">The <see cref="User"/> to set.</param>
+        /// <returns>This builder.</returns>
         IDeleteUserChecksViewModelBuilder SetUser(User user);
 
         /// <summary>

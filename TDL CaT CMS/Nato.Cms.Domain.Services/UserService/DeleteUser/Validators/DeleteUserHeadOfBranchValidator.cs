@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <summary>
         /// Method for checking if the current <see cref="User"/> is <see cref="Branch.BranchHead"/>.
         /// </summary>
-        /// <param name="user">INstance of current <see cref="User"/></param>
+        /// <param name="user">Instance of current <see cref="User"/>.</param>
         /// <returns>Returns true if <see cref="User"/> is not the <see cref="Branch.BranchHead"/>.</returns>
         public override bool CanBeDeleted(User user)
         {

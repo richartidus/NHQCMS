@@ -12,7 +12,7 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>
+    /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.
     /// </summary>
     public class DeleteUserHeadOfBranchViewModelBuilder : IDeleteUserHeadOfBranchViewModelBuilder
     {
@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// Method for setting the <see cref="User"/>.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
-        /// <returns>This builder</returns>
+        /// <returns>This builder.</returns>
         public IDeleteUserHeadOfBranchViewModelBuilder SetUser(User user)
         {
             _user = user;

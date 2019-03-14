@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModelBuilder"/>
+    /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModelBuilder"/>.
     /// </summary>
     public class DeleteUserLastGroupManagerViewModelBuilder : IDeleteUserLastGroupManagerViewModelBuilder
     {

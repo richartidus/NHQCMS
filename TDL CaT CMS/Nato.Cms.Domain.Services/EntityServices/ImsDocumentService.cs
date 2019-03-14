@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Method for getting all the <see cref="ImsDocument"/> that the given user is the <see cref="ImsDocument.OriginatingUser"/> for.
+        /// Method for getting all the <see cref="ImsDocument"/>s that the given user is the <see cref="ImsDocument.OriginatingUser"/> for.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to get all the documents for.</param>
         /// <returns>All the documents that the user is the originator of.</returns>
