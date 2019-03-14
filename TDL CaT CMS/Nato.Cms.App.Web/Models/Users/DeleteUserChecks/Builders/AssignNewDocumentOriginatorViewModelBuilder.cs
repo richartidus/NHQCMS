@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <summary>
         /// Service for deleting a <see cref="User"/>.
         /// </summary>
-        private IDeleteUserService _deleteUserService;
+        private readonly IDeleteUserService _deleteUserService;
 
         /// <summary>
         /// The <see cref="ImsDocument"/> to assign a new <see cref="ImsDocument.OriginatingUser"/> to.
