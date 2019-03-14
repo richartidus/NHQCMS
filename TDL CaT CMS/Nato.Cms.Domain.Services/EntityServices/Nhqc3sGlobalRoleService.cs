@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -29,6 +30,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="newIHubPublisher">Optional bool to set if the role being assigned is iHub publishing, true if the user is a new iHub publisher, false if the user is replacing the iHub publisher (In cases of where there is only 1 iHub publisher)</param>
         public void AssignNewGlobalRole(User user, GlobalRole role, bool newIHubPublisher = true)
         {
+            user.EnsureNotNull(nameof(user));
+
             if (user.IsNatoSupportStaff() == false)
             {
                 throw new InvalidUserAssignedException("The user is not eligible to be a global role holder", nameof(user));

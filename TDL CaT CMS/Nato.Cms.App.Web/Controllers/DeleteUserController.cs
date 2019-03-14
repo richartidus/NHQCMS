@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
@@ -608,6 +609,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult DeleteUser(DeleteUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
+            viewModel.EnsureNotNull(nameof(viewModel));
             if (ModelState.IsValid)
             {
                 var userToDelete = _userService.Get(viewModel.UserId.Value);
@@ -727,6 +729,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewGlobalRoleUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
+            viewModel.EnsureNotNull(nameof(viewModel));
             var userToAssign = _userService.Get(viewModel.NewUser.Id);
 
             if (ModelState.IsValid)
@@ -778,6 +781,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewHeadOfBranchUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
+            viewModel.EnsureNotNull(nameof(viewModel));
             var userToAssign = _userService.Get(viewModel.NewUser.Id);
             var branch = _branchService.Get(viewModel.ContextId);
             if (ModelState.IsValid)
@@ -823,6 +827,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewGroupManagerUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
+            viewModel.EnsureNotNull(nameof(viewModel));
             if (ModelState.IsValid)
             {
                 var oldManagerUser = _userService.Get(viewModel.UserId.Value);
@@ -868,6 +873,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewHeadOfDelegationUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
+            viewModel.EnsureNotNull(nameof(viewModel));
             if (ModelState.IsValid)
             {
                 var oldHeadOfDelegationUser = _userService.Get(viewModel.UserId.Value);
@@ -911,6 +917,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewDocumentOriginatorUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
+            viewModel.EnsureNotNull(nameof(viewModel));
             var userToAssign = _userService.Get(viewModel.NewUser.Id);
             var document = _imsDocumentService.Get(viewModel.ContextId);
 
@@ -956,6 +963,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult AssignNewCollaborationOriginatorUser(AssignNewUserViewModel viewModel)
         {
             var returnResult = default(ActionResult);
+            viewModel.EnsureNotNull(nameof(viewModel));
             var userToAssign = _userService.Get(viewModel.NewUser.Id);
             var collaboration = _collaborationService.Get(viewModel.ContextId);
 

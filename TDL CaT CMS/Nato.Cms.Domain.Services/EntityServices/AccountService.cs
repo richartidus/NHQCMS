@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -43,6 +44,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="user">The <see cref="User"/> to delete all the <see cref="Account"/>s for.</param>
         public void DeleteAll(User user)
         {
+            user.EnsureNotNull(nameof(user));
             user
                 .Accounts
                 .ToList()
