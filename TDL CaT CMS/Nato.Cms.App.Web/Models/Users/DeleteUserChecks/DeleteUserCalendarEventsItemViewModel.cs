@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
@@ -15,15 +16,15 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Initializes a new instance of the <see cref="DeleteUserCalendarEventsItemViewModel"/> class.
         /// </summary>
         /// <param name="calendarEvent">The <see cref="Calendar"/> to initialize the <see cref="DeleteUserCalendarEventsItemViewModel"/> with.</param>
-        public DeleteUserCalendarEventsItemViewModel(ICalendarEvent calendarEvent)
+        public DeleteUserCalendarEventsItemViewModel(DeleteUserCalendarEventItemRequest calendarEvent)
         {
             calendarEvent.EnsureNotNull(nameof(calendarEvent));
-            EventId = calendarEvent.Id;
-            EventTitle = calendarEvent.Title;
-            EventStartDate = calendarEvent.StartTime;
-            EventEndDate = calendarEvent.EndTime;
-            EventType = calendarEvent.EventType.ToString();
-            EventAuthor = calendarEvent.Author;
+            EventId = calendarEvent.EventId;
+            EventTitle = calendarEvent.EventTitle;
+            EventStartDate = calendarEvent.EventStartDate;
+            EventEndDate = calendarEvent.EventEndDate;
+            EventType = calendarEvent.EventType;
+            EventAuthor = calendarEvent.EventAuthor;
             IsAllDay = calendarEvent.IsAllDay;
         }
 
