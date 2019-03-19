@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.DeleteUser
@@ -6,15 +7,8 @@ namespace Nato.Cms.Domain.Models.DeleteUser
     /// <summary>
     /// The request object with details of the <see cref="Nhqc3sGlobalRole"/>s the <see cref="User"/> has.
     /// </summary>
-    public class DeleteUserGlobalRoleRequest : BaseDeleteUserRequest
+    public class DeleteUserGlobalRoleRequest : IDeleteUserRequest
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserGlobalRoleRequest"/> class.
-        /// </summary>
-        public DeleteUserGlobalRoleRequest()
-        {
-        }
-
         /// <summary>
         /// Gets or sets a value indicating whether the <see cref="User"/> being deleted is a <see cref="GlobalRole.Director"/>.
         /// </summary>
@@ -41,9 +35,14 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         public bool IsLastiHubPublishingMember { get; set; }
 
         /// <summary>
+        /// Gets or sets the Id of the <see cref="User"/>.
+        /// </summary>
+        public int UserId { get; set; }
+
+        /// <summary>
         /// Gets a value indicating whether an action is required.
         /// </summary>
-        public override bool CanBeDeleted
+        public bool CanBeDeleted
         {
             get
             {
@@ -59,5 +58,10 @@ namespace Nato.Cms.Domain.Models.DeleteUser
                 return rulesToValidate.TrueForAll(rule => rule);
             }
         }
+
+        /// <summary>
+        /// Gets the delete user request type.
+        /// </summary>
+        public DeleteUserRequestType RequestType => DeleteUserRequestType.GlobalRole;
     }
 }
