@@ -61,9 +61,9 @@ namespace Nato.Cms.App.Web.Models.Users
             {
                 var returnResult = false;
                 if ((MeetingAttendeeViewModel != null &&
-                    MeetingAttendeeViewModel.NumberOfMeetings > 0) ||
+                    MeetingAttendeeViewModel.ActionsRequired > 0) ||
                     (CalendarEventsViewModel != null &&
-                    CalendarEventsViewModel.NumberOfCalendarEvents > 0) ||
+                    CalendarEventsViewModel.ActionsRequired > 0) ||
                     (DocumentReviewerViewModel != null &&
                     DocumentReviewerViewModel.NumberOfReviewLines > 0))
                 {
