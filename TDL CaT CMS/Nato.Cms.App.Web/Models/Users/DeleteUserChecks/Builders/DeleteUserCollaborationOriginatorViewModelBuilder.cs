@@ -1,91 +1,45 @@
-﻿using System;
-using System.Linq;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.
+    /// Builder for building a <see cref="IDeleteUserViewModel"/>.
     /// </summary>
-    public class DeleteUserCollaborationOriginatorViewModelBuilder : IDeleteUserCollaborationOriginatorViewModelBuilder
+    public class DeleteUserCollaborationOriginatorViewModelBuilder : IDeleteUserViewModelBuilder
     {
         /// <summary>
-        /// Service for interaction with <see cref="DocumentCollaboration"/> entities.
-        /// </summary>
-        private readonly IDocumentCollaborationService _collaborationService;
-
-        /// <summary>
-        /// The domain model to build the <see cref="DeleteUserCollaborationOriginatorViewModel"/>.
+        /// The <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.
         /// </summary>
         private DeleteUserCollaborationOriginatorRequest _domainModel;
 
         /// <summary>
-        /// The <see cref="User"/> being deleted.
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModelBuilder"/>.
         /// </summary>
-        private User _user;
+        public DeleteUserRequestType BuilderType => DeleteUserRequestType.CollaborationOriginator;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserCollaborationOriginatorViewModelBuilder"/> class.
+        /// Method for setting the <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.
         /// </summary>
-        /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
-        public DeleteUserCollaborationOriginatorViewModelBuilder(IDocumentCollaborationService documentCollaborationService)
+        /// <param name="domainModel">The <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.</param>
+        /// <returns>This <see cref="IDeleteUserViewModelBuilder"/>.</returns>
+        public IDeleteUserViewModelBuilder SetDomainModel(IDeleteUserRequest domainModel)
         {
-            _collaborationService = documentCollaborationService
-                ?? throw new ArgumentNullException(nameof(documentCollaborationService), "Cannot be null");
-        }
-
-        /// <summary>
-        /// Method for setting the <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserCollaborationOriginatorViewModel"/> for.</param>
-        /// <returns>This builder.</returns>
-        public IDeleteUserCollaborationOriginatorViewModelBuilder SetUser(User user)
-        {
-            _user = user;
+            _domainModel = domainModel as DeleteUserCollaborationOriginatorRequest;
             return this;
         }
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserCollaborationOriginatorRequest"/> to initialize the <see cref="DeleteUserCollaborationOriginatorViewModel"/> with.
+        /// Builds and returns the <see cref="IDeleteUserViewModel"/> using the <see cref="IDeleteUserRequest"/>.
         /// </summary>
-        /// <param name="domainModel">The <see cref="DeleteUserCollaborationOriginatorRequest"/> to initialize the <see cref="DeleteUserCollaborationOriginatorViewModel"/> with.</param>
-        /// <returns>This builder.</returns>
-        public IDeleteUserCollaborationOriginatorViewModelBuilder SetDomainModel(
-            DeleteUserCollaborationOriginatorRequest domainModel)
-        {
-            _domainModel = domainModel;
-            return this;
-        }
-
-        /// <summary>
-        /// Builds and returns the <see cref="DeleteUserCollaborationOriginatorViewModel"/>.
-        /// </summary>
-        /// <returns>The built <see cref="DeleteUserCollaborationOriginatorViewModel"/>.</returns>
-        public DeleteUserCollaborationOriginatorViewModel Build()
+        /// <returns>A built <see cref="IDeleteUserViewModel"/>.</returns>
+        public IDeleteUserViewModel Build()
         {
             Validate();
-            var viewModel = default(DeleteUserCollaborationOriginatorViewModel);
-            if (_domainModel == null)
-            {
-                viewModel = new DeleteUserCollaborationOriginatorViewModel()
-                {
-                    UserId = _user.Id,
-                    Collaborations = _collaborationService.GetAll()
-                        .Where(collaboration => collaboration.OriginatorUser.Id == _user.Id)
-                        .Select(collaboration => new DeleteUserCollaborationOriginatorItemViewModel(collaboration))
-                };
-            }
-            else
-            {
-                viewModel = new DeleteUserCollaborationOriginatorViewModel(_domainModel);
-            }
-
-            return viewModel;
+            return new DeleteUserCollaborationOriginatorViewModel(_domainModel);
         }
 
         /// <summary>
@@ -93,9 +47,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private void Validate()
         {
-            if (_user == null)
+            if (_domainModel == null)
             {
-                throw new BuilderException($"{nameof(SetUser)} not called", nameof(_user));
+                throw new BuilderException($"{nameof(SetDomainModel)} not called", nameof(_domainModel));
             }
         }
     }

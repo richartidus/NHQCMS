@@ -1,111 +1,45 @@
-﻿using System;
-using System.Linq;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModelBuilder"/>.
+    /// Builder for building a <see cref="IDeleteUserViewModel"/>.
     /// </summary>
-    public class DeleteUserLastGroupManagerViewModelBuilder : IDeleteUserLastGroupManagerViewModelBuilder
+    public class DeleteUserLastGroupManagerViewModelBuilder : IDeleteUserViewModelBuilder
     {
         /// <summary>
-        /// Service for deleting <see cref="User"/>(s).
-        /// </summary>
-        private readonly IDeleteUserService _deleteUserService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="Group"/> entities.
-        /// </summary>
-        private readonly IGroupService _groupService;
-
-        /// <summary>
-        /// Service for interaction with <see cref="Account"/> entities.
-        /// </summary>
-        private readonly IAccountService _accountService;
-
-        /// <summary>
-        /// The <see cref="User"/> to build the <see cref="DeleteUserLastGroupManagerRequest"/> for.
-        /// </summary>
-        private User _user;
-
-        /// <summary>
-        /// The <see cref="DeleteUserLastGroupManagerRequest"/> to initialize the <see cref="DeleteUserLastGroupManagerViewModel"/> with.
+        /// The <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.
         /// </summary>
         private DeleteUserLastGroupManagerRequest _domainModel;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserLastGroupManagerViewModelBuilder"/> class.
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModelBuilder"/>.
         /// </summary>
-        /// <param name="deleteUserService">Service for deleting a <see cref="User"/>.</param>
-        /// <param name="groupService">Service to interact with <see cref="Group"/> entities.</param>
-        /// <param name="accountService">Service to interact with <see cref="Account"/> entities.</param>
-        public DeleteUserLastGroupManagerViewModelBuilder(
-            IDeleteUserService deleteUserService,
-            IGroupService groupService,
-            IAccountService accountService)
-        {
-            _deleteUserService = deleteUserService
-                ?? throw new ArgumentNullException(nameof(deleteUserService), "Cannot be null");
-            _groupService = groupService
-                ?? throw new ArgumentNullException(nameof(groupService), "Cannot be null");
-            _accountService = accountService
-                ?? throw new ArgumentNullException(nameof(accountService), "Cannot be null");
-
-        }
+        public DeleteUserRequestType BuilderType => DeleteUserRequestType.LastGroupManager;
 
         /// <summary>
-        /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserLastGroupManagerRequest"/> object for.
+        /// Method for setting the <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserLastGroupManagerRequest"/> object for.</param>
-        /// <returns>This builder.</returns>
-        public IDeleteUserLastGroupManagerViewModelBuilder SetUser(User user)
+        /// <param name="domainModel">The <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.</param>
+        /// <returns>This <see cref="IDeleteUserViewModelBuilder"/>.</returns>
+        public IDeleteUserViewModelBuilder SetDomainModel(IDeleteUserRequest domainModel)
         {
-            _user = user;
+            _domainModel = domainModel as DeleteUserLastGroupManagerRequest;
             return this;
         }
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserLastGroupManagerRequest"/> to initialize the <see cref="DeleteUserLastGroupManagerViewModel"/> with.
+        /// Builds and returns the <see cref="IDeleteUserViewModel"/> using the <see cref="IDeleteUserRequest"/>.
         /// </summary>
-        /// <param name="domainModel">The <see cref="DeleteUserLastGroupManagerRequest"/> to initialize the <see cref="DeleteUserLastGroupManagerViewModel"/> with.</param>
-        /// <returns>This builder.</returns>
-        public IDeleteUserLastGroupManagerViewModelBuilder SetDomainModel(
-            DeleteUserLastGroupManagerRequest domainModel)
-        {
-            _domainModel = domainModel;
-            return this;
-        }
-
-        /// <summary>
-        /// Builds and returns the <see cref="DeleteUserLastGroupManagerRequest"/>.
-        /// </summary>
-        /// <returns>A <see cref="DeleteUserLastGroupManagerRequest"/>.</returns>
-        public DeleteUserLastGroupManagerViewModel Build()
+        /// <returns>A built <see cref="IDeleteUserViewModel"/>.</returns>
+        public IDeleteUserViewModel Build()
         {
             Validate();
-            var viewModel = default(DeleteUserLastGroupManagerViewModel);
-            if (_domainModel == null)
-            {
-                viewModel = new DeleteUserLastGroupManagerViewModel()
-                {
-                    UserId = _user.Id,
-                    Groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.GroupManager)
-                        .Select(group => new DeleteUserLastGroupManagerItemViewModel(group))
-                };
-            }
-            else
-            {
-                viewModel = new DeleteUserLastGroupManagerViewModel(_domainModel);
-            }
-
-            return viewModel;
+            return new DeleteUserLastGroupManagerViewModel(_domainModel);
         }
 
         /// <summary>
@@ -113,9 +47,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         private void Validate()
         {
-            if (_user == null)
+            if (_domainModel == null)
             {
-                throw new BuilderException($"{nameof(SetUser)} not called", nameof(_user));
+                throw new BuilderException($"{nameof(SetDomainModel)} not called", nameof(_domainModel));
             }
         }
     }

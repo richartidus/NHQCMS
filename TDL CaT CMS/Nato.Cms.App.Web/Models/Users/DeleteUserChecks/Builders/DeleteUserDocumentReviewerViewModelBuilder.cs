@@ -1,42 +1,42 @@
 ﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserDocumentReviewerViewModel"/>.
+    /// Builder for building a <see cref="IDeleteUserViewModel"/>.
     /// </summary>
-    public class DeleteUserDocumentReviewerViewModelBuilder : IDeleteUserDocumentReviewerViewModelBuilder
+    public class DeleteUserDocumentReviewerViewModelBuilder : IDeleteUserViewModelBuilder
     {
         /// <summary>
-        /// The <see cref="DeleteUserDocumentReviewerRequest"/> to initialize the <see cref="DeleteUserDocumentReviewerViewModel"/> with.
+        /// The <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.
         /// </summary>
         private DeleteUserDocumentReviewerRequest _domainModel;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserDocumentReviewerViewModelBuilder"/> class.
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModelBuilder"/>.
         /// </summary>
-        public DeleteUserDocumentReviewerViewModelBuilder()
-        {
-        }
+        public DeleteUserRequestType BuilderType => DeleteUserRequestType.DocumentReviewer;
 
         /// <summary>
-        /// Method for setting the <see cref="DeleteUserDocumentReviewerRequest"/> to initialize the <see cref="DeleteUserDocumentReviewerViewModel"/> with.
+        /// Method for setting the <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.
         /// </summary>
-        /// <param name="domainModel">The <see cref="DeleteUserDocumentReviewerRequest"/> to initialize the <see cref="DeleteUserDocumentReviewerViewModel"/> with.</param>
-        /// <returns>This builder.</returns>
-        public IDeleteUserDocumentReviewerViewModelBuilder SetDomainModel(DeleteUserDocumentReviewerRequest domainModel)
+        /// <param name="domainModel">The <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.</param>
+        /// <returns>This <see cref="IDeleteUserViewModelBuilder"/>.</returns>
+        public IDeleteUserViewModelBuilder SetDomainModel(IDeleteUserRequest domainModel)
         {
-            _domainModel = domainModel;
+            _domainModel = domainModel as DeleteUserDocumentReviewerRequest;
             return this;
         }
 
         /// <summary>
-        /// Builds and returns the <see cref="DeleteUserDocumentReviewerViewModel"/>.
+        /// Builds and returns the <see cref="IDeleteUserViewModel"/> using the <see cref="IDeleteUserRequest"/>.
         /// </summary>
-        /// <returns>A built <see cref="DeleteUserDocumentReviewerViewModel"/>.</returns>
-        public DeleteUserDocumentReviewerViewModel Build()
+        /// <returns>A built <see cref="IDeleteUserViewModel"/>.</returns>
+        public IDeleteUserViewModel Build()
         {
             Validate();
             return new DeleteUserDocumentReviewerViewModel(_domainModel);

@@ -1,65 +1,45 @@
-﻿using System;
-using System.Linq;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
-using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
+using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
 {
     /// <summary>
-    /// Builder for building a <see cref="DeleteUserCalendarEventsViewModel"/>.
+    /// Builder for building a <see cref="IDeleteUserViewModel"/>.
     /// </summary>
-    public class DeleteUserCalendarEventsViewModelBuilder : IDeleteUserCalendarEventsViewModelBuilder
+    public class DeleteUserCalendarEventsViewModelBuilder : IDeleteUserViewModelBuilder
     {
         /// <summary>
-        /// Service for interacting with <see cref="ICalendarEvent"/> entities.
+        /// The <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.
         /// </summary>
-        private readonly ICalendarService _calendarService;
+        private DeleteUserCalendarEventsRequest _domainModel;
 
         /// <summary>
-        /// The <see cref="User"/> being deleted.
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModelBuilder"/>.
         /// </summary>
-        private User _user;
+        public DeleteUserRequestType BuilderType => DeleteUserRequestType.CalendarEvents;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserCalendarEventsViewModelBuilder"/> class.
+        /// Method for setting the <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.
         /// </summary>
-        /// <param name="calendarService">Service to interact with <see cref="ICalendarEvent"/> entities.</param>
-        public DeleteUserCalendarEventsViewModelBuilder(
-            ICalendarService calendarService)
+        /// <param name="domainModel">The <see cref="IDeleteUserRequest"/> to build the <see cref="IDeleteUserViewModel"/> with.</param>
+        /// <returns>This <see cref="IDeleteUserViewModelBuilder"/>.</returns>
+        public IDeleteUserViewModelBuilder SetDomainModel(IDeleteUserRequest domainModel)
         {
-            _calendarService = calendarService
-                ?? throw new ArgumentNullException(nameof(calendarService), "Cannot be null");
-        }
-
-        /// <summary>
-        /// Method for setting the <see cref="User"/> being deleted.
-        /// </summary>
-        /// <param name="user"> The <see cref="User"/> to build the <see cref="DeleteUserCalendarEventsViewModel"/> with.</param>
-        /// <returns>This builder.</returns>
-        public IDeleteUserCalendarEventsViewModelBuilder SetUser(User user)
-        {
-            _user = user;
+            _domainModel = domainModel as DeleteUserCalendarEventsRequest;
             return this;
         }
 
         /// <summary>
-        /// Builds and returns the <see cref="DeleteUserCalendarEventsViewModel"/>.
+        /// Builds and returns the <see cref="IDeleteUserViewModel"/> using the <see cref="IDeleteUserRequest"/>.
         /// </summary>
-        /// <returns>The built <see cref="DeleteUserCalendarEventsViewModel"/>.</returns>
-        public DeleteUserCalendarEventsViewModel Build()
+        /// <returns>A built <see cref="IDeleteUserViewModel"/>.</returns>
+        public IDeleteUserViewModel Build()
         {
             Validate();
-            var viewModel = new DeleteUserCalendarEventsViewModel()
-            {
-                UserId = _user.Id,
-                CalendarEvents = _calendarService.GetCalendarEventsForAuthor(_user, DateTime.Today, DateTime.MaxValue)
-                .Select(calendarEvent => new DeleteUserCalendarEventsItemViewModel(calendarEvent))
-            };
-
-            return viewModel;
+            return new DeleteUserCalendarEventsViewModel(_domainModel);
         }
 
         /// <summary>
@@ -67,9 +47,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// </summary>
         public void Validate()
         {
-            if (_user == null)
+            if (_domainModel == null)
             {
-                throw new BuilderException($"{nameof(SetUser)} not called", nameof(_user));
+                throw new BuilderException($"{nameof(SetDomainModel)} not called", nameof(_domainModel));
             }
         }
     }
