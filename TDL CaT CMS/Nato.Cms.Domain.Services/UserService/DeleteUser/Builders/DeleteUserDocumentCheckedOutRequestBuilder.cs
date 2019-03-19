@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
@@ -11,7 +12,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     /// <summary>
     /// Builder for building a <see cref="DeleteUserDocumentCheckedOutRequest"/>.
     /// </summary>
-    public class DeleteUserDocumentCheckedOutRequestBuilder : IDeleteUserDocumentCheckedOutRequestBuilder
+    public class DeleteUserDocumentCheckedOutRequestBuilder : IDeleteUserBuilder
     {
         /// <summary>
         /// Service for interaction with <see cref="Document"/> entities.
@@ -34,11 +35,16 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
+        /// Gets the builder type.
+        /// </summary>
+        public DeleteUserRequestType Type => DeleteUserRequestType.DocumentCheckedOut;
+
+        /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.</param>
         /// <returns>This builder.</returns>
-        public IDeleteUserDocumentCheckedOutRequestBuilder SetUser(User user)
+        public IDeleteUserBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -48,7 +54,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// Builds and returns the <see cref="DeleteUserDocumentCheckedOutRequest"/>.
         /// </summary>
         /// <returns>A built <see cref="DeleteUserDocumentCheckedOutRequest"/>.</returns>
-        public DeleteUserDocumentCheckedOutRequest Build()
+        public IDeleteUserRequest Build()
         {
             Validate();
             return new DeleteUserDocumentCheckedOutRequest()

@@ -2,6 +2,7 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
@@ -11,7 +12,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     /// <summary>
     /// Builder for building a <see cref="DeleteUserLastHeadOfDelegationRequest"/>.
     /// </summary>
-    public class DeleteUserLastHeadOfDelegationRequestBuilder : IDeleteUserLastHeadOfDelegationRequestBuilder
+    public class DeleteUserLastHeadOfDelegationRequestBuilder : IDeleteUserBuilder
     {
         /// <summary>
         /// Service for interaction with <see cref="Group"/> entities.
@@ -44,11 +45,16 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
+        /// Gets the builder type.
+        /// </summary>
+        public DeleteUserRequestType Type => DeleteUserRequestType.LastHeadOfDelegation;
+
+        /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserLastHeadOfDelegationRequest"/> object for.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserLastHeadOfDelegationRequest"/> object for.</param>
         /// <returns>This builder.</returns>
-        public IDeleteUserLastHeadOfDelegationRequestBuilder SetUser(User user)
+        public IDeleteUserBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -58,7 +64,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// Builds and returns the <see cref="DeleteUserLastHeadOfDelegationRequest"/>.
         /// </summary>
         /// <returns>A <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</returns>
-        public DeleteUserLastHeadOfDelegationRequest Build()
+        public IDeleteUserRequest Build()
         {
             Validate();
             var groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.HeadOfDelegation);

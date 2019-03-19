@@ -2,6 +2,7 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Services.MeetingServices.Interface;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 
@@ -10,7 +11,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     /// <summary>
     /// Builder for building a <see cref="DeleteUserMeetingAttendeeRequest"/>.
     /// </summary>
-    public class DeleteUserMeetingAttendeeRequestBuilder : IDeleteUserMeetingAttendeeRequestBuilder
+    public class DeleteUserMeetingAttendeeRequestBuilder : IDeleteUserBuilder
     {
         /// <summary>
         /// Service for interaction with <see cref="Meeting"/> entities.
@@ -34,11 +35,16 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
+        /// Gets the builder type.
+        /// </summary>
+        public DeleteUserRequestType Type => DeleteUserRequestType.MeetingAttendee;
+
+        /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserMeetingAttendeeRequest"/> object for.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserMeetingAttendeeRequest"/> object for.</param>
         /// <returns>This builder.</returns>
-        public IDeleteUserMeetingAttendeeRequestBuilder SetUser(User user)
+        public IDeleteUserBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -48,7 +54,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// Builds and returns the <see cref="DeleteUserMeetingAttendeeRequest"/>.
         /// </summary>
         /// <returns>A built <see cref="DeleteUserMeetingAttendeeRequest"/>.</returns>
-        public DeleteUserMeetingAttendeeRequest Build()
+        public IDeleteUserRequest Build()
         {
             Validate();
             var meetings = _meetingService.GetActiveMeetingsWhereUserIsAttendee(_user);

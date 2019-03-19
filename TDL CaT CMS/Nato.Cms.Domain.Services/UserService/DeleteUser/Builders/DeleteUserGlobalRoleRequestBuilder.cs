@@ -2,6 +2,7 @@
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Builders.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
@@ -11,7 +12,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     /// <summary>
     /// Builder for building a <see cref="DeleteUserGlobalRoleRequest"/>.
     /// </summary>
-    public class DeleteUserGlobalRoleRequestBuilder : IDeleteUserGlobalRoleRequestBuilder
+    public class DeleteUserGlobalRoleRequestBuilder : IDeleteUserBuilder
     {
         /// <summary>
         /// Validator to get details from.
@@ -35,11 +36,16 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
+        /// Gets the builder type.
+        /// </summary>
+        public DeleteUserRequestType Type => DeleteUserRequestType.GlobalRole;
+
+        /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserGlobalRoleRequest"/> object for.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserGlobalRoleRequest"/> object for.</param>
         /// <returns>This builder.</returns>
-        public IDeleteUserGlobalRoleRequestBuilder SetUser(User user)
+        public IDeleteUserBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -49,7 +55,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// Builds and returns the <see cref="DeleteUserGlobalRoleRequest"/>.
         /// </summary>
         /// <returns>A <see cref="DeleteUserGlobalRoleRequest"/>.</returns>
-        public DeleteUserGlobalRoleRequest Build()
+        public IDeleteUserRequest Build()
         {
             Validate();
             return new DeleteUserGlobalRoleRequest()

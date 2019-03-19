@@ -4,6 +4,7 @@ using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DGWM.Interfaces;
@@ -14,7 +15,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
     /// <summary>
     /// Builder for building a <see cref="DeleteUserDocumentReviewerRequest"/>.
     /// </summary>
-    public class DeleteUserDocumentReviewerRequestBuilder : IDeleteUserDocumentReviewerRequestBuilder
+    public class DeleteUserDocumentReviewerRequestBuilder : IDeleteUserBuilder
     {
         /// <summary>
         /// Service for interacting with <see cref="DgwmWorkflowReviewLine"/> entities.
@@ -38,11 +39,16 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
+        /// Gets the builder type.
+        /// </summary>
+        public DeleteUserRequestType Type => DeleteUserRequestType.DocumentReviewer;
+
+        /// <summary>
         /// Method for setting the <see cref="User"/> to build the <see cref="DeleteUserDocumentReviewerRequest"/> for.
         /// </summary>
         /// <param name="user">The <see cref="User"/> to build the <see cref="DeleteUserDocumentReviewerRequest"/> for.</param>
         /// <returns>This builder.</returns>
-        public IDeleteUserDocumentReviewerRequestBuilder SetUser(User user)
+        public IDeleteUserBuilder SetUser(User user)
         {
             _user = user;
             return this;
@@ -52,7 +58,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         /// Builds and returns the <see cref="DeleteUserDocumentReviewerRequest"/> object.
         /// </summary>
         /// <returns>A built <see cref="DeleteUserDocumentReviewerRequest"/> object.</returns>
-        public DeleteUserDocumentReviewerRequest Build()
+        public IDeleteUserRequest Build()
         {
             Validate();
             return new DeleteUserDocumentReviewerRequest()
