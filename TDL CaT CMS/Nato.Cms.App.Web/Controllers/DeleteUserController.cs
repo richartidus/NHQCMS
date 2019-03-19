@@ -9,10 +9,13 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
@@ -107,59 +110,14 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDocumentCollaborationService _collaborationService;
 
         /// <summary>
-        /// Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.
+        /// Factory for getting and returning <see cref="IDeleteUserViewModel"/>s.
         /// </summary>
-        private readonly IDeleteUserGlobalRoleHolderViewModelBuilder _globalRoleHolderViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserDocumentOriginatorViewModelBuilder _documentOriginatorViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserHeadOfBranchViewModelBuilder _headOfBranchViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserLastGroupManagerViewModelBuilder _lastGroupManagerViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserLastHeadOfDelegationViewModelBuilder _lastHeadOfDelegationViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserDocumentCheckedOutViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserDocumentCheckedOutViewModelBuilder _documentCheckedOutViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserMeetingAttendeeViewModelBuilder _meetingAttendeeViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserDocumentReviewerViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserDocumentReviewerViewModelBuilder _documentReviewerViewModelBuilder;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserChecksViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserChecksViewModelBuilder _deleteUserChecksViewModelBuilder;
+        private readonly IDeleteUserViewModelBuilderFactory _deleteUserViewModelBuilderFactory;
 
         /// <summary>
         /// Service for interaction with <see cref="DgwmWorkflow"/> entities.
         /// </summary>
         private readonly IDgwmWorkflowService _workflowService;
-
-        /// <summary>
-        /// Builder for building a <see cref="DeleteUserCollaborationOriginatorViewModel"/>.
-        /// </summary>
-        private readonly IDeleteUserCollaborationOriginatorViewModelBuilder _collaborationOriginatorViewModelBuilder;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
@@ -181,17 +139,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentRevisionService">Service for interaction with <see cref="Document.Revisions"/> in the sharepoint.</param>
         /// <param name="documentService">Service for interaction with <see cref="Document"/> entities.</param>
         /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
-        /// <param name="globalRoleHolderViewModelBuilder">Builder for building a <see cref="DeleteUserGlobalRoleHolderViewModel"/>.</param>
-        /// <param name="documentOriginatorViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentOriginatorViewModel"/>.</param>
-        /// <param name="headOfBranchViewModelBuilder">Builder for building a <see cref="DeleteUserHeadOfBranchViewModel"/>.</param>
-        /// <param name="lastGroupManagerViewModelBuilder">Builder for building a <see cref="DeleteUserLastGroupManagerViewModel"/>.</param>
-        /// <param name="lastHeadOfDelegationViewModelBuilder">Builder for building a <see cref="DeleteUserLastHeadOfDelegationViewModel"/>.</param>
-        /// <param name="documentCheckedOutViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentCheckedOutViewModel"/>.</param>
-        /// <param name="meetingAttendeeViewModelBuilder">Builder for building a <see cref="DeleteUserMeetingAttendeeViewModel"/>.</param>
-        /// <param name="documentReviewerViewModelBuilder">Builder for building a <see cref="DeleteUserDocumentReviewerViewModel"/>.</param>
-        /// <param name="deleteUserChecksViewModelBuilder">Builder for building a <see cref="DeleteUserChecksViewModel"/>.</param>
         /// <param name="workflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
-        /// <param name="collaborationOriginatorViewModelBuilder">Builder for building a <see cref="DeleteUserCollaborationOriginatorViewModel"/>.</param>
+        /// <param name="deleteUserViewModelBuilderFactory">Factory for getting and returning <see cref="IDeleteUserViewModel"/>s.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -210,17 +159,8 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentRevisionService documentRevisionService,
             IDocumentService documentService,
             IDocumentCollaborationService documentCollaborationService,
-            IDeleteUserGlobalRoleHolderViewModelBuilder globalRoleHolderViewModelBuilder,
-            IDeleteUserDocumentOriginatorViewModelBuilder documentOriginatorViewModelBuilder,
-            IDeleteUserHeadOfBranchViewModelBuilder headOfBranchViewModelBuilder,
-            IDeleteUserLastGroupManagerViewModelBuilder lastGroupManagerViewModelBuilder,
-            IDeleteUserLastHeadOfDelegationViewModelBuilder lastHeadOfDelegationViewModelBuilder,
-            IDeleteUserDocumentCheckedOutViewModelBuilder documentCheckedOutViewModelBuilder,
-            IDeleteUserMeetingAttendeeViewModelBuilder meetingAttendeeViewModelBuilder,
-            IDeleteUserDocumentReviewerViewModelBuilder documentReviewerViewModelBuilder,
-            IDeleteUserChecksViewModelBuilder deleteUserChecksViewModelBuilder,
             IDgwmWorkflowService workflowService,
-            IDeleteUserCollaborationOriginatorViewModelBuilder collaborationOriginatorViewModelBuilder)
+            IDeleteUserViewModelBuilderFactory deleteUserViewModelBuilderFactory)
             : base(logger, unitOfWork)
         {
             _userService = userService
@@ -253,28 +193,10 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(documentService), "Cannot be null");
             _collaborationService = documentCollaborationService
                 ?? throw new ArgumentNullException(nameof(documentCollaborationService), "Cannot be null");
-            _globalRoleHolderViewModelBuilder = globalRoleHolderViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(globalRoleHolderViewModelBuilder), "Cannot be null");
-            _documentOriginatorViewModelBuilder = documentOriginatorViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(documentOriginatorViewModelBuilder), "Cannot be null");
-            _headOfBranchViewModelBuilder = headOfBranchViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(headOfBranchViewModelBuilder), "Cannot be null");
-            _lastGroupManagerViewModelBuilder = lastGroupManagerViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(lastGroupManagerViewModelBuilder), "Cannot be null");
-            _lastHeadOfDelegationViewModelBuilder = lastHeadOfDelegationViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(lastHeadOfDelegationViewModelBuilder), "Cannot be null");
-            _documentCheckedOutViewModelBuilder = documentCheckedOutViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(documentCheckedOutViewModelBuilder), "Cannot be null");
-            _meetingAttendeeViewModelBuilder = meetingAttendeeViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(meetingAttendeeViewModelBuilder), "Cannot be null");
-            _documentReviewerViewModelBuilder = documentReviewerViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(documentReviewerViewModelBuilder), "Cannot be null");
-            _deleteUserChecksViewModelBuilder = deleteUserChecksViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(deleteUserChecksViewModelBuilder), "Cannot be null");
             _workflowService = workflowService
                 ?? throw new ArgumentNullException(nameof(workflowService), "Cannot be null");
-            _collaborationOriginatorViewModelBuilder = collaborationOriginatorViewModelBuilder
-                ?? throw new ArgumentNullException(nameof(collaborationOriginatorViewModelBuilder), "Cannot be null");
+            _deleteUserViewModelBuilderFactory = deleteUserViewModelBuilderFactory
+                ?? throw new ArgumentNullException(nameof(deleteUserViewModelBuilderFactory), "Cannot be null");
         }
 
         /// <summary>
@@ -286,18 +208,27 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult DeleteUserChecks(int userId)
         {
             var userToDelete = _userService.Get(userId);
-            var meetingAttendeeDomainModel = _deleteUserService.GetMeetingAttendeeRequest(userToDelete);
-            var documentReviewerDomainModel = _deleteUserService.GetDocumentReviewerRequest(userToDelete);
+            var meetingAttendeeDomainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.MeetingAttendee, userToDelete);
+            var documentReviewerDomainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.DocumentReviewer, userToDelete)
+                as DeleteUserDocumentReviewerRequest;
+            var calendarEventsDomainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.CalendarEvents, userToDelete);
             documentReviewerDomainModel.ReviewLines = documentReviewerDomainModel
                 .ReviewLines
                 .Exclude(DgwmWorkflowReviewLineState.Reviewing)
                 .Exclude(DgwmReviewerType.Originator)
                 .ExcludeGlobalRoleReviewers();
-            var viewModel = _deleteUserChecksViewModelBuilder
-                .SetUser(userToDelete)
-                .SetMeetingAttendeeDomainModel(meetingAttendeeDomainModel)
-                .SetDocumentReviewerDomainModel(documentReviewerDomainModel)
-                .Build();
+            var viewModel = new DeleteUserChecksViewModel(userToDelete)
+            {
+                MeetingAttendeeViewModel = _deleteUserViewModelBuilderFactory.GetViewModel(meetingAttendeeDomainModel)
+                    as DeleteUserMeetingAttendeeViewModel,
+                DocumentReviewerViewModel = _deleteUserViewModelBuilderFactory.GetViewModel(documentReviewerDomainModel)
+                    as DeleteUserDocumentReviewerViewModel,
+                CalendarEventsViewModel = _deleteUserViewModelBuilderFactory.GetViewModel(calendarEventsDomainModel)
+                    as DeleteUserCalendarEventsViewModel
+            };
 
             return PartialView("~/Views/User/_DeleteUserChecksModal.cshtml", viewModel);
         }
@@ -315,11 +246,10 @@ namespace Nato.Cms.App.Web.Controllers
             while (Response.IsClientConnected)
             {
                 var user = _userService.Get(userId);
-                var domainModel = _deleteUserService.GetGlobalRoleRequest(user);
-                var viewModel = _globalRoleHolderViewModelBuilder
-                    .SetUser(user)
-                    .SetDomainModel(domainModel)
-                    .Build();
+                var domainModel = _deleteUserService
+                    .GetDeleteUserRequest(DeleteUserRequestType.GlobalRole, user);
+                var viewModel = _deleteUserViewModelBuilderFactory
+                    .GetViewModel(domainModel);
                 returnResult = PartialView("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", viewModel);
                 break;
             }
@@ -340,11 +270,10 @@ namespace Nato.Cms.App.Web.Controllers
             while (Response.IsClientConnected)
             {
                 var user = _userService.Get(userId);
-                var domainModel = _deleteUserService.GetDocumentOriginatorRequest(user);
-                var viewModel = _documentOriginatorViewModelBuilder
-                    .SetUser(user)
-                    .SetDomainModel(domainModel)
-                    .Build();
+                var domainModel = _deleteUserService
+                    .GetDeleteUserRequest(DeleteUserRequestType.DocumentOriginator, user);
+                var viewModel = _deleteUserViewModelBuilderFactory
+                    .GetViewModel(domainModel);
                 returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", viewModel);
                 break;
             }
@@ -365,11 +294,10 @@ namespace Nato.Cms.App.Web.Controllers
             while (Response.IsClientConnected)
             {
                 var user = _userService.Get(userId);
-                var domainModel = _deleteUserService.GetHeadOfBranchRequest(user);
-                var viewModel = _headOfBranchViewModelBuilder
-                    .SetUser(user)
-                    .SetDomainModel(domainModel)
-                    .Build();
+                var domainModel = _deleteUserService
+                    .GetDeleteUserRequest(DeleteUserRequestType.HeadOfBranch, user);
+                var viewModel = _deleteUserViewModelBuilderFactory
+                    .GetViewModel(domainModel);
                 returnResult = PartialView("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", viewModel);
                 break;
             }
@@ -390,11 +318,10 @@ namespace Nato.Cms.App.Web.Controllers
             while (Response.IsClientConnected)
             {
                 var user = _userService.Get(userId);
-                var domainModel = _deleteUserService.GetLastGroupManagerRequest(user);
-                var viewModel = _lastGroupManagerViewModelBuilder
-                    .SetUser(user)
-                    .SetDomainModel(domainModel)
-                    .Build();
+                var domainModel = _deleteUserService
+                    .GetDeleteUserRequest(DeleteUserRequestType.LastGroupManager, user);
+                var viewModel = _deleteUserViewModelBuilderFactory
+                    .GetViewModel(domainModel);
                 returnResult = PartialView("~/Views/user/DeleteUserChecks/_LastGroupManagerPanel.cshtml", viewModel);
                 break;
             }
@@ -415,11 +342,10 @@ namespace Nato.Cms.App.Web.Controllers
             while (Response.IsClientConnected)
             {
                 var user = _userService.Get(userId);
-                var domainModel = _deleteUserService.GetLastHeadOfDelegationRequest(user);
-                var viewModel = _lastHeadOfDelegationViewModelBuilder
-                    .SetUser(user)
-                    .SetDomainModel(domainModel)
-                    .Build();
+                var domainModel = _deleteUserService
+                    .GetDeleteUserRequest(DeleteUserRequestType.LastHeadOfDelegation, user);
+                var viewModel = _deleteUserViewModelBuilderFactory
+                    .GetViewModel(domainModel);
                 returnResult = PartialView("~/Views/user/DeleteUserChecks/_LastHeadOfDelegationPanel.cshtml", viewModel);
                 break;
             }
@@ -440,11 +366,10 @@ namespace Nato.Cms.App.Web.Controllers
             while (Response.IsClientConnected)
             {
                 var user = _userService.Get(userId);
-                var domainModel = _deleteUserService.GetDocumentCheckedOutRequest(user);
-                var viewModel = _documentCheckedOutViewModelBuilder
-                    .SetUser(user)
-                    .SetDomainModel(domainModel)
-                    .Build();
+                var domainModel = _deleteUserService
+                    .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user);
+                var viewModel = _deleteUserViewModelBuilderFactory
+                    .GetViewModel(domainModel);
                 returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
                 break;
             }
@@ -465,11 +390,12 @@ namespace Nato.Cms.App.Web.Controllers
             while (Response.IsClientConnected)
             {
                 var user = _userService.Get(userId);
-                var domainModel = _deleteUserService.GetDocumentReviewerRequest(user);
+                var domainModel = _deleteUserService
+                    .GetDeleteUserRequest(DeleteUserRequestType.DocumentReviewer, user)
+                    as DeleteUserDocumentReviewerRequest;
                 domainModel.ReviewLines = domainModel.ReviewLines.Only(DgwmWorkflowReviewLineState.Reviewing);
-                var viewModel = _documentReviewerViewModelBuilder
-                    .SetDomainModel(domainModel)
-                    .Build();
+                var viewModel = _deleteUserViewModelBuilderFactory
+                    .GetViewModel(domainModel);
                 returnResult = PartialView("~/Views/User/DeleteUserChecks/_CurrentReviewerPanel.cshtml", viewModel);
                 break;
             }
@@ -490,14 +416,14 @@ namespace Nato.Cms.App.Web.Controllers
             while (Response.IsClientConnected)
             {
                 var user = _userService.Get(userId);
-                var domainModel = _deleteUserService.GetCollaborationOriginatorRequest(user);
-                var viewModel = _collaborationOriginatorViewModelBuilder
-                    .SetUser(user)
-                    .SetDomainModel(domainModel)
-                    .Build();
+                var domainModel = _deleteUserService
+                    .GetDeleteUserRequest(DeleteUserRequestType.CollaborationOriginator, user);
+                var viewModel = _deleteUserViewModelBuilderFactory
+                    .GetViewModel(domainModel);
                 returnResult = PartialView("~/Views/User/DeleteUserChecks/_CollaborationOriginatorPanel.cshtml", viewModel);
                 break;
             }
+
             return returnResult;
         }
 
@@ -575,7 +501,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             var user = _userService.Get(userId);
-            var documentCheckedOutRequest = _deleteUserService.GetDocumentCheckedOutRequest(user);
+            var documentCheckedOutRequest = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user)
+                as DeleteUserDocumentCheckedOutRequest;
             foreach (var document in documentCheckedOutRequest.CheckedOutDocuments)
             {
                 _documentRevisionService.DraftCheckOutForceDiscard(document.GetLatestCreatedRevision());
@@ -1035,7 +963,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         private void RemoveAllDocumentReviewerLines(User user)
         {
-            var documentReviewerRequest = _deleteUserService.GetDocumentReviewerRequest(user);
+            var documentReviewerRequest = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.DocumentReviewer, user)
+                as DeleteUserDocumentReviewerRequest;
             _workflowService.RemoveAllReviewLinesFromWorkflow(documentReviewerRequest.ReviewLines.Exclude(DgwmWorkflowReviewLineState.Reviewing));
         }
 
@@ -1045,7 +975,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="user">The <see cref="User"/> being deleted.</param>
         private void RemoveAllCurrentReviewerLines(User user)
         {
-            var documentReviewerRequest = _deleteUserService.GetDocumentReviewerRequest(user);
+            var documentReviewerRequest = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.DocumentReviewer, user)
+                as DeleteUserDocumentReviewerRequest;
             _workflowService.RemoveAllReviewLinesFromWorkflow(documentReviewerRequest.ReviewLines.Only(DgwmWorkflowReviewLineState.Reviewing));
         }
 
