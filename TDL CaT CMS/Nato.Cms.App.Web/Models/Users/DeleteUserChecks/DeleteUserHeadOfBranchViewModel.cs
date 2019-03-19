@@ -1,15 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
     /// View model for delete <see cref="User"/> - Head of Branch check.
     /// </summary>
-    public class DeleteUserHeadOfBranchViewModel : BaseDeleteUserChecksModel
+    public class DeleteUserHeadOfBranchViewModel : IDeleteUserViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserHeadOfBranchViewModel"/> class.
@@ -44,13 +47,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Gets a value indicating whether the <see cref="User"/> is a <see cref="Branch.BranchHead"/>.
         /// </summary>
         /// <returns>Value indicating whether the <see cref="User"/> is a <see cref="Branch.BranchHead"/></returns>
-        public override bool CanBeDeleted => Branches == null
+        public bool CanBeDeleted => Branches == null
                     || Branches.Any() == false;
 
         /// <summary>
         /// Gets the number of actions required.
         /// </summary>
-        public override int ActionsRequired
+        public int ActionsRequired
         {
             get
             {
@@ -64,5 +67,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 return returnResult;
             }
         }
+
+        /// <summary>
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModel"/>.
+        /// </summary>
+        public DeleteUserRequestType RequestType => DeleteUserRequestType.HeadOfBranch;
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="User"/> being deleted.
+        /// </summary>
+        [Required]
+        public int? UserId { get; set; }
     }
 }

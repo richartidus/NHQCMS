@@ -1,15 +1,18 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
     /// View model for delete <see cref="User"/> - <see cref="Meeting.Attendees"/> warning.
     /// </summary>
-    public class DeleteUserMeetingAttendeeViewModel
+    public class DeleteUserMeetingAttendeeViewModel : IDeleteUserViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserMeetingAttendeeViewModel"/> class.
@@ -19,7 +22,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         {
             domainModel.EnsureNotNull(nameof(domainModel));
             UserId = domainModel.UserId;
-            Meetings = domainModel.ActiveMeetingsUserIsAttending
+            Meetings = domainModel
+                .ActiveMeetingsUserIsAttending
                 .Select(meeting => new DeleteUserMeetingAttendeeItemViewModel(meeting))
                 .AsEnumerable();
         }
@@ -40,7 +44,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets the number of <see cref="Meeting"/>(s) that the <see cref="User"/> being deleted is attending.
         /// </summary>
-        public int NumberOfMeetings
+        public int ActionsRequired
         {
             get
             {
@@ -63,7 +67,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             get
             {
                 var returnResult = false;
-                if (NumberOfMeetings > 0)
+                if (ActionsRequired > 0)
                 {
                     returnResult = true;
                 }
@@ -73,8 +77,19 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         }
 
         /// <summary>
+        /// Gets a value indicating whether the <see cref="User"/> can be deleted.
+        /// </summary>
+        public bool CanBeDeleted => true;
+
+        /// <summary>
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModel"/>.
+        /// </summary>
+        public DeleteUserRequestType RequestType => DeleteUserRequestType.CalendarEvents;
+
+        /// <summary>
         /// Gets or sets the Id of the <see cref="User"/> being deleted.
         /// </summary>
-        public int UserId { get; set; }
+        [Required]
+        public int? UserId { get; set; }
     }
 }

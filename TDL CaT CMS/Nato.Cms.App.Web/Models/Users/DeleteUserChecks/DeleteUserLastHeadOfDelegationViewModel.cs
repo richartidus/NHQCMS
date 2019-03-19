@@ -1,8 +1,11 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
@@ -10,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
     /// <summary>
     /// View model for delete <see cref="User"/> - last <see cref="AccountRole.HeadOfDelegation"/> check.
     /// </summary>
-    public class DeleteUserLastHeadOfDelegationViewModel : BaseDeleteUserChecksModel
+    public class DeleteUserLastHeadOfDelegationViewModel : IDeleteUserViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserLastHeadOfDelegationViewModel"/> class.
@@ -42,13 +45,13 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Gets a value indicating whether the <see cref="User"/> is the last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/>.
         /// </summary>
         /// <returns>Value indicating whether the <see cref="User"/> is the last <see cref="AccountRole.HeadOfDelegation"/> of any <see cref="Group"/>.</returns>
-        public override bool CanBeDeleted => Groups == null
+        public bool CanBeDeleted => Groups == null
                     || Groups.Any() == false;
 
         /// <summary>
         /// Gets the number of actions required.
         /// </summary>
-        public override int ActionsRequired
+        public int ActionsRequired
         {
             get
             {
@@ -62,5 +65,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 return returnResult;
             }
         }
+
+        /// <summary>
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModel"/>.
+        /// </summary>
+        public DeleteUserRequestType RequestType => DeleteUserRequestType.LastHeadOfDelegation;
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="User"/> being deleted.
+        /// </summary>
+        [Required]
+        public int? UserId { get; set; }
     }
 }

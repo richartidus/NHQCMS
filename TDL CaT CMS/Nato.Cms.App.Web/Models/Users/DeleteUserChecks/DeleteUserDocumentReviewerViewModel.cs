@@ -1,8 +1,11 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
@@ -10,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
     /// <summary>
     /// View model for the document reviewer panel in the delete user checks modal.
     /// </summary>
-    public class DeleteUserDocumentReviewerViewModel : BaseDeleteUserChecksModel
+    public class DeleteUserDocumentReviewerViewModel : IDeleteUserViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentReviewerViewModel"/> class.
@@ -60,7 +63,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets a value indicating whether the <see cref="User"/> can be deleted.
         /// </summary>
-        public override bool CanBeDeleted
+        public bool CanBeDeleted
         {
             get
             {
@@ -72,7 +75,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets the number of actions required.
         /// </summary>
-        public override int ActionsRequired
+        public int ActionsRequired
         {
             get
             {
@@ -87,5 +90,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 return returnResult;
             }
         }
+
+        /// <summary>
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModel"/>.
+        /// </summary>
+        public DeleteUserRequestType RequestType => DeleteUserRequestType.DocumentReviewer;
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="User"/> being deleted.
+        /// </summary>
+        [Required]
+        public int? UserId { get; set; }
     }
 }

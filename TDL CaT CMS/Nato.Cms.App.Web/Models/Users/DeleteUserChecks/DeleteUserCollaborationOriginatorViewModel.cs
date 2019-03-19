@@ -1,16 +1,19 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
     /// <summary>
     /// View model for delete <see cref="User"/> - collabration originator panel.
     /// </summary>
-    public class DeleteUserCollaborationOriginatorViewModel : BaseDeleteUserChecksModel
+    public class DeleteUserCollaborationOriginatorViewModel : IDeleteUserViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserCollaborationOriginatorViewModel"/> class.
@@ -41,7 +44,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets a value indicating whether the <see cref="User"/> is <see cref="DocumentCollaboration.OriginatorUser"/> of any <see cref="DocumentCollaboration"/>.
         /// </summary>
-        public override bool CanBeDeleted
+        public bool CanBeDeleted
         {
             get
             {
@@ -53,7 +56,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets the number of actions required.
         /// </summary>
-        public override int ActionsRequired
+        public int ActionsRequired
         {
             get
             {
@@ -67,5 +70,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
                 return returnResult;
             }
         }
+
+        /// <summary>
+        /// Gets the <see cref="DeleteUserRequestType"/> of the <see cref="IDeleteUserViewModel"/>.
+        /// </summary>
+        public DeleteUserRequestType RequestType => DeleteUserRequestType.CollaborationOriginator;
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="User"/> being deleted.
+        /// </summary>
+        [Required]
+        public int? UserId { get; set; }
     }
 }
