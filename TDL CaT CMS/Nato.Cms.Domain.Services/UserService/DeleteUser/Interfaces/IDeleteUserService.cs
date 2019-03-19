@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
 namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
 {
@@ -11,67 +12,12 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Interfaces
     public interface IDeleteUserService
     {
         /// <summary>
-        /// Method for getting the <see cref="DeleteUserGlobalRoleRequest"/> for the given <see cref="User"/>.
+        /// Method for returning <see cref="IDeleteUserRequest"/>s.
         /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserGlobalRoleRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserGlobalRoleRequest"/>.</returns>
-        DeleteUserGlobalRoleRequest GetGlobalRoleRequest(User user);
-
-        /// <summary>
-        /// Method for getting the <see cref="DeleteUserDocumentOriginatorRequest"/> for the given <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentOriginatorRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserDocumentOriginatorRequest"/>.</returns>
-        DeleteUserDocumentOriginatorRequest GetDocumentOriginatorRequest(User user);
-
-        /// <summary>
-        /// Method for getting the <see cref="DeleteUserHeadOfBranchRequest"/> for the given <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserHeadOfBranchRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserHeadOfBranchRequest"/>.</returns>
-        DeleteUserHeadOfBranchRequest GetHeadOfBranchRequest(User user);
-
-        /// <summary>
-        /// Method for getting the <see cref="DeleteUserLastGroupManagerRequest"/> for the given <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserLastGroupManagerRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserLastGroupManagerRequest"/>.</returns>
-        DeleteUserLastGroupManagerRequest GetLastGroupManagerRequest(User user);
-
-        /// <summary>
-        /// Method for getting the <see cref="DeleteUserLastHeadOfDelegationRequest"/> for the given <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserLastHeadOfDelegationRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserLastHeadOfDelegationRequest"/>.</returns>
-        DeleteUserLastHeadOfDelegationRequest GetLastHeadOfDelegationRequest(User user);
-
-        /// <summary>
-        /// Method for getting the <see cref="DeleteUserDocumentCheckedOutRequest"/> for the given <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserDocumentCheckedOutRequest"/>.</returns>
-        DeleteUserDocumentCheckedOutRequest GetDocumentCheckedOutRequest(User user);
-
-        /// <summary>
-        /// Method for getting the <see cref="DeleteUserMeetingAttendeeRequest"/> for the given <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserMeetingAttendeeRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserMeetingAttendeeRequest"/>.</returns>
-        DeleteUserMeetingAttendeeRequest GetMeetingAttendeeRequest(User user);
-
-        /// <summary>
-        /// Method for getting the <see cref="DeleteUserCollaborationOriginatorRequest"/> for the given <see cref="User"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserCollaborationOriginatorRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserCollaborationOriginatorRequest"/>.</returns>
-        DeleteUserCollaborationOriginatorRequest GetCollaborationOriginatorRequest(User user);
-
-        /// <summary>
-        /// Method for getting all the eligible <see cref="User"/>s to be assigned as the new <see cref="ImsDocument.OriginatingUser"/>.
-        /// </summary>
-        /// <param name="user">The <see cref="User"/> to get the <see cref="DeleteUserDocumentReviewerRequest"/> for.</param>
-        /// <returns>A built <see cref="DeleteUserDocumentReviewerRequest"/>.</returns>
-        DeleteUserDocumentReviewerRequest GetDocumentReviewerRequest(User user);
+        /// <param name="type">The <see cref="DeleteUserRequestType"/> to get the <see cref="IDeleteUserRequest"/> for.</param>
+        /// <param name="userBeingDeleted">The <see cref="User"/> being deleted.</param>
+        /// <returns>A <see cref="IDeleteUserRequest"/> for the given <see cref="DeleteUserRequestType"/> and <see cref="User"/>.</returns>
+        IDeleteUserRequest GetDeleteUserRequest(DeleteUserRequestType type, User userBeingDeleted);
 
         /// <summary>
         /// Method for assigning a new document originator user.
