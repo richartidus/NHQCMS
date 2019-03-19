@@ -1,6 +1,7 @@
 ﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Services.DGWM.Interfaces;
@@ -121,28 +122,34 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IDeleteUserCollaborationOriginatorValidator>().To<DeleteUserCollaborationOriginatorValidator>();
 
             // Delete user domain model builders.
-            Bind<IDeleteUserGlobalRoleRequestBuilder>().To<DeleteUserGlobalRoleRequestBuilder>();
-            Bind<IDeleteUserDocumentOriginatorRequestBuilder>().To<DeleteUserDocumentOriginatorRequestBuilder>();
-            Bind<IDeleteUserDocumentReviewerRequestBuilder>().To<DeleteUserDocumentReviewerRequestBuilder>();
-            Bind<IDeleteUserHeadOfBranchRequestBuilder>().To<DeleteUserHeadOfBranchRequestBuilder>();
-            Bind<IDeleteUserLastGroupManagerRequestBuilder>().To<DeleteUserLastGroupManagerRequestBuilder>();
-            Bind<IDeleteUserLastHeadOfDelegationRequestBuilder>().To<DeleteUserLastHeadOfDelegationRequestBuilder>();
-            Bind<IDeleteUserDocumentCheckedOutRequestBuilder>().To<DeleteUserDocumentCheckedOutRequestBuilder>();
-            Bind<IDeleteUserMeetingAttendeeRequestBuilder>().To<DeleteUserMeetingAttendeeRequestBuilder>();
-            Bind<IDeleteUserCollaborationOriginatorRequestBuilder>().To<DeleteUserCollaborationOriginatorRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserCalendarEventsRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserGlobalRoleRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserDocumentOriginatorRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserDocumentReviewerRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserHeadOfBranchRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserLastGroupManagerRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserLastHeadOfDelegationRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserDocumentCheckedOutRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserMeetingAttendeeRequestBuilder>();
+            Bind<IDeleteUserBuilder>().To<DeleteUserCollaborationOriginatorRequestBuilder>();
+
+            // Delete user builder factories.
+            Bind<IDeleteUserBuilderFactory>().To<DeleteUserBuilderFactory>();
+            Bind<IDeleteUserViewModelBuilderFactory>().To<DeleteUserViewModelBuilderFactory>();
 
             // Delete user view model builders.
-            Bind<IDeleteUserChecksViewModelBuilder>().To<DeleteUserChecksViewModelBuilder>();
-            Bind<IDeleteUserGlobalRoleHolderViewModelBuilder>().To<DeleteUserGlobalRoleHolderViewModelBuilder>();
-            Bind<IDeleteUserDocumentOriginatorViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
-            Bind<IDeleteUserHeadOfBranchViewModelBuilder>().To<DeleteUserHeadOfBranchViewModelBuilder>();
-            Bind<IDeleteUserLastGroupManagerViewModelBuilder>().To<DeleteUserLastGroupManagerViewModelBuilder>();
-            Bind<IDeleteUserLastHeadOfDelegationViewModelBuilder>().To<DeleteUserLastHeadOfDelegationViewModelBuilder>();
-            Bind<IDeleteUserDocumentCheckedOutViewModelBuilder>().To<DeleteUserDocumentCheckedOutViewModelBuilder>();
-            Bind<IDeleteUserCalendarEventsViewModelBuilder>().To<DeleteUserCalendarEventsViewModelBuilder>();
-            Bind<IDeleteUserMeetingAttendeeViewModelBuilder>().To<DeleteUserMeetingAttendeeViewModelBuilder>();
-            Bind<IDeleteUserDocumentReviewerViewModelBuilder>().To<DeleteUserDocumentReviewerViewModelBuilder>();
-            Bind<IDeleteUserCollaborationOriginatorViewModelBuilder>().To<DeleteUserCollaborationOriginatorViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserGlobalRoleHolderViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserDocumentOriginatorViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserHeadOfBranchViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserLastGroupManagerViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserLastHeadOfDelegationViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserDocumentCheckedOutViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserCalendarEventsViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserMeetingAttendeeViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserDocumentReviewerViewModelBuilder>();
+            Bind<IDeleteUserViewModelBuilder>().To<DeleteUserCollaborationOriginatorViewModelBuilder>();
+
+            // New user assigned view model builders.
             Bind<IAssignNewDocumentOriginatorViewModelBuilder>().To<AssignNewDocumentOriginatorViewModelBuilder>();
             Bind<IAssignNewGlobalRoleHolderViewModelBuilder>().To<AssignNewGlobalRoleHolderViewModelBuilder>();
             Bind<IAssignNewHeadOfBranchViewModelBuilder>().To<AssignNewHeadOfBranchViewModelBuilder>();
