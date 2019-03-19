@@ -81,7 +81,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             var user = UserModels.GetValidSupportStaffUser();
             var request = _builderToTest
                 .SetUser(user)
-                .Build();
+                .Build()
+                as DeleteUserDocumentOriginatorRequest;
 
             Assert.IsTrue(request.CanBeDeleted);
             Assert.AreEqual(0, request.OriginatorsDocuments.Count());
@@ -103,7 +104,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
 
             var request = _builderToTest
                 .SetUser(user)
-                .Build();
+                .Build()
+                as DeleteUserDocumentOriginatorRequest;
 
             Assert.IsFalse(request.CanBeDeleted);
             Assert.IsTrue(request.OriginatorsDocuments.Count() == 3);

@@ -15,6 +15,26 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
     public static class DeleteUserModels
     {
         /// <summary>
+        /// Gets a <see cref="DeleteUserCalendarEventsViewModel"/> for use in tests.
+        /// </summary>
+        /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
+        /// <returns>A <see cref="DeleteUserCalendarEventsViewModel"/> for use in tests.</returns>
+        public static DeleteUserCalendarEventsViewModel GetCalendarEventsViewModel(bool canBeDeleted = true)
+        {
+            var returnResult = default(DeleteUserCalendarEventsViewModel);
+            if (canBeDeleted)
+            {
+                returnResult = new DeleteUserCalendarEventsViewModel(GetCalendarEventsRequest(true));
+            }
+            else
+            {
+                returnResult = new DeleteUserCalendarEventsViewModel(GetCalendarEventsRequest(false));
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Gets a <see cref="DeleteUserGlobalRoleHolderViewModel"/> for use in tests.
         /// </summary>
         /// <param name="canBeDeleted">Parameter to specify whether to return a valid to be deleted model or not.</param>
@@ -117,18 +137,51 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
         /// <summary>
         /// Gets a <see cref="DeleteUserMeetingAttendeeViewModel"/> for use in tests.
         /// </summary>
-        /// <param name="withMeeting">Optional parameter to specify whether to build the <see cref="DeleteUserMeetingAttendeeViewModel"/> with <see cref="Meeting"/>(s) associated.</param>
+        /// <param name="canBeDeleted">Optional parameter to specify whether to build the <see cref="DeleteUserMeetingAttendeeViewModel"/> with <see cref="Meeting"/>(s) associated.</param>
         /// <returns>A <see cref="DeleteUserMeetingAttendeeViewModel"/> for use in tests.</returns>
-        public static DeleteUserMeetingAttendeeViewModel GetMeetingAttendeeViewModel(bool withMeeting = true)
+        public static DeleteUserMeetingAttendeeViewModel GetMeetingAttendeeViewModel(bool canBeDeleted = true)
         {
             var returnResult = default(DeleteUserMeetingAttendeeViewModel);
-            if (withMeeting)
+            if (canBeDeleted)
             {
                 returnResult = new DeleteUserMeetingAttendeeViewModel(GetMeetingAttendeeRequest(true));
             }
             else
             {
                 returnResult = new DeleteUserMeetingAttendeeViewModel(GetMeetingAttendeeRequest(false));
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="DeleteUserCalendarEventsRequest"/> for use in tests.
+        /// </summary>
+        /// <param name="canBeDeleted">Optional parameter to specify whether to build the <see cref="DeleteUserCalendarEventsRequest"/> with <see cref="DeleteUserCalendarEventItemRequest"/>(s) associated</param>
+        /// <returns>A <see cref="DeleteUserCalendarEventsRequest"/>.</returns>
+        public static DeleteUserCalendarEventsRequest GetCalendarEventsRequest(bool canBeDeleted = true)
+        {
+            var returnResult = default(DeleteUserCalendarEventsRequest);
+            if (canBeDeleted)
+            {
+                returnResult = new DeleteUserCalendarEventsRequest()
+                {
+                    CalendarEvents = new List<DeleteUserCalendarEventItemRequest>(),
+                    UserId = 1
+                };
+            }
+            else
+            {
+                returnResult = new DeleteUserCalendarEventsRequest()
+                {
+                    CalendarEvents = new List<DeleteUserCalendarEventItemRequest>()
+                    {
+                        new DeleteUserCalendarEventItemRequest(),
+                        new DeleteUserCalendarEventItemRequest(),
+                        new DeleteUserCalendarEventItemRequest()
+                    },
+                    UserId = 1
+                };
             }
 
             return returnResult;

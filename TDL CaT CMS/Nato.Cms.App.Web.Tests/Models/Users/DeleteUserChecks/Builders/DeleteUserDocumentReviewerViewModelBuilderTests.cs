@@ -1,7 +1,7 @@
-﻿using System.Linq;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Models.Users.DeleteUserChecks;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
@@ -15,15 +15,28 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserDocumentReviewerViewModelBuilderTests
     {
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerViewModelBuilder.Build"/> without setting the <see cref="DeleteUserDocumentReviewerRequest"/>, it throws a <see cref="BuilderException"/>.
+        /// The builder to test.
+        /// </summary>
+        private DeleteUserDocumentReviewerViewModelBuilder _builderToTest;
+
+        /// <summary>
+        /// Initializes the tests.
+        /// </summary>
+        [TestInitialize]
+        public void Initialize()
+        {
+            _builderToTest = new DeleteUserDocumentReviewerViewModelBuilder();
+        }
+
+        /// <summary>
+        /// Ensures that when calling <see cref="IDeleteUserViewModelBuilder.Build()"/> without setting the <see cref="IDeleteUserRequest"/> it throws a <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
         public void Build_WithoutSettingDomainModel_ThrowsBuilderException()
         {
             try
             {
-                var builder = new DeleteUserDocumentReviewerViewModelBuilder();
-                var viewModel = builder
+                var viewModel = _builderToTest
                     .Build();
                 Assert.Fail($"{nameof(BuilderException)} was not thrown");
             }
@@ -34,37 +47,18 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerViewModelBuilder.SetDomainModel(DeleteUserDocumentReviewerRequest)"/>
+        /// Ensures that when calling <see cref="IDeleteUserViewModelBuilder.Build()"/> given a <see cref="IDeleteUserRequest"/> it builds the <see cref="IDeleteUserViewModel"/>.
         /// </summary>
         [TestMethod]
-        public void Build_GivenValidDomainModel_BuildsValidDomainModel()
-        {
-            var domainModel = DeleteUserModels.GetDocumentReviewerRequest();
-            var builder = new DeleteUserDocumentReviewerViewModelBuilder();
-            var viewModel = builder
-                .SetDomainModel(domainModel)
-                .Build();
-
-            Assert.AreEqual(domainModel.ReviewLines.Count(), viewModel.ReviewLines.Count());
-            Assert.AreEqual(domainModel.UserId, viewModel.UserId);
-            Assert.AreEqual(domainModel.CanBeDeleted, viewModel.CanBeDeleted);
-        }
-
-        /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserDocumentReviewerViewModelBuilder.Build"/> after calling <see cref="DeleteUserDocumentReviewerViewModelBuilder.SetDomainModel(DeleteUserDocumentReviewerRequest)"/>, it builds the <see cref="DeleteUserDocumentReviewerViewModel"/> using the <see cref="DeleteUserDocumentReviewerRequest"/>.
-        /// </summary>
-        [TestMethod]
-        public void Build_GivenInvalidDomainModel_BuildsInvalidViewModel()
+        public void Build_GivenDomainModel_BuildsViewModel()
         {
             var domainModel = DeleteUserModels.GetDocumentReviewerRequest(false);
-            var builder = new DeleteUserDocumentReviewerViewModelBuilder();
-            var viewModel = builder
+            var viewModel = _builderToTest
                 .SetDomainModel(domainModel)
                 .Build();
 
-            Assert.AreEqual(domainModel.ReviewLines.Count(), viewModel.ReviewLines.Count());
             Assert.AreEqual(domainModel.UserId, viewModel.UserId);
-            Assert.AreEqual(domainModel.CanBeDeleted, viewModel.CanBeDeleted);
+            Assert.AreEqual(domainModel.RequestType, viewModel.RequestType);
         }
     }
 }

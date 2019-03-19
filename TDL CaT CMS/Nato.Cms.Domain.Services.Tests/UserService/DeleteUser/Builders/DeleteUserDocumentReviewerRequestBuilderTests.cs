@@ -111,7 +111,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         {
             var request = _builderToTest
                 .SetUser(_notReviewerUser)
-                .Build();
+                .Build()
+                as DeleteUserDocumentReviewerRequest;
 
             Assert.IsTrue(request.CanBeDeleted);
             Assert.AreEqual(0, request.ReviewLines.Count());
@@ -126,7 +127,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         {
             var request = _builderToTest
                 .SetUser(_currentReviewerUser)
-                .Build();
+                .Build()
+                as DeleteUserDocumentReviewerRequest;
 
             Assert.IsFalse(request.CanBeDeleted);
             Assert.AreEqual(3, request.ReviewLines.Count());

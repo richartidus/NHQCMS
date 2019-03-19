@@ -1,11 +1,10 @@
-﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Services.SharePointServices.CalendarServices;
+using Nato.Cms.Domain.Models.DeleteUser;
+using Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser;
 
 namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
 {
@@ -16,9 +15,9 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
     public class DeleteUserCalendarEventsViewModelBuilderTests
     {
         /// <summary>
-        /// Mocked <see cref="ICalendarService"/> to instantiate the <see cref="DeleteUserCalendarEventsViewModelBuilder"/> with.
+        /// The builder to test.
         /// </summary>
-        private Mock<ICalendarService> _mockCalendarService;
+        private DeleteUserCalendarEventsViewModelBuilder _builderToTest;
 
         /// <summary>
         /// Initializes the tests.
@@ -26,55 +25,40 @@ namespace Nato.Cms.App.Web.Tests.Models.Users.DeleteUserChecks.Builders
         [TestInitialize]
         public void Initialize()
         {
-            _mockCalendarService = new Mock<ICalendarService>();
+            _builderToTest = new DeleteUserCalendarEventsViewModelBuilder();
         }
 
         /// <summary>
-        /// Ensures that when you instantiate the <see cref="DeleteUserCalendarEventsViewModelBuilder"/>, given null <see cref="ICalendarService"/>, it throws an <see cref="ArgumentNullException"/>.
+        /// Ensures that when calling <see cref="IDeleteUserViewModelBuilder.Build()"/> without setting the <see cref="IDeleteUserRequest"/> it throws a <see cref="BuilderException"/>.
         /// </summary>
         [TestMethod]
-        public void InstantiateBuilder_GivenNullCalendarService_ThrowsArgumentNullException()
+        public void Build_WithoutSettingDomainModel_ThrowsBuilderException()
         {
             try
             {
-                var builder = new DeleteUserCalendarEventsViewModelBuilder(null);
-                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
-            }
-            catch (ArgumentNullException ex)
-            {
-                Assert.AreEqual("calendarService", ex.ParamName);
-            }
-        }
-
-        /// <summary>
-        /// Ensures that when you call <see cref="DeleteUserCalendarEventsViewModelBuilder.Build"/> without setting the <see cref="User"/>, it throws a <see cref="BuilderException"/>.
-        /// </summary>
-        [TestMethod]
-        public void Build_WithoutSettingUser_ThrowsBuilderException()
-        {
-            try
-            {
-                var viewModel = new DeleteUserCalendarEventsViewModelBuilder(_mockCalendarService.Object)
+                var viewModel = _builderToTest
                     .Build();
-                Assert.Fail($"{nameof(BuilderException)} was not thrown.");
+                Assert.Fail($"{nameof(BuilderException)} was not thrown");
             }
             catch (BuilderException ex)
             {
-                Assert.AreEqual("_user", ex.ParamName);
+                Assert.AreEqual("_domainModel", ex.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that when calling <see cref="DeleteUserCalendarEventsViewModelBuilder.Build"/> and setting the <see cref="User"/>, it sets the <see cref="User"/>.
+        /// Ensures that when calling <see cref="IDeleteUserViewModelBuilder.Build()"/> given a <see cref="IDeleteUserRequest"/> it builds the <see cref="IDeleteUserViewModel"/>.
         /// </summary>
         [TestMethod]
-        public void Building_SettingUser_SetsUser()
+        public void Build_GivenDomainModel_BuildsViewModel()
         {
-            var user = UserModels.GetValidUserWithAccount(1);
-            var viewModel = new DeleteUserCalendarEventsViewModelBuilder(_mockCalendarService.Object)
-                .SetUser(user)
+            var domainModel = DeleteUserModels.GetCalendarEventsRequest(false);
+            var viewModel = _builderToTest
+                .SetDomainModel(domainModel)
                 .Build();
-            Assert.AreEqual(user.Id, viewModel.UserId);
+
+            Assert.AreEqual(domainModel.UserId, viewModel.UserId);
+            Assert.AreEqual(domainModel.RequestType, viewModel.RequestType);
         }
     }
 }

@@ -83,7 +83,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             _mockValidator.Setup(v => v.IsDirector(user)).Returns(true);
             var request = new DeleteUserGlobalRoleRequestBuilder(_mockValidator.Object)
                 .SetUser(user)
-                .Build();
+                .Build()
+                as DeleteUserGlobalRoleRequest;
 
             Assert.IsFalse(request.CanBeDeleted);
             Assert.IsTrue(request.IsDirector);
@@ -103,7 +104,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             _mockValidator.Setup(v => v.IsDeputyDirector(user)).Returns(true);
             var request = new DeleteUserGlobalRoleRequestBuilder(_mockValidator.Object)
                 .SetUser(user)
-                .Build();
+                .Build()
+                as DeleteUserGlobalRoleRequest;
 
             Assert.IsFalse(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
@@ -123,7 +125,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             _mockValidator.Setup(v => v.IsNationalCoViceChairman(user)).Returns(true);
             var request = new DeleteUserGlobalRoleRequestBuilder(_mockValidator.Object)
                 .SetUser(user)
-                .Build();
+                .Build()
+                as DeleteUserGlobalRoleRequest;
 
             Assert.IsFalse(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
@@ -143,7 +146,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             _mockValidator.Setup(v => v.IsDgims(user)).Returns(true);
             var request = new DeleteUserGlobalRoleRequestBuilder(_mockValidator.Object)
                 .SetUser(user)
-                .Build();
+                .Build()
+                as DeleteUserGlobalRoleRequest;
 
             Assert.IsFalse(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
@@ -163,7 +167,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             _mockValidator.Setup(v => v.IsLastMemberOfIHubPublishing(user)).Returns(true);
             var request = new DeleteUserGlobalRoleRequestBuilder(_mockValidator.Object)
                 .SetUser(user)
-                .Build();
+                .Build()
+                as DeleteUserGlobalRoleRequest;
 
             Assert.IsFalse(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
@@ -182,7 +187,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             var user = UserModels.GetValidUserWithAccount(1);
             var request = _builderToTest
                 .SetUser(user)
-                .Build();
+                .Build()
+                as DeleteUserGlobalRoleRequest;
 
             Assert.IsTrue(request.CanBeDeleted);
             Assert.IsFalse(request.IsDirector);
