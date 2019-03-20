@@ -51,7 +51,7 @@
         MeetingAttendee = 8,
 
         /// <summary>
-        /// For the calendar events view model.
+        /// For the <see cref="DeleteUserCalendarEventsRequest"/>.
         /// </summary>
         CalendarEvents = 9
     }
