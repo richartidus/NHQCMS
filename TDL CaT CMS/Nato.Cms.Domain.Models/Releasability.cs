@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Maximum allowed length for <see cref="Name"/>.
         /// </summary>
-        public const int NameMaxLength = 60;
+        public const int NameMaxLength = 200;
 
         /// <summary>
         /// The name of the None releasability.
