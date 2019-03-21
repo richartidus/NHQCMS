@@ -188,6 +188,8 @@ The CMS requires an IIS server to be configured:
 
 1. Click OK on the group properties dialog and then close the Local Users and Groups management console.
 
+1. Install the [Microsoft URL Rewrite extension](http://www.iis.net/downloads/microsoft/url-rewrite).
+
 1. Install the [Microsoft Web Deploy extension](http://www.iis.net/downloads/microsoft/web-deploy).
 
 1. Right-click the Start button, click 'Run', enter 'services.msc' and click OK.
@@ -383,7 +385,9 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to upgrade the 'Nato.Cms.App.Web.deploy': ```Nato.Cms.App.Web.deploy.cmd /y```
 
-1. Open the IIS Manager, then 'Sites' and the right click on the 'CMS App Web' and click 'Explore'
+1. Open the IIS Manager, then 'Sites' and then click on the 'CMS App Web' site. In the `Features View` in the center of the screen check the `IIS` section for a `URL Rewrite` option. If the option is missing, install the [Microsoft URL Rewrite extension](http://www.iis.net/downloads/microsoft/url-rewrite). Once installed close and re-open IIS Manager.
+
+1. In IIS Manager click 'Sites' and then right click on the 'CMS App Web' and click 'Explore'
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
     - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
