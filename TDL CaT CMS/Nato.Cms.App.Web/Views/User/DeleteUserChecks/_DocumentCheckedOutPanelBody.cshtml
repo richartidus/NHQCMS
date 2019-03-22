@@ -15,14 +15,14 @@
     {
         Html.HiddenFor(model => document.DocumentId);
         <tr>
-            <td>@Html.ActionLink(document.DocumentName, "Document", "Documents", new { id = document.DocumentId }, new { @onclick = "cancelAjaxRequests()" })</td>
+            <td>@document.DocumentNumber</td>
             <td>@document.GroupName</td>
             <td>@document.PaperType</td>
             <td>@document.Status</td>
             <td>
                 @Ajax.ModalLink(
                     "Force Discard",
-                    $"Force Discard {document.DocumentName}?",
+                    $"Force Discard {document.DocumentNumber}?",
                     "ForceDiscardCheckOut",
                     "DeleteUser",
                     new { documentId = document.DocumentId },

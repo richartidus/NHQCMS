@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             document.EnsureNotNull(nameof(document));
 
             DocumentId = document.Id;
-            DocumentName = document.DocumentNumberBase;
+            DocumentNumber = document.DocumentNumberBase;
             GroupName = document.Group.Name;
             PaperType = EnumHelper.GetValueDisplayName<PaperType>(document.PaperType);
             Status = EnumHelper.GetValueDisplayName<RevisionStatus>(document.GetLatestCreatedRevision().Status);
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// <summary>
         /// Gets the name of the <see cref="Document"/>.
         /// </summary>
-        public string DocumentName { get; private set; }
+        public string DocumentNumber { get; private set; }
 
         /// <summary>
         /// Gets the name of the <see cref="Group"/> that the <see cref="Document"/> belongs to.
