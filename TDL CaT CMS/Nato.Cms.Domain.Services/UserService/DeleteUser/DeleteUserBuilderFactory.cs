@@ -107,6 +107,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                         .SetUser(_userBeingDeleted)
                         .Build();
                     break;
+                default:
+                    throw new InvalidOperationException($"{nameof(type)} is invalid");
             }
 
             return returnValue;
@@ -162,6 +164,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                     returnResult = _deleteUserRequestBuilders
                         .Single(builder => builder.Type == type);
                     break;
+                default:
+                    throw new InvalidOperationException($"{nameof(type)} is invalid");
             }
 
             return returnResult;
