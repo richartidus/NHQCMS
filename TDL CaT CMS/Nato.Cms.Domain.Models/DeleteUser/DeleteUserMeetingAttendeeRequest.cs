@@ -23,7 +23,6 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         /// </summary>
         public bool CanBeDeleted => true;
 
-
         /// <summary>
         /// Gets the delete user request type.
         /// </summary>
