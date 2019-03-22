@@ -17,7 +17,7 @@
         Html.HiddenFor(model => reviewLine.DocumentId);
         Html.HiddenFor(model => reviewLine.ReviewLineId);
         <tr>
-            <td>@Html.ActionLink(reviewLine.DocumentNumber, "Document", "Documents", new { id = reviewLine.DocumentId }, new { @onclick = "cancelAjaxRequests()" })</td>
+            <td>@reviewLine.DocumentNumber</td>
             <td>@reviewLine.ReviewerName</td>
             <td>@reviewLine.ReviewerType</td>
             <td>@reviewLine.ReviewState</td>
