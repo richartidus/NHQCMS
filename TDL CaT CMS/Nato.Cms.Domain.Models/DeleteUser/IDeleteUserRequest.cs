@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         int UserId { get; set; }
 
         /// <summary>
-        /// Gets the type of delete user request
+        /// Gets the type of delete user request.
         /// </summary>
         DeleteUserRequestType RequestType { get; }
     }
