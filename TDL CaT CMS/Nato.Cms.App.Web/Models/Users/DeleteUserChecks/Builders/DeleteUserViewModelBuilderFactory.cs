@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.DeleteUser.Enums;
 
@@ -36,6 +37,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
         /// <returns>A <see cref="IDeleteUserViewModel"/> for the given <see cref="IDeleteUserRequest"/>.</returns>
         public IDeleteUserViewModel GetViewModel(IDeleteUserRequest request)
         {
+            request.EnsureNotNull(nameof(request));
             var returnResult = default(IDeleteUserViewModel);
             switch (request.RequestType)
             {
@@ -89,6 +91,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                         .SetDomainModel(request)
                         .Build();
                     break;
+                default:
+                    throw new InvalidOperationException($"{nameof(request.RequestType)} is invalid");
             }
 
             return returnResult;
@@ -144,6 +148,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
                     returnResult = _deleteUserViewModelBuilders
                         .Single(builder => builder.BuilderType == type);
                     break;
+                default:
+                    throw new InvalidOperationException($"{nameof(type)} is invalid");
             }
 
             return returnResult;
