@@ -76,6 +76,8 @@ To create a new VM template perform the following steps:
     1. Set Important Updates to `Install updates automatically` and check `Give me updates for other Microsoft products when I update Windows`. Click `OK`.
     1. Check for updates and install all important updates. Repeat this step after each reboot to ensure all important updates are installed.
 
+1. Enable Remote Desktop on the server.
+
 1. Copy and extract the SQL Server installation media to a folder on the desktop called `SQL Server`. Do NOT install the software.
 
 1. Create a shortcut to `SharePoint 2013 Products Configuration Wizard` on the desktop. This can be found in the Start menu.
