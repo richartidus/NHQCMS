@@ -1,8 +1,8 @@
 ---
-title: "NATO - CMS DEV / STAGING GUIDE"
+title: "NATO - CMS Dev / Staging VM Provisioning"
 ---
 
-# NATO - CMS DEV / STAGING GUIDE
+# NATO - CMS Dev / Staging VM Provisioning
 
 ## Introduction
 
