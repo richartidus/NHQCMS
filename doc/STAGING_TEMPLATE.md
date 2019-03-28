@@ -12,7 +12,7 @@ This document details how to set up a VM for hosting dev or staging instances of
 
 ## Template Configuration
 
-> This section only needs to be completed if the existing template is missing from the hypervisor. As of writing the template can be found on the borwell [vSphere](https://vmware.borwell.com/) server, under `VMs and Templates` > `vmware.borwell.com` > `Malvern` > `NATO` > `CMS SharePoint Template`.
+> Template configuration only needs to be completed if the existing template is missing from the hypervisor. If a template already exists skip to the **Provisioning VM from Template** section. As of writing the template can be found on the borwell [vSphere](https://vmware.borwell.com/) server, under `VMs and Templates` > `vmware.borwell.com` > `Malvern` > `NATO` > `CMS SharePoint Template`.
 
 Installing and configuring a VM for SharePoint and the NATO CMS is a time-consuming task. Because of this it is recommended to create a template with as much of the generic installation / configuration already completed.
 
@@ -90,3 +90,77 @@ To create a new VM template perform the following steps:
 1. Copy the Extranet Collaboration Manager installer and config files to a folder on the desktop called `SharePoint Extranet Collaboration Manager`. Do NOT install the software.
 
 1. Install the latest [SharePoint Server 2013 cumulative update](https://docs.microsoft.com/en-us/officeupdates/sharepoint-updates#sharepoint-2013-update-history).
+
+Once the above steps have been completed the VM should be shut down and converted to a template, ready to be cloned in the following section.
+
+## Provisioning VM from Template
+
+The following steps should be followed to clone and configure a new VM for SharePoint and the NATO CMS software.
+
+1. Create a new VM from the template, naming it as the hostname you want to use. Store the VM in the NATO folder in vSphere. Use the esxi-nato.office.borwell.com host. All other settings can be left on defaults.
+
+1. Change the computer name of the server and reboot.
+    > At this point you should be able to ping from your development computer to the VM by the computer's host name (e.g. `ping sp-nat001-stage`). If you cannot ping the server by host name from your computer you may need to contact a network administrator to configure IP addresses / DNS entries for the VM.
+
+1. Install SQL Server 2014:
+    1. Open the `SQL Server` folder on the desktop and run `setup.exe`.
+    1. Click `Installation` > `New SQL Server stand-alone installation or add feature to an existing installation`.
+    1. Click Next on the `Product Key` page.
+    1. Accept the license agreement and click Next.
+    1. Using the default values continue clicking Next until you reach the `Feature Selection` page.
+    1. Check the `Database Engine Services` and `Management Tools - Complete` features. Click Next.
+    1. Using the default values continue clicking Next until you reach the `Database Engine Configuration` page.
+    1. Click `Add Current User`. Click Next.
+    1. Click Install.
+    1. Click Close. Close `SQL Server Installation Center`.
+    1. Delete the `SQL Server` folder from the desktop.
+    > You may want to pin SQL Server 2014 Management Studio to the task bar at this point.
+
+1. Configure SharePoint farm:
+    > You should shut down and create a snapshot of the VM before continuing. This will make it easier to revert if any issues occur during SharePoint configuration.
+    1. Open the `SharePoint 2013 Management Shell`.
+    1. Run `New-SPConfigurationDatabase` and use the following values:
+        - DatabaseName: SharePoint_Config
+        - DatabaseServer: Computer name of the VM
+        - FarmCredentials:
+            - Username: COMPUTERNAMEHERE\Administrator
+            - Password: Administrator password
+        - Passphrase: Administrator password
+        > At this point it will look like the command has frozen. Wait a few minutes, it takes a while to create the configuration databases.
+    1. Exit the management shell.
+    1. Run `SharePoint 2013 Products Configuration Wizard` on the desktop.
+    1. Click Next then Yes.
+    1. Click `Do not disconnect from this server farm`. Click Next.
+    1. Using the default values click Next.
+    1. On the `Completing the SharePoint Products Configuration Wizard` page make a note of the `Central Administration URL`. Click Next.
+    1. After configuration completes click Finish and wait for the Central Administration site to load.
+    1. On the `Help Make SharePoint Better` screen click No and OK.
+    1. Click `Start the Wizard`.
+    1. Set `Service Account` to `Use existing managed account`. Leave all other settings on defaults and click Next.
+        > Ignore the `This shouldn't take long.` message - it is a lie. Wait a few minutes for configuration to complete. Do NOT reload the page, it will eventually refresh on it's own.
+    1. An error will be shown about the Search Service Application. This can be resolved later. Click Next.
+    1. On the Create Site Collection page click Skip.
+    1. Click Finish. Close the browser.
+    1. Open the following folder: `C:\Program Files\Microsoft Office Servers\15.0\Data\Office Server`.
+    1. Open the properties of the folder starting with `Analytics_`. Go to `Sharing` > `Advanced Sharing`.
+    1. Tick `Share this folder` and click `Permissions`.
+    1. Click `Add...` and add the COMPUTERNAMEHERE\Administrator account. Give the account Full Control permissions.
+    1. Click `Add...` and add the COMPUTERNAMEHERE\WSS_ADMIN_WPG group. Give the group Full Control permissions.
+    1. Click `OK` on all open property windows.
+    1. Open `SharePoint 2013 Central Administration`. Click `Configuration Wizards`.
+    1. Launch the Farm Configuration Wizard. Click `Start the Wizard`. Leave all values on defaults and click Next.
+        > Ignore the `This shouldn't take long.` message - it is a lie. Wait a few minutes for configuration to complete. Do NOT reload the page, it will eventually refresh on it's own.
+    1. On the `Create Site Collection` page click Skip. Click `Finish`.
+    1. Navigate to `Application Management` > `Manage web applications`. Select the `SharePoint - 80` application and click `Delete`.
+    1. In `Delete Web Application` set both options to `Yes`. Click `Delete` followed by `OK`.
+        > The message box will close and `Delete Web Application` will stay on the screen with no feedback shown. Do NOT click anything - the site is deleting and the page will eventually reload.
+    1. The SharePoint farm is now configured.
+    > At this point you should shut down and create a snapshot of the VM. This will make it easier to revert if any issues occur during the Install Guide.
+
+1. Perform Install Guide:
+    1. Obtain a copy of the build of the CMS you want to deploy to the VM. This can be found in Jenkins. Copy and extract the build artefacts to the desktop of the VM.
+    1. Open an administrative PowerShell prompt and run the following: `Set-ExecutionPolicy Unrestricted`.
+    1. Follow the instructions in the Install Guide (GUIDE_INSTALL.md) to complete configuration. Start the installation from the `Install the 'NATO CMS SharePoint Integration' package` section, and stop before `Migrate the DLWG databases`.
+    > When configuring Extranet Collaboration Manager (ExCM) the installation and configuration files can be found on the desktop of the VM.
+
+At this point provisioning of the VM is complete. A snapshot of the fully configured VM should be taken so it can be easily reverted to a known good state in the future.
