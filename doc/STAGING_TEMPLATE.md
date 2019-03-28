@@ -88,3 +88,5 @@ To create a new VM template perform the following steps:
 1. Create a shortcut to `SharePoint 2013 Products Configuration Wizard` on the desktop. This can be found in the Start menu.
 
 1. Copy the Extranet Collaboration Manager installer and config files to a folder on the desktop called `SharePoint Extranet Collaboration Manager`. Do NOT install the software.
+
+1. Install the latest [SharePoint Server 2013 cumulative update](https://docs.microsoft.com/en-us/officeupdates/sharepoint-updates#sharepoint-2013-update-history).
