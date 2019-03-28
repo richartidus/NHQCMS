@@ -78,6 +78,11 @@ To create a new VM template perform the following steps:
 
 1. Enable Remote Desktop on the server.
 
+1. Ensure the network connection profile of the VM is in the Private category.
+    1. Open an administrative PowerShell prompt.
+    1. Run the following command: `Get-NetConnectionProfile`. Ensure `NetworkCategory` is `Private`, if it is not make a note of the `NetworkName` and run the following command: `Set-NetConnectionProfile -Name "NETWORKNAME" -NetworkCategory Private`.
+    1. Close PowerShell.
+
 1. Copy and extract the SQL Server installation media to a folder on the desktop called `SQL Server`. Do NOT install the software.
 
 1. Create a shortcut to `SharePoint 2013 Products Configuration Wizard` on the desktop. This can be found in the Start menu.
