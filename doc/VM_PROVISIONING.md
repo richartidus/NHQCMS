@@ -44,7 +44,6 @@ The following Microsoft software can be obtained from [My Visual Studio](https:/
 #### Other Software
 
 - [Extranet Collaboration Manager 2013](http://excm2013r2.premierpointsolutions.com/home) (this can be found on the Large File Store network share at `I:\Software\SharePoint Extranet Collaboration Manager`)
-- [URL Rewrite Module](https://www.iis.net/downloads/microsoft/url-rewrite) (tested with v2.1 x64)
 - [Papercut](https://github.com/ChangemakerStudios/Papercut) (tested with v5.5.1, requires [.NET Framework 4.7.2](http://go.microsoft.com/fwlink/?linkid=863265))
 
 ### Template Creation
@@ -64,8 +63,6 @@ To create a new VM template perform the following steps:
         - Perform a `Complete` installation. Do NOT perform a stand-alone installation.
         - At the end of the wizard do NOT run the Product Configuration wizard.
     1. Delete the extracted files from the installation media.
-
-1. Install the URL Rewrite Module using default settings.
 
 1. Install Papercut
     1. Install .NET 4.7.2 using default settings.
