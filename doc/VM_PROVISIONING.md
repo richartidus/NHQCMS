@@ -23,7 +23,7 @@ Installing and configuring a VM for SharePoint and the NATO CMS is a time-consum
 The VM running SharePoint and the NATO CMS must have at least the following hardware:
 
 - CPUs: 4
-- Memory: 8GB
+- Memory: 7GB
 - Storage: 100GB (Ideally stored on an SSD)
 - A network adapter connected to the same network that developers will be using
 
