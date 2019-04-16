@@ -8,7 +8,7 @@ title: "NATO - CMS Dev / Staging VM Provisioning"
 
 This document details how to set up a VM for hosting dev or staging instances of SharePoint and IIS for the NATO CMS.
 
-> This document should NOT be used used for production instances of SharePoint or the NATO CMS software.
+> This document should NOT be used for production instances of SharePoint or the NATO CMS software.
 
 ## Template Configuration
 
