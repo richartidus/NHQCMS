@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using File = Nato.Cms.Domain.Models.File;
@@ -124,6 +125,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="skipPermissionCheck">Whether the additional permission checks can be skipped.</param>
         /// <returns>The published <see cref="Revision"/> file stream.</returns>
         Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction, bool skipPermissionCheck = false);
+
+        /// <summary>
+        /// Method for getting all the <see cref="Revision"/>(s) that are checked out to the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get all the checked out <see cref="Revision"/>(s) for.</param>
+        /// <returns>All the <see cref="Revision"/>(s) that are checked out to the <see cref="User"/>.</returns>
+        IEnumerable<Revision> GetAllCheckedOutToUser(User user);
 
         /// <summary>
         /// Moves a draft revision from one meeting to another.

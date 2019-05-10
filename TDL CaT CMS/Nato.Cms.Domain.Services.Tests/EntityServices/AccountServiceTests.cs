@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
@@ -8,6 +9,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.EntityServices
@@ -99,6 +101,36 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 It.IsAny<string>(),
                 It.IsAny<string>(),
                 It.IsAny<int?>()));
+        }
+
+        /// <summary>
+        /// Ensures that when calling DeleteAll, it deletes all the accounts of the given user iteratively.
+        /// </summary>
+        [TestMethod]
+        public void DeleteAll_GivenUserWithFiveAccounts_DeletesAllFiveAccounts()
+        {
+            _mockAccountRepository = UnitOfWorkMocker.MockAccountSetup();
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(_mockAccountRepository.Object);
+
+            var accountService = new Mock<AccountService>(mockUnitOfWork.Object, new Mock<INotificationService>().Object).As<IAccountService>();
+            accountService.CallBase = true;
+
+            var userWithAccounts = UserModels.GetValidUser();
+            userWithAccounts.Accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount(AccountRole.User, 1),
+                AccountModels.GetValidAccount(AccountRole.User, 2),
+                AccountModels.GetValidAccount(AccountRole.User, 3),
+                AccountModels.GetValidAccount(AccountRole.User, 4),
+                AccountModels.GetValidAccount(AccountRole.User, 5)
+            };
+
+            accountService.Object.DeleteAll(userWithAccounts);
+            foreach (var account in userWithAccounts.Accounts)
+            {
+                _mockAccountRepository.Verify(service => service.Delete(account.Id), Times.Once, $"Delete was not called for the account with the Id of: {account.Id}");
+            }
         }
 
         /// <summary>
@@ -308,6 +340,39 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
+        /// Ensures that given <see cref="User"/> with no accounts in given role, returns empty collection.
+        /// </summary>
+        [TestMethod]
+        public void GetGroupsWithLastInRoleForUser_GivenUserWithNoAccountsInRole_ReturnsEmptyCollection()
+        {
+            var accountService = GetAccountService(null, null);
+            var user = UserModels.GetValidUserWithAccount(1);
+            var emptyCollectionForTest = new List<Group>();
+            var groups = accountService.GetGroupsWithLastInRoleForUser(user, AccountRole.HeadOfDelegation);
+            Assert.IsTrue(groups.Count() == 0);
+        }
+
+        /// <summary>
+        /// Ensures that given <see cref="User"/> with no accounts in given role, returns empty collection.
+        /// </summary>
+        [TestMethod]
+        public void GetGroupsWithLastInRoleForUser_GivenUserWithValidAccountsInRole_ReturnsCorrectResults()
+        {
+            var accountService = GetAccountService(null, null);
+            var userWithAccounts = UserModels.GetValidUser();
+            userWithAccounts.Accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 1),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 2),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 3),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 4),
+                AccountModels.GetValidAccount(AccountRole.GroupManager, 5)
+            };
+            var groupsAsManager = accountService.GetGroupsWithLastInRoleForUser(userWithAccounts, AccountRole.GroupManager);
+            Assert.IsTrue(groupsAsManager.Count() == 5);
+        }
+
+        /// <summary>
         /// Creates a <see cref="AccountService"/> for use in tests.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to pass to the service. Null to use a populated mock.</param>
@@ -319,6 +384,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var work = unitOfWork;
             var notification = notificationService;
+
             // If a unit of work has not been provided, use a populated mock one.
             if (unitOfWork == null)
             {

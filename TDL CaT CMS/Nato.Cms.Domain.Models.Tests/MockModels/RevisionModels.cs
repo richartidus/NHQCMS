@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockRevision.SetupGet(revision => revision.Meeting).Returns(() => MeetingModels.GetValidMeeting());
             var releasability = ReleasabilityModels.GetValidReleasability();
             mockRevision.SetupGet(revision => revision.Releasability).Returns(releasability);
-            mockRevision.SetupGet(revision => revision.Document).Returns(DocumentModels.GetValidImsmDocument);
+            mockRevision.SetupGet(revision => revision.Document).Returns(DocumentModels.GetValidImsmDocument());
 
             return mockRevision;
         }

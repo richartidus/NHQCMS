@@ -1,0 +1,65 @@
+﻿@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserGlobalRoleHolderViewModel
+
+@if (Model.CanBeDeleted == false)
+{
+    <div class="panel panel-danger">
+        <div class="panel-heading clearfix">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-remove"></span> Global NHQC3S Role 
+                <a href="#" class="actionsRequired" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
+                    <span class="badge action-badge hidden-xs">@Model.ActionsRequired</span>
+                </a>
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="globalNhqc3sRoleCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#globalNhqc3sRolePanelBody" type="button">
+                    <span class="globalNhqc3sRoleCollapseExpandButtonText">Expand</span> <span id="globalNhqc3sRoleCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="globalNhqc3sRolePanelBody">
+            <div class="col-md-12">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanelBody.cshtml", Model); }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="panel panel-success">
+        <div class="panel-heading clearfix">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-ok"></span> Global NHQC3S Role
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="globalNhqc3sRoleCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#globalNhqc3sRolePanelBody" type="button">
+                    <span class="globalNhqc3sRoleCollapseExpandButtonText">Expand</span> <span id="globalNhqc3sRoleCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="globalNhqc3sRolePanelBody">
+            <div class="col-md-12">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_GlobalRolePanelBody.cshtml", Model); }
+            </div>
+        </div>
+    </div>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        assignEventHandlers();
+        $(document).trigger('deleteUserPanelLoaded', ['globalRolePanel', '@Model.CanBeDeleted']);
+    });
+
+    function assignEventHandlers() {
+        /// <summary>Assigns the event handlers.</summary>
+
+        $('.actionsRequired').tooltip(); 
+        $('#globalNhqc3sRoleCollapseExpandButton').click(function () {
+            $('#globalNhqc3sRoleCollapseExpandButton').find('#globalNhqc3sRoleCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
+            if ($('.globalNhqc3sRoleCollapseExpandButtonText').text() === 'Collapse') {
+                $('.globalNhqc3sRoleCollapseExpandButtonText').text('Expand');
+            } else {
+                $('.globalNhqc3sRoleCollapseExpandButtonText').text('Collapse');
+            }
+        });
+    }
+</script>

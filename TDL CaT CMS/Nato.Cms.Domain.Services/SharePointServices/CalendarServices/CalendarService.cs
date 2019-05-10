@@ -156,6 +156,22 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
         }
 
         /// <summary>
+        /// Retrieve the <see cref="BaseCalendarEvent"/> events that the <see cref="User"/> is the author of.
+        /// </summary>
+        /// <param name="user">User to retrieve <see cref="BaseCalendarEvent"/> for.</param>
+        /// <param name="fromDate">The date from which to query the events.</param>
+        /// <param name="toDate">The date to which to query the events.</param>
+        /// <returns><see cref="ICalendarEvent"/>s that the <see cref="User"/> is the author of.</returns>
+        public IEnumerable<ICalendarEvent> GetCalendarEventsForAuthor(User user, DateTime fromDate, DateTime toDate)
+        {
+            var calendarEvents = GetCalendarEvents(user, fromDate, toDate)
+                .Where(e =>
+                    e.EventScope == CalendarEventScope.Calendar &&
+                    e.Author.ToLower() == user.DisplayName.ToLower());
+            return calendarEvents;
+        }
+
+        /// <summary>
         /// Retrieve an individual <see cref="ICalendarEvent"/>.
         /// </summary>
         /// <param name="id">Id of the <see cref="ICalendarEvent"/> to retrieve with.</param>

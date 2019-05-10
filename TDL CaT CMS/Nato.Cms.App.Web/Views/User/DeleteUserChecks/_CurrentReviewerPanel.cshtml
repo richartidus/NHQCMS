@@ -1,0 +1,97 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentReviewerViewModel
+
+@if (Model.CanBeDeleted == false)
+{
+    <div class="panel panel-danger">
+        <div class="panel-heading clearfix">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-remove"></span> Current Reviewer
+                <a href="#" class="actionsRequired" data-toggle="tooltip" title="@Model.ActionsRequired Actions required">
+                    <span class="badge action-badge hidden-xs">@Model.ActionsRequired</span>
+                </a>
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="currentReviewerCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#currentReviewerPanelBody" type="button">
+                    <span class="currentReviewerCollapseExpandButtonText">Expand</span> <span id="currentReviewerCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="currentReviewerPanelBody">
+            @if (Model.NumberOfReviewLines > 1)
+            {
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="alert alert-info" role="alert">
+                            <span class="glyphicon glyphicon-info-sign"></span> The user is the current reviewer in the following DgwmWorkflows, please resolve to continue
+                            @Ajax.ModalLink(
+                                "Resolve All",
+                                "Remove All Review Lines",
+                                "RemoveAllDgwmReviewLinesModal",
+                                "DeleteUser",
+                                new { userId = Model.UserId },
+                                new { @class = "btn btn-danger btn-sm pull-right alert-button", @onclick ="cancelAjaxRequests()" })
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-md-12">
+                    <div class="alert alert-info" role="alert">
+                        <span class="glyphicon glyphicon-info-sign"></span> The user is the current reviewer in the following DgwmWorkflow, please resolve to continue
+                    </div>
+                </div>
+            }
+            <div class="col-md-12">
+                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_CurrentReviewerPanelBody.cshtml", Model.ReviewLines); }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="panel panel-success">
+        <div class="panel-heading clearfix">
+            <h4 class="panel-title pull-left panel-title-button">
+                <span class="glyphicon glyphicon-ok"></span> Current Reviewer
+            </h4>
+            <div class="btn-group pull-right">
+                <a href="#" id="currentReviewerCollapseExpandButton" class="btn btn-default btn-sm" data-toggle="collapse" data-target="#currentReviewerPanelBody" type="button">
+                    <span class="currentReviewerCollapseExpandButtonText">Expand</span> <span id="currentReviewerCollapseExpandIcon" class="glyphicon glyphicon-collapse-down"></span>
+                </a>
+            </div>
+        </div>
+        <div class="panel-body collapse" id="currentReviewerPanelBody">
+            <div class="col-md-12">
+                <div class="alert alert-success" role="alert">
+                    <span class="glyphicon glyphicon-ok"></span> The user is not the current reviewer in any DgwmWorkflow
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        assignEventHandlers();
+        $(document).trigger('deleteUserPanelLoaded', ['currentReviewerPanel', '@Model.CanBeDeleted']);
+    });
+
+    function assignEventHandlers() {
+        /// <summary>Assigns the event handlers.</summary>
+
+        $('.actionsRequired').tooltip();
+        $('#currentReviewerCollapseExpandButton').click(function () {
+            $('#currentReviewerCollapseExpandButton').find('#currentReviewerCollapseExpandIcon').toggleClass('glyphicon-collapse-down').toggleClass('glyphicon-collapse-up');
+            if ($('.currentReviewerCollapseExpandButtonText').text() === 'Collapse') {
+                $('.currentReviewerCollapseExpandButtonText').text('Expand');
+            } else {
+                $('.currentReviewerCollapseExpandButtonText').text('Collapse');
+            }
+        });
+    }
+
+    function cancelAjaxRequests() {
+        $(document).trigger('deleteUserCancelRequest');
+    }
+</script>

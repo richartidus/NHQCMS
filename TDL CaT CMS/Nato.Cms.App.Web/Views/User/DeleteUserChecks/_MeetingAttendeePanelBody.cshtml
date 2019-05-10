@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserMeetingAttendeeItemViewModel>
+
+<table class="table table-condensed">
+    <thead>
+        <tr>
+            <th>Meeting Location</th>
+            <th>Meeting Group</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+        </tr>
+    </thead>
+    @foreach (var meeting in Model)
+    {
+        <tr>
+            <td>@meeting.Location</td>
+            <td>@meeting.Group.Name</td>
+            <td>@meeting.Start</td>
+            <td>@meeting.End</td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,39 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model IEnumerable<Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentOriginatorItemViewModel>
+
+<table class="table table-condensed">
+    <thead>
+        <tr>
+            <th>Document Number</th>
+            <th>Document Group</th>
+            <th>Paper Type</th>
+            <th>Revision Status</th>
+            <th class="dt-no-sort"></th>
+        </tr>
+    </thead>
+    @foreach (var document in Model)
+    {
+        Html.HiddenFor(model => document.DocumentId);
+        <tr>
+            <td>@document.DocumentNumber</td>
+            <td>@document.GroupName</td>
+            <td>@document.PaperType</td>
+            <td>@document.Status</td>
+            <td>
+                @Ajax.ModalLink(
+                    "Resolve",
+                    "Assign new Document Originator",
+                    "AssignNewDocumentOriginatorUser",
+                    "DeleteUser",
+                    new { documentId = document.DocumentId },
+                    new { @class = "btn btn-danger btn-sm", @onclick = "cancelAjaxRequests()" })
+            </td>
+        </tr>
+    }
+</table>
+
+<script type="text/javascript">
+    function cancelAjaxRequests() {
+        $(document).trigger('deleteUserCancelRequest');
+    }
+</script>

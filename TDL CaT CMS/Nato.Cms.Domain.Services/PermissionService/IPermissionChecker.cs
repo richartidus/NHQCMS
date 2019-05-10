@@ -19,6 +19,14 @@ namespace Nato.Cms.Domain.Services.PermissionService
         bool HasPermission(Account account, Permission permission);
 
         /// <summary>
+        /// Checks if the given <see cref="AccountRole"/> has the given <see cref="Permission"/>.
+        /// </summary>
+        /// <param name="role">The <see cref="PermissionRole"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>True if the <see cref="PermissionRole"/> has the given <see cref="Permission"/>.</returns>
+        bool RoleHasPermission(PermissionRole role, Permission permission);
+
+        /// <summary>
         /// Requires the <see cref="Account"/> to have the required <see cref="Permission"/>.
         /// </summary>
         /// <param name="account">The <see cref="Account"/> to check.</param>

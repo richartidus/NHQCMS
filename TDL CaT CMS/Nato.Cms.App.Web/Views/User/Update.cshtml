@@ -8,6 +8,8 @@
 
 <h2>@ViewBag.Title</h2>
 
+@Styles.Render("~/Content/DeleteUser.css")
+
 <div class="row-fluid">
     @using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
     {
@@ -251,6 +253,17 @@
             <hr />
 
             @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
+            @if (Model.IsCurrentUser == false)
+            {
+                @Ajax.ModalLink(
+                    "Delete User",
+                    "Delete User",
+                    "DeleteUserChecks",
+                    "DeleteUser",
+                    new { userId = Model.Id },
+                    new { @class = "btn btn-danger" },
+                    AjaxModalSize.Large)
+            }
             <button class="btn btn-primary pull-right" type="submit">Save Changes</button>
         </div>
     }
@@ -264,6 +277,7 @@
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter")
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
+    @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
         function getUserDetailInputs() {
@@ -290,6 +304,17 @@
 
             var formHandler = new CoreUserDetailsFormHandler(getUserDetailInputs());
             formHandler.initialiseEditor();
+
+            $(document).on('deleteUserInitialise', function (event, userId, elementSelector) {
+                event.preventDefault();
+                initialiseDeleteUserCheckPanels(userId, elementSelector);
+            });
         });
+
+        function initialiseDeleteUserCheckPanels(userId, elementSelector) {
+            var editor = new DeleteUserEditor(elementSelector, userId);
+            editor.initialiseEditor();
+        }
+
     </script>
 }

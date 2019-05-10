@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
 {
@@ -8,6 +9,12 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
     /// </summary>
     public interface IAccountService : IBaseDbEntityService<Account>
     {
+        /// <summary>
+        /// Method for deleting all the <see cref="Account"/>s of the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to delete all the <see cref="Account"/>s for.</param>
+        void DeleteAll(User user);
+
         /// <summary>
         /// Deletes an <see cref="Account"/> from the repository.
         /// </summary>
@@ -33,5 +40,24 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// Boolean value as to whether the provided <see cref="Account"/> is the last active Head of Delegation.
         /// </returns>
         bool IsLastHodOfParticipatingEntity(Account account);
+
+        /// <summary>
+        /// Method for returning all accounts where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <param name="role"><see cref="AccountRole"/> to check.</param>
+        /// <returns>All groups where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.</returns>
+        IQueryable<Group> GetGroupsWithLastInRoleForUser(User user, AccountRole role);
+
+        /// <summary>
+        /// Method for checking if given <see cref="User"/> has <see cref="Account"/> that is the last one in a given
+        /// <see cref="AccountRole"/> for a given <see cref="Group"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <param name="role"><see cref="AccountRole"/> to check.</param>
+        /// <param name="group"><see cref="Group"/> to check.</param>
+        /// <returns>Boolean value as whether given <see cref="User"/> has <see cref="Account"/> that is the last one in a given
+        /// <see cref="AccountRole"/> for a given <see cref="Group"/>.</returns>
+        bool IsUserLastInRoleForGivenGroup(User user, AccountRole role, Group group);
     }
 }

@@ -1,0 +1,73 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.AssignNewUserViewModel
+@{ 
+    const string formId = "assignNewUserModalForm";
+}
+
+<div class="modal-body">
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.UserId)
+    @Html.HiddenFor(model => model.ContextId)
+    @Html.HiddenFor(model => model.Context)
+    @Html.ValidationSummary(false, $"Unable to assign a new {Model.Context}.", new { @class = "alert alert-danger" }, "strong")
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group">
+                <div class="alert alert-info" role="alert">
+                    <span class="glyphicon glyphicon-info-sign"></span> <strong>Warning!</strong> Please ensure that the reassigned user has the correct permissions to be the @Html.DisplayFor(model => model.Context)
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.DisplayFor(model => model.Context, new { @class = "form-control control-label" })
+                @Html.EditorFor(model => model.NewUser, new { @class = "search-type-ahead-editor-topmost" })
+                @Html.ValidationMessageFor(model => model.NewUser)
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+        "Cancel",
+        $"Delete User Checks",
+        "DeleteUserChecks",
+        "DeleteUser",
+        new { userId = Model.UserId },
+        new { @class = "btn btn-default" },
+        AjaxModalSize.Large)
+    <button type="submit" class="btn btn-primary">Submit</button>
+</div>
+
+@Scripts.Render("~/bundles/jqueryval")
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        /// <summary>Initializes the search type ahead for assigning a new user.</summary>
+        var url = '';
+        if ('@Model.IsGlobalRole' === 'True') {
+            url = '@Url.Action("SearchForNhqc3sUser", "DeleteUser")';
+        } else {
+            url = '@Url.Action("SearchForUser", "DeleteUser")';
+        }
+        SearchTypeAheadEditor.initialise('#@Html.IdFor(model => model.NewUser)', url, { placeholder: "Search for user..." });
+    });
+
+    function onBeginFormAjax() {
+        /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+        var submitButton = $('#@formId').find('button[type=submit]');
+        inputHelpers.setButtonProcessingState(submitButton, true);
+    }
+
+    function onFailureFormAjax(responseDetails) {
+        /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+        $('#@formId').replaceWith(responseDetails.responseText);
+    }
+
+    function onSuccessFormAjax(data) {
+        /// <summary>Replaces the modal with the server response.</summary>
+
+        ajaxModalHelpers.setTitle('Delete User Checks');
+        modalHelpers.setModalProcessing($('#ajaxModal'));
+        ajaxModalHelpers.setSizeLarge();
+        ajaxModalHelpers.replaceResponse(data);
+    }
+</script>

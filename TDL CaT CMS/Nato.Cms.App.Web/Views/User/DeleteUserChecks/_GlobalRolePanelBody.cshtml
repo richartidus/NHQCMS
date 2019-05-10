@@ -1,0 +1,118 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Models.Users.Enums
+@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserGlobalRoleHolderViewModel
+
+@Html.HiddenFor(model => model.UserId)
+
+<div class="row">
+    @if (Model.IsDirector)
+    {
+        <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user has the Director role
+                @Ajax.ModalLink(
+                    "Resolve",
+                    "Assign new Director",
+                    "AssignNewGlobalRoleUser",
+                    "DeleteUser",
+                    new { userId = Model.UserId, context = AssignNewUserContext.NewDirector },
+                    new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> The user does not have the Director role
+            
+        </div>
+    }
+</div>
+<div class="row">
+    @if (Model.IsDeputyDirector)
+    {
+        <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user has the Deputy Director role
+            @Ajax.ModalLink(
+                "Resolve",
+                "Assign new Deputy Director",
+                "AssignNewGlobalRoleUser",
+                "DeleteUser",
+                new { userId = Model.UserId, context = AssignNewUserContext.NewDeputyDirector },
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> The user does not have the Deputy Director role
+        </div>
+    }
+</div>
+<div class="row">
+    @if (Model.IsNationalCoViceChairman)
+    {
+        <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user has the National Co Vice Chairman role
+            @Ajax.ModalLink(
+                "Resolve",
+                "Assign new National Co Vice Chairman",
+                "AssignNewGlobalRoleUser",
+                "DeleteUser",
+                new { userId = Model.UserId, context = AssignNewUserContext.NewNationalCoViceChairman },
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> The user does not have the National Co Vice Chairman role
+        </div>
+    }
+</div>
+<div class="row">
+    @if (Model.IsDgims)
+    {
+        <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user has the Dgims role
+            @Ajax.ModalLink(
+                "Resolve",
+                "Assign new Dgims",
+                "AssignNewGlobalRoleUser",
+                "DeleteUser",
+                new { userId = Model.UserId, context = AssignNewUserContext.NewDgims },
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> The user does not have the Dgims role
+        </div>
+    }
+</div>
+<div class="row">
+    @if (Model.IsLastiHubPublishingMember)
+    {
+        <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-remove" style="vertical-align: middle; line-height: normal;"></span> The user is the last member of iHub Publishing
+            @Ajax.ModalLink(
+                "Resolve",
+                "Assign new iHub Publisher",
+                "AssignNewGlobalRoleUser",
+                "DeleteUser",
+                new { userId = Model.UserId, context = AssignNewUserContext.NewiHubPublisher },
+                new { @class = "btn pull-right btn-sm btn-danger middle alert-button", @onclick = "cancelAjaxRequests()" })
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok"></span> The user is not the last member of iHub Publishing
+        </div>
+    }
+</div>
+
+<script type="text/javascript">
+    function cancelAjaxRequests() {
+        $(document).trigger('deleteUserCancelRequest');
+    }
+</script>

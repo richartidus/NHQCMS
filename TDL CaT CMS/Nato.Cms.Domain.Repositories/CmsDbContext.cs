@@ -143,6 +143,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new DocumentActionCommentMap());
             modelBuilder.Configurations.Add(new ImsDocumentViewConfigurationMap());
             modelBuilder.Configurations.Add(new UserSessionMap());
+            modelBuilder.Configurations.Add(new ArchivedUserDetailsMap());
 
             // AC/322 Document Mappings
             modelBuilder.Configurations.Add(new Ac322DocumentMap());

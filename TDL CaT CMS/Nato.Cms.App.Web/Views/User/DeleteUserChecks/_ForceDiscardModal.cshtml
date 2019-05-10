@@ -1,0 +1,31 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentCheckedOutItemViewModel
+@Html.HiddenFor(model => model.DocumentId)
+@Html.HiddenFor(model => model.CheckedOutUserId)
+@Html.ValidationSummary(false, "Unable to discard check out", new { @class = "alert alert-danger" }, "strong")
+<div class="modal-body">
+    <div class="row-fluid">
+        <div class="alert alert-warning" role="alert">
+            <span class="glyphicon glyphicon-warning-sign"></span> Are you sure you wish to force discard check out on document @Model.DocumentNumber?
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+        "Cancel",
+        "Delete User Checks",
+        "DeleteUserChecks",
+        "DeleteUser",
+        new { userId = Model.CheckedOutUserId },
+        new { @class = "btn btn-default" },
+        AjaxModalSize.Large)
+
+    @Ajax.ModalLink(
+        "Discard Check Out",
+        "Delete User Checks",
+        "ForceCheckOutDocument",
+        "DeleteUser",
+        new { documentId = Model.DocumentId, userId = Model.CheckedOutUserId },
+        new { @class = "btn btn-danger" },
+        AjaxModalSize.Large)
+</div>

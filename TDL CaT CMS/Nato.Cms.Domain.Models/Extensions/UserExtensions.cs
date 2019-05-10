@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
@@ -11,6 +12,21 @@ namespace Nato.Cms.Domain.Models
     /// </summary>
     public static class UserExtensions
     {
+        /// <summary>
+        /// Method for checking to see if the given <see cref="User"/> has an active <see cref="Account"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to check.</param>
+        /// <returns>True if the <see cref="User"/> has an active <see cref="Account"/>.</returns>
+        public static bool HasActiveAccount(this User user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "Cannot be null");
+            }
+
+            return user.Accounts.Any(acc => acc.Status == AccountStatus.Activated);
+        }
+
         /// <summary>
         /// Gets the users role within the passed group.
         /// </summary>
@@ -130,6 +146,15 @@ namespace Nato.Cms.Domain.Models
             }
 
             return returnStatus;
+        }
+
+        /// <summary>
+        /// Set the <see cref="User.Email"/> value to be of an archived format.
+        /// </summary>
+        /// <param name="user">The user to set archived email for.</param>
+        public static void SetArchivedEmail(this User user)
+        {
+            user.Email = $"ArchivedUser{user.Id}@example.com";
         }
     }
 }

@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -563,6 +565,30 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Update SharePoint file name.
             _sharePointFileHandler.UpdateName(sharePointFile, revision.DraftFile.FullFileName);
+        }
+
+        /// <summary>
+        /// Method for getting all the <see cref="Revision"/>(s) that are checked out to the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get all the checked out <see cref="Revision"/>(s) for.</param>
+        /// <returns>All the <see cref="Revision"/>(s) that are checked out to the <see cref="User"/>.</returns>
+        public IEnumerable<Revision> GetAllCheckedOutToUser(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            var returnResult = new List<Revision>();
+
+            // Get all latest draft revisions.
+            var documents = _unitOfWork.GetRepository<Revision>()
+                .UnderlyingDbSet()
+                .Where(revision =>
+                    revision.Status == RevisionStatus.Draft ||
+                    revision.Status == RevisionStatus.UnderCollaboration)
+                .ToList()
+                .Where(revision =>
+                    revision.IsLatestRevision &&
+                    DraftCheckedOutTo(revision) == user);
+
+            return documents;
         }
 
         /// <summary>

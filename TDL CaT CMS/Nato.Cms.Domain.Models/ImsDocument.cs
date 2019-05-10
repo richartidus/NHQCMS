@@ -87,9 +87,9 @@ namespace Nato.Cms.Domain.Models
         public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
-        /// Gets the user that creating the document.
+        /// Gets or sets the user that creating the document.
         /// </summary>
-        public virtual User OriginatingUser { get; private set; }
+        public virtual User OriginatingUser { get; set; }
 
         /// <summary>
         /// Gets or sets addressee of the document.

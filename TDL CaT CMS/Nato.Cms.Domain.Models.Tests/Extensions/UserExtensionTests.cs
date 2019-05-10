@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -107,6 +109,20 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var returnedHod = mockUser.GetHeadOfDelegates();
 
             Assert.AreEqual(hod, returnedHod.First());
+        }
+
+        /// <summary>
+        /// Ensures that calling the <see cref="UserExtensions.SetArchivedEmail(User)"/> method sets email using the Id property.
+        /// </summary>
+        [TestMethod]
+        public void SetArchivedEmail_WithUser_SetsId()
+        {
+            const int userId = 5325;
+            var mockUser = UserModels.GetValidUser(userId);
+
+            mockUser.SetArchivedEmail();
+
+            Assert.AreEqual($"ArchivedUser{userId}@example.com", mockUser.Email);
         }
     }
 }

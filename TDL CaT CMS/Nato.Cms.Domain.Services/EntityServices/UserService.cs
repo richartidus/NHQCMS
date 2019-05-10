@@ -16,7 +16,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Initializes a new instance of the <see cref="UserService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
-        public UserService(UnitOfWork unitOfWork)
+        public UserService(
+            UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
         }
@@ -45,19 +46,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             nhqc3sUsers = nhqc3sUsers.Where(user => user.IsNatoSupportStaff()).ToList();
 
             return nhqc3sUsers;
-        }
-
-        /// <summary>
-        /// Method for returning a valid list of <see cref="User"/>s.
-        /// </summary>
-        /// <returns>A valid list of <see cref="User"/>s</returns>
-        public IQueryable<User> GetValidUsers()
-        {
-            return GetAll()
-                .SelectMany(user => user.Accounts)
-                .Where(account => account.Status == AccountStatus.Activated)
-                .Select(account => account.User)
-                .Distinct();
         }
 
         /// <summary>

@@ -10,6 +10,7 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// The Originator DGWM Reviewer type.
         /// </summary>
+        [Display(Name = "Originator")]
         Originator = 0,
 
         /// <summary>
@@ -27,6 +28,7 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// The Contributer DGWM Reviewer type.
         /// </summary>
+        [Display(Name = "Contributor")]
         Contributor = 3,
 
         /// <summary>
@@ -68,6 +70,7 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// The Director DGWM Reviewer type.
         /// </summary>
+        [Display(Name = "Director")]
         Director = 10,
 
         /// <summary>
