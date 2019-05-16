@@ -89,8 +89,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns the view for activating a group.
         /// </summary>
         /// <returns>View for activating a group.</returns>
-        [RequireIsNatoSupportStaff]
         [HttpGet]
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Activate()
         {
             var groups = GetRepository<Group>()
@@ -110,9 +110,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the <see cref="Group"/> to activate.</param>
         /// <returns>View containing errors, or the index page for available groups. </returns>
-        [ValidateAntiForgeryToken]
-        [RequireIsNatoSupportStaff]
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Activate(int id)
         {
             var group = _groupService.GetActiveGroup(id);
@@ -127,6 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View with list of all groups.</returns>
         [HttpGet]
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Manage()
         {
             var groups = GetRepository<Group>().Get().Select(ConvertToViewModel);
