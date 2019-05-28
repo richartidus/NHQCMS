@@ -76,7 +76,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
-                imsDocument.EndOfCommentOrSilence > DateTime.UtcNow
+                imsDocument.EndOfCommentOrSilence > DateTime.UtcNow,
+                imsDocument.SilenceBroken == false
             };
 
             return rulesToValidate.TrueForAll(rule => rule);
