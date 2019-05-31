@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.App.Web.Extensions.ModelExtensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -513,7 +514,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentLine = domainModel.GetCurrentViewLine();
                 if (!string.IsNullOrEmpty(viewModel.Comment))
                 {
-                    viewModel.Comment = viewModel.Comment + " [" + viewModel.Decision + "]";
+                    viewModel.Comment = viewModel.Comment + " [" + EnumHelper.GetValueDisplayName<DgwmWorkflowReviewLineState>(viewModel.Decision) + "]";
                     var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser());
                     currentLine.Comments.Add(comment);
                 }
