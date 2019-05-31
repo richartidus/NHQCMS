@@ -73,7 +73,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
@@ -94,10 +93,10 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
+                imsDocument.EndOfCommentOrSilence > DateTime.UtcNow,
                 imsDocument.SilenceBroken == false
             };
 
