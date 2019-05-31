@@ -32,6 +32,7 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Depicts that the review line was considered as allowing the document
         /// To be published
         /// </summary>
+        [Display(Name = "Publish")]
         Published = 4,
 
         /// <summary>
