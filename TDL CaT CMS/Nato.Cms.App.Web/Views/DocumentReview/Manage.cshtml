@@ -1,4 +1,4 @@
-@using Nato.Cms.App.Web.Extensions
+﻿@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.App.Web.Models
 @using Nato.Cms.Domain.Models.Enums
 @using Nato.Cms.Domain.Models.Enums.EnumStrings
@@ -276,7 +276,7 @@
                 $("#approvalAfterRejectionAlert").hide();
                 $("#reviewActionDropdown").hide();
             }
-        } else if (selectedVal && (selectedVal === "Approved" || selectedVal === "Published")) {
+        } else if (selectedVal && (selectedVal === @((int)DgwmWorkflowReviewLineState.Approved) || selectedVal === @((int)DgwmWorkflowReviewLineState.Published))) {
             $("#rejectedPanel").hide();
             if ('@Json.Encode(Model.SequenceContext.CanChooseStartPoint)' === 'true') {
                 $("#reviewActionDropdown").show();
