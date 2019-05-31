@@ -1,7 +1,8 @@
-﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.App.Web.Models
 @using Nato.Cms.Domain.Models.Enums
 @using Nato.Cms.Domain.Models.Enums.EnumStrings
+@using Nato.Cms.App.Web.Helpers
 @model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
 @{
     ViewBag.Title = "Document Review Workflow";
@@ -159,8 +160,10 @@
                                         {
                                             dropDownListOptions.Add(DgwmWorkflowReviewLineState.Rejected);
                                         }
+
+                                        var selectList = WebEnumHelper.GetSelectListFromEnumList<DgwmWorkflowReviewLineState>(dropDownListOptions);
                                     }
-                                    @Html.DropDownList("ReviewChoice", new SelectList(dropDownListOptions), new { @class = "review-decision-dropdown form-control", @id = "reviewChoice" })
+                                    @Html.DropDownList("ReviewChoice", selectList, new { @class = "review-decision-dropdown form-control", @id = "reviewChoice" })
                                 </div>
                             </div>
                         </div>
