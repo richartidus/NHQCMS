@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
@@ -529,15 +529,16 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             switch (viewModel.Decision)
                             {
-                                case "Approved":
+                                case DgwmWorkflowReviewLineState.Approved:
                                     domainModel.ActionType = viewModel.ActionType;
                                     returnModel = Approve(domainModel, viewModel.SelectedReviewLineId);
                                     break;
 
-                                case "Rejected":
+                                case DgwmWorkflowReviewLineState.Rejected:
                                     returnModel = Reject(viewModel.SelectReviewerId, domainModel);
                                     break;
-                                case "Published":
+
+                                case DgwmWorkflowReviewLineState.Published:
                                     returnModel = Publish(domainModel.Workflow.Id, domainModel);
                                     break;
                             }
