@@ -990,7 +990,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = domainModel.Workflow.Document;
 
-                if (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence > DateTime.UtcNow)
+                if (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence > DateTimeOffset.UtcNow)
                 {
                     // Document is under silence / comment period..
                     document.GetUnpublishedRevision().SetToApprovedForComments();
