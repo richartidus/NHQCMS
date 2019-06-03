@@ -992,19 +992,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = domainModel.Workflow.Document;
 
-                if (document.ActionType == ImsDocumentActionType.None || (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence < DateTime.UtcNow))
+                if (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence > DateTimeOffset.UtcNow)
                 {
-                    // Document is not under silence / comment period, or period has passed. Immediately publish.
-                    documentWorkflowFactory.Publish(GetCurrentUser());
-                }
-                else
-                {
-                    // Document is under silence / comment period. Update status but don't actually publish.
-                    // This allows originators to be able to choose when to publish the document.
+                    // Document is under silence / comment period..
                     document.GetUnpublishedRevision().SetToApprovedForComments();
-                    GetRepository<ImsDocument>().Save(document);
                 }
 
+                documentWorkflowFactory.Publish(GetCurrentUser());
                 workflowProcess.ProgressWorkflow();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
