@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.App.Web.Extensions.ModelExtensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -513,7 +514,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentLine = domainModel.GetCurrentViewLine();
                 if (!string.IsNullOrEmpty(viewModel.Comment))
                 {
-                    viewModel.Comment = viewModel.Comment + " [" + viewModel.Decision + "]";
+                    viewModel.Comment = viewModel.Comment + " [" + EnumHelper.GetValueDisplayName<DgwmWorkflowReviewLineState>(viewModel.Decision) + "]";
                     var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser());
                     currentLine.Comments.Add(comment);
                 }
@@ -528,15 +529,16 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             switch (viewModel.Decision)
                             {
-                                case "Approved":
+                                case DgwmWorkflowReviewLineState.Approved:
                                     domainModel.ActionType = viewModel.ActionType;
                                     returnModel = Approve(domainModel, viewModel.SelectedReviewLineId);
                                     break;
 
-                                case "Rejected":
+                                case DgwmWorkflowReviewLineState.Rejected:
                                     returnModel = Reject(viewModel.SelectReviewerId, domainModel);
                                     break;
-                                case "Published":
+
+                                case DgwmWorkflowReviewLineState.Published:
                                     returnModel = Publish(domainModel.Workflow.Id, domainModel);
                                     break;
                             }
@@ -990,19 +992,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = domainModel.Workflow.Document;
 
-                if (document.ActionType == ImsDocumentActionType.None || (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence < DateTime.UtcNow))
+                if (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence > DateTimeOffset.UtcNow)
                 {
-                    // Document is not under silence / comment period, or period has passed. Immediately publish.
-                    documentWorkflowFactory.Publish(GetCurrentUser());
-                }
-                else
-                {
-                    // Document is under silence / comment period. Update status but don't actually publish.
-                    // This allows originators to be able to choose when to publish the document.
+                    // Document is under silence / comment period..
                     document.GetUnpublishedRevision().SetToApprovedForComments();
-                    GetRepository<ImsDocument>().Save(document);
                 }
 
+                documentWorkflowFactory.Publish(GetCurrentUser());
                 workflowProcess.ProgressWorkflow();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);

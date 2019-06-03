@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the decision made.
         /// </summary>
-        public string Decision { get; set; }
+        public DgwmWorkflowReviewLineState Decision { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="User"/> that is currently logged into the system
