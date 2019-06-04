@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Extensions
             if (imsDocument != null)
             {
                 returnResult = imsDocument.ActionType != ImsDocumentActionType.None &&
-                    imsDocument.EndOfCommentOrSilence > DateTime.UtcNow;
+                    imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow;
             }
             else
             {
