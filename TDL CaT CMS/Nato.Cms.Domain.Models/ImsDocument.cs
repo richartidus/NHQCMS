@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the date and time when comment or silence is due
         /// </summary>
-        public DateTime? EndOfCommentOrSilence { get; set; }
+        public DateTimeOffset? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether an action sheet is required

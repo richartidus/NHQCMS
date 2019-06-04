@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         [DisplayName("End of Comment Period / Silence Procedure")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm:ss}Z")]
-        public DateTime EndOfCommentPeriodOrSilenceProcedure { get; set; }
+        public DateTimeOffset EndOfCommentPeriodOrSilenceProcedure { get; set; }
 
         /// <summary>
         /// Gets or sets action type of the document.
