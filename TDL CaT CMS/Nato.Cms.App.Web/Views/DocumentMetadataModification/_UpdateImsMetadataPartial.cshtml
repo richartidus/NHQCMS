@@ -95,13 +95,10 @@
 
     $(document).ready(function () {
 
-        var endOfCommentOrSilence = new Date(@Model.EndOfCommentOrSilence.Value.Year, @Model.EndOfCommentOrSilence.Value.Month - 1, @Model.EndOfCommentOrSilence.Value.Day);
-
         $("#endOfCommentOrSilenceDateTimePicker").datetimepicker({
             format: 'DD/MM/YYYY',
             sideBySide: true,
-            allowInputToggle: true,
-            minDate: endOfCommentOrSilence
+            allowInputToggle: true
         });
     });
 
