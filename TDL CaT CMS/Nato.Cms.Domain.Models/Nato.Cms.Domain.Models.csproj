@@ -2,7 +2,7 @@
   <Import Project="../CommonProperties.targets" />
 
   <PropertyGroup>
-    <TargetFramework>net45</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <AssemblyTitle>NATO CMS Domain Models</AssemblyTitle>
   </PropertyGroup>
 
