@@ -183,10 +183,10 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModel
             Assert.AreEqual(viewModel.ActionSheetRequired, domainModel.ActionSheetRequired);
             Assert.AreEqual(viewModel.FrenchTranslationRequired, domainModel.FrenchTranslationRequired);
             Assert.AreEqual(viewModel.ActionType, domainModel.ActionType);
-            Assert.AreEqual(viewModel.EndOfCommentOrSilence, new DateTime(
+            Assert.AreEqual(viewModel.EndOfCommentOrSilence, new DateTimeOffset(new DateTime(
                 domainModel.EndOfCommentOrSilence.Value.Year,
                 domainModel.EndOfCommentOrSilence.Value.Month,
-                domainModel.EndOfCommentOrSilence.Value.Day));
+                domainModel.EndOfCommentOrSilence.Value.Day)));
             Assert.AreEqual(viewModel.Time, domainModel.EndOfCommentOrSilence.Value.TimeOfDay.ToString().Substring(0, 5));
             Assert.AreEqual(viewModel.Remarks, domainModel.Remarks);
         }

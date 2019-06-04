@@ -217,6 +217,10 @@
     <Compile Include="Migrations\201903051630527_IncreaseReleasabilityNameLength.Designer.cs">
       <DependentUpon>201903051630527_IncreaseReleasabilityNameLength.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs" />
+    <Compile Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.Designer.cs">
+      <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -465,6 +469,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201903051630527_IncreaseReleasabilityNameLength.resx">
       <DependentUpon>201903051630527_IncreaseReleasabilityNameLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.resx">
+      <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

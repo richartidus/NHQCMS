@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [DisplayName("End of Comment/Silence")]
         [DataType(DataType.Date)]
-        public DateTime? EndOfCommentOrSilence { get; set; }
+        public DateTimeOffset? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Time when the comment or silence is due

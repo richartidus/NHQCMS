@@ -221,7 +221,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents.UpdateDocumentDetailsViewModel
             };
             domainModel.ActionOfficers = actionOfficers;
             domainModel.ActionType = ImsDocumentActionType.CommentPeriod;
-            domainModel.EndOfCommentOrSilence = DateTime.UtcNow.AddDays(10);
+            domainModel.EndOfCommentOrSilence = DateTimeOffset.UtcNow.AddDays(10);
             var revision = RevisionModels.GetValidRevision();
             revision.Classification = ClassificationModels.GetValidClassification(1);
             revision.Releasability = ReleasabilityModels.GetValidReleasability(1);
