@@ -1005,7 +1005,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ClientContext sharePointContext,
             User currentUser)
         {
-            using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
+
+            try
             {
                 var document = default(Ac322Document);
                 if (details.SubType == Ac322DocumentSubType.Revision)
@@ -1018,8 +1019,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
 
                 _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(document));
-                transaction.Commit();
+
                 return document;
+            }
+            catch (Exception)
+            {
+                throw;
             }
         }
 
@@ -1087,7 +1092,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var baseDocument = repo.Get(details.BaseDocumentId);
             var ac322Document = ConstructAc322Extension(details, baseDocument);
 
-            var transaction = repo.BeginTransaction();
             try
             {
                 ac322Document.NewRevision(details.Classification, details.Releasability);
@@ -1126,12 +1130,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 // Automatically check out to the author.
                 _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
-                transaction.Commit();
                 returnDocument = ac322Document;
             }
             catch (Exception)
             {
-                transaction.Rollback();
                 throw;
             }
 
