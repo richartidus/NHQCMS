@@ -804,7 +804,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
             {
-                Ac322Document ac322Document = default;
+                var ac322Document = default(Ac322Document);
                 try
                 {
                     ac322Document = GenerateNewAc322Document(details);
