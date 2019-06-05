@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Create a new <see cref="ImsHeaderLogo"/>, and save the related image file.
         /// </summary>
-        /// <param name="headerLogo">Header logo to save.</param
+        /// <param name="headerLogo">Header logo to save.</param>
         /// <param name="imageFile">Image file to save.</param>
         public void Create(ImsHeaderLogo headerLogo, Stream imageFile)
         {
