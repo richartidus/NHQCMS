@@ -174,7 +174,6 @@
             inputHelpers.showInput($("#@Html.IdFor(model => model.ActionType)"));
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.ImsHeaderLogoId)"));
             //set action type to none?
-            //$("#@Html.IdFor(model => model.ActionType)").val('0');
 
         }
     }
@@ -199,7 +198,6 @@
         else {
             endOfCommentOrSilence = new Date(@Model.EndOfCommentOrSilence.Value.Year, @Model.EndOfCommentOrSilence.Value.Month - 1, @Model.EndOfCommentOrSilence.Value.Day);
         }
-        //alert(endOfCommentOrSilence);
 
         $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").datepicker({
                 dateFormat: 'dd/mm/yy',
