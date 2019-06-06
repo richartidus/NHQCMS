@@ -44,7 +44,7 @@
     </Reference>
     <Reference Include="Microsoft.Build.Tasks.v4.0" />
     <Reference Include="Microsoft.Build.Utilities.v4.0" />
-    <Reference Include="Microsoft.VisualStudio.SharePoint, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualStudio.SharePoint" />
     <Reference Include="Microsoft.VisualStudio.SharePoint.Designers.Models.Features">
       <HintPath>$(DevEnvDir)PrivateAssemblies\Microsoft.VisualStudio.SharePoint.Designers.Models.Features.dll</HintPath>
       <Private>False</Private>
