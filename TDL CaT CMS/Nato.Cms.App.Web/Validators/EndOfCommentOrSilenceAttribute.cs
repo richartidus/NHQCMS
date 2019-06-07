@@ -1,11 +1,9 @@
-﻿using Nato.Cms.App.Web.Models.NewDocument;
-using Nato.Cms.Domain.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.NewDocument;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Validators
 {
