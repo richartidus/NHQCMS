@@ -5,6 +5,10 @@
     ViewBag.Title = "Create AC/322 Extension";
 }
 
+@section Scripts {
+    @Scripts.Render("~/Scripts/Validators/EndOfCommentOrSilence.js")
+}
+
 <h2>@ViewBag.Title</h2>
 
 
@@ -173,8 +177,6 @@
         } else {
             inputHelpers.showInput($("#@Html.IdFor(model => model.ActionType)"));
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.ImsHeaderLogoId)"));
-            //set action type to none?
-
         }
     }
 

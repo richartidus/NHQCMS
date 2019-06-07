@@ -847,9 +847,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
                     transaction.Commit();
                 }
-                catch (Exception)
+                catch (Exception exception)
                 {
                     transaction.Rollback();
+                    throw new CannotCreateDocumentException("Unable to create AC322 document", exception);
                 }
 
                 return ac322Document;
@@ -1033,10 +1034,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     return document;
                 }
-                catch (Exception)
+                catch (Exception exception)
                 {
                     transaction.Rollback();
-                    throw;
+                    throw new CannotReviseDocumentException("Unable to create AC322 document revision", exception);
                 }
             }
         }

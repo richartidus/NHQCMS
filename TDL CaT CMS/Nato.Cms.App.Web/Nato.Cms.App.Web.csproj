@@ -759,6 +759,7 @@
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\Editors\SearchTypeAheadEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
+    <Content Include="Scripts\Validators\EndOfCommentOrSilence.js" />
     <Content Include="Views\DocumentMetadataModification\Ac322\_UpdateAc322Metadata.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_DataLinkImplementationsListModal.cshtml" />
@@ -1256,6 +1257,7 @@
     <Content Include="Scripts\Editors\ActioneeListEditor.js" />
     <Compile Include="App_Start\HangfireDashboardStartup.cs" />
     <Compile Include="Validators\CurrentPasswordAttribute.cs" />
+    <Compile Include="Validators\EndOfCommentOrSilenceAttribute.cs" />
     <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\MeetingDocumentSearchController.cs" />
