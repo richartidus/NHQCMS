@@ -10,10 +10,9 @@ pool:
   name: Default
 
 steps:
-- task: VSBuild@1
+- task: MSBuild@1
   inputs:
     solution: 'CmsSharePointIntegration/NATO CMS SharePoint Integration.sln'
+    clean: true
     maximumCpuCount: true
     restoreNugetPackages: true
-    createLogFile: true
-    
