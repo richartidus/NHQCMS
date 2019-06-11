@@ -45,6 +45,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [RequiredIf("ActionType", ImsDocumentActionType.None, IsInverted = true, ErrorMessage = "You must specify an end time for the Comment Period / Silence Procedure.")]
         [DisplayName("Time (hh:mm)")]
+        [EndOfCommentOrSilenceTime]
         [RegularExpression("^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$", ErrorMessage = "Time not in the format hh:mm")]
         public string Time { get; set; }
 

@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Validators
         /// <summary>
         /// The Date that input is validated against
         /// </summary>
-        private DateTimeOffset _mustBeOnOrAfter;
+        private DateTimeOffset _earliestAllowedDate;
 
         /// <summary>
         /// Gets the validation rules used by the JQuery validator.
@@ -25,22 +25,22 @@ namespace Nato.Cms.App.Web.Validators
         /// <returns>A <see cref="List{ModelClientValidationRule}"/> list of valdation rules.</returns>
         public IEnumerable<ModelClientValidationRule> GetClientValidationRules(ModelMetadata metadata, ControllerContext context)
         {
-            _mustBeOnOrAfter = DateTime.Now;
+            _earliestAllowedDate = new DateTimeOffset(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0, 0, TimeSpan.Zero);
 
             var required = (((NewImsDocumentViewModel)metadata.Container).ActionType != ImsDocumentActionType.None) ? true : false;
             if (metadata.Model != null)
             {
                 if (((DateTimeOffset)metadata.Model).Date != null && metadata.Container.GetType() == typeof(NewAc322ExtensionViewModel))
                 {
-                    _mustBeOnOrAfter = ((DateTimeOffset)metadata.Model).Date;
+                    _earliestAllowedDate = ((DateTimeOffset)metadata.Model).Date;
                 }
             }
 
             ModelClientValidationRule rule = new ModelClientValidationRule();
             rule.ValidationType = "endofcommentorsilence";
-            rule.ErrorMessage = $"End Of Comment Or Silence must be on or after {_mustBeOnOrAfter.ToString("dd/MM/yyyy")}";
+            rule.ErrorMessage = $"End Of Comment Or Silence must not be before {_earliestAllowedDate.ToString("dd/MM/yyyy")}";
             rule.ValidationParameters.Add("required", required);
-            rule.ValidationParameters.Add("date", _mustBeOnOrAfter.ToString("dd/MM/yyyy"));
+            rule.ValidationParameters.Add("date", _earliestAllowedDate.ToString("dd/MM/yyyy"));
             return new List<ModelClientValidationRule> { rule };
         }
 

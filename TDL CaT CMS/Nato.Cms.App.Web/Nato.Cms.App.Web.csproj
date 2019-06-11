@@ -1257,6 +1257,7 @@
     <Content Include="Scripts\Editors\ActioneeListEditor.js" />
     <Compile Include="App_Start\HangfireDashboardStartup.cs" />
     <Compile Include="Validators\CurrentPasswordAttribute.cs" />
+    <Compile Include="Validators\EndOfCommentOrSilenceTimeAttribute.cs" />
     <Compile Include="Validators\EndOfCommentOrSilenceAttribute.cs" />
     <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
