@@ -10,13 +10,8 @@ namespace Nato.Cms.App.Web.Validators
     /// <summary>
     /// Attribute for validating End Of Comment Or Silence Procedure fields .
     /// </summary>
-    public class EndOfCommentOrSilenceAttribute : ValidationAttribute,  IClientValidatable
+    public class EndOfCommentOrSilenceAttribute : ValidationAttribute, IClientValidatable
     {
-        /// <summary>
-        /// The Date that input is validated against
-        /// </summary>
-        private DateTimeOffset _earliestAllowedDate;
-
         /// <summary>
         /// Gets the validation rules used by the JQuery validator.
         /// </summary>
@@ -25,22 +20,22 @@ namespace Nato.Cms.App.Web.Validators
         /// <returns>A <see cref="List{ModelClientValidationRule}"/> list of valdation rules.</returns>
         public IEnumerable<ModelClientValidationRule> GetClientValidationRules(ModelMetadata metadata, ControllerContext context)
         {
-            _earliestAllowedDate = new DateTimeOffset(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0, 0, TimeSpan.Zero);
+            var earliestAllowedDate = new DateTimeOffset(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0, 0, TimeSpan.Zero);
 
-            var required = (((NewImsDocumentViewModel)metadata.Container).ActionType != ImsDocumentActionType.None) ? true : false;
+            var required = (((NewImsDocumentViewModel)metadata.Container).ActionType != ImsDocumentActionType.None);
             if (metadata.Model != null)
             {
-                if (((DateTimeOffset)metadata.Model).Date != null && metadata.Container.GetType() == typeof(NewAc322ExtensionViewModel))
+                if (metadata.Container.GetType() == typeof(NewAc322ExtensionViewModel))
                 {
-                    _earliestAllowedDate = ((DateTimeOffset)metadata.Model).Date;
+                    earliestAllowedDate = ((DateTimeOffset)metadata.Model).Date;
                 }
             }
 
             ModelClientValidationRule rule = new ModelClientValidationRule();
             rule.ValidationType = "endofcommentorsilence";
-            rule.ErrorMessage = $"End Of Comment Or Silence must not be before {_earliestAllowedDate.ToString("dd/MM/yyyy")}";
+            rule.ErrorMessage = $"End Of Comment Or Silence must not be before {earliestAllowedDate.ToString("dd/MM/yyyy")}";
             rule.ValidationParameters.Add("required", required);
-            rule.ValidationParameters.Add("date", _earliestAllowedDate.ToString("dd/MM/yyyy"));
+            rule.ValidationParameters.Add("date", earliestAllowedDate.ToString("dd/MM/yyyy"));
             return new List<ModelClientValidationRule> { rule };
         }
 
