@@ -1,0 +1,19 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- master
+
+pool:
+  name: Default
+
+steps:
+- task: VSBuild@1
+  inputs:
+    solution: 'CmsSharePointIntegration/NATO CMS SharePoint Integration.sln'
+    maximumCpuCount: true
+    restoreNugetPackages: true
+    createLogFile: true
+    
