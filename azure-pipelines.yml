@@ -10,6 +10,9 @@ pool:
   name: Default
 
 steps:
+- task: CmdLine@2
+  inputs:
+    script: 'call "C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\Community\\Common7\\Tools\\VsDevCmd.bat"'
 - task: MSBuild@1
   inputs:
     solution: 'CmsSharePointIntegration/NATO CMS SharePoint Integration.sln'
