@@ -71,11 +71,11 @@ pipeline {
                 }
 
                 stage('Build - SharePoint Solution') {
-                    agent { label 'sharepoint2013 && net46' }
+                    agent { label 'sharepoint2016 && net48' }
                     steps {
                         dir('CmsSharePointIntegration') {
                             withEnv([
-                                "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
+                                "msbuild15=${tool name: 'Visual Studio 2019', type: 'msbuild'}"
                             ]) {
                                 // Build SharePoint solution.
                                 bat "nuget.exe restore"
