@@ -5,6 +5,10 @@
     ViewBag.Title = "Create AC/322 Extension";
 }
 
+@section Scripts {
+    @Scripts.Render("~/Scripts/Validators/EndOfCommentOrSilence.js")
+}
+
 <h2>@ViewBag.Title</h2>
 
 
@@ -81,7 +85,7 @@
     <div class="form-group">
         @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "col-sm-1 control-label" })
         <div class="col-sm-7">
-            @Html.TextBoxFor(model => model.EndOfCommentOrSilence, new { @class = "form-control" })
+            @Html.TextBoxFor(model => model.EndOfCommentOrSilence, "{0:dd/MM/yyyy}", new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
         </div>
     </div>
@@ -173,9 +177,6 @@
         } else {
             inputHelpers.showInput($("#@Html.IdFor(model => model.ActionType)"));
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.ImsHeaderLogoId)"));
-            //set action type to none?
-            $("#@Html.IdFor(model => model.ActionType)").val('0');
-
         }
     }
 
@@ -184,7 +185,6 @@
             inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
             inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
         } else {
-
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
         }
@@ -193,9 +193,17 @@
     function SetUpDateTimePicker() {
         ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
 
+        if ($("#@Html.IdFor(model => model.EndOfCommentOrSilence)").val() === "") {
+            var now = new Date();
+            endOfCommentOrSilence = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        }
+        else {
+            endOfCommentOrSilence = new Date(@Model.EndOfCommentOrSilence.Value.Year, @Model.EndOfCommentOrSilence.Value.Month - 1, @Model.EndOfCommentOrSilence.Value.Day);
+        }
+
         $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").datepicker({
                 dateFormat: 'dd/mm/yy',
-                minDate: 0
+                minDate: endOfCommentOrSilence
             })
             .on('change', function() {
                 $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").valid();
