@@ -1,13 +1,14 @@
 ﻿using System;
+using System.Runtime.Serialization;
 
 namespace Nato.Cms.Domain.Models.Exceptions
 {
     /// <summary>
-    /// Exception thrown when a document cannot be created
+    /// Exception thrown when a document cannot be created.
     /// </summary>
     /// <remarks>
     /// This exception does not have any custom properties,
-    /// thus it does not implement ISerializable.
+    /// thus it does not implement <see cref="ISerializable" />.
     /// </remarks>
     [Serializable]
     public sealed class CannotCreateDocumentException : Exception

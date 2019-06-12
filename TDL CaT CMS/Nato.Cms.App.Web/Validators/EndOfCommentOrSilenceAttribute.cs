@@ -20,15 +20,18 @@ namespace Nato.Cms.App.Web.Validators
         /// <returns>A <see cref="List{ModelClientValidationRule}"/> list of valdation rules.</returns>
         public IEnumerable<ModelClientValidationRule> GetClientValidationRules(ModelMetadata metadata, ControllerContext context)
         {
+            if (metadata == null)
+            {
+                throw new ArgumentNullException(nameof(metadata), "metadata cannot be null.");
+            }
+
             var earliestAllowedDate = new DateTimeOffset(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0, 0, TimeSpan.Zero);
 
             var required = (((NewImsDocumentViewModel)metadata.Container).ActionType != ImsDocumentActionType.None);
-            if (metadata.Model != null)
+
+            if (metadata.Model != null && metadata.Container.GetType() == typeof(NewAc322ExtensionViewModel))
             {
-                if (metadata.Container.GetType() == typeof(NewAc322ExtensionViewModel))
-                {
                     earliestAllowedDate = ((DateTimeOffset)metadata.Model).Date;
-                }
             }
 
             ModelClientValidationRule rule = new ModelClientValidationRule();

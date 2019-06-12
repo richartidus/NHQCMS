@@ -1,23 +1,20 @@
 ﻿$.validator.addMethod("endofcommentorsilence", function (value, element, params) {
 
-    if (params.required) {
-        if (Date.parse(convertToJsDateString($(element).val())) < Date.parse(convertToJsDateString(params.date))) {
+    if ((params.required)
+        && (Date.parse(convertToJsDateString($(element).val())) < Date.parse(convertToJsDateString(params.date)))) {
             return false;
-        }
     }
     return true;
 });
 
 $.validator.addMethod("endofcommentorsilencetime", function (value, element, params) {
 
-    var endOfCommentOrSilence = $('#EndOfCommentOrSilence').val()
+    var endOfCommentOrSilence = $('#EndOfCommentOrSilence').val();
 
-    if (params.required && endOfCommentOrSilence != undefined) {
-        if (Date.parse(convertToJsDateString(endOfCommentOrSilence)) == Date.parse(convertToJsDateString(params.date))) {
-            if (convertTimeStringToMinutes($(element).val()) < convertTimeStringToMinutes(params.time)) {
+    if ((params.required && endOfCommentOrSilence != undefined)
+        && (Date.parse(convertToJsDateString(endOfCommentOrSilence)) == Date.parse(convertToJsDateString(params.date)))
+        && (convertTimeStringToMinutes($(element).val()) < convertTimeStringToMinutes(params.time))) {
                 return false;
-            }
-        }
     }
     return true;
 });

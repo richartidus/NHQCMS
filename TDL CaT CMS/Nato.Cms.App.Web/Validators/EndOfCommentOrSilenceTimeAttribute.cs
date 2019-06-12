@@ -20,17 +20,20 @@ namespace Nato.Cms.App.Web.Validators
         /// <returns>A <see cref="List{ModelClientValidationRule}"/> list of valdation rules.</returns>
         public IEnumerable<ModelClientValidationRule> GetClientValidationRules(ModelMetadata metadata, ControllerContext context)
         {
+            if (metadata == null)
+            {
+                throw new ArgumentNullException(nameof(metadata), "metadata cannot be null.");
+            }
+
             var earliestAllowedDate = new DateTimeOffset(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0, 0, TimeSpan.Zero);
             var minimumAllowedMinutes = (int)Math.Ceiling(DateTime.Now.TimeOfDay.TotalMinutes);
 
             var required = (((NewImsDocumentViewModel)metadata.Container).ActionType != ImsDocumentActionType.None);
-            if (metadata.Model != null)
+
+            if (string.IsNullOrEmpty((string)metadata.Model) != true && metadata.Container.GetType() == typeof(NewAc322ExtensionViewModel))
             {
-                if ((string)metadata.Model != string.Empty && metadata.Container.GetType() == typeof(NewAc322ExtensionViewModel))
-                {
-                    earliestAllowedDate = ((DateTimeOffset)((NewAc322ExtensionViewModel)metadata.Container).EndOfCommentOrSilence).Date;
-                    minimumAllowedMinutes = (int.Parse(((string)metadata.Model).Split(':')[0]) * 60) + int.Parse(((string)metadata.Model).Split(':')[1]);
-                }
+                earliestAllowedDate = ((DateTimeOffset)((NewAc322ExtensionViewModel)metadata.Container).EndOfCommentOrSilence).Date;
+                minimumAllowedMinutes = (int.Parse(((string)metadata.Model).Split(':')[0]) * 60) + int.Parse(((string)metadata.Model).Split(':')[1]);
             }
 
             var intHours = minimumAllowedMinutes / 60;
