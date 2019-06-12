@@ -55,11 +55,15 @@ The project's Web Application and Tooling can be built using Visual Studio's bui
 #### SharePoint Solution
 
 The project's SharePoint Solution requires SharePoint 2013 to be installed locally on the developer's machine. As this is a major resource hog, the `DEV-SP13` Virtual Machine hosted on `WATCHKEEPER` provides a pre-configured development environment to carry out this development. Developers are able to use Remote Desktop to access this development environment using their Windows Credentials.
+
 #### SharePoint Solution Build Slave Requirements / Configuration
 
 During CI builds the `NATO CMS SharePoint Integration` solution is built on the `CI-SP2016-WIN2016-64` slave hosted at `vmware.borwell.com`. If the build slave is unavailable then requirements for a new slave are below.
 
 The build slave being used to build the `NATO CMS SharePoint Integration` project requires the following software to be installed:
+- Git
+- NuGet
+    > `nuget.exe` must be available on the system `PATH`
 - Visual Studio 2019 Build Tools
     > The `Office / SharePoint build tools` workload must be installed.
 - .NET Framework 4.8 Developer Pack
