@@ -75,11 +75,11 @@ pipeline {
                     steps {
                         dir('CmsSharePointIntegration') {
                             withEnv([
-                                "msbuild15=${tool name: 'Visual Studio 2019', type: 'msbuild'}"
+                                "msbuild16=${tool name: 'Visual Studio 2019 Build Tools', type: 'msbuild'}"
                             ]) {
                                 // Build SharePoint solution.
                                 bat "nuget.exe restore"
-                                bat "\"$msbuild15\"" +
+                                bat "\"$msbuild16\"" +
                                     " \"NATO CMS SharePoint Integration.sln\"" +
                                     " /p:VersionSuffix=${versionSuffix()};VersionBuild=${mathUtils.random(1, 65535)};IsPackaging=True;Configuration=Release"
                             }
