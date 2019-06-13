@@ -76,6 +76,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
+                imsDocument.HasDraft != true,
                 imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow,
                 imsDocument.SilenceBroken == false
             };
@@ -96,6 +97,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
+                imsDocument.HasDraft != true,
                 imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow,
                 imsDocument.SilenceBroken == false
             };
