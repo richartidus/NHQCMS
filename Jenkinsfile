@@ -4,13 +4,13 @@ pipeline {
         stage('Build') {
             parallel {
                 stage('Build - Web Solution') {
-                    agent { label 'vs2017 && net46' }
+                    agent { label 'msbuild16 && vstest16 && codeCoverage16 && net48' }
                     steps {
                         dir('TDL CaT CMS') {
                             withEnv([
-                                "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
-                                "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
-                                "codeCoverage15=${tool name: 'Code Coverage 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
+                                "msbuild16=${tool name: 'Visual Studio 2019 Build Tools', type: 'msbuild'}",
+                                "vstest16=${tool name: 'VSTest Visual Studio 2019 Test Agent', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
+                                "codeCoverage16=${tool name: 'Code Coverage Visual Studio 2019 Test Agent', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
                             ]) {
                                 withSonarQubeEnv('sonarqube') {
                                     sonarqubeMsbuildStart("NAT001",
@@ -23,7 +23,7 @@ pipeline {
 
                                     // Build web solution.
                                     bat "nuget.exe restore"
-                                    bat "\"$msbuild15\"" +
+                                    bat "\"$msbuild16\"" +
                                         " \"NATO CMS.sln\"" +
                                         " /p:VersionSuffix=${versionSuffix()};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
@@ -71,7 +71,7 @@ pipeline {
                 }
 
                 stage('Build - SharePoint Solution') {
-                    agent { label 'sharepoint2016 && net48' }
+                    agent { label 'sharepoint2016 && msbuild16 && net48' }
                     steps {
                         dir('CmsSharePointIntegration') {
                             withEnv([
@@ -114,7 +114,7 @@ pipeline {
         }
 
         stage('Build - DMT') {
-            agent { label 'vs2017 && net46' }
+            agent { label 'msbuild16 && net48' }
             steps {
                 dir('Tools/DocumentMigrationTool/DocumentMigrationTool') {
                     // Unstash web solution dlls for DMT build.
@@ -123,11 +123,11 @@ pipeline {
                     }
 
                     withEnv([
-                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
+                        "msbuild16=${tool name: 'Visual Studio 2019 Build Tools', type: 'msbuild'}"
                     ]) {
                         // Build DMT solution.
                         bat "nuget.exe restore"
-                        bat "\"$msbuild15\"" +
+                        bat "\"$msbuild16\"" +
                             " DocumentMigrationTool.sln" +
                             " /p:Configuration=Release"
                     }
@@ -199,7 +199,7 @@ pipeline {
         }
 
         stage('Deploy - Master') {
-            agent { label 'vs2017 && net46' }
+            agent { label 'msdeploy' }
             when {
                 branch 'master'
             }
@@ -250,7 +250,7 @@ pipeline {
         }
 
         stage('Deploy - Staging') {
-            agent { label 'vs2017 && net46' }
+            agent { label 'msdeploy' }
             when {
                 branch 'release/*'
                 expression {
