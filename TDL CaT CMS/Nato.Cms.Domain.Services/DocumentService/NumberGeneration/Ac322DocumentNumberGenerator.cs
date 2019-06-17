@@ -51,16 +51,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         public string GetNumber()
         {
             string documentNumber = string.Empty;
-            const string NatoOwnedDocumentFormat = "{0}{1}({2}){3:D4}";
-            const string EapcOwnedDocumentFormat = "{0}(EAPC){1}({2}){3:D4}";
+            string natoOwnedDocumentFormat = "AC/322({0}){1}({2}){3:D4}";
+            string eapcOwnedDocumentFormat = "AC/322({0})(EAPC){1}({2}){3:D4}";
+
+            if (TargetSubStructure.GroupType == GroupType.Board)
+            {
+                natoOwnedDocumentFormat = "AC/322-{1}({2}){3:D4}";
+                eapcOwnedDocumentFormat = "AC/322-(EAPC){1}({2}){3:D4}";
+            }
 
             if (IsOwnedByNato())
             {
-                documentNumber = GenerateDocumentNumberForFormat(NatoOwnedDocumentFormat);
+                documentNumber = GenerateDocumentNumberForFormat(natoOwnedDocumentFormat);
             }
             else
             {
-                documentNumber = GenerateDocumentNumberForFormat(EapcOwnedDocumentFormat);
+                documentNumber = GenerateDocumentNumberForFormat(eapcOwnedDocumentFormat);
             }
 
             return documentNumber;
