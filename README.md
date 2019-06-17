@@ -60,6 +60,8 @@ The build slave being used to build the project requires the following software 
 - Git
 - NuGet
     > `nuget.exe` must be available on the system `PATH`
+- Node.js
+    > `npm` must be available on the system `PATH`
 - Visual Studio 2019 Build Tools
     > The `Web development build tools` and `Office / SharePoint build tools` workloads must be installed.
 - Visual Studio Test Agent 2019
