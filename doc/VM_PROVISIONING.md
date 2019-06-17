@@ -12,7 +12,7 @@ This document details how to set up a VM for hosting dev or staging instances of
 
 ## Template Configuration
 
-> Template configuration only needs to be completed if the existing template is missing from the hypervisor. If a template already exists skip to the **Provisioning VM from Template** section. As of writing the template can be found on the borwell [vSphere](https://vmware.borwell.com/) server, under `VMs and Templates` > `vmware.borwell.com` > `Malvern` > `NATO` > `CMS SharePoint Template`.
+> Template configuration only needs to be completed if the existing template is missing from the hypervisor. If a template already exists skip to the **Provisioning VM from Template** section. As of writing the template can be found on the borwell [vSphere](https://vmware.borwell.com/) server, under `VMs and Templates` > `vmware.borwell.com` > `Malvern` > `NATO` > `CMS SharePoint 2016 Template`.
 
 Installing and configuring a VM for SharePoint and the NATO CMS is a time-consuming task. Because of this it is recommended to create a template with as much of the generic installation / configuration already completed.
 
@@ -23,7 +23,7 @@ Installing and configuring a VM for SharePoint and the NATO CMS is a time-consum
 The VM running SharePoint and the NATO CMS must have at least the following hardware:
 
 - CPUs: 4
-- Memory: 7GB
+- Memory: 8GB
 - Storage: 100GB (Ideally stored on an SSD)
 - A network adapter connected to the same network that developers will be using
 
@@ -35,22 +35,23 @@ Installation media of the software in this section will be required during templ
 
 The following Microsoft software can be obtained from [My Visual Studio](https://my.visualstudio.com/downloads). A Visual Studio Enterprise subscription is required to access the site.
 
-- Windows Server 2012 R2 with Update
-  - Use a `Windows Server 2012 R2 Standard - Retail` key.
-- SharePoint Server 2013 with Service Pack 1
-  - Use a `SharePoint Server 2013 Standard - Static Activation Key` key.
-- SQL Server 2014 Standard Edition with Service Pack 3
+- Windows Server 2016 (Updated Feb 2018)
+  - Use a `Windows Server 2016 Standard - Retail` key.
+- SharePoint Server 2016
+  - Use a `SharePoint Server 2016 Standard - Static Activation Key` key.
+- SQL Server 2016 Enterprise with Service Pack 2
 
 #### Other Software
 
-- [Extranet Collaboration Manager 2013](http://excm2013r2.premierpointsolutions.com/home) (this can be found on the Large File Store network share at `I:\Software\SharePoint Extranet Collaboration Manager`)
-- [Papercut](https://github.com/ChangemakerStudios/Papercut) (tested with v5.5.1, requires [.NET Framework 4.7.2](http://go.microsoft.com/fwlink/?linkid=863265))
+- [Extranet Collaboration Manager 2016](https://www.premierpointsolutions.com/products/extranet-solution/) (this can be found on the Large File Store network share at `I:\Software\SharePoint Extranet Collaboration Manager 2016`)
+- [Papercut](https://github.com/ChangemakerStudios/Papercut) (tested with v5.5.1)
+- [.NET Framework 4.8 Runtime](https://dotnet.microsoft.com/download/dotnet-framework/net48)
 
 ### Template Creation
 
 To create a new VM template perform the following steps:
 
-1. Create or clone a VM running Microsoft Windows Server 2012 R2 with Update Standard Edition. See the [Hardware Requirements](#HardwareRequirements) section for required VM configuration.
+1. Create or clone a VM running Microsoft Windows Server 2016 Standard Edition. See the [Hardware Requirements](#HardwareRequirements) section for required VM configuration. The Desktop Experience must be installed on Windows Server.
 
 1. Install SharePoint by performing the following steps:
     1. Disable [IE Enhanced Security Configuration](https://www.prajwaldesai.com/disable-ie-enhanced-security-in-windows-server-2012-r2/).
@@ -60,17 +61,16 @@ To create a new VM template perform the following steps:
         > The system will reboot several times - when this happens log back in and the installation will resume automatically.
     1. In the extracted folder run `setup.exe`. Follow the wizard to install SharePoint using the details below:
         - Install using a Standard edition key.
-        - Perform a `Complete` installation. Do NOT perform a stand-alone installation.
         - At the end of the wizard do NOT run the Product Configuration wizard.
     1. Delete the extracted files from the installation media.
 
-1. Install Papercut
-    1. Install .NET 4.7.2 using default settings.
-    1. Install Papercut using default settings.
+1. Install the .NET Framework 4.8 Runtime.
+
+1. Install Papercut.
 
 1. Install Windows Updates:
-    1. Open `Windows Update` and click `Change Settings`.
-    1. Set Important Updates to `Install updates automatically` and check `Give me updates for other Microsoft products when I update Windows`. Click `OK`.
+    1. Open `Windows Update` and click `Advanced options`.
+    1. Check `Give me updates for other Microsoft products when I update Windows.`. Click the Back arrow.
     1. Check for updates and install all important updates. Repeat this step after each reboot to ensure all important updates are installed.
 
 1. Enable Remote Desktop on the server.
@@ -82,11 +82,11 @@ To create a new VM template perform the following steps:
 
 1. Copy and extract the SQL Server installation media to a folder on the desktop called `SQL Server`. Do NOT install the software.
 
-1. Create a shortcut to `SharePoint 2013 Products Configuration Wizard` on the desktop. This can be found in the Start menu.
+1. Create a shortcut to `SharePoint 2016 Products Configuration Wizard` on the desktop. This can be found in the Start menu.
 
-1. Copy the Extranet Collaboration Manager installer and config files to a folder on the desktop called `SharePoint Extranet Collaboration Manager`. Do NOT install the software.
+1. Copy the Extranet Collaboration Manager installer and files to a folder on the desktop called `SharePoint Extranet Collaboration Manager`. Do NOT install the software.
 
-1. Install the latest [SharePoint Server 2013 cumulative update](https://docs.microsoft.com/en-us/officeupdates/sharepoint-updates#sharepoint-2013-update-history).
+1. Install the latest [SharePoint Server 2016 update](https://docs.microsoft.com/en-us/officeupdates/sharepoint-updates#sharepoint-2016-update-history).
 
 Once the above steps have been completed the VM should be shut down and converted to a template, ready to be cloned in the following section.
 
