@@ -4,7 +4,7 @@ pipeline {
         stage('Build') {
             parallel {
                 stage('Build - Web Solution') {
-                    agent { label 'npm && msbuild16 && vstest16 && codeCoverage16 && net48' }
+                    agent { label 'npm && dotnet-sonarscanner && msbuild16 && vstest16 && codeCoverage16 && net48' }
                     steps {
                         dir('TDL CaT CMS') {
                             withEnv([
