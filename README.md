@@ -52,30 +52,31 @@ When the customer provides new database backups steps need to be followed to ens
 
 The project's Web Application and Tooling can be built using Visual Studio's built-in tooling.
 
-#### SharePoint Solution
+#### CI Build Slave Requirements / Configuration
 
-The project's SharePoint Solution requires SharePoint 2013 to be installed locally on the developer's machine. As this is a major resource hog, the `DEV-SP13` Virtual Machine hosted on `WATCHKEEPER` provides a pre-configured development environment to carry out this development. Developers are able to use Remote Desktop to access this development environment using their Windows Credentials.
+During CI builds the solutions are built on the `CI-SP2016-WIN2016-64` slave hosted at `vmware.borwell.com`. If the build slave is unavailable then requirements for a new slave are below.
 
-#### SharePoint Solution Build Slave Requirements / Configuration
-
-During CI builds the `NATO CMS SharePoint Integration` solution is built on the `CI-SP2016-WIN2016-64` slave hosted at `vmware.borwell.com`. If the build slave is unavailable then requirements for a new slave are below.
-
-The build slave being used to build the `NATO CMS SharePoint Integration` project requires the following software to be installed:
+The build slave being used to build the project requires the following software to be installed:
 - Git
 - NuGet
     > `nuget.exe` must be available on the system `PATH`
 - Visual Studio 2019 Build Tools
-    > The `Office / SharePoint build tools` workload must be installed.
+    > The `Web development build tools` and `Office / SharePoint build tools` workloads must be installed.
+- Visual Studio Test Agent 2019
 - .NET Framework 4.8 Developer Pack
 - SharePoint 2016 Pre-requisites
 - SharePoint 2016 Standard
     > SharePoint just needs to be installed via the `setup.exe`. After completing the `setup.exe` wizard farm configuration is not required.
 
-The `Nato.Cms.SharePointIntegration.Common` project requires Visual Studio environment variables to be available during build to determine the location to some of the required SharePoint DLLs. These environment variables are not available during CI builds, and must be manually configured to be system environment variables:
+The `Nato.Cms.SharePointIntegration.Common` project requires Visual Studio environment variables to be available during build to determine the location of some of the required SharePoint DLLs. These environment variables are not available during Jenkins CI builds, and must be manually configured to be system environment variables:
 
 1. On the build slave run the `Developer Command Prompt for VS 2019`.
 1. Run the `set` command.
 1. Find the `DevEnvDir` environment variable. This variable needs to be created as a system environment variable with the same value as shown from the `set` command.
+
+#### SharePoint Solution
+
+The project's SharePoint Solution requires SharePoint 2013 to be installed locally on the developer's machine. As this is a major resource hog, the `DEV-SP13` Virtual Machine hosted on `WATCHKEEPER` provides a pre-configured development environment to carry out this development. Developers are able to use Remote Desktop to access this development environment using their Windows Credentials.
 
 ### How to test
 
