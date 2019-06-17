@@ -97,27 +97,29 @@ The following steps should be followed to clone and configure a new VM for Share
 1. Log in to [vSphere](https://vmware.borwell.com/ui/). Create a new VM from the template, naming it as the hostname you want to use. Store the VM in the NATO folder in vSphere. Use the esxi-nato.office.borwell.com compute resource. All other settings can be left on defaults.
 
 1. Start the created VM. Change the computer name to the name of the VM and reboot.
-    > At this point you should be able to ping from your development computer to the VM by the computer's host name (e.g. `ping sp-nat001-stage`). If you cannot ping the server by host name from your computer you may need to contact a network administrator to configure IP addresses / DNS entries for the VM.
+    > Do not use a computer name longer than 15 characters. SharePoint commands will fail if you do.
+    > At this point you should be able to ping from your development computer to the VM by the computer's host name (e.g. `ping sp16-nat001-stg`). If you cannot ping the server by host name from your computer you may need to contact a network administrator to configure IP addresses / DNS entries for the VM.
     > At this point you should use Remote Desktop to control the VM to allow for easier control of the server.
 
-1. Install SQL Server 2014:
+1. Install SQL Server 2016:
     1. Open the `SQL Server` folder on the desktop and run `setup.exe`.
     1. Click `Installation` > `New SQL Server stand-alone installation or add feature to an existing installation`.
     1. Click Next on the `Product Key` page.
     1. Accept the license agreement and click Next.
     1. Using the default values continue clicking Next until you reach the `Feature Selection` page.
-    1. Check the `Database Engine Services` and `Management Tools - Complete` features. Click Next.
+    1. Check the `Database Engine Services` feature. Click Next.
     1. Using the default values continue clicking Next until you reach the `Database Engine Configuration` page.
+    1. Click `Mixed Mode` and use the standard borwell password for the `sa` account.
     1. Click `Add Current User`. Click Next.
     1. Click Install and wait for the installation to finish.
     1. Click Close. Close `SQL Server Installation Center`.
     1. Delete the `SQL Server` folder from the desktop.
-    > You may want to pin SQL Server 2014 Management Studio to the task bar at this point.
+    > If you want to manage the SQL server instance with SQL Server Management Studio you can either add a firewall rule to expose the SQL server on the network, or install [SSMS](https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-2016) on the VM.
 
 1. Configure SharePoint farm:
     > You should shut down and create a snapshot of the VM before continuing. This will make it easier to revert if any issues occur during SharePoint configuration.
-    1. Open the `SharePoint 2013 Management Shell` for the start menu.
-    1. Run `New-SPConfigurationDatabase` and use the following values:
+    1. Open the `SharePoint 2016 Management Shell` for the start menu.
+    1. Run `New-SPConfigurationDatabase -LocalServerRole SingleServerFarm` and use the following values:
         - DatabaseName: SharePoint_Config
         - DatabaseServer: Computer name of the VM
         - FarmCredentials:
@@ -126,32 +128,18 @@ The following steps should be followed to clone and configure a new VM for Share
         - Passphrase: Administrator password
         > At this point it will look like the command has frozen. Wait a few minutes, it takes a while to create the configuration databases.
     1. Exit the management shell.
-    1. Run `SharePoint 2013 Products Configuration Wizard` on the desktop.
+    1. Run `SharePoint 2016 Products Configuration Wizard` on the desktop.
     1. Click Next then Yes.
     1. Ensure `Do not disconnect from this server farm` is selected. Click Next.
     1. Using the default values click Next.
-    1. On the `Completing the SharePoint Products Configuration Wizard` page make a note of the `Central Administration URL`. Click Next.
+    1. On the `Completing the SharePoint Products Configuration Wizard` click Next.
     1. After configuration completes click Finish and wait for the Central Administration site to load.
     1. On the `Help Make SharePoint Better` screen click No and OK.
     1. Click `Start the Wizard`.
-    1. Set `Service Account` to `Use existing managed account`. Leave all other settings on defaults and click Next.
+    1. Set `Service Account` to `Use existing managed account`. Un-check `Search Service Application`. Leave all other settings on defaults and click Next.
         > Ignore the `This shouldn't take long.` message - it is a lie. Wait a few minutes for configuration to complete. Do NOT reload the page, it will eventually refresh on it's own.
-    1. An error will be shown about the Search Service Application. This can be resolved later. Click Next.
     1. On the Create Site Collection page click Skip.
     1. Click Finish. Close the browser.
-    1. Open the following folder: `C:\Program Files\Microsoft Office Servers\15.0\Data\Office Server`.
-    1. Open the properties of the folder starting with `Analytics_`. Go to `Sharing` > `Advanced Sharing`.
-    1. Tick `Share this folder` and click `Permissions`.
-    1. Click `Add...` and add the COMPUTERNAMEHERE\Administrator account. Give the account Full Control permissions.
-    1. Click `Add...` and add the COMPUTERNAMEHERE\WSS_ADMIN_WPG group. Give the group Full Control permissions.
-    1. Click `OK` on all open property windows.
-    1. Open `SharePoint 2013 Central Administration` from the start menu. Click `Configuration Wizards`.
-    1. Launch the Farm Configuration Wizard. Click `Start the Wizard`. Leave all values on defaults and click Next.
-        > Ignore the `This shouldn't take long.` message - it is a lie. Wait a few minutes for configuration to complete. Do NOT reload the page, it will eventually refresh on it's own.
-    1. On the `Create Site Collection` page click Skip. Click `Finish`.
-    1. Navigate to `Application Management` > `Manage web applications`. Select the `SharePoint - 80` application and click on the icon part of the `Delete` button.
-    1. In `Delete Web Application` set both options to `Yes`. Click `Delete` followed by `OK`.
-        > The message box will close and `Delete Web Application` will stay on the screen with no feedback shown. Do NOT click anything - the site is deleting and the page will eventually reload.
     1. The SharePoint farm is now configured.
     > At this point you should shut down and create a snapshot of the VM. This will make it easier to revert if any issues occur during the Install Guide.
 
