@@ -200,9 +200,9 @@ pipeline {
 
         stage('Deploy - Master') {
             agent { label 'msdeploy' }
-            // when {
-            //     branch 'master'
-            // }
+            when {
+                branch 'master'
+            }
             steps {
                 dir('deploy-master') {
                     // Deploy SharePoint solution to SP16-NAT001-DEV (hosts master and development SharePoint sites).
@@ -252,7 +252,7 @@ pipeline {
         stage('Deploy - Staging') {
             agent { label 'msdeploy' }
             when {
-                // branch 'release/*'
+                branch 'release/*'
                 expression {
                     return timeoutInput(timeoutTime: 30, timeoutUnit: 'MINUTES', inputMessage: 'Deploy to Staging (and push deployment package to Nexus)?')
                 }
@@ -261,13 +261,13 @@ pipeline {
                 dir('deploy-staging') {
                     // Push deployment packages to Nexus.
                     unstash 'CMS Package'
-                    // nexusArtifactUploader nexusVersion: 'nexus3', protocol: 'https', nexusUrl: 'nexus.borwell.com', credentialsId: 'f8373769-f521-43e2-a8f9-b9720b5a44a7',
-                    //     repository: 'raws',
-                    //     groupId: '',
-                    //     version: "${gitUtils.branchNameReleaseVersion()}",
-                    //     artifacts: [
-                    //         [ artifactId: 'nato-cms-package', type: 'zip', file: 'CMS_Package.zip' ]
-                    //     ]
+                    nexusArtifactUploader nexusVersion: 'nexus3', protocol: 'https', nexusUrl: 'nexus.borwell.com', credentialsId: 'f8373769-f521-43e2-a8f9-b9720b5a44a7',
+                        repository: 'raws',
+                        groupId: '',
+                        version: "${gitUtils.branchNameReleaseVersion()}",
+                        artifacts: [
+                            [ artifactId: 'nato-cms-package', type: 'zip', file: 'CMS_Package.zip' ]
+                        ]
 
                     // Deploy SharePoint solution to SP16-NAT001-STG.
                     dir('CMS Installer for SharePoint') {
