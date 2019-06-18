@@ -31,14 +31,14 @@ pipeline {
                                     bat(returnStatus: true,
                                         script: "\"$codeCoverage16\" collect /output:\"%CD%/VisualStudio.coverage\"" +
                                             " \"$vstest16\"" +
-                                                " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
-                                                " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
-                                                " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
-                                                " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
-                                                " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
-                                                " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
-                                                " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
-                                                " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
+                                                " Nato.Cms.App.Web.Tests/bin/Release/net48/Nato.Cms.App.Web.Tests.dll" +
+                                                " Nato.Cms.Common.Tests/bin/Release/net48/Nato.Cms.Common.Tests.dll" +
+                                                " Nato.Cms.Domain.Models.Tests/bin/Release/net48/Nato.Cms.Domain.Models.Tests.dll" +
+                                                " Nato.Cms.Domain.Repositories.Tests/bin/Release/net48/Nato.Cms.Domain.Repositories.Tests.dll" +
+                                                " Nato.Cms.Domain.Services.Tests/bin/Release/net48/Nato.Cms.Domain.Services.Tests.dll" +
+                                                " Nato.Cms.Domain.Workflows.Tests/bin/Release/net48/Nato.Cms.Domain.Workflows.Tests.dll" +
+                                                " Nato.Cms.Logging.Tests/bin/Release/net48/Nato.Cms.Logging.Tests.dll" +
+                                                " Nato.Cms.SharePoint.Tests/bin/Release/net48/Nato.Cms.SharePoint.Tests.dll" +
                                                 " /UseVsixExtensions:false /Logger:trx /Parallel"
                                     );
                                     bat "\"$codeCoverage16\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
