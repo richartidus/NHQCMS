@@ -170,15 +170,15 @@ The CMS requires an IIS server to be configured:
 1. On the Server Roles page add the 'Web Server (IIS)' roles and ensure the following sub-roles are ticked:
     - Web Server
       - Application Development
-        - .NET Extensibility 4.5
-        - ASP.NET 4.5
+        - .NET Extensibility 4.6
+        - ASP.NET 4.6
         - ISAPI Extensions
         - ISAPI Filters
     - Management Tools
 
 1. On the Features page ensure that the the following features are ticked:
-    - .NET Framework 4.5 Features
-      - ASP.NET 4.5
+    - .NET Framework 4.6 Features
+      - ASP.NET 4.6
 
 1. Complete the Add Role wizard.
 
