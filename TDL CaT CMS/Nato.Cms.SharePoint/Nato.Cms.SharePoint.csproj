@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.SharePoint2013.CSOM" Version="15.0.4711.1000" />
+    <PackageReference Include="Microsoft.SharePoint2016.CSOM" Version="16.0.4690.1000" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.0.0" />
   </ItemGroup>
 
