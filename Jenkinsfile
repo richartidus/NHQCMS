@@ -29,8 +29,8 @@ pipeline {
 
                                     // Run tests.
                                     bat(returnStatus: true,
-                                        script: "\"$codeCoverage15\" collect /output:\"%CD%/VisualStudio.coverage\"" +
-                                            " \"$vstest15\"" +
+                                        script: "\"$codeCoverage16\" collect /output:\"%CD%/VisualStudio.coverage\"" +
+                                            " \"$vstest16\"" +
                                                 " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
                                                 " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
                                                 " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
@@ -41,7 +41,7 @@ pipeline {
                                                 " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
                                                 " /UseVsixExtensions:false /Logger:trx /Parallel"
                                     );
-                                    bat "\"$codeCoverage15\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
+                                    bat "\"$codeCoverage16\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
 
                                     sonarqubeMsbuildEnd()
                                 }
