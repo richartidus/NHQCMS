@@ -57,6 +57,7 @@ The project's Web Application and Tooling can be built using Visual Studio's bui
 During CI builds the solutions are built on the `CI-SP2016-WIN2016-64` slave hosted at `vmware.borwell.com`. If the build slave is unavailable then requirements for a new slave are below.
 
 The build slave being used to build the project requires the following software to be installed:
+
 - Git
 - NuGet
     > `nuget.exe` must be available on the system `PATH`
