@@ -200,12 +200,12 @@ pipeline {
 
         stage('Deploy - Master') {
             agent { label 'msdeploy' }
-            when {
-                branch 'master'
-            }
+            // when {
+            //     branch 'master'
+            // }
             steps {
                 dir('deploy-master') {
-                    // Deploy SharePoint solution to SP-NAT001-DEV (hosts master and development SharePoint sites).
+                    // Deploy SharePoint solution to SP16-NAT001-DEV (hosts master and development SharePoint sites).
                     dir('CMS Installer for SharePoint') {
                         unstash 'SharePointSolution-Files'
                         unstash 'SharePointSolution-TaskRunner'
@@ -235,15 +235,15 @@ pipeline {
                             Write-Host "Deployed to \$Computer."
                         """
 
-                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-DEV\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
+                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP16-NAT001-DEV\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                     }
 
-                    // Deploy web solution to SP-NAT001-DEV (hosts master site).
+                    // Deploy web solution to SP16-NAT001-DEV (hosts master site).
                     dir('CMS Installer for IIS') {
                         unstash 'WebSolution-Files'
 
                         bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
-                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
+                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP16-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
                     }
                 }
             }
@@ -252,7 +252,7 @@ pipeline {
         stage('Deploy - Staging') {
             agent { label 'msdeploy' }
             when {
-                branch 'release/*'
+                // branch 'release/*'
                 expression {
                     return timeoutInput(timeoutTime: 30, timeoutUnit: 'MINUTES', inputMessage: 'Deploy to Staging (and push deployment package to Nexus)?')
                 }
@@ -269,7 +269,7 @@ pipeline {
                             [ artifactId: 'nato-cms-package', type: 'zip', file: 'CMS_Package.zip' ]
                         ]
 
-                    // Deploy SharePoint solution to SP-NAT001-STAGE.
+                    // Deploy SharePoint solution to SP16-NAT001-STG.
                     dir('CMS Installer for SharePoint') {
                         unstash 'SharePointSolution-Files'
                         unstash 'SharePointSolution-TaskRunner'
@@ -299,15 +299,15 @@ pipeline {
                             Write-Host "Deployed to \$Computer."
                         """
 
-                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-STAGE\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
+                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP16-NAT001-STG\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                     }
 
-                    // Deploy web solution to SP-NAT001-STAGE.
+                    // Deploy web solution to SP16-NAT001-STG.
                     dir('CMS Installer for IIS') {
                         unstash 'WebSolution-Files'
 
                         bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
-                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-STAGE /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
+                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP16-NAT001-STG /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
                     }
                 }
             }
