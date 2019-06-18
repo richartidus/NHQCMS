@@ -146,8 +146,19 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Manager Group account for the user this service is for.</returns>
         protected override Account GetUserGroupAccountForDocument(IDocument document)
         {
-            // An IMS document is not owned by a group, therefore use any account available to the user to check their "global" permission.
-            return User.Accounts.First();
+            if (!User.IsNatoSupportStaff())
+            {
+                throw new GroupAccountNotFoundException("User is not NATO HQ staff.");
+            }
+
+            // User needs at least 1 group account with group manager role to be able to check permissions against.
+            var groupsWithGroupManagerRole = User.GetGroupsWithRole(AccountRole.GroupManager).ToList();
+            if (!groupsWithGroupManagerRole.Any())
+            {
+                throw new GroupAccountNotFoundException("User is not a group manager in any group.");
+            }
+
+            return groupsWithGroupManagerRole.First().GetAccount(User);
         }
 
         protected override bool CanViewDraftOfDocument(IDocument documentWithDraft)
