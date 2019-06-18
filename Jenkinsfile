@@ -12,9 +12,9 @@ pipeline {
                                 "vstest16=${tool name: 'VSTest Visual Studio 2019 Test Agent', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
                                 "codeCoverage16=${tool name: 'Code Coverage Visual Studio 2019 Test Agent', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
                             ]) {
-                                // withSonarQubeEnv('sonarqube') {
-                                    // sonarqubeMsbuildStart("NAT001",
-                                    //     "/d:sonar.cs.vstest.reportsPaths=\"%CD%/TestResults/*.trx\" /d:sonar.cs.vscoveragexml.reportsPaths=\"%CD%/VisualStudio.coveragexml\"")
+                                withSonarQubeEnv('sonarqube') {
+                                    sonarqubeMsbuildStart("NAT001",
+                                        "/d:sonar.cs.vstest.reportsPaths=\"%CD%/TestResults/*.trx\" /d:sonar.cs.vscoveragexml.reportsPaths=\"%CD%/VisualStudio.coveragexml\"")
 
                                     // Install client dependencies.
                                     dir('Nato.Cms.App.Web') {
@@ -27,30 +27,30 @@ pipeline {
                                         " \"NATO CMS.sln\"" +
                                         " /p:VersionSuffix=${versionSuffix()};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
-                                    // // Run tests.
-                                    // bat(returnStatus: true,
-                                    //     script: "\"$codeCoverage16\" collect /output:\"%CD%/VisualStudio.coverage\"" +
-                                    //         " \"$vstest16\"" +
-                                    //             " Nato.Cms.App.Web.Tests/bin/Release/net48/Nato.Cms.App.Web.Tests.dll" +
-                                    //             " Nato.Cms.Common.Tests/bin/Release/net48/Nato.Cms.Common.Tests.dll" +
-                                    //             " Nato.Cms.Domain.Models.Tests/bin/Release/net48/Nato.Cms.Domain.Models.Tests.dll" +
-                                    //             " Nato.Cms.Domain.Repositories.Tests/bin/Release/net48/Nato.Cms.Domain.Repositories.Tests.dll" +
-                                    //             " Nato.Cms.Domain.Services.Tests/bin/Release/net48/Nato.Cms.Domain.Services.Tests.dll" +
-                                    //             " Nato.Cms.Domain.Workflows.Tests/bin/Release/net48/Nato.Cms.Domain.Workflows.Tests.dll" +
-                                    //             " Nato.Cms.Logging.Tests/bin/Release/net48/Nato.Cms.Logging.Tests.dll" +
-                                    //             " Nato.Cms.SharePoint.Tests/bin/Release/net48/Nato.Cms.SharePoint.Tests.dll" +
-                                    //             " /UseVsixExtensions:false /Logger:trx /Parallel"
-                                    // );
-                                    // bat "\"$codeCoverage16\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
+                                    // Run tests.
+                                    bat(returnStatus: true,
+                                        script: "\"$codeCoverage16\" collect /output:\"%CD%/VisualStudio.coverage\"" +
+                                            " \"$vstest16\"" +
+                                                " Nato.Cms.App.Web.Tests/bin/Release/net48/Nato.Cms.App.Web.Tests.dll" +
+                                                " Nato.Cms.Common.Tests/bin/Release/net48/Nato.Cms.Common.Tests.dll" +
+                                                " Nato.Cms.Domain.Models.Tests/bin/Release/net48/Nato.Cms.Domain.Models.Tests.dll" +
+                                                " Nato.Cms.Domain.Repositories.Tests/bin/Release/net48/Nato.Cms.Domain.Repositories.Tests.dll" +
+                                                " Nato.Cms.Domain.Services.Tests/bin/Release/net48/Nato.Cms.Domain.Services.Tests.dll" +
+                                                " Nato.Cms.Domain.Workflows.Tests/bin/Release/net48/Nato.Cms.Domain.Workflows.Tests.dll" +
+                                                " Nato.Cms.Logging.Tests/bin/Release/net48/Nato.Cms.Logging.Tests.dll" +
+                                                " Nato.Cms.SharePoint.Tests/bin/Release/net48/Nato.Cms.SharePoint.Tests.dll" +
+                                                " /UseVsixExtensions:false /Logger:trx /Parallel"
+                                    );
+                                    bat "\"$codeCoverage16\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
 
-                                    // sonarqubeMsbuildEnd()
-                                // }
+                                    sonarqubeMsbuildEnd()
+                                }
                             }
 
-                            // // Record test results.
-                            // dir('TestResults') {
-                            //     mstestResults()
-                            // }
+                            // Record test results.
+                            dir('TestResults') {
+                                mstestResults()
+                            }
 
                             // Stash web solution PowerShell scripts.
                             dir('Nato.Cms.App.Web') {
@@ -145,16 +145,16 @@ pipeline {
             }
         }
 
-        // stage('Analysis') {
-        //     agent any
-        //     steps {
-        //         // Record build warnings.
-        //         warnings consoleParsers: [[parserName: 'MSBuild']]
+        stage('Analysis') {
+            agent any
+            steps {
+                // Record build warnings.
+                warnings consoleParsers: [[parserName: 'MSBuild']]
 
-        //         // Check sonarqube quality gate.
-        //         sonarqubeQualityGate()
-        //     }
-        // }
+                // Check sonarqube quality gate.
+                sonarqubeQualityGate()
+            }
+        }
 
         stage('Packaging') {
             agent any
@@ -200,9 +200,9 @@ pipeline {
 
         stage('Deploy - Master') {
             agent { label 'msdeploy' }
-            // when {
-            //     branch 'master'
-            // }
+            when {
+                branch 'master'
+            }
             steps {
                 dir('deploy-master') {
                     // Deploy SharePoint solution to SP16-NAT001-DEV (hosts master and development SharePoint sites).
@@ -252,7 +252,7 @@ pipeline {
         stage('Deploy - Staging') {
             agent { label 'msdeploy' }
             when {
-                // branch 'release/*'
+                branch 'release/*'
                 expression {
                     return timeoutInput(timeoutTime: 30, timeoutUnit: 'MINUTES', inputMessage: 'Deploy to Staging (and push deployment package to Nexus)?')
                 }
