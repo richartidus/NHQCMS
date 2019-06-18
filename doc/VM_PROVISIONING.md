@@ -94,7 +94,7 @@ Once the above steps have been completed the VM should be shut down and converte
 
 The following steps should be followed to clone and configure a new VM for SharePoint and the NATO CMS software.
 
-1. Log in to [vSphere](https://vmware.borwell.com/ui/). Create a new VM from the template, naming it as the hostname you want to use. Store the VM in the NATO folder in vSphere. Use the esxi-nato.office.borwell.com compute resource. All other settings can be left on defaults.
+1. Log in to [vSphere](https://vmware.borwell.com/ui/). Create a new VM from the template, naming it as the hostname you want to use. Store the VM in the NATO folder in vSphere. All other settings can be left on defaults.
 
 1. Start the created VM. Change the computer name to the name of the VM and reboot.
     > Do not use a computer name longer than 15 characters. SharePoint commands will fail if you do.
