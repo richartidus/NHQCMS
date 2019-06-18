@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Microsoft.Office.Client.Education;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Interfaces;
 
