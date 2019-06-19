@@ -2,7 +2,6 @@
 using System.Linq;
 using Nato.Cms.Domain.Models;
 
-
 namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 {
     /// <summary>
