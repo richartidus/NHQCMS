@@ -81,7 +81,7 @@
         if (Model.State != DgwmWorkflowState.iHubPublishing &&
             Model.CanManage)
         {
-            @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
+            @Html.ActionLink("Change Order / Change and Delete Reviewer", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
         }
 
         if (!Model.ReviewLines.Last().IsCurrentReviewLine &&
