@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the <see cref="MultinationalOrganisation"/> the user is requesting (if applicable).
         /// </summary>
-        [DisplayName("Non-NATO Organisation")]
+        [DisplayName("Other NATO / Non-NATO Organisation")]
         public int? MultinationalOrganisationId { get; set; }
 
         /// <summary>

@@ -331,9 +331,9 @@ namespace Nato.Cms.App.Web.Controllers
                 foreach (var superUser in superUsers)
                 {
                     var email = _mailHandler.NewMailMessageFromSystem(superUser.Email, superUser.AdditionalEmail);
-                    email.Subject = "Request New Non-NATO Organisation";
-                    email.Body = $"A new user has requested the following Non-NATO Organisation to be added to the system: '{viewModel.Name}'" + Environment.NewLine + Environment.NewLine +
-                        $"Once you have added the Non-NATO Organisation, please email {viewModel.Email} to inform them that they can request access.";
+                    email.Subject = "Request New Other NATO / Non-NATO Organisation";
+                    email.Body = $"A new user has requested the following Other NATO / Non-NATO Organisation to be added to the system: '{viewModel.Name}'" + Environment.NewLine + Environment.NewLine +
+                        $"Once you have added the Other NATO / Non-NATO Organisation, please email {viewModel.Email} to inform them that they can request access.";
                     _mailHandler.SendMessage(email);
                 }
 
