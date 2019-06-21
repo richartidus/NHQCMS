@@ -48,12 +48,12 @@
                 <th class="dt-no-sort">Email Information Notifications</th>
 
             }
-            @if (isNationalHod || isGroupManager)
+            @if (Model.CurrentUser.SuperUser || isNationalHod || isGroupManager)
             {
                 <th>Approved By</th>
                 <th>Approved On</th>
             }
-            @if (isGroupManager)
+            @if (Model.CurrentUser.SuperUser || isGroupManager)
             {
                 <th>Activated By</th>
                 <th>Activated On</th>
@@ -107,12 +107,12 @@
                 @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { @class = "emailInfoNotificationToggle", data_accountId = item.Id })
             <![endif]-->
                 </td>
-                if (isNationalHod || isGroupManager)
+                if (Model.CurrentUser.SuperUser || isNationalHod || isGroupManager)
                 {
                     <td>@Html.DisplayFor(model => item.ApprovingUser.Email)</td>
                     <td>@Html.DisplayFor(model => item.ApprovedDate)</td>
                 }
-                if (isGroupManager)
+                if (Model.CurrentUser.SuperUser || isGroupManager)
                 {
                     <td>@Html.DisplayFor(model => item.ActivatingUser.Email)</td>
                     <td>@Html.DisplayFor(model => item.ActivatedDate)</td>
