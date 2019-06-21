@@ -221,6 +221,22 @@
     <Compile Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.Designer.cs">
       <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201906191316044_AddActivatedDateApprovedDateToAccount.cs" />
+    <Compile Include="Migrations\201906191316044_AddActivatedDateApprovedDateToAccount.Designer.cs">
+      <DependentUpon>201906191316044_AddActivatedDateApprovedDateToAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906201244020_AddApprovingUserIdActivatingUserIdToAccount.cs" />
+    <Compile Include="Migrations\201906201244020_AddApprovingUserIdActivatingUserIdToAccount.Designer.cs">
+      <DependentUpon>201906201244020_AddApprovingUserIdActivatingUserIdToAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906201409378_MakeNullableApprovingUserIdActivatingUserIdOnAccount.cs" />
+    <Compile Include="Migrations\201906201409378_MakeNullableApprovingUserIdActivatingUserIdOnAccount.Designer.cs">
+      <DependentUpon>201906201409378_MakeNullableApprovingUserIdActivatingUserIdOnAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906201502233_AddApprovingActivatingNavigationPropertiesToAccount.cs" />
+    <Compile Include="Migrations\201906201502233_AddApprovingActivatingNavigationPropertiesToAccount.Designer.cs">
+      <DependentUpon>201906201502233_AddApprovingActivatingNavigationPropertiesToAccount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -472,6 +488,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.resx">
       <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906191316044_AddActivatedDateApprovedDateToAccount.resx">
+      <DependentUpon>201906191316044_AddActivatedDateApprovedDateToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906201244020_AddApprovingUserIdActivatingUserIdToAccount.resx">
+      <DependentUpon>201906201244020_AddApprovingUserIdActivatingUserIdToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906201409378_MakeNullableApprovingUserIdActivatingUserIdOnAccount.resx">
+      <DependentUpon>201906201409378_MakeNullableApprovingUserIdActivatingUserIdOnAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906201502233_AddApprovingActivatingNavigationPropertiesToAccount.resx">
+      <DependentUpon>201906201502233_AddApprovingActivatingNavigationPropertiesToAccount.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

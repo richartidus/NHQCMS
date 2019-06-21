@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
@@ -309,6 +310,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the email address of the user.
         /// </summary>
+        [DataType(DataType.EmailAddress)]
         public string Email
         {
             get
@@ -728,6 +730,16 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<Account> Accounts { get; set; }
 
         /// <summary>
+        /// Gets or sets the accounts that belong to the user.
+        /// </summary>
+        public virtual ICollection<Account> ApprovingAccounts { get; set; }
+
+        /// <summary>
+        /// Gets or sets the accounts that belong to the user.
+        /// </summary>
+        public virtual ICollection<Account> ActivatingAccounts { get; set; }
+
+        /// <summary>
         /// Gets or sets the MilitaryService.
         /// </summary>
         public virtual MilitaryService MilitaryService { get; set; }
@@ -741,6 +753,12 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets <see cref="Notification"/> that belong to this <see cref="User"/>.
         /// </summary>
         public virtual ICollection<Notification> Notifications { get; set; }
+
+
+        /// <summary>
+        /// Gets or sets the most recent <see cref="UserSession"/>s that belong to this <see cref="User"/>.
+        /// </summary>
+        public virtual ICollection<UserSession> Sessions { get; set; }
 
         /// <summary>
         /// Returns the <see cref="DocumentOwner"/> for the <see cref="User"/>.
