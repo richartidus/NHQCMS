@@ -4,6 +4,8 @@
 
 @{
     ViewBag.Title = "User Details";
+    var isGroupManager = Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager);
+    var isNationalHod = Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.HeadOfDelegation && x.User.Nationality == Model.Accounts.FirstOrDefault().User.Nationality);
 }
 
 <h2 class="inline-block">
@@ -44,8 +46,19 @@
             {
                 <th class="dt-no-sort">Email Action Notifications</th>
                 <th class="dt-no-sort">Email Information Notifications</th>
-                <th class="dt-no-sort"></th>
+
             }
+            @if (isNationalHod || isGroupManager)
+            {
+                <th>Approved By</th>
+                <th>Approved On</th>
+            }
+            @if (isGroupManager)
+            {
+                <th>Activated By</th>
+                <th>Activated On</th>
+            }
+            <th class="dt-no-sort"></th>
         </tr>
     </thead>
 
@@ -55,51 +68,60 @@
             var roleName = EnumHelper.GetValueDisplayName<AccountRole>(item.Role);
             var additionalRole = item.AdditionalAccountRole?.Role;
             var additionalRoleName = additionalRole.HasValue ? EnumHelper.GetValueDisplayName<AdditionalRole>(additionalRole) : roleName;
-
-            <tr>
-                <td>@Html.DisplayName(item.Group.Name)</td>
-                <td>@roleName</td>
-                <td>@additionalRoleName</td>
-                @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
+        <tr>
+            <td>@Html.DisplayName(item.Group.Name)</td>
+            <td>@roleName</td>
+            <td>@additionalRoleName</td>
+            @if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
+            {
+                if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Group.Id == item.Group.Id && x.Role == AccountRole.GroupManager))
                 {
-                    if (Model.CurrentUser.SuperUser || Model.CurrentUser.Accounts.Any(x => x.Group.Id == item.Group.Id && x.Role == AccountRole.GroupManager))
-                    {
-                        <td>@(item.RequestReason ?? "Unknown")</td>
-                    }
-                    else
-                    {
-                        <td>-</td>
-                    }
+                    <td>@(item.RequestReason ?? "Unknown")</td>
                 }
-                @if (Model.IsCurrentUser)
+                else
                 {
-                    <td>
-                        <![if !IE]>
-                        @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
-                        <![endif]>
-                        <!--[if gte IE 9]>
-                            @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
-                        <![endif]-->
-                        <!--[if lt IE 9]>
-                            @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { @class = "emailActionNotificationToggle", data_accountId = item.Id })
-                        <![endif]-->
-                    </td>
-                    <td>
-                        <![if !IE]>
-                        @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
-                        <![endif]>
-                        <!--[if gte IE 9]>
-                            @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
-                        <![endif]-->
-                        <!--[if lt IE 9]>
-                            @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { @class = "emailInfoNotificationToggle", data_accountId = item.Id })
-                        <![endif]-->
-                    </td>
+                    <td>-</td>
+                }
+            }
+            @if (Model.IsCurrentUser)
+            {
+                <td>
+                    <![if !IE]>
+                    @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
+                    <![endif]>
+                    <!--[if gte IE 9]>
+                @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailActionNotificationToggle" })
+            <![endif]-->
+                    <!--[if lt IE 9]>
+                @Html.CheckBoxFor(m => item.ReceiveEmailActionNotifications, new { @class = "emailActionNotificationToggle", data_accountId = item.Id })
+            <![endif]-->
+                </td>
+                <td>
+                    <![if !IE]>
+                    @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
+                    <![endif]>
+                    <!--[if gte IE 9]>
+                @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailInfoNotificationToggle" })
+            <![endif]-->
+                    <!--[if lt IE 9]>
+                @Html.CheckBoxFor(m => item.ReceiveEmailInformationNotifications, new { @class = "emailInfoNotificationToggle", data_accountId = item.Id })
+            <![endif]-->
+                </td>
+                if (isNationalHod || isGroupManager)
+                {
+                    <td>@Html.DisplayFor(model => item.ApprovingUser.Email)</td>
+                    <td>@Html.DisplayFor(model => item.ApprovedDate)</td>
+                }
+                if (isGroupManager)
+                {
+                    <td>@Html.DisplayFor(model => item.ActivatingUser.Email)</td>
+                    <td>@Html.DisplayFor(model => item.ActivatedDate)</td>
+                }
                     <td style="text-align: right;">
                         @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
                     </td>
                 }
-            </tr>
+        </tr>
         }
     </tbody>
 </table>

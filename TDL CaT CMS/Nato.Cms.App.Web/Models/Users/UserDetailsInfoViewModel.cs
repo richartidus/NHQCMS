@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
@@ -49,6 +51,14 @@ namespace Nato.Cms.App.Web.Models.Users
             if (user.AssociatedBody != null && user.AssociatedBody is SupportStaff)
             {
                 OrganisationName = "NHQC3S";
+            }
+
+            if (user.Sessions.Count(s => s.Archived == false) > 0)
+            {
+                LastLoggedIn = user.Sessions.FirstOrDefault(s => s.Id == user.Sessions
+                    .Where(w => w.Archived == false)
+                    .Max(m => m.Id))
+                    .CreatedDate;
             }
         }
 
@@ -131,5 +141,11 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets a value indicating whether the user is a SuperUser.
         /// </summary>
         public bool IsSuperUser { get; }
+
+        /// <summary>
+        /// Gets the last logged in date/time of the user.
+        /// </summary>
+        [DisplayName("Last Logged In")]
+        public DateTimeOffset? LastLoggedIn { get; }
     }
 }
