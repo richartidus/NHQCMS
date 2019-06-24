@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.24720.0
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.28922.388
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePointIntegration", "Nato.Cms.SharePointIntegration\Nato.Cms.SharePointIntegration.csproj", "{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -41,5 +41,8 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C39207DE-D957-4A2B-AC03-6BF1EB9F4D91}
 	EndGlobalSection
 EndGlobal
