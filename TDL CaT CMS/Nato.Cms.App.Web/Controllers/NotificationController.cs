@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (notification == null || notification.User.Email.ToLower() != currentUser.Email.ToLower())
             {
-                action = new HttpStatusCodeResult(HttpStatusCode.NotFound);
+                action = new HttpStatusCodeResult(HttpStatusCode.NotFound, "This Link is no longer available, as the system notification for this item has been deleted. Please browse to the item indicated in the e-mail directly via the NHQC3S CMS document search tools.");
             }
             else
             {
