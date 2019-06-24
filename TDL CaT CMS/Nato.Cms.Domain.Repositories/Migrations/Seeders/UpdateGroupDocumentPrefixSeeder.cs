@@ -25,29 +25,27 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         {
             foreach (var group in DbContext.Set<Group>().AsEnumerable())
             {
-                if (group.Name == "C3 Board")
+                switch (group.Name)
                 {
-                    group.DocumentPrefix = "C3B";
-                }
+                    case "C3 Board":
+                        group.DocumentPrefix = "C3B";
+                        break;
 
-                if (group.Name == "CaP/1 CIS")
-                {
-                    group.DocumentPrefix = "CP/1";
-                }
+                    case "CaP/1 CIS":
+                        group.DocumentPrefix = "CP/1";
+                        break;
 
-                if (group.Name == "CaP/2 Nav/Ident")
-                {
-                    group.DocumentPrefix = "CP/2";
-                }
+                    case "CaP/2 Nav/Ident":
+                        group.DocumentPrefix = "CP/2";
+                        break;
 
-                if (group.Name == "CaP/3 Civ/Mil Spectrum")
-                {
-                    group.DocumentPrefix = "CP/3";
-                }
+                    case "CaP/3 Civ/Mil Spectrum":
+                        group.DocumentPrefix = "CP/3";
+                        break;
 
-                if (group.Name == "CaP/4 IA & Cyber Defence")
-                {
-                    group.DocumentPrefix = "CP/4";
+                    case "CaP/4 IA & Cyber Defence":
+                        group.DocumentPrefix = "CP/4";
+                        break;
                 }
             }
 
