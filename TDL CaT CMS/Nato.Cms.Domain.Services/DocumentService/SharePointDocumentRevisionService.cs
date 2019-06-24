@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -15,6 +17,7 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -64,13 +67,24 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
 
         /// <summary>
+        /// Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.
+        /// </summary>
+        private readonly ImsDocumentViewConfigurationService _imsDocumentViewConfigurationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SharePointDocumentRevisionService"/> class.
         /// </summary>
         /// <param name="sharePointContext">Current SharePoint context.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="logger">Logger for logging information.</param>
         /// <param name="imsHeaderLogoFileService">Service to use when working with files for <see cref="ImsHeaderLogo"/>s.</param>
-        public SharePointDocumentRevisionService(ClientContext sharePointContext, UnitOfWork unitOfWork, ILogger logger, IImsHeaderLogoFileService imsHeaderLogoFileService)
+        /// <param name="imsDocumentViewConfigurationService">Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.</param>
+        public SharePointDocumentRevisionService(
+            ClientContext sharePointContext,
+            UnitOfWork unitOfWork,
+            ILogger logger,
+            IImsHeaderLogoFileService imsHeaderLogoFileService,
+            ImsDocumentViewConfigurationService imsDocumentViewConfigurationService)
         {
             if (sharePointContext == null)
             {
@@ -85,6 +99,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker, this);
+            _imsDocumentViewConfigurationService = imsDocumentViewConfigurationService
+                ?? throw new ArgumentNullException(nameof(imsDocumentViewConfigurationService), "Cannot be null");
         }
 
         /// <summary>
@@ -125,6 +141,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     // Delete the draft revision from the database.
                     var revisionDocumentId = revision.Document.Id;
+                    var revisionDocument = _unitOfWork.GetRepository<Document>().Get(revisionDocumentId);
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
 
                     // If we only have a draft revision...
@@ -132,6 +149,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     {
                         // Delete any associated document attachments from the database.
                         DeleteAssociatedAttachments(revisionDocumentId);
+
+                        // Delete any associated view configuration from the database.
+                        DeleteAssociatedViewConfiguration(revisionDocument);
 
                         // Delete the document.
                         _unitOfWork.GetRepository<Document>().Delete(revisionDocumentId);
@@ -545,6 +565,30 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Update SharePoint file name.
             _sharePointFileHandler.UpdateName(sharePointFile, revision.DraftFile.FullFileName);
+        }
+
+        /// <summary>
+        /// Method for getting all the <see cref="Revision"/>(s) that are checked out to the given <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get all the checked out <see cref="Revision"/>(s) for.</param>
+        /// <returns>All the <see cref="Revision"/>(s) that are checked out to the <see cref="User"/>.</returns>
+        public IEnumerable<Revision> GetAllCheckedOutToUser(User user)
+        {
+            user.EnsureNotNull(nameof(user));
+            var returnResult = new List<Revision>();
+
+            // Get all latest draft revisions.
+            var documents = _unitOfWork.GetRepository<Revision>()
+                .UnderlyingDbSet()
+                .Where(revision =>
+                    revision.Status == RevisionStatus.Draft ||
+                    revision.Status == RevisionStatus.UnderCollaboration)
+                .ToList()
+                .Where(revision =>
+                    revision.IsLatestRevision &&
+                    DraftCheckedOutTo(revision) == user);
+
+            return documents;
         }
 
         /// <summary>
@@ -967,6 +1011,28 @@ namespace Nato.Cms.Domain.Services.DocumentService
             foreach (var documentEnclosure in documentEnclosures)
             {
                 _unitOfWork.GetRepository<Ac322DocumentEnclosure>().Delete(documentEnclosure.Id);
+            }
+        }
+
+        /// <summary>
+        /// Method for deleting associated <see cref="ImsDocumentViewConfiguration"/> of a <see cref="Document"/>.
+        /// </summary>
+        /// <param name="document">The <see cref="Document"/> to delete associated <see cref="ImsDocumentViewConfiguration"/> for.</param>
+        private void DeleteAssociatedViewConfiguration(Document document)
+        {
+            // Get associated ImsDocument object
+            var imsDocument = document as ImsDocument;
+
+            // Get associated document view configuration from the database
+            if (imsDocument != null)
+            {
+                var viewConfiguration = _imsDocumentViewConfigurationService.GetConfiguration(imsDocument);
+
+                // Delete associated document view configuration from the database
+                if (viewConfiguration != null)
+                {
+                    _unitOfWork.GetRepository<ImsDocumentViewConfiguration>().Delete(viewConfiguration.Id);
+                }
             }
         }
     }

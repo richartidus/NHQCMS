@@ -61,6 +61,62 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
         public virtual ICollection<DgwmWorkflowReviewLine> ReviewerLines { get; set; }
 
         /// <summary>
+        /// Method for updating the review line order.
+        /// </summary>
+        /// <returns>This <see cref="DgwmWorkflow"/>.</returns>
+        /// <remarks>Called when a <see cref="DgwmWorkflowReviewLine"/> gets removed from the <see cref="DgwmWorkflow"/>.</remarks>
+        public DgwmWorkflow UpdateReviewLineOrder()
+        {
+            ReviewerLines = ReviewerLines
+                .OrderBy(line => line.Order)
+                .ToList();
+
+            var newReviewLines = new List<DgwmWorkflowReviewLine>();
+
+            for (int i = 0; i < ReviewerLines.Count; i++)
+            {
+                var reviewLine = ReviewerLines.ElementAt(i);
+                reviewLine.Order = i + 1;
+                newReviewLines.Add(reviewLine);
+            }
+
+            ReviewerLines = newReviewLines;
+            return this;
+        }
+
+        /// <summary>
+        /// Method for moving the review workflow along to the next reviewer.
+        /// </summary>
+        /// <param name="skipSameReviewer">Optional parameter to specify whether or not to switch to the next unique reviewer or not.</param>
+        /// <returns>This <see cref="DgwmWorkflow"/>.</returns>
+        public DgwmWorkflow NextReviewer(bool skipSameReviewer = false)
+        {
+            var reviewingLine = GetReviewingReviewLine();
+            var reviewingLines = ReviewerLines
+                .OrderBy(line => line.Order)
+                .ToList();
+            for (int i = reviewingLine.Order; i < ReviewerLines.Count; i++)
+            {
+                if (reviewingLines.ElementAt(i).ReviewLineState == DgwmWorkflowReviewLineState.PendingAction ||
+                    reviewingLines.ElementAt(i).ReviewLineState == DgwmWorkflowReviewLineState.Rejected)
+                {
+                    if (skipSameReviewer == true &&
+                        reviewingLines.ElementAt(i).Reviewer == reviewingLine.Reviewer)
+                    {
+                        continue;
+                    }
+
+                    reviewingLine.ReviewLineState = DgwmWorkflowReviewLineState.NotRequired;
+                    reviewingLines.ElementAt(i).ReviewLineState = DgwmWorkflowReviewLineState.Reviewing;
+                    break;
+                }
+            }
+
+            ReviewerLines = reviewingLines;
+            return this;
+        }
+
+        /// <summary>
         /// Increase a reviewer's order in the list of reviewer lines.
         /// </summary>
         /// <param name="orderNumber">Order Number of the user to increase order for.</param>

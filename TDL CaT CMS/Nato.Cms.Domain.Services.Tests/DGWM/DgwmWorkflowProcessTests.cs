@@ -105,9 +105,9 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
                 DocumentModels.GetValidImsmDocument(),
                 UserModels.GetValidUser());
 
-            var globalRoles = new List<CmsGlobalRole>();
-            globalRoles.Add(new CmsGlobalRole(23));
-            globalRoles.Add(new CmsGlobalRole(33));
+            var globalRoles = new List<Nhqc3sGlobalRole>();
+            globalRoles.Add(new Nhqc3sGlobalRole(23));
+            globalRoles.Add(new Nhqc3sGlobalRole(33));
             globalRoles.Add(null);
             try
             {
@@ -130,10 +130,10 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
             var documentWorkflowProcess = new DgwmWorkflowProcess(
                 DocumentModels.GetValidImsmDocument(),
                 UserModels.GetValidUser());
-            var globalRoles = new List<CmsGlobalRole>()
+            var globalRoles = new List<Nhqc3sGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.Director },
-                new CmsGlobalRole(92349234) { Role = GlobalRole.NationalCoViceChairman }
+                new Nhqc3sGlobalRole(99999) { Role = GlobalRole.Director },
+                new Nhqc3sGlobalRole(92349234) { Role = GlobalRole.NationalCoViceChairman }
             };
             try
             {
@@ -156,10 +156,10 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
             var documentWorkflowProcess = new DgwmWorkflowProcess(
                 DocumentModels.GetValidImsmDocument(),
                 UserModels.GetValidUser());
-            var globalRoles = new List<CmsGlobalRole>()
+            var globalRoles = new List<Nhqc3sGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector },
-                new CmsGlobalRole(92349234) { Role = GlobalRole.NationalCoViceChairman }
+                new Nhqc3sGlobalRole(99999) { Role = GlobalRole.DeputyDirector },
+                new Nhqc3sGlobalRole(92349234) { Role = GlobalRole.NationalCoViceChairman }
             };
             try
             {
@@ -182,10 +182,10 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
             var documentWorkflowProcess = new DgwmWorkflowProcess(
                 DocumentModels.GetValidImsmDocument(),
                 UserModels.GetValidUser());
-            var globalRoles = new List<CmsGlobalRole>()
+            var globalRoles = new List<Nhqc3sGlobalRole>()
             {
-                new CmsGlobalRole(99999) { Role = GlobalRole.DeputyDirector },
-                new CmsGlobalRole(92349234) { Role = GlobalRole.Director }
+                new Nhqc3sGlobalRole(99999) { Role = GlobalRole.DeputyDirector },
+                new Nhqc3sGlobalRole(92349234) { Role = GlobalRole.Director }
             };
             try
             {
@@ -208,24 +208,24 @@ namespace Nato.Cms.Domain.Services.Tests.DGWM
             var documentWorkflowProcess = new DgwmWorkflowProcess(
                 DocumentModels.GetValidImsmDocument(),
                 UserModels.GetValidUser());
-            var globalRoles = new List<CmsGlobalRole>()
+            var globalRoles = new List<Nhqc3sGlobalRole>()
             {
-                new CmsGlobalRole(1)
+                new Nhqc3sGlobalRole(1)
                 {
                     Role = GlobalRole.DeputyDirector,
                     User = UserModels.GetValidUser()
                 },
-                new CmsGlobalRole(2)
+                new Nhqc3sGlobalRole(2)
                 {
                     Role = GlobalRole.Director,
                     User = UserModels.GetValidUser()
                 },
-                new CmsGlobalRole(3)
+                new Nhqc3sGlobalRole(3)
                 {
                     Role = GlobalRole.NationalCoViceChairman,
                     User = UserModels.GetValidUser()
                 },
-                new CmsGlobalRole(4)
+                new Nhqc3sGlobalRole(4)
                 {
                     Role = GlobalRole.Dgims,
                     User = UserModels.GetValidUser()

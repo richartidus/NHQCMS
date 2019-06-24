@@ -1,6 +1,6 @@
-﻿@model Nato.Cms.App.Web.Models.Branch.BranchViewModel
+﻿@model Nato.Cms.App.Web.Models.Branches.BranchViewModel
 @{
-    ViewBag.Title = "Archived Branch Management";
+    ViewBag.Title = "Archived NHQC3S Branch Management";
 }
 
 <div class="row-fluid">
@@ -22,7 +22,7 @@
         <div class="alert alert-info" role="alert">
             <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
             <span class="sr-only">Information:</span>
-            No archived Branches exist.
+            No archived NHQC3S Branches exist.
         </div>
     }
     else
@@ -40,7 +40,7 @@
                 {
                     <tr>
                         <td>@branch.Name</td>
-                        <td>@branch.HeadOfBranchDisplayName</td>
+                        <td>@branch.BranchHead</td>
                         <td class="text-right">
                             @Html.ActionLink(
                                 "Reinstate",

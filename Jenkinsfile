@@ -313,4 +313,26 @@ pipeline {
             }
         }
     }
+    post {
+        always {
+            script{
+                properties(
+                    [
+                        office365ConnectorWebhooks(
+                            [
+                                [
+                                    name: 'Microsoft Teams - Project - NATO CMS',
+                                    notifyBackToNormal: true,
+                                    notifyFailure: true,
+                                    notifyRepeatedFailure: true,
+                                    notifyUnstable: true,
+                                    url: 'https://outlook.office.com/webhook/211c16a4-9079-402c-84a2-51448bd2ff78@a252f874-2483-4444-8e17-3a6a30b0e7dc/JenkinsCI/71c26de232574c29af3182e6f2b3100e/71706067-6579-4d88-80b7-b194acf14f3b'
+                                ]
+                            ]
+                        )
+                    ]
+                )
+            }
+        }
+    }
 }

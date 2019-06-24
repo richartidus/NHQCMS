@@ -6,6 +6,7 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -59,6 +60,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Method for getting all the open <see cref="DocumentCollaboration"/>(s) where the given <see cref="User"/> is the <see cref="DocumentCollaboration.OriginatorUser"/>.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get the <see cref="DocumentCollaboration"/>(s).</param>
+        /// <returns>All the <see cref="DocumentCollaboration"/>(s) where the given <see cref="User"/> is the <see cref="DocumentCollaboration.OriginatorUser"/>.</returns>
+        public IEnumerable<DocumentCollaboration> GetAllOpenCollaborationsForOriginator(User user)
+        {
+            return GetAll()
+                .Where(collaboration => collaboration.OriginatorUser.Id == user.Id)
+                .ToList()
+                .Where(collaboration => collaboration.Status != DocumentCollaborationStatus.Closed);
+        }
+
+        /// <summary>
         /// Acknowledge a <see cref="DocumentCollaboration"/>, allowing it to expire.
         /// </summary>
         /// <param name="collaboration">The <see cref="DocumentCollaboration"/> that is due to expire.</param>
@@ -98,6 +112,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         exception);
                 }
             }
+        }
+
+        /// <summary>
+        /// Method for determining whether a <see cref="DocumentCollaboration"/> exists for the given <see cref="Document"/>.
+        /// </summary>
+        /// <param name="document">The <see cref="Document"/> to check <see cref="DocumentCollaboration"/> for.</param>
+        /// <returns>True if there is a <see cref="DocumentCollaboration"/> for the given <see cref="Document"/>.</returns>
+        public bool HasCollaboration(Document document)
+        {
+            return GetAll().Any(collab => collab.Revision.Document.Id == document.Id);
         }
 
         /// <summary>

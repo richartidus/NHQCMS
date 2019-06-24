@@ -1,0 +1,103 @@
+﻿using System;
+using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
+using Nato.Cms.App.Web.Models.Users.Enums;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+
+namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders
+{
+    /// <summary>
+    /// Builder for building a <see cref="AssignNewUserViewModel"/>
+    /// </summary>
+    public class AssignNewHeadOfBranchViewModelBuilder : IAssignNewHeadOfBranchViewModelBuilder
+    {
+        /// <summary>
+        /// Service to interact with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
+        /// The <see cref="Branch"/> to reassign the <see cref="Branch.BranchHead"/> for.
+        /// </summary>
+        private Branch _branch;
+
+        /// <summary>
+        /// The <see cref="AssignNewUserViewModel"/> being built.
+        /// </summary>
+        private AssignNewUserViewModel _modelBeingBuilt;
+
+        /// <summary>
+        /// The <see cref="User"/> being deleted.
+        /// </summary>
+        private User _user;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AssignNewHeadOfBranchViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="userService">Service for interacting with a <see cref="User"/>.</param>
+        public AssignNewHeadOfBranchViewModelBuilder(
+            IUserService userService)
+        {
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
+        }
+
+        /// <summary>
+        /// Method for setting the <see cref="User"/> being deleted.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> being deleted.</param>
+        /// <returns>This builder.</returns>
+        public IAssignNewHeadOfBranchViewModelBuilder SetUserBeingDeleted(User user)
+        {
+            _user = user;
+            return this;
+        }
+
+        /// <summary>
+        /// Method for setting the <see cref="Branch"/> to reassign the <see cref="Branch.BranchHead"/> for.
+        /// </summary>
+        /// <param name="branch">The <see cref="Branch"/> to reassign the <see cref="Branch.BranchHead"/> for.</param>
+        /// <returns>This builder.</returns>
+        public IAssignNewHeadOfBranchViewModelBuilder SetBranch(Branch branch)
+        {
+            _branch = branch;
+            return this;
+        }
+
+        /// <summary>
+        /// Builds the <see cref="AssignNewUserViewModel"/>.
+        /// </summary>
+        /// <returns>A built <see cref="AssignNewUserViewModel"/>.</returns>
+        public AssignNewUserViewModel Build()
+        {
+            Validate();
+            _modelBeingBuilt = new AssignNewUserViewModel()
+            {
+                Context = AssignNewUserContext.NewBranchHead,
+                UserId = _user.Id,
+                ContextId = _branch.Id
+            };
+
+            return _modelBeingBuilt;
+        }
+
+        /// <summary>
+        /// Method for ensuring that the builder is in a valid state to build.
+        /// </summary>
+        private void Validate()
+        {
+            if (_user == null)
+            {
+                throw new BuilderException($"{nameof(SetUserBeingDeleted)} not called.", nameof(_user));
+            }
+
+            if (_branch == null)
+            {
+                throw new BuilderException($"{nameof(_branch)} not called.", nameof(_branch));
+            }
+        }
+    }
+}

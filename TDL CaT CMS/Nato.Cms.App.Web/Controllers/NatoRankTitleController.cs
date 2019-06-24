@@ -180,7 +180,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archived()
         {
             var archivedRankTitles = _natoRankTitleService
-                .GetArchivedEntities()
+                .GetAllArchived()
                 .Select(rankTitle => new NatoRankTitleItemViewModel(rankTitle));
 
             return View(archivedRankTitles);

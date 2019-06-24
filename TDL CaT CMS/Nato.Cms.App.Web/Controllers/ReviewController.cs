@@ -2,11 +2,11 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,6 +15,11 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ReviewController : CmsController
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReviewController"/> class.
+        /// </summary>
+        /// <param name="logger">The logger to log exceptions.</param>
+        /// <param name="unitOfWork">The pipeline to the database.</param>
         public ReviewController(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -29,8 +34,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Dashboard()
         {
             var model = GetOpenWorkFlowsForCurrentLoggedInUser();
-            var cmsGlobalRoles = GetRepository<CmsGlobalRole>().Get().ToList();
-            var viewModel = new ReviewViewModel(model, GetCurrentUser(), cmsGlobalRoles).GetViewModel();
+            var nhqc3sGlobalRoles = GetRepository<Nhqc3sGlobalRole>().Get().ToList();
+            var viewModel = new ReviewViewModel(model, GetCurrentUser(), nhqc3sGlobalRoles).GetViewModel();
 
             return View(viewModel);
         }

@@ -42,6 +42,18 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for getting all the <see cref="ImsDocument"/>s that the given user is the <see cref="ImsDocument.OriginatingUser"/> for.
+        /// </summary>
+        /// <param name="user">The <see cref="User"/> to get all the documents for.</param>
+        /// <returns>All the documents that the user is the originator of.</returns>
+        public IEnumerable<ImsDocument> GetOriginatorUserDocuments(User user)
+        {
+            return GetAll()
+                .Where(document => document.OriginatingUser.Id == user.Id)
+                .ToList();
+        }
+
+        /// <summary>
         /// Method for breaking the silence on an <see cref="ImsDocument"/>.
         /// </summary>
         /// <param name="imsDocument">The document to break the silence on.</param>

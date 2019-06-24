@@ -494,6 +494,11 @@ input[type=file] {
     margin-left: 5px;
 }
 
+.well-delete-user {
+    padding-top: 16px;
+    padding-bottom: 15px;
+}
+
 .date-time-picker-styling {
     position: relative;
 }
@@ -609,4 +614,16 @@ input[type=file] {
 .modal-body-overflow {
     /* Allows content such as drop down lists to overflow from the modal content. */
     overflow-y: inherit !important;
+}
+
+.panel-title-button {
+    padding-top: 7.5px;
+}
+
+.alert-button {
+    margin-top: -4px;
+}
+
+.search-type-ahead-editor-topmost {
+    z-index: 1051;
 }

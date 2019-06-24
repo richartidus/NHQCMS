@@ -57,6 +57,18 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         }
 
         /// <summary>
+        /// Gets a support staff user to be considered valid in tests.
+        /// </summary>
+        /// <param name="id">The Id of the user that is being created.</param>
+        /// <returns>A valid support staff user.</returns>
+        public static User GetValidSupportStaffUser(int id = 1)
+        {
+            var user = GetValidUser(id);
+            user.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+            return user;
+        }
+
+        /// <summary>
         /// Gets a super user to be considered valid in tests.
         /// </summary>
         /// <returns>Valid super user.</returns>

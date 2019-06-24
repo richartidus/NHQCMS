@@ -804,45 +804,55 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
             {
-                var ac322Document = GenerateNewAc322Document(details);
-
-                var revision = ac322Document.GetUnpublishedRevision();
-
-                var paperCreator = default(TemplateCreatorBase);
-                if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
+                var ac322Document = default(Ac322Document);
+                try
                 {
-                    paperCreator = new WordprocessingCreator(
-                        sharePointContext,
-                        DgwmRevisionContentTypeIds.Ac322Document,
+                    ac322Document = GenerateNewAc322Document(details);
+
+                    var revision = ac322Document.GetUnpublishedRevision();
+
+                    var paperCreator = default(TemplateCreatorBase);
+                    if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
+                    {
+                        paperCreator = new WordprocessingCreator(
+                            sharePointContext,
+                            DgwmRevisionContentTypeIds.Ac322Document,
+                            revision,
+                            _imsHeaderLogoService);
+                    }
+                    else if (details.TemplateType == TemplateType.Spreadsheet)
+                    {
+                        paperCreator = new SpreadsheetCreator(
+                            sharePointContext,
+                            DgwmRevisionContentTypeIds.Ac322DocumentSpreadsheet,
+                            revision);
+                    }
+                    else
+                    {
+                        throw new NotImplementedException("Template type is not implemented.");
+                    }
+
+                    GetRepository<Ac322Document>().Save(ac322Document);
+
+                    // Create the file in SharePoint.
+                    _documentRevisionService.DraftCheckIn(
                         revision,
-                        _imsHeaderLogoService);
+                        paperCreator.GenerateStream(),
+                        GetFileTypeForTemplateType(details.TemplateType),
+                        details.DocumentCreator,
+                        "Revision created from template.");
+                    GetRepository<Revision>().Save(revision);
+
+                    // Automatically check out to the author.
+                    _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+                    transaction.Commit();
                 }
-                else if (details.TemplateType == TemplateType.Spreadsheet)
+                catch (Exception exception)
                 {
-                    paperCreator = new SpreadsheetCreator(
-                        sharePointContext,
-                        DgwmRevisionContentTypeIds.Ac322DocumentSpreadsheet,
-                        revision);
-                }
-                else
-                {
-                    throw new NotImplementedException("Template type is not implemented.");
+                    transaction.Rollback();
+                    throw new CannotCreateDocumentException("Unable to create AC322 document", exception);
                 }
 
-                GetRepository<Ac322Document>().Save(ac322Document);
-
-                // Create the file in SharePoint.
-                _documentRevisionService.DraftCheckIn(
-                    revision,
-                    paperCreator.GenerateStream(),
-                    GetFileTypeForTemplateType(details.TemplateType),
-                    details.DocumentCreator,
-                    "Revision created from template.");
-                GetRepository<Revision>().Save(revision);
-
-                // Automatically check out to the author.
-                _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-                transaction.Commit();
                 return ac322Document;
             }
         }
@@ -1007,19 +1017,28 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             using (var transaction = _unitOfWork.GetRepository<Document>().BeginTransaction())
             {
-                var document = default(Ac322Document);
-                if (details.SubType == Ac322DocumentSubType.Revision)
+                try
                 {
-                    document = GenerateDuplicateAc322Extension(details, sharePointContext, currentUser);
-                }
-                else
-                {
-                    document = GenerateNewAc322ExtensionFromTemplate(details, sharePointContext);
-                }
+                    var document = default(Ac322Document);
+                    if (details.SubType == Ac322DocumentSubType.Revision)
+                    {
+                        document = GenerateDuplicateAc322Extension(details, sharePointContext, currentUser);
+                    }
+                    else
+                    {
+                        document = GenerateNewAc322ExtensionFromTemplate(details, sharePointContext);
+                    }
 
-                _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(document));
-                transaction.Commit();
-                return document;
+                    _imsDocumentViewConfigurationService.Save(new ImsDocumentViewConfiguration(document));
+                    transaction.Commit();
+
+                    return document;
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    throw new CannotReviseDocumentException("Unable to create AC322 document revision", exception);
+                }
             }
         }
 
@@ -1031,43 +1050,29 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var returnDocument = default(Ac322Document);
             var repo = GetRepository<Ac322Document>();
             var baseDocument = repo.Get(details.BaseDocumentId);
-
             var ac322Document = ConstructAc322Extension(details, baseDocument);
-
             var stream = _documentRevisionService.DraftFileStream(baseDocument.GetLatestPublishedRevision(), currentUser);
 
-            using (var transaction = repo.BeginTransaction())
-            {
-                try
-                {
-                    ac322Document.NewRevision(details.Classification, details.Releasability);
-                    repo.Save(ac322Document);
+            ac322Document.NewRevision(details.Classification, details.Releasability);
+            repo.Save(ac322Document);
 
-                    var revision = ac322Document.GetUnpublishedRevision();
+            var revision = ac322Document.GetUnpublishedRevision();
 
-                    repo.Save(ac322Document);
+            repo.Save(ac322Document);
 
-                    // Create the file in SharePoint.
-                    _documentRevisionService.DraftCheckIn(
-                        revision,
-                        stream,
-                        GetRepository<FileType>().GetDocx(),
-                        details.DocumentCreator,
-                        "Revision created from template.");
-                    GetRepository<Revision>().Save(revision);
+            // Create the file in SharePoint.
+            _documentRevisionService.DraftCheckIn(
+                revision,
+                stream,
+                GetRepository<FileType>().GetDocx(),
+                details.DocumentCreator,
+                "Revision created from template.");
+            GetRepository<Revision>().Save(revision);
 
-                    // Automatically check out to the author.
-                    _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+            // Automatically check out to the author.
+            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
-                    transaction.Commit();
-                    returnDocument = ac322Document;
-                }
-                catch (Exception)
-                {
-                    transaction.Rollback();
-                    throw;
-                }
-            }
+            returnDocument = ac322Document;
 
             return returnDocument;
         }
@@ -1086,54 +1091,43 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var repo = GetRepository<Ac322Document>();
             var baseDocument = repo.Get(details.BaseDocumentId);
             var ac322Document = ConstructAc322Extension(details, baseDocument);
+            ac322Document.NewRevision(details.Classification, details.Releasability);
+            repo.Save(ac322Document);
+            var revision = ac322Document.GetUnpublishedRevision();
 
-            var transaction = repo.BeginTransaction();
-            try
+            var paperCreator = default(WordprocessingCreator);
+            if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
             {
-                ac322Document.NewRevision(details.Classification, details.Releasability);
-                repo.Save(ac322Document);
-                var revision = ac322Document.GetUnpublishedRevision();
-
-                var paperCreator = default(WordprocessingCreator);
-                if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
-                {
-                    paperCreator = new WordprocessingCreator(
-                        sharePointContext,
-                        DgwmRevisionContentTypeIds.ActionSheet,
-                        revision,
-                        _imsHeaderLogoService);
-                }
-                else
-                {
-                    paperCreator = new WordprocessingCreator(
-                        sharePointContext,
-                        DgwmRevisionContentTypeIds.Ac322Document,
-                        revision,
-                        _imsHeaderLogoService);
-                }
-
-                repo.Save(ac322Document);
-
-                // Create the file in SharePoint.
-                _documentRevisionService.DraftCheckIn(
+                paperCreator = new WordprocessingCreator(
+                    sharePointContext,
+                    DgwmRevisionContentTypeIds.ActionSheet,
                     revision,
-                    paperCreator.GenerateStream(),
-                    GetRepository<FileType>().GetDocx(),
-                    details.DocumentCreator,
-                    "Revision created from template.");
-                GetRepository<Revision>().Save(revision);
-
-                // Automatically check out to the author.
-                _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
-
-                transaction.Commit();
-                returnDocument = ac322Document;
+                    _imsHeaderLogoService);
             }
-            catch (Exception)
+            else
             {
-                transaction.Rollback();
-                throw;
+                paperCreator = new WordprocessingCreator(
+                    sharePointContext,
+                    DgwmRevisionContentTypeIds.Ac322Document,
+                    revision,
+                    _imsHeaderLogoService);
             }
+
+            repo.Save(ac322Document);
+
+            // Create the file in SharePoint.
+            _documentRevisionService.DraftCheckIn(
+                revision,
+                paperCreator.GenerateStream(),
+                GetRepository<FileType>().GetDocx(),
+                details.DocumentCreator,
+                "Revision created from template.");
+            GetRepository<Revision>().Save(revision);
+
+            // Automatically check out to the author.
+            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
+
+            returnDocument = ac322Document;
 
             return returnDocument;
         }

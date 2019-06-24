@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.App.Web.Extensions.ModelExtensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -513,7 +514,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentLine = domainModel.GetCurrentViewLine();
                 if (!string.IsNullOrEmpty(viewModel.Comment))
                 {
-                    viewModel.Comment = viewModel.Comment + " [" + viewModel.Decision + "]";
+                    viewModel.Comment = viewModel.Comment + " [" + EnumHelper.GetValueDisplayName<DgwmWorkflowReviewLineState>(viewModel.Decision) + "]";
                     var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser());
                     currentLine.Comments.Add(comment);
                 }
@@ -528,15 +529,16 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             switch (viewModel.Decision)
                             {
-                                case "Approved":
+                                case DgwmWorkflowReviewLineState.Approved:
                                     domainModel.ActionType = viewModel.ActionType;
                                     returnModel = Approve(domainModel, viewModel.SelectedReviewLineId);
                                     break;
 
-                                case "Rejected":
+                                case DgwmWorkflowReviewLineState.Rejected:
                                     returnModel = Reject(viewModel.SelectReviewerId, domainModel);
                                     break;
-                                case "Published":
+
+                                case DgwmWorkflowReviewLineState.Published:
                                     returnModel = Publish(domainModel.Workflow.Id, domainModel);
                                     break;
                             }
@@ -648,7 +650,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUserId = GetCurrentUser().Id;
             if (reviewLine.ReviewerType == DgwmReviewerType.IHubPublishing)
             {
-                userCanAddComment = GetRepository<CmsGlobalRole>().Get(user => user.Id == currentUserId).Any();
+                userCanAddComment = GetRepository<Nhqc3sGlobalRole>().Get(user => user.Id == currentUserId).Any();
             }
             else
             {
@@ -722,7 +724,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnResult = GenerateErrorView(
                     "Global Roles Not Configured",
-                    "Global CMS Roles have not been fully configured. Please make sure that all Global Roles have users associated.");
+                    "Global NHQC3S Roles have not been fully configured. Please make sure that all Global Roles have users associated.");
             }
             else if (DocumentCheckedOutToUser(document))
             {
@@ -757,7 +759,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
+                    var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
 
                     var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser());
                     newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
@@ -813,7 +815,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var rolesNotConfigured = false;
 
-            var globalRoles = GetRepository<CmsGlobalRole>().Get();
+            var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get();
 
             // Check to ensure only one user exists for each role.
             if (globalRoles.SingleOrDefault(globalRole => globalRole.Role == GlobalRole.DeputyDirector) == null)
@@ -948,7 +950,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private IEnumerable<User> GetIHubUsers()
         {
-            var iHubUsers = GetRepository<CmsGlobalRole>()
+            var iHubUsers = GetRepository<Nhqc3sGlobalRole>()
                 .Get(m => m.Role == GlobalRole.iHubPublishing)
                 .Select(r => GetRepository<User>().Get(r.UserId.Value));
             return iHubUsers;
@@ -990,19 +992,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = domainModel.Workflow.Document;
 
-                if (document.ActionType == ImsDocumentActionType.None || (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence < DateTime.UtcNow))
+                if (document.ActionType != ImsDocumentActionType.None && document.EndOfCommentOrSilence > DateTimeOffset.UtcNow)
                 {
-                    // Document is not under silence / comment period, or period has passed. Immediately publish.
-                    documentWorkflowFactory.Publish(GetCurrentUser());
-                }
-                else
-                {
-                    // Document is under silence / comment period. Update status but don't actually publish.
-                    // This allows originators to be able to choose when to publish the document.
+                    // Document is under silence / comment period..
                     document.GetUnpublishedRevision().SetToApprovedForComments();
-                    GetRepository<ImsDocument>().Save(document);
                 }
 
+                documentWorkflowFactory.Publish(GetCurrentUser());
                 workflowProcess.ProgressWorkflow();
                 GetRepository<DgwmWorkflow>().Save(workflowProcess.Workflow);
                 returnModel = ConvertToProcessViewModel(domainModel, false, false);
@@ -1041,7 +1037,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value as to whether the current user is within the iHubPublishing roles</returns>
         private bool UserIsIniHub()
         {
-            var users = GetRepository<CmsGlobalRole>()
+            var users = GetRepository<Nhqc3sGlobalRole>()
                 .Get(m => m.Role == GlobalRole.iHubPublishing)
                 .Select(r => GetRepository<User>().Get(r.UserId.Value));
             return users.Any(m => m.Id == GetCurrentUser().Id);

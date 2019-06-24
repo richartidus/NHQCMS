@@ -67,16 +67,17 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// 2. Document is under a Comment Period / Silence Procedure
         /// 3. User is Action Officer or Originator
         /// 4. The Comment Period / Silence Procedure hasn't passed its end date
+        /// 5. Silence not broken
         /// </remarks>
         public bool CanCloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument, User user)
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
-                imsDocument.EndOfCommentOrSilence > DateTime.UtcNow
+                imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow,
+                imsDocument.SilenceBroken == false
             };
 
             return rulesToValidate.TrueForAll(rule => rule);
@@ -92,10 +93,10 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
+                imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow,
                 imsDocument.SilenceBroken == false
             };
 
@@ -259,7 +260,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Boolean value as to whether the current user is within the iHubPublishing roles</returns>
         private bool UserIsIniHub()
         {
-            var users = m_unitOfWork.GetRepository<CmsGlobalRole>()
+            var users = m_unitOfWork.GetRepository<Nhqc3sGlobalRole>()
                 .Get(m => m.Role == GlobalRole.iHubPublishing)
                 .Select(r => m_unitOfWork.GetRepository<User>().Get(r.UserId.Value));
             return users.Any(m => m.Id == User.Id);

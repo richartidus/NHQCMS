@@ -1,14 +1,14 @@
-﻿@model Nato.Cms.App.Web.Models.Branch.ArchiveBranchViewModel
+﻿@model Nato.Cms.App.Web.Models.Branches.ArchiveBranchViewModel
 @{
-    ViewBag.Title = "Archive Branch";
+    ViewBag.Title = "Archive NHQC3S Branch";
 }
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    <P>Are you sure you want to archive this Branch?</P>
+    <P>Are you sure you want to archive this NHQC3S Branch?</P>
     @using (Html.BeginForm())
     {
-        @Html.ValidationSummary(true, "Unable to archive branch.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(true, "Unable to archive NHQC3S Branch.", new { @class = "alert alert-danger" }, "strong")
         @Html.AntiForgeryToken()
         @Html.HiddenFor(item => item.Id)
         <table class="table table-bordered table-striped">

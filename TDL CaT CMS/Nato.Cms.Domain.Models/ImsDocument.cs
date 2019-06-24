@@ -59,7 +59,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the date and time when comment or silence is due
         /// </summary>
-        public DateTime? EndOfCommentOrSilence { get; set; }
+        public DateTimeOffset? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether an action sheet is required
@@ -87,9 +87,9 @@ namespace Nato.Cms.Domain.Models
         public ImsDocumentActionType ActionType { get; set; }
 
         /// <summary>
-        /// Gets the user that creating the document.
+        /// Gets or sets the user that creating the document.
         /// </summary>
-        public virtual User OriginatingUser { get; private set; }
+        public virtual User OriginatingUser { get; set; }
 
         /// <summary>
         /// Gets or sets addressee of the document.

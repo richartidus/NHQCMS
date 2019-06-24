@@ -1,13 +1,13 @@
-﻿@model Nato.Cms.App.Web.Models.Branch.BranchViewModel
+﻿@model Nato.Cms.App.Web.Models.Branches.BranchViewModel
 
 @{
     if (Model.IsSuperUser)
     {
-        ViewBag.Title = "Branch Management";
+        ViewBag.Title = "NHQC3S Branch Management";
     }
     else
     {
-        ViewBag.Title = "Branches";
+        ViewBag.Title = "NHQC3S Branches";
     }
 }
 
@@ -62,13 +62,13 @@
                         }
                     </td>
                     <td>
-                        @if (branch.HeadOfBranchDisplayName == "(To be determined)")
+                        @if (branch.BranchHead == "(To be determined)")
                         {
-                            <i>@branch.HeadOfBranchDisplayName</i>
+                            <i>@branch.BranchHead</i>
                         }
                         else
                         {
-                            @branch.HeadOfBranchDisplayName
+                            @branch.BranchHead
                         }
                     </td>
                     @if (Model.IsSuperUser)

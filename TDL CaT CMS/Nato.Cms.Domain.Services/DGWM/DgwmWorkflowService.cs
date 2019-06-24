@@ -19,21 +19,32 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// Initializes a new instance of the <see cref="DgwmWorkflowService"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
-        public DgwmWorkflowService(UnitOfWork unitOfWork)
+        public DgwmWorkflowService(
+            UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
         }
 
         /// <summary>
-        /// Method for updating all the global cms roles in all current workflows.
+        /// Method for getting a <see cref="DgwmWorkflowReviewLine"/> by the Id.
         /// </summary>
-        public void UpdateGlobalCmsRoles()
+        /// <param name="reviewLineId">The Id of the <see cref="DgwmWorkflowReviewLine"/>.</param>
+        /// <returns>A <see cref="DgwmWorkflowReviewLine"/>.</returns>
+        public DgwmWorkflowReviewLine GetReviewLine(int reviewLineId)
+        {
+            return UnitOfWork.GetRepository<DgwmWorkflowReviewLine>().Get(reviewLineId);
+        }
+
+        /// <summary>
+        /// Method for updating all the global nhqc3s roles in all current workflows.
+        /// </summary>
+        public void UpdateGlobalNhqc3sRoles()
         {
             var workflows = GetAll()
                 .Where(workflow => workflow.State != DgwmWorkflowState.Closed)
                 .ToList();
 
-            var globalCmsRoleUsers = UnitOfWork.GetRepository<CmsGlobalRole>()
+            var globalNhqc3sRoleUsers = UnitOfWork.GetRepository<Nhqc3sGlobalRole>()
                 .UnderlyingDbSet()
                 .Where(role => role.Role != GlobalRole.iHubPublishing)
                 .ToList();
@@ -44,10 +55,10 @@ namespace Nato.Cms.Domain.Services.DGWM
                 {
                     var reviewLinesToUpdate = workflow.ReviewerLines;
 
-                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.DeputyDirector, GlobalRole.DeputyDirector);
-                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.NationalCoViceChairman, GlobalRole.NationalCoViceChairman);
-                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Director, GlobalRole.Director);
-                    UpdateReviewGlobalRoles(globalCmsRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Dgims, GlobalRole.Dgims);
+                    UpdateReviewGlobalRoles(globalNhqc3sRoleUsers, reviewLinesToUpdate, DgwmReviewerType.DeputyDirector, GlobalRole.DeputyDirector);
+                    UpdateReviewGlobalRoles(globalNhqc3sRoleUsers, reviewLinesToUpdate, DgwmReviewerType.NationalCoViceChairman, GlobalRole.NationalCoViceChairman);
+                    UpdateReviewGlobalRoles(globalNhqc3sRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Director, GlobalRole.Director);
+                    UpdateReviewGlobalRoles(globalNhqc3sRoleUsers, reviewLinesToUpdate, DgwmReviewerType.Dgims, GlobalRole.Dgims);
 
                     workflow.ReviewerLines = reviewLinesToUpdate;
 
@@ -55,6 +66,69 @@ namespace Nato.Cms.Domain.Services.DGWM
                 }
 
                 transaction.Commit();
+            }
+        }
+
+        /// <summary>
+        /// Method for removing a <see cref="DgwmWorkflowReviewLine"/> from a <see cref="DgwmWorkflow"/>.
+        /// </summary>
+        /// <param name="reviewLineToRemove">The <see cref="DgwmWorkflowReviewLine"/> to remove.</param>
+        public void RemoveReviewLineFromWorkflow(DgwmWorkflowReviewLine reviewLineToRemove)
+        {
+            using (var transaction = Repository.BeginTransaction())
+            {
+                try
+                {
+                    var workflow = reviewLineToRemove.Workflow;
+                    if (reviewLineToRemove.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                    {
+                        workflow.NextReviewer(true);
+                    }
+
+                    workflow.ReviewerLines.Remove(reviewLineToRemove);
+                    UnitOfWork.GetRepository<DgwmWorkflowReviewLine>().Delete(reviewLineToRemove.Id);
+                    workflow.UpdateReviewLineOrder();
+                    Repository.Save(workflow);
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Method for removing all given <see cref="DgwmWorkflowReviewLine"/>(s) from the <see cref="DgwmWorkflow"/>.
+        /// </summary>
+        /// <param name="reviewLinesToRemove">The <see cref="DgwmWorkflowReviewLine"/>(s) to remove.</param>
+        public void RemoveAllReviewLinesFromWorkflow(IEnumerable<DgwmWorkflowReviewLine> reviewLinesToRemove)
+        {
+            foreach (var reviewLine in reviewLinesToRemove)
+            {
+                using (var transaction = Repository.BeginTransaction())
+                {
+                    try
+                    {
+                        var workflow = reviewLine.Workflow;
+                        if (reviewLine.ReviewLineState == DgwmWorkflowReviewLineState.Reviewing)
+                        {
+                            workflow.NextReviewer(true);
+                        }
+
+                        workflow.ReviewerLines.Remove(reviewLine);
+                        UnitOfWork.GetRepository<DgwmWorkflowReviewLine>().Delete(reviewLine.Id);
+                        workflow.UpdateReviewLineOrder();
+                        Repository.Save(workflow);
+                        transaction.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
             }
         }
 
@@ -82,14 +156,32 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// Method for updating the global cms roles for workflows.
+        /// Method for getting all the <see cref="DgwmWorkflowReviewLine"/>(s) where the given <see cref="User"/> is a <see cref="DgwmWorkflowReviewLine.Reviewer"/>.
         /// </summary>
-        /// <param name="globalCmsRoleUsers">The global role users.</param>
+        /// <param name="user">The <see cref="User"/> to get all the <see cref="DgwmWorkflowReviewLine"/>(s) for.</param>
+        /// <returns>All the <see cref="DgwmWorkflowReviewLine"/>(s) where the given <see cref="User"/> is a <see cref="DgwmWorkflowReviewLine.Reviewer"/>.</returns>
+        public IEnumerable<DgwmWorkflowReviewLine> GetDgwmWorkflowReviewLinesForReviewer(User user)
+        {
+            var returnResult = new List<DgwmWorkflowReviewLine>();
+            returnResult = UnitOfWork.GetRepository<DgwmWorkflowReviewLine>()
+                .Get()
+                .Where(reviewLine =>
+                    reviewLine.Reviewer != null &&
+                    reviewLine.Reviewer.Id == user.Id)
+                .ToList();
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Method for updating the global nhqc3s roles for workflows.
+        /// </summary>
+        /// <param name="nhqc3sglobalRoleUsers">The global role users.</param>
         /// <param name="reviewLinesToUpdate">The review lines to update.</param>
         /// <param name="reviewerType">The reviewer type.</param>
         /// <param name="globalRole">The global role.</param>
         private void UpdateReviewGlobalRoles(
-            List<CmsGlobalRole> globalCmsRoleUsers,
+            List<Nhqc3sGlobalRole> nhqc3sglobalRoleUsers,
             ICollection<DgwmWorkflowReviewLine> reviewLinesToUpdate,
             DgwmReviewerType reviewerType,
             GlobalRole globalRole)
@@ -99,7 +191,7 @@ namespace Nato.Cms.Domain.Services.DGWM
             // Reviewers can be removed from roles, so only update if the line has a reviewer assigned.
             if (reviewLineForRole?.Reviewer != null)
             {
-                var user = UnitOfWork.GetRepository<User>().Get(globalCmsRoleUsers.Single(role => role.Role == globalRole).UserId.Value);
+                var user = UnitOfWork.GetRepository<User>().Get(nhqc3sglobalRoleUsers.Single(role => role.Role == globalRole).UserId.Value);
                 reviewLineForRole.Reviewer = user;
             }
         }

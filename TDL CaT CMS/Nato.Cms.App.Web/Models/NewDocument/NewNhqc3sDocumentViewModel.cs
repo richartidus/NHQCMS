@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Id of the Branch selected by the user
         /// </summary>
         [Required]
-        [DisplayName("Branch")]
+        [DisplayName("NHQC3S Branch")]
         public int? BranchId { get; set; }
 
         /// <summary>

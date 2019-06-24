@@ -1,0 +1,29 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model int?
+
+<div class="modal-body">
+    <div class="row-fluid">
+        <div class="alert alert-warning" role="alert">
+            <span class="glyphicon glyphicon-warning-sign"></span> Are you sure you wish to force discard all check outs by this user?
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    @Ajax.ModalLink(
+        "Cancel",
+        "Delete User Checks",
+        "DeleteUserChecks",
+        "DeleteUser",
+        new { userId = Model },
+        new { @class = "btn btn-default" },
+        AjaxModalSize.Large)
+
+    @Ajax.ModalLink(
+        "Discard Check Out",
+        "Delete User Checks",
+        "ForceCheckOutAllDocuments",
+        "DeleteUser",
+        new { userId = Model },
+        new { @class = "btn btn-danger" },
+        AjaxModalSize.Large)
+</div>

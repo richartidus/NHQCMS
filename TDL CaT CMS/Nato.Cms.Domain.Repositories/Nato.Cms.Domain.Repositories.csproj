@@ -205,6 +205,22 @@
     <Compile Include="Migrations\201901291408098_AddUserSessionTable.Designer.cs">
       <DependentUpon>201901291408098_AddUserSessionTable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs" />
+    <Compile Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.Designer.cs">
+      <DependentUpon>201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902111028440_CreateArchivedUserDetailsTable.cs" />
+    <Compile Include="Migrations\201902111028440_CreateArchivedUserDetailsTable.Designer.cs">
+      <DependentUpon>201902111028440_CreateArchivedUserDetailsTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903051630527_IncreaseReleasabilityNameLength.cs" />
+    <Compile Include="Migrations\201903051630527_IncreaseReleasabilityNameLength.Designer.cs">
+      <DependentUpon>201903051630527_IncreaseReleasabilityNameLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs" />
+    <Compile Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.Designer.cs">
+      <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -237,6 +253,7 @@
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
+    <Compile Include="ModelMapping\ArchivedUserDetailsMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
@@ -251,7 +268,7 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\AgendaMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
-    <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
     <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
@@ -443,6 +460,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201901291408098_AddUserSessionTable.resx">
       <DependentUpon>201901291408098_AddUserSessionTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.resx">
+      <DependentUpon>201902011047574_RenameCmsGlobalRoleToNhqc3sGlobalRole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902111028440_CreateArchivedUserDetailsTable.resx">
+      <DependentUpon>201902111028440_CreateArchivedUserDetailsTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903051630527_IncreaseReleasabilityNameLength.resx">
+      <DependentUpon>201903051630527_IncreaseReleasabilityNameLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.resx">
+      <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

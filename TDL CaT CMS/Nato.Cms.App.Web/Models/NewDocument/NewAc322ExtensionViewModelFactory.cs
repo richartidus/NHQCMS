@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             ViewModelBeingBuilt.FrenchTranslationRequired = _BaseAc322Document.FrenchTranslationRequired;
             ViewModelBeingBuilt.Remarks = _BaseAc322Document.Remarks;
             ViewModelBeingBuilt.Time = _BaseAc322Document.EndOfCommentOrSilence.HasValue
-                ? _BaseAc322Document.EndOfCommentOrSilence.Value.ToShortTimeString()
+                ? _BaseAc322Document.EndOfCommentOrSilence.Value.ToString("hh:mm")
                 : null;
             ViewModelBeingBuilt.Title = _BaseAc322Document.Title;
             PopulateViewModelSelectLists();

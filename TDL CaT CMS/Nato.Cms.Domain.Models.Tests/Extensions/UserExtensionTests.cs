@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetUserStatus_WithValidStatus_ReturnStatus()
         {
             var mockUser = UserModels.GetValidUser(1);
-            mockUser.Status = Enums.Statuses.Industry;
+            mockUser.Status = Statuses.Industry;
 
             const string expectedOutput = "Nation (GBR)";
 
@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetUserStatus_WithStatusAsNational_ReturnsStatusString()
         {
             var mockUser = UserModels.GetValidUser(1);
-            mockUser.Status = Enums.Statuses.National;
+            mockUser.Status = Statuses.National;
             Assert.AreEqual($"Nation ({mockUser.Nationality.Abbreviation})", mockUser.GetUserStatus());
         }
 
@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetUserStatus_WithStatusAsNATO_ReturnsStatusString()
         {
             var mockUser = UserModels.GetValidUser(1);
-            mockUser.Status = Enums.Statuses.NATO;
+            mockUser.Status = Statuses.NATO;
             Assert.AreEqual("NATO", mockUser.GetUserStatus());
         }
 
@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetUserStatus_WithStatusAsIndustry_ReturnsStatusString()
         {
             var mockUser = UserModels.GetValidUser(1);
-            mockUser.Status = Enums.Statuses.Industry;
+            mockUser.Status = Statuses.Industry;
             Assert.AreEqual($"Nation ({mockUser.Nationality.Abbreviation})", mockUser.GetUserStatus());
         }
 
@@ -80,8 +80,8 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var mockUser = UserModels.GetValidUser(395);
             var multiNationalOrganisation = MultinationalOrganisationModels.GetValidMultinationalOrganisation();
             mockUser.MultinationalOrganisation = multiNationalOrganisation;
-            mockUser.Status = Enums.Statuses.MultinationalOrganisation;
-            Assert.AreEqual($"Multi-National ({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
+            mockUser.Status = Statuses.MultinationalOrganisation;
+            Assert.AreEqual($"Non-NATO ({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
         }
 
         /// <summary>
@@ -109,6 +109,20 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var returnedHod = mockUser.GetHeadOfDelegates();
 
             Assert.AreEqual(hod, returnedHod.First());
+        }
+
+        /// <summary>
+        /// Ensures that calling the <see cref="UserExtensions.SetArchivedEmail(User)"/> method sets email using the Id property.
+        /// </summary>
+        [TestMethod]
+        public void SetArchivedEmail_WithUser_SetsId()
+        {
+            const int userId = 5325;
+            var mockUser = UserModels.GetValidUser(userId);
+
+            mockUser.SetArchivedEmail();
+
+            Assert.AreEqual($"ArchivedUser{userId}@example.com", mockUser.Email);
         }
     }
 }

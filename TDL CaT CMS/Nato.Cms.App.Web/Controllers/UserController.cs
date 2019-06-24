@@ -41,7 +41,7 @@ using User = Nato.Cms.Domain.Models.User;
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller for working with User actions and views.
+    /// Controller for working with <see cref="User"/> actions and views.
     /// </summary>
     public class UserController : StandardMvcControllerBase<UserDetailsViewModel, User>
     {
@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
-        /// <param name="mailHandler">Service for sending messages to users.</param>
+        /// <param name="mailHandler">Service for sending messages to <see cref="User"/>s.</param>
         /// <param name="sharePointWebService">Service for communicating with SharePoint.</param>
         /// <param name="userSessionService">Service for interaction with <see cref="UserSession"/> entities.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
@@ -122,13 +122,21 @@ namespace Nato.Cms.App.Web.Controllers
             IUserService userService)
             : base(logger, unitOfWork)
         {
-            _membershipService = membershipService;
-            _urlService = urlService;
-            _mailHandler = mailHandler;
-            _sharePointWebService = sharePointWebService;
+            _membershipService = membershipService
+                ?? throw new ArgumentNullException(nameof(membershipService), "Cannot be null");
+            _urlService = urlService
+                ?? throw new ArgumentNullException(nameof(urlService), "Cannot be null");
+            _mailHandler = mailHandler
+                ?? throw new ArgumentNullException(nameof(mailHandler), "Cannot be null");
+            _sharePointWebService = sharePointWebService
+                ?? throw new ArgumentNullException(nameof(sharePointWebService), "Cannot be null");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
-            _userSessionService = userSessionService;
-            _userService = userService;
+            _userSessionService = userSessionService
+                ?? throw new ArgumentNullException(nameof(userSessionService), "Cannot be null");
+            _userService = userService
+                ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
         }
 
         /// <summary>
@@ -346,6 +354,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the user to get the details for.</param>
         /// <returns>View containing the users details.</returns>
         [HttpGet]
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Details(int id)
         {
             ActionResult result;
@@ -401,6 +410,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Loads the Index view containing a list of Users.
         /// </summary>
         /// <returns>View containing User page.</returns>
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Index()
         {
             var users = GetRepository<User>()
@@ -740,6 +750,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         public override ActionResult Update(int id)
         {
+            _userService.Get(id);
             return base.Update(id);
         }
 
