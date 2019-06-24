@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
 {
     /// <summary>
-    /// Exception thrown when a Other NATO / Non-NATO Organisation structure is provided to an object that requires a NATO
+    /// Exception thrown when an Other NATO / Non-NATO Organisation structure is provided to an object that requires a NATO
     /// organisation.
     /// </summary>
     [Serializable]
