@@ -246,14 +246,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 
             if (references.Any())
             {
-                contentBlock.AppendChild(new Paragraph(new Run(new Text("References:"))));
-
-                foreach (var reference in references.OrderBy(reference => reference.Position))
+                if (references.Count() > 1)
                 {
-                    contentBlock.AppendChild(
-                        new Paragraph(
-                            new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
-                            new Run(new Text(reference.AttachedRevision.DocumentName))));
+                    contentBlock.AppendChild(new Paragraph(new Run(new Text("References:"))));
+
+                    foreach (var reference in references.OrderBy(reference => reference.Position))
+                    {
+                        contentBlock.AppendChild(
+                            new Paragraph(
+                                new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
+                                new Run(new Text(reference.AttachedRevision.DocumentName))));
+                    }
+                }
+                else
+                {
+                    contentBlock.AppendChild(new Paragraph(new Run(new Text("Reference: " + references.First().AttachedRevision.DocumentName))));
                 }
             }
             else
