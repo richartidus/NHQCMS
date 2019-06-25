@@ -119,20 +119,5 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                     paperToSet.DocumentNumberBase.Substring(paperToSet.DocumentNumberBase.Length - 2));
             }
         }
-
-        /// <summary>
-        /// Migrates existing Change Proposal sequence numbers to the new SequenceNumber property in Document.
-        /// </summary>
-        /// <remarks>
-        /// Obsolete after removal of ChangeProposal.Number variable
-        /// </remarks>
-        private void MigrateChangeProposalNumbers()
-        {
-            foreach (var changeProposal in DbContext.Set<ChangeProposal>())
-            {
-                changeProposal.SequenceNumber = changeProposal.SequenceNumber;
-                changeProposal.SequenceNumber = 0;
-            }
-        }
     }
 }
