@@ -37,7 +37,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
                     DbContext.SaveChanges();
 
                     SetSequenceNumbers();
-                    MigrateChangeProposalNumbers();
                     DbContext.SaveChanges();
 
                     transaction.Commit();
