@@ -3,6 +3,7 @@ using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -60,42 +61,51 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to notification controller/action or notification page if none exists.</returns>
         public ActionResult Open(int id)
         {
-            ActionResult action;
+            ActionResult action = null;
             var currentUser = GetCurrentUser();
-
-            var notification = GetRepository<Notification>().Get(id);
-
-            if (notification == null || notification.User.Email.ToLower() != currentUser.Email.ToLower())
+            try
             {
-                action = new HttpStatusCodeResult
-                    (HttpStatusCode.NotFound, 
-                    "This Link is unavailable, as the system notification for this item has been deleted." +
-                    " Please browse to the item indicated in the e-mail directly via the NHQC3S CMS document search tools.");
-            }
-            else
-            {
-                notification.Read = true;
-                GetRepository<Notification>().Save(notification);
+                var notification = GetRepository<Notification>().Get(id);
 
-                if (!string.IsNullOrWhiteSpace(notification.Action)
-                    && !string.IsNullOrWhiteSpace(notification.Controller))
+                if (notification == null || notification.User.Email.ToLower() != currentUser.Email.ToLower())
                 {
-                    if (notification.ActionId == null)
-                    {
-                        action = RedirectToAction(notification.Action, notification.Controller);
-                    }
-                    else
-                    {
-                        action = RedirectToAction(
-                            notification.Action,
-                            notification.Controller,
-                            new { id = notification.ActionId });
-                    }
+                    action = new HttpStatusCodeResult(HttpStatusCode.NotFound);
                 }
                 else
                 {
-                    action = RedirectToAction("Index", "Notification");
+                    notification.Read = true;
+                    GetRepository<Notification>().Save(notification);
+
+                    if (!string.IsNullOrWhiteSpace(notification.Action)
+                        && !string.IsNullOrWhiteSpace(notification.Controller))
+                    {
+                        if (notification.ActionId == null)
+                        {
+                            action = RedirectToAction(notification.Action, notification.Controller);
+                        }
+                        else
+                        {
+                            action = RedirectToAction(
+                                notification.Action,
+                                notification.Controller,
+                                new { id = notification.ActionId });
+                        }
+                    }
+                    else
+                    {
+                        action = RedirectToAction("Index", "Notification");
+                    }
                 }
+            }
+            catch (EntityNotFoundException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Notification Deleted",
+                    Message = "This Link is unavailable, as the system notification for this item has been deleted." +
+                            " Please browse to the item indicated in the e-mail directly via the NHQC3S CMS document search tools."
+                };
+                action = error.ErrorViewResult;
             }
 
             return action;
