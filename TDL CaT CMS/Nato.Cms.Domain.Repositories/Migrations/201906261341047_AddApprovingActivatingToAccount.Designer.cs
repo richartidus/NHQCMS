@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddApprovingUserIdActivatingUserIdToAccount : IMigrationMetadata
+    public sealed partial class AddApprovingActivatingToAccount : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddApprovingUserIdActivatingUserIdToAccount));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddApprovingActivatingToAccount));
         
         string IMigrationMetadata.Id
         {
-            get { return "201906201244020_AddApprovingUserIdActivatingUserIdToAccount"; }
+            get { return "201906261341047_AddApprovingActivatingToAccount"; }
         }
         
         string IMigrationMetadata.Source
