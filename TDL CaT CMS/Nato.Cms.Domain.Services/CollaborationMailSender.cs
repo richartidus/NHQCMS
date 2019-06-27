@@ -131,7 +131,7 @@ namespace Nato.Cms.Domain.Services
             // Send notification to each collaborator.
             foreach (var collaborator in _documentCollaboration.Collaborators)
             {
-                // Skip if collaborator is current user or the a new collaborator.
+                // Skip if collaborator is current user or a new collaborator.
                 if (currentUser == null || currentUser.Id != collaborator.User.Id || !_newCollaborators.Any(collab => currentUser.Id == collab.Id))
                 {
                     var notificationMessage = DetermineSetNotificationMessage(collaborator.User);
@@ -146,7 +146,7 @@ namespace Nato.Cms.Domain.Services
                 }
             }
 
-            // Notify new collaboraters
+            // Notify new collaborators
             foreach (var collaborator in _newCollaborators)
             {
                 var notificationMessage = DetermineSetNotificationMessage(collaborator.User, CollaborationChangeReason.NewCollaboration);
