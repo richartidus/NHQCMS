@@ -244,6 +244,7 @@
     <Compile Include="Migrations\Seeders\ISeeder.cs" />
     <Compile Include="Migrations\Seeders\SetSequenceNumberSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNullMeetingRaisedAtSeeder.cs" />
+    <Compile Include="Migrations\Seeders\UpdateGroupDocumentPrefixSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetClassificationPositionSeeder.cs" />
     <Compile Include="Migrations\Seeders\AddClassificationToMeetingSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetCommentPositionSeeder.cs" />
