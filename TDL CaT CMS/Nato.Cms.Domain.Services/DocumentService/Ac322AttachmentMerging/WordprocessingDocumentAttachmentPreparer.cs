@@ -2,6 +2,8 @@
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Vml;
+using DocumentFormat.OpenXml.Vml.Wordprocessing;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
@@ -59,20 +61,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             ConvertContentControlsToText();
             DifferentiateStyleNames();
 
-            // Only remove the footer if the attachment type is Enclosure.
+            // Add a text box if its an enclosure for the enclosure number
             if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
             {
-                AddEnclosureHeader();
-                RemoveFooters();
+                AddEnclosureTextBox();
             }
-            else
-            {
-                RemoveHeadersAndFooters();
-                AddHeader();
-
-            }
-
-            AddFooter();
             AddInitialSectionBreak();
 
             _wordprocessingDocument.Close();
@@ -290,7 +283,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// Adds the enclosure header.
         /// </summary>
         /// <remarks>For enclosure text and number only.</remarks>
-        private void AddEnclosureHeader()
+        private void AddEnclosureTextBox()
         {
             // Create the new header.
             var header = new Header();
