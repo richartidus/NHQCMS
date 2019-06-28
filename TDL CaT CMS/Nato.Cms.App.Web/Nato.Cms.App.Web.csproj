@@ -251,6 +251,8 @@
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\Meetings\MeetingSimpleListViewModel.cs" />
+    <Compile Include="Models\Meetings\MeetingSimpleViewModel.cs" />
     <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleItemViewModel.cs" />
     <Compile Include="Models\Communities\CommunityViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
