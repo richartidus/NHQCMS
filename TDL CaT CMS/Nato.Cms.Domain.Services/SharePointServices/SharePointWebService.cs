@@ -427,7 +427,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
 
             if (ownerType == typeof(MultinationalOrganisation) || ownerType.BaseType == typeof(MultinationalOrganisation))
             {
-                return "Other NATO / Non-NATO Organisation";
+                return "Non-NATO Organisation";
             }
 
             throw new NotImplementedException($"Getting container site name for '{ownerType}' is not implemented.");
