@@ -190,7 +190,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// 3) Document must have a revision that is in draft.
         /// 4) Revision must be checked in.
         /// </remarks>
-        public virtual bool CanEditMetadata(IDocument document)
+        public bool CanEditMetadata(IDocument document)
         {
             var canEditMetadata = false;
 
@@ -288,7 +288,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="documentBeingViewed">The document that is attempting to be viewed by the user.</param>
         /// <returns>True if the user the service is for can view document metadata, false otherwise.</returns>
-        public virtual bool CanViewDocumentMetadata(IDocument documentBeingViewed)
+        private bool CanViewDocumentMetadata(IDocument documentBeingViewed)
         {
             var canViewDocumentData = false;
 
