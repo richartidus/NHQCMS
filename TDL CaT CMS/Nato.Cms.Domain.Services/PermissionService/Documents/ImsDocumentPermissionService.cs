@@ -23,6 +23,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private UnitOfWork m_unitOfWork;
 
         /// <summary>
+        /// Permission Checker to use for account permission checks.
+        /// </summary>
+        private readonly IPermissionChecker _permissionChecker;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ImsDocumentPermissionService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -37,6 +42,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             : base(permissionChecker, revisionService, user)
         {
             m_unitOfWork = unitOfWork;
+            _permissionChecker = permissionChecker;
         }
 
         /// <summary>
@@ -70,6 +76,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// 5. Silence not broken
         /// </remarks>
         public bool CanCloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument, User user)
+
         {
             var rulesToValidate = new List<bool>()
             {
@@ -146,7 +153,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Manager Group account for the user this service is for.</returns>
         protected override Account GetUserGroupAccountForDocument(IDocument document)
         {
-            throw new NotImplementedException();
+            // An IMS document is not owned by a group, therefore use any account available to the user to check their "global" permission.
+            return User.Accounts.First();
         }
 
         protected override bool CanViewDraftOfDocument(IDocument documentWithDraft)
@@ -229,62 +237,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             }
 
             return canEdit;
-        }
-
-        /// <summary>
-        /// Validates whether the current user can edit metadata for a document.
-        /// </summary>
-        /// <param name="document">Document to validate whether the current user has permission to edit metadata for.</param>
-        /// <returns>Boolean value as to whether the current user can edit metadata.</returns>
-        /// <remarks>
-        /// Rules are:
-        /// 1) User must be of the same Originator Participating entity.
-        /// 2) Document must have a revision that is in draft.
-        /// 3) Revision must be checked in.
-        /// </remarks>
-        public override bool CanEditMetadata(IDocument document)
-        {
-            var canEditMetadata = false;
-
-            try
-            {
-                var rulesToValidate = new List<bool>()
-                {
-                    GetDocumentOwner(document).Id == document.Originator.Id,
-                    document.HasDraft && RevisionService.DraftExists(document.Draft),
-                    document.HasDraft && RevisionService.DraftCheckedOut(document.Draft) == false,
-                    CanEditDraft(document)
-                };
-
-                canEditMetadata = rulesToValidate.TrueForAll(rule => rule);
-            }
-            catch (GroupAccountNotFoundException)
-            {
-                canEditMetadata = false;
-            }
-
-            return canEditMetadata;
-        }
-
-        /// <summary>
-        /// Checks if a user has the correct permissions and/or participating entity to view a documents metadata.
-        /// </summary>
-        /// <param name="documentBeingViewed">The document that is attempting to be viewed by the user.</param>
-        /// <returns>True if the user the service is for can view document metadata, false otherwise.</returns>
-        public override bool CanViewDocumentMetadata(IDocument documentBeingViewed)
-        {
-            var canViewDocumentData = false;
-
-            if (documentBeingViewed.OnlyContainsDrafts && CanViewDraft(documentBeingViewed))
-            {
-                canViewDocumentData = true;
-            }
-            else if (!documentBeingViewed.OnlyContainsDrafts)
-            {
-                canViewDocumentData = true;
-            }
-
-            return canViewDocumentData;
         }
 
         /// <summary>
