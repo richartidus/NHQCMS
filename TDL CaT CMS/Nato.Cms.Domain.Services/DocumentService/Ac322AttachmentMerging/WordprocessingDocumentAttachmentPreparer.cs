@@ -1,12 +1,24 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using DocumentFormat.OpenXml;
+using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Vml;
+using DocumentFormat.OpenXml.Vml.Office;
 using DocumentFormat.OpenXml.Vml.Wordprocessing;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Break = DocumentFormat.OpenXml.Wordprocessing.Break;
+using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
+using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
+using Path = DocumentFormat.OpenXml.Vml.Path;
+using Picture = DocumentFormat.OpenXml.Drawing.Picture;
+using Run = DocumentFormat.OpenXml.Drawing.Run;
+using RunProperties = DocumentFormat.OpenXml.Drawing.RunProperties;
+using Shape = DocumentFormat.OpenXml.Vml.Shape;
+using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
@@ -64,7 +76,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             // Add a text box if its an enclosure for the enclosure number
             if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
             {
-                AddEnclosureTextBox();
+                AddEnclosureText();
             }
             AddInitialSectionBreak();
 
@@ -181,7 +193,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                 // Update inheriting styles to use new ID.
                 foreach (var inheritingStyle in allStyles.GetBasedOn(style))
                 {
-                    inheritingStyle.BasedOn.Val = newStyleId;
+                    inheritingStyle.BasedOn.Val = newStyleId; 
                 }
 
                 // Update paragraphs to use new ID.
@@ -283,21 +295,55 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// Adds the enclosure header.
         /// </summary>
         /// <remarks>For enclosure text and number only.</remarks>
-        private void AddEnclosureTextBox()
+        private void AddEnclosureText()
         {
-            // Create the new header.
-            var header = new Header();
-            header.Append(GetHeaderParagraphDocumentAttachmentType());
+            Run run1 = new Run();
+            RunProperties runProperties1 = new RunProperties();
+            // Create paragraph to go into textbox
+            Paragraph paragraph2 = new Paragraph() { RsidParagraphAddition = "00552716", RsidParagraphProperties = "00552716", RsidRunAdditionDefault = "00552716", ParagraphId = "52FA705E", TextId = "77777777" };
+            ParagraphProperties paragraphProperties2 = new ParagraphProperties();
+            Justification justification2 = new Justification() { Val = JustificationValues.Right };
 
-            // Create the header part in the document and assign the header to it.
-            var headerPart = _wordprocessingDocument.MainDocumentPart.AddNewPart<HeaderPart>();
-            headerPart.Header = header;
+            paragraphProperties2.Append(justification2);
+            paragraph2.Append(paragraphProperties2);
+            paragraph2.Append(GetHeaderParagraphDocumentAttachmentType());
 
-            // Get the ID of the header part and reference it from each section in the document.
-            var headerPartId = _wordprocessingDocument.MainDocumentPart.GetIdOfPart(headerPart);
+            // Define shape type along with border properties
+            Picture picture1 = new Picture();
+
+            Shapetype shapetype1 = new Shapetype() { Id = "_x0000_t202", CoordinateSize = "21600,21600", OptionalNumber = 202, EdgePath = "m,l,21600r21600,l21600,xe" };
+            shapetype1.SetAttribute(new OpenXmlAttribute("w14", "anchorId", "http://schemas.microsoft.com/office/word/2010/wordml", "113A2264"));
+            Stroke stroke1 = new Stroke() { JoinStyle = StrokeJoinStyleValues.Miter };
+            Path path1 = new Path() { AllowGradientShape = true, ConnectionPointType = ConnectValues.Rectangle };
+
+            shapetype1.Append(stroke1);
+            shapetype1.Append(path1);
+
+
+            // Shape for textbox
+            Shape shape1 = new Shape() { Id = "Text Box 2", Style = "position:absolute;left:0;text-align:left;margin-left:36.45pt;margin-top:-21.6pt;width:87.65pt;height:20.05pt;z-index:251660288;visibility:visible;mso-wrap-style:square;mso-width-percent:0;mso-height-percent:0;mso-wrap-distance-left:9pt;mso-wrap-distance-top:3.6pt;mso-wrap-distance-right:9pt;mso-wrap-distance-bottom:3.6pt;mso-position-horizontal:right;mso-position-horizontal-relative:margin;mso-position-vertical:absolute;mso-position-vertical-relative:text;mso-width-percent:0;mso-height-percent:0;mso-width-relative:margin;mso-height-relative:margin;v-text-anchor:top", OptionalString = "_x0000_s1026", Type = "#_x0000_t202", EncodedPackage = "UEsDBBQABgAIAAAAIQC2gziS/gAAAOEBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbJSRQU7DMBBF\n90jcwfIWJU67QAgl6YK0S0CoHGBkTxKLZGx5TGhvj5O2G0SRWNoz/78nu9wcxkFMGNg6quQqL6RA\n0s5Y6ir5vt9lD1JwBDIwOMJKHpHlpr69KfdHjyxSmriSfYz+USnWPY7AufNIadK6MEJMx9ApD/oD\nOlTrorhX2lFEilmcO2RdNtjC5xDF9pCuTyYBB5bi6bQ4syoJ3g9WQ0ymaiLzg5KdCXlKLjvcW893\nSUOqXwnz5DrgnHtJTxOsQfEKIT7DmDSUCaxw7Rqn8787ZsmRM9e2VmPeBN4uqYvTtW7jvijg9N/y\nJsXecLq0q+WD6m8AAAD//wMAUEsDBBQABgAIAAAAIQA4/SH/1gAAAJQBAAALAAAAX3JlbHMvLnJl\nbHOkkMFqwzAMhu+DvYPRfXGawxijTi+j0GvpHsDYimMaW0Yy2fr2M4PBMnrbUb/Q94l/f/hMi1qR\nJVI2sOt6UJgd+ZiDgffL8ekFlFSbvV0oo4EbChzGx4f9GRdb25HMsYhqlCwG5lrLq9biZkxWOiqY\n22YiTra2kYMu1l1tQD30/bPm3wwYN0x18gb45AdQl1tp5j/sFB2T0FQ7R0nTNEV3j6o9feQzro1i\nOWA14Fm+Q8a1a8+Bvu/d/dMb2JY5uiPbhG/ktn4cqGU/er3pcvwCAAD//wMAUEsDBBQABgAIAAAA\nIQBSglIiJgIAAE0EAAAOAAAAZHJzL2Uyb0RvYy54bWysVM1u2zAMvg/YOwi6L449Z02NOEWXLsOA\n7gdo9wCyLMfCJFGTlNjd05eS0zTotsswHwRSpD6SH0mvrkatyEE4L8HUNJ/NKRGGQyvNrqbf77dv\nlpT4wEzLFBhR0wfh6dX69avVYCtRQA+qFY4giPHVYGvah2CrLPO8F5r5GVhh0NiB0yyg6nZZ69iA\n6FplxXz+LhvAtdYBF97j7c1kpOuE33WCh69d50UgqqaYW0inS2cTz2y9YtXOMdtLfkyD/UMWmkmD\nQU9QNywwsnfyNygtuQMPXZhx0Bl0neQi1YDV5PMX1dz1zIpUC5Lj7Ykm//9g+ZfDN0dkW9Miv6DE\nMI1NuhdjIO9hJEXkZ7C+Qrc7i45hxGvsc6rV21vgPzwxsOmZ2Ylr52DoBWsxvzy+zM6eTjg+gjTD\nZ2gxDNsHSEBj53QkD+kgiI59ejj1JqbCY8g8f5svC0o42opFWZZTCFY9vbbOh48CNIlCTR32PqGz\nw60PMRtWPbnEYB6UbLdSqaS4XbNRjhwYzsk2famAF27KkKGml4tiMRHwV4h5+v4EoWXAgVdS13R5\ncmJVpO2DadM4BibVJGPKyhx5jNRNJIaxGVPLEgOR4wbaByTWwTTfuI8o9OB+UTLgbNfU/9wzJyhR\nnww25zIvy7gMSSkXFwUq7tzSnFuY4QhV00DJJG5CWqDIm4FrbGInE7/PmRxTxplNtB/3Ky7FuZ68\nnv8C60cAAAD//wMAUEsDBBQABgAIAAAAIQCjRrce3gAAAAcBAAAPAAAAZHJzL2Rvd25yZXYueG1s\nTI/BTsMwEETvSPyDtUhcUOu0KW0JcSqEBIIbFARXN94mEfY62Ns0/D3uCY47M5p5W25GZ8WAIXae\nFMymGQik2puOGgXvbw+TNYjImoy2nlDBD0bYVOdnpS6MP9IrDltuRCqhWGgFLXNfSBnrFp2OU98j\nJW/vg9OcztBIE/QxlTsr51m2lE53lBZa3eN9i/XX9uAUrBdPw2d8zl8+6uXe3vDVanj8DkpdXox3\ntyAYR/4Lwwk/oUOVmHb+QCYKqyA9wgomi3wO4mSvrnMQu6TkM5BVKf/zV78AAAD//wMAUEsBAi0A\nFAAGAAgAAAAhALaDOJL+AAAA4QEAABMAAAAAAAAAAAAAAAAAAAAAAFtDb250ZW50X1R5cGVzXS54\nbWxQSwECLQAUAAYACAAAACEAOP0h/9YAAACUAQAACwAAAAAAAAAAAAAAAAAvAQAAX3JlbHMvLnJl\nbHNQSwECLQAUAAYACAAAACEAUoJSIiYCAABNBAAADgAAAAAAAAAAAAAAAAAuAgAAZHJzL2Uyb0Rv\nYy54bWxQSwECLQAUAAYACAAAACEAo0a3Ht4AAAAHAQAADwAAAAAAAAAAAAAAAACABAAAZHJzL2Rv\nd25yZXYueG1sUEsFBgAAAAAEAAQA8wAAAIsFAAAAAA==\n" };
+
+            // Add to texbox
+            TextBox textBox1 = new TextBox();
+            TextBoxContent textBoxContent2 = new TextBoxContent();
+            textBoxContent2.Append(paragraph2);
+            textBox1.Append(textBoxContent2);
+
+            // Text wrap around text box
+            TextWrap textWrap1 = new TextWrap() { AnchorX = DocumentFormat.OpenXml.Vml.Wordprocessing.HorizontalAnchorValues.Margin };
+
+            // Cascade up adding to eachother
+            shape1.Append(textBox1);
+            shape1.Append(textWrap1);
+
+            picture1.Append(shapetype1);
+            picture1.Append(shape1);
+
+            run1.Append(runProperties1);
+
             foreach (var sectionProperty in _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SectionProperties>())
             {
-                sectionProperty.InsertAt(new HeaderReference() { Id = headerPartId, Type = HeaderFooterValues.First }, 0);
+                sectionProperty.InsertAt(run1, 1);
             }
         }
 
