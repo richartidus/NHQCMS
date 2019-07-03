@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
@@ -110,10 +111,16 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
                 var currentMeeting = GetGroupCurrentMeetingIfExists(group);
-                var viewModel = new MeetingListViewModel { GroupId = @group.Id, GroupName = @group.Name };
+                var viewModel = new MeetingSimpleListViewModel { GroupId = @group.Id, GroupName = @group.Name };
                 view = View("Index", viewModel);
                 var meetingsForGroup = GetRepository<Meeting>().Get(group);
-                viewModel.Meetings = meetingsForGroup.Select(ConvertToViewModel);
+                var meetingList = new List<MeetingSimpleViewModel>();
+                foreach (var meeting in meetingsForGroup)
+                {
+                    meetingList.Add(new MeetingSimpleViewModel(meeting));
+                }
+
+                viewModel.Meetings = meetingList;
             }
             catch (EntityNotFoundException)
             {

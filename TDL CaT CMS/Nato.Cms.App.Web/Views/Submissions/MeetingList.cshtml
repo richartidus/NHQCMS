@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.Meetings.MeetingListViewModel
+﻿@model Nato.Cms.App.Web.Models.Meetings.MeetingSimpleListViewModel
 
 @{
     ViewBag.Title = $"{Model.GroupName} Meetings";
@@ -15,6 +15,8 @@
                 <th>@Html.DisplayNameFor(model => model.Meetings.First().End)</th>
                 <th>@Html.DisplayNameFor(model => model.Meetings.First().HostName)</th>
                 <th>@Html.DisplayNameFor(model => model.Meetings.First().Location)</th>
+                <th>@Html.DisplayNameFor(model => model.Meetings.First().Classification)</th>
+                <th>@Html.DisplayNameFor(model => model.Meetings.First().Releasability)</th>
                 <th>Meeting Status</th>
             </tr>
         </thead>
@@ -28,7 +30,9 @@
                     <td>@Html.DisplayFor(modelItem => item.End)</td>
                     <td>@Html.DisplayFor(modelItem => item.HostName)</td>
                     <td>@Html.DisplayFor(modelItem => item.Location)</td>
-                    <td>@item.MeetingState</td>
+                    <td>@Html.DisplayFor(modelItem => item.Classification)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Releasability)</td>
+                    <td>@item.MeetingStatus</td>
                 </tr>
             }
         </tbody>
