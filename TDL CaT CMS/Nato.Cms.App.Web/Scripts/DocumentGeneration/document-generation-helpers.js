@@ -7,6 +7,14 @@
     panelBody.html(content);
 }
 
+function setPanelVisibility(panel, visible) {
+    /// <summary>Changes the visibility of a panel.</summary>
+    /// <param name="panel" type="Object">jQuery object of the panel containing the list-group to show/hide.</param>
+    /// <param name="visible" type="Boolean">True to show the list, false to hide.</param>
+
+    setElementVisibility(panel, visible);
+}
+
 function setPanelListVisibility(panel, visible) {
     /// <summary>Changes the visibility of .list-group within a panel.</summary>
     /// <param name="panel" type="Object">jQuery object of the panel containing the list-group to show/hide.</param>

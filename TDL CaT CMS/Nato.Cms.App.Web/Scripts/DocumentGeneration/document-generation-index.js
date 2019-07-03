@@ -24,9 +24,17 @@ var documentGeneration = function () {
 
             documentGeneration.bindDocumentTypeEventHandler();
 
+            documentGeneration.bindNhqDocumentTypeEventHandler();
+
             inputs.groupChangeButton.click(documentGeneration.onGroupChangeButton);
 
+            inputs.selectMeetingDocumentButton.click(documentGeneration.onSelectMeetingDocumentButton);
+
+            inputs.selectNhqDocumentButton.click(documentGeneration.onSelectNhqDocumentButton);
+
             inputs.documentTypeChangeButton.click(documentGeneration.onDocumentTypeChangeButton);
+
+            inputs.nhqDocumentTypeChangeButton.click(documentGeneration.onNhqDocumentTypeChangeButton);
         },
 
         updateSidebar: function (groupId) {
@@ -48,11 +56,19 @@ var documentGeneration = function () {
 
         loadDocumentDetailsPartial: function () {
             /// <summary>Loads the form to create a new document for the selected group / type.</summary>
+            var groupId = (getDataValueFromActiveItemInList(inputs.groupPanelElement.children(".list-group"), "groupid") == undefined)
+                ? inputs.defaultGroupId
+                : getDataValueFromActiveItemInList(inputs.groupPanelElement.children(".list-group"), "groupid");
+
+            var documentTypeId = (getDataValueFromActiveItemInList(inputs.documentTypePanelElement.children(".list-group"), "documenttypeid") == undefined)
+                ? getDataValueFromActiveItemInList(inputs.nhqDocumentTypePanelElement.children(".list-group"), "documenttypeid")
+                : getDataValueFromActiveItemInList(inputs.documentTypePanelElement.children(".list-group"), "documenttypeid");
+
 
             $.post(options.newDocumentUrl,
                 {
-                    GroupId: getDataValueFromActiveItemInList(inputs.groupPanelElement.children(".list-group"), "groupid"),
-                    DocumentTypeId: getDataValueFromActiveItemInList(inputs.documentTypePanelElement.children(".list-group"), "documenttypeid")
+                    GroupId: groupId,
+                    DocumentTypeId: documentTypeId
                 })
                 .done(function (response) {
                     setPanelBodyContent(inputs.documentDetailsPanelElement, response);
@@ -88,6 +104,23 @@ var documentGeneration = function () {
             togglePanelHeaderText(inputs.documentTypePanelElement, false);
             setPanelListVisibility(inputs.documentTypePanelElement, false);
             setPanelActive(inputs.documentTypePanelElement, false);
+
+            setPanelActive(inputs.documentDetailsPanelElement, true);
+            setPanelBodyContent(inputs.documentDetailsPanelElement, "Loading...");
+
+            documentGeneration.loadDocumentDetailsPartial();
+        },
+
+        onNhqDocumentTypeSelection: function (selectedTypeElement) {
+            /// <summary>Event handler for when a type is selected.</summary>
+            /// <param name="selectedTypeElement" type="Object">jQuery object of the element that was clicked.</param>
+
+            setListItemActive(selectedTypeElement);
+
+            setPanelHeaderVariable(inputs.nhqDocumentTypePanelElement, selectedTypeElement.text());
+            togglePanelHeaderText(inputs.nhqDocumentTypePanelElement, false);
+            setPanelListVisibility(inputs.nhqDocumentTypePanelElement, false);
+            setPanelActive(inputs.nhqDocumentTypePanelElement, false);
 
             setPanelActive(inputs.documentDetailsPanelElement, true);
             setPanelBodyContent(inputs.documentDetailsPanelElement, "Loading...");
@@ -153,6 +186,15 @@ var documentGeneration = function () {
             });
         },
 
+        bindNhqDocumentTypeEventHandler: function () {
+            /// <summary>Binds the NHQ Document Type event handler.</summary>
+
+            getAllListItemLinks(inputs.nhqDocumentTypePanelElement).bind("click", function (event) {
+                event.preventDefault();
+                documentGeneration.onNhqDocumentTypeSelection($(this));
+            });
+        },
+
         onGroupChangeButton: function () {
             /// <summary>Event handler for the Group Change button.</summary>
 
@@ -165,12 +207,39 @@ var documentGeneration = function () {
             removeActiveFromListItems(inputs.documentTypePanelElement);
             setPanelListVisibility(inputs.documentTypePanelElement, false);
             setPanelActive(inputs.documentTypePanelElement, false);
+            setPanelBodyVisibility(inputs.documentTypePanelElement, true);
             setPanelBodyContent(inputs.documentTypePanelElement, "Select a Group first.");
 
             setPanelActive(inputs.documentDetailsPanelElement, false);
             setPanelBodyContent(inputs.documentDetailsPanelElement, "Select a Document Type first.");
 
             documentGeneration.updateSidebar();
+        },
+
+        onSelectMeetingDocumentButton: function () {
+            /// <summary>Event handler for the Create Meeting Document button.</summary>
+
+            documentGeneration.initialisePanels();
+
+            setPanelActive(inputs.groupPanelElement, true);
+            setPanelActive(inputs.nhqDocumentTypePanelElement, false);
+
+            setPanelVisibility(inputs.groupPanelElement, true);
+            setPanelVisibility(inputs.documentTypePanelElement, true);
+            setPanelVisibility(inputs.nhqDocumentTypePanelElement, false);
+        },
+
+        onSelectNhqDocumentButton: function () {
+            /// <summary>Event handler for the Create NATO Document button.</summary>
+
+            documentGeneration.initialisePanels();
+
+            setPanelActive(inputs.groupPanelElement, false);
+            setPanelActive(inputs.nhqDocumentTypePanelElement, true);
+
+            setPanelVisibility(inputs.groupPanelElement, false);
+            setPanelVisibility(inputs.documentTypePanelElement, false);
+            setPanelVisibility(inputs.nhqDocumentTypePanelElement, true);
         },
 
         onDocumentTypeChangeButton: function () {
@@ -180,6 +249,18 @@ var documentGeneration = function () {
             removeActiveFromListItems(inputs.documentTypePanelElement);
             setPanelListVisibility(inputs.documentTypePanelElement, true);
             setPanelActive(inputs.documentTypePanelElement, true);
+
+            setPanelActive(inputs.documentDetailsPanelElement, false);
+            setPanelBodyContent(inputs.documentDetailsPanelElement, "Select a Document Type first.");
+        },
+
+        onNhqDocumentTypeChangeButton: function () {
+            /// <summary>Event handler for the NHQ Document Type Change button.</summary>
+
+            togglePanelHeaderText(inputs.nhqDocumentTypePanelElement, true);
+            removeActiveFromListItems(inputs.nhqDocumentTypePanelElement);
+            setPanelListVisibility(inputs.nhqDocumentTypePanelElement, true);
+            setPanelActive(inputs.nhqDocumentTypePanelElement, true);
 
             setPanelActive(inputs.documentDetailsPanelElement, false);
             setPanelBodyContent(inputs.documentDetailsPanelElement, "Select a Document Type first.");
@@ -220,6 +301,28 @@ var documentGeneration = function () {
                 }
                 options.initialDocumentTypeSelection = false;
             }
+        },
+
+        initialisePanels: function () {
+            togglePanelHeaderText(inputs.groupPanelElement, true);
+            removeActiveFromListItems(inputs.groupPanelElement);
+            setPanelListVisibility(inputs.groupPanelElement, true);
+
+            togglePanelHeaderText(inputs.documentTypePanelElement, true);
+            removeActiveFromListItems(inputs.documentTypePanelElement);
+            setPanelListVisibility(inputs.documentTypePanelElement, false);
+            setPanelActive(inputs.documentTypePanelElement, false);
+            setPanelBodyVisibility(inputs.documentTypePanelElement, true);
+            setPanelBodyContent(inputs.documentTypePanelElement, "Select a Group first.");
+
+            togglePanelHeaderText(inputs.nhqDocumentTypePanelElement, true);
+            setPanelListVisibility(inputs.nhqDocumentTypePanelElement, true);
+            removeActiveFromListItems(inputs.nhqDocumentTypePanelElement);
+
+            setPanelActive(inputs.documentDetailsPanelElement, false);
+            setPanelBodyContent(inputs.documentDetailsPanelElement, "Select a Document Type first.");
+
+            documentGeneration.updateSidebar();
         }
     };
 }();
