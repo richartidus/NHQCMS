@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.DocumentGeneration;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
@@ -133,7 +134,14 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var model = new DocumentGenerationIndexViewModel(activeGroups);
+            var natoDocumentTypes = new List<DocumentType>();
+
+            if (CurrentUserNatoHqStaff())
+            {
+                natoDocumentTypes.AddRange(GetImsDocumentTypes());
+            }
+
+            var model = new IndexViewModel(activeGroups, natoDocumentTypes, CurrentUserNatoHqStaff());
 
             return View("Index", model);
         }
@@ -148,11 +156,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var supportedTypes = new List<DocumentType>();
             var groupAccount = GetCurrentUser().Accounts.Single(account => account.Group.Id == id);
-
-            if (CurrentUserNatoHqStaff())
-            {
-                supportedTypes.AddRange(GetImsDocumentTypes());
-            }
 
             supportedTypes.AddRange(GetDocumentTypesSupportedByGroup(groupAccount));
 
