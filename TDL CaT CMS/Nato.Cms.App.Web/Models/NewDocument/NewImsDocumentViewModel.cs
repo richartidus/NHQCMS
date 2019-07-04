@@ -2,7 +2,9 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.Validation;
 using Nato.Cms.App.Web.Models.Editors;
+using Nato.Cms.App.Web.Validators;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -32,15 +34,19 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Date when comment or silence is due
         /// </summary>
+        [RequiredIf("ActionType", ImsDocumentActionType.None, IsInverted = true, ErrorMessage = "You must specify an end date for the Comment Period / Silence Procedure.")]
+        [EndOfCommentOrSilence]
         [DisplayName("End of Comment/Silence")]
         [DataType(DataType.Date)]
-        public DateTime? EndOfCommentOrSilence { get; set; }
+        public DateTimeOffset? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Time when the comment or silence is due
         /// </summary>
-        [DisplayName("Time (hh:mm)")]
-        [RegularExpression("^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$", ErrorMessage = "Time not in the format hh:mm")]
+        [RequiredIf("ActionType", ImsDocumentActionType.None, IsInverted = true, ErrorMessage = "You must specify an end time for the Comment Period / Silence Procedure.")]
+        [DisplayName("Time (HH:mm)")]
+        [EndOfCommentOrSilenceTime]
+        [RegularExpression("^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$", ErrorMessage = "Time not in the format HH:mm")]
         public string Time { get; set; }
 
         /// <summary>

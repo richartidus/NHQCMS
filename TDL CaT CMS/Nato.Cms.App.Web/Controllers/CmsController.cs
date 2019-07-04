@@ -133,8 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <typeparam name="T">Type of view model containing the error.</typeparam>
         protected void AddErrorToModelState<T>(Expression<Func<T, object>> property, string message)
         {
-            var fieldName = GetFieldName(property);
-            ModelState.AddModelError(fieldName, message);
+            ModelState.AddModelError(nameof(property), message);
         }
 
         /// <summary>

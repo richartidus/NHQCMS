@@ -121,7 +121,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentToValidate = _imsDocumentService.Get(viewModel.DocumentId.Value);
 
-            if (documentToValidate.EndOfCommentOrSilence <= DateTime.UtcNow)
+            if (documentToValidate.EndOfCommentOrSilence <= DateTimeOffset.UtcNow)
             {
                 throw new ModelInvalidException("Comment Period / Silence Procedure", "The document has passed its Comment Period / Silence Procedure end date.");
             }

@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (draftRevision.Status == RevisionStatus.ApprovedForComments && ImsDocument.ActionType != ImsDocumentActionType.None)
             {
-                if (ImsDocument.EndOfCommentOrSilence > DateTime.UtcNow)
+                if (ImsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow)
                 {
                     buttonsToShow |= DocumentDraftButtons.PublishAnyway;
                 }

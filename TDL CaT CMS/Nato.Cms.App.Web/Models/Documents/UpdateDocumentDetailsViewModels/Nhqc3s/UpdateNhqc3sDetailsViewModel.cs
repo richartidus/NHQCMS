@@ -3,7 +3,7 @@
 namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s
 {
     /// <summary>
-    /// View model for updating the metadata of an NHQC3S document.
+    /// View model for updating the metadata of nhqc3s document.
     /// </summary>
     public class UpdateNhqc3sDetailsViewModel : BaseUpdateImsDocumentViewModel
     {

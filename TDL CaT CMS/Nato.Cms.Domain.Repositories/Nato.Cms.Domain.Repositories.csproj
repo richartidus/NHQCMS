@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\CommonProperties.targets" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -10,7 +10,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Nato.Cms.Domain.Repositories</RootNamespace>
     <AssemblyName>Nato.Cms.Domain.Repositories</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
@@ -217,6 +217,10 @@
     <Compile Include="Migrations\201903051630527_IncreaseReleasabilityNameLength.Designer.cs">
       <DependentUpon>201903051630527_IncreaseReleasabilityNameLength.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs" />
+    <Compile Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.Designer.cs">
+      <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -240,6 +244,7 @@
     <Compile Include="Migrations\Seeders\ISeeder.cs" />
     <Compile Include="Migrations\Seeders\SetSequenceNumberSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetNullMeetingRaisedAtSeeder.cs" />
+    <Compile Include="Migrations\Seeders\UpdateGroupDocumentPrefixSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetClassificationPositionSeeder.cs" />
     <Compile Include="Migrations\Seeders\AddClassificationToMeetingSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetCommentPositionSeeder.cs" />
@@ -465,6 +470,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201903051630527_IncreaseReleasabilityNameLength.resx">
       <DependentUpon>201903051630527_IncreaseReleasabilityNameLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.resx">
+      <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

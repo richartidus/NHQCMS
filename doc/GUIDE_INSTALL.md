@@ -14,14 +14,14 @@ This document contains instructions on how to install/upgrade the NHQC3S CMS app
 
 The following server applications are required to install the CMS:
 
-- Microsoft SharePoint Server 2013 instance
-  - March 2015 Cumulative Update (build 15.0.4701.1001) or later to be installed.
+- Microsoft SharePoint Server 2016 instance
+  - [SharePoint 2016 Update KB4464594](https://support.microsoft.com/kb/4464594) or later to be installed.
   - Extranet Collaboration Manager license for configuration later in the deployment procedure.
-- Microsoft IIS instance (v8.0 or higher)
-- Microsoft SQL Server database instance (2012 or higher)
+- Microsoft IIS instance (v10.0 or higher)
+- Microsoft SQL Server database instance (2016 or higher)
 - SMTP server
 
-All Microsoft applications must be running on Windows Server 2012 R2 Standard or higher.
+All Microsoft applications must be running on Windows Server 2016 Standard or higher.
 
 ### Resources
 
@@ -48,7 +48,7 @@ The CMS Installer Package contains the following folders:
 
 ## Installation Instructions
 
-The following should be carried out in the order as layed out in this document.
+The following should be carried out in the order as laid out in this document.
 
 We recommend that you perform a full backup of all server instances before continuing with the installation of the CMS.
 
@@ -64,41 +64,43 @@ An active directory account is required to run the CMS. This account will be use
 
 The 'NATO CMS SharePoint Integration' package provides the resources required by the CMS, including document, list and site templates:
 
-1. Log in to the SharePoint 2013 server via Remote Desktop. An account with administrative permissions on the SharePoint farm must be used.
+1. Log in to the SharePoint 2016 server via Remote Desktop. An account with administrative permissions on the SharePoint farm must be used.
 
 1. Copy the 'CMS Installer Package' onto the server and extract it.
 
-1. Open the 'SharePoint 2013 Management Shell' and navigate to the 'CMS Installer for SharePoint' folder within the extracted 'CMS Installer Package'.
+1. Open the 'SharePoint 2016 Management Shell' and navigate to the 'CMS Installer for SharePoint' folder within the extracted 'CMS Installer Package'.
 
 1. Run the following command to install the 'NATO CMS SharePoint Integration': ```.\UpdateSolution.ps1```
 
-1. Check that the installation was successfully deployed by logging into the SharePoint 2013 Central Administration and navigating to the System Settings -> NATO CMS SharePoint Integration -> View CMS SharePoint Integration Versions
+1. Check that the installation was successfully deployed by logging into the SharePoint 2016 Central Administration and navigating to the System Settings -> NATO CMS SharePoint Integration -> View CMS SharePoint Integration Versions
 
 ### Setup the SharePoint Web Application and Site Collection
 
-The CMS requires a SharePoint Web Application to be created and to have the Extranet Collaboration Manager (ExCM) software configured on it.
+The CMS requires a SharePoint Web Application and Site Collection to be created, and to have the Extranet Collaboration Manager (ExCM) software configured on it.
 
-In SharePoint 2013 Central Administration create a new Web Application and configure ExCM on it. Instructions on how to do this can be found at the [ExCM website](http://excm2013.premierpointsolutions.com/home), however some steps require additional actions, as listed below:
+When configuring the SharePoint Web Application ensure that:
 
-- STEP 1, ACTION 8: When setting the properties of the new Web Application the "Word Automation Services" connection must be enabled. This can be verified and set in the "Service Application Connections" section of the web application properties, as shown below.
+- When setting the properties of the new Web Application the "Word Automation Services" connection must be enabled. This can be verified and set in the "Service Application Connections" section of the web application properties.
 
-- STEP 2, ACTION 4: When creating the site collection use the Team Site template.
+- Once the Web Application has been created, perform the following steps:
 
-- STEP 9, ACTION 4 - 6: A system account also needs to be created in addition to the Administrator account. Make a note of the username of this account for use later in the deployment process.
+    1. Log in to SharePoint 2016 Central Administration and navigate to the Application Management -> Manage Web Applications screen.
 
-- STEP 9, ACTION 8: Ensure that the system account created in the step above is also added as a site collection administrator.
+    1. Select the Web Application created for the CMS.
 
-Once the Web Application has been created, perform the following steps:
+    1. Select the drop-down on the General Settings button and select Resource Throttling.
 
-1. Log in to SharePoint 2013 Central Administration and navigate to the Application Management -> Manage Web Applications screen.
+    1. Change the List View Threshold to 30000000.
 
-1. Select the Web Application created for the CMS.
+    1. Click OK.
 
-1. Select the drop-down on the General Settings button and select Resource Throttling.
+- When creating the root site collection use the Team Site template.
 
-1. Change the List View Threshold to 30000000.
+Once the SharePoint Web Application and Site Collection has been created and ExCM has been configured on it, the following additional steps are required:
 
-1. Click OK.
+- An Extranet system account needs to be created. Make a note of the username / password of this account for use later in the deployment process.
+
+- Ensure that the system account created above is added as a site collection administrator.
 
 ### Create the SharePoint NHQC3S top-level site
 
@@ -116,7 +118,7 @@ The CMS requires a top-level site to be created for the NHQC3S using the 'NATO C
     - Template Selection set to 'NATO CMS Top-Level Site', under the 'NATO CMS' section.
     - Leave the rest of the settings and click "Create".
 
-### Setup the CMS database permisisons for Extranet Collaboration Manager
+### Setup the CMS database permissions for Extranet Collaboration Manager
 
 The active directory account created for the CMS needs to be given permission to access the Extranet Collaboration Manager database:
 
@@ -168,15 +170,15 @@ The CMS requires an IIS server to be configured:
 1. On the Server Roles page add the 'Web Server (IIS)' roles and ensure the following sub-roles are ticked:
     - Web Server
       - Application Development
-        - .NET Extensibility 4.5
-        - ASP.NET 4.5
+        - .NET Extensibility 4.6
+        - ASP.NET 4.6
         - ISAPI Extensions
         - ISAPI Filters
     - Management Tools
 
 1. On the Features page ensure that the the following features are ticked:
-    - .NET Framework 4.5 Features
-      - ASP.NET 4.5
+    - .NET Framework 4.6 Features
+      - ASP.NET 4.6
 
 1. Complete the Add Role wizard.
 
@@ -187,6 +189,8 @@ The CMS requires an IIS server to be configured:
 1. Enter the full domain name of the active directory account (e.g. DOMAIN\CMS_Account) and click OK.
 
 1. Click OK on the group properties dialog and then close the Local Users and Groups management console.
+
+1. Install the [.NET Framework 4.8 Runtime](https://dotnet.microsoft.com/download/dotnet-framework/net48).
 
 1. Install the [Microsoft URL Rewrite extension](http://www.iis.net/downloads/microsoft/url-rewrite).
 
@@ -233,7 +237,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
     - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
-    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appended to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
     - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)
@@ -244,7 +248,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Open the 'Command Prompt' and navigate to 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
 
-1. Run the following command to grant the active directory account created for the CMS access to the web.config encyrption key (replace DOMAIN\CMS_Account with the actual full domain name of the active directory account):
+1. Run the following command to grant the active directory account created for the CMS access to the web.config encryption key (replace DOMAIN\CMS_Account with the actual full domain name of the active directory account):
 
     ```aspnet_regiis –pa "NetFrameworkConfigurationKey" "DOMAIN\CMS_Account"```
 
@@ -262,11 +266,11 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Remove the 'Private.AppSettings.config' file, as the content of this file is encrypted into the 'Web.config' file.
 
-1. Open Internet Explorer and navigate to the CMS App Web site `http://localhost`. At the log in screen click 'Request Access', which may take some time initally as the database instance of the CMS is initilaised. Then close Internet Explorer.
+1. Open Internet Explorer and navigate to the CMS App Web site `http://localhost`. At the log in screen click 'Request Access', which may take some time initially as the database instance of the CMS is initialised. Then close Internet Explorer.
 
 ### Migrate the DLWG databases
 
-The CMS requires the exisiting DLWG databases to migrated into the CMS database instance:
+The CMS requires the existing DLWG databases to migrated into the CMS database instance:
 
 1. Log in to the SQL server that will be hosting the CMS database using SQL Management Studio.
 
@@ -288,7 +292,7 @@ The CMS requires the exisiting DLWG databases to migrated into the CMS database 
 
 ### Migrate the DLWG documents
 
-The CMS requires the exisiting DLWG documents to migrated into the CMS SharePoint instance:
+The CMS requires the existing DLWG documents to migrated into the CMS SharePoint instance:
 
 1. Log in to the IIS server via Remote Desktop. An account with administrative permissions on the IIS server must be used.
 
@@ -300,7 +304,7 @@ The CMS requires the exisiting DLWG documents to migrated into the CMS SharePoin
     - ```EXTRANET_DB_SERVER``` The server name of the SQL server hosting the Extranet Collaboration Manager database instance
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config. Then open the file in a text editor and modify the following values:
-    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appended to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
     - ```Documents_Root_Folder``` The folder containing the documents from the CMDB to migrate (can be left as a blank string if there are no documents to migrate).
@@ -355,7 +359,7 @@ The CMS installation is complete. You can now open Internet Explorer and navigat
 
 ## Upgrade Instructions
 
-The following should be carried out in the order as layed out in this document.
+The following should be carried out in the order as laid out in this document.
 
 > We recommend that you perform a full backup of all server instances before continuing with the upgrade of the CMS.
 
@@ -363,15 +367,15 @@ The following should be carried out in the order as layed out in this document.
 
 The 'NATO CMS SharePoint Integration' package provides the resources required by the CMS, including document, list and site templates:
 
-1. Log in to the SharePoint 2013 server via Remote Desktop. An account with administrative permissions on the SharePoint farm must be used.
+1. Log in to the SharePoint 2016 server via Remote Desktop. An account with administrative permissions on the SharePoint farm must be used.
 
 1. Copy the 'CMS Installer Package' onto the server and extract it.
 
-1. Open the 'SharePoint 2013 Management Shell' and navigate to the 'CMS Installer for SharePoint' folder within the extracted 'CMS Installer Package'.
+1. Open the 'SharePoint 2016 Management Shell' and navigate to the 'CMS Installer for SharePoint' folder within the extracted 'CMS Installer Package'.
 
 1. Run the following command to install the 'NATO CMS SharePoint Integration': ```.\UpdateSolution.ps1```
 
-1. Check that the upgrade was successfully deployed by logging into the SharePoint 2013 Central Administration and navigating to the System Settings -> Farm Management -> Manage farm solutions.
+1. Check that the upgrade was successfully deployed by logging into the SharePoint 2016 Central Administration and navigating to the System Settings -> Farm Management -> Manage farm solutions.
 
 ### Upgrade the 'Nato.Cms.App.Web.deploy' package
 
@@ -387,11 +391,13 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Open the IIS Manager, then 'Sites' and then click on the 'CMS App Web' site. In the `Features View` in the center of the screen check the `IIS` section for a `URL Rewrite` option. If the option is missing, install the [Microsoft URL Rewrite extension](http://www.iis.net/downloads/microsoft/url-rewrite). Once installed close and re-open IIS Manager.
 
+1. [Ensure .NET Framework 4.8 is installed](https://docs.microsoft.com/en-us/dotnet/framework/migration-guide/how-to-determine-which-versions-are-installed). If not then install the [.NET Framework 4.8 Runtime](https://dotnet.microsoft.com/download/dotnet-framework/net48).
+
 1. In IIS Manager click 'Sites' and then right click on the 'CMS App Web' and click 'Explore'
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
     - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
-    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appended to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
     - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)
@@ -438,7 +444,7 @@ The CMS upgrade is complete. You can now open Internet Explorer and navigate to 
 
 ## Rollback Instructions
 
-The following should be carried out in the order as layed out in this document.
+The following should be carried out in the order as laid out in this document.
 
 > To rollback the CMS the backups taken at the start of the upgrade procedure are required.
 
@@ -464,7 +470,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
     - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
-    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appended to the end. For example if the team site was created at the address: `https://example.borwell.com`, the value in this field would need to be `https://example.borwell.com/NHQC3S/`
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
     - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)

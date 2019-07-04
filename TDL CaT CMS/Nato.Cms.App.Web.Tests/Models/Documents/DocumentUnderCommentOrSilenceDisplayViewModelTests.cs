@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Tests.Models.Documents
         [TestMethod]
         public void DocumentUnderCommentOrSilenceDisplayViewModel_GivenDocumentWithEndOfCommentOrSilence_SetsEndOfCommentOrSilence()
         {
-            var endOfCommentOrSilence = DateTime.Now;
+            var endOfCommentOrSilence = DateTimeOffset.UtcNow;
             var imsDocument = DocumentModels.GetValidAc322DocumentModel();
             imsDocument.EndOfCommentOrSilence = endOfCommentOrSilence;
 

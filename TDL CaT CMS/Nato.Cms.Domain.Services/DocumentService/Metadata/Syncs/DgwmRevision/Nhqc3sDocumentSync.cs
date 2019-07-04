@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
 {
     /// <summary>
-    /// Updates metadata between an NHQC3S Document and the CMS data store.
+    /// Updates metadata between nhqc3s Document and the CMS data store.
     /// </summary>
     internal class Nhqc3sDocumentSync : BaseMetadataSync<Nhqc3sDocumentMetadata>
     {

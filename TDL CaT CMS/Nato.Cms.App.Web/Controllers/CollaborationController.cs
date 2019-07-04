@@ -242,10 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             RequireUserCanStartCollaboration(id);
 
-            var viewModel = new StartCollaborationViewModel(id)
-            {
-                EndDate = DateTime.UtcNow.Date
-            };
+            var viewModel = new StartCollaborationViewModel(id);
 
             return PartialView("_StartCollaborationModal", viewModel);
         }
@@ -277,7 +274,7 @@ namespace Nato.Cms.App.Web.Controllers
                             var currentUser = GetCurrentUser();
                             var collaborationDetails = new NewCollaborationDetails()
                             {
-                                EndDate = model.EndDate,
+                                EndDate = model.EndDate.Value,
                                 Revision = document.GetUnpublishedRevision(),
                                 Collaborators = ConvertCollaboratorViewModels(model.Collaborators),
                                 User = currentUser,

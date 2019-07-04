@@ -354,6 +354,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the user to get the details for.</param>
         /// <returns>View containing the users details.</returns>
         [HttpGet]
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Details(int id)
         {
             ActionResult result;
@@ -409,6 +410,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Loads the Index view containing a list of Users.
         /// </summary>
         /// <returns>View containing User page.</returns>
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Index()
         {
             var users = GetRepository<User>()

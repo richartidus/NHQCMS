@@ -66,17 +66,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// 1. Document is not approved for comments
         /// 2. Document is under a Comment Period / Silence Procedure
         /// 3. User is Action Officer or Originator
-        /// 4. The Comment Period / Silence Procedure hasn't passed its end date
+        /// 4. Document is published
+        /// 5. The Comment Period / Silence Procedure hasn't passed its end date
+        /// 6. Silence not broken
         /// </remarks>
         public bool CanCloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument, User user)
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
-                imsDocument.EndOfCommentOrSilence > DateTime.UtcNow
+                imsDocument.HasDraft != true,
+                imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow,
+                imsDocument.SilenceBroken == false
             };
 
             return rulesToValidate.TrueForAll(rule => rule);
@@ -92,10 +95,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
+                imsDocument.HasDraft != true,
+                imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow,
                 imsDocument.SilenceBroken == false
             };
 
