@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
@@ -31,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroup("id")]
         public ActionResult MeetingList(int id)
         {
-            var model = new MeetingListViewModel();
+            var model = new MeetingSimpleListViewModel();
             var view = default(ActionResult);
 
             try
@@ -42,11 +43,13 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<Meeting>()
                         .Get(m => m.Group.Id == id && m.End > new DateTime(1993, 07, 01))
                         .OrderByDescending(m => m.Start);
-                var modelConverter = new MeetingModelConverter();
-                model.Meetings =
-                    meetings.Select(
-                        m =>
-                            modelConverter.ConvertToViewModel(m));
+                var meetingList = new List<MeetingSimpleViewModel>();
+                foreach (var meeting in meetings)
+                {
+                    meetingList.Add(new MeetingSimpleViewModel(meeting));
+                }
+
+                model.Meetings = meetingList;
                 view = View(model);
             }
             catch (EntityNotFoundException)
