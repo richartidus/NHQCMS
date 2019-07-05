@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var multiNationalOrganisation = MultinationalOrganisationModels.GetValidMultinationalOrganisation();
             mockUser.MultinationalOrganisation = multiNationalOrganisation;
             mockUser.Status = Statuses.MultinationalOrganisation;
-            Assert.AreEqual($"Non-NATO ({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
+            Assert.AreEqual($"Other NATO / Non-NATO ({mockUser.MultinationalOrganisation.Abbreviation})", mockUser.GetUserStatus());
         }
 
         /// <summary>
