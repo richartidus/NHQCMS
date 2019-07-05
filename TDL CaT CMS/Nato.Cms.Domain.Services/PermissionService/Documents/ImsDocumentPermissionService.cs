@@ -76,7 +76,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// 5. Silence not broken
         /// </remarks>
         public bool CanCloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument, User user)
-
         {
             var rulesToValidate = new List<bool>()
             {
