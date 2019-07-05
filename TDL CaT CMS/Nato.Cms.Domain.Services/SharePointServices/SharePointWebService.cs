@@ -509,7 +509,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
 
             if (containerType == typeof(MultinationalOrganisation) || containerType.BaseType == typeof(MultinationalOrganisation))
             {
-                return "Other NATO / Non-NATO Organisation";
+                return "Non-NATO Organisation";
             }
 
             if (containerType == typeof(AdditionalAccountRole) || containerType.BaseType == typeof(AdditionalAccountRole))
