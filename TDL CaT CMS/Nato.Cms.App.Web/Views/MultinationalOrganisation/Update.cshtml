@@ -1,6 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.MultinationalOrganisations.MultinationalOrganisationItemViewModel
 @{
-    ViewBag.Title = "Update Non-NATO Organisation";
+    ViewBag.Title = "Update Other NATO / Non-NATO Organisation";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -10,7 +10,7 @@
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            @Html.ValidationSummary(true, "Unable to update Non-NATO Organisation group.", new { @class = "alert alert-danger" }, "strong")
+            @Html.ValidationSummary(true, "Unable to update Other NATO / Non-NATO Organisation group.", new { @class = "alert alert-danger" }, "strong")
             @Html.HiddenFor(model => model.Id)
 
             <div class="form-group">
