@@ -10,7 +10,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             ToTable(nameof(ChangeProposal));
 
             HasKey(cp => cp.Id);
-            Property(cp => cp.SequenceNumber).IsRequired();
             HasMany(cp => cp.CommentSheets).WithOptional();
             HasOptional(cp => cp.TargetEdition);
             HasRequired(cp => cp.ConfigurationItem);
