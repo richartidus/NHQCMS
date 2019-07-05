@@ -2,7 +2,6 @@
 using System.IO;
 using System.Linq;
 using DocumentFormat.OpenXml;
-using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Vml;
 using DocumentFormat.OpenXml.Vml.Office;
@@ -13,12 +12,14 @@ using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Break = DocumentFormat.OpenXml.Wordprocessing.Break;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
-using Path = DocumentFormat.OpenXml.Vml.Path;
-using Picture = DocumentFormat.OpenXml.Drawing.Picture;
-using Run = DocumentFormat.OpenXml.Drawing.Run;
-using RunProperties = DocumentFormat.OpenXml.Drawing.RunProperties;
-using Shape = DocumentFormat.OpenXml.Vml.Shape;
 using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
+using Wp = DocumentFormat.OpenXml.Drawing.Wordprocessing;
+using A = DocumentFormat.OpenXml.Drawing;
+using Wps = DocumentFormat.OpenXml.Office2010.Word.DrawingShape;
+using Wp14 = DocumentFormat.OpenXml.Office2010.Word.Drawing;
+using V = DocumentFormat.OpenXml.Vml;
+using Ovml = DocumentFormat.OpenXml.Vml.Office;
+using Wvml = DocumentFormat.OpenXml.Vml.Wordprocessing;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
@@ -76,7 +77,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             // Add a text box if its an enclosure for the enclosure number
             if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
             {
-                AddEnclosureText();
+                _wordprocessingDocument.MainDocumentPart.Document.Body.InsertAt(GenerateEnclosureTextBox(), 1);
             }
             AddInitialSectionBreak();
 
@@ -292,62 +293,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         }
 
         /// <summary>
-        /// Adds the enclosure header.
-        /// </summary>
-        /// <remarks>For enclosure text and number only.</remarks>
-        private void AddEnclosureText()
-        {
-            Run run1 = new Run();
-            RunProperties runProperties1 = new RunProperties();
-            // Create paragraph to go into textbox
-            Paragraph paragraph2 = new Paragraph() { RsidParagraphAddition = "00552716", RsidParagraphProperties = "00552716", RsidRunAdditionDefault = "00552716", ParagraphId = "52FA705E", TextId = "77777777" };
-            ParagraphProperties paragraphProperties2 = new ParagraphProperties();
-            Justification justification2 = new Justification() { Val = JustificationValues.Right };
-
-            paragraphProperties2.Append(justification2);
-            paragraph2.Append(paragraphProperties2);
-            paragraph2.Append(GetHeaderParagraphDocumentAttachmentType());
-
-            // Define shape type along with border properties
-            Picture picture1 = new Picture();
-
-            Shapetype shapetype1 = new Shapetype() { Id = "_x0000_t202", CoordinateSize = "21600,21600", OptionalNumber = 202, EdgePath = "m,l,21600r21600,l21600,xe" };
-            shapetype1.SetAttribute(new OpenXmlAttribute("w14", "anchorId", "http://schemas.microsoft.com/office/word/2010/wordml", "113A2264"));
-            Stroke stroke1 = new Stroke() { JoinStyle = StrokeJoinStyleValues.Miter };
-            Path path1 = new Path() { AllowGradientShape = true, ConnectionPointType = ConnectValues.Rectangle };
-
-            shapetype1.Append(stroke1);
-            shapetype1.Append(path1);
-
-
-            // Shape for textbox
-            Shape shape1 = new Shape() { Id = "Text Box 2", Style = "position:absolute;left:0;text-align:left;margin-left:36.45pt;margin-top:-21.6pt;width:87.65pt;height:20.05pt;z-index:251660288;visibility:visible;mso-wrap-style:square;mso-width-percent:0;mso-height-percent:0;mso-wrap-distance-left:9pt;mso-wrap-distance-top:3.6pt;mso-wrap-distance-right:9pt;mso-wrap-distance-bottom:3.6pt;mso-position-horizontal:right;mso-position-horizontal-relative:margin;mso-position-vertical:absolute;mso-position-vertical-relative:text;mso-width-percent:0;mso-height-percent:0;mso-width-relative:margin;mso-height-relative:margin;v-text-anchor:top", OptionalString = "_x0000_s1026", Type = "#_x0000_t202", EncodedPackage = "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\n" };
-
-            // Add to texbox
-            TextBox textBox1 = new TextBox();
-            TextBoxContent textBoxContent2 = new TextBoxContent();
-            textBoxContent2.Append(paragraph2);
-            textBox1.Append(textBoxContent2);
-
-            // Text wrap around text box
-            TextWrap textWrap1 = new TextWrap() { AnchorX = DocumentFormat.OpenXml.Vml.Wordprocessing.HorizontalAnchorValues.Margin };
-
-            // Cascade up adding to eachother
-            shape1.Append(textBox1);
-            shape1.Append(textWrap1);
-
-            picture1.Append(shapetype1);
-            picture1.Append(shape1);
-
-            run1.Append(runProperties1);
-
-            foreach (var sectionProperty in _wordprocessingDocument.MainDocumentPart.Document.Body.Descendants<SectionProperties>())
-            {
-                sectionProperty.InsertAt(run1, 1);
-            }
-        }
-
-        /// <summary>
         /// Gets the classification <see cref="Paragraph"/> line for the header.
         /// </summary>
         /// <returns>Classification <see cref="Paragraph"/> to be used in header.</returns>
@@ -554,6 +499,227 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             }
 
             return documentType;
+        }
+
+        /// <summary>
+        /// Generated code for creating a textbox with the enclosure number written in
+        /// </summary>
+        /// <returns> Auto-generated paragraph for the enlcosure number text box</returns>
+        private Paragraph GenerateEnclosureTextBox()
+        {
+            Paragraph paragraph1 = new Paragraph() { RsidParagraphAddition = "007664A1", RsidRunAdditionDefault = "00487A81", ParagraphId = "3B284768", TextId = "69E56F66" };
+
+            Run run1 = new Run();
+
+            RunProperties runProperties1 = new RunProperties();
+            NoProof noProof1 = new NoProof();
+
+            runProperties1.Append(noProof1);
+
+            AlternateContent alternateContent1 = new AlternateContent();
+
+            AlternateContentChoice alternateContentChoice1 = new AlternateContentChoice() { Requires = "wps" };
+
+            Drawing drawing1 = new Drawing();
+
+            Wp.Anchor anchor1 = new Wp.Anchor() { DistanceFromTop = (UInt32Value)45720U, DistanceFromBottom = (UInt32Value)45720U, DistanceFromLeft = (UInt32Value)114300U, DistanceFromRight = (UInt32Value)114300U, SimplePos = false, RelativeHeight = (UInt32Value)251659264U, BehindDoc = false, Locked = false, LayoutInCell = true, AllowOverlap = true, EditId = "21EF978A", AnchorId = "13D8579D" };
+            Wp.SimplePosition simplePosition1 = new Wp.SimplePosition() { X = 0L, Y = 0L };
+
+            Wp.HorizontalPosition horizontalPosition1 = new Wp.HorizontalPosition() { RelativeFrom = Wp.HorizontalRelativePositionValues.Margin };
+            Wp.HorizontalAlignment horizontalAlignment1 = new Wp.HorizontalAlignment();
+            horizontalAlignment1.Text = "left";
+
+            horizontalPosition1.Append(horizontalAlignment1);
+
+            Wp.VerticalPosition verticalPosition1 = new Wp.VerticalPosition() { RelativeFrom = Wp.VerticalRelativePositionValues.Paragraph };
+            Wp.PositionOffset positionOffset1 = new Wp.PositionOffset();
+            positionOffset1.Text = "5080";
+
+            verticalPosition1.Append(positionOffset1);
+            Wp.Extent extent1 = new Wp.Extent() { Cx = 1280160L, Cy = 254000L };
+            Wp.EffectExtent effectExtent1 = new Wp.EffectExtent() { LeftEdge = 0L, TopEdge = 0L, RightEdge = 15240L, BottomEdge = 12700L };
+            Wp.WrapNone wrapNone1 = new Wp.WrapNone();
+            Wp.DocProperties docProperties1 = new Wp.DocProperties() { Id = (UInt32Value)1U, Name = "Text Box 2" };
+
+            Wp.NonVisualGraphicFrameDrawingProperties nonVisualGraphicFrameDrawingProperties1 = new Wp.NonVisualGraphicFrameDrawingProperties();
+
+            A.GraphicFrameLocks graphicFrameLocks1 = new A.GraphicFrameLocks();
+            graphicFrameLocks1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
+
+            nonVisualGraphicFrameDrawingProperties1.Append(graphicFrameLocks1);
+
+            A.Graphic graphic1 = new A.Graphic();
+            graphic1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
+
+            A.GraphicData graphicData1 = new A.GraphicData() { Uri = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape" };
+
+            Wps.WordprocessingShape wordprocessingShape1 = new Wps.WordprocessingShape();
+
+            Wps.NonVisualDrawingShapeProperties nonVisualDrawingShapeProperties1 = new Wps.NonVisualDrawingShapeProperties() { TextBox = true };
+            A.ShapeLocks shapeLocks1 = new A.ShapeLocks() { NoChangeArrowheads = true };
+
+            nonVisualDrawingShapeProperties1.Append(shapeLocks1);
+
+            Wps.ShapeProperties shapeProperties1 = new Wps.ShapeProperties() { BlackWhiteMode = A.BlackWhiteModeValues.Auto };
+
+            A.Transform2D transform2D1 = new A.Transform2D();
+            A.Offset offset1 = new A.Offset() { X = 0L, Y = 0L };
+            A.Extents extents1 = new A.Extents() { Cx = 1280160L, Cy = 254000L };
+
+            transform2D1.Append(offset1);
+            transform2D1.Append(extents1);
+
+            A.PresetGeometry presetGeometry1 = new A.PresetGeometry() { Preset = A.ShapeTypeValues.Rectangle };
+            A.AdjustValueList adjustValueList1 = new A.AdjustValueList();
+
+            presetGeometry1.Append(adjustValueList1);
+
+            A.SolidFill solidFill1 = new A.SolidFill();
+            A.RgbColorModelHex rgbColorModelHex1 = new A.RgbColorModelHex() { Val = "FFFFFF" };
+
+            solidFill1.Append(rgbColorModelHex1);
+
+            A.Outline outline1 = new A.Outline() { Width = 9525 };
+
+            A.SolidFill solidFill2 = new A.SolidFill();
+            A.RgbColorModelHex rgbColorModelHex2 = new A.RgbColorModelHex() { Val = "000000" };
+
+            solidFill2.Append(rgbColorModelHex2);
+            A.Miter miter1 = new A.Miter() { Limit = 800000 };
+            A.HeadEnd headEnd1 = new A.HeadEnd();
+            A.TailEnd tailEnd1 = new A.TailEnd();
+
+            outline1.Append(solidFill2);
+            outline1.Append(miter1);
+            outline1.Append(headEnd1);
+            outline1.Append(tailEnd1);
+
+            shapeProperties1.Append(transform2D1);
+            shapeProperties1.Append(presetGeometry1);
+            shapeProperties1.Append(solidFill1);
+            shapeProperties1.Append(outline1);
+
+            Wps.TextBoxInfo2 textBoxInfo21 = new Wps.TextBoxInfo2();
+
+            TextBoxContent textBoxContent1 = new TextBoxContent();
+
+            Paragraph paragraph2 = new Paragraph() { RsidParagraphAddition = "0054035D", RsidParagraphProperties = "0054035D", RsidRunAdditionDefault = "00D66A90", ParagraphId = "68496C98", TextId = "77777777" };
+
+            ParagraphProperties paragraphProperties1 = new ParagraphProperties();
+            Justification justification1 = new Justification() { Val = JustificationValues.Right };
+
+            paragraphProperties1.Append(justification1);
+
+            Run run2 = new Run();
+            Text text1 = new Text();
+            text1.Text = $"{GetHeaderDocumentType()} {_ac322DocumentAttachment.Position}";
+
+            run2.Append(text1);
+
+            paragraph2.Append(paragraphProperties1);
+            paragraph2.Append(run2);
+
+            textBoxContent1.Append(paragraph2);
+
+            textBoxInfo21.Append(textBoxContent1);
+
+            Wps.TextBodyProperties textBodyProperties1 = new Wps.TextBodyProperties() { Rotation = 0, Vertical = A.TextVerticalValues.Horizontal, Wrap = A.TextWrappingValues.Square, LeftInset = 91440, TopInset = 45720, RightInset = 91440, BottomInset = 45720, Anchor = A.TextAnchoringTypeValues.Top, AnchorCenter = false };
+            A.NoAutoFit noAutoFit1 = new A.NoAutoFit();
+
+            textBodyProperties1.Append(noAutoFit1);
+
+            wordprocessingShape1.Append(nonVisualDrawingShapeProperties1);
+            wordprocessingShape1.Append(shapeProperties1);
+            wordprocessingShape1.Append(textBoxInfo21);
+            wordprocessingShape1.Append(textBodyProperties1);
+
+            graphicData1.Append(wordprocessingShape1);
+
+            graphic1.Append(graphicData1);
+
+            Wp14.RelativeWidth relativeWidth1 = new Wp14.RelativeWidth() { ObjectId = Wp14.SizeRelativeHorizontallyValues.Margin };
+            Wp14.PercentageWidth percentageWidth1 = new Wp14.PercentageWidth();
+            percentageWidth1.Text = "0";
+
+            relativeWidth1.Append(percentageWidth1);
+
+            Wp14.RelativeHeight relativeHeight1 = new Wp14.RelativeHeight() { RelativeFrom = Wp14.SizeRelativeVerticallyValues.Margin };
+            Wp14.PercentageHeight percentageHeight1 = new Wp14.PercentageHeight();
+            percentageHeight1.Text = "0";
+
+            relativeHeight1.Append(percentageHeight1);
+
+            anchor1.Append(simplePosition1);
+            anchor1.Append(horizontalPosition1);
+            anchor1.Append(verticalPosition1);
+            anchor1.Append(extent1);
+            anchor1.Append(effectExtent1);
+            anchor1.Append(wrapNone1);
+            anchor1.Append(docProperties1);
+            anchor1.Append(nonVisualGraphicFrameDrawingProperties1);
+            anchor1.Append(graphic1);
+            anchor1.Append(relativeWidth1);
+            anchor1.Append(relativeHeight1);
+
+            drawing1.Append(anchor1);
+
+            alternateContentChoice1.Append(drawing1);
+
+            AlternateContentFallback alternateContentFallback1 = new AlternateContentFallback();
+
+            Picture picture1 = new Picture();
+
+            V.Shapetype shapetype1 = new V.Shapetype() { Id = "_x0000_t202", CoordinateSize = "21600,21600", OptionalNumber = 202, EdgePath = "m,l,21600r21600,l21600,xe" };
+            shapetype1.SetAttribute(new OpenXmlAttribute("w14", "anchorId", "http://schemas.microsoft.com/office/word/2010/wordml", "13D8579D"));
+            V.Stroke stroke1 = new V.Stroke() { JoinStyle = V.StrokeJoinStyleValues.Miter };
+            V.Path path1 = new V.Path() { AllowGradientShape = true, ConnectionPointType = Ovml.ConnectValues.Rectangle };
+
+            shapetype1.Append(stroke1);
+            shapetype1.Append(path1);
+
+            V.Shape shape1 = new V.Shape() { Id = "Text Box 2", Style = "position:absolute;margin-left:0;margin-top:.4pt;width:100.8pt;height:20pt;z-index:251659264;visibility:visible;mso-wrap-style:square;mso-width-percent:0;mso-height-percent:0;mso-wrap-distance-left:9pt;mso-wrap-distance-top:3.6pt;mso-wrap-distance-right:9pt;mso-wrap-distance-bottom:3.6pt;mso-position-horizontal:left;mso-position-horizontal-relative:margin;mso-position-vertical:absolute;mso-position-vertical-relative:text;mso-width-percent:0;mso-height-percent:0;mso-width-relative:margin;mso-height-relative:margin;v-text-anchor:top", OptionalString = "_x0000_s1026", Type = "#_x0000_t202", EncodedPackage = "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\nLnhtbFBLBQYAAAAABAAEAPMAAACGBQAAAAA=\n" };
+
+            V.TextBox textBox1 = new V.TextBox();
+
+            TextBoxContent textBoxContent2 = new TextBoxContent();
+
+            Paragraph paragraph3 = new Paragraph() { RsidParagraphAddition = "0054035D", RsidParagraphProperties = "0054035D", RsidRunAdditionDefault = "00D66A90", ParagraphId = "68496C98", TextId = "77777777" };
+
+            ParagraphProperties paragraphProperties2 = new ParagraphProperties();
+            Justification justification2 = new Justification() { Val = JustificationValues.Right };
+
+            paragraphProperties2.Append(justification2);
+
+            Run run3 = new Run();
+            Text text2 = new Text();
+            text2.Text = $"{GetHeaderDocumentType()} {_ac322DocumentAttachment.Position}";
+
+            run3.Append(text2);
+
+            paragraph3.Append(paragraphProperties2);
+            paragraph3.Append(run3);
+
+            textBoxContent2.Append(paragraph3);
+
+            textBox1.Append(textBoxContent2);
+            Wvml.TextWrap textWrap1 = new Wvml.TextWrap() { AnchorX = Wvml.HorizontalAnchorValues.Margin };
+
+            shape1.Append(textBox1);
+            shape1.Append(textWrap1);
+
+            picture1.Append(shapetype1);
+            picture1.Append(shape1);
+
+            alternateContentFallback1.Append(picture1);
+
+            alternateContent1.Append(alternateContentChoice1);
+            alternateContent1.Append(alternateContentFallback1);
+
+            run1.Append(runProperties1);
+            run1.Append(alternateContent1);
+
+            paragraph1.Append(run1);
+            return paragraph1;
         }
     }
 }
