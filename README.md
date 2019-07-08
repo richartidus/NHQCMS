@@ -16,6 +16,16 @@ To restore the correct packages the NuGet configuration in the development envir
 This is due to Microsoft's Open XML SDK not being hosted on the normal NuGet package source. See the [GitHub repository](https://github.com/OfficeDev/Open-Xml-Sdk#how-to-install-the-nuget-package) for more details.
 The nexus server has been configured to prioritise the correct feed for the Open XML SDK package.
 
+To add the nexus feed configuration the Visual Studio:
+
+- Open tools -> NuGet Package Manager -> Package Manager Settings
+- Change view to "Package Sources".
+- Click the green `+` icon to add a new package source.
+- The `source` URL should be `https://nexus.borwell.com/repository/nuget/`
+- The name should be set to `borwell NuGet`.
+- Press update, ensuring the values are reflected in the source list above.
+- Above the list, press the `UP` arrow to move the `borwell NuGet` source to the top.
+
 ### Configuration files
 
 Before you can build/test/run the project, you will need to configure the following files:
