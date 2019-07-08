@@ -21,7 +21,7 @@ The nexus server has been configured to prioritise the correct feed for the Open
 Before you can build/test/run the project, you will need to configure the following files:
 
 - Copy the file 'Private.AppSettings.config.sample' to 'Private.AppSettings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
-  - `ROOT_URL` set to `http://localhost:50810/NATO CMS`
+  - `ROOT_URL` set to `https://localhost:44300`
   - `SHAREPOINT_NHQC3S_URL` set to `http://sp16-nat001-dev/NHQC3S`
   - `CMS_System_ACCOUNT_USERNAME` set to `cms@nato.systems.ltd`
   - `CMS_System_ACCOUNT_PASSWORD` set to `B0rw3ll!`
