@@ -11,6 +11,8 @@ This folder contains PowerShell scripts / modules for developers to use when wor
 
 To use the cmdlets provided by these scripts a configuration file is required. The file must be stored in the `SolutionScripts` folder and be named `Private.ScriptConfiguration.xml`. A sample file is provided called `Private.ScriptConfiguration.xml`.
 
-To load the cmdlets provided in this folder run the following command from the `PowerShell Interactive Window` in Visual Studio.
+To load the cmdlets provided in this folder:
 
-`Import-Module .\Nato.Cms.PowerShell.psm1`
+1. In Visual Studio open a `PowerShell Interactive Window`.
+1. Use `cd` to change to the `SolutionScripts` directory.
+1. Run `Import-Module .\Nato.Cms.PowerShell.psm1`.
