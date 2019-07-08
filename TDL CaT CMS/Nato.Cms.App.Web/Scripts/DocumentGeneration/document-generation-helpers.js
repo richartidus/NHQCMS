@@ -123,3 +123,7 @@ function getAllListItemLinks(panel) {
 
     return panel.children(".list-group").children("a");
 }
+
+function updateDocumentDetailsStepNumber(stepNumber) {
+    $("#documentDetails-panel #step-number").html(stepNumber);
+}

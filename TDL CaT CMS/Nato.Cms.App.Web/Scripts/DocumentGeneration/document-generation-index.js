@@ -221,6 +221,8 @@ var documentGeneration = function () {
 
             documentGeneration.initialisePanels();
 
+            updateDocumentDetailsStepNumber(4);
+
             setPanelActive(inputs.groupPanelElement, true);
             setPanelActive(inputs.nhqDocumentTypePanelElement, false);
 
@@ -233,6 +235,8 @@ var documentGeneration = function () {
             /// <summary>Event handler for the Create NATO Document button.</summary>
 
             documentGeneration.initialisePanels();
+
+            updateDocumentDetailsStepNumber(3);
 
             setPanelActive(inputs.groupPanelElement, false);
             setPanelActive(inputs.nhqDocumentTypePanelElement, true);
