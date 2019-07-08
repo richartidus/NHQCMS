@@ -5,6 +5,7 @@ This folder contains PowerShell scripts / modules for developers to use when wor
 ## Requirements
 
 - The [SQL Server PowerShell Module](https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-ps-module).
+    > After installing the module you may need to restart Visual Studio and/or your computer for the module to be correctly detected.
 - The [PowerShell Tools for Visual Studio](https://marketplace.visualstudio.com/items?itemName=AdamRDriscoll.PowerShellToolsforVisualStudio2017-18561) extension.
 
 ## Usage
