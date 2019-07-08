@@ -9,9 +9,7 @@ This folder contains PowerShell scripts / modules for developers to use when wor
 
 ## Usage
 
-To use the cmdlets provided by these scripts a configuration file is required. The file must be stored in the
-`SolutionScripts` folder and be named `Private.ScriptConfiguration.xml`. A sample file is provided called
-`Private.ScriptConfiguration.xml`.
+To use the cmdlets provided by these scripts a configuration file is required. The file must be stored in the `SolutionScripts` folder and be named `Private.ScriptConfiguration.xml`. A sample file is provided called `Private.ScriptConfiguration.xml`.
 
 To load the cmdlets provided in this folder run the following command from the `PowerShell Interactive Window` in Visual Studio.
 
