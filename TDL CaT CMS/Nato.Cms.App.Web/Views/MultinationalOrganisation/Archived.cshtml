@@ -1,6 +1,6 @@
 ﻿@model IEnumerable<Nato.Cms.App.Web.Models.MultinationalOrganisations.MultinationalOrganisationItemViewModel>
 @{
-    ViewBag.Title = "Archived Non-NATO Organisation Management";
+    ViewBag.Title = "Archived Other NATO / Non-NATO Organisation Management";
 }
 
 <div class="row-fluid">
@@ -15,11 +15,11 @@
 <div class="row-fluid">
     @if (Model.Any() == false)
     {
-        <div class="alert alert-info" role="alert">
-            <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-            <span class="sr-only">Information:</span>
-            No archived Non-NATO Organisation exist.
-        </div>
+    <div class="alert alert-info" role="alert">
+        <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+        <span class="sr-only">Information:</span>
+        No archived Other NATO / Non-NATO Organisation exist.
+    </div>
     }
     else
     {

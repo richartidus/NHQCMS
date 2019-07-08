@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// Sector for people who work for a Non-NATO multinational organisation.
         /// </summary>
-        [Display(Name="Non-NATO Organisation")]
+        [Display(Name= "Other NATO / Non-NATO Organisation")]
         MultinationalOrganisation = 4
     }
 }

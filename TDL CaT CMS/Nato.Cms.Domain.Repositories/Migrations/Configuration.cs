@@ -86,6 +86,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Removes super user status from users who do not meet the requirements to have super user status.
             new RemoveSuperUserStatusFromNonNhqc3sSupportStaffUsersSeeder(context).Seed();
+
+            // Updates the Document Prefix in Groups for AC/322 documents.
+            new UpdateGroupDocumentPrefixSeeder(context).Seed();
         }
     }
 }

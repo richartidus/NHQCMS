@@ -1,6 +1,6 @@
 ﻿<Project>
     <PropertyGroup>
-        <VersionPrefix>3.6.6</VersionPrefix>
+        <VersionPrefix>3.7.0</VersionPrefix>
         <Company>borwell Ltd.</Company>
         <Product>NATO Content Management System</Product>
         <Copyright>Copyright (c) borwell Ltd.</Copyright>

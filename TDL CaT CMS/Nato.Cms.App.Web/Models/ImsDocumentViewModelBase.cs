@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the end date of the comment period / silence procedure.
         /// </summary>
         [DisplayName("End of Comment/Silence")]
-        [DisplayFormat(DataFormatString = "{0:dd MMM yyyy hh:mm}")]
+        [DisplayFormat(DataFormatString = "{0:dd MMM yyyy HH:mm}")]
         public DateTimeOffset EndOfCommentOrSilence { get; set; }
 
         /// <summary>

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using MoreLinq;
 using Nato.Cms.Common.Exceptions;
@@ -130,8 +131,8 @@ namespace Nato.Cms.Domain.Services
             // Send notification to each collaborator.
             foreach (var collaborator in _documentCollaboration.Collaborators)
             {
-                // Skip if collaborator is current user.
-                if (currentUser == null || currentUser.Id != collaborator.User.Id)
+                // Skip if collaborator is current user or a new collaborator.
+                if (currentUser == null || currentUser.Id != collaborator.User.Id || !_newCollaborators.Any(collab => currentUser.Id == collab.Id))
                 {
                     var notificationMessage = DetermineSetNotificationMessage(collaborator.User);
                     _notificationService.SendNotification(
@@ -143,6 +144,20 @@ namespace Nato.Cms.Domain.Services
                         "Document",
                         _documentCollaboration.Revision.Document.Id);
                 }
+            }
+
+            // Notify new collaborators
+            foreach (var collaborator in _newCollaborators)
+            {
+                var notificationMessage = DetermineSetNotificationMessage(collaborator.User, CollaborationChangeReason.NewCollaboration);
+                _notificationService.SendNotification(
+                    collaborator.User,
+                    _documentCollaboration.Revision.Document.Group,
+                    Notification.Categories.Action,
+                    notificationMessage,
+                    "Documents",
+                    "Document",
+                    _documentCollaboration.Revision.Document.Id);
             }
 
             // Also notify originator (skip if is current user)?
@@ -263,12 +278,15 @@ namespace Nato.Cms.Domain.Services
         /// Figures out what notification message to send based on the <see cref="CollaborationChangeReason"/>.
         /// </summary>
         /// <param name="user">User to send notifications to.</param>
+        /// <param name="reason">Optional parameter to use instead of current change reason</param>
         /// <returns>The notification message to use.</returns>
-        private string DetermineSetNotificationMessage(User user)
+        private string DetermineSetNotificationMessage(User user, [Optional]CollaborationChangeReason reason)
         {
             var notificationMessage = string.Empty;
 
-            switch (_changeReason)
+            var changeReason = (reason == 0) ? _changeReason : reason;
+
+            switch (changeReason)
             {
                 case CollaborationChangeReason.OriginatorStoppedCollaboration:
                 case CollaborationChangeReason.CollaborationExpired:
