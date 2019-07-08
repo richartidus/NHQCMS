@@ -125,5 +125,8 @@ function getAllListItemLinks(panel) {
 }
 
 function updateDocumentDetailsStepNumber(stepNumber) {
+    /// <summary>Updates the step number of the document details panel.</summary>
+    /// <param name="stepNumber" type="number">The step number to update to.</param>
+
     $("#documentDetails-panel #step-number").html(stepNumber);
 }
