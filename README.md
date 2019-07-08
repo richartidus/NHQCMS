@@ -32,7 +32,8 @@ Before you can build/test/run the project, you will need to configure the follow
 - Copy the file 'Private.ConnectionStrings.config.sample' to 'Private.ConnectionStrings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
   - `CMS_DB_SERVER` set to `DEV-MSSQL`
   - `CMS_DB_NAME` set to `NAT001_XX_DEV` (where `XX` is your initials)
-  - `EXTRANET_DB_SERVER` set to `DEV-MSSQL`
+  - `EXTRANET_DB_SERVER` set to `SP16-NAT001-DEV`
+  - In the `ExtranetDirectory` connection string replace `Integrated Security=True` with `User Id=sa; Password=B0rw3ll!;`
 
 ### Solution Scripts
 
