@@ -221,13 +221,13 @@
     <Compile Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.Designer.cs">
       <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201906261341047_AddApprovingActivatingToAccount.cs" />
-    <Compile Include="Migrations\201906261341047_AddApprovingActivatingToAccount.Designer.cs">
-      <DependentUpon>201906261341047_AddApprovingActivatingToAccount.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201907051429078_RemoveNumberFromChangeProposal.cs" />
     <Compile Include="Migrations\201907051429078_RemoveNumberFromChangeProposal.Designer.cs">
       <DependentUpon>201907051429078_RemoveNumberFromChangeProposal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201907091042085_AddApprovingActivatingToAccount.cs" />
+    <Compile Include="Migrations\201907091042085_AddApprovingActivatingToAccount.Designer.cs">
+      <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -482,11 +482,11 @@
     <EmbeddedResource Include="Migrations\201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.resx">
       <DependentUpon>201906031626291_ConvertEndOfCommentOrSilenceToDateTimeOffset.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201906261341047_AddApprovingActivatingToAccount.resx">
-      <DependentUpon>201906261341047_AddApprovingActivatingToAccount.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201907051429078_RemoveNumberFromChangeProposal.resx">
       <DependentUpon>201907051429078_RemoveNumberFromChangeProposal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907091042085_AddApprovingActivatingToAccount.resx">
+      <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

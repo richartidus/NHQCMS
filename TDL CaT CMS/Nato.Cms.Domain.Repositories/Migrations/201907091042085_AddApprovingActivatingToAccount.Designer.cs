@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201906261341047_AddApprovingActivatingToAccount"; }
+            get { return "201907091042085_AddApprovingActivatingToAccount"; }
         }
         
         string IMigrationMetadata.Source

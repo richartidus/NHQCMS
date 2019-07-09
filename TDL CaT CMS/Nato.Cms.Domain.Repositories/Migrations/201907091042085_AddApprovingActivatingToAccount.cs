@@ -2,9 +2,8 @@
 namespace Nato.Cms.Domain.Repositories.Migrations
 {
     using System;
-    using System.CodeDom.Compiler;
     using System.Data.Entity.Migrations;
-
+    
     public partial class AddApprovingActivatingToAccount : DbMigration
     {
         public override void Up()
