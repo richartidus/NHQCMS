@@ -86,14 +86,14 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         [RequiredIf("ActionType", ImsDocumentActionType.None, IsInverted = true, ErrorMessage = "You must specify an end date for the Comment Period / Silence Procedure.")]
         [DisplayName("End of Comment/Silence")]
         [DataType(DataType.Date)]
-        public DateTime? EndOfCommentOrSilence { get; set; }
+        public DateTimeOffset? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Gets or sets the Time when the comment or silence is due
         /// </summary>
         [RequiredIf("ActionType", ImsDocumentActionType.None, IsInverted = true, ErrorMessage = "You must specify an end time for the Comment Period / Silence Procedure.")]
-        [DisplayName("Time (hh:mm)")]
-        [RegularExpression("^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$", ErrorMessage = "Time not in the format hh:mm")]
+        [DisplayName("Time (HH:mm)")]
+        [RegularExpression("^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$", ErrorMessage = "Time not in the format HH:mm")]
         public string Time { get; set; }
 
         /// <summary>

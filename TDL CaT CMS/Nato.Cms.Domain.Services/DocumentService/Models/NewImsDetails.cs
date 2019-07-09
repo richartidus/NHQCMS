@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// <summary>
         /// Date and time when comment or silence is due
         /// </summary>
-        public DateTime? EndOfCommentOrSilence { get; set; }
+        public DateTimeOffset? EndOfCommentOrSilence { get; set; }
 
         /// <summary>
         /// Where an action sheet is required

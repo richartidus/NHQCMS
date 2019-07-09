@@ -18,7 +18,7 @@
 {
     <div class="modal-body">
         @Html.AntiForgeryToken()
-        @Html.ValidationSummary(true, "Unable to request Non-NATO Organisation.", new { @class = "alert alert-danger" }, "strong")
+        @Html.ValidationSummary(true, "Unable to request Other NATO / Non-NATO Organisation.", new { @class = "alert alert-danger" }, "strong")
 
         <div class="form-group">
             @Html.LabelFor(model => model.Name)

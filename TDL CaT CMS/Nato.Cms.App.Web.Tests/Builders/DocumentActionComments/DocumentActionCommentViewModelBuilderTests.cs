@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.DocumentActionComments
             _imsDocumentService = new Mock<IImsDocumentService>();
             var returnDocument = DocumentModels.GetValidImsmDocument();
             returnDocument.ActionType = ImsDocumentActionType.CommentPeriod;
-            returnDocument.EndOfCommentOrSilence = DateTime.UtcNow.AddDays(5);
+            returnDocument.EndOfCommentOrSilence = DateTimeOffset.UtcNow.AddDays(5);
             _imsDocumentService.Setup(x => x.Get(It.IsAny<int>(), false)).Returns(returnDocument);
         }
 

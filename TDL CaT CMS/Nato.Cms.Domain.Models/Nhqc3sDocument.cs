@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Represents an NHQC3S document
+    /// Represents nhqc3s document
     /// </summary>
     public class Nhqc3sDocument : ImsDocument
     {

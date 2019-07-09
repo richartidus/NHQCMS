@@ -43,6 +43,16 @@ namespace Nato.Cms.Domain.Models.Extensions
         }
 
         /// <summary>
+        /// Returns a boolean value as to whether a draft is in approval.
+        /// </summary>
+        /// <param name="status"><see cref="RevisionStatus"/> of draft to check is in approval.</param>
+        /// <returns>A boolean value as to whether a draft is in approval</returns>
+        public static bool InApproval(this RevisionStatus status)
+        {
+            return status == RevisionStatus.ApprovalPending;
+        }
+
+        /// <summary>
         /// Returns a string value indicating whether the revision is draft or published.
         /// </summary>
         /// <param name="status"><see cref="RevisionStatus"/> of revision to check.</param>

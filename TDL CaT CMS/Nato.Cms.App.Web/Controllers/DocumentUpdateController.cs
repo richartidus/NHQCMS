@@ -286,6 +286,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var newAc322 = new UpdateAc322DetailsDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService, _imsDocumentService)
                         .WithViewModel(model)
                         .Build();
+
                     ac322UpdateService.UpdateMetadata(newAc322, GetCurrentUser());
                     result = default(PartialViewResult);
                     Response.StatusCode = 200;

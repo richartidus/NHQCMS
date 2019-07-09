@@ -59,6 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>View containing table of results.</returns>
         [HttpGet]
+        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Index()
         {
             var distributionLists = _distributionListService

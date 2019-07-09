@@ -164,7 +164,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var view = controller.Index(1) as ViewResult;
 
             Assert.IsNotNull(view);
-            var model = view.Model as MeetingListViewModel;
+            var model = view.Model as MeetingSimpleListViewModel;
 
             Assert.IsNotNull(model);
             Assert.IsTrue(model.Meetings.Any());

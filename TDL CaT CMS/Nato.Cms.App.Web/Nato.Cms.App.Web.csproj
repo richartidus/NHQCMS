@@ -247,9 +247,12 @@
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireSuperUserOrIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\Meetings\MeetingSimpleListViewModel.cs" />
+    <Compile Include="Models\Meetings\MeetingSimpleViewModel.cs" />
     <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleItemViewModel.cs" />
     <Compile Include="Models\Communities\CommunityViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
@@ -744,6 +747,7 @@
     <Content Include="Scripts\Editors\DateEditor.js" />
     <Content Include="Scripts\Editors\SearchTypeAheadEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
+    <Content Include="Scripts\Validators\EndOfCommentOrSilence.js" />
     <Content Include="Views\DocumentMetadataModification\Ac322\_UpdateAc322Metadata.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_DataLinkImplementationsListModal.cshtml" />
@@ -1241,6 +1245,8 @@
     <Content Include="Scripts\Editors\ActioneeListEditor.js" />
     <Compile Include="App_Start\HangfireDashboardStartup.cs" />
     <Compile Include="Validators\CurrentPasswordAttribute.cs" />
+    <Compile Include="Validators\EndOfCommentOrSilenceTimeAttribute.cs" />
+    <Compile Include="Validators\EndOfCommentOrSilenceAttribute.cs" />
     <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\MeetingDocumentSearchController.cs" />

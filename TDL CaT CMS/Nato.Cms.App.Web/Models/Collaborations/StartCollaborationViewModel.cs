@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Models.Collaborations
         [Required]
         [Display(Name = "End Date")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
-        public DateTime EndDate { get; set; }
+        public DateTime? EndDate { get; set; }
 
         /// <summary>
         /// Gets or sets the id of the <see cref="Document"/> the collaboration phase is for.

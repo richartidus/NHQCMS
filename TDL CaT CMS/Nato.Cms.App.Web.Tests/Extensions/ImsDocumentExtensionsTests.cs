@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Extensions
         {
             var document = DocumentModels.GetValidImsmDocument() as ImsDocument;
 
-            document.EndOfCommentOrSilence = DateTime.UtcNow.AddDays(1);
+            document.EndOfCommentOrSilence = DateTimeOffset.UtcNow.AddDays(1);
             document.ActionType = ImsDocumentActionType.CommentPeriod;
 
             Assert.IsTrue(document.IsOpenForComments(), "Returned false.");
@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Tests.Extensions
         {
             var document = DocumentModels.GetValidImsmDocument() as ImsDocument;
 
-            document.EndOfCommentOrSilence = DateTime.UtcNow.AddDays(-5);
+            document.EndOfCommentOrSilence = DateTimeOffset.UtcNow.AddDays(-5);
             document.ActionType = ImsDocumentActionType.None;
 
             Assert.IsFalse(document.IsOpenForComments(), "Returned true.");

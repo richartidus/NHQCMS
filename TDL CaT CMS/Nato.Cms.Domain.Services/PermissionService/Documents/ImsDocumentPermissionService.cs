@@ -23,6 +23,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private UnitOfWork m_unitOfWork;
 
         /// <summary>
+        /// Permission Checker to use for account permission checks.
+        /// </summary>
+        private readonly IPermissionChecker _permissionChecker;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ImsDocumentPermissionService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
@@ -37,6 +42,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             : base(permissionChecker, revisionService, user)
         {
             m_unitOfWork = unitOfWork;
+            _permissionChecker = permissionChecker;
         }
 
         /// <summary>
@@ -66,17 +72,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// 1. Document is not approved for comments
         /// 2. Document is under a Comment Period / Silence Procedure
         /// 3. User is Action Officer or Originator
-        /// 4. The Comment Period / Silence Procedure hasn't passed its end date
+        /// 4. Document is published
+        /// 5. The Comment Period / Silence Procedure hasn't passed its end date
+        /// 6. Silence not broken
         /// </remarks>
         public bool CanCloseCommentPeriodOrSilenceProcedure(ImsDocument imsDocument, User user)
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
-                imsDocument.EndOfCommentOrSilence > DateTime.UtcNow
+                imsDocument.HasDraft != true,
+                imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow,
+                imsDocument.SilenceBroken == false
             };
 
             return rulesToValidate.TrueForAll(rule => rule);
@@ -92,10 +101,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         {
             var rulesToValidate = new List<bool>()
             {
-                imsDocument.Draft?.Status == RevisionStatus.ApprovedForComments,
                 imsDocument.ActionType != ImsDocumentActionType.None,
                 (imsDocument.IsActionOfficer(user) ||
                 imsDocument.IsOriginator(user)),
+                imsDocument.HasDraft != true,
+                imsDocument.EndOfCommentOrSilence > DateTimeOffset.UtcNow,
                 imsDocument.SilenceBroken == false
             };
 
@@ -145,19 +155,8 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Manager Group account for the user this service is for.</returns>
         protected override Account GetUserGroupAccountForDocument(IDocument document)
         {
-            if (!User.IsNatoSupportStaff())
-            {
-                throw new GroupAccountNotFoundException("User is not NATO HQ staff.");
-            }
-
-            // User needs at least 1 group account with group manager role to be able to check permissions against.
-            var groupsWithGroupManagerRole = User.GetGroupsWithRole(AccountRole.GroupManager).ToList();
-            if (!groupsWithGroupManagerRole.Any())
-            {
-                throw new GroupAccountNotFoundException("User is not a group manager in any group.");
-            }
-
-            return groupsWithGroupManagerRole.First().GetAccount(User);
+            // An IMS document is not owned by a group, therefore use any account available to the user to check their "global" permission.
+            return User.Accounts.First();
         }
 
         protected override bool CanViewDraftOfDocument(IDocument documentWithDraft)

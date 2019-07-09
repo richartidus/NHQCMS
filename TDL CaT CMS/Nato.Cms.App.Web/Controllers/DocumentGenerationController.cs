@@ -1297,9 +1297,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to retrieve time from.</param>
         /// <returns>The end time.</returns>
         /// <remarks>Returns null if an end time for the silence is not required.</remarks>
-        private DateTime? GetEndTimeForSilenceFromModel(NewImsDocumentViewModel model)
+        private DateTimeOffset? GetEndTimeForSilenceFromModel(NewImsDocumentViewModel model)
         {
-            DateTime? endOfSilence = null;
+            DateTimeOffset? endOfSilence = null;
 
             if (model.ActionType != ImsDocumentActionType.None)
             {
@@ -1350,13 +1350,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (model.ActionType != ImsDocumentActionType.None)
             {
-                if (model.EndOfCommentOrSilence == DateTime.MinValue)
+                if (model.EndOfCommentOrSilence == DateTimeOffset.MinValue)
                 {
                     AddErrorToModelState<NewAc322DocumentViewModel>(
                         m => m.EndOfCommentOrSilence,
                         "End of comment/silence must be specified");
                 }
-                else if (model.EndOfCommentOrSilence < DateTime.UtcNow.Date)
+                else if (model.EndOfCommentOrSilence < DateTimeOffset.UtcNow.Date)
                 {
                     AddErrorToModelState<NewAc322DocumentViewModel>(
                         m => m.EndOfCommentOrSilence,

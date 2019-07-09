@@ -45,16 +45,6 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Legacy way of accessing the sequence number of a change proposal.
-        /// Use <see cref="Document.SequenceNumber"/> instead.
-        /// </summary>
-        /// <remarks>
-        /// TODO: Remove this once REACH has migrated the data from this property to <see cref="Document.SequenceNumber"/>.
-        /// </remarks>
-        [Obsolete("Replaced by Document.SequenceNumber.")]
-        public int Number { get; set; }
-
-        /// <summary>
         /// Gets or sets a value indicating whether the change proposel is mandatory for implementation by National and NATO systems
         /// </summary>
         public bool CoordinatedImplementationRequired { get; set; }
