@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<package xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="343c22a0-d302-4eab-9cfc-99439c86858d" solutionId="343c22a0-d302-4eab-9cfc-99439c86858d" resetWebServer="false" sharePointProductVersion="15.0" name="NATO CMS SharePoint Integration" xmlns="http://schemas.microsoft.com/VisualStudio/2008/SharePointTools/PackageModel">
+<package xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" Id="343c22a0-d302-4eab-9cfc-99439c86858d" solutionId="343c22a0-d302-4eab-9cfc-99439c86858d" resetWebServer="false" sharePointProductVersion="16.0" name="NATO CMS SharePoint Integration" xmlns="http://schemas.microsoft.com/VisualStudio/2008/SharePointTools/PackageModel">
   <features>
     <featureReference itemId="cb204cbc-0f87-499f-a360-da6463421899" />
     <featureReference itemId="9ffc2dd9-b7ce-4cb3-9c08-e7160839ad25" />

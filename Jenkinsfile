@@ -4,13 +4,13 @@ pipeline {
         stage('Build') {
             parallel {
                 stage('Build - Web Solution') {
-                    agent { label 'vs2017 && net46' }
+                    agent { label 'npm && dotnet-sonarscanner && msbuild16 && vstest16 && codeCoverage16 && net48' }
                     steps {
                         dir('TDL CaT CMS') {
                             withEnv([
-                                "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}",
-                                "vstest15=${tool name: 'VSTest 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
-                                "codeCoverage15=${tool name: 'Code Coverage 2017', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
+                                "msbuild16=${tool name: 'Visual Studio 2019 Build Tools', type: 'msbuild'}",
+                                "vstest16=${tool name: 'VSTest Visual Studio 2019 Test Agent', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}",
+                                "codeCoverage16=${tool name: 'Code Coverage Visual Studio 2019 Test Agent', type: 'org.jenkinsci.plugins.vstest_runner.VsTestInstallation'}"
                             ]) {
                                 withSonarQubeEnv('sonarqube') {
                                     sonarqubeMsbuildStart("NAT001",
@@ -23,25 +23,25 @@ pipeline {
 
                                     // Build web solution.
                                     bat "nuget.exe restore"
-                                    bat "\"$msbuild15\"" +
+                                    bat "\"$msbuild16\"" +
                                         " \"NATO CMS.sln\"" +
                                         " /p:VersionSuffix=${versionSuffix()};DeployOnBuild=true;PublishProfile=DeployPackage;Configuration=Release /m /nr:false"
 
                                     // Run tests.
                                     bat(returnStatus: true,
-                                        script: "\"$codeCoverage15\" collect /output:\"%CD%/VisualStudio.coverage\"" +
-                                            " \"$vstest15\"" +
-                                                " Nato.Cms.App.Web.Tests/bin/Release/net45/Nato.Cms.App.Web.Tests.dll" +
-                                                " Nato.Cms.Common.Tests/bin/Release/net45/Nato.Cms.Common.Tests.dll" +
-                                                " Nato.Cms.Domain.Models.Tests/bin/Release/net45/Nato.Cms.Domain.Models.Tests.dll" +
-                                                " Nato.Cms.Domain.Repositories.Tests/bin/Release/net45/Nato.Cms.Domain.Repositories.Tests.dll" +
-                                                " Nato.Cms.Domain.Services.Tests/bin/Release/net45/Nato.Cms.Domain.Services.Tests.dll" +
-                                                " Nato.Cms.Domain.Workflows.Tests/bin/Release/net45/Nato.Cms.Domain.Workflows.Tests.dll" +
-                                                " Nato.Cms.Logging.Tests/bin/Release/net45/Nato.Cms.Logging.Tests.dll" +
-                                                " Nato.Cms.SharePoint.Tests/bin/Release/net45/Nato.Cms.SharePoint.Tests.dll" +
+                                        script: "\"$codeCoverage16\" collect /output:\"%CD%/VisualStudio.coverage\"" +
+                                            " \"$vstest16\"" +
+                                                " Nato.Cms.App.Web.Tests/bin/Release/net48/Nato.Cms.App.Web.Tests.dll" +
+                                                " Nato.Cms.Common.Tests/bin/Release/net48/Nato.Cms.Common.Tests.dll" +
+                                                " Nato.Cms.Domain.Models.Tests/bin/Release/net48/Nato.Cms.Domain.Models.Tests.dll" +
+                                                " Nato.Cms.Domain.Repositories.Tests/bin/Release/net48/Nato.Cms.Domain.Repositories.Tests.dll" +
+                                                " Nato.Cms.Domain.Services.Tests/bin/Release/net48/Nato.Cms.Domain.Services.Tests.dll" +
+                                                " Nato.Cms.Domain.Workflows.Tests/bin/Release/net48/Nato.Cms.Domain.Workflows.Tests.dll" +
+                                                " Nato.Cms.Logging.Tests/bin/Release/net48/Nato.Cms.Logging.Tests.dll" +
+                                                " Nato.Cms.SharePoint.Tests/bin/Release/net48/Nato.Cms.SharePoint.Tests.dll" +
                                                 " /UseVsixExtensions:false /Logger:trx /Parallel"
                                     );
-                                    bat "\"$codeCoverage15\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
+                                    bat "\"$codeCoverage16\" analyze /output:\"%CD%/VisualStudio.coveragexml\" \"%CD%/VisualStudio.coverage\""
 
                                     sonarqubeMsbuildEnd()
                                 }
@@ -71,15 +71,15 @@ pipeline {
                 }
 
                 stage('Build - SharePoint Solution') {
-                    agent { label 'sharepoint2013 && net46' }
+                    agent { label 'sharepoint2016 && msbuild16 && net48' }
                     steps {
                         dir('CmsSharePointIntegration') {
                             withEnv([
-                                "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
+                                "msbuild16=${tool name: 'Visual Studio 2019 Build Tools', type: 'msbuild'}"
                             ]) {
                                 // Build SharePoint solution.
                                 bat "nuget.exe restore"
-                                bat "\"$msbuild15\"" +
+                                bat "\"$msbuild16\"" +
                                     " \"NATO CMS SharePoint Integration.sln\"" +
                                     " /p:VersionSuffix=${versionSuffix()};VersionBuild=${mathUtils.random(1, 65535)};IsPackaging=True;Configuration=Release"
                             }
@@ -114,7 +114,7 @@ pipeline {
         }
 
         stage('Build - DMT') {
-            agent { label 'vs2017 && net46' }
+            agent { label 'msbuild16 && net48' }
             steps {
                 dir('Tools/DocumentMigrationTool/DocumentMigrationTool') {
                     // Unstash web solution dlls for DMT build.
@@ -123,11 +123,11 @@ pipeline {
                     }
 
                     withEnv([
-                        "msbuild15=${tool name: 'Visual Studio 2017', type: 'msbuild'}"
+                        "msbuild16=${tool name: 'Visual Studio 2019 Build Tools', type: 'msbuild'}"
                     ]) {
                         // Build DMT solution.
                         bat "nuget.exe restore"
-                        bat "\"$msbuild15\"" +
+                        bat "\"$msbuild16\"" +
                             " DocumentMigrationTool.sln" +
                             " /p:Configuration=Release"
                     }
@@ -199,13 +199,13 @@ pipeline {
         }
 
         stage('Deploy - Master') {
-            agent { label 'vs2017 && net46' }
+            agent { label 'msdeploy' }
             when {
                 branch 'master'
             }
             steps {
                 dir('deploy-master') {
-                    // Deploy SharePoint solution to SP-NAT001-DEV (hosts master and development SharePoint sites).
+                    // Deploy SharePoint solution to SP16-NAT001-DEV (hosts master and development SharePoint sites).
                     dir('CMS Installer for SharePoint') {
                         unstash 'SharePointSolution-Files'
                         unstash 'SharePointSolution-TaskRunner'
@@ -235,22 +235,22 @@ pipeline {
                             Write-Host "Deployed to \$Computer."
                         """
 
-                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-DEV\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
+                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP16-NAT001-DEV\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                     }
 
-                    // Deploy web solution to SP-NAT001-DEV (hosts master site).
+                    // Deploy web solution to SP16-NAT001-DEV (hosts master site).
                     dir('CMS Installer for IIS') {
                         unstash 'WebSolution-Files'
 
                         bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
-                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
+                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP16-NAT001-DEV /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
                     }
                 }
             }
         }
 
         stage('Deploy - Staging') {
-            agent { label 'vs2017 && net46' }
+            agent { label 'msdeploy' }
             when {
                 branch 'release/*'
                 expression {
@@ -269,7 +269,7 @@ pipeline {
                             [ artifactId: 'nato-cms-package', type: 'zip', file: 'CMS_Package.zip' ]
                         ]
 
-                    // Deploy SharePoint solution to SP-NAT001-STAGE.
+                    // Deploy SharePoint solution to SP16-NAT001-STG.
                     dir('CMS Installer for SharePoint') {
                         unstash 'SharePointSolution-Files'
                         unstash 'SharePointSolution-TaskRunner'
@@ -299,15 +299,15 @@ pipeline {
                             Write-Host "Deployed to \$Computer."
                         """
 
-                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP-NAT001-STAGE\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
+                        bat "powershell -NonInteractive -ExecutionPolicy ByPass ./DeployToComputer.ps1 \"SP16-NAT001-STG\" \"$env.MSDEPLOY_USERNAME\" \"$env.MSDEPLOY_PASSWORD\""
                     }
 
-                    // Deploy web solution to SP-NAT001-STAGE.
+                    // Deploy web solution to SP16-NAT001-STG.
                     dir('CMS Installer for IIS') {
                         unstash 'WebSolution-Files'
 
                         bat "powershell -Command \"(gc 'Nato.Cms.App.Web.SetParameters.xml') -replace 'CMS App Web', 'Default Web Site/NATO/CMS' | Out-File -Encoding 'UTF8' 'Nato.Cms.App.Web.SetParameters.xml'\""
-                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP-NAT001-STAGE /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
+                        bat "Nato.Cms.App.Web.deploy.cmd /Y /M:SP16-NAT001-STG /U:$env.MSDEPLOY_USERNAME /P:$env.MSDEPLOY_PASSWORD"
                     }
                 }
             }
