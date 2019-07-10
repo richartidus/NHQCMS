@@ -8,6 +8,7 @@ namespace Nato.Cms.SharePoint.Tests
     [TestClass]
     public class SharePointFilenameValidator_Tests
     {
+        private readonly string ESCAPED_FILENAME = "InvalidFilename.doc";
         /// <summary>
         /// Ensures that ~ are replaced in a filename.
         /// </summary>
@@ -18,7 +19,7 @@ namespace Nato.Cms.SharePoint.Tests
 
             var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(INVALID_FILENAME);
 
-            Assert.AreEqual("InvalidFilename.doc", escapedFilename);
+            Assert.AreEqual(ESCAPED_FILENAME, escapedFilename);
         }
 
         /// <summary>
@@ -31,7 +32,7 @@ namespace Nato.Cms.SharePoint.Tests
 
             var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(INVALID_FILENAME);
 
-            Assert.AreEqual("InvalidFilename.doc", escapedFilename);
+            Assert.AreEqual(ESCAPED_FILENAME, escapedFilename);
         }
     }
 }
