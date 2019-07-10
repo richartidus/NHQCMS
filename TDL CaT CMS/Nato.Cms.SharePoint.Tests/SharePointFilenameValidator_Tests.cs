@@ -77,5 +77,18 @@ namespace Nato.Cms.SharePoint.Tests
 
             Assert.AreEqual(_escapedFileName, escapedFilename);
         }
+
+        /// <summary>
+        /// Ensures trailing periods are removed from filenames.
+        /// </summary>
+        [TestMethod]
+        public void GetValidFilename_RemovesTrailingPeriodFromFilename_Test()
+        {
+            const string INVALID_FILENAME = "InvalidFilename.doc.";
+
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(INVALID_FILENAME);
+
+            Assert.AreEqual(_escapedFileName, escapedFilename);
+        }
     }
 }
