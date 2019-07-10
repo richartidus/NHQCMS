@@ -34,5 +34,18 @@ namespace Nato.Cms.SharePoint.Tests
 
             Assert.AreEqual(ESCAPED_FILENAME, escapedFilename);
         }
+
+        /// <summary>
+        /// Ensures prepended underscores are removed from a filename.
+        /// </summary>
+        [TestMethod]
+        public void GetValidFilename_RemovesPrependedUnderscore_Test()
+        {
+            const string INVALID_FILENAME = "____InvalidFilename.doc";
+
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(INVALID_FILENAME);
+
+            Assert.AreEqual(ESCAPED_FILENAME, escapedFilename);
+        }
     }
 }
