@@ -90,5 +90,47 @@ namespace Nato.Cms.SharePoint.Tests
 
             Assert.AreEqual(_escapedFileName, escapedFilename);
         }
+
+        /// <summary>
+        /// Ensures invalid filename endings are removed from the filename.
+        /// </summary>
+        [TestMethod]
+        public void GetValidFilename_RemovesInvalidFilenameEndings_Test()
+        {
+            var invalidFilenamesEndings = new[]
+{
+                ".files",
+                "_files",
+                "-Dateien",
+                "_fichiers",
+                "_bestanden",
+                "_file",
+                "_archivos",
+                "-filer",
+                "_tiedostot",
+                "_pliki",
+                "_soubory",
+                "_elemei",
+                "_ficheiros",
+                "_arquivos",
+                "_dosyalar",
+                "_datoteke",
+                "_fitxers",
+                "_failid",
+                "_fails",
+                "_bylos",
+                "_fajlovi",
+                "_fitxategiak"
+            };
+
+            foreach (var ending in invalidFilenamesEndings)
+            {
+                var invalidEnding = $"InvalidFilename{ending}.doc";
+
+                var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(invalidEnding);
+
+                Assert.AreEqual(_escapedFileName, escapedFilename);
+            }
+        }
     }
 }
