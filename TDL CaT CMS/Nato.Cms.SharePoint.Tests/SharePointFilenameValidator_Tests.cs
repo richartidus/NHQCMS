@@ -47,5 +47,18 @@ namespace Nato.Cms.SharePoint.Tests
 
             Assert.AreEqual(ESCAPED_FILENAME, escapedFilename);
         }
+
+        /// <summary>
+        /// Ensures prepended periods are removed from a filename.
+        /// </summary>
+        [TestMethod]
+        public void GetValidFilename_RemovePrependedPeriods_Test()
+        {
+            const string INVALID_FILENAME = "......InvalidFilename.doc";
+
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(INVALID_FILENAME);
+
+            Assert.AreEqual(ESCAPED_FILENAME, escapedFilename);
+        }
     }
 }
