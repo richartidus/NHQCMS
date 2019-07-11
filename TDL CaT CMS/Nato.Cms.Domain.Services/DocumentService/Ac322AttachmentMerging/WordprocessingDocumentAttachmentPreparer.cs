@@ -8,7 +8,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Break = DocumentFormat.OpenXml.Wordprocessing.Break;
-using Drawing = DocumentFormat.OpenXml.Drawing;
+using DrawingXML = DocumentFormat.OpenXml.Drawing;
 using DrawingShape = DocumentFormat.OpenXml.Office2010.Word.DrawingShape;
 using DrawingWProcessing = DocumentFormat.OpenXml.Drawing.Wordprocessing;
 using Office = DocumentFormat.OpenXml.Vml.Office;
@@ -16,6 +16,8 @@ using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;
 using ParagraphProperties = DocumentFormat.OpenXml.Wordprocessing.ParagraphProperties;
 using Text = DocumentFormat.OpenXml.Wordprocessing.Text;
 using WordDrawing = DocumentFormat.OpenXml.Office2010.Word.Drawing;
+using VMLWordProcessing = DocumentFormat.OpenXml.Vml.Wordprocessing;
+using Path = DocumentFormat.OpenXml.Vml.Path;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
@@ -503,7 +505,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// <returns> Auto-generated paragraph for the enlcosure number text box</returns>
         private Paragraph GenerateEnclosureTextBox()
         {
-            Paragraph paragraph1 = new Paragraph() { RsidParagraphAddition = "007664A1", RsidRunAdditionDefault = "00487A81", ParagraphId = "3B284768", TextId = "69E56F66" };
+            Paragraph paragraph1 = new Paragraph() { RsidParagraphMarkRevision = "003E5974", RsidParagraphAddition = "00F4210A", RsidParagraphProperties = "00D22F14", RsidRunAdditionDefault = "00DF7DCF", ParagraphId = "2C8C990C", TextId = "772FB140" };
+
+            ParagraphProperties paragraphProperties1 = new ParagraphProperties();
+            ParagraphStyleId paragraphStyleId1 = new ParagraphStyleId() { Val = "DateDocumentType" };
+
+            Tabs tabs1 = new Tabs();
+            TabStop tabStop1 = new TabStop() { Val = TabStopValues.Right, Position = 9638 };
+
+            tabs1.Append(tabStop1);
+
+            ParagraphMarkRunProperties paragraphMarkRunProperties1 = new ParagraphMarkRunProperties();
+            Languages languages1 = new Languages() { Val = "fr-FR" };
+
+            paragraphMarkRunProperties1.Append(languages1);
+
+            paragraphProperties1.Append(paragraphStyleId1);
+            paragraphProperties1.Append(tabs1);
+            paragraphProperties1.Append(paragraphMarkRunProperties1);
 
             Run run1 = new Run();
 
@@ -516,76 +535,72 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             AlternateContentChoice alternateContentChoice1 = new AlternateContentChoice() { Requires = "wps" };
 
-            DocumentFormat.OpenXml.Wordprocessing.Drawing drawing1 = new DocumentFormat.OpenXml.Wordprocessing.Drawing();
+            Drawing drawing1 = new Drawing();
 
-            DrawingWProcessing.Anchor anchor1 = new DrawingWProcessing.Anchor() { DistanceFromTop = (UInt32Value)45720U, DistanceFromBottom = (UInt32Value)45720U, DistanceFromLeft = (UInt32Value)114300U, DistanceFromRight = (UInt32Value)114300U, SimplePos = false, RelativeHeight = (UInt32Value)251659264U, BehindDoc = false, Locked = false, LayoutInCell = true, AllowOverlap = true, EditId = "21EF978A", AnchorId = "13D8579D" };
+            DrawingWProcessing.Anchor anchor1 = new DrawingWProcessing.Anchor() { DistanceFromTop = (UInt32Value)45720U, DistanceFromBottom = (UInt32Value)45720U, DistanceFromLeft = (UInt32Value)114300U, DistanceFromRight = (UInt32Value)114300U, SimplePos = false, RelativeHeight = (UInt32Value)251659264U, BehindDoc = false, Locked = false, LayoutInCell = true, AllowOverlap = true, EditId = "0BCED222", AnchorId = "4E69D252" };
             DrawingWProcessing.SimplePosition simplePosition1 = new DrawingWProcessing.SimplePosition() { X = 0L, Y = 0L };
 
             DrawingWProcessing.HorizontalPosition horizontalPosition1 = new DrawingWProcessing.HorizontalPosition() { RelativeFrom = DrawingWProcessing.HorizontalRelativePositionValues.Margin };
-            DrawingWProcessing.HorizontalAlignment horizontalAlignment1 = new DrawingWProcessing.HorizontalAlignment();
-            horizontalAlignment1.Text = "left";
+            DrawingWProcessing.PositionOffset positionOffset1 = new DrawingWProcessing.PositionOffset();
+            positionOffset1.Text = "4787845";
 
-            horizontalPosition1.Append(horizontalAlignment1);
+            horizontalPosition1.Append(positionOffset1);
 
             DrawingWProcessing.VerticalPosition verticalPosition1 = new DrawingWProcessing.VerticalPosition() { RelativeFrom = DrawingWProcessing.VerticalRelativePositionValues.Paragraph };
-            DrawingWProcessing.PositionOffset positionOffset1 = new DrawingWProcessing.PositionOffset();
-            positionOffset1.Text = "5080";
+            DrawingWProcessing.PositionOffset positionOffset2 = new DrawingWProcessing.PositionOffset();
+            positionOffset2.Text = "-599081";
 
-            verticalPosition1.Append(positionOffset1);
-            DrawingWProcessing.Extent extent1 = new DrawingWProcessing.Extent() { Cx = 1280160L, Cy = 254000L };
-            DrawingWProcessing.EffectExtent effectExtent1 = new DrawingWProcessing.EffectExtent() { LeftEdge = 0L, TopEdge = 0L, RightEdge = 15240L, BottomEdge = 12700L };
+            verticalPosition1.Append(positionOffset2);
+            DrawingWProcessing.Extent extent1 = new DrawingWProcessing.Extent() { Cx = 1327868L, Cy = 270345L };
+            DrawingWProcessing.EffectExtent effectExtent1 = new DrawingWProcessing.EffectExtent() { LeftEdge = 0L, TopEdge = 0L, RightEdge = 5715L, BottomEdge = 0L };
             DrawingWProcessing.WrapNone wrapNone1 = new DrawingWProcessing.WrapNone();
-            DrawingWProcessing.DocProperties docProperties1 = new DrawingWProcessing.DocProperties() { Id = (UInt32Value)1U, Name = "Text Box 2" };
+            DrawingWProcessing.DocProperties docProperties1 = new DrawingWProcessing.DocProperties() { Id = (UInt32Value)217U, Name = "Text Box 2" };
 
             DrawingWProcessing.NonVisualGraphicFrameDrawingProperties nonVisualGraphicFrameDrawingProperties1 = new DrawingWProcessing.NonVisualGraphicFrameDrawingProperties();
 
-            Drawing.GraphicFrameLocks graphicFrameLocks1 = new Drawing.GraphicFrameLocks();
+            DrawingXML.GraphicFrameLocks graphicFrameLocks1 = new DrawingXML.GraphicFrameLocks();
             graphicFrameLocks1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
 
             nonVisualGraphicFrameDrawingProperties1.Append(graphicFrameLocks1);
 
-            Drawing.Graphic graphic1 = new Drawing.Graphic();
+            DrawingXML.Graphic graphic1 = new DrawingXML.Graphic();
             graphic1.AddNamespaceDeclaration("a", "http://schemas.openxmlformats.org/drawingml/2006/main");
 
-            Drawing.GraphicData graphicData1 = new Drawing.GraphicData() { Uri = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape" };
+            DrawingXML.GraphicData graphicData1 = new DrawingXML.GraphicData() { Uri = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape" };
 
             DrawingShape.WordprocessingShape wordprocessingShape1 = new DrawingShape.WordprocessingShape();
 
             DrawingShape.NonVisualDrawingShapeProperties nonVisualDrawingShapeProperties1 = new DrawingShape.NonVisualDrawingShapeProperties() { TextBox = true };
-            Drawing.ShapeLocks shapeLocks1 = new Drawing.ShapeLocks() { NoChangeArrowheads = true };
+            DrawingXML.ShapeLocks shapeLocks1 = new DrawingXML.ShapeLocks() { NoChangeArrowheads = true };
 
             nonVisualDrawingShapeProperties1.Append(shapeLocks1);
 
-            DrawingShape.ShapeProperties shapeProperties1 = new DrawingShape.ShapeProperties() { BlackWhiteMode = Drawing.BlackWhiteModeValues.Auto };
+            DrawingShape.ShapeProperties shapeProperties1 = new DrawingShape.ShapeProperties() { BlackWhiteMode = DrawingXML.BlackWhiteModeValues.Auto };
 
-            Drawing.Transform2D transform2D1 = new Drawing.Transform2D();
-            Drawing.Offset offset1 = new Drawing.Offset() { X = 0L, Y = 0L };
-            Drawing.Extents extents1 = new Drawing.Extents() { Cx = 1280160L, Cy = 254000L };
+            DrawingXML.Transform2D transform2D1 = new DrawingXML.Transform2D();
+            DrawingXML.Offset offset1 = new DrawingXML.Offset() { X = 0L, Y = 0L };
+            DrawingXML.Extents extents1 = new DrawingXML.Extents() { Cx = 1327868L, Cy = 270345L };
 
             transform2D1.Append(offset1);
             transform2D1.Append(extents1);
 
-            Drawing.PresetGeometry presetGeometry1 = new Drawing.PresetGeometry() { Preset = Drawing.ShapeTypeValues.Rectangle };
-            Drawing.AdjustValueList adjustValueList1 = new Drawing.AdjustValueList();
+            DrawingXML.PresetGeometry presetGeometry1 = new DrawingXML.PresetGeometry() { Preset = DrawingXML.ShapeTypeValues.Rectangle };
+            DrawingXML.AdjustValueList adjustValueList1 = new DrawingXML.AdjustValueList();
 
             presetGeometry1.Append(adjustValueList1);
 
-            Drawing.SolidFill solidFill1 = new Drawing.SolidFill();
-            Drawing.RgbColorModelHex rgbColorModelHex1 = new Drawing.RgbColorModelHex() { Val = "FFFFFF" };
+            DrawingXML.SolidFill solidFill1 = new DrawingXML.SolidFill();
+            DrawingXML.RgbColorModelHex rgbColorModelHex1 = new DrawingXML.RgbColorModelHex() { Val = "FFFFFF" };
 
             solidFill1.Append(rgbColorModelHex1);
 
-            Drawing.Outline outline1 = new Drawing.Outline() { Width = 9525 };
+            DrawingXML.Outline outline1 = new DrawingXML.Outline() { Width = 9525 };
+            DrawingXML.NoFill noFill1 = new DrawingXML.NoFill();
+            DrawingXML.Miter miter1 = new DrawingXML.Miter() { Limit = 800000 };
+            DrawingXML.HeadEnd headEnd1 = new DrawingXML.HeadEnd();
+            DrawingXML.TailEnd tailEnd1 = new DrawingXML.TailEnd();
 
-            Drawing.SolidFill solidFill2 = new Drawing.SolidFill();
-            Drawing.RgbColorModelHex rgbColorModelHex2 = new Drawing.RgbColorModelHex() { Val = "000000" };
-
-            solidFill2.Append(rgbColorModelHex2);
-            Drawing.Miter miter1 = new Drawing.Miter() { Limit = 800000 };
-            Drawing.HeadEnd headEnd1 = new Drawing.HeadEnd();
-            Drawing.TailEnd tailEnd1 = new Drawing.TailEnd();
-
-            outline1.Append(solidFill2);
+            outline1.Append(noFill1);
             outline1.Append(miter1);
             outline1.Append(headEnd1);
             outline1.Append(tailEnd1);
@@ -599,12 +614,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             TextBoxContent textBoxContent1 = new TextBoxContent();
 
-            Paragraph paragraph2 = new Paragraph() { RsidParagraphAddition = "0054035D", RsidParagraphProperties = "0054035D", RsidRunAdditionDefault = "00D66A90", ParagraphId = "68496C98", TextId = "77777777" };
+            Paragraph paragraph2 = new Paragraph() { RsidParagraphAddition = "00DF7DCF", RsidParagraphProperties = "00DF7DCF", RsidRunAdditionDefault = "00DF7DCF", ParagraphId = "7DC6583C", TextId = "756111D6" };
 
-            ParagraphProperties paragraphProperties1 = new ParagraphProperties();
+            ParagraphProperties paragraphProperties2 = new ParagraphProperties();
+            SpacingBetweenLines spacingBetweenLines1 = new SpacingBetweenLines() { After = "0" };
             Justification justification1 = new Justification() { Val = JustificationValues.Right };
 
-            paragraphProperties1.Append(justification1);
+            paragraphProperties2.Append(spacingBetweenLines1);
+            paragraphProperties2.Append(justification1);
 
             Run run2 = new Run();
             Text text1 = new Text();
@@ -612,15 +629,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             run2.Append(text1);
 
-            paragraph2.Append(paragraphProperties1);
+            paragraph2.Append(paragraphProperties2);
             paragraph2.Append(run2);
 
             textBoxContent1.Append(paragraph2);
 
             textBoxInfo21.Append(textBoxContent1);
 
-            DrawingShape.TextBodyProperties textBodyProperties1 = new DrawingShape.TextBodyProperties() { Rotation = 0, Vertical = Drawing.TextVerticalValues.Horizontal, Wrap = Drawing.TextWrappingValues.Square, LeftInset = 91440, TopInset = 45720, RightInset = 91440, BottomInset = 45720, Anchor = Drawing.TextAnchoringTypeValues.Top, AnchorCenter = false };
-            Drawing.NoAutoFit noAutoFit1 = new Drawing.NoAutoFit();
+            DrawingShape.TextBodyProperties textBodyProperties1 = new DrawingShape.TextBodyProperties() { Rotation = 0, Vertical = DrawingXML.TextVerticalValues.Horizontal, Wrap = DrawingXML.TextWrappingValues.Square, LeftInset = 91440, TopInset = 45720, RightInset = 91440, BottomInset = 45720, Anchor = DrawingXML.TextAnchoringTypeValues.Top, AnchorCenter = false };
+            DrawingXML.NoAutoFit noAutoFit1 = new DrawingXML.NoAutoFit();
 
             textBodyProperties1.Append(noAutoFit1);
 
@@ -666,25 +683,27 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             Picture picture1 = new Picture();
 
             Shapetype shapetype1 = new Shapetype() { Id = "_x0000_t202", CoordinateSize = "21600,21600", OptionalNumber = 202, EdgePath = "m,l,21600r21600,l21600,xe" };
-            shapetype1.SetAttribute(new OpenXmlAttribute("w14", "anchorId", "http://schemas.microsoft.com/office/word/2010/wordml", "13D8579D"));
+            shapetype1.SetAttribute(new OpenXmlAttribute("w14", "anchorId", "http://schemas.microsoft.com/office/word/2010/wordml", "4E69D252"));
             Stroke stroke1 = new Stroke() { JoinStyle = StrokeJoinStyleValues.Miter };
-            DocumentFormat.OpenXml.Vml.Path path1 = new DocumentFormat.OpenXml.Vml.Path() { AllowGradientShape = true, ConnectionPointType = Office.ConnectValues.Rectangle };
+            Path path1 = new Path() { AllowGradientShape = true, ConnectionPointType = Office.ConnectValues.Rectangle };
 
             shapetype1.Append(stroke1);
             shapetype1.Append(path1);
 
-            Shape shape1 = new Shape() { Id = "Text Box 2", Style = "position:absolute;margin-left:0;margin-top:.4pt;width:100.8pt;height:20pt;z-index:251659264;visibility:visible;mso-wrap-style:square;mso-width-percent:0;mso-height-percent:0;mso-wrap-distance-left:9pt;mso-wrap-distance-top:3.6pt;mso-wrap-distance-right:9pt;mso-wrap-distance-bottom:3.6pt;mso-position-horizontal:left;mso-position-horizontal-relative:margin;mso-position-vertical:absolute;mso-position-vertical-relative:text;mso-width-percent:0;mso-height-percent:0;mso-width-relative:margin;mso-height-relative:margin;v-text-anchor:top", OptionalString = "_x0000_s1026", Type = "#_x0000_t202", EncodedPackage = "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\nLnhtbFBLBQYAAAAABAAEAPMAAACGBQAAAAA=\n" };
+            Shape shape1 = new Shape() { Id = "Text Box 2", Style = "position:absolute;margin-left:377pt;margin-top:-47.15pt;width:104.55pt;height:21.3pt;z-index:251659264;visibility:visible;mso-wrap-style:square;mso-width-percent:0;mso-height-percent:0;mso-wrap-distance-left:9pt;mso-wrap-distance-top:3.6pt;mso-wrap-distance-right:9pt;mso-wrap-distance-bottom:3.6pt;mso-position-horizontal:absolute;mso-position-horizontal-relative:margin;mso-position-vertical:absolute;mso-position-vertical-relative:text;mso-width-percent:0;mso-height-percent:0;mso-width-relative:margin;mso-height-relative:margin;v-text-anchor:top", OptionalString = "_x0000_s1026", Stroked = false, Type = "#_x0000_t202", EncodedPackage = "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\ncmV2LnhtbFBLBQYAAAAABAAEAPMAAACJBQAAAAA=\n" };
 
             TextBox textBox1 = new TextBox();
 
             TextBoxContent textBoxContent2 = new TextBoxContent();
 
-            Paragraph paragraph3 = new Paragraph() { RsidParagraphAddition = "0054035D", RsidParagraphProperties = "0054035D", RsidRunAdditionDefault = "00D66A90", ParagraphId = "68496C98", TextId = "77777777" };
+            Paragraph paragraph3 = new Paragraph() { RsidParagraphAddition = "00DF7DCF", RsidParagraphProperties = "00DF7DCF", RsidRunAdditionDefault = "00DF7DCF", ParagraphId = "7DC6583C", TextId = "756111D6" };
 
-            ParagraphProperties paragraphProperties2 = new ParagraphProperties();
+            ParagraphProperties paragraphProperties3 = new ParagraphProperties();
+            SpacingBetweenLines spacingBetweenLines2 = new SpacingBetweenLines() { After = "0" };
             Justification justification2 = new Justification() { Val = JustificationValues.Right };
 
-            paragraphProperties2.Append(justification2);
+            paragraphProperties3.Append(spacingBetweenLines2);
+            paragraphProperties3.Append(justification2);
 
             Run run3 = new Run();
             Text text2 = new Text();
@@ -692,13 +711,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 
             run3.Append(text2);
 
-            paragraph3.Append(paragraphProperties2);
+            paragraph3.Append(paragraphProperties3);
             paragraph3.Append(run3);
 
             textBoxContent2.Append(paragraph3);
 
             textBox1.Append(textBoxContent2);
-            DocumentFormat.OpenXml.Vml.Wordprocessing.TextWrap textWrap1 = new DocumentFormat.OpenXml.Vml.Wordprocessing.TextWrap() { AnchorX = DocumentFormat.OpenXml.Vml.Wordprocessing.HorizontalAnchorValues.Margin };
+            VMLWordProcessing.TextWrap textWrap1 = new VMLWordProcessing.TextWrap() { AnchorX = VMLWordProcessing.HorizontalAnchorValues.Margin };
 
             shape1.Append(textBox1);
             shape1.Append(textWrap1);
@@ -714,7 +733,57 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             run1.Append(runProperties1);
             run1.Append(alternateContent1);
 
+            SdtRun sdtRun1 = new SdtRun();
+
+            SdtProperties sdtProperties1 = new SdtProperties();
+            SdtAlias sdtAlias1 = new SdtAlias() { Val = "Document Date" };
+            Tag tag1 = new Tag() { Val = "DocumentDate" };
+            SdtId sdtId1 = new SdtId() { Val = 873500300 };
+            Lock lock1 = new Lock() { Val = LockingValues.SdtLocked };
+
+            SdtPlaceholder sdtPlaceholder1 = new SdtPlaceholder();
+            DocPartReference docPartReference1 = new DocPartReference() { Val = "078AEEA586B54232916C9BAA4198A250" };
+
+            sdtPlaceholder1.Append(docPartReference1);
+            DataBinding dataBinding1 = new DataBinding() { PrefixMappings = "xmlns:ns0=\'http://schemas.microsoft.com/office/2006/metadata/properties\' xmlns:ns1=\'http://www.w3.org/2001/XMLSchema-instance\' xmlns:ns2=\'http://schemas.microsoft.com/office/infopath/2007/PartnerControls\' xmlns:ns3=\'8c32b968-7bc5-4891-85d2-44af29f14654\' xmlns:ns4=\'http://schemas.microsoft.com/sharepoint/v3\' ", XPath = "/ns0:properties[1]/documentManagement[1]/ns4:DocumentDate[1]", StoreItemId = "{37A86F02-764B-4798-8B51-82D3D75D45C8}" };
+
+            SdtContentDate sdtContentDate1 = new SdtContentDate() { FullDate = System.Xml.XmlConvert.ToDateTime("2019-07-11T11:29:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind) };
+            DateFormat dateFormat1 = new DateFormat() { Val = "dd MMMM yyyy" };
+            LanguageId languageId1 = new LanguageId() { Val = "en-GB" };
+            SdtDateMappingType sdtDateMappingType1 = new SdtDateMappingType() { Val = DateFormatValues.DateTime };
+            Calendar calendar1 = new Calendar() { Val = CalendarValues.Gregorian };
+
+            sdtContentDate1.Append(dateFormat1);
+            sdtContentDate1.Append(languageId1);
+            sdtContentDate1.Append(sdtDateMappingType1);
+            sdtContentDate1.Append(calendar1);
+
+            sdtProperties1.Append(sdtAlias1);
+            sdtProperties1.Append(tag1);
+            sdtProperties1.Append(sdtId1);
+            sdtProperties1.Append(lock1);
+            sdtProperties1.Append(sdtPlaceholder1);
+            sdtProperties1.Append(dataBinding1);
+            sdtProperties1.Append(sdtContentDate1);
+            SdtEndCharProperties sdtEndCharProperties1 = new SdtEndCharProperties();
+
+            SdtContentRun sdtContentRun1 = new SdtContentRun();
+
+            Run run4 = new Run();
+            Text text3 = new Text();
+            text3.Text = "11 July 2019";
+
+            run4.Append(text3);
+
+            sdtContentRun1.Append(run4);
+
+            sdtRun1.Append(sdtProperties1);
+            sdtRun1.Append(sdtEndCharProperties1);
+            sdtRun1.Append(sdtContentRun1);
+
+            paragraph1.Append(paragraphProperties1);
             paragraph1.Append(run1);
+            paragraph1.Append(sdtRun1);
             return paragraph1;
         }
     }
