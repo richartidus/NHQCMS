@@ -67,6 +67,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     handler => handler.DocumentDate);
 
                 SetMetadataProperty(
+                    DateTime.UtcNow,
+                    MetadataHandler,
+                    handler => handler.CreatedDate);
+
+                SetMetadataProperty(
                     GetReleasability(),
                     MetadataHandler,
                     handler => handler.Releasability);

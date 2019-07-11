@@ -76,6 +76,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         void SetDocumentDate(DateTime date);
 
         /// <summary>
+        /// Sets the Created metadata.
+        /// </summary>
+        void SetCreatedDate(DateTime date);
+
+        /// <summary>
         /// Sets the Document References metadata.
         /// </summary>
         /// <param name="documentWithReferences">

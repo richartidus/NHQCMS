@@ -29,6 +29,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         private readonly IImsHeaderLogoFileService _imsHeaderLogoFileService;
 
         /// <summary>
+        /// Indicates whether the file is an existing draft.
+        /// </summary>
+        private readonly bool _isExistingDraft;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AdapterFactory"/> class.
         /// </summary>
         /// <param name="sharePointFile">SharePoint file containing metadata to be updated.</param>
@@ -39,6 +44,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             _sharePointFile = sharePointFile;
             _stream = stream;
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AdapterFactory"/> class.
+        /// </summary>
+        /// <param name="sharePointFile">SharePoint file containing metadata to be updated.</param>
+        /// <param name="stream">Steam of file containing metadata to be updated.</param>
+        /// <param name="imsHeaderLogoFileService">Service to work with <see cref="ImsHeaderLogo"/>s.</param>
+        /// <param name="isExistingDraft">Indicates whether the draft is an existing draft.</param>
+        public AdapterFactory(File sharePointFile, Stream stream, IImsHeaderLogoFileService imsHeaderLogoFileService, bool isExistingDraft)
+        {
+            _sharePointFile = sharePointFile;
+            _stream = stream;
+            _imsHeaderLogoFileService = imsHeaderLogoFileService;
+            _isExistingDraft = isExistingDraft;
+
         }
 
         /// <summary>
@@ -67,7 +88,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                     break;
                 case AdapterType.Wordprocessing:
                     var wordprocessingDocument = WordprocessingDocument.Open(_stream, true);
-                    adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService);
+                    adapter = new WordprocessingDocumentAdapter(wordprocessingDocument, _imsHeaderLogoFileService, _isExistingDraft);
                     break;
                 case AdapterType.Presentation:
                     var presentationDocument = PresentationDocument.Open(_stream, true);
