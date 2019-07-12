@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
@@ -285,12 +284,6 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 _documentsService.CheckUploadedFile(model.UploadedFile);
-                var fileExtension = Path.GetExtension(model.UploadedFile.FileName);
-
-                if (fileExtension.Equals(".doc") || fileExtension.Equals(".ppt") || fileExtension.Equals(".xls"))
-                {
-                    throw new InvalidFileTypeException($"Unsupported File Type, please save this file as a {fileExtension}x extension.");
-                }
 
                 var fileType = UnitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(model.UploadedFile.FileName);
                 _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), "Checked in via the NATO CMS.");
@@ -336,12 +329,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (InvalidFileTypeException exception)
             {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Document Not Checked In",
-                    Message = exception.Message
-                };
-                result = errorView.ErrorViewResult;
+                AddErrorToModelState<CheckInViewModel>(
+                    viewModel => viewModel.UploadedFile,
+                    exception.Message);
+                result = View("CheckIn", model);
             }
             catch (UnauthorizedAccessException exception)
             {
