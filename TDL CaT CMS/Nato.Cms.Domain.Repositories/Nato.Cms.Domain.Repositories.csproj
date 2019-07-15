@@ -225,6 +225,10 @@
     <Compile Include="Migrations\201907051429078_RemoveNumberFromChangeProposal.Designer.cs">
       <DependentUpon>201907051429078_RemoveNumberFromChangeProposal.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201907091042085_AddApprovingActivatingToAccount.cs" />
+    <Compile Include="Migrations\201907091042085_AddApprovingActivatingToAccount.Designer.cs">
+      <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -480,6 +484,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201907051429078_RemoveNumberFromChangeProposal.resx">
       <DependentUpon>201907051429078_RemoveNumberFromChangeProposal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201907091042085_AddApprovingActivatingToAccount.resx">
+      <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

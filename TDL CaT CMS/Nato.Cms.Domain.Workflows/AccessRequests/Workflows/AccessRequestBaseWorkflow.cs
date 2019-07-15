@@ -131,6 +131,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             // Mark the account as approved and awaiting activation.
             RequestAccount.Approved = true;
             RequestAccount.Status = AccountStatus.AwaitingActivation;
+            RequestAccount.ApprovingUser = invoker;
+            RequestAccount.ApprovedDate = DateTimeOffset.UtcNow;
             UnitOfWork.GetRepository<Account>().Save(RequestAccount);
 
             // Notify the Group Managers of the account's approval.
@@ -169,7 +171,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             }
 
             // Activate the account.
-            ActivateAccount();
+            ActivateAccount(invoker);
 
             // If this is a Head of Delegation account...
             if (RequestAccount.Role == AccountRole.HeadOfDelegation)
@@ -345,7 +347,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Activates an <see cref="Account"/> (and sends the user creation email if membership login does not exist).
         /// </summary>
-        protected void ActivateAccount()
+        protected void ActivateAccount(User invoker)
         {
             // Does the user have a Membership login?
             if (RequestUser.AspNetMembershipId == null)
@@ -382,6 +384,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             // Set account to activated.
             RequestAccount.Status = AccountStatus.Activated;
+            RequestAccount.ActivatingUser = invoker;
+            RequestAccount.ActivatedDate = DateTimeOffset.UtcNow;
 
             // Save the user and account.
             UnitOfWork.GetRepository<User>().Save(RequestUser);

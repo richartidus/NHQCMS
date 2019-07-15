@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             RequestAccount.Role = actualRole.Value;
 
             // Activate the account.
-            ActivateAccount();
+            ActivateAccount(invoker);
 
             // If this is a Group Manager account...
             if (RequestAccount.Role == AccountRole.GroupManager)

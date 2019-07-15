@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
@@ -78,6 +80,24 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets or sets the date when this <see cref="Account"/>s <see cref="AccountStatus"/> has been set to Activated.
+        /// </summary>
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}")]
+        public DateTimeOffset? ActivatedDate { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="User"/> identifier this <see cref="Account"/> has been activated by.
+        /// </summary>
+        public int? ActivatingUserId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the navigation property of the <see cref="User"/> this <see cref="Account"/>  has been activated by.
+        /// </summary>
+        [InverseProperty("ActivatingAccounts")]
+        public virtual User ActivatingUser { get; set; }
+
+
+        /// <summary>
         /// Gets or sets the role of the <see cref="Account"/> within the group.
         /// </summary>
         public AccountRole Role { get; set; }
@@ -86,6 +106,23 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets a value indicating whether this <see cref="Account"/> has been approved by the group's Head of Delegation.
         /// </summary>
         public bool Approved { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="User"/> identifier this <see cref="Account"/> has been approved by.
+        /// </summary>
+        public int? ApprovingUserId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the navigation property of the <see cref="User"/> this <see cref="Account"/>  has been approved by.
+        /// </summary>
+        [InverseProperty("ApprovingAccounts")]
+        public virtual User ApprovingUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets the date when this <see cref="Account"/> has been approved by the group's Head of Delegation.
+        /// </summary>
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}")]
+        public DateTimeOffset? ApprovedDate { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="Account"/> reason for requesting access to the group.
