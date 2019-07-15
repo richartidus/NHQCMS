@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.DocumentGenerationIndexViewModel
+﻿@model Nato.Cms.App.Web.Models.DocumentGeneration.IndexViewModel
 @{
     ViewBag.Title = "Create Document";
 }
@@ -12,26 +12,40 @@
 </div>
 
 <div class="row">
+
     <div class="col-sm-6">
-        <div id="group-panel" class="panel panel-primary">
+        <div id="document-scope-panel" class="panel panel-primary">
             <div class="panel-heading">
-                <span class="show heading-select">1) Select Group</span>
+                <span class="show heading-select">1) Create a NATO or meeting document</span>
+            </div>
+            <div class="panel-body">
+                <button id="select-meeting-document" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span>Create Meeting Document</button>
+                @if (Model.IsUserNatoStaff)
+                {
+                    <button id="select-nhq-document" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Create NATO Document</button>
+                }
+            </div>
+        </div>
+
+        <div id="group-panel" class="panel panel-default hide">
+            <div class="panel-heading">
+                <span class="show heading-select">2) Select Group</span>
                 <span class="hide heading-selected">
                     Selected Group: <strong class="header-variable"></strong>
                     <button id="group-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
                 </span>
             </div>
             <div class="list-group">
-                @foreach (var group in Model.AvailableGroups)
+                @foreach (var group in Model.UserGroups)
                 {
                     <a href="#" class="list-group-item group-item" data-groupid="@group.Id">@group.Name</a>
                 }
             </div>
         </div>
 
-        <div id="documentType-panel" class="panel panel-default">
+        <div id="documentType-panel" class="panel panel-default hide">
             <div class="panel-heading">
-                <span class="show heading-select">2) Select Document Type</span>
+                <span class="show heading-select">3) Select Document Type</span>
                 <span class="hide heading-selected">
                     Selected Document Type: <strong class="header-variable"></strong>
                     <button id="document-type-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
@@ -41,11 +55,27 @@
             </div>
             <div class="panel-body">Select a Group first.</div>
         </div>
+
+        <div id="nhq-document-type-panel" class="panel panel-default hide">
+            <div class="panel-heading">
+                <span class="show heading-select">2) Select Document Type</span>
+                <span class="hide heading-selected">
+                    Selected Document Type: <strong class="header-variable"></strong>
+                    <button id="nhq-document-type-change" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Change</button>
+                </span>
+            </div>
+            <div class="list-group">
+                @foreach (var document in Model.NhqDocumentTypes)
+                {
+                    <a href="#" class="list-group-item" data-documenttypeid="@document.Id">@document.Name</a>
+                }
+            </div>
+        </div>
     </div>
 
     <div class="col-sm-6">
         <div id="documentDetails-panel" class="panel panel-default">
-            <div class="panel-heading">3) Document Details</div>
+            <div class="panel-heading"><span id="step-number">3</span>) Document Details</div>
             <div class="panel-body">Select a Document Type first.</div>
         </div>
     </div>
@@ -68,9 +98,14 @@
                 inputs: {
                     groupPanelElement: $("#group-panel"),
                     groupChangeButton: $("#group-change"),
+                    selectMeetingDocumentButton: $("#select-meeting-document"),
+                    selectNhqDocumentButton: $("#select-nhq-document"),
                     documentTypePanelElement: $("#documentType-panel"),
                     documentTypeChangeButton: $("#document-type-change"),
                     documentDetailsPanelElement: $("#documentDetails-panel"),
+                    nhqDocumentTypePanelElement: $("#nhq-document-type-panel"),
+                    nhqDocumentTypeChangeButton: $("#nhq-document-type-change"),
+                    defaultGroupId: @Model.DefaultGroupId
                 }
             };
 
