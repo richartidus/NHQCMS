@@ -178,16 +178,17 @@
                         <tr>
                             <td>
                                 @Html.ActionLink(
-                        documentNumberChange.CurrentDocumentNumber,
-                        "Document",
-                        "Documents",
-                        new { id = documentNumberChange.DocumentId },
-                        null)
-                        </td>
-                        <td>@documentNumberChange.NewDocumentNumber</td>
-                        <td>@documentNumberChange.DocumentType</td>
-                    </tr>
-                }
+                                    documentNumberChange.CurrentDocumentNumber,
+                                    "Document",
+                                    "Documents",
+                                    new { id = documentNumberChange.DocumentId },
+                                    null
+                                )
+                            </td>
+                            <td>@documentNumberChange.NewDocumentNumber</td>
+                            <td>@documentNumberChange.DocumentType</td>
+                        </tr>
+                    }
                 </tbody>
             </table>
         }
