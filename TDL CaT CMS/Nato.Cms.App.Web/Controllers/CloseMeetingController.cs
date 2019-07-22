@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.CloseMeeting;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -189,11 +190,12 @@ namespace Nato.Cms.App.Web.Controllers
 
             viewModel.Meeting = meeting;
             viewModel.MeetingId = meeting.Id;
-            viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
             viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
             viewModel.ChangeProposalsWithNoMovementsThisMeeting = GetListOfChangeProposalsWithNoMovements(meeting);
             viewModel.ActionItemsWithDeadlinesBeforeMeetingClosedDate = GetActionItemsWithDeadlinesBeforeMeetingClosedDate(meeting);
+            viewModel.ActionsNotDiscussed = GetActionsNotDiscussed(meeting);
+            viewModel.AllReportActionsClosed = AreAllMeetingActionsDiscussed(id);
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
@@ -209,6 +211,22 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Gets the actions that have not been marked as discussed in a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> id to check.</param>
+        /// <returns>A list of actions that have yet to be discussed.</returns>
+        private IEnumerable<RecordActionPartialItemViewModel> GetActionsNotDiscussed(Meeting meeting)
+        {
+            var returnVal = GetRepository<RecordAction>()
+                .UnderlyingDbSet()
+                .Where(a => a.Status != DiscussionStatus.Discussed)
+                .ToList()
+                .Where(a => a.Meeting.Id == meeting.Id)
+                .Select(recordAction => new RecordActionPartialItemViewModel(recordAction));
+            return returnVal;
         }
 
         /// <summary>
