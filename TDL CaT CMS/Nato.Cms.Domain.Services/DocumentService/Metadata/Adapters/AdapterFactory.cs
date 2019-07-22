@@ -59,7 +59,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             _stream = stream;
             _imsHeaderLogoFileService = imsHeaderLogoFileService;
             _isExistingDraft = isExistingDraft;
-
         }
 
         /// <summary>
