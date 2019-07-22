@@ -10,7 +10,11 @@ This folder contains PowerShell scripts / modules for developers to use when wor
 
 ## Usage
 
-To use the cmdlets provided by these scripts a configuration file is required. The file must be stored in the `SolutionScripts` folder and be named `Private.ScriptConfiguration.xml`. A sample file is provided called `Private.ScriptConfiguration.xml`.
+To use the cmdlets provided by these scripts a configuration file is required. Copy the file 'Private.ScriptConfiguration.xml.sample' to 'Private.ScriptConfiguration.xml' within the 'SolutionScripts' folder and fill out the following values:
+
+- `TargetDatabaseName` set to `NAT001_{YOUR INITIALS HERE}_DEV`, replacing {YOUR INITIALS HERE} with your initials (e.g. NAT001_BN_DEV)
+- `TargetDatabaseDataFile` set to `C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\DATA\NAT001_{YOUR INITIALS HERE}_DEV.mdf`, replacing {YOUR INITIALS HERE} with your initials (e.g. C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\DATA\NAT001_BN_DEV.mdf)
+- `TargetDatabaseLogFile` set to `C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\DATA\NAT001_{YOUR INITIALS HERE}_DEV_Log.ldf`, replacing {YOUR INITIALS HERE} with your initials (e.g. C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\DATA\NAT001_BN_DEV_Log.ldf)
 
 To load the cmdlets provided in this folder:
 
