@@ -1,14 +1,15 @@
 # NATO - CMS
 
-The NATO Content Management System (CMS) is a ASP.NET web application that utilises SharePoint 2013 infrastructure to provide version control for the documentation supporting Configuration Items, such as Change Proposals with Comment Sheets, Information Papers and Working Papers. The CMS provides defined workflows to generate these documents and allows NATO members to manage these documents through meetings and voting workflows.
+The NATO Content Management System (CMS) is a ASP.NET web application that utilises SharePoint 2016 infrastructure to provide version control for the documentation supporting Configuration Items, such as Change Proposals with Comment Sheets, Information Papers and Working Papers. The CMS provides defined workflows to generate these documents and allows NATO members to manage these documents through meetings and voting workflows.
 
 ## Development Environment
 
 The following tooling/applications are required to build, run and test the project:
 
-- Visual Studio 2017 with C# 6.0, .NET Framework 4.5 with ASP.NET and IIS Express
+- Visual Studio 2017 with C# 6.0, .NET Framework 4.8 with ASP.NET and IIS Express
+- [Papercut](https://github.com/ChangemakerStudios/Papercut)
 - SQL Server 2016 (Provided by `DEV-MSSQL`)
-- SharePoint 2013 (Provided by `SP-NAT001-DEV`)
+- SharePoint 2016 (Provided by `SP16-NAT001-DEV`)
 
 ### NuGet Configuration
 
@@ -31,8 +32,8 @@ To add the nexus feed configuration the Visual Studio:
 Before you can build/test/run the project, you will need to configure the following files:
 
 - Copy the file 'Private.AppSettings.config.sample' to 'Private.AppSettings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
-  - `ROOT_URL` set to `http://localhost:50810/NATO CMS`
-  - `SHAREPOINT_NHQC3S_URL` set to `http://sp-nat001-dev/sites/XXX/NHQC3S` (where `XXX` is your initials)
+  - `ROOT_URL` set to `https://localhost:44300`
+  - `SHAREPOINT_NHQC3S_URL` set to `http://sp16-nat001-dev/NHQC3S`
   - `CMS_System_ACCOUNT_USERNAME` set to `cms@nato.systems.ltd`
   - `CMS_System_ACCOUNT_PASSWORD` set to `B0rw3ll!`
   - `LOG_FOLDER` set to `C:\Logs`
@@ -42,15 +43,16 @@ Before you can build/test/run the project, you will need to configure the follow
 - Copy the file 'Private.ConnectionStrings.config.sample' to 'Private.ConnectionStrings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
   - `CMS_DB_SERVER` set to `DEV-MSSQL`
   - `CMS_DB_NAME` set to `NAT001_XX_DEV` (where `XX` is your initials)
-  - `EXTRANET_DB_SERVER` set to `DEV-MSSQL`
+  - `EXTRANET_DB_SERVER` set to `SP16-NAT001-DEV`
+  - In the `ExtranetDirectory` connection string replace `Integrated Security=True` with `User Id=sa; Password=B0rw3ll!;`
 
 ### Solution Scripts
 
-To use the Package Manager Console cmdlets provided by the `SolutionScripts` project see `TDL CaT CMS\SolutionScripts\README.md`.
+To use the PowerShell cmdlets provided by the `SolutionScripts` project see `TDL CaT CMS\SolutionScripts\README.md`.
 
 ### Database Restoration
 
-Before running the CMS for the first time in development a database backup needs to be restored to the database configured in the 'Private.ConnectionStrings.config' file. This can be accomplished by using the `Restore-Database` Package Manager Console cmdlet. See the Solution Scripts section above for details on how to load the cmdlet.
+Before running the CMS for the first time in development a database backup needs to be restored to the database configured in the 'Private.ConnectionStrings.config' file. This can be accomplished by using the `Restore-Database` PowerShell cmdlet. See the Solution Scripts section above for details on how to load the cmdlet.
 
 ### How to update database backups
 
@@ -92,7 +94,7 @@ The `Nato.Cms.SharePointIntegration.Common` project requires Visual Studio envir
 
 #### SharePoint Solution
 
-The project's SharePoint Solution requires SharePoint 2013 to be installed locally on the developer's machine. As this is a major resource hog, the `DEV-SP13` Virtual Machine hosted on `WATCHKEEPER` provides a pre-configured development environment to carry out this development. Developers are able to use Remote Desktop to access this development environment using their Windows Credentials.
+The `CmsSharePointIntegration` project requires SharePoint 2016 to be installed locally on the development machine. As this is a major resource hog and changes the Windows system, a virtual machine should be created at `vmware.borwell.com` with SharePoint 2016 and Visual Studio installed on it.
 
 ### How to test
 
@@ -104,23 +106,23 @@ The project utilises the Unit Test Framework provided by .NET Framework. Visual 
 
 Details on how to perform the FAT are described in `doc/TEST_ACCEPTANCE.md`.
 
-The testing environment hosted on `SP-NAT001-STAGE` provides a replicated environment of the customer's production environment. It has been initialised with an actual dataset provided by the customer, which allows them to evaluate new releases of the project before it is installed in their own production environment.
+The testing environment hosted on `SP16-NAT001-STG` provides a replicated environment of the customer's production environment. It has been initialised with an actual dataset provided by the customer, which allows them to evaluate new releases of the project before it is installed in their own production environment.
 
 Details on how to deploy a release of the project are described in the `How to deploy to staging` section.
 
 The testing environment can be accessed internally at:
 
-- [http://sp-nat001-stage:8080/nato/cms](http://sp-nat001-stage:8080/nato/cms)
+- [https://sp16-nat001-stg:4434/nato/cms](https://sp16-nat001-stg:4434/nato/cms)
 
 ### How to run
 
 The project can be run locally using Visual Studio's built-in tooling.
 
-The master environment hosted on `SP-NAT001-DEV` is automatically updated by Jenkins CI with the latest version of the project that is available in the `master` branch.
+The master environment hosted on `SP16-NAT001-DEV` is automatically updated by Jenkins CI with the latest version of the project that is available in the `master` branch.
 
 The master environment can be accessed at:
 
-- Internal: [http://sp-nat001-dev:8080/nato/cms](http://nat001-master:8080/nato/cms)
+- Internal: [https://sp16-nat001-dev:4434/nato/cms](https://sp16-nat001-dev:4434/nato/cms)
 - External: [https://customers-dev.borwell.com/nato/cms](https://customers-dev.borwell.com/nato/cms)
 
 ### How to install
@@ -129,22 +131,20 @@ Details on how to install the project are described in `doc/GUIDE_INSTALL.md`
 
 ## Staging Environment
 
-The staging environment hosted on `SP-NAT001-STAGE` provides a replicated environment of the customer's production environment. It has been initialised with an actual dataset provided by the customer, which allows them to evaluate new releases of the project before it is installed in their own production environment.
+The staging environment hosted on `SP16-NAT001-STG` provides a replicated environment of the customer's production environment. It has been initialised with an actual dataset provided by the customer, which allows them to evaluate new releases of the project before it is installed in their own production environment.
 
 The staging environment can be accessed at:
 
-- Internal: [http://sp-nat001-stage:8080/nato/cms](http://sp-nat001-stage:8080/nato/cms)
+- Internal: [https://sp16-nat001-stg:4434/nato/cms](https://sp16-nat001-stg:4434/nato/cms)
 - External: [https://customers.borwell.com/nato/cms](https://customers.borwell.com/nato/cms)
 
 ### How to deploy to staging
 
-The Virtual Machine `SP-NAT001-STAGE` hosted on `ESXI-NATO` hosts the staging environment for this project.
+The Virtual Machine `SP16-NAT001-STG` hosted on `WATCHKEEPER` hosts the staging environment for this project.
 
 Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release building is an automated process performed by the Jenkins CI job.
 
-Before generating a release, log into `ESXI-NATO` (using the username `root` and standard borwell password) and create a snapshot of the current system state (label the snapshot `BEFORE-vX.Y.Z` where `X.Y.Z` is the release version that you are about to deploy).
-
-Once the snapshot has been created you may choose to restore the Virtual Machine to the initial `READY` snapshot, as this will restore the Virtual Machine to a state where the database has been initialised but has no modifications applied.
+Before generating a release, log into `vmware.borwell.com` and create a snapshot of the current state of `SP16-NAT001-STG` (label the snapshot `BEFORE-vX.Y.Z` where `X.Y.Z` is the release version that you are about to deploy).
 
 To create a release branch, first ensure that you have updated to the branch that you want to create a release from (usually from the `master` branch), have pulled any changes and have no files locally to commit and/or push. Then navigate to the `Tools` folder, open a PowerShell prompt and run the following command:
 
