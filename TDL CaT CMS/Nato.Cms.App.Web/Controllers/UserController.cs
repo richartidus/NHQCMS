@@ -505,6 +505,17 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
                     result = View(model);
                 }
+                catch (ClientRequestException)
+                {
+                    var error = new ErrorAlertView
+                    {
+                        Title = "Server Error",
+                        Message = "The Sharepoint server is not available",
+                        Description = "Please try again later. If the error persists over a long period of time please contact the NHQC3S CMS Administrator."
+                    };
+
+                    result = error.ErrorViewResult;
+                }
             }
 
             return result;
