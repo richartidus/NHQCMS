@@ -54,6 +54,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers
         }
 
         /// <summary>
+        /// Gets or sets the Created metadata.
+        /// </summary>
+        private DateTime _createdDate;
+
+        /// <summary>
+        /// Gets or sets the Created metadata.
+        /// </summary>
+        public virtual DateTime CreatedDate
+        {
+            get
+            {
+                return _createdDate;
+            }
+
+            set
+            {
+                _createdDate = value;
+                MetadataAdapter.SetCreatedDate(value);
+            }
+        }
+
+        /// <summary>
         /// Gets the adapter to use when reading / writing metadata.
         /// </summary>
         protected IMetadataAdapter MetadataAdapter { get; }

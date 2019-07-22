@@ -48,6 +48,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="WordprocessingDocumentAdapter"/> class.
+        /// </summary>
+        /// <param name="document">Document containing metadata to work with.</param>
+        /// <param name="imsHeaderLogoFileService">
+        /// Service to use when working with <see cref="ImsHeaderLogo"/>s.
+        /// </param>
+        /// <param name="isExistingDraft">
+        /// Indicates whether the draft exists.
+        /// </param>
+        public WordprocessingDocumentAdapter(
+            WordprocessingDocument document,
+            IImsHeaderLogoFileService imsHeaderLogoFileService,
+            bool isExistingDraft)
+            : base(document)
+        {
+            _imsHeaderLogoFileService = imsHeaderLogoFileService;
+            IsExistingDraft = isExistingDraft;
+        }
+
+        /// <summary>
         /// Gets a value indicating whether the adapter modifies the stream.
         /// </summary>
         public bool ModifiesStream => true;

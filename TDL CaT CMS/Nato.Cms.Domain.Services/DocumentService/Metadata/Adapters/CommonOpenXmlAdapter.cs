@@ -27,6 +27,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         private readonly XDocumentElementDictionary _serverProperties;
 
         /// <summary>
+        /// Gets or sets a value indicating whether the draft is an existing draft.
+        /// </summary>
+        public bool IsExistingDraft { get; set; }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CommonOpenXmlAdapter{TOpenXmlPackage}"/> class.
         /// </summary>
         /// <param name="package"><see cref="OpenXmlPackage"/> containing metadata to update.</param>
@@ -142,6 +147,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         public virtual void SetDocumentDate(DateTime date)
         {
             SetServerProperty("DocumentDate", date.ToString("s") + "Z");
+        }
+
+        /// <summary>
+        /// Sets the Created metadata.
+        /// </summary>
+        public virtual void SetCreatedDate(DateTime date)
+        {
+            if (!IsExistingDraft)
+            {
+                Package.PackageProperties.Created = date;
+            }
         }
 
         /// <summary>

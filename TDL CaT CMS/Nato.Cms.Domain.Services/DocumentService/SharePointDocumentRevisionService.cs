@@ -241,7 +241,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             try
             {
                 var revisionStream = sharePointFile.LoadToMemoryStream();
-                var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
+                var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService, DraftExists(revision));
                 var metadataAdapter = adapterFactory.GetAdapter();
                 var metadataSyncFactory = new MetadataSyncFactory(revision, metadataAdapter);
                 var metadataSync = metadataSyncFactory.GetMetadataSync();

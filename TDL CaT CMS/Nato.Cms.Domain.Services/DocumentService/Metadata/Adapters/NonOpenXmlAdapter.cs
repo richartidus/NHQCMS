@@ -198,6 +198,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Sets the Created metadata.
+        /// </summary>
+        public void SetCreatedDate(DateTime date)
+        {
+            // Do nothing; not stored in SharePoint metadata.
+        }
+
+        /// <summary>
         /// Update the page count.
         /// </summary>
         public void UpdatePageCount()
