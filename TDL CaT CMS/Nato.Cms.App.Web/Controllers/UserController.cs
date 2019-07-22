@@ -511,7 +511,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         Title = "Server Error",
                         Message = "The Sharepoint server is not available",
-                        Description = "Please try again later. If the Error persists over a long period of time please contact the NHQC3S CMS Administrator."
+                        Description = "Please try again later. If the error persists over a long period of time please contact the NHQC3S CMS Administrator."
                     };
 
                     result = error.ErrorViewResult;
