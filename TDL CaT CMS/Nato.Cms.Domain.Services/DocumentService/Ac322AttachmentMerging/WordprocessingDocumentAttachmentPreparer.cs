@@ -733,57 +733,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             run1.Append(runProperties1);
             run1.Append(alternateContent1);
 
-            SdtRun sdtRun1 = new SdtRun();
-
-            SdtProperties sdtProperties1 = new SdtProperties();
-            SdtAlias sdtAlias1 = new SdtAlias() { Val = "Document Date" };
-            Tag tag1 = new Tag() { Val = "DocumentDate" };
-            SdtId sdtId1 = new SdtId() { Val = 873500300 };
-            Lock lock1 = new Lock() { Val = LockingValues.SdtLocked };
-
-            SdtPlaceholder sdtPlaceholder1 = new SdtPlaceholder();
-            DocPartReference docPartReference1 = new DocPartReference() { Val = "078AEEA586B54232916C9BAA4198A250" };
-
-            sdtPlaceholder1.Append(docPartReference1);
-            DataBinding dataBinding1 = new DataBinding() { PrefixMappings = "xmlns:ns0=\'http://schemas.microsoft.com/office/2006/metadata/properties\' xmlns:ns1=\'http://www.w3.org/2001/XMLSchema-instance\' xmlns:ns2=\'http://schemas.microsoft.com/office/infopath/2007/PartnerControls\' xmlns:ns3=\'8c32b968-7bc5-4891-85d2-44af29f14654\' xmlns:ns4=\'http://schemas.microsoft.com/sharepoint/v3\' ", XPath = "/ns0:properties[1]/documentManagement[1]/ns4:DocumentDate[1]", StoreItemId = "{37A86F02-764B-4798-8B51-82D3D75D45C8}" };
-
-            SdtContentDate sdtContentDate1 = new SdtContentDate() { FullDate = System.Xml.XmlConvert.ToDateTime("2019-07-11T11:29:00Z", System.Xml.XmlDateTimeSerializationMode.RoundtripKind) };
-            DateFormat dateFormat1 = new DateFormat() { Val = "dd MMMM yyyy" };
-            LanguageId languageId1 = new LanguageId() { Val = "en-GB" };
-            SdtDateMappingType sdtDateMappingType1 = new SdtDateMappingType() { Val = DateFormatValues.DateTime };
-            Calendar calendar1 = new Calendar() { Val = CalendarValues.Gregorian };
-
-            sdtContentDate1.Append(dateFormat1);
-            sdtContentDate1.Append(languageId1);
-            sdtContentDate1.Append(sdtDateMappingType1);
-            sdtContentDate1.Append(calendar1);
-
-            sdtProperties1.Append(sdtAlias1);
-            sdtProperties1.Append(tag1);
-            sdtProperties1.Append(sdtId1);
-            sdtProperties1.Append(lock1);
-            sdtProperties1.Append(sdtPlaceholder1);
-            sdtProperties1.Append(dataBinding1);
-            sdtProperties1.Append(sdtContentDate1);
-            SdtEndCharProperties sdtEndCharProperties1 = new SdtEndCharProperties();
-
-            SdtContentRun sdtContentRun1 = new SdtContentRun();
-
-            Run run4 = new Run();
-            Text text3 = new Text();
-            text3.Text = "11 July 2019";
-
-            run4.Append(text3);
-
-            sdtContentRun1.Append(run4);
-
-            sdtRun1.Append(sdtProperties1);
-            sdtRun1.Append(sdtEndCharProperties1);
-            sdtRun1.Append(sdtContentRun1);
-
             paragraph1.Append(paragraphProperties1);
             paragraph1.Append(run1);
-            paragraph1.Append(sdtRun1);
             return paragraph1;
         }
     }
