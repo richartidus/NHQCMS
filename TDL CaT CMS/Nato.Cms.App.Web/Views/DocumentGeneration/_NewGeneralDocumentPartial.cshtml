@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.NewDocument.NewGeneralDocumentViewModel
+@model Nato.Cms.App.Web.Models.NewDocument.NewGeneralDocumentViewModel
 <div id="createDocument">
     @{
         // ID for the Ajax form; is used when re-loading the form to work out where to put the returned HTML and for
@@ -233,7 +233,8 @@
         $(".datepicker").datetimepicker({
             format: "DD/MM/YYYY",
             allowInputToggle: true,
-            useCurrent: false
+            useCurrent: false,
+            useStrict: true,
         });
 
         assignInputsToGlobals();
