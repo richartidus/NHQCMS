@@ -210,6 +210,7 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="start">The start date.</param>
         /// <param name="end">The end date.</param>
+        /// <exception cref="ArgumentException">Thrown when the start date is greater than the end date.</exception>
         public void ChangesDates(DateTime start, DateTime end)
         {
             if (start <= end)
