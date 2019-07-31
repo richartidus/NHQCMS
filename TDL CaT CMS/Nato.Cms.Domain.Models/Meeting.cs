@@ -212,7 +212,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="end">The end date.</param>
         public void ChangesDates(DateTime start, DateTime end)
         {
-            if (start < end)
+            if (start <= end)
             {
                 Start = start;
                 End = end;
