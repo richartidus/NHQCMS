@@ -375,6 +375,30 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
+        /// Ensure that if <see cref="Meeting.ChangesDates(DateTime, DateTime)"/> is called with a start date
+        /// that is greater than the end date, that an <see cref="ArgumentException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void ChangeDates_StartDateGreaterThanEndDate_Throws()
+        {
+            var startEnd = new DateTime(1999, 1, 1);
+            var newMeeting = new Meeting(42, startEnd, startEnd, TdlCaT);
+
+            var start = new DateTime(2000, 1, 1);
+            var end = new DateTime(1999, 1, 1);
+
+            try
+            {
+                newMeeting.ChangesDates(start, end);
+                Assert.Fail();
+            }
+            catch (ArgumentException)
+            {
+                // Test passed, nothing to do here.
+            }
+        }
+
+        /// <summary>
         /// Helper method that asserts the creation of the meeting fails
         /// </summary>
         /// <param name="group">Group meeting is for</param>
