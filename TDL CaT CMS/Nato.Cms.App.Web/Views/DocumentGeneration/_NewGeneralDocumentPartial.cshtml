@@ -31,7 +31,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.DateOfDocument, new { @class = "col-sm-3 control-label" })
             <div class="col-sm-9">
-                @Html.TextBoxFor(model => model.DateOfDocument, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker" })
+                @Html.TextBoxFor(model => model.DateOfDocument, "{0:dd/MM/yyyy}", new { @class = "form-control datepicker", autocomplete = "off" })
                 @Html.ValidationMessageFor(model => model.DateOfDocument)
             </div>
         </div>
