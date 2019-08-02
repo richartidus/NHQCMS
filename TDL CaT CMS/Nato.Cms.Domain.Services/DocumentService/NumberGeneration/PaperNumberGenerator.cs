@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         /// <summary>
         /// Sets the title of the paper to generate the number for.
         /// </summary>
-        /// <param name="title">Title of the papaer.</param>
+        /// <param name="title">Title of the paper.</param>
         /// <returns>Update number generator.</returns>
         public PaperNumberGenerator SetTitle(string title)
         {
@@ -136,16 +136,44 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         /// <returns>Next paper sequence</returns>
         private int GetNextPaperSequenceNumber()
         {
-            var currentPaperNumber = GetRepository<Document>().Get(
+            var nextPaperSequenceNumber = 1;
+            var documents = GetRepository<Document>().Get(
                 document =>
-                    document.Type.Id == _paperType.Id
-                    && document.Originator.Id == Originator.Id
-                    &&
-                    document.Revisions.Count(
-                        revision => revision.Meeting.Id == Meeting.Id && revision.RevisionNumber == 0) > 0)
-                .Count();
+                    document.Type.Id == _paperType.Id &&
+                    document.Originator.Id == Originator.Id &&
+                    document.Revisions
+                        .Any(revision => revision.Meeting.Id == Meeting.Id));
 
-            return currentPaperNumber + 1;
+            var currentDraftPapers = documents
+                    .SelectMany(document => document.Revisions
+                        .Where(revision => revision.Status == RevisionStatus.Draft));
+
+            var currentPublishedPapers = documents
+                    .SelectMany(document => document.Revisions
+                        .Where(revision => revision.Status == RevisionStatus.Approved));
+
+            var currentDraftPaperNumber = 0;
+            if (currentDraftPapers.Any())
+            {
+                currentDraftPaperNumber = (int)currentDraftPapers.Max(paper => paper.Document.SequenceNumber);
+            }
+
+            var currentPublishedPaperNumber = 0;
+            if (currentPublishedPapers.Any())
+            {
+                currentPublishedPaperNumber = (int)currentPublishedPapers.Max(paper => paper.Document.SequenceNumber);
+            }
+
+            if (currentPublishedPaperNumber > currentDraftPaperNumber)
+            {
+                nextPaperSequenceNumber = currentPublishedPaperNumber + 1;
+            }
+            else
+            {
+                nextPaperSequenceNumber = currentDraftPaperNumber + 1;
+            }
+
+            return nextPaperSequenceNumber;
         }
     }
 }
