@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void RevalidatingExistingMeetingPassesNoDateChange_Test()
         {
-            var meetingToChange = ExistingMeetings.Where(meeting => meeting.Number == 1).FirstOrDefault();
+            var meetingToChange = ExistingMeetings.FirstOrDefault(meeting => meeting.Number == 1);
 
             if (meetingToChange != null)
             {
@@ -207,7 +207,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void RevalidatingExistingMeetingPassesDateChanges_Test()
         {
-            var meetingToChange = ExistingMeetings.Where(meeting => meeting.Number == 1).FirstOrDefault();
+            var meetingToChange = ExistingMeetings.FirstOrDefault(meeting => meeting.Number == 1);
 
             if (meetingToChange != null)
             {
@@ -229,7 +229,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void RevalidatingExistingMeetingDateClashFails_Test()
         {
-            var meetingToChange = ExistingMeetings.Where(meeting => meeting.Number == 1).FirstOrDefault();
+            var meetingToChange = ExistingMeetings.FirstOrDefault(meeting => meeting.Number == 1);
 
             if (meetingToChange != null)
             {
@@ -328,7 +328,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void MeetingWithinAMeetingScenarioFails_Test()
         {
-            var innerMeeting = ExistingMeetings.Where(m => m.Number == 2).FirstOrDefault();
+            var innerMeeting = ExistingMeetings.FirstOrDefault(m => m.Number == 2);
 
             if (innerMeeting != null)
             {
@@ -351,6 +351,50 @@ namespace Nato.Cms.Domain.Models.Tests
             else
             {
                 Assert.Inconclusive("No inner meeting found to carry out test");
+            }
+        }
+
+        /// <summary>
+        /// Ensure that if <see cref="Meeting.ChangesDates(DateTime, DateTime)"/> is called with the
+        /// same date, that no <see cref="ArgumentException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void ChangeDates_SameDate_DoesNotThrow()
+        {
+            var startEnd = new DateTime(1999, 1, 1);
+            var newMeeting = new Meeting(42, startEnd, startEnd, TdlCaT);
+
+            try
+            {
+                newMeeting.ChangesDates(startEnd, startEnd);
+            }
+            catch (ArgumentException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        /// <summary>
+        /// Ensure that if <see cref="Meeting.ChangesDates(DateTime, DateTime)"/> is called with a start date
+        /// that is greater than the end date, that an <see cref="ArgumentException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void ChangeDates_StartDateGreaterThanEndDate_Throws()
+        {
+            var startEnd = new DateTime(1999, 1, 1);
+            var newMeeting = new Meeting(42, startEnd, startEnd, TdlCaT);
+
+            var start = new DateTime(2000, 1, 1);
+            var end = new DateTime(1999, 1, 1);
+
+            try
+            {
+                newMeeting.ChangesDates(start, end);
+                Assert.Fail();
+            }
+            catch (ArgumentException)
+            {
+                // Test passed, nothing to do here.
             }
         }
 

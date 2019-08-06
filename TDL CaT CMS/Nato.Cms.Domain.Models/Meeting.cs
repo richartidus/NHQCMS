@@ -210,17 +210,16 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="start">The start date.</param>
         /// <param name="end">The end date.</param>
+        /// <exception cref="ArgumentException">Thrown when the start date is greater than the end date.</exception>
         public void ChangesDates(DateTime start, DateTime end)
         {
-            if (start < end)
-            {
-                Start = start;
-                End = end;
-            }
-            else
+            if (start > end)
             {
                 throw new ArgumentException("Start date cannot be set to after end date");
             }
+
+            Start = start;
+            End = end;
         }
 
         /// <summary>
