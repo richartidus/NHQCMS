@@ -1,6 +1,10 @@
-﻿using Microsoft.SharePoint;
+﻿using Microsoft.Office.Word.Server.Conversions;
+using Microsoft.Office.Word.Server.Service;
+using Microsoft.SharePoint;
 using Nato.Cms.SharePointIntegration.Exceptions;
 using Nato.Cms.SharePointIntegration.Services;
+using System;
+using System.Linq;
 
 namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEventReceiver
 {
@@ -48,8 +52,12 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
             var itemFile = eventProperties.ListItem.File;
             if (SpFileDocumentConverter.CanConvertFile(itemFile))
             {
+                // Create the SyncConverter that will process the PDF conversion.
                 var userToken = eventProperties.OriginatingUserToken;
-                var fileConverter = new SpFileDocumentConverter(itemFile, eventProperties.OriginatingUserToken);
+                var wordServiceApplicationProxy = GetWordServiceApplicationProxy(eventProperties.Site);
+                var syncConverter = GetSyncConverter(userToken, wordServiceApplicationProxy);
+
+                var fileConverter = new SpFileDocumentConverter(itemFile, syncConverter);
 
                 var pdfStream = fileConverter.ConvertToPdf();
                 var pdfUrl = fileConverter.GenerateUrlForPdf();
@@ -57,6 +65,44 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
                 var createdPdfFile = eventProperties.List.RootFolder.Files.Add(pdfUrl, pdfStream);
                 CopyCmsProperties(itemFile, createdPdfFile);
             }
+        }
+
+        /// <summary>
+        /// Gets a <see cref="WordServiceApplicationProxy"/> for a <see cref="SPSite"/>.
+        /// </summary>
+        /// <param name="site">Site to get the proxy from.</param>
+        /// <returns>Found proxy.</returns>
+        private static WordServiceApplicationProxy GetWordServiceApplicationProxy(SPSite site)
+        {
+            var wordServiceApplicationProxy = site
+                .WebApplication
+                .ServiceApplicationProxyGroup
+                .Proxies
+                .OfType<WordServiceApplicationProxy>()
+                .FirstOrDefault();
+
+            if (wordServiceApplicationProxy == null)
+            {
+                throw new Exception($"Unable to find a {nameof(WordServiceApplicationProxy)} on site at '{site.Url}'");
+            }
+
+            return wordServiceApplicationProxy;
+        }
+
+        /// <summary>
+        /// Creates a new instance of SyncConverter that runs in the context of the passed user token.
+        /// </summary>
+        /// <param name="userToken">SharePoint user token to run the SyncConverter with.</param>
+        /// <param name="wordServiceApplicationProxy">Proxy to the word service application that will perform conversions.</param>
+        /// <returns>Initialised instance of SyncConverter for passed token.</returns>
+        private static SyncConverter GetSyncConverter(SPUserToken userToken, WordServiceApplicationProxy wordServiceApplicationProxy)
+        {
+            var syncConverter = new SyncConverter(wordServiceApplicationProxy)
+            {
+                UserToken = userToken
+            };
+
+            return syncConverter;
         }
 
         /// <summary>
