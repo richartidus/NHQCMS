@@ -145,6 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             viewModel.PermissionsMatrix.Headers = GetGlobalPermissionMatrixHeaders();
             viewModel.PermissionsMatrix.Rows = GetPermissionMatrixRows(viewModel.PermissionsMatrix.Headers);
+            viewModel.IsSuperUser = GetCurrentUser().SuperUser;
 
             return viewModel;
         }
