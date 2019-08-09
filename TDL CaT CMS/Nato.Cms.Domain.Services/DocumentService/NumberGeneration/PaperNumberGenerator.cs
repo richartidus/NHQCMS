@@ -141,36 +141,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
                 document =>
                     document.Type.Id == _paperType.Id &&
                     document.Originator.Id == Originator.Id &&
-                    document.Revisions
-                        .Any(revision => revision.Meeting.Id == Meeting.Id));
+                    document.Revisions.Any(revision => revision.Meeting.Id == Meeting.Id));
 
-            var currentDraftPapers = documents
+            var currentPapers = documents
                     .SelectMany(document => document.Revisions
-                        .Where(revision => revision.Status == RevisionStatus.Draft));
+                        .Where(revision => revision.Status != RevisionStatus.Withdrawn));
 
-            var currentPublishedPapers = documents
-                    .SelectMany(document => document.Revisions
-                        .Where(revision => revision.Status == RevisionStatus.Approved));
-
-            var currentDraftPaperNumber = 0;
-            if (currentDraftPapers.Any())
+            if (currentPapers.Any())
             {
-                currentDraftPaperNumber = (int)currentDraftPapers.Max(paper => paper.Document.SequenceNumber);
-            }
-
-            var currentPublishedPaperNumber = 0;
-            if (currentPublishedPapers.Any())
-            {
-                currentPublishedPaperNumber = (int)currentPublishedPapers.Max(paper => paper.Document.SequenceNumber);
-            }
-
-            if (currentPublishedPaperNumber > currentDraftPaperNumber)
-            {
-                nextPaperSequenceNumber = currentPublishedPaperNumber + 1;
-            }
-            else
-            {
-                nextPaperSequenceNumber = currentDraftPaperNumber + 1;
+                nextPaperSequenceNumber += (int)currentPapers.Max(revision => revision.Document.SequenceNumber);
             }
 
             return nextPaperSequenceNumber;
