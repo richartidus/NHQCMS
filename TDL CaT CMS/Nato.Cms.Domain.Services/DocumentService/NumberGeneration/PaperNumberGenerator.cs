@@ -137,19 +137,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         private int GetNextPaperSequenceNumber()
         {
             var nextPaperSequenceNumber = 1;
-            var documents = GetRepository<Document>().Get(
+            var revisions = GetRepository<Document>().Get(
                 document =>
                     document.Type.Id == _paperType.Id &&
                     document.Originator.Id == Originator.Id &&
-                    document.Revisions.Any(revision => revision.Meeting.Id == Meeting.Id));
+                    document.Revisions.Any(revision => revision.Meeting.Id == Meeting.Id))
+                .SelectMany(document => document.Revisions);
 
-            var currentPapers = documents
-                    .SelectMany(document => document.Revisions
-                        .Where(revision => revision.Status != RevisionStatus.Withdrawn));
-
-            if (currentPapers.Any())
+            if (revisions.Any())
             {
-                nextPaperSequenceNumber += (int)currentPapers.Max(revision => revision.Document.SequenceNumber);
+                nextPaperSequenceNumber += (int)revisions.Max(revision => revision.Document.SequenceNumber);
             }
 
             return nextPaperSequenceNumber;
