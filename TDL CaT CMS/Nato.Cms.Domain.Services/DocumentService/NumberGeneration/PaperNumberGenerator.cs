@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         /// <summary>
         /// Sets the title of the paper to generate the number for.
         /// </summary>
-        /// <param name="title">Title of the papaer.</param>
+        /// <param name="title">Title of the paper.</param>
         /// <returns>Update number generator.</returns>
         public PaperNumberGenerator SetTitle(string title)
         {
@@ -136,16 +136,20 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
         /// <returns>Next paper sequence</returns>
         private int GetNextPaperSequenceNumber()
         {
-            var currentPaperNumber = GetRepository<Document>().Get(
+            var nextPaperSequenceNumber = 1;
+            var revisions = GetRepository<Document>().Get(
                 document =>
-                    document.Type.Id == _paperType.Id
-                    && document.Originator.Id == Originator.Id
-                    &&
-                    document.Revisions.Count(
-                        revision => revision.Meeting.Id == Meeting.Id && revision.RevisionNumber == 0) > 0)
-                .Count();
+                    document.Type.Id == _paperType.Id &&
+                    document.Originator.Id == Originator.Id &&
+                    document.Revisions.Any(revision => revision.Meeting.Id == Meeting.Id))
+                .SelectMany(document => document.Revisions);
 
-            return currentPaperNumber + 1;
+            if (revisions.Any())
+            {
+                nextPaperSequenceNumber += (int)revisions.Max(revision => revision.Document.SequenceNumber);
+            }
+
+            return nextPaperSequenceNumber;
         }
     }
 }
