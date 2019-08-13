@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Common.Helpers;
@@ -99,11 +100,24 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 try
                 {
-                    var user = accountToDelete.User;
+                    var outgoingUser = accountToDelete.User;
+
                     DeleteAccount(accountToDelete);
                     userAccount.Role = AccountRole.HeadOfDelegation;
                     UnitOfWork.GetRepository<Account>().Save(userAccount);
-                    NotifyUserOfAccountRoleChange(userAccount, user, AccountRole.HeadOfDelegation);
+
+                    NotifyUserOfAccountRoleChange(userAccount, outgoingUser, AccountRole.HeadOfDelegation);
+
+                    var accountsToNotify = UnitOfWork.GetRepository<Account>()
+                        .Get(account => account.Group.Id == userAccount.Group.Id
+                            && (account.User.Nationality.Id == userAccount.User.Nationality.Id
+                            || (account.User.Nationality.Id != userAccount.User.Nationality.Id
+                                && account.Role == AccountRole.GroupManager)));
+
+                    foreach (var recipient in accountsToNotify)
+                    {
+                        NotifyUsersOfHodChange(recipient, outgoingUser, userAccount.User);
+                    }
 
                     transaction.Commit();
                 }
@@ -240,6 +254,25 @@ namespace Nato.Cms.Domain.Services.EntityServices
             var notificationMessage =
                 $"Your account role has been changed to {EnumHelper.GetValueDisplayName<AccountRole>(role)}" +
                 $" by {responsibleUser.DisplayName} for group {account.Group.Name}.";
+
+            _notificationService.SendNotification(
+                account.User,
+                account.Group,
+                Notification.Categories.Information,
+                notificationMessage);
+        }
+
+        /// <summary>
+        /// Notifies a <see cref="User"/> that the HoD for a Nation has changed.
+        /// </summary>
+        /// <param name="account">The <see cref="User"/> the account belongs to.</param>
+        /// <param name="outgoingHod">The <see cref="User"/> that is leaving the <see cref="Group"/>.</param>
+        /// <param name="incomingHod">The <see cref="User"/> that is inheriting the Head of Delegation role.</param>
+        private void NotifyUsersOfHodChange(Account account, User outgoingHod, User incomingHod)
+        {
+            var notificationMessage =
+                $@"The {account.Group.Name} Head of Delegation for {outgoingHod.Nationality.Name}, {outgoingHod.DisplayName} ({outgoingHod.Email})" +
+                $" has left the group. The new Head of Delegation is {incomingHod.DisplayName} ({incomingHod.Email}).";
 
             _notificationService.SendNotification(
                 account.User,
