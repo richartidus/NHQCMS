@@ -4,7 +4,7 @@ pipeline {
         stage('Build') {
             parallel {
                 stage('Build - Web Solution') {
-                    agent { label 'npm && dotnet-sonarscanner && msbuild16 && vstest16 && codeCoverage16 && net48' }
+                    agent { label 'onprem && npm && dotnet-sonarscanner && msbuild16 && vstest16 && codeCoverage16 && net48' }
                     steps {
                         dir('TDL CaT CMS') {
                             withEnv([
@@ -71,7 +71,7 @@ pipeline {
                 }
 
                 stage('Build - SharePoint Solution') {
-                    agent { label 'sharepoint2016 && msbuild16 && net48' }
+                    agent { label 'onprem && sharepoint2016 && msbuild16 && net48' }
                     steps {
                         dir('CmsSharePointIntegration') {
                             withEnv([
@@ -114,7 +114,7 @@ pipeline {
         }
 
         stage('Build - DMT') {
-            agent { label 'msbuild16 && net48' }
+            agent { label 'onprem && msbuild16 && net48' }
             steps {
                 dir('Tools/DocumentMigrationTool/DocumentMigrationTool') {
                     // Unstash web solution dlls for DMT build.
@@ -146,7 +146,7 @@ pipeline {
         }
 
         stage('Analysis') {
-            agent any
+            agent { label 'onprem' }
             steps {
                 // Record build warnings.
                 warnings consoleParsers: [[parserName: 'MSBuild']]
@@ -157,7 +157,7 @@ pipeline {
         }
 
         stage('Packaging') {
-            agent any
+            agent { label 'onprem && linux' }
             steps {
                 dir('packaging') {
                     // Generate package for deployment.
@@ -199,7 +199,7 @@ pipeline {
         }
 
         stage('Deploy - Master') {
-            agent { label 'msdeploy' }
+            agent { label 'onprem && msdeploy' }
             when {
                 branch 'master'
             }
@@ -250,7 +250,7 @@ pipeline {
         }
 
         stage('Deploy - Staging') {
-            agent { label 'msdeploy' }
+            agent { label 'onprem && msdeploy' }
             when {
                 branch 'release/*'
                 expression {
