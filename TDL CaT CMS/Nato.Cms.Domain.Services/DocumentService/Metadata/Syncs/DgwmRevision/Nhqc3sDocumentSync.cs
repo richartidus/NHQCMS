@@ -57,6 +57,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 MetadataHandler,
                 handler => handler.DocumentReferences);
 
+            SetMetadataProperty(
+                GetSignatureBlock(),
+                MetadataHandler,
+                handler => handler.SignatureBlock);
+
             SetMetadataPropertyIfNull(
                 "Insert signature here...",
                 MetadataHandler,
@@ -76,6 +81,39 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 "Insert Copy To here...",
                 MetadataHandler,
                 handler => handler.CopyTo);
+        }
+
+        /// <summary>
+        /// Gets the SignatureBlock string.
+        /// </summary>
+        /// <returns>String to display in the SignatureBlock.</returns>
+        protected string GetSignatureBlock()
+        {
+            var signatory = Nhqc3sDocument.Branch.BranchHead;
+
+            var signatureBlock = signatory.FirstName.Substring(0, 1).ToUpper()
+                    + ". "
+                    + signatory.LastName.ToUpper()
+                    + "\n";
+
+            if (signatory.MilitaryService != null)
+            {
+                signatureBlock += signatory.NatoRankTitle
+                    + ", "
+                    + signatory.Nationality
+                    + " "
+                    + signatory.MilitaryService.Name;
+            }
+            else
+            {
+                signatureBlock += signatory.Nationality
+                    + "Civ";
+            }
+
+            signatureBlock += "\n"
+                + signatory.Position;
+
+            return signatureBlock;
         }
     }
 }
