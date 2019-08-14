@@ -147,14 +147,5 @@ namespace Nato.Cms.Domain.Models
 
             return returnStatus;
         }
-
-        /// <summary>
-        /// Set the <see cref="User.Email"/> value to be of an archived format.
-        /// </summary>
-        /// <param name="user">The user to set archived email for.</param>
-        public static void SetArchivedEmail(this User user)
-        {
-            user.Email = $"ArchivedUser{user.Id}@example.com";
-        }
     }
 }

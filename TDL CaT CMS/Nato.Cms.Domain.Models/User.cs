@@ -761,6 +761,14 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<UserSession> Sessions { get; set; }
 
         /// <summary>
+        /// Set the email to a non-routable address.
+        /// </summary>
+        public void SetArchivedEmail()
+        {
+            _email = $"{Id}@deleted";
+        }
+
+        /// <summary>
         /// Returns the <see cref="DocumentOwner"/> for the <see cref="User"/>.
         /// </summary>
         /// <returns>The <see cref="DocumentOwner"/> for the <see cref="User"/>.</returns>
