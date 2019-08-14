@@ -271,8 +271,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private void NotifyUsersOfHodChange(Account account, User outgoingHod, User incomingHod)
         {
             var notificationMessage =
-                $@"The {account.Group.Name} Head of Delegation for {outgoingHod.Nationality.Name}, {outgoingHod.DisplayName} ({outgoingHod.Email})" +
-                $" has left the group. The new Head of Delegation is {incomingHod.DisplayName} ({incomingHod.Email}).";
+                $@"The {account.Group.Name} Head of Delegation for {outgoingHod.Nationality.Name}, {outgoingHod.DisplayName} ({outgoingHod.Email}) 
+                has left the group. The new Head of Delegation is {incomingHod.DisplayName} ({incomingHod.Email}).";
 
             _notificationService.SendNotification(
                 account.User,
