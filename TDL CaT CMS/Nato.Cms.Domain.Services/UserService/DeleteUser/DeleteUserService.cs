@@ -244,9 +244,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             RemoveUserFromMeetingAttendeeLists(userToDelete);
             _archivedUserDetailsService.StoreArchivedUserDetails(userToDelete);
             _membershipService.DeleteUser(userToDelete.Email);
-            userToDelete.SetArchivedEmail();
             _accountService.DeleteAll(userToDelete);
             _userService.Archive(userToDelete);
+            userToDelete.SetArchivedEmail();
         }
 
         /// <summary>
