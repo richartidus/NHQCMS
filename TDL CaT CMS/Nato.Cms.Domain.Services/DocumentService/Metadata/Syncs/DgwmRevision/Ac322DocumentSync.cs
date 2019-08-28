@@ -1,7 +1,9 @@
 ﻿using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
 {
@@ -108,6 +110,57 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 Ac322Document.HeaderLogo,
                 MetadataHandler,
                 handler => handler.ImsHeaderLogo);
+
+            SetMetadataProperty(
+                GetSignatureBlock(0),
+                MetadataHandler,
+                handler => handler.SignatureBlock);
+
+            SetMetadataProperty(
+                GetSignatureBlock(1),
+                MetadataHandler,
+                handler => handler.SignatureBlock1);
+
+            SetMetadataProperty(
+                GetSignatureBlock(2),
+                MetadataHandler,
+                handler => handler.SignatureBlock2);
+        }
+
+        /// <summary>
+        /// Gets a SignatureBlock string.
+        /// </summary>
+        /// <param name="signatoryIndex">The index of the item to be retrieved from the list of signatories.</param>
+        /// <returns>String to display in the SignatureBlock.</returns>
+        protected string GetSignatureBlock(int signatoryIndex)
+        {
+            var signatureBlock = "Insert signature here...";
+
+            if (Ac322Document.Group.Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Count() > signatoryIndex)
+            {
+                var signatory = Ac322Document.Group.Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Select(account => account.User).ToList()[signatoryIndex];
+
+                signatureBlock = signatory.FirstName.Substring(0, 1).ToUpper()
+                    + ". "
+                    + signatory.LastName.ToUpper()
+                    + "\n";
+
+                if (signatory.MilitaryService != null)
+                {
+                    signatureBlock += signatory.NatoRankTitle
+                        + ", "
+                        + signatory.Nationality
+                        + " "
+                        + signatory.MilitaryService.Name;
+                }
+                else
+                {
+                    signatureBlock += signatory.Nationality
+                        + "Civ";
+                }
+            }
+
+            return signatureBlock;
         }
 
         /// <summary>

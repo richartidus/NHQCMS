@@ -102,6 +102,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Sets the Document SignatureBlock1 metadata.
+        /// </summary>
+        /// <param name="value">
+        /// Value for the metadata.
+        /// </param>
+        public void SetSignatureBlock1(string value)
+        {
+            SetContentControlBlockValue(
+                "SignatureBlock1",
+                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(value, "Normal")));
+        }
+
+        /// <summary>
+        /// Sets the Document SignatureBlock2 metadata.
+        /// </summary>
+        /// <param name="value">
+        /// Value for the metadata.
+        /// </param>
+        public void SetSignatureBlock2(string value)
+        {
+            SetContentControlBlockValue(
+                "SignatureBlock2",
+                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(value, "Normal")));
+        }
+
+
+        /// <summary>
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
         /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
@@ -230,6 +257,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             var sdtBlocks = Package.MainDocumentPart.Document.Descendants<SdtBlock>();
             var controlBlock = sdtBlocks.FirstOrDefault(
                 block => block.SdtProperties.GetFirstChild<Tag>()?.Val.Value == controlTag);
+
             if (controlBlock != null)
             {
                 controlBlock.SdtContentBlock = newContent;
