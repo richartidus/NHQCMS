@@ -90,28 +90,32 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
         protected string GetSignatureBlock()
         {
             var signatory = Nhqc3sDocument.Branch.BranchHead;
+            var signatureBlock = string.Empty;
 
-            var signatureBlock = signatory.FirstName.Substring(0, 1).ToUpper()
-                    + ". "
-                    + signatory.LastName.ToUpper()
-                    + "\n";
-
-            if (signatory.MilitaryService != null)
+            if (signatory != null)
             {
-                signatureBlock += signatory.NatoRankTitle
-                    + ", "
-                    + signatory.Nationality
-                    + " "
-                    + signatory.MilitaryService.Name;
-            }
-            else
-            {
-                signatureBlock += signatory.Nationality
-                    + "Civ";
-            }
+                signatureBlock = signatory.FirstName.Substring(0, 1).ToUpper()
+                        + ". "
+                        + signatory.LastName.ToUpper()
+                        + "\n";
 
-            signatureBlock += "\n"
-                + signatory.Position;
+                if (signatory.MilitaryService != null)
+                {
+                    signatureBlock += signatory.NatoRankTitle
+                        + ", "
+                        + signatory.Nationality
+                        + " "
+                        + signatory.MilitaryService.Name;
+                }
+                else
+                {
+                    signatureBlock += signatory.Nationality
+                        + "Civ";
+                }
+
+                signatureBlock += "\n"
+                    + signatory.Position;
+            }
 
             return signatureBlock;
         }
