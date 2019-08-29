@@ -14,11 +14,6 @@ namespace Nato.Cms.SharePointIntegration.Services
     internal class SpFileDocumentConverter
     {
         /// <summary>
-        /// Name of the Word Automation Services instance to use for conversions.
-        /// </summary>
-        private const string WordAutomationServicesName = "Word Automation Services";
-
-        /// <summary>
         /// The original SharePoint file to convert from.
         /// </summary>
         private SPFile _originalFile;
@@ -32,9 +27,9 @@ namespace Nato.Cms.SharePointIntegration.Services
         /// Initializes a new instance of the <see cref="SpFileDocumentConverter"/> class.
         /// </summary>
         /// <param name="originalFile">The file to perform conversions from.</param>
-        /// <param name="userToken">The user to run the conversions as.</param>
+        /// <param name="syncConverter">The SyncConverter that will perform the conversions.</param>
         /// <exception cref="UnsupportedFileTypeException">Thrown if original file type is unsupported.</exception>
-        public SpFileDocumentConverter(SPFile originalFile, SPUserToken userToken)
+        public SpFileDocumentConverter(SPFile originalFile, SyncConverter syncConverter)
         {
             _originalFile = originalFile;
             if (!CanConvertFile(_originalFile))
@@ -44,7 +39,7 @@ namespace Nato.Cms.SharePointIntegration.Services
                     GetOriginalFileExtension()));
             }
 
-            _syncConverter = GetSyncConverterWithUserToken(userToken);
+            _syncConverter = syncConverter ?? throw new ArgumentNullException(nameof(syncConverter));
         }
 
         /// <summary>
@@ -149,20 +144,6 @@ namespace Nato.Cms.SharePointIntegration.Services
             };
 
             return supportedExtensions;
-        }
-
-        /// <summary>
-        /// Creates a new instance of SyncConverter that runs in the context of the passed user token.
-        /// </summary>
-        /// <param name="userToken">SharePoint user token to run the SyncConverter with.</param>
-        /// <returns>Initialised instance of SyncConverter for passed token.</returns>
-        private SyncConverter GetSyncConverterWithUserToken(SPUserToken userToken)
-        {
-            var syncConverter = new SyncConverter(WordAutomationServicesName);
-
-            syncConverter.UserToken = userToken;
-
-            return syncConverter;
         }
 
         /// <summary>
