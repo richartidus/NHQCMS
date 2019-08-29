@@ -75,6 +75,17 @@
         }
     }
 
+    @if (Model.State != DgwmWorkflowState.Closed && Model.CanManage)
+    {
+        @Ajax.ModalLink(
+        "Cancel Review",
+        "Cancel Review",
+        "Cancel",
+        "DocumentReview",
+        new { id = Model.WorkFlowId },
+        new { @class = "btn btn-danger" })
+    }
+
     @Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
     @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
     {
