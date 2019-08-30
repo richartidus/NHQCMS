@@ -524,14 +524,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revisionFile">The revision <see cref="File"/> to lookup.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <param name="skipPermissionCheck">Whether the additional permission checks can be skipped.</param>
+        /// <param name="skipReleasabilityCheck">Whether the additional releaseability checks can be skipped.</param>
         /// <returns>The published <see cref="Revision"/> file stream.</returns>
-        public Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction, bool skipPermissionCheck = false)
+        public Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction, bool skipPermissionCheck = false, bool skipReleasabilityCheck = false)
         {
             // Fetch the revision published file from SharePoint.
             var sharePointFile = GetPublishedFileDetails(revision, revisionFile);
 
-            // Check the user can access the revision due to security requirements.
-            CheckRevisionSecurityRequirements(revision, userPerformingAction);
+            if (!skipReleasabilityCheck)
+            {
+                // Check the user can access the revision due to security requirements.
+                CheckRevisionSecurityRequirements(revision, userPerformingAction);
+            }
 
             // Ensure user is allowed to view a published revision.
             if (skipPermissionCheck == false)
