@@ -6,20 +6,17 @@
 
 <table id="@editorHtmlId" class="table table-bordered table-hover table-matrix sortable-table">
     <thead>
-    <tr>
-        <th>Item</th>
-        @foreach (var header in Model.Headers)
-        {
-            <th class="dt-no-sort" style="width: 130px; text-align: center;">@header.Value</th>
-        }
-    </tr>
+        <tr>
+            <th>Item</th>
+            @foreach (var header in Model.Headers)
+            {
+                <th class="dt-no-sort" style="width: 130px; text-align: center;">@header.Value</th>
+            }
+        </tr>
     </thead>
 
     <tbody>
-        @for (int i = 0; i < Model.Rows.Count(); i++)
-        {
-            @Html.EditorFor(model => model.Rows.ToList()[i], "MatrixTableRowEditor")
-        }
+        @Html.EditorFor(model => model.Rows)
     </tbody>
 </table>
 
