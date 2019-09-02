@@ -45,5 +45,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public IEnumerable<Ac322DocumentEnclosure> Enclosures { get; internal set; }
             = new List<Ac322DocumentEnclosure>();
+
+        /// <summary>
+        /// Gets a value indicating whether silence has been broken.
+        /// </summary>
+        public bool SilenceBroken { get; internal set; }
     }
 }
