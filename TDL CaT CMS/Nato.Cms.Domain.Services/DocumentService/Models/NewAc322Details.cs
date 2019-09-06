@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         public Group TargetSubstructure { get; set; }
 
         /// <summary>
-        /// Aditional panels (Group) the document is being submitted to
+        /// Additional panels (Group) the document is being submitted to
         /// </summary>
         public ICollection<Group> MultiRefs { get; set; } = new List<Group>();
 
