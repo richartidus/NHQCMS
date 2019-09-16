@@ -577,6 +577,7 @@
     <Compile Include="Models\RecordActionComments\CommentViewModel.cs" />
     <Compile Include="Models\RecordActionComments\ManageModalViewModel.cs" />
     <Compile Include="Models\RecordActionComments\NonEditableCommentException.cs" />
+    <Compile Include="Models\ReferenceableRevisionAutoCompleteQueryModel.cs" />
     <Compile Include="Models\ReferenceableRevisionQueryModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\ReferenceableRevisionModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\References\Agenda\NewModal\NewAgendaReferenceViewModel.cs" />
@@ -749,9 +750,12 @@
     <Content Include="Scripts\Editors\ReleasabilityEditor.js" />
     <Content Include="Scripts\Editors\ReportEditor.js" />
     <Content Include="Scripts\Editors\DateEditor.js" />
+    <Content Include="Scripts\Editors\ComplexSearchTypeAheadEditor.js" />
     <Content Include="Scripts\Editors\SearchTypeAheadEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
     <Content Include="Scripts\Validators\EndOfCommentOrSilence.js" />
+    <Content Include="Views\Ac322\_NewAc322AnnexModal.cshtml" />
+    <Content Include="Views\Ac322\_NewAc322EnclosureModal.cshtml" />
     <Content Include="Views\DocumentMetadataModification\Ac322\_UpdateAc322Metadata.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_UpdatePlatformModal.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\_DataLinkImplementationsListModal.cshtml" />
@@ -1599,7 +1603,6 @@
     <Content Include="Views\Ac322\_ChangeAc322HeaderLogoModal.cshtml" />
     <Content Include="Views\Ac322\_Ac322AnnexPanelPartial.cshtml" />
     <Content Include="Views\Ac322\_DeleteAc322AnnexModal.cshtml" />
-    <Content Include="Views\Ac322\_NewAc322AnnexModal.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\Index.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_WorkingPaper.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_InformationPaper.cshtml" />
@@ -1609,7 +1612,6 @@
     <Content Include="Views\Calendar\_ViewMeetingCalendarEventModal.cshtml" />
     <Content Include="Views\Ac322\_Ac322EnclosurePanelPartial.cshtml" />
     <Content Include="Views\Ac322\_DeleteAc322EnclosureModal.cshtml" />
-    <Content Include="Views\Ac322\_NewAc322EnclosureModal.cshtml" />
     <Content Include="Views\MeetingDocumentAssociation\_RedirectToDocumentPartial.cshtml" />
     <Content Include="Views\Group\ParticipantUsers.cshtml" />
     <Content Include="Views\AdditionalAccountRole\Index.cshtml" />

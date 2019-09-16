@@ -201,7 +201,7 @@
             "CommentModal",
             "DocumentActionComment",
             new { documentId = Model.Id },
-            new { @class = "btn btn-default"})
+            new { @class = "btn btn-default" })
     </div>
 </div>
 
@@ -253,6 +253,7 @@
 
 @section Scripts {
     @Scripts.Render("~/bundles/AjaxPanel")
+    @Scripts.Render("~/bundles/complexSearchTypeAheadEditor")
 
     <script type="text/javascript">
         /// <field name="ac322ReferenceAjaxPanel" type="Object">AjaxPanel for the AC/322 References panel.</field>
