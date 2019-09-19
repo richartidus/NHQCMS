@@ -146,7 +146,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.NumberGeneration
 
             if (revisions.Any())
             {
-                nextPaperSequenceNumber += (int)revisions.Max(revision => revision.Document.SequenceNumber);
+                // Because sequence number is nullable.
+                var revisionsWithSequence = revisions.Where(revision => revision.Document.SequenceNumber != null);
+
+                if (revisionsWithSequence.Any())
+                {
+                    nextPaperSequenceNumber += (int)revisionsWithSequence.Max(revision => revision.Document.SequenceNumber);
+                }
             }
 
             return nextPaperSequenceNumber;

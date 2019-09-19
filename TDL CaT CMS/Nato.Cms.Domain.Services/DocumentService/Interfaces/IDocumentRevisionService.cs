@@ -123,8 +123,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="revisionFile">The revision <see cref="File"/> to lookup.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <param name="skipPermissionCheck">Whether the additional permission checks can be skipped.</param>
+        /// <param name="skipReleasabilityCheck">Whether the additional releaseability checks can be skipped.</param>
         /// <returns>The published <see cref="Revision"/> file stream.</returns>
-        Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction, bool skipPermissionCheck = false);
+        Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction, bool skipPermissionCheck = false, bool skipReleasabilityCheck = false);
 
         /// <summary>
         /// Method for getting all the <see cref="Revision"/>(s) that are checked out to the given <see cref="User"/>.

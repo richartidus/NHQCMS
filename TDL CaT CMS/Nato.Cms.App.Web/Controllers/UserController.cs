@@ -354,7 +354,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the user to get the details for.</param>
         /// <returns>View containing the users details.</returns>
         [HttpGet]
-        [RequireSuperUserOrIsNatoSupportStaff]
         public ActionResult Details(int id)
         {
             ActionResult result;

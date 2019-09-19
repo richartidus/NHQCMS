@@ -1505,7 +1505,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
                 ActionSheetRequired = details.ActionSheetRequired,
-                Invited = details.Invited
+                Invited = details.Invited,
+                HeaderLogo = details.ImsHeaderLogo
             };
             ac322Document.SetCapabilityTeam(details.CapabilityTeam);
             ac322Document.SetSubordinateGroup(details.SubordinateGroup);

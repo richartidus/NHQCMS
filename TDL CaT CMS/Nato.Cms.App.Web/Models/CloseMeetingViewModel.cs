@@ -117,6 +117,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets a list of actions that have not been marked as discussed.
         /// </summary>
-        public IEnumerable<RecordActionPartialItemViewModel> ActionsNotDiscussed { get; set; }
+        public IEnumerable<RecordActionPartialItemViewModel> ActionsNotDiscussed { get; set; } = new List<RecordActionPartialItemViewModel>();
     }
 }
