@@ -185,6 +185,11 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<Document> Documents { get; set; } = new List<Document>();
 
         /// <summary>
+        /// Gets or sets the navigation property to the <see cref="Ac322Document "/>s that belong to this <see cref="Group"/>.
+        /// </summary>
+        public virtual ICollection<Ac322Document> Ac322Documents { get; set; } = new List<Ac322Document>();
+
+        /// <summary>
         /// Gets a value indicating whether whether the group has an active current meeting.
         /// </summary>
         public bool HasCurrentMeeting
