@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Web;
@@ -943,7 +944,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Remarks = details.Remarks,
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
-                ActionSheetRequired = details.ActionSheetRequired
+                ActionSheetRequired = details.ActionSheetRequired,
+                GlobalRoles = (ICollection<Nhqc3sGlobalRole>)GetRepository<Nhqc3sGlobalRole>().Get()
             };
 
             imstamDocument.NewRevision(details.Classification, details.Releasability);
@@ -1193,6 +1195,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             imsDocument.Addressee = details.Addressee;
             imsDocument.ActionType = details.ActionType;
             imsDocument.ActionSheetRequired = details.ActionSheetRequired;
+            imsDocument.GlobalRoles = (ICollection<Nhqc3sGlobalRole>)GetRepository<Nhqc3sGlobalRole>().Get();
 
             imsDocument.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<ImsDocument>();
@@ -1219,7 +1222,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 ActionOfficers = details.ActionOfficers,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,
-                TteNumber = details.TteNumber
+                TteNumber = details.TteNumber,
+                GlobalRoles = (ICollection<Nhqc3sGlobalRole>)GetRepository<Nhqc3sGlobalRole>().Get()
             };
 
             // Generate the initial draft revision.
@@ -1296,6 +1300,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         documentTypeRepository.GetImswmDocumentType());
                     break;
             }
+
+            imsDocument.GlobalRoles = (ICollection<Nhqc3sGlobalRole>)GetRepository<Nhqc3sGlobalRole>().Get();
 
             return imsDocument;
         }
@@ -1403,7 +1409,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Remarks = details.Remarks,
                 Addressee = details.Addressee,
                 ActionType = details.ActionType,
-                ActionSheetRequired = details.ActionSheetRequired
+                ActionSheetRequired = details.ActionSheetRequired,
+                GlobalRoles = (ICollection<Nhqc3sGlobalRole>)GetRepository<Nhqc3sGlobalRole>().Get()
             };
 
             nhqc3sDocument.NewRevision(details.Classification, details.Releasability);
