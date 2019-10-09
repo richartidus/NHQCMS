@@ -1,6 +1,8 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
 {
@@ -63,7 +65,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 handler => handler.DocumentReferences);
 
             SetMetadataPropertyIfNull(
-                "Insert signature here...",
+                GetSignatureBlock(),
                 MetadataHandler,
                 handler => handler.SignatureBlock);
 
@@ -81,6 +83,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 "Insert Copy To here...",
                 MetadataHandler,
                 handler => handler.CopyTo);
+        }
+
+        /// <summary>
+        /// Gets a SignatureBlock string.
+        /// </summary>
+        /// <returns>String to display in the SignatureBlock.</returns>
+        protected string GetSignatureBlock()
+        {
+            var signature = "Insert signature here...";
+            var globalRole = ImswmDocument.GlobalRoles.FirstOrDefault(role => role.Role == GlobalRole.Dgims);
+
+            if (globalRole != null)
+            {
+                signature = $"{globalRole.User.FirstName.Substring(0, 1).ToUpper()}. {globalRole.User.LastName.ToUpper()}";
+            }
+
+            return signature;
         }
     }
 }
