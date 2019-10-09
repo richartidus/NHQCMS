@@ -42,6 +42,11 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets or sets the <see cref="ICollection{Nhqc3sGlobalRole}"/> navigation property.
+        /// </summary>
+        public virtual ICollection<Nhqc3sGlobalRole> GlobalRoles { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether French translation is required
         /// </summary>
         public bool FrenchTranslationRequired { get; set; }

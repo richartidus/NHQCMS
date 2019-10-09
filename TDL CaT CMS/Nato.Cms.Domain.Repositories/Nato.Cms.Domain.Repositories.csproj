@@ -229,6 +229,10 @@
     <Compile Include="Migrations\201907091042085_AddApprovingActivatingToAccount.Designer.cs">
       <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs" />
+    <Compile Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.Designer.cs">
+      <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -487,6 +491,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201907091042085_AddApprovingActivatingToAccount.resx">
       <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.resx">
+      <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
