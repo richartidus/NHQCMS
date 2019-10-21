@@ -1,14 +1,9 @@
-﻿using Nato.Cms.App.Web.Models.NewDocument;
+﻿using System;
+using System.Linq;
+using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
