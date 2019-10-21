@@ -434,6 +434,10 @@ input[type="checkbox"].input-validation-error {
     color: #999999;
 }
 
+.right {
+    text-align: right;
+}
+
 .text {
     background-color: black !important;
 }

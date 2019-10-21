@@ -35,16 +35,23 @@ namespace Nato.Cms.Domain.Models
             string documentNumberBase,
             DocumentOwner originator,
             DocumentType type,
-            int id = default(int))
+            int id = default(int),
+            ImsDocument parentDocument = null)
             : base(documentNumberBase, originator, group, type, id)
         {
             OriginatingUser = originatingUser;
+            ParentDocument = parentDocument;
         }
 
         /// <summary>
         /// Gets or sets the <see cref="ICollection{Nhqc3sGlobalRole}"/> navigation property.
         /// </summary>
         public virtual ICollection<Nhqc3sGlobalRole> GlobalRoles { get; set; }
+
+        /// <summary>
+        /// Gets or sets the parent document, for which this document is a supplement.
+        /// </summary>
+        public virtual ImsDocument ParentDocument { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether French translation is required

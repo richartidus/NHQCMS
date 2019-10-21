@@ -14,6 +14,7 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
 using Nato.Cms.App.Web.Models.NewDocument;
+using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
@@ -28,6 +29,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -826,6 +828,62 @@ namespace Nato.Cms.App.Web.Controllers
                 ViewData["ErrorTitle"] = "Document Not Published";
                 ViewData["ErrorMessage"] =
                     "The requested document to create an extension for has not been published. Please publish the document and try again.";
+                returnResult = View("ErrorAlert");
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Returns a view for creating an IMS Supplementary document
+        /// </summary>
+        /// <param name="id">Id of the document to create the supplement for</param>
+        /// <returns>View for creating an IMS Supplementary document</returns>
+        [HttpGet]
+        public ActionResult ImsSupplement(int id)
+        {
+            var returnResult = default(ActionResult);
+            try
+            {
+                var document = GetRepository<Document>().Get(id);
+                var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
+                permissionService.RequiresDocumentPermission(document, Permission.NewDgwmDocumentRevision);
+
+                if (document.GetUnpublishedRevision() != null)
+                {
+                    throw new UnPublishedRevisionException(
+                        string.Format(
+                            "Document revision is currently unpublished. Document Id - {0}",
+                            document.DocumentNumber));
+                }
+
+                var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(
+                UnitOfWork,
+                GetCurrentUser(),
+                _imsHeaderLogoService,
+                document.Group,
+                _releasabilityEditorModelBuilder,
+                _classificationEditorModelBuilder);
+                var viewConfiguration = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(GetRepository<DocumentType>().Get(document.Type.Id));
+                RequireCurrentUserHasGroupPermission(document.Group, viewConfiguration.Permission);
+
+                ImsSupplementViewModelFactory viewModelFactory = new ImsSupplementViewModelFactory(UnitOfWork);
+                ImsSupplementViewModel viewModel = viewModelFactory.PopulateViewModel((ImsDocument)document, (NewExternalImsDocumentViewModel)viewConfiguration.Model);
+
+                returnResult = View(viewModel);
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Error(ex.Message);
+                ViewData["ErrorTitle"] = "AC322 Document Not Found";
+                ViewData["ErrorMessage"] = "The requested document could not be found.";
+                returnResult = View("ErrorAlert");
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+                Logger.Error(ex.Message);
+                ViewData["ErrorTitle"] = "Existing Supplementary Document Not Published";
+                ViewData["ErrorMessage"] = ex.Message;
                 returnResult = View("ErrorAlert");
             }
 

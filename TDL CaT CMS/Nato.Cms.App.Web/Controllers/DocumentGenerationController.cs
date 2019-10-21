@@ -437,6 +437,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     throw new NullReferenceException("Type is required.");
                 }
+
                 try
                 {
                     var currentUser = GetCurrentUser();
@@ -728,6 +729,68 @@ namespace Nato.Cms.App.Web.Controllers
                         DocumentTypeId = GetRepository<ImsDocumentType>().GetNhqc3sDocumentType().Id,
                         GroupId = model.SourceSubstructureId
                     });
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates a new IMS Supplementary document with the supplied view model.
+        /// </summary>
+        /// <param name="model">Model to create the document with.</param>
+        /// <returns>Document details view or create document view.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ImsSupplement(ImsSupplementViewModel model)
+        {
+            var result = default(ActionResult);
+            var parent = default(ImsDocument);
+            var supplementaryDocument = default(ImsDocument);
+
+            try
+            {
+                parent = GetRepository<ImsDocument>().Get(model.ParentDocumentId);
+
+                if (ModelState.IsValid)
+                {
+                    var details = CreateImsSupplementaryDocumentDetails(model, parent);
+
+                    supplementaryDocument = default(ImsDocument);
+
+                    if (model.CreateTemplate)
+                    {
+                        supplementaryDocument = _documentsService.GenerateNewExternalImsDocument(details, GetSharePointContext());
+                    }
+                    else
+                    {
+                        supplementaryDocument = _documentsService.GenerateNewExternalImsDocument(details);
+                    }
+
+                    result = RedirectToAction("Document", "Documents", new { id = supplementaryDocument.Id });
+                }
+                else
+                {
+                    result = RedirectToAction("ImsSupplement", "Documents", new { id = model.ParentDocumentId });
+                }
+            }
+            catch (EntityNotFoundException ex)
+            {
+                Logger.Error(ex.Message);
+                ViewData["ErrorTitle"] = $"{parent.Type.Name} Document not found";
+                ViewData["ErrorMessage"] = $"The requested {parent.Type.Name} Document could not be found.";
+                result = View("ErrorAlert");
+            }
+            catch (UnPublishedRevisionException ex)
+            {
+                Logger.Error(ex.Message);
+                ViewData["ErrorTitle"] = $"{supplementaryDocument.Type.Name} Document Unpublished";
+                ViewData["ErrorMessage"] = ex.Message;
+                result = View("ErrorAlert");
+            }
+            catch (ModelInvalidException ex)
+            {
+                ModelState.AddModelErrors(ex.ModelErrors);
+                Response.StatusCode = 400;
             }
 
             return result;
@@ -1445,6 +1508,20 @@ namespace Nato.Cms.App.Web.Controllers
             var details = CreateNewImsDetailsFromModel<NewExternalImsDocumentDetails>(model);
             details.NewDocumentType = model.NewDocumentType;
             details.DocumentNumber = model.DocumentNumber;
+
+            return details;
+        }
+
+        /// <summary>
+        /// Creates object containing details of the IMS Supplementary Document.
+        /// </summary>
+        /// <param name="model">Model to generate.</param>
+        /// <param name="parent">Parent document.</param>
+        /// <returns>New document details.</returns>
+        private NewExternalImsDocumentDetails CreateImsSupplementaryDocumentDetails(ImsSupplementViewModel model, ImsDocument parent)
+        {
+            var details = CreateNewExternalImsDocumentDetails((NewExternalImsDocumentViewModel)model);
+            details.ParentDocument = parent;
 
             return details;
         }

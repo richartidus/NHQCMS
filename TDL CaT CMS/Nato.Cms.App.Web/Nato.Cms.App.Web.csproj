@@ -255,8 +255,10 @@
     <Compile Include="Models\DocumentGeneration\GroupListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\DocumentListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\IndexViewModel.cs" />
+    <Compile Include="Models\Documents\ImsSupplementViewModelFactory.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleListViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleViewModel.cs" />
+    <Compile Include="Models\NewDocument\ImsSupplementViewModel.cs" />
     <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleItemViewModel.cs" />
     <Compile Include="Models\Communities\CommunityViewModel.cs" />
     <Compile Include="Models\DistributionLists\DistributionListViewModel.cs" />
@@ -850,6 +852,8 @@
     <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModelReadonly.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModelReadonly.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModelReadonly.cshtml" />
+    <Content Include="Views\Documents\ImsSupplement.cshtml" />
+    <Content Include="Views\Shared\_ImsCommonPropertiesMetadata.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
