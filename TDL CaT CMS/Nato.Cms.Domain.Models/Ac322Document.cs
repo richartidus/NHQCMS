@@ -137,6 +137,15 @@ namespace Nato.Cms.Domain.Models
                 documentHeaderBuilder.Append(Group.GetGroupDocumentName());
 
                 // Add capability team name if one is set.
+                if (MultiRefs != null)
+                {
+                    MultiRefs.ToList().ForEach(p =>
+                    documentHeaderBuilder
+                        .AppendLine()
+                        .Append(p.GetGroupDocumentName()));
+                }
+
+                // Add capability team name if one is set.
                 if (CapabilityTeam != null)
                 {
                     documentHeaderBuilder
@@ -305,7 +314,7 @@ namespace Nato.Cms.Domain.Models
 
             return nextEnclosurePosition;
         }
-
+        
         /// <summary>
         /// Generates a formatted references string.
         /// </summary>
