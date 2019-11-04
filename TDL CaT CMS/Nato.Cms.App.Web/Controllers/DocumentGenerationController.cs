@@ -1220,6 +1220,14 @@ namespace Nato.Cms.App.Web.Controllers
                 details.SubordinateGroup = GetRepository<Group>().Get(model.SubordinateGroupId.Value);
             }
 
+            if (model.MultiRefs.SelectedValues != null)
+            {
+                foreach (var id in model.MultiRefs.SelectedValues)
+                {
+                    ((NewAc322Details)details).MultiRefs.Add(GetRepository<Group>().Get(id));
+                }
+            }
+
             details.SubType = model.SubType.Value;
             details.Community = GetRepository<Community>().Get(model.CommunityId.Value);
             details.TemplateType = model.TemplateType;

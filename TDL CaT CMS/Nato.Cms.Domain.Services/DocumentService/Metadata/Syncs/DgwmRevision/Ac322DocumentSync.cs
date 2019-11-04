@@ -84,8 +84,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 MetadataHandler,
                 handler => handler.DocumentEnclosureAnnex);
 
-            SetMetadataPropertyIfNull(
-                "Note by the Secretary",
+            SetMetadataProperty(
+                GetSignatureHeader(),
                 MetadataHandler,
                 handler => handler.SignatureHeader);
 
@@ -108,6 +108,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 Ac322Document.HeaderLogo,
                 MetadataHandler,
                 handler => handler.ImsHeaderLogo);
+        }
+
+        /// <summary>
+        /// Gets a SignatureHeader string.
+        /// </summary>
+        /// <returns>String to display in the SignatureHeader.</returns>
+        protected string GetSignatureHeader()
+        {
+            var signatureHeader = "Note by the Secretary";
+
+            if (Ac322Document.MultiRefs.Count > 0)
+            {
+                signatureHeader = "Note by Secretaries";
+            }
+
+            return signatureHeader;
         }
 
         /// <summary>
