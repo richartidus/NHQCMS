@@ -153,6 +153,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Sets the 2nd Signature Block. metadata.
+        /// </summary>
+        /// <param name="value">
+        /// Signature string.
+        /// </param>
+        public void SetSignatureBlock1(string value)
+        {
+            // Do nothing; not stored in SharePoint metadata.
+        }
+
+        /// <summary>
+        /// Sets the 3rd Signature Block. metadata.
+        /// </summary>
+        /// <param name="value">
+        /// Signature string.
+        /// </param>
+        public void SetSignatureBlock2(string value)
+        {
+            // Do nothing; not stored in SharePoint metadata.
+        }
+
+        /// <summary>
         /// Sets the HeaderLogo metadata.
         /// </summary>
         /// <param name="headerLogo">New value for the metadata.</param>

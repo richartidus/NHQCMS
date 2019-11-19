@@ -206,13 +206,30 @@
                     new { @class = "btn btn-danger" })
             }
             @Ajax.ModalLink(
-                "Comments",
-                "Comments",
-                "CommentModal",
-                "DocumentActionComment",
-                new { documentId = Model.Id },
-                new { @class = "btn btn-default" })
-        </div>
+                  "Close Comment Period / Silence Procedure",
+                  $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
+                  "CloseCommentPeriodOrSilenceProcedureModal",
+                  "Documents",
+                  new { id = Model.Id },
+                  new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
+        }
+        @if (Model.CanBreakSilence)
+        {
+            @Ajax.ModalLink(
+                "Break Silence",
+                "Break Silence",
+                "BreakSilenceModal",
+                "Documents",
+                new { id = Model.Id },
+                new { @class = "btn btn-danger" })
+        }
+        @Ajax.ModalLink(
+            "Comments",
+            "Comments",
+            "CommentModal",
+            "DocumentActionComment",
+            new { documentId = Model.Id },
+            new { @class = "btn btn-default" })
     </div>
 
     <div id="ac322ReferencePanel" class="panel panel-primary">
@@ -261,8 +278,9 @@
 
     @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
 
-    @section Scripts {
-        @Scripts.Render("~/bundles/AjaxPanel")
+@section Scripts {
+    @Scripts.Render("~/bundles/AjaxPanel")
+    @Scripts.Render("~/bundles/complexSearchTypeAheadEditor")
 
         <script type="text/javascript">
         /// <field name="ac322ReferenceAjaxPanel" type="Object">AjaxPanel for the AC/322 References panel.</field>
