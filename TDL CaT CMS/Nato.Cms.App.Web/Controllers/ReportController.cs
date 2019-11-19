@@ -597,6 +597,50 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a reference.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, nameof(ReferenceableRevisionAutoCompleteQueryModel.ContainingEntityId), ResolverIdSource.RecordAgendaItemId)]
+        public ActionResult GetReferenceableRevisionsAutoCompleteResult(ReferenceableRevisionAutoCompleteQueryModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var group = GetRepository<Group>().Get(model.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(model.DocumentTypeId.Value);
+
+                    result = Json(_recordReferenceService.GetReferenceableRevisionsSearch(group, documentType, model.Query)
+                        .Select(
+                            revision => new
+                            {
+                                id = revision.Id,
+                                name = revision.Document.Title
+                            })
+                        .OrderBy(document => document.name));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Gets the modal contents for updating a <see cref="RecordReference"/>.
         /// </summary>
         /// <param name="id">ID of the <see cref="RecordReference"/> to update.</param>

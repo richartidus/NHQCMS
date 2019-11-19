@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors.SearchTypeAheadEditor;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 
@@ -41,10 +42,10 @@ namespace Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal
         public IEnumerable<SelectListItem> DocumentTypes { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="Revision"/> that will be attached.
+        /// Gets or sets the search type ahead for the <see cref="Revision"/> that will be attached.
         /// </summary>
         [Required]
         [DisplayName("Revision")]
-        public int? RevisionId { get; set; }
+        public SearchTypeAheadEditorModel Revision { get; set; }
     }
 }

@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Re
 
             // Get the RecordAgendaItem that the reference will be raised against.
             var recordAgendaItemRaisingAgainst = _recordAgendaItemService.Get(_viewModel.RecordAgendaItemId);
-            var revisionReferencing = _unitOfWork.GetRepository<Revision>().Get(_viewModel.RevisionId.Value);
+            var revisionReferencing = _unitOfWork.GetRepository<Revision>().Get(_viewModel.Revision.Id);
 
             return new RecordReference
             {

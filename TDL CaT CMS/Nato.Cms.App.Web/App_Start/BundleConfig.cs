@@ -218,6 +218,11 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/multiSelectDatabase").Include(
                     "~/Scripts/DataTables-Plugins/selecting/multiSelectDatatable.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/complexSearchTypeAheadEditor").Include(
+                    "~/Scripts/Editors/ComplexSearchTypeAheadEditor.js"));
+
         }
     }
 }

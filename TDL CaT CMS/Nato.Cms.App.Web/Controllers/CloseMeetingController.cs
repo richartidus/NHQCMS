@@ -9,6 +9,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.CloseMeeting;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Actions.Record.PanelPartial;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -23,7 +24,10 @@ using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Referen
 using Nato.Cms.Domain.Models.Voting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.MeetingServices;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -35,13 +39,35 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly DraftMigrationService _draftMigrationService;
 
+        /// <summary>
+        /// Service to use when working with <see cref="RecordActionItem"/> entities.
+        /// </summary>
+        private readonly RecordActionItemService _recordActionItemService;
+
+        /// <summary>
+        /// Builder for exisiting <see cref="RecordActionItem"/>s.
+        /// </summary>
+        private readonly UpdateRecordActionItemDomainModelBuilder _updateRecordActionItemDomainModelBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CloseMeetingController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="draftMigrationService">Service for migrating draft documents from one meeting to another.</param>
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        /// <param name="permissionChecker">Permission Checker.</param>
         public CloseMeetingController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            DraftMigrationService draftMigrationService)
+            DraftMigrationService draftMigrationService,
+            ISharePointWebService sharePointWebService,
+            PermissionChecker permissionChecker)
             : base(logger, unitOfWork)
         {
             _draftMigrationService = draftMigrationService;
+            _recordActionItemService = new RecordActionItemService(unitOfWork);
+            _updateRecordActionItemDomainModelBuilder = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork, sharePointWebService, permissionChecker);
         }
 
         [HttpGet]
@@ -211,6 +237,56 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating an existing <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordActionItem"/> to update.</param>
+        /// <returns>Modal contents with form to update an existing <see cref="RecordActionItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.BaseActionItemId)]
+        public PartialViewResult UpdateRecordActionItemModal(int id)
+        {
+            var viewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
+                .SetActionItem(_recordActionItemService.Get(id))
+                .Build();
+
+            return PartialView("_UpdateRecordActionItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", ResolverIdSource.BaseActionItemId)]
+        public PartialViewResult UpdateRecordActionItemModal(UpdateRecordActionItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingRecordActionItem = _updateRecordActionItemDomainModelBuilder
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordActionItemService.Save(updatingRecordActionItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                var errorViewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateRecordActionItemModal", errorViewModel);
+            }
+
+            return result;
         }
 
         /// <summary>
