@@ -38,128 +38,127 @@
         @Html.ActionLink("Create Extension", "Extension", new { @id = Model.Id }, new { @class = "btn btn-primary" })
     </div>
 }
-    <div class="row-fluid">
-        @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+<div class="row-fluid">
+    @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }
+</div>
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Summary</h3>
     </div>
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-            <h3 class="panel-title">Summary</h3>
-        </div>
-        <div class="panel-body">
-            <div class="form-horizontal">
-                <div class="form-group">
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="form-group">
 
-                    <label class="col-sm-2 control-label">Document Number</label>
+                <label class="col-sm-2 control-label">Document Number</label>
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.DocumentNumber)</p>
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Title, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.Title)</p>
+                </div>
+            </div>
+            @if (Model.RelatedDocuments.Any())
+            {
+                <div class="form-group">
+                    @Html.LabelFor(m => m.RelatedDocuments, new { @class = "col-sm-2 control-label" })
                     <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.DocumentNumber)</p>
+                        @foreach (var relatedDocument in Model.RelatedDocuments)
+                        {
+                            <p class="form-control-static">@Html.ActionLink(relatedDocument.DocumentNumber, "Document", "Documents", new { id = relatedDocument.Id }, null)</p>
+                        }
                     </div>
                 </div>
+            }
+            @if (Model.ParentDocument != null)
+            {
                 <div class="form-group">
-                    @Html.LabelFor(m => m.Title, new { @class = "col-sm-2 control-label" })
+                    @Html.LabelFor(m => m.ParentDocument, new { @class = "col-sm-2 control-label" })
                     <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.Title)</p>
+                        <p class="form-control-static">@Html.ActionLink(@Model.ParentDocument.DocumentNumber, "Document", "Documents", new { id = Model.ParentDocument.Id }, null)</p>
                     </div>
                 </div>
-                @if (Model.RelatedDocuments.Any())
-                {
-                    <div class="form-group">
-                        @Html.LabelFor(m => m.RelatedDocuments, new { @class = "col-sm-2 control-label" })
-                        <div class="col-sm-10">
-                            @foreach (var relatedDocument in Model.RelatedDocuments)
-                            {
-                                <p class="form-control-static">@Html.ActionLink(relatedDocument.DocumentNumber, "Document", "Documents", new { id = relatedDocument.Id }, null)</p>
-                            }
-                        </div>
-                    </div>
-                }
-                @if (Model.ParentDocument != null)
-                {
-                    <div class="form-group">
-                        @Html.LabelFor(m => m.ParentDocument, new { @class = "col-sm-2 control-label" })
-                        <div class="col-sm-10">
-                            <p class="form-control-static">@Html.ActionLink(@Model.ParentDocument.DocumentNumber, "Document", "Documents", new { id = Model.ParentDocument.Id }, null)</p>
-                        </div>
-                    </div>
-                }
-                <div class="form-group">
-                    @Html.LabelFor(m => m.SecurityClassification, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.SecurityClassification)</p>
-                    </div>
+            }
+            <div class="form-group">
+                @Html.LabelFor(m => m.SecurityClassification, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.SecurityClassification)</p>
                 </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Releasability, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.Releasability)</p>
-                    </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Releasability, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.Releasability)</p>
                 </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Invited, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@(Model.Invited ? "Yes" : "No")</p>
-                    </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.Invited, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@(Model.Invited ? "Yes" : "No")</p>
                 </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.ActionOfficers, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <ul class="form-control-static list-unstyled">
-                            @foreach (var actionOfficer in Model.ActionOfficers)
-                            {
-                                <li>@actionOfficer</li>
-                            }
-                        </ul>
-                    </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.ActionOfficers, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <ul class="form-control-static list-unstyled">
+                        @foreach (var actionOfficer in Model.ActionOfficers)
+                        {
+                            <li>@actionOfficer</li>
+                        }
+                    </ul>
                 </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.ActionSheetRequired, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@(Model.ActionSheetRequired ? "Required" : "Not Required")</p>
-                    </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.ActionSheetRequired, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@(Model.ActionSheetRequired ? "Required" : "Not Required")</p>
                 </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.FrenchTranslationRequired, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@(Model.FrenchTranslationRequired ? "Required" : "Not Required")</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
-                    </div>
-                </div>
-                @if (Model.ActionType != ImsDocumentActionType.None)
-                {
-                    <div class="form-group">
-                        @Html.LabelFor(m => m.EndOfCommentOrSilence, new { @class = "col-sm-2 control-label" })
-                        <div class="col-sm-10">
-                            <p class="form-control-static">@Html.DisplayFor(m => m.EndOfCommentOrSilence)</p>
-                        </div>
-                    </div>
-                }
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Addressee, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.Addressee)</p>
-                    </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.FrenchTranslationRequired, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@(Model.FrenchTranslationRequired ? "Required" : "Not Required")</p>
                 </div>
             </div>
             <div class="form-group">
                 @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
-                    <p class="form-control-static">@Html.DisplayFor(m => m.ActionType) @(Model.SilenceBroken ? "(Silence Broken)" : string.Empty)</p>
+                    <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
                 </div>
             </div>
             @if (Model.ActionType != ImsDocumentActionType.None)
             {
                 <div class="form-group">
-                    @Html.LabelFor(m => m.Remarks, new { @class = "col-sm-2 control-label" })
+                    @Html.LabelFor(m => m.EndOfCommentOrSilence, new { @class = "col-sm-2 control-label" })
                     <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.Remarks)</p>
+                        <p class="form-control-static">@Html.DisplayFor(m => m.EndOfCommentOrSilence)</p>
                     </div>
+                </div>
+            }
+            <div class="form-group">
+                @Html.LabelFor(m => m.Addressee, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.Addressee)</p>
                 </div>
             </div>
         </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
+            <div class="col-sm-10">
+                <p class="form-control-static">@Html.DisplayFor(m => m.ActionType) @(Model.SilenceBroken ? "(Silence Broken)" : string.Empty)</p>
+            </div>
+        </div>
+        @if (Model.ActionType != ImsDocumentActionType.None)
+        {
+            <div class="form-group">
+                @Html.LabelFor(m => m.Remarks, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.Remarks)</p>
+                </div>
+            </div>
+        }
         <div class="panel-footer">
             @if (Model.CanEditMetaData)
             {
@@ -195,6 +194,7 @@
                       new { id = Model.Id },
                       new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
             }
+
             @if (Model.CanBreakSilence)
             {
                 @Ajax.ModalLink(
@@ -205,6 +205,7 @@
                     new { id = Model.Id },
                     new { @class = "btn btn-danger" })
             }
+
             @Ajax.ModalLink(
                   "Close Comment Period / Silence Procedure",
                   $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
@@ -212,77 +213,79 @@
                   "Documents",
                   new { id = Model.Id },
                   new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
-        }
-        @if (Model.CanBreakSilence)
-        {
+            }
+
+            @if (Model.CanBreakSilence)
+            {
+                @Ajax.ModalLink(
+                    "Break Silence",
+                    "Break Silence",
+                    "BreakSilenceModal",
+                    "Documents",
+                    new { id = Model.Id },
+                    new { @class = "btn btn-danger" })
+            }
+
             @Ajax.ModalLink(
-                "Break Silence",
-                "Break Silence",
-                "BreakSilenceModal",
-                "Documents",
-                new { id = Model.Id },
-                new { @class = "btn btn-danger" })
+                "Comments",
+                "Comments",
+                "CommentModal",
+                "DocumentActionComment",
+                new { documentId = Model.Id },
+                new { @class = "btn btn-default" })
+        </div>
+
+        <div id="ac322ReferencePanel" class="panel panel-primary">
+            @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+        </div>
+
+        <div id="ac322AnnexPanel" class="panel panel-primary">
+            @{ Html.RenderAction("Ac322AnnexPanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+        </div>
+
+        <div id="ac322EnclosurePanel" class="panel panel-primary">
+            @{ Html.RenderAction("Ac322EnclosurePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+        </div>
+
+        @if (Model.Draft != null)
+        {
+            Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
         }
-        @Ajax.ModalLink(
-            "Comments",
-            "Comments",
-            "CommentModal",
-            "DocumentActionComment",
-            new { documentId = Model.Id },
-            new { @class = "btn btn-default" })
-    </div>
 
-    <div id="ac322ReferencePanel" class="panel panel-primary">
-        @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-    </div>
-
-    <div id="ac322AnnexPanel" class="panel panel-primary">
-        @{ Html.RenderAction("Ac322AnnexPanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-    </div>
-
-    <div id="ac322EnclosurePanel" class="panel panel-primary">
-        @{ Html.RenderAction("Ac322EnclosurePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-    </div>
-
-    @if (Model.Draft != null)
-    {
-        Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
-    }
-
-    <div class="row">
-        <div class="col-lg-6">
-            @if (Model.CollaborationSummary != null)
-            {
-                Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
-            }
-            else if (Model.CollaborationSummary == null && Model.CollaborationHistoryViewModel.Collaborations != null)
-            {
-                Html.RenderPartial("~/Views/Collaboration/Messages/_NotPartOfCollaborationMessagesPanel.cshtml");
-            }
-            else
-            {
-                Html.RenderPartial("~/Views/Collaboration/Messages/_NoCollaborationMessagesPanelPartial.cshtml");
-            }
+        <div class="row">
+            <div class="col-lg-6">
+                @if (Model.CollaborationSummary != null)
+                {
+                    Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
+                }
+                else if (Model.CollaborationSummary == null && Model.CollaborationHistoryViewModel.Collaborations != null)
+                {
+                    Html.RenderPartial("~/Views/Collaboration/Messages/_NotPartOfCollaborationMessagesPanel.cshtml");
+                }
+                else
+                {
+                    Html.RenderPartial("~/Views/Collaboration/Messages/_NoCollaborationMessagesPanelPartial.cshtml");
+                }
+            </div>
+            <div class="col-lg-6">
+                @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
+                {
+                    Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
+                }
+                else
+                {
+                    Html.RenderPartial("~/Views/Collaboration/_NoActiveCollaborationHistoryPanelPartial.cshtml");
+                }
+            </div>
         </div>
-        <div class="col-lg-6">
-            @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
-            {
-                Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
-            }
-            else
-            {
-                Html.RenderPartial("~/Views/Collaboration/_NoActiveCollaborationHistoryPanelPartial.cshtml");
-            }
-        </div>
-    </div>
 
-    @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
+        @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
 
-@section Scripts {
-    @Scripts.Render("~/bundles/AjaxPanel")
-    @Scripts.Render("~/bundles/complexSearchTypeAheadEditor")
+        @section Scripts {
+            @Scripts.Render("~/bundles/AjaxPanel")
+            @Scripts.Render("~/bundles/complexSearchTypeAheadEditor")
 
-        <script type="text/javascript">
+            <script type="text/javascript">
         /// <field name="ac322ReferenceAjaxPanel" type="Object">AjaxPanel for the AC/322 References panel.</field>
         var ac322ReferenceAjaxPanel;
 
@@ -332,5 +335,5 @@
             };
             ac322EnclosureAjaxPanel.loadPanel(requestData);
         }
-        </script>
-    }
+            </script>
+        }
