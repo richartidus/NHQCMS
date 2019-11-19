@@ -41,6 +41,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             viewModel.Annexes = ac322Document.Annexes;
             viewModel.Enclosures = ac322Document.Enclosures;
             viewModel.Invited = ac322Document.Invited;
+            viewModel.SilenceBroken = ac322Document.SilenceBroken;
         }
     }
 }
