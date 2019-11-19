@@ -34,10 +34,10 @@
             @Html.ValidationMessageFor(model => model.DocumentTypeId)
         </div>
 
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.RevisionId)
-            @Html.DropDownListFor(model => model.RevisionId, new SelectList(new List<SelectListItem>()), new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.RevisionId)
+        <div class="form-group">
+            @Html.LabelFor(model => model.Revision)
+            @Html.EditorFor(model => model.Revision)
+            @Html.ValidationMessageFor(model => model.Revision)
         </div>
 
         <div id="no-documents-alert" class="alert alert-info hide" role="alert">
@@ -51,6 +51,7 @@
     </div>
 
     @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/complexSearchTypeAheadEditor")
 
     <script type="text/javascript">
         $(document).ready(function () {
@@ -60,8 +61,17 @@
             $('#@Html.IdFor(model => model.GroupId)').change(onQueryChange);
             $('#@Html.IdFor(model => model.DocumentTypeId)').change(onQueryChange);
 
-            // Add event handler for when revision is selected or changed.
-            $('#@Html.IdFor(model => model.RevisionId)').change(onRevisionChange);
+            ComplexSearchTypeAheadEditor
+                .initialise(
+                    '#@Html.IdFor(model => model.Revision)',
+                    '@Url.Action("GetReferenceableRevisionsAutoCompleteResult")',
+                    [
+                        { ContainingEntityId: 'RecordAgendaItemId' },
+                        'GroupId',
+                        'DocumentTypeId'
+                    ],
+                    { placeholder: "Search for a document..." });
+            $('#@Html.IdFor(model => model.Revision)').val('@Model.Revision');
         });
 
         function onQueryChange() {
@@ -71,24 +81,8 @@
             var selectedGroupId = inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.GroupId)'));
             var selectedDocumentTypeId = inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.DocumentTypeId)'));
 
-            if (isNaN(selectedGroupId) || isNaN(selectedDocumentTypeId)) {
-                // If all filters have not been selected, hide the revision list and message.
-                inputHelpers.hideInput($('#@Html.IdFor(model => model.RevisionId)'));
-                $('#no-documents-alert').addClass('hide');
-            } else {
-                // All filters have been selected, prepare to query the server.
-                inputHelpers.disableForm($('#@formId'));
-
-                // Empty revision input and show processing message.
-                $("#@Html.IdFor(model => model.RevisionId)").html('<option>Processing...</option>');
-                $('#no-documents-alert').addClass('hide');
-                inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.RevisionId)"));
-
-                // Query the server.
-                $.post("@Url.Action("GetReferenceableRevisions")", createQueryRequestObject())
-                    .success(onQuerySuccess)
-                    .fail(function() { alert('An error has occurred. Please refresh the page and try again.'); });
-            }
+            // Disable the submit button since the revision drop down will be reset to blank.
+            $('#@formId :submit').attr('disabled', 'disabled');
         }
 
         function createQueryRequestObject() {
@@ -105,26 +99,18 @@
         function onQuerySuccess(response) {
             /// <summary>Event handler for when a query to the server is successful.</summary>
 
-            if (response.length === 0) {
-                inputHelpers.hideInput($("#@Html.IdFor(model => model.RevisionId)"));
-                $('#no-documents-alert').removeClass('hide');
-            } else {
-                $("#@Html.IdFor(model => model.RevisionId)").html('<option></option>');
-                $.each(response, function (index, item) {
-                    var revisionOption = $('<option/>')
-                        .val(item.Id)
-                        .text(item.DocumentNumberForRevision);
-                    $("#@Html.IdFor(model => model.RevisionId)").append(revisionOption);
-                });
-            }
-
             inputHelpers.enableForm($('#@formId'));
         }
 
-        function onRevisionChange() {
-            /// <summary>Changes the submit button disabled state when the selected revision is changed.</summary>
+        function onAutoCompleteSelectionStarted() {
+            /// <summary>Sets the submit button disabled state when the user enters the revisioon field..</summary>
+            $('.ui-autocomplete-input').val('');
+            $('#@formId :submit').attr('disabled', 'disabled');
+        }
 
-            if ($(this).val() === '') {
+        function onAutoCompleteSelectionChanged() {
+            /// <summary>Changes the submit button disabled state when the selected revision is changed.</summary>
+            if ($('.ui-menu-item-wrapper', $(this).html()).text() === 'Your query returned no results') {
                 $('#@formId :submit').attr('disabled', 'disabled');
             } else {
                 $('#@formId :submit').removeAttr('disabled');

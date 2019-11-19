@@ -73,6 +73,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevisio
         }
 
         /// <summary>
+        /// Gets or sets the SignatureBlock1 metadata of a document.
+        /// </summary>
+        public string SignatureBlock1
+        {
+            get { throw new NotImplementedException(); }
+            set { MetadataAdapter.SetSignatureBlock1(value); }
+        }
+
+        /// <summary>
+        /// Gets or sets the SignatureBlock2 metadata of a document.
+        /// </summary>
+        public string SignatureBlock2
+        {
+            get { throw new NotImplementedException(); }
+            set { MetadataAdapter.SetSignatureBlock2(value); }
+        }
+
+        /// <summary>
         /// Gets or sets the ActionOfficerName metadata of a document.
         /// </summary>
         public string ActionOfficerName

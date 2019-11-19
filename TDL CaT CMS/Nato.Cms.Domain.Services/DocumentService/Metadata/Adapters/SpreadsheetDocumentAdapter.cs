@@ -89,6 +89,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         }
 
         /// <summary>
+        /// Sets the Document SignatureBlock1 metadata.
+        /// </summary>
+        /// <param name="value">
+        /// Value for the metadata.
+        /// </param>
+        public void SetSignatureBlock1(string value)
+        {
+            // Do nothing; not stored in SharePoint metadata.
+        }
+
+        /// <summary>
+        /// Sets the Document SignatureBlock2 metadata.
+        /// </summary>
+        /// <param name="value">
+        /// Value for the metadata.
+        /// </param>
+        public void SetSignatureBlock2(string value)
+        {
+            // Do nothing; not stored in SharePoint metadata.
+        }
+
+        /// <summary>
         /// Update the page count.
         /// </summary>
         public void UpdatePageCount()

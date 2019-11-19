@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
 
             if (globalRole != null)
             {
-                signature = $"{globalRole.User.FirstName.Substring(0, 1).ToUpper()}. {globalRole.User.LastName.ToUpper()}";
+                signature = $"{globalRole.User.FirstName.Substring(0, 1).ToUpper()}, {globalRole.User.LastName.ToUpper()}\n{globalRole.User.NatoRankTitle}, {globalRole.User.MilitaryService.Name}\nDirector General\nInternational Military Staff";
             }
 
             return signature;
