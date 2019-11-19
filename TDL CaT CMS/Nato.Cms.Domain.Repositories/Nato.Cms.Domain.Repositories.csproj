@@ -229,10 +229,6 @@
     <Compile Include="Migrations\201907091042085_AddApprovingActivatingToAccount.Designer.cs">
       <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs" />
-    <Compile Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.Designer.cs">
-      <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\201910111358282_AddParentToImsDocument.cs" />
     <Compile Include="Migrations\201910111358282_AddParentToImsDocument.Designer.cs">
       <DependentUpon>201910111358282_AddParentToImsDocument.cs</DependentUpon>
@@ -240,6 +236,10 @@
     <Compile Include="Migrations\201909041323599_AddAc322DocumentMultiRef.cs" />
     <Compile Include="Migrations\201909041323599_AddAc322DocumentMultiRef.Designer.cs">
       <DependentUpon>201909041323599_AddAc322DocumentMultiRef.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs" />
+    <Compile Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.Designer.cs">
+      <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -499,6 +499,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201907091042085_AddApprovingActivatingToAccount.resx">
       <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.resx">
+      <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201909041323599_AddAc322DocumentMultiRef.resx">
       <DependentUpon>201909041323599_AddAc322DocumentMultiRef.cs</DependentUpon>
