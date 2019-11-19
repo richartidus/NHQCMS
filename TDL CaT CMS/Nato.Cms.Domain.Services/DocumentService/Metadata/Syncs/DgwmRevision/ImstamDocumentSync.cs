@@ -1,6 +1,9 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
 {
@@ -9,6 +12,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
     /// </summary>
     internal class ImstamDocumentSync : BaseMetadataSync<ImstamDocumentMetadata>
     {
+        /// <summary>
+        /// Service for managing global roles.
+        /// </summary>
+        private INhqc3sGlobalRoleService _nhqc3sGlobalRoleService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="ImstamDocumentSync"/> class.
         /// </summary>
@@ -52,8 +60,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 MetadataHandler,
                 handler => handler.DocumentReferences);
 
-            SetMetadataPropertyIfNull(
-                "Insert signature here...",
+            SetMetadataProperty(
+                GetSignatureBlock(),
                 MetadataHandler,
                 handler => handler.SignatureBlock);
 
@@ -71,6 +79,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 "Insert Copy To here...",
                 MetadataHandler,
                 handler => handler.CopyTo);
+        }
+
+        /// <summary>
+        /// Gets a SignatureBlock string.
+        /// </summary>
+        /// <returns>String to display in the SignatureBlock.</returns>
+        protected string GetSignatureBlock()
+        {
+            var signature = "Insert signature here...";
+            var globalRole = ImstamDocument.GlobalRoles.First(role => role.Role == GlobalRole.Director);
+
+            if (globalRole != null)
+            {
+                signature = $"{globalRole.User.FirstName.Substring(0, 1).ToUpper()}. {globalRole.User.LastName.ToUpper()}";
+            }
+
+            return signature;
         }
     }
 }

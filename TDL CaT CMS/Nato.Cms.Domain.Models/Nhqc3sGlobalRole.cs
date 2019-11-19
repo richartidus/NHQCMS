@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models.Enums;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -37,5 +38,10 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the <see cref="GlobalRole"/> that the user has been associated to
         /// </summary>
         public GlobalRole Role { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="ICollection{ImsDocument}"/> navigation property
+        /// </summary>
+        public ICollection<ImsDocument> ImsDocuments { get; set; }
     }
 }
