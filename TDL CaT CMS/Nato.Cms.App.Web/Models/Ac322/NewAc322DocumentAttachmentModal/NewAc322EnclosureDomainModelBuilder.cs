@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal
 
             // Get the Ac322Document that the enclosure will be raised against.
             var ac322DocumentRaisingAgainst = _unitOfWork.GetRepository<Ac322Document>().Get(_viewModel.Ac322DocumentId);
-            var revisionReferencing = _unitOfWork.GetRepository<Revision>().Get(_viewModel.RevisionId.Value);
+            var revisionReferencing = _unitOfWork.GetRepository<Revision>().Get(_viewModel.Revision.Id);
 
             return new Ac322DocumentEnclosure(
                 ac322DocumentRaisingAgainst,

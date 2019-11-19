@@ -627,3 +627,6 @@ input[type=file] {
 .search-type-ahead-editor-topmost {
     z-index: 1051;
 }
+.modal-open .ui-autocomplete {
+    z-index: 100000;
+}

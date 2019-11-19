@@ -90,6 +90,22 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         void SetDocumentReferences(Ac322Document documentWithReferences);
 
         /// <summary>
+        /// Sets the 2nd Signature Block. metadata.
+        /// </summary>
+        /// <param name="value">
+        /// Signature string.
+        /// </param>
+        void SetSignatureBlock1(string value);
+
+        /// <summary>
+        /// Sets the 3rd Signature Block. metadata.
+        /// </summary>
+        /// <param name="value">
+        /// Signature string.
+        /// </param>
+        void SetSignatureBlock2(string value);
+
+        /// <summary>
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
         /// <param name="documentWithAnnexesEnclosures">New value for the metadata.</param>
