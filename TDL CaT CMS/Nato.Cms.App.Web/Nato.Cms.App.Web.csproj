@@ -255,6 +255,7 @@
     <Compile Include="Models\DocumentGeneration\GroupListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\DocumentListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\IndexViewModel.cs" />
+    <Compile Include="Models\Editors\OptionalMultipleChoiceSelectListModel.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleListViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleViewModel.cs" />
     <Compile Include="Models\Nhqc3sGlobalRoles\Nhqc3sGlobalRoleItemViewModel.cs" />
@@ -850,6 +851,7 @@
     <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModelReadonly.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModelReadonly.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModelReadonly.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\OptionalMultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\CloseMeeting\_UpdateRecordActionItemModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />

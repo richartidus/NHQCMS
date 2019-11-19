@@ -1,5 +1,6 @@
 ﻿using System.Data.Entity;
 using System.Data.Entity.ModelConfiguration.Conventions;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
@@ -38,6 +39,16 @@ namespace Nato.Cms.Domain.Repositories
         {
             SetUpDatabaseEntityMaps(modelBuilder);
             SetUpDatabaseConventions(modelBuilder);
+
+            modelBuilder.Entity<Ac322Document>()
+                .HasMany<Group>(d => d.MultiRefs)
+                .WithMany(g => g.Ac322Documents)
+                .Map(dg =>
+                {
+                    dg.MapLeftKey("Ac322DocumentId");
+                    dg.MapRightKey("MultiRefId");
+                    dg.ToTable("Ac322DocumentMultiRef");
+                });
         }
 
         /// <summary>

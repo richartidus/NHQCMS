@@ -34,6 +34,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="year">Year document was generated</param>
         /// <param name="number">Sequence number for the document</param>
         /// <param name="relatedDocument">The related document, for use by extended ac322 documents</param>
+        /// <param name="multiRefs">The additional panels associated with this document</param>
         public Ac322Document(
             int year,
             int number,
@@ -84,6 +85,11 @@ namespace Nato.Cms.Domain.Models
         public virtual Community Owner { get; private set; }
 
         /// <summary>
+        /// Gets the multiple panels (groups) the document is part of.
+        /// </summary>
+        public virtual ICollection<Group> MultiRefs { get; private set; }
+
+        /// <summary>
         /// Gets the Capability Team the document is part of.
         /// </summary>
         public virtual Group CapabilityTeam { get; private set; }
@@ -129,6 +135,15 @@ namespace Nato.Cms.Domain.Models
 
                 // Add target substructure name.
                 documentHeaderBuilder.Append(Group.GetGroupDocumentName());
+
+                // Add capability team name if one is set.
+                if (MultiRefs != null)
+                {
+                    MultiRefs.ToList().ForEach(p =>
+                    documentHeaderBuilder
+                        .AppendLine()
+                        .Append(p.GetGroupDocumentName()));
+                }
 
                 // Add capability team name if one is set.
                 if (CapabilityTeam != null)
@@ -236,6 +251,20 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Sets the value of <see cref="MultiRefs"/>.
+        /// </summary>
+        /// <param name="multiRefs">The new value for <see cref="MultiRefs"/>.</param>
+        /// <remarks>
+        /// - Can be changed to null.
+        /// - If set must be a child group of <see cref="CapabilityTeam"/>.
+        /// - Used during header generation.
+        /// </remarks>
+        public void SetMultiRefs(ICollection<Group> multiRefs)
+        {
+            MultiRefs = multiRefs;
+        }
+
+        /// <summary>
         /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new reference being added to
         /// <see cref="References"/>.
         /// </summary>
@@ -285,7 +314,7 @@ namespace Nato.Cms.Domain.Models
 
             return nextEnclosurePosition;
         }
-
+        
         /// <summary>
         /// Generates a formatted references string.
         /// </summary>
