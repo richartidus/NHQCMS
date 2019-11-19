@@ -39,6 +39,16 @@ namespace Nato.Cms.Domain.Repositories
         {
             SetUpDatabaseEntityMaps(modelBuilder);
             SetUpDatabaseConventions(modelBuilder);
+
+            modelBuilder.Entity<Ac322Document>()
+                .HasMany<Group>(d => d.MultiRefs)
+                .WithMany(g => g.Ac322Documents)
+                .Map(dg =>
+                {
+                    dg.MapLeftKey("Ac322DocumentId");
+                    dg.MapRightKey("MultiRefId");
+                    dg.ToTable("Ac322DocumentMultiRef");
+                });
         }
 
         /// <summary>

@@ -275,12 +275,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                         contentBlock.AppendChild(
                             new Paragraph(
                                 new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
-                                new Run(new Text(reference.AttachedRevision.DocumentName))));
+                                new Run(new Text($"{reference.AttachedRevision.DocumentName} {reference.AttachedRevision.ApprovedDate.Value.ToShortDateString()}"))));
                     }
                 }
                 else
                 {
-                    contentBlock.AppendChild(new Paragraph(new Run(new Text("Reference: " + references.First().AttachedRevision.DocumentName))));
+                    contentBlock.AppendChild(new Paragraph(new Run(new Text($"Reference: {references.First().AttachedRevision.DocumentName} {references.First().AttachedRevision.ApprovedDate.Value.ToShortDateString()}"))));
                 }
             }
             else

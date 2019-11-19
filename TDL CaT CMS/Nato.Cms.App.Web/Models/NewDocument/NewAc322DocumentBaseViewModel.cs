@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Validation;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -11,6 +12,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public abstract class NewAc322DocumentBaseViewModel : NewImsDocumentViewModel
     {
+        /// <summary>
+        /// Gets the database ID of the selected Groups.
+        /// </summary>
+        [DisplayName("Multi-Ref")]
+        public OptionalMultipleChoiceSelectListModel MultiRefs { get; set; } = new OptionalMultipleChoiceSelectListModel();
         /// <summary>
         /// Subtype of the document
         /// </summary>

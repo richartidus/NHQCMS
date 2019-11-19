@@ -2,115 +2,123 @@
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.NewDocument.NewAc322DocumentViewModel
 
-<div id="createDocument">
+    <div id="createDocument">
 
-    @using (Ajax.BeginForm("NewAc322Document", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
-    {
-        @Html.ValidationSummary(true, "New AC322 document could not be generated.", new { @class = "alert alert-danger" }, "strong")
+        @using (Ajax.BeginForm("NewAc322Document", "DocumentGeneration", new AjaxOptions() { OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith }, new { @class = "form-horizontal" }))
+        {
+            @Html.ValidationSummary(true, "New AC322 document could not be generated.", new { @class = "alert alert-danger" }, "strong")
 
-        @Html.AntiForgeryToken()
+            @Html.AntiForgeryToken()
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.Year, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.Year, Model.ValidYears, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Year)
+            <div class="form-group">
+                @Html.LabelFor(model => model.Year, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.Year, Model.ValidYears, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Year)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.SubType, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.SubType, Model.SubTypes, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.SubType)
+            <div class="form-group">
+                @Html.LabelFor(model => model.SubType, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.SubType, Model.SubTypes, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.SubType)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.CommunityId, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.CommunityId, Model.Communities, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.CommunityId)
+            <div class="form-group">
+                @Html.LabelFor(model => model.CommunityId, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.CommunityId, Model.Communities, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CommunityId)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.PanelId, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.PanelId, Model.TargetSubstructures, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.PanelId)
+            <div class="form-group">
+                @Html.LabelFor(model => model.PanelId, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.PanelId, Model.TargetSubstructures, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.PanelId)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.CapabilityTeamId, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.CapabilityTeamId, new List<SelectListItem>(), new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.CapabilityTeamId)
+            <div class="form-group">
+                @Html.LabelFor(model => model.MultiRefs, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.EditorFor(model => model.MultiRefs)
+                    @Html.ValidationMessageFor(model => model.MultiRefs.SelectedValuesString)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.SubordinateGroupId, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.SubordinateGroupId, new List<SelectListItem>(), new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.SubordinateGroupId)
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.CapabilityTeamId, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.CapabilityTeamId, new List<SelectListItem>(), new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CapabilityTeamId)
+                </div>
             </div>
-        </div>
 
-        Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Invited, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.BoolDropDownListFor(model => model.Invited, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Invited)
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.SubordinateGroupId, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.SubordinateGroupId, new List<SelectListItem>(), new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.SubordinateGroupId)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            <label class="col-sm-3 control-label">Document Number</label>
-            <div class="col-sm-9">
-                <p class="form-control-static">
-                    <span id="DocumentNumber"></span>
-                </p>
+            Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Invited, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.BoolDropDownListFor(model => model.Invited, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Invited)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
-                <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
-                @Html.ValidationMessageFor(model => model.CreateTemplate)
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Document Number</label>
+                <div class="col-sm-9">
+                    <p class="form-control-static">
+                        <span id="DocumentNumber"></span>
+                    </p>
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.TemplateType)
+            <div class="form-group">
+                @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
+                    <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
+                    @Html.ValidationMessageFor(model => model.CreateTemplate)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group hide">
-            @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-3 control-label" })
-            <div class="col-sm-9">
-                @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ImsHeaderLogoId)
+            <div class="form-group">
+                @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.TemplateType)
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            <div class="col-sm-offset-3 col-sm-9">
-                <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Document</button>
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-3 control-label" })
+                <div class="col-sm-9">
+                    @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ImsHeaderLogoId)
+                </div>
             </div>
-        </div>
-    }
 
-    @(Html.GetEnums<TemplateType>())
-    <script type="text/javascript">
+            <div class="form-group">
+                <div class="col-sm-offset-3 col-sm-9">
+                    <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Document</button>
+                </div>
+            </div>
+        }
+
+        @(Html.GetEnums<TemplateType>())
+        <script type="text/javascript">
         /// <field name="panelInput" type="Object">jQuery object of the Panel input element.</field>
         var panelInput;
 
@@ -303,6 +311,6 @@
             $("#createDocumentButton").attr("disabled", "disabled").button("creating");
         }
 
-    </script>
+        </script>
 
-</div>
+    </div>
