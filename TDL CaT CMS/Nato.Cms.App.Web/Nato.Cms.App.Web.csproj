@@ -852,6 +852,7 @@
     <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModelReadonly.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModelReadonly.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\OptionalMultipleChoiceSelectListModel.cshtml" />
+    <Content Include="Views\CloseMeeting\_UpdateRecordActionItemModal.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

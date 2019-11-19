@@ -1,0 +1,123 @@
+﻿@model Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal.UpdateRecordActionItemViewModel
+@{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
+    const string formId = "updateRecordActionItemModalForm";
+
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("UpdateRecordActionItemModal", null, ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+        @Html.ValidationSummary(true, "Unable to update Action Item.", new { @class = "alert alert-danger" }, "strong")
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.RecordActionDescription)
+            <p>@Html.DisplayTextFor(model => model.RecordActionDescription)</p>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description)
+            @Html.TextAreaFor(model => model.Description, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Description)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Deadline)
+            @Html.TextBoxFor(model => model.Deadline, "{0:dd/MM/yyyy HH:mm:ss}Z", new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Deadline)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Actionees)
+            @Html.EditorFor(model => model.Actionees)
+            @Html.ValidationMessageFor(model => model.Actionees)
+        </div>
+
+        <div class="checkbox">
+            <label>
+                @Html.CheckBoxFor(model => model.SilenceProcedure)
+                @Html.DisplayNameFor(model => model.SilenceProcedure)
+            </label>
+            @Html.ValidationMessageFor(model => model.SilenceProcedure)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.State)
+            @Html.EnumDropDownListFor(model => model.State, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.State)
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+
+    @Styles.Render("~/Content/dateTimePicker")
+    @Scripts.Render("~/bundles/dateTimePicker")
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            /// <summary>Initialises JS once the DOM is ready.</summary>
+
+            // Initialise the date/time picker on the Deadline input.
+            initializeDeadlineDateTimePicker();
+
+            // Place cursor in the Action box ready for use to input.
+            $('#@Html.IdFor(model => model.Description)').focus();
+        });
+
+        function initializeDeadlineDateTimePicker() {
+            /// <summary>Initializes a bootstrap DatePicker on the Deadline input.</summary>
+
+            $('#@Html.IdFor(model => model.Deadline)').datetimepicker({
+                format: 'DD/MM/YYYY HH:mm:ss[Z]',
+                sideBySide: true,
+                allowInputToggle: true
+            }).on('dp.change', onDeadlineChange);
+        }
+
+        function onDeadlineChange(changeEvent) {
+            /// <summary>Event handler for when the date / time in the Deadline field is changed.</summary>
+
+            if (changeEvent.oldDate === null) {
+                // If a date was not already set, set it to the end of today.
+                $('#@Html.IdFor(model => model.Deadline)').data('DateTimePicker').date(moment.utc().endOf('day'));
+            }
+        }
+
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+            $("#@formId").replaceWith(responseDetails.responseText);
+        }
+
+        function onSuccessFormAjax() {
+            /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
+
+            $('#ajaxModal').modal('hide');
+
+            location.reload();
+
+        }
+    </script>
+}
+
