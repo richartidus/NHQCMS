@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Editors.ClassificationEditor;
 using Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor;
@@ -79,6 +80,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             PopulateDocumentTypes();
             PopulateCommunities();
             PopulateTargetSubstructures();
+            PopulateMultiRefs();
             PopulateImsHeaderLogos();
             PopulateTemplateTypes();
         }
@@ -122,6 +124,25 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                     .Get(group => @group.GroupType == GroupType.Board || @group.GroupType == GroupType.CAP);
 
             ViewModelBeingBuilt.TargetSubstructures = new SelectList(targetSubstructures, "Id", "Name");
+        }
+
+        /// <summary>
+        /// Populate the multi-ref select list
+        /// </summary>
+        private void PopulateMultiRefs()
+        {
+            var returnResult = new Editors.MultipleChoiceSelectListModel();
+            var multiRefs = UnitOfWork.GetRepository<Group>()
+                .Get(group => @group.GroupType == GroupType.Board || @group.GroupType == GroupType.CAP)
+                .Select(
+                    group =>
+                        new
+                        {
+                            Id = group.Id,
+                            DisplayName = group.Name
+                        });
+
+            ViewModelBeingBuilt.MultiRefs.AvailableChoices = new SelectList(multiRefs, "Id", "DisplayName");
         }
 
         /// <summary>
