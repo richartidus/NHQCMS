@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Models
 {
@@ -12,6 +13,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is being submitted to
         /// </summary>
         public Group TargetSubstructure { get; set; }
+
+        /// <summary>
+        /// Additional panels (Group) the document is being submitted to
+        /// </summary>
+        public ICollection<Group> MultiRefs { get; set; } = new List<Group>();
 
         /// <summary>
         /// Gets or sets the Capability Team the document is part of.

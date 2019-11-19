@@ -902,6 +902,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             };
             ac322Document.SetCapabilityTeam(details.CapabilityTeam);
             ac322Document.SetSubordinateGroup(details.SubordinateGroup);
+            ac322Document.SetMultiRefs(details.MultiRefs);
 
             ac322Document.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<Ac322Document>();
