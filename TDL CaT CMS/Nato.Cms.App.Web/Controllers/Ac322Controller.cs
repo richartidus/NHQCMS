@@ -197,6 +197,53 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a reference.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be referenced.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult GetReferenceableRevisionsAutoCompleteResult(ReferenceableRevisionAutoCompleteQueryModel model)
+       {
+
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var documentReferencing = GetRepository<Ac322Document>().Get(model.ContainingEntityId.Value);
+
+                try
+                {
+                    var group = GetRepository<Group>().Get(model.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(model.DocumentTypeId.Value);
+
+                    var ac322DocumentReferenceService = new Ac322DocumentReferenceService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+                    result = Json(ac322DocumentReferenceService.GetReferenceableRevisionsSearch(documentReferencing, group, documentType, model.Query)
+                        .Select(
+                            revision => new
+                            {
+                                id = revision.Id,
+                                name = revision.Document.Title
+                            })
+                        .OrderBy(document => document.name));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Gets the modal contents for deleting an <see cref="Ac322DocumentReference"/>.
         /// </summary>
         /// <param name="id">ID of the <see cref="Ac322DocumentReference"/> to delete.</param>
@@ -383,6 +430,53 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a annex.
+        /// </summary>
+        /// <param name="model">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be annexed.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult GetAnnexableRevisionsAutoCompleteResult(ReferenceableRevisionAutoCompleteQueryModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var documentReferencing = GetRepository<Ac322Document>().Get(model.ContainingEntityId.Value);
+
+                try
+                {
+                    var group = GetRepository<Group>().Get(model.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(model.DocumentTypeId.Value);
+
+                    var ac322DocumentAnnexService = new Ac322DocumentAnnexService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+
+                    result = Json(ac322DocumentAnnexService.GetAnnexableRevisionsSearch(documentReferencing, group, documentType, model.Query)
+                        .Select(
+                            revision => new
+                            {
+                                id = revision.Id,
+                                name = revision.Document.Title
+                            })
+                        .OrderBy(document => document.name));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Gets the modal contents for deleting an <see cref="Ac322DocumentAnnex"/>.
         /// </summary>
         /// <param name="id">ID of the <see cref="Ac322DocumentAnnex"/> to delete.</param>
@@ -551,6 +645,53 @@ namespace Nato.Cms.App.Web.Controllers
                     result = Json(ac322DocumentEnclosureService.GetEnclosableRevisions(documentReferencing, group, documentType)
                         .Select(revision => new ReferenceableRevisionModel(revision))
                         .OrderBy(model => model.DocumentNumberForRevision));
+                }
+                catch (NoCurrentMeetingException)
+                {
+                    // If group has no current meeting, just return an empty list since there are no documents that can
+                    // be referenced (this can happen and is expected, it is not an error).
+                    result = new EmptyResult();
+                }
+            }
+            else
+            {
+                Response.StatusCode = 400;
+                result = Json(ModelState.GetErrors());
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added as a enclosure.
+        /// </summary>
+        /// <param name="query">Filters to use when filtering list of <see cref="Revision"/>s.</param>
+        /// <returns>JSON of <see cref="Revision"/>s that can be annexed.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public ActionResult GetEnclosableRevisionsAutoCompleteResult(ReferenceableRevisionAutoCompleteQueryModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var documentReferencing = GetRepository<Ac322Document>().Get(model.ContainingEntityId.Value);
+
+                try
+                {
+                    var group = GetRepository<Group>().Get(model.GroupId.Value);
+                    var documentType = GetRepository<DocumentType>().Get(model.DocumentTypeId.Value);
+
+                    var ac322DocumentEnclosureService = new Ac322DocumentEnclosureService(UnitOfWork, _documentRevisionService, GetCurrentUser());
+
+                    result = Json(ac322DocumentEnclosureService.GetEnclosableRevisionsSearch(documentReferencing, group, documentType, model.Query)
+                        .Select(
+                            revision => new
+                            {
+                                id = revision.Id,
+                                name = revision.Document.Title
+                            })
+                        .OrderBy(document => document.name));
                 }
                 catch (NoCurrentMeetingException)
                 {

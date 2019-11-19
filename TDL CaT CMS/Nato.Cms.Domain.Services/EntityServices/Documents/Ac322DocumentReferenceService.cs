@@ -149,6 +149,48 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         }
 
         /// <summary>
+        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentReference"/>.
+        /// </summary>
+        /// <param name="documentReferencing">The document the reference will be attached to.</param>
+        /// <param name="group">Group to filter by.</param>
+        /// <param name="documentType">Document type to filter by.</param>
+        /// <param name="query">Partial Document name to match.</param>
+        /// <returns>List of <see cref="Revision"/> matching criteria.</returns>
+        public IEnumerable<Revision> GetReferenceableRevisionsSearch(
+            Ac322Document documentReferencing,
+            Group group,
+            DocumentType documentType,
+            string query)
+        {
+            if (documentReferencing == null)
+            {
+                throw new ArgumentNullException(nameof(documentReferencing));
+            }
+
+            if (group == null)
+            {
+                throw new ArgumentNullException(nameof(group));
+            }
+
+            if (documentType == null)
+            {
+                throw new ArgumentNullException(nameof(documentType));
+            }
+
+            // Get approved revisions matching document type.
+            var referencableRevisions = UnitOfWork.GetRepository<Revision>().Get(revision =>
+                revision.Status == RevisionStatus.Approved
+                && revision.Document.Type.Id == documentType.Id
+                && revision.Document.Group.Id == group.Id
+                && revision.Document.Title.Contains(query))
+                .Where(revision => documentReferencing.References.Any(
+                    ac322DocumentReference => ac322DocumentReference.AttachedRevision.Id == revision.Id) == false)
+                .Take(50);
+
+            return referencableRevisions;
+        }
+
+        /// <summary>
         /// Updates the position of remaining <see cref="Ac322DocumentReference"/> entities after one is deleted.
         /// </summary>
         /// <param name="referenceBeingRemoved">The reference being deleted.</param>
