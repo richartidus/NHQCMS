@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 MetadataHandler,
                 handler => handler.DocumentReferences);
 
-            SetMetadataProperty(
+            SetMetadataPropertyIfNull(
                 GetSignatureBlock(),
                 MetadataHandler,
                 handler => handler.SignatureBlock);
@@ -88,7 +88,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
         protected string GetSignatureBlock()
         {
             var signature = "Insert signature here...";
-            var globalRole = ImstamDocument.GlobalRoles.First(role => role.Role == GlobalRole.Director);
+            var globalRole = ImstamDocument.GlobalRoles.FirstOrDefault(role => role.Role == GlobalRole.Director);
 
             if (globalRole != null)
             {

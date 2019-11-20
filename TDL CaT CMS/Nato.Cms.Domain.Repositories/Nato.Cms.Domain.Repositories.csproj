@@ -496,11 +496,11 @@
     <EmbeddedResource Include="Migrations\201907091042085_AddApprovingActivatingToAccount.resx">
       <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.resx">
-      <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201909041323599_AddAc322DocumentMultiRef.resx">
       <DependentUpon>201909041323599_AddAc322DocumentMultiRef.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.resx">
+      <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
