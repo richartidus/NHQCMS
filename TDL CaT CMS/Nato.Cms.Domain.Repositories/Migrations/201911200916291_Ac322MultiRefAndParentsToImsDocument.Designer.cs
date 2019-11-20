@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddParentToImsDocument : IMigrationMetadata
+    public sealed partial class Ac322MultiRefAndParentsToImsDocument : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddParentToImsDocument));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(Ac322MultiRefAndParentsToImsDocument));
         
         string IMigrationMetadata.Id
         {
-            get { return "201910111358282_AddParentToImsDocument"; }
+            get { return "201911200916291_Ac322MultiRefAndParentsToImsDocument"; }
         }
         
         string IMigrationMetadata.Source
