@@ -509,9 +509,6 @@
     <EmbeddedResource Include="Migrations\201910111358282_AddParentToImsDocument.resx">
       <DependentUpon>201910111358282_AddParentToImsDocument.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.resx">
-      <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
-    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
