@@ -229,6 +229,10 @@
     <Compile Include="Migrations\201907091042085_AddApprovingActivatingToAccount.Designer.cs">
       <DependentUpon>201907091042085_AddApprovingActivatingToAccount.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201910111358282_AddParentToImsDocument.cs" />
+    <Compile Include="Migrations\201910111358282_AddParentToImsDocument.Designer.cs">
+      <DependentUpon>201910111358282_AddParentToImsDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201909041323599_AddAc322DocumentMultiRef.cs" />
     <Compile Include="Migrations\201909041323599_AddAc322DocumentMultiRef.Designer.cs">
       <DependentUpon>201909041323599_AddAc322DocumentMultiRef.cs</DependentUpon>
@@ -501,6 +505,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201910091351587_AddNhqc3sGlobalRolesToImsDocument.resx">
       <DependentUpon>201910091351587_AddNhqc3sGlobalRolesToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201910111358282_AddParentToImsDocument.resx">
+      <DependentUpon>201910111358282_AddParentToImsDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

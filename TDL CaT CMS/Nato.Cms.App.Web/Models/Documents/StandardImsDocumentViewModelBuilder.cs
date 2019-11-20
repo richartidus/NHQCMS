@@ -1,4 +1,7 @@
-﻿namespace Nato.Cms.App.Web.Models.Documents
+﻿using System.Linq;
+using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.App.Web.Models.Documents
 {
     /// <summary>
     /// Model builder for displaying standard IMS documents
@@ -27,7 +30,13 @@
         /// </summary>
         protected override void AddAdditionalConcretePropertiesToViewModel()
         {
-            // TODO: Add reference information to the view model
+            var viewModel = (StandardImsDocumentViewModel)ViewModel;
+            var imsDocument = (ImsDocument)Document;
+
+            viewModel.ParentDocument = imsDocument.ParentDocument;
+            viewModel.SupplementaryDocuments = UnitOfWork.GetRepository<ImsDocument>()
+                .Get(document => document.ParentDocument.Id == imsDocument.Id)
+                .Where(document => document.GetPublishedRevisions().Any());
         }
     }
 }

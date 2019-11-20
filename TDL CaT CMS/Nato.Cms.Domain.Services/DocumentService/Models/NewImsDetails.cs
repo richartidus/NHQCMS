@@ -58,5 +58,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// The IMS header logo to use in a generated AC/322 document.
         /// </summary>
         public ImsHeaderLogo ImsHeaderLogo { get; set; }
+
+        /// <summary>
+        /// Gets or sets the parent document, for which this document is a supplement.
+        /// </summary>
+        public ImsDocument ParentDocument { get; set; }
     }
 }

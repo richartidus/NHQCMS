@@ -64,7 +64,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 MetadataHandler,
                 handler => handler.DocumentReferences);
 
-            SetMetadataPropertyIfNull(
+            SetMetadataProperty(
                 GetSignatureBlock(),
                 MetadataHandler,
                 handler => handler.SignatureBlock);
@@ -92,11 +92,24 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
         protected string GetSignatureBlock()
         {
             var signature = "Insert signature here...";
-            var globalRole = ImswmDocument.GlobalRoles.FirstOrDefault(role => role.Role == GlobalRole.Dgims);
-
-            if (globalRole != null)
+            Nhqc3sGlobalRole globalRole;
+            if (ImswmDocument.ParentDocument != null)
             {
-                signature = $"{globalRole.User.FirstName.Substring(0, 1).ToUpper()}, {globalRole.User.LastName.ToUpper()}\n{globalRole.User.NatoRankTitle}, {globalRole.User.MilitaryService.Name}\nDirector General\nInternational Military Staff";
+                globalRole = ImswmDocument.GlobalRoles.FirstOrDefault(role => role.Role == GlobalRole.Director);
+
+                if (globalRole != null)
+                {
+                    signature = $"{globalRole.User.FirstName.Substring(0, 1).ToUpper()}, {globalRole.User.LastName.ToUpper()}\n{globalRole.User.NatoRankTitle}, {globalRole.User.MilitaryService.Name}\nDirector.";
+                }
+            }
+            else
+            {
+                globalRole = ImswmDocument.GlobalRoles.FirstOrDefault(role => role.Role == GlobalRole.Dgims);
+
+                if (globalRole != null)
+                {
+                    signature = $"{globalRole.User.FirstName.Substring(0, 1).ToUpper()}, {globalRole.User.LastName.ToUpper()}\n{globalRole.User.NatoRankTitle}, {globalRole.User.MilitaryService.Name}\nDirector General\nInternational Military Staff";
+                }
             }
 
             return signature;

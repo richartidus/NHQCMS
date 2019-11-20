@@ -1197,7 +1197,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             imsDocument.ActionType = details.ActionType;
             imsDocument.ActionSheetRequired = details.ActionSheetRequired;
             imsDocument.GlobalRoles = (ICollection<Nhqc3sGlobalRole>)GetRepository<Nhqc3sGlobalRole>().Get();
-
+            imsDocument.ParentDocument = details.ParentDocument;
             imsDocument.NewRevision(details.Classification, details.Releasability);
             var repository = GetRepository<ImsDocument>();
             repository.Save(imsDocument);
@@ -1302,7 +1302,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     break;
             }
 
-            imsDocument.GlobalRoles = (ICollection<Nhqc3sGlobalRole>)GetRepository<Nhqc3sGlobalRole>().Get();
+            //imsDocument.GlobalRoles = (ICollection<Nhqc3sGlobalRole>)GetRepository<Nhqc3sGlobalRole>().Get();
 
             return imsDocument;
         }
