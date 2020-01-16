@@ -33,7 +33,7 @@ steps:
     configuration: '$(buildConfiguration)'
 
 - task: PowerShell@2
-  displayName: Set Culture to en-GB
+  displayName: Set culture to en-GB
   inputs:
     targetType: 'inline'
     script: 'Set-Culture -CultureInfo en-GB'
