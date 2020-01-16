@@ -13,9 +13,11 @@ pr:
     include:
     - '*'
 
+# Use Windows (latest) for build virtual machine.
 pool:
   vmImage: 'windows-latest'
 
+# Variables used by the pipelines.
 variables:
   solution: 'TDL CaT CMS/NATO CMS.sln'
   buildPlatform: 'Any CPU'
@@ -23,6 +25,7 @@ variables:
 
 steps:
 
+# Restore the solution using the nuget.config in the project.
 - task: NuGetCommand@2
   displayName: Restore solution
   inputs:
@@ -31,6 +34,7 @@ steps:
     feedsToUse: 'config'
     nugetConfigPath: 'TDL CaT CMS/nuget.config'
 
+# Build the solution.
 - task: VSBuild@1
   displayName: Build solution
   inputs:
@@ -39,12 +43,14 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
+# Set the culture to en-GB for the unit-tests.
 - task: PowerShell@2
   displayName: Set culture to en-GB
   inputs:
     targetType: 'inline'
     script: 'Set-Culture -CultureInfo en-GB'
 
+# Run the unit-tests.
 - task: VSTest@2
   displayName: Run unit-tests
   inputs:
