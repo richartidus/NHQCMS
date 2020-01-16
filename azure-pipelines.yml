@@ -31,8 +31,9 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
-- task: CmdLine@2
+- task: PowerShell@2
   inputs:
+    targetType: 'inline'
     script: 'Set-Culture -CultureInfo en-GB'
 
 - task: VSTest@2
