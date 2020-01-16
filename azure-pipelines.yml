@@ -15,9 +15,9 @@ variables:
   buildConfiguration: 'Release'
 
 steps:
-- task: NuGetToolInstaller@1
 
 - task: NuGetCommand@2
+  displayName: Restore solution
   inputs:
     command: 'restore'
     restoreSolution: '$(solution)'
@@ -25,6 +25,7 @@ steps:
     nugetConfigPath: 'TDL CaT CMS/nuget.config'
 
 - task: VSBuild@1
+  displayName: Build solution
   inputs:
     solution: '$(solution)'
     msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
