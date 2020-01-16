@@ -32,11 +32,13 @@ steps:
     configuration: '$(buildConfiguration)'
 
 - task: PowerShell@2
+  displayName: Set Culture to en-GB
   inputs:
     targetType: 'inline'
     script: 'Set-Culture -CultureInfo en-GB'
 
 - task: VSTest@2
+  displayName: Run unit-tests
   inputs:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
