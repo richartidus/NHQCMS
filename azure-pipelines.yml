@@ -10,7 +10,7 @@ pool:
   vmImage: 'windows-latest'
 
 variables:
-  solution: '**/*.sln'
+  solution: 'TDL CaT CMS/NATO CMS.sln'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
