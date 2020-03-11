@@ -42,18 +42,6 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
-- task: SonarQubePrepare@4
-  inputs:
-    SonarQube: 'SonarQube.Borwell.com'
-    scannerMode: 'MSBuild'
-    projectKey: 'sonar.NAT002'
-
-- task: SonarQubeAnalyze@4
-
-- task: SonarQubePublish@4
-  inputs:
-    pollingTimeoutSec: '300'
-
 # Set the culture to en-GB for the unit-tests.
 - task: PowerShell@2
   displayName: Set culture to en-GB
