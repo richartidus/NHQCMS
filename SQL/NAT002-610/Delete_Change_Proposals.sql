@@ -96,3 +96,6 @@ DELETE FROM dbo.Movement WHERE ChangeProposal_Id = 10232
 DELETE FROM dbo.Revision WHERE Document_Id = 10232
 DELETE FROM dbo.ChangeProposal WHERE Id = 10232
 DELETE FROM dbo.Document WHERE Id = 10232
+
+/* Remove TDL-MD714-601-P522-USA-M19-R3 */
+DELETE FROM dbo.Revision WHERE Document_Id = 9027 AND RevisionNumber = 3
