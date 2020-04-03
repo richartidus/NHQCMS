@@ -239,20 +239,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>The panel contents.</returns>
         [HttpGet]
-        public async Task<ActionResult> GetGlobalRolePanel(int userId)
+        public ActionResult GetGlobalRolePanel(int userId)
         {
-            await Task.Delay(100);
             var returnResult = default(ActionResult);
-            while (Response.IsClientConnected)
-            {
-                var user = _userService.Get(userId);
-                var domainModel = _deleteUserService
-                    .GetDeleteUserRequest(DeleteUserRequestType.GlobalRole, user);
-                var viewModel = _deleteUserViewModelBuilderFactory
-                    .GetViewModel(domainModel);
-                returnResult = PartialView("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", viewModel);
-                break;
-            }
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.GlobalRole, user);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            returnResult = PartialView("~/Views/User/DeleteUserChecks/_GlobalRolePanel.cshtml", viewModel);
 
             return returnResult;
         }
@@ -263,20 +258,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>The panel contents.</returns>
         [HttpGet]
-        public async Task<ActionResult> GetDocumentOriginatorPanel(int userId)
+        public ActionResult GetDocumentOriginatorPanel(int userId)
         {
-            await Task.Delay(100);
             var returnResult = default(ActionResult);
-            while (Response.IsClientConnected)
-            {
-                var user = _userService.Get(userId);
-                var domainModel = _deleteUserService
-                    .GetDeleteUserRequest(DeleteUserRequestType.DocumentOriginator, user);
-                var viewModel = _deleteUserViewModelBuilderFactory
-                    .GetViewModel(domainModel);
-                returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", viewModel);
-                break;
-            }
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.DocumentOriginator, user);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentOriginatorPanel.cshtml", viewModel);
 
             return returnResult;
         }
@@ -287,20 +277,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>The panel contents.</returns>
         [HttpGet]
-        public async Task<ActionResult> GetHeadOfBranchPanel(int userId)
+        public ActionResult GetHeadOfBranchPanel(int userId)
         {
-            await Task.Delay(100);
             var returnResult = default(ActionResult);
-            while (Response.IsClientConnected)
-            {
-                var user = _userService.Get(userId);
-                var domainModel = _deleteUserService
-                    .GetDeleteUserRequest(DeleteUserRequestType.HeadOfBranch, user);
-                var viewModel = _deleteUserViewModelBuilderFactory
-                    .GetViewModel(domainModel);
-                returnResult = PartialView("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", viewModel);
-                break;
-            }
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.HeadOfBranch, user);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            returnResult = PartialView("~/Views/User/DeleteUserChecks/_HeadOfBranchPanel.cshtml", viewModel);
 
             return returnResult;
         }
@@ -311,20 +296,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>The panel contents.</returns>
         [HttpGet]
-        public async Task<ActionResult> GetLastGroupManagerPanel(int userId)
+        public ActionResult GetLastGroupManagerPanel(int userId)
         {
-            await Task.Delay(100);
             var returnResult = default(ActionResult);
-            while (Response.IsClientConnected)
-            {
-                var user = _userService.Get(userId);
-                var domainModel = _deleteUserService
-                    .GetDeleteUserRequest(DeleteUserRequestType.LastGroupManager, user);
-                var viewModel = _deleteUserViewModelBuilderFactory
-                    .GetViewModel(domainModel);
-                returnResult = PartialView("~/Views/user/DeleteUserChecks/_LastGroupManagerPanel.cshtml", viewModel);
-                break;
-            }
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.LastGroupManager, user);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            returnResult = PartialView("~/Views/user/DeleteUserChecks/_LastGroupManagerPanel.cshtml", viewModel);
 
             return returnResult;
         }
@@ -335,20 +315,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>The panel contents.</returns>
         [HttpGet]
-        public async Task<ActionResult> GetLastHeadOfDelegationPanel(int userId)
+        public ActionResult GetLastHeadOfDelegationPanel(int userId)
         {
-            await Task.Delay(100);
             var returnResult = default(ActionResult);
-            while (Response.IsClientConnected)
-            {
-                var user = _userService.Get(userId);
-                var domainModel = _deleteUserService
-                    .GetDeleteUserRequest(DeleteUserRequestType.LastHeadOfDelegation, user);
-                var viewModel = _deleteUserViewModelBuilderFactory
-                    .GetViewModel(domainModel);
-                returnResult = PartialView("~/Views/user/DeleteUserChecks/_LastHeadOfDelegationPanel.cshtml", viewModel);
-                break;
-            }
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.LastHeadOfDelegation, user);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            returnResult = PartialView("~/Views/user/DeleteUserChecks/_LastHeadOfDelegationPanel.cshtml", viewModel);
 
             return returnResult;
         }
@@ -359,20 +334,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>The panel contents.</returns>
         [HttpGet]
-        public async Task<ActionResult> GetDocumentCheckedOutPanel(int userId)
+        public ActionResult GetDocumentCheckedOutPanel(int userId)
         {
-            await Task.Delay(2000);
             var returnResult = default(ActionResult);
-            while (Response.IsClientConnected)
-            {
-                var user = _userService.Get(userId);
-                var domainModel = _deleteUserService
-                    .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user);
-                var viewModel = _deleteUserViewModelBuilderFactory
-                    .GetViewModel(domainModel);
-                returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
-                break;
-            }
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
 
             return returnResult;
         }
@@ -383,22 +353,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>The panel contents.</returns>
         [HttpGet]
-        public async Task<ActionResult> GetCurrentReviewerPanel(int userId)
+        public ActionResult GetCurrentReviewerPanel(int userId)
         {
-            await Task.Delay(100);
             var returnResult = default(ActionResult);
-            while (Response.IsClientConnected)
-            {
-                var user = _userService.Get(userId);
-                var domainModel = _deleteUserService
-                    .GetDeleteUserRequest(DeleteUserRequestType.DocumentReviewer, user)
-                    as DeleteUserDocumentReviewerRequest;
-                domainModel.ReviewLines = domainModel.ReviewLines.Only(DgwmWorkflowReviewLineState.Reviewing);
-                var viewModel = _deleteUserViewModelBuilderFactory
-                    .GetViewModel(domainModel);
-                returnResult = PartialView("~/Views/User/DeleteUserChecks/_CurrentReviewerPanel.cshtml", viewModel);
-                break;
-            }
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.DocumentReviewer, user)
+                as DeleteUserDocumentReviewerRequest;
+            domainModel.ReviewLines = domainModel.ReviewLines.Only(DgwmWorkflowReviewLineState.Reviewing);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            returnResult = PartialView("~/Views/User/DeleteUserChecks/_CurrentReviewerPanel.cshtml", viewModel);
 
             return returnResult;
         }
@@ -409,20 +374,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userId">The Id of the <see cref="User"/> being deleted.</param>
         /// <returns>The panel contents.</returns>
         [HttpGet]
-        public async Task<ActionResult> GetCollaborationOriginatorPanel(int userId)
+        public ActionResult GetCollaborationOriginatorPanel(int userId)
         {
-            await Task.Delay(100);
             var returnResult = default(ActionResult);
-            while (Response.IsClientConnected)
-            {
-                var user = _userService.Get(userId);
-                var domainModel = _deleteUserService
-                    .GetDeleteUserRequest(DeleteUserRequestType.CollaborationOriginator, user);
-                var viewModel = _deleteUserViewModelBuilderFactory
-                    .GetViewModel(domainModel);
-                returnResult = PartialView("~/Views/User/DeleteUserChecks/_CollaborationOriginatorPanel.cshtml", viewModel);
-                break;
-            }
+            var user = _userService.Get(userId);
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.CollaborationOriginator, user);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            returnResult = PartialView("~/Views/User/DeleteUserChecks/_CollaborationOriginatorPanel.cshtml", viewModel);
 
             return returnResult;
         }

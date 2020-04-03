@@ -47,18 +47,9 @@ namespace Nato.Cms.Domain.Services.MeetingServices
         public IEnumerable<Meeting> GetActiveMeetingsWhereUserIsAttendee(User user)
         {
             var meetings = GetAll()
-            .Where(meeting => meeting.Status != MeetingStatus.Closed)
-            .ToList();
-            var meetingsUserIsNotAttending = new List<Meeting>();
-            foreach (var meeting in meetings)
-            {
-                if (_meetingAttendeeService.GetAttendanceStatus(user, meeting) == MeetingAttendanceStatus.NotGoing)
-                {
-                    meetingsUserIsNotAttending.Add(meeting);
-                }
-            }
-
-            meetings.RemoveAll(meeting => meetingsUserIsNotAttending.Contains(meeting));
+                .Where(meeting => meeting.Status != MeetingStatus.Closed)
+                .Where(meeting => meeting.Attendees.Any(a => a.User.Id == user.Id) == true)
+                .ToList();
 
             return meetings;
         }
