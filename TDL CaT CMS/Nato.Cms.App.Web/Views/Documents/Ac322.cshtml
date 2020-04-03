@@ -125,7 +125,7 @@
             <div class="form-group">
                 @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
-                    <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
+                    <p class="form-control-static">@Html.DisplayFor(m => m.ActionType) @(Model.SilenceBroken ? "(Silence Broken)" : string.Empty)</p>
                 </div>
             </div>
             @if (Model.ActionType != ImsDocumentActionType.None)
@@ -143,69 +143,44 @@
                     <p class="form-control-static">@Html.DisplayFor(m => m.Addressee)</p>
                 </div>
             </div>
-        </div>
-        <div class="form-group">
-            @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
-            <div class="col-sm-10">
-                <p class="form-control-static">@Html.DisplayFor(m => m.ActionType) @(Model.SilenceBroken ? "(Silence Broken)" : string.Empty)</p>
-            </div>
-        </div>
-        @if (Model.ActionType != ImsDocumentActionType.None)
-        {
-            <div class="form-group">
-                @Html.LabelFor(m => m.Remarks, new { @class = "col-sm-2 control-label" })
-                <div class="col-sm-10">
-                    <p class="form-control-static">@Html.DisplayFor(m => m.Remarks)</p>
+            @if (Model.ActionType != ImsDocumentActionType.None)
+            {
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Remarks, new { @class = "col-sm-2 control-label" })
+                    <div class="col-sm-10">
+                        <p class="form-control-static">@Html.DisplayFor(m => m.Remarks)</p>
+                    </div>
                 </div>
-            </div>
+            }
+        </div>
+    </div>
+    <div class="panel-footer">
+        @if (Model.CanEditMetaData)
+        {
+            @Ajax.ModalLink(
+                "Update Metadata",
+                "Update Metadata",
+                "UpdateDocumentDetailsModal",
+                "DocumentUpdate",
+                new { id = Model.Id },
+                new { @class = "btn btn-default", @id = "updateMetadata" },
+                AjaxModalSize.Large)
+
+            @* Span tag to add spacing between these buttons *@
+            <span></span>
+
+            if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
+            {
+                @Ajax.ModalLink(
+                    "Change Header Logo",
+                    "Change Header Logo",
+                    "ChangeAc322HeaderLogoModal",
+                    "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
+            }
         }
-        <div class="panel-footer">
-            @if (Model.CanEditMetaData)
-            {
-                @Ajax.ModalLink(
-                    "Update Metadata",
-                    "Update Metadata",
-                    "UpdateDocumentDetailsModal",
-                    "DocumentUpdate",
-                    new { id = Model.Id },
-                    new { @class = "btn btn-default", @id = "updateMetadata" },
-                    AjaxModalSize.Large)
 
-                @* Span tag to add spacing between these buttons *@
-                <span></span>
-
-                if (Model.Draft.DraftButtons.HasFlag(DocumentDraftButtons.ChangeHeaderLogo))
-                {
-                    @Ajax.ModalLink(
-                        "Change Header Logo",
-                        "Change Header Logo",
-                        "ChangeAc322HeaderLogoModal",
-                        "Ac322", new { ac322DocumentId = Model.Draft.DocumentId }, new { @class = "btn btn-default" })
-                }
-            }
-
-            @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
-            {
-                @Ajax.ModalLink(
-                      "Close Comment Period / Silence Procedure",
-                      $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
-                      "CloseCommentPeriodOrSilenceProcedureModal",
-                      "Documents",
-                      new { id = Model.Id },
-                      new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
-            }
-
-            @if (Model.CanBreakSilence)
-            {
-                @Ajax.ModalLink(
-                    "Break Silence",
-                    "Break Silence",
-                    "BreakSilenceModal",
-                    "Documents",
-                    new { id = Model.Id },
-                    new { @class = "btn btn-danger" })
-            }
-
+        @if (Model.CanCloseCommentPeriodOrSilenceProcedure)
+        {
             @Ajax.ModalLink(
                   "Close Comment Period / Silence Procedure",
                   $"End {Model.DocumentNumber}'s Comment Period / Silence Procedure",
@@ -213,79 +188,79 @@
                   "Documents",
                   new { id = Model.Id },
                   new { @class = "btn btn-danger", @id = "CloseCommentPeriodOrSilenceProcedure" })
-            }
-
-            @if (Model.CanBreakSilence)
-            {
-                @Ajax.ModalLink(
-                    "Break Silence",
-                    "Break Silence",
-                    "BreakSilenceModal",
-                    "Documents",
-                    new { id = Model.Id },
-                    new { @class = "btn btn-danger" })
-            }
-
-            @Ajax.ModalLink(
-                "Comments",
-                "Comments",
-                "CommentModal",
-                "DocumentActionComment",
-                new { documentId = Model.Id },
-                new { @class = "btn btn-default" })
-        </div>
-
-        <div id="ac322ReferencePanel" class="panel panel-primary">
-            @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-        </div>
-
-        <div id="ac322AnnexPanel" class="panel panel-primary">
-            @{ Html.RenderAction("Ac322AnnexPanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-        </div>
-
-        <div id="ac322EnclosurePanel" class="panel panel-primary">
-            @{ Html.RenderAction("Ac322EnclosurePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
-        </div>
-
-        @if (Model.Draft != null)
-        {
-            Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
         }
 
-        <div class="row">
-            <div class="col-lg-6">
-                @if (Model.CollaborationSummary != null)
-                {
-                    Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
-                }
-                else if (Model.CollaborationSummary == null && Model.CollaborationHistoryViewModel.Collaborations != null)
-                {
-                    Html.RenderPartial("~/Views/Collaboration/Messages/_NotPartOfCollaborationMessagesPanel.cshtml");
-                }
-                else
-                {
-                    Html.RenderPartial("~/Views/Collaboration/Messages/_NoCollaborationMessagesPanelPartial.cshtml");
-                }
-            </div>
-            <div class="col-lg-6">
-                @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
-                {
-                    Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
-                }
-                else
-                {
-                    Html.RenderPartial("~/Views/Collaboration/_NoActiveCollaborationHistoryPanelPartial.cshtml");
-                }
-            </div>
-        </div>
+        @if (Model.CanBreakSilence)
+        {
+            @Ajax.ModalLink(
+                "Break Silence",
+                "Break Silence",
+                "BreakSilenceModal",
+                "Documents",
+                new { id = Model.Id },
+                new { @class = "btn btn-danger" })
+        }
 
-        @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
+        @Ajax.ModalLink(
+            "Comments",
+            "Comments",
+            "CommentModal",
+            "DocumentActionComment",
+            new { documentId = Model.Id },
+            new { @class = "btn btn-default" })
+    </div>
+</div>
+<div id="ac322ReferencePanel" class="panel panel-primary">
+    @{ Html.RenderAction("Ac322ReferencePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+</div>
 
-        @section Scripts {
-            @Scripts.Render("~/bundles/AjaxPanel")
-            @Scripts.Render("~/bundles/complexSearchTypeAheadEditor")
+<div id="ac322AnnexPanel" class="panel panel-primary">
+    @{ Html.RenderAction("Ac322AnnexPanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+</div>
 
-            <script type="text/javascript">
+<div id="ac322EnclosurePanel" class="panel panel-primary">
+    @{ Html.RenderAction("Ac322EnclosurePanel", "Ac322", new { ac322DocumentId = Model.Id }); }
+</div>
+
+@if (Model.Draft != null)
+{
+    Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        @if (Model.CollaborationSummary != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessagesPanel.cshtml", Model.CollaborationSummary);
+        }
+        else if (Model.CollaborationSummary == null && Model.CollaborationHistoryViewModel.Collaborations != null)
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_NotPartOfCollaborationMessagesPanel.cshtml");
+        }
+        else
+        {
+            Html.RenderPartial("~/Views/Collaboration/Messages/_NoCollaborationMessagesPanelPartial.cshtml");
+        }
+    </div>
+    <div class="col-lg-6">
+        @if (Model.CollaborationHistoryViewModel.Collaborations != null && Model.CollaborationHistoryViewModel.Collaborations.Any())
+        {
+            Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryPanelPartial.cshtml", Model.CollaborationHistoryViewModel);
+        }
+        else
+        {
+            Html.RenderPartial("~/Views/Collaboration/_NoActiveCollaborationHistoryPanelPartial.cshtml");
+        }
+    </div>
+</div>
+
+@{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
+
+@section Scripts {
+    @Scripts.Render("~/bundles/AjaxPanel")
+    @Scripts.Render("~/bundles/complexSearchTypeAheadEditor")
+
+    <script type="text/javascript">
         /// <field name="ac322ReferenceAjaxPanel" type="Object">AjaxPanel for the AC/322 References panel.</field>
         var ac322ReferenceAjaxPanel;
 
@@ -335,5 +310,5 @@
             };
             ac322EnclosureAjaxPanel.loadPanel(requestData);
         }
-            </script>
-        }
+    </script>
+}
