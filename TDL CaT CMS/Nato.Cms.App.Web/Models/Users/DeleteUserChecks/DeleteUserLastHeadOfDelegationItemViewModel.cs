@@ -15,7 +15,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// Initializes a new instance of the <see cref="DeleteUserLastHeadOfDelegationItemViewModel"/> class.
         /// </summary>
         /// <param name="group">The <see cref="Group"/> to initialize the <see cref="DeleteUserLastHeadOfDelegationItemViewModel"/> with.</param>
-        public DeleteUserLastHeadOfDelegationItemViewModel(Group group)
+        /// <param name="userId">The <see cref="User"/> identifier to initialize the <see cref="DeleteUserLastHeadOfDelegationItemViewModel"/> with.</param>
+        public DeleteUserLastHeadOfDelegationItemViewModel(Group group, int userId)
         {
             group.EnsureNotNull(nameof(group));
 
@@ -23,14 +24,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             GroupName = group.Name;
             LastHeadOfDelegationFullName = group
                 .Accounts
-                .SingleOrDefault(a => a.Role == AccountRole.HeadOfDelegation)
+                .FirstOrDefault(a => a.User.Id == userId)
                 .User
                 .DisplayName;
-            UserId = group
-                .Accounts
-                .SingleOrDefault(a => a.Role == AccountRole.HeadOfDelegation)
-                .User
-                .Id;
+            UserId = userId;
         }
 
         /// <summary>
