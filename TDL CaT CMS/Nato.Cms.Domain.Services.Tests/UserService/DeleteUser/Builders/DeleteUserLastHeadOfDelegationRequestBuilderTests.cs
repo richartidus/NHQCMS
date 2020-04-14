@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
             }
 
             _mockGroupService.Setup(s => s.GetAll(true)).Returns(groups.AsQueryable());
-            _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForUser(_lastHeadOfDelegation, AccountRole.HeadOfDelegation)).Returns(groups.AsQueryable());
+            _mockAccountService.Setup(s => s.GetGroupsWithLastInRoleForNationalUser(_lastHeadOfDelegation, AccountRole.HeadOfDelegation)).Returns(groups.AsQueryable());
             _builderToTest = new DeleteUserLastHeadOfDelegationRequestBuilder(_mockGroupService.Object, _mockAccountService.Object);
         }
 
