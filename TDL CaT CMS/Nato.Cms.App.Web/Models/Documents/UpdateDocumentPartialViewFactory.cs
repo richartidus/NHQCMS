@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imswm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Nhqc3s;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Papers;
@@ -55,6 +56,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The view name for updating the metadata of a <see cref="McmDocument"/>.
         /// </summary>
         private const string McmUpdateViewName = "~/Views/DocumentMetadataModification/Mcm/_UpdateMcmMetadata.cshtml";
+
+        /// <summary>
+        /// The view name for updating the metadata of a <see cref="ImswmDocument"/>.
+        /// </summary>
+        private const string ImswmUpdateViewName = "~/Views/DocumentMetadataModification/Imswm/_UpdateImswmMetadata.cshtml";
 
         /// <summary>
         /// Unit of work for interaction with the database.
@@ -147,6 +153,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case PaperType.IMSTAM:
                     viewName = ImstamUpdateViewName;
                     break;
+                case PaperType.IMSWM:
+                    viewName = ImswmUpdateViewName;
+                    break;
             }
 
             return viewName;
@@ -191,6 +200,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                     break;
                 case PaperType.MCM:
                     partialViewToReturn = GetMcmPartialView(document as McmDocument);
+                    break;
+                case PaperType.IMSWM:
+                    partialViewToReturn = GetImswmPartialView(document as ImswmDocument);
                     break;
             }
 
@@ -247,6 +259,19 @@ namespace Nato.Cms.App.Web.Models.Documents
             var viewModel = builder.WithImstamDocument(imstamDocument).Build();
 
             return new ViewDto(ImstamUpdateViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Retrieves the partial view result for a <see cref="ImswmDocument"/>.
+        /// </summary>
+        /// <param name="imswmDocument">Imstam to retrieve the partial view for.</param>
+        /// <returns>The partial view for a <see cref="ImstamDocument"/>.</returns>
+        private ViewDto GetImswmPartialView(ImswmDocument imswmDocument)
+        {
+            var builder = new UpdateImswmDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var viewModel = builder.WithImswmDocument(imswmDocument).Build();
+
+            return new ViewDto(ImswmUpdateViewName, viewModel);
         }
 
         /// <summary>

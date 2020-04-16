@@ -595,9 +595,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ViewModel.IsFromOriginator = GetDocumentOwner().Id == Document.Originator.Id;
             ViewModel.IsGroupManager =
                 User.GetGroupsWithRole(AccountRole.GroupManager).Contains(_latestRevision.Document.Group);
-            ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document) &&
-                (Document.PaperType != PaperType.IMSM &&
-                Document.PaperType != PaperType.IMSWM);
+            ViewModel.CanEditMetaData = _documentPermissionService.CanEditMetadata(Document);
             ViewModel.CanEditDraft = _documentPermissionService.CanEditDraft(Document);
         }
 
