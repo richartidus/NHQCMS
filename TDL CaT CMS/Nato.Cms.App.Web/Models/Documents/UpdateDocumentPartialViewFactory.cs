@@ -3,6 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imsm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imswm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm;
@@ -61,6 +62,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// The view name for updating the metadata of a <see cref="ImswmDocument"/>.
         /// </summary>
         private const string ImswmUpdateViewName = "~/Views/DocumentMetadataModification/Imswm/_UpdateImswmMetadata.cshtml";
+
+        /// <summary>
+        /// The view name for updating the metadata of a <see cref="ImswmDocument"/>.
+        /// </summary>
+        private const string ImsmUpdateViewName = "~/Views/DocumentMetadataModification/Imsm/_UpdateImsmMetadata.cshtml";
 
         /// <summary>
         /// Unit of work for interaction with the database.
@@ -204,6 +210,9 @@ namespace Nato.Cms.App.Web.Models.Documents
                 case PaperType.IMSWM:
                     partialViewToReturn = GetImswmPartialView(document as ImswmDocument);
                     break;
+                case PaperType.IMSM:
+                    partialViewToReturn = GetImsmPartialView(document as ImsmDocument);
+                    break;
             }
 
             return partialViewToReturn;
@@ -265,13 +274,26 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Retrieves the partial view result for a <see cref="ImswmDocument"/>.
         /// </summary>
         /// <param name="imswmDocument">Imstam to retrieve the partial view for.</param>
-        /// <returns>The partial view for a <see cref="ImstamDocument"/>.</returns>
+        /// <returns>The partial view for a <see cref="ImswmDocument"/>.</returns>
         private ViewDto GetImswmPartialView(ImswmDocument imswmDocument)
         {
             var builder = new UpdateImswmDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
             var viewModel = builder.WithImswmDocument(imswmDocument).Build();
 
             return new ViewDto(ImswmUpdateViewName, viewModel);
+        }
+
+        /// <summary>
+        /// Retrieves the partial view result for a <see cref="ImswmDocument"/>.
+        /// </summary>
+        /// <param name="imsmDocument">Imsm to retrieve the partial view for.</param>
+        /// <returns>The partial view for a <see cref="ImsmDocument"/>.</returns>
+        private ViewDto GetImsmPartialView(ImsmDocument imsmDocument)
+        {
+            var builder = new UpdateImsmDetailsViewModelBuilder(_unitOfWork, _currentUser, _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var viewModel = builder.WithImsmDocument(imsmDocument).Build();
+
+            return new ViewDto(ImsmUpdateViewName, viewModel);
         }
 
         /// <summary>

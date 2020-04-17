@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Ac322;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.ChangeProposals;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.GeneralDocuments;
+using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imsm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imstam;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Imswm;
 using Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Mcm;
@@ -434,6 +435,50 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 model = viewModelBuilder.WithViewModel(viewModel).Build();
                 result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imswmToUpdate), model);
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Method for updating the metadata of an <see cref="ImsmDocument"/>.
+        /// </summary>
+        /// <param name="viewModel">The view model to update the document with.</param>
+        /// <returns>Default action result.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireIsNatoSupportStaff]
+        public PartialViewResult UpdateImsmDetails(UpdateImsmDetailsViewModel viewModel)
+        {
+            var model = viewModel;
+            var viewModelBuilder = new UpdateImsmDetailsViewModelBuilder(UnitOfWork, GetCurrentUser(), _classificationEditorModelBuilder, _releasabilityEditorModelBuilder);
+            var imsmToUpdate = UnitOfWork.GetRepository<ImsmDocument>().Get(model.DocumentId);
+            var result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imsmToUpdate), model);
+            Response.StatusCode = 400;
+
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var imsmUpdateService = new ImsmMetadataUpdateService(UnitOfWork, _documentRevisionService, PermissionChecker);
+                    var newImsm = new UpdateImsmDetailsDomainModelBuilder(UnitOfWork, _classificationService, _releasabilityService, _imsDocumentService)
+                        .WithViewModel(model)
+                        .Build();
+                    imsmUpdateService.UpdateMetadata(newImsm, GetCurrentUser());
+                    result = default(PartialViewResult);
+                    Response.StatusCode = 200;
+                }
+                else
+                {
+                    model = viewModelBuilder.WithViewModel(viewModel).Build();
+                    result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imsmToUpdate), model);
+                }
+            }
+            catch (ModelInvalidException exception)
+            {
+                model = viewModelBuilder.WithViewModel(viewModel).Build();
+                result = PartialView(UpdateDocumentPartialViewFactory.GetViewNameForDocument(imsmToUpdate), model);
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 
