@@ -255,6 +255,12 @@
     <Compile Include="Models\DocumentGeneration\GroupListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\DocumentListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\IndexViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imsm\UpdateImsmDetailsDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imsm\UpdateImsmDetailsViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imsm\UpdateImsmDetailsViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imswm\UpdateImswmDetailsDomainModelBuilder.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imswm\UpdateImswmDetailsViewModel.cs" />
+    <Compile Include="Models\Documents\UpdateDocumentDetailsViewModels\Imswm\UpdateImswmDetailsViewModelBuilder.cs" />
     <Compile Include="Models\Editors\OptionalMultipleChoiceSelectListModel.cs" />
     <Compile Include="Models\Documents\ImsSupplementViewModelFactory.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleListViewModel.cs" />
@@ -861,6 +867,8 @@
     <Content Include="Views\Shared\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\OptionalMultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\CloseMeeting\_UpdateRecordActionItemModal.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Imswm\_UpdateImswmMetadata.cshtml" />
+    <Content Include="Views\DocumentMetadataModification\Imsm\_UpdateImsmMetadata.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -2101,7 +2109,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>50869</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>https://localhost:44300/NATO CMS</IISUrl>
+          <IISUrl>https://localhost:44300</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
