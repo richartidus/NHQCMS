@@ -1,4 +1,6 @@
 ﻿using DocumentFormat.OpenXml.Wordprocessing;
+using System;
+using System.Linq;
 
 namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
 {
@@ -31,7 +33,16 @@ namespace Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing
             var paragraph = new Paragraph();
 
             var paragraphRun = new Run();
-            paragraphRun.AppendChild(new Text(paragraphText));
+
+            var lines = paragraphText.Split(new string[] { "\n" }, StringSplitOptions.None);
+
+            foreach (var line in lines)
+            {
+                paragraphRun.AppendChild(new Text(line));
+                paragraphRun.AppendChild(new Break());
+            }
+
+            paragraphRun.Elements<Break>().Last().Remove();
             paragraph.AppendChild(paragraphRun);
 
             return paragraph;
