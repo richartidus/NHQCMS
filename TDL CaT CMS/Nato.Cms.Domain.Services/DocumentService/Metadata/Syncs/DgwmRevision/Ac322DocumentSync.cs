@@ -171,9 +171,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
         {
             var signatureHeader = "Note by the Secretary";
 
-            if (Ac322Document.MultiRefs.Count > 0)
+            if (Ac322Document.MultiRefs != null && Ac322Document.MultiRefs.Count > 0)
             {
-                signatureHeader = "Note by Secretaries";
+                signatureHeader = "Note by the Secretaries";
             }
 
             return signatureHeader;
