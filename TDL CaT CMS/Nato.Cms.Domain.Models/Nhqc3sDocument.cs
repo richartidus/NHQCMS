@@ -1,5 +1,9 @@
 ﻿using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -8,6 +12,12 @@ namespace Nato.Cms.Domain.Models
     /// </summary>
     public class Nhqc3sDocument : ImsDocument
     {
+        /// <summary>
+        /// <see cref="Nhqc3sDocumentAttachment.Position"/> to use for the first <see cref="Nhqc3sDocumentAttachment"/>
+        /// added to <see cref="References"/>, <see cref="Annexes"/> or <see cref="Enclosures"/>.
+        /// </summary>
+        public const int StartingAttachmentPosition = 1;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Nhqc3sDocument"/> class.
         /// </summary>
@@ -66,6 +76,24 @@ namespace Nato.Cms.Domain.Models
         public override PaperType PaperType => PaperType.NHQC3S;
 
         /// <summary>
+        /// Gets or sets <see cref="Nhqc3sDocumentReference"/> entities associated with this document.
+        /// </summary>
+        public virtual ICollection<Nhqc3sDocumentReference> References { get; set; }
+            = new List<Nhqc3sDocumentReference>();
+
+        /// <summary>
+        /// Gets or sets <see cref="Nhqc3sDocumentAnnex"/> entities associated with this document.
+        /// </summary>
+        public virtual ICollection<Nhqc3sDocumentAnnex> Annexes { get; set; }
+            = new List<Nhqc3sDocumentAnnex>();
+
+        /// <summary>
+        /// Gets or sets <see cref="Nhqc3sDocumentEnclosure"/> entities associated with this document.
+        /// </summary>
+        public virtual ICollection<Nhqc3sDocumentEnclosure> Enclosures { get; set; }
+            = new List<Nhqc3sDocumentEnclosure>();
+
+        /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
         /// </summary>
         /// <param name="user">User to determine whether can start a collaboration on the document.</param>
@@ -73,6 +101,132 @@ namespace Nato.Cms.Domain.Models
         public override bool CanStartCollaborationOnDocument(User user)
         {
             return OriginatingUser.Id == user.Id;
+        }
+
+        /// <summary>
+        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new reference being added to
+        /// <see cref="References"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        public int GetNextReferencePosition()
+        {
+            var nextReferencePosition = StartingAttachmentPosition;
+
+            if (References.Any())
+            {
+                nextReferencePosition = References.Max(ac322DocumentReference => ac322DocumentReference.Position) + 1;
+            }
+
+            return nextReferencePosition;
+        }
+
+        /// <summary>
+        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new annex being added to
+        /// <see cref="Annexes"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        public int GetNextAnnexPosition()
+        {
+            var nextAnnexPosition = StartingAttachmentPosition;
+
+            if (Annexes.Any())
+            {
+                nextAnnexPosition = Annexes.Max(ac322DocumentAnnex => ac322DocumentAnnex.Position) + 1;
+            }
+
+            return nextAnnexPosition;
+        }
+
+        /// <summary>
+        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new enclosure being added to
+        /// <see cref="Enclosures"/>.
+        /// </summary>
+        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        public int GetNextEnclosurePosition()
+        {
+            var nextEnclosurePosition = StartingAttachmentPosition;
+
+            if (Enclosures.Any())
+            {
+                nextEnclosurePosition = Enclosures.Max(ac322DocumentEnclosure => ac322DocumentEnclosure.Position) + 1;
+            }
+
+            return nextEnclosurePosition;
+        }
+
+        /// <summary>
+        /// Generates a formatted references string.
+        /// </summary>
+        /// <returns>Formatted references string.</returns>
+        public string FormattedReferences()
+        {
+            var returnValue = new StringBuilder();
+
+            var references = References.OrderBy(reference => reference.Position);
+            foreach (var reference in references)
+            {
+                if (reference.Id != references.Last().Id)
+                {
+                    returnValue.AppendLine(reference.AttachedRevision.DocumentName);
+                }
+                else
+                {
+                    // This is the last reference, don't append a new line.
+                    returnValue.Append(reference.AttachedRevision.DocumentName);
+                }
+            }
+
+            return returnValue.ToString();
+        }
+
+        /// <summary>
+        /// Generates a formatted annexes string.
+        /// </summary>
+        /// <returns>Formatted annexes string.</returns>
+        public string FormattedAnnexes()
+        {
+            var returnValue = new StringBuilder();
+
+            var annexes = Annexes.OrderBy(annex => annex.Position);
+            foreach (var annex in annexes)
+            {
+                if (annex.Id != annexes.Last().Id)
+                {
+                    returnValue.AppendLine(annex.AttachedRevision.DocumentName);
+                }
+                else
+                {
+                    // This is the last annex, don't append a new line.
+                    returnValue.Append(annex.AttachedRevision.DocumentName);
+                }
+            }
+
+            return returnValue.ToString();
+        }
+
+        /// <summary>
+        /// Generates a formatted enclosures string.
+        /// </summary>
+        /// <returns>Formatted enclosures string.</returns>
+        public string FormattedEnclosures()
+        {
+            var returnValue = new StringBuilder();
+
+            var enclosures = Enclosures.OrderBy(enclosure => enclosure.Position);
+            foreach (var enclosure in enclosures)
+            {
+                if (enclosure.Id != enclosures.Last().Id)
+                {
+                    returnValue.AppendLine(enclosure.AttachedRevision.DocumentName);
+                }
+                else
+                {
+                    // This is the last enclosure, don't append a new line.
+                    returnValue.Append(enclosure.AttachedRevision.DocumentName);
+                }
+            }
+
+            return returnValue.ToString();
         }
     }
 }

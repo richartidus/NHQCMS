@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.Actions;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures;
+using Nato.Cms.Domain.Repositories.ModelMapping.Nhqc3sDocumentAttachments;
 using Nato.Cms.Domain.Repositories.ModelMapping.Voting;
 
 namespace Nato.Cms.Domain.Repositories
@@ -161,6 +162,11 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new Ac322DocumentAnnexMap());
             modelBuilder.Configurations.Add(new Ac322DocumentEnclosureMap());
             modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
+
+            // NHQC3S Document Attachment Mappings
+            modelBuilder.Configurations.Add(new Nhqc3sDocumentAnnexMap());
+            modelBuilder.Configurations.Add(new Nhqc3sDocumentEnclosureMap());
+            modelBuilder.Configurations.Add(new Nhqc3sDocumentReferenceMap());
 
             // DistributionList entity configuration
             modelBuilder.Configurations.Add(new DistributionListMap());

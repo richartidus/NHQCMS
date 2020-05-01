@@ -233,6 +233,10 @@
     <Compile Include="Migrations\201911200916291_Ac322MultiRefAndParentsToImsDocument.Designer.cs">
       <DependentUpon>201911200916291_Ac322MultiRefAndParentsToImsDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202005011106365_AddNhqc3sDocumentAttachments.cs" />
+    <Compile Include="Migrations\202005011106365_AddNhqc3sDocumentAttachments.Designer.cs">
+      <DependentUpon>202005011106365_AddNhqc3sDocumentAttachments.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -281,6 +285,10 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\AgendaMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sDocumentAttachments\Nhqc3sDocumentAnnexMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sDocumentAttachments\Nhqc3sDocumentAttachmentMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sDocumentAttachments\Nhqc3sDocumentEnclosureMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sDocumentAttachments\Nhqc3sDocumentReferenceMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
     <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
@@ -495,7 +503,11 @@
     <EmbeddedResource Include="Migrations\201911200916291_Ac322MultiRefAndParentsToImsDocument.resx">
       <DependentUpon>201911200916291_Ac322MultiRefAndParentsToImsDocument.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005011106365_AddNhqc3sDocumentAttachments.resx">
+      <DependentUpon>202005011106365_AddNhqc3sDocumentAttachments.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.
