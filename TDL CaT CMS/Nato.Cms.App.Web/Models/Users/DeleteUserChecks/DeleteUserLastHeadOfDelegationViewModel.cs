@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 
             UserId = domainModel.UserId;
             Groups = domainModel.Groups
-                .Select(group => new DeleteUserLastHeadOfDelegationItemViewModel(group));
+                .Select(group => new DeleteUserLastHeadOfDelegationItemViewModel(group, domainModel.UserId));
         }
 
         /// <summary>

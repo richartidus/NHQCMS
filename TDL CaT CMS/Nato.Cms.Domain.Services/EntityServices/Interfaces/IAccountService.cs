@@ -50,6 +50,14 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         IQueryable<Group> GetGroupsWithLastInRoleForUser(User user, AccountRole role);
 
         /// <summary>
+        /// Method for returning all accounts where a <see cref="User"/> of a nation is last in specified <see cref="AccountRole"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <param name="role"><see cref="AccountRole"/> to check.</param>
+        /// <returns>All groups where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.</returns>
+        IQueryable<Group> GetGroupsWithLastInRoleForNationalUser(User user, AccountRole role);
+
+        /// <summary>
         /// Method for checking if given <see cref="User"/> has <see cref="Account"/> that is the last one in a given
         /// <see cref="AccountRole"/> for a given <see cref="Group"/>.
         /// </summary>

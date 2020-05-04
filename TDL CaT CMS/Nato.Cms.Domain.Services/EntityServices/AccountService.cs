@@ -163,6 +163,24 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Method for returning all accounts where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to check.</param>
+        /// <param name="role"><see cref="AccountRole"/> to check.</param>
+        /// <returns>All groups where a <see cref="User"/> is last in specified <see cref="AccountRole"/>.</returns>
+        public IQueryable<Group> GetGroupsWithLastInRoleForNationalUser(User user, AccountRole role)
+        {
+            var accountsInRole = GetAccountsWithRoleForUser(user, role);
+
+            var groups = accountsInRole
+                .Select(g => g.Group)
+                .Where(g => g.Accounts
+                .Count(a => a.Role == role && a.User.Country.Id == user.Country.Id) == 1);
+
+            return groups.AsQueryable<Group>();
+        }
+
+        /// <summary>
         /// Method for checking if given <see cref="User"/> has <see cref="Account"/> that is the last one in a given
         /// <see cref="AccountRole"/> for a given <see cref="Group"/>.
         /// </summary>

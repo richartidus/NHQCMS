@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         public IDeleteUserRequest Build()
         {
             Validate();
-            var groups = _accountService.GetGroupsWithLastInRoleForUser(_user, AccountRole.HeadOfDelegation);
+            var groups = _accountService.GetGroupsWithLastInRoleForNationalUser(_user, AccountRole.HeadOfDelegation);
             return new DeleteUserLastHeadOfDelegationRequest()
             {
                 Groups = groups,
