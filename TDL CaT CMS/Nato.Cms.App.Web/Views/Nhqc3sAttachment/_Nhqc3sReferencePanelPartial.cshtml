@@ -1,0 +1,147 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.Nhqc3s.Nhqc3sDocumentAttachmentPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">References</h3>
+</div>
+
+@if (Model.Attachments.Any() == false)
+{
+    <div class="panel-body">
+        <p>No references have been added to this document.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Position)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Group)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().Type)</th>
+            <th>@Html.DisplayNameFor(model => model.Attachments.First().DocumentNumber)</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody id="nhqc3sReferenceTableContent">
+            @foreach (var nhqc3sReference in Model.Attachments)
+            {
+                <tr data-reference-id="@nhqc3sReference.Id">
+                    <td style="width: 80px !important;">@Html.DisplayFor(model => nhqc3sReference.Position)</td>
+                    <td style="width: 15% !important;">@Html.DisplayFor(model => nhqc3sReference.Group)</td>
+                    <td style="width: 15% !important;">@Html.DisplayFor(model => nhqc3sReference.Type)</td>
+                    <td>
+                        @Html.ActionLink(
+                                nhqc3sReference.DocumentNumber,
+                                "ViewRevision",
+                                "Documents",
+                                new { id = nhqc3sReference.RevisionId, original = false },
+                                null)
+                    </td>
+                    <td class="text-right">
+                        @if (Model.CanEditMetadata)
+                        {
+                            <div class="btn-group reorder-group">
+                                @if (nhqc3sReference.Id == Model.Attachments.First().Id)
+                                {
+                                    <button class="btn btn-default" disabled="disabled">
+                                        <span class="glyphicon glyphicon-arrow-up"></span>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button data-direction="up" class="btn btn-default reorder-btn">
+                                        <span class="glyphicon glyphicon-arrow-up"></span>
+                                    </button>
+                                }
+
+                                @if (nhqc3sReference.Id == Model.Attachments.Last().Id)
+                                {
+                                    <button class="btn btn-default" disabled="disabled">
+                                        <span class="glyphicon glyphicon-arrow-down"></span>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button data-direction="down" class="btn btn-default reorder-btn">
+                                        <span class="glyphicon glyphicon-arrow-down"></span>
+                                    </button>
+                                }
+                            </div>
+                            @Ajax.ModalLink(
+                                "Delete",
+                                "Delete Reference",
+                                "DeleteNhqc3sReferenceModal",
+                                "Nhqc3sAttachment",
+                                new { id = nhqc3sReference.Id },
+                                new { @class = "btn btn-danger" })
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (Model.CanEditMetadata)
+{
+    <div class="panel-footer">
+        @Ajax.ModalLink(
+            "Add",
+            "Add Reference",
+            "NewNhqc3sReferenceModal",
+            "Nhqc3sAttachment",
+            new { nhqc3sDocumentId = Model.Nhqc3sDocumentId },
+            new { @class = "btn btn-primary" })
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+        /// <summary>Bind event handlers for the panel.</summary>
+
+        $("#nhqc3sReferencePanel .reorder-btn").click(onNhqc3sReferenceReorderButtonClick);
+    });
+
+    function disableNhqc3sReferencePanelButtons() {
+        /// <summary>Disables all buttons / links within the panel.</summary>
+
+        $("#nhqc3sReferencePanel").find('a, :button').attr('disabled', 'disabled');
+    }
+
+    function onNhqc3sReferenceReorderButtonClick() {
+        /// <summary>Event handler for when the up / down re-order buttons are clicked.</summary>
+
+        // Disable buttons to prevent further user input.
+        disableNhqc3sReferencePanelButtons();
+
+        // Store data related to the clicked button before it is removed from the DOM by a processing message.
+        var direction = $(this).data('direction');
+        var movingRow = $(this).closest('tr');
+
+        // Find the re-order btn-group within the row being moved, and replace it with a processing message.
+        movingRow
+            .find('.btn-group')
+            .replaceWith(ajaxHelpers.getProcessingSpan());
+
+        // Get the row being swapped with, based on the arrow that was clicked.
+        var swappingRow;
+        if (direction === 'up') {
+            swappingRow = movingRow.prev();
+        } else {
+            swappingRow = movingRow.next();
+        }
+
+        // Create the object that will be sent to the server via AJAX.
+        var postData = {
+            referenceAId: movingRow.data('referenceId'),
+            referenceBId: swappingRow.data('referenceId')
+        };
+
+        // Begin the request to swap the actions. Replace the panel with the content returned by the server.
+        $.post("@Url.Action("SwapNhqc3sReferencePositions")", postData, function(response) {
+            $("#nhqc3sReferencePanel").html(response);
+        });
+    }
+</script>

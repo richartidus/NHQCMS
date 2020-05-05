@@ -104,51 +104,51 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new reference being added to
+        /// Gets the next <see cref="Nhqc3sDocumentAttachment.Position"/> for a new reference being added to
         /// <see cref="References"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="Nhqc3sDocumentAttachment"/> within this document.</returns>
         public int GetNextReferencePosition()
         {
             var nextReferencePosition = StartingAttachmentPosition;
 
             if (References.Any())
             {
-                nextReferencePosition = References.Max(ac322DocumentReference => ac322DocumentReference.Position) + 1;
+                nextReferencePosition = References.Max(nhqc3sDocumentReference => nhqc3sDocumentReference.Position) + 1;
             }
 
             return nextReferencePosition;
         }
 
         /// <summary>
-        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new annex being added to
+        /// Gets the next <see cref="Nhqc3sDocumentAttachment.Position"/> for a new annex being added to
         /// <see cref="Annexes"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="Nhqc3sDocumentAttachment"/> within this document.</returns>
         public int GetNextAnnexPosition()
         {
             var nextAnnexPosition = StartingAttachmentPosition;
 
             if (Annexes.Any())
             {
-                nextAnnexPosition = Annexes.Max(ac322DocumentAnnex => ac322DocumentAnnex.Position) + 1;
+                nextAnnexPosition = Annexes.Max(nhqc3sDocumentAnnex => nhqc3sDocumentAnnex.Position) + 1;
             }
 
             return nextAnnexPosition;
         }
 
         /// <summary>
-        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new enclosure being added to
+        /// Gets the next <see cref="Nhqc3sDocumentAttachment.Position"/> for a new enclosure being added to
         /// <see cref="Enclosures"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="Nhqc3sDocumentAttachment"/> within this document.</returns>
         public int GetNextEnclosurePosition()
         {
             var nextEnclosurePosition = StartingAttachmentPosition;
 
             if (Enclosures.Any())
             {
-                nextEnclosurePosition = Enclosures.Max(ac322DocumentEnclosure => ac322DocumentEnclosure.Position) + 1;
+                nextEnclosurePosition = Enclosures.Max(nhqc3sDocumentEnclosure => nhqc3sDocumentEnclosure.Position) + 1;
             }
 
             return nextEnclosurePosition;

@@ -1,0 +1,142 @@
+﻿@using Nato.Cms.App.Web.Models
+@model Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal.NewNhqc3sDocumentAttachmentViewModel
+@{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
+    const string formId = "newNhqc3sEnclosureModalForm";
+
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("NewNhqc3sEnclosureModal", null, ajaxOptions, new { id = formId }))
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Nhqc3sDocumentId)
+        @Html.ValidationSummary(true, "Unable to create Enclosure.", new { @class = "alert alert-danger" }, "strong")
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.GroupId)
+            @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.GroupId)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.DocumentTypeId)
+            @Html.DropDownListFor(model => model.DocumentTypeId, Model.DocumentTypes, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.DocumentTypeId)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Revision)
+            @Html.EditorFor(model => model.Revision)
+            @Html.ValidationMessageFor(model => model.Revision)
+        </div>
+
+        <div id="warningFileTypeExtension" class="alert alert-warning hide" role="alert">
+            <i class="fa fa-warning"></i>
+            This file will not be included in the published AC/322 document (supported: .docx)
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary" disabled="disabled">Create</button>
+    </div>
+
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            /// <summary>Initialises JS once the DOM is ready.</summary>
+
+            // Add event handlers for when the revision query is changed.
+            $('#@Html.IdFor(model => model.GroupId)').change(onQueryChange);
+            $('#@Html.IdFor(model => model.DocumentTypeId)').change(onQueryChange);
+
+            ComplexSearchTypeAheadEditor
+                .initialise(
+                    '#@Html.IdFor(model => model.Revision)',
+                    '@Url.Action("GetReferenceableRevisionsAutoCompleteResult")',
+                    [
+                        { ContainingEntityId: 'Nhqc3sDocumentId' },
+                        'GroupId',
+                        'DocumentTypeId'
+                    ],
+                    { placeholder: "Search for document..." });
+            $('#@Html.IdFor(model => model.Revision)').val('@Model.Revision');
+
+        });
+
+        function onQueryChange() {
+            /// <summary>Event handler for when a query input is changed.</summary>
+
+            // Get the selected filter IDs from the inputs.
+            var selectedGroupId = inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.GroupId)'));
+            var selectedDocumentTypeId = inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.DocumentTypeId)'));
+
+            // Disable the submit button since the revision drop down will be reset to blank.
+            $('#@formId :submit').attr('disabled', 'disabled');
+        }
+
+        function createQueryRequestObject() {
+            /// <summary>Creates a JSON object containing query data to send to the server.</summary>
+            /// <returns type="Object">JSON object containing query data.</returns>
+
+            return {
+                @nameof(ReferenceableRevisionQueryModel.ContainingEntityId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.Nhqc3sDocumentId)')),
+                @nameof(ReferenceableRevisionQueryModel.GroupId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.GroupId)')),
+                @nameof(ReferenceableRevisionQueryModel.DocumentTypeId): inputHelpers.getValueAsInt($('#@Html.IdFor(model => model.DocumentTypeId)'))
+            };
+        }
+
+        function onQuerySuccess(response) {
+            /// <summary>Event handler for when a query to the server is successful.</summary>
+
+            inputHelpers.enableForm($('#@formId'));
+
+            $('#@formId :submit').attr('disabled', 'disabled');
+        }
+
+        function onAutoCompleteSelectionStarted() {
+            /// <summary>Sets the submit button disabled state when the user enters the revisioon field..</summary>
+            $('.ui-autocomplete-input').val('');
+            $('#@formId :submit').attr('disabled', 'disabled');
+        }
+
+        function onAutoCompleteSelectionChanged() {
+            /// <summary>Changes the submit button disabled state when the selected revision is changed.</summary>
+            if ($('.ui-menu-item-wrapper', $(this).html()).text() === 'Your query returned no results') {
+                $('#@formId :submit').attr('disabled', 'disabled');
+            } else {
+                $('#@formId :submit').removeAttr('disabled');
+            }
+        }
+
+        function onBeginFormAjax() {
+            /// <summary>Changes the submit button to a processing button when beginning the AJAX submit.</summary>
+
+            var submitButton = $('#@formId').find('button[type=submit]');
+            inputHelpers.setButtonProcessingState(submitButton, true);
+        }
+
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
+
+            $("#@formId").replaceWith(responseDetails.responseText);
+        }
+
+        function onSuccessFormAjax() {
+            /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
+
+            $('#ajaxModal').modal('hide');
+            loadNhqc3sEnclosurePanel();
+        }
+    </script>
+}

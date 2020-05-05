@@ -42,6 +42,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                 return new McmDocumentViewModelBuilder();
             }
 
+            if (document is Nhqc3sDocument)
+            {
+                return new Nhqc3sDocumentViewModelBuilder();
+            }
+
             if (document is ImsDocument)
             {
                 return new StandardImsDocumentViewModelBuilder();

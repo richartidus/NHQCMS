@@ -1,17 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace Nato.Cms.Domain.Services.EntityServices.Documents
+namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
 {
     /// <summary>
-    /// Service for working with <see cref="Ac322DocumentAnnex"/>.
+    /// Service for working with <see cref="Nhqc3sDocumentReference"/>.
     /// </summary>
-    public class Ac322DocumentAnnexService : PositionalEntityService<Ac322DocumentAnnex>
+    public class Nhqc3sDocumentReferenceService : PositionalEntityService<Nhqc3sDocumentReference>
     {
         /// <summary>
         /// The document revision service.
@@ -24,12 +26,12 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         private readonly User _userPerformingAction;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Ac322DocumentAnnexService"/> class.
+        /// Initializes a new instance of the <see cref="Nhqc3sDocumentReferenceService"/> class.
         /// </summary>
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
         /// <param name="documentRevisionService">The document revision service.</param>
         /// <param name="userPerformingAction">The user performing the action.</param>
-        public Ac322DocumentAnnexService(
+        public Nhqc3sDocumentReferenceService(
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
             User userPerformingAction)
@@ -42,22 +44,22 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         /// <summary>
         /// Saves change to a new or modified entity.
         /// </summary>
-        /// <param name="newAc322DocumentAnnex">Entity to save.</param>
-        public override void Save(Ac322DocumentAnnex newAc322DocumentAnnex)
+        /// <param name="newNhqc3sDocumentReference">Entity to save.</param>
+        public override void Save(Nhqc3sDocumentReference newNhqc3sDocumentReference)
         {
-            if (newAc322DocumentAnnex == null)
+            if (newNhqc3sDocumentReference == null)
             {
-                throw new ArgumentNullException(nameof(newAc322DocumentAnnex));
+                throw new ArgumentNullException(nameof(newNhqc3sDocumentReference));
             }
 
             using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
-                    base.Save(newAc322DocumentAnnex);
+                    base.Save(newNhqc3sDocumentReference);
 
                     // Resync the current draft revision metadata.
-                    var revisionToUpdate = newAc322DocumentAnnex.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = newNhqc3sDocumentReference.Nhqc3sDocument.GetUnpublishedRevision();
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
@@ -71,25 +73,26 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         }
 
         /// <summary>
-        /// Deletes an <see cref="Ac322DocumentAnnex"/> from the data store.
+        /// Deletes an <see cref="Nhqc3sDocumentReference"/> from the data store.
         /// </summary>
-        /// <param name="ac322DocumentAnnex">Annex to delete.</param>
-        public void Delete(Ac322DocumentAnnex ac322DocumentAnnex)
+        /// <param name="nhqc3sDocumentReference">Reference to delete.</param>
+        public void Delete(Nhqc3sDocumentReference nhqc3sDocumentReference)
         {
-            if (ac322DocumentAnnex == null)
+            if (nhqc3sDocumentReference == null)
             {
-                throw new ArgumentNullException(nameof(ac322DocumentAnnex));
+                throw new ArgumentNullException(nameof(nhqc3sDocumentReference));
             }
 
             using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
-                    var revisionToUpdate = ac322DocumentAnnex.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = nhqc3sDocumentReference.Nhqc3sDocument.GetUnpublishedRevision();
 
-                    // Update positions that will remain to have the correct position values, then delete the annex.
-                    ReduceHigherPositions(ac322DocumentAnnex);
-                    Repository.Delete(ac322DocumentAnnex.Id);
+                    // Update positions that will remain to have the correct position values, then delete the
+                    // reference.
+                    ReduceHigherPositions(nhqc3sDocumentReference);
+                    Repository.Delete(nhqc3sDocumentReference.Id);
 
                     // Resync the current draft revision metadata.
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
@@ -105,14 +108,14 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         }
 
         /// <summary>
-        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentAnnex"/>.
+        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Nhqc3sDocumentReference"/>.
         /// </summary>
-        /// <param name="documentReferencing">The document the annex will be attached to.</param>
+        /// <param name="documentReferencing">The document the reference will be attached to.</param>
         /// <param name="group">Group to filter by.</param>
         /// <param name="documentType">Document type to filter by.</param>
         /// <returns>List of <see cref="Revision"/> matching criteria.</returns>
-        public IEnumerable<Revision> GetAnnexableRevisions(
-            Ac322Document documentReferencing,
+        public IEnumerable<Revision> GetReferenceableRevisions(
+            Nhqc3sDocument documentReferencing,
             Group group,
             DocumentType documentType)
         {
@@ -136,9 +139,9 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
                 revision.Status == RevisionStatus.Approved
                 && revision.Document.Type.Id == documentType.Id);
 
-            // Filter out revisions already annexed.
-            referencableRevisions = referencableRevisions.Where(revision => documentReferencing.Annexes.Any(
-                ac322DocumentAnnex => ac322DocumentAnnex.AttachedRevision.Id == revision.Id) == false);
+            // Filter out revisions already referenced.
+            referencableRevisions = referencableRevisions.Where(revision => documentReferencing.References.Any(
+                nhqc3sDocumentReference => nhqc3sDocumentReference.AttachedRevision.Id == revision.Id) == false);
 
             // Filter to only the selected group.
             referencableRevisions = referencableRevisions.Where(revision =>
@@ -148,14 +151,15 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         }
 
         /// <summary>
-        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentAnnex"/>.
+        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Nhqc3sDocumentReference"/>.
         /// </summary>
-        /// <param name="documentReferencing">The document the annex will be attached to.</param>
+        /// <param name="documentReferencing">The document the reference will be attached to.</param>
         /// <param name="group">Group to filter by.</param>
         /// <param name="documentType">Document type to filter by.</param>
+        /// <param name="query">Partial Document name to match.</param>
         /// <returns>List of <see cref="Revision"/> matching criteria.</returns>
-        public IEnumerable<Revision> GetAnnexableRevisionsSearch(
-            Ac322Document documentReferencing,
+        public IEnumerable<Revision> GetReferenceableRevisionsSearch(
+            Nhqc3sDocument documentReferencing,
             Group group,
             DocumentType documentType,
             string query)
@@ -181,28 +185,28 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
                 && revision.Document.Type.Id == documentType.Id
                 && revision.Document.Group.Id == group.Id
                 && revision.Document.Title.Contains(query))
-                .Where(revision => documentReferencing.Annexes.Any(
-                    ac322DocumentAnnex => ac322DocumentAnnex.AttachedRevision.Id == revision.Id) == false)
+                .Where(revision => documentReferencing.References.Any(
+                    nhqc3sDocumentReference => nhqc3sDocumentReference.AttachedRevision.Id == revision.Id) == false)
                 .Take(50);
 
             return referencableRevisions;
         }
 
         /// <summary>
-        /// Updates the position of remaining <see cref="Ac322DocumentAnnex"/> entities after one is deleted.
+        /// Updates the position of remaining <see cref="Nhqc3sDocumentReference"/> entities after one is deleted.
         /// </summary>
-        /// <param name="annexBeingRemoved">The annex being deleted.</param>
-        private void ReduceHigherPositions(Ac322DocumentAnnex annexBeingRemoved)
+        /// <param name="referenceBeingRemoved">The reference being deleted.</param>
+        private void ReduceHigherPositions(Nhqc3sDocumentReference referenceBeingRemoved)
         {
-            // Get all annexes in the same document which have a higher position than the one passed in.
-            var higherAnnexes = annexBeingRemoved.Ac322Document.Annexes.Where(ac322DocumentAnnex =>
-                ac322DocumentAnnex.Position > annexBeingRemoved.Position);
+            // Get all references in the same document which have a higher position than the one passed in.
+            var higherReferences = referenceBeingRemoved.Nhqc3sDocument.References.Where(nhqc3sDocumentReference =>
+                nhqc3sDocumentReference.Position > referenceBeingRemoved.Position);
 
-            // Reduce the position of each higher annex by one and save.
-            foreach (var higherAnnex in higherAnnexes)
+            // Reduce the position of each higher reference by one and save.
+            foreach (var higherReference in higherReferences)
             {
-                higherAnnex.Position--;
-                base.Save(higherAnnex);
+                higherReference.Position--;
+                base.Save(higherReference);
             }
         }
     }

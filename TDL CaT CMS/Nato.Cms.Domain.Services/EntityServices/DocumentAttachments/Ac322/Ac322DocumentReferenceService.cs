@@ -6,12 +6,12 @@ using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
-namespace Nato.Cms.Domain.Services.EntityServices.Documents
+namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
 {
     /// <summary>
-    /// Service for working with <see cref="Ac322DocumentEnclosure"/>.
+    /// Service for working with <see cref="Ac322DocumentReference"/>.
     /// </summary>
-    public class Ac322DocumentEnclosureService : PositionalEntityService<Ac322DocumentEnclosure>
+    public class Ac322DocumentReferenceService : PositionalEntityService<Ac322DocumentReference>
     {
         /// <summary>
         /// The document revision service.
@@ -24,12 +24,12 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         private readonly User _userPerformingAction;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Ac322DocumentEnclosureService"/> class.
+        /// Initializes a new instance of the <see cref="Ac322DocumentReferenceService"/> class.
         /// </summary>
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
         /// <param name="documentRevisionService">The document revision service.</param>
         /// <param name="userPerformingAction">The user performing the action.</param>
-        public Ac322DocumentEnclosureService(
+        public Ac322DocumentReferenceService(
             UnitOfWork unitOfWork,
             IDocumentRevisionService documentRevisionService,
             User userPerformingAction)
@@ -42,22 +42,22 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         /// <summary>
         /// Saves change to a new or modified entity.
         /// </summary>
-        /// <param name="newAc322DocumentEnclosure">Entity to save.</param>
-        public override void Save(Ac322DocumentEnclosure newAc322DocumentEnclosure)
+        /// <param name="newAc322DocumentReference">Entity to save.</param>
+        public override void Save(Ac322DocumentReference newAc322DocumentReference)
         {
-            if (newAc322DocumentEnclosure == null)
+            if (newAc322DocumentReference == null)
             {
-                throw new ArgumentNullException(nameof(newAc322DocumentEnclosure));
+                throw new ArgumentNullException(nameof(newAc322DocumentReference));
             }
 
             using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
-                    base.Save(newAc322DocumentEnclosure);
+                    base.Save(newAc322DocumentReference);
 
                     // Resync the current draft revision metadata.
-                    var revisionToUpdate = newAc322DocumentEnclosure.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = newAc322DocumentReference.Ac322Document.GetUnpublishedRevision();
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
@@ -71,26 +71,26 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         }
 
         /// <summary>
-        /// Deletes an <see cref="Ac322DocumentEnclosure"/> from the data store.
+        /// Deletes an <see cref="Ac322DocumentReference"/> from the data store.
         /// </summary>
-        /// <param name="ac322DocumentEnclosure">Enclosure to delete.</param>
-        public void Delete(Ac322DocumentEnclosure ac322DocumentEnclosure)
+        /// <param name="ac322DocumentReference">Reference to delete.</param>
+        public void Delete(Ac322DocumentReference ac322DocumentReference)
         {
-            if (ac322DocumentEnclosure == null)
+            if (ac322DocumentReference == null)
             {
-                throw new ArgumentNullException(nameof(ac322DocumentEnclosure));
+                throw new ArgumentNullException(nameof(ac322DocumentReference));
             }
 
             using (var transaction = Repository.BeginTransaction())
             {
                 try
                 {
-                    var revisionToUpdate = ac322DocumentEnclosure.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = ac322DocumentReference.Ac322Document.GetUnpublishedRevision();
 
                     // Update positions that will remain to have the correct position values, then delete the
-                    // enclosure.
-                    ReduceHigherPositions(ac322DocumentEnclosure);
-                    Repository.Delete(ac322DocumentEnclosure.Id);
+                    // reference.
+                    ReduceHigherPositions(ac322DocumentReference);
+                    Repository.Delete(ac322DocumentReference.Id);
 
                     // Resync the current draft revision metadata.
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
@@ -106,13 +106,13 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         }
 
         /// <summary>
-        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentEnclosure"/>.
+        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentReference"/>.
         /// </summary>
-        /// <param name="documentReferencing">The document the enclosure will be attached to.</param>
+        /// <param name="documentReferencing">The document the reference will be attached to.</param>
         /// <param name="group">Group to filter by.</param>
         /// <param name="documentType">Document type to filter by.</param>
         /// <returns>List of <see cref="Revision"/> matching criteria.</returns>
-        public IEnumerable<Revision> GetEnclosableRevisions(
+        public IEnumerable<Revision> GetReferenceableRevisions(
             Ac322Document documentReferencing,
             Group group,
             DocumentType documentType)
@@ -137,9 +137,9 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
                 revision.Status == RevisionStatus.Approved
                 && revision.Document.Type.Id == documentType.Id);
 
-            // Filter out revisions already enclosed.
-            referencableRevisions = referencableRevisions.Where(revision => documentReferencing.Enclosures.Any(
-                ac322DocumentEnclosure => ac322DocumentEnclosure.AttachedRevision.Id == revision.Id) == false);
+            // Filter out revisions already referenced.
+            referencableRevisions = referencableRevisions.Where(revision => documentReferencing.References.Any(
+                ac322DocumentReference => ac322DocumentReference.AttachedRevision.Id == revision.Id) == false);
 
             // Filter to only the selected group.
             referencableRevisions = referencableRevisions.Where(revision =>
@@ -149,14 +149,14 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
         }
 
         /// <summary>
-        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentEnclosure"/>.
+        /// Gets a list of <see cref="Revision"/> that can be added to a <see cref="Ac322DocumentReference"/>.
         /// </summary>
-        /// <param name="documentReferencing">The document the enclosure will be attached to.</param>
+        /// <param name="documentReferencing">The document the reference will be attached to.</param>
         /// <param name="group">Group to filter by.</param>
         /// <param name="documentType">Document type to filter by.</param>
         /// <param name="query">Partial Document name to match.</param>
         /// <returns>List of <see cref="Revision"/> matching criteria.</returns>
-        public IEnumerable<Revision> GetEnclosableRevisionsSearch(
+        public IEnumerable<Revision> GetReferenceableRevisionsSearch(
             Ac322Document documentReferencing,
             Group group,
             DocumentType documentType,
@@ -183,28 +183,28 @@ namespace Nato.Cms.Domain.Services.EntityServices.Documents
                 && revision.Document.Type.Id == documentType.Id
                 && revision.Document.Group.Id == group.Id
                 && revision.Document.Title.Contains(query))
-                .Where(revision => documentReferencing.Enclosures.Any(
-                    ac322DocumentEnclosure => ac322DocumentEnclosure.AttachedRevision.Id == revision.Id) == false)
+                .Where(revision => documentReferencing.References.Any(
+                    ac322DocumentReference => ac322DocumentReference.AttachedRevision.Id == revision.Id) == false)
                 .Take(50);
 
             return referencableRevisions;
         }
 
         /// <summary>
-        /// Updates the position of remaining <see cref="Ac322DocumentEnclosure"/> entities after one is deleted.
+        /// Updates the position of remaining <see cref="Ac322DocumentReference"/> entities after one is deleted.
         /// </summary>
-        /// <param name="enclosureBeingRemoved">The enclosure being deleted.</param>
-        private void ReduceHigherPositions(Ac322DocumentEnclosure enclosureBeingRemoved)
+        /// <param name="referenceBeingRemoved">The reference being deleted.</param>
+        private void ReduceHigherPositions(Ac322DocumentReference referenceBeingRemoved)
         {
-            // Get all enclosures in the same document which have a higher position than the one passed in.
-            var higherEnclosures = enclosureBeingRemoved.Ac322Document.Enclosures.Where(ac322DocumentEnclosure =>
-                ac322DocumentEnclosure.Position > enclosureBeingRemoved.Position);
+            // Get all references in the same document which have a higher position than the one passed in.
+            var higherReferences = referenceBeingRemoved.Ac322Document.References.Where(ac322DocumentReference =>
+                ac322DocumentReference.Position > referenceBeingRemoved.Position);
 
-            // Reduce the position of each higher enclosure by one and save.
-            foreach (var higherEnclosure in higherEnclosures)
+            // Reduce the position of each higher reference by one and save.
+            foreach (var higherReference in higherReferences)
             {
-                higherEnclosure.Position--;
-                base.Save(higherEnclosure);
+                higherReference.Position--;
+                base.Save(higherReference);
             }
         }
     }
