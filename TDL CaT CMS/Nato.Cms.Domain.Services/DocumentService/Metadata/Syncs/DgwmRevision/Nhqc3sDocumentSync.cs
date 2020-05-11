@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 else
                 {
                     signatureBlock += signatory.Nationality
-                        + "Civ";
+                        + " Civ";
                 }
 
                 signatureBlock += "\n"

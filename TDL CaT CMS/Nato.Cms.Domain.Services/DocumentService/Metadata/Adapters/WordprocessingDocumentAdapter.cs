@@ -127,7 +127,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                 new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(value, "Normal")));
         }
 
-
         /// <summary>
         /// Sets the Document Annexes and Enclosures metadata.
         /// </summary>
