@@ -326,6 +326,24 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Used to find the original (first) published version of a Document.
+        /// </summary>
+        /// <returns>The first published revision of a document.</returns>
+        public Revision GetOriginalPublishedRevision()
+        {
+            Revision originalRevision = default(Revision);
+            var publishedRevisions = GetPublishedRevisions();
+
+            if (publishedRevisions.Any())
+            {
+                var earliestRevisionNumber = publishedRevisions.Min(r => r.RevisionNumber);
+                originalRevision = publishedRevisions.FirstOrDefault(r => r.RevisionNumber == earliestRevisionNumber);
+            }
+
+            return originalRevision;
+        }
+
+        /// <summary>
         /// Return the latest created revision, either draft or published.
         /// </summary>
         /// <returns>The latest created revision, either draft or published.</returns>
