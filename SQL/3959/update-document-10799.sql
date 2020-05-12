@@ -1,0 +1,1 @@
+UPDATE dbo.[Document] SET dbo.[Document].DocumentNumberBase = 'TDL-MD778-1579-P516-USA-M23' WHERE dbo.[Document].Id = 10799
