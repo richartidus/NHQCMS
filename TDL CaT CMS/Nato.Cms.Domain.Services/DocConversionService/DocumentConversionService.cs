@@ -80,7 +80,7 @@ namespace Nato.Cms.Domain.Services.DocConversionService
             var generator = new ChangeProposalNumberGenerator(_unitOfWork);
             generator.SetChangeProposalType(ChangeProposalType.MultiLink);
             generator.SetConfigurationItem(changeProposal.ConfigurationItem);
-            generator.SetMeeting(changeProposal.GetLatestPublishedRevision().Meeting);
+            generator.SetMeeting(changeProposal.GetOriginalPublishedRevision().Meeting);
             generator.SetOriginator(changeProposal.Originator);
             generator.SetSequenceNumber(changeProposal.SequenceNumber);
             return generator;
