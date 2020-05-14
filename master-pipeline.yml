@@ -14,6 +14,7 @@ pool:
 # Variables used by the pipelines.
 variables:
   solution: 'TDL CaT CMS/NATO CMS.sln'
+  sharepointSolution: 'CmsSharePointIntegration/NATO CMS SharePoint Integration.sln'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
@@ -33,6 +34,15 @@ steps:
   displayName: Build solution
   inputs:
     solution: '$(solution)'
+    msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
+    platform: '$(buildPlatform)'
+    configuration: '$(buildConfiguration)'
+
+# Build the sharepoint solution.
+- task: VSBuild@1
+  displayName: Build sharepoint solution
+  inputs:
+    solution: '$(sharepointSolution)'
     msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
