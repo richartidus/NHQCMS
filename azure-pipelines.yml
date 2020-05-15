@@ -41,6 +41,16 @@ steps:
     command: 'install'
     workingDir: 'TDL CaT CMS/Nato.Cms.App.Web/'
 
+# Install mdp2pdf.
+- task: Npm@1
+  displayName: 'Install mdp2pdf'
+  inputs:
+    command: 'custom'
+    workingDir: 'doc/'
+    customCommand: 'install -g @borwell/mdp2pdf@2.0.0'
+    customRegistry: 'useFeed'
+    customFeed: '763507d0-38fd-449d-a74a-668d33f12a53/382db274-69bd-4808-9ef9-354efa10ef30'
+
 # Build the solution.
 - task: VSBuild@1
   displayName: Build solution
@@ -57,7 +67,6 @@ steps:
     SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
     Contents: 'AlwaysRunAppPool.ps1'
     TargetFolder: '$(build.artifactStagingDirectory)/CMS Installer for IIS'
-    preserveTimestamp: true
 
 # Set the culture to en-GB for the unit-tests.
 - task: PowerShell@2
