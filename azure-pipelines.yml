@@ -34,6 +34,13 @@ steps:
     feedsToUse: 'config'
     nugetConfigPath: 'TDL CaT CMS/nuget.config'
 
+# Install client dependencies.
+- task: Npm@1
+  displayName: 'Install client dependencies'
+  inputs:
+    command: 'install'
+    workingDir: 'TDL CaT CMS/Nato.Cms.App.Web/'
+
 # Build the solution.
 - task: VSBuild@1
   displayName: Build solution
