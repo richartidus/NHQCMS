@@ -45,7 +45,7 @@ steps:
 - task: Yarn@3
   inputs:
     projectDirectory: 'doc/'
-    arguments: 'install borwell/mdp2pdf@2.0.3'
+    arguments: 'global add borwell/mdp2pdf@2.0.3'
     customRegistry: 'useFeed'
     customFeed: 'b7260567-cab6-4c02-842d-52bf4eb17b30'
 
