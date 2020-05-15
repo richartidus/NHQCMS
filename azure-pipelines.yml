@@ -49,7 +49,7 @@ steps:
     workingDir: 'doc/'
     customCommand: 'install -g borwell/mdp2pdf@2.0.0'
     customRegistry: 'useFeed'
-    customFeed: '763507d0-38fd-449d-a74a-668d33f12a53/382db274-69bd-4808-9ef9-354efa10ef30'
+    customFeed: '763507d0-38fd-449d-a74a-668d33f12a53/b7260567-cab6-4c02-842d-52bf4eb17b30'
 
 # Build the solution.
 - task: VSBuild@1
