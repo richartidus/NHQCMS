@@ -47,7 +47,7 @@ steps:
   inputs:
     command: 'custom'
     workingDir: 'doc/'
-    customCommand: 'install -g @borwell/mdp2pdf@2.0.0'
+    customCommand: 'install -g borwell/mdp2pdf@2.0.0'
     customRegistry: 'useFeed'
     customFeed: '763507d0-38fd-449d-a74a-668d33f12a53/382db274-69bd-4808-9ef9-354efa10ef30'
 
