@@ -42,14 +42,12 @@ steps:
     workingDir: 'TDL CaT CMS/Nato.Cms.App.Web/'
 
 # Install mdp2pdf.
-- task: Npm@1
-  displayName: 'Install mdp2pdf'
+- task: Yarn@3
   inputs:
-    command: 'custom'
-    workingDir: 'doc/'
-    customCommand: 'install -g borwell/mdp2pdf@2.0.3 --no-package-lock'
+    projectDirectory: 'doc/'
+    arguments: 'install borwell/mdp2pdf@2.0.3'
     customRegistry: 'useFeed'
-    customFeed: '763507d0-38fd-449d-a74a-668d33f12a53/b7260567-cab6-4c02-842d-52bf4eb17b30'
+    customFeed: 'b7260567-cab6-4c02-842d-52bf4eb17b30'
 
 # Build the solution.
 - task: VSBuild@1
