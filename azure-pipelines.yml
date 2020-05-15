@@ -50,6 +50,14 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
+# Copy Additional Files to the CMS Installer for IIS folder.
+- task: CopyFiles@2
+  displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Installer for IIS folder'
+  inputs:
+    Contents: |
+      TDL CaT CMS/Nato.Cms.App.Web/AlwaysRunAppPool.ps1
+    TargetFolder: '$(build.artifactStagingDirectory)/CMS Installer for IIS'
+
 # Set the culture to en-GB for the unit-tests.
 - task: PowerShell@2
   displayName: Set culture to en-GB
