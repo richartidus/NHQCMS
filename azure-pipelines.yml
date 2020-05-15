@@ -54,9 +54,9 @@ steps:
 - task: CopyFiles@2
   displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Installer for IIS folder'
   inputs:
-    Contents: 'TDL CaT CMS/Nato.Cms.App.Web/AlwaysRunAppPool.ps1'
+    SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
+    Contents: 'AlwaysRunAppPool.ps1'
     TargetFolder: '$(build.artifactStagingDirectory)/CMS Installer for IIS'
-    flattenFolders: true
     preserveTimestamp: true
 
 # Set the culture to en-GB for the unit-tests.
