@@ -3,15 +3,15 @@
 # Add steps that publish symbols, save build artifacts, deploy, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/apps/aspnet/build-aspnet-4
 
-# Don't build every branch.
-trigger:
-- none
+# Build repository containing this definition file. The default is repo: self.
+# https://docs.microsoft.com/en-us/azure/devops/pipelines/repos/multi-repo-checkout?view=azure-devops#specify-multiple-repositories
+resources:
+- repo: self
 
-# Build any pull request.
-pr:
-  branches:
-    include:
-    - '*'
+# Build master and any tag commit.
+trigger:
+- master
+- refs/tags/*
 
 # Use Windows (latest) for build virtual machine.
 pool:
