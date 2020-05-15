@@ -5,7 +5,13 @@
 
 # Don't build every branch.
 trigger:
-- master
+- none
+
+# Build any pull request.
+pr:
+  branches:
+    include:
+    - '*'
 
 # Use Windows (latest) for build virtual machine.
 pool:
@@ -34,6 +40,20 @@ steps:
   inputs:
     solution: '$(solution)'
     msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
+    platform: '$(buildPlatform)'
+    configuration: '$(buildConfiguration)'
+
+# Set the culture to en-GB for the unit-tests.
+- task: PowerShell@2
+  displayName: Set culture to en-GB
+  inputs:
+    targetType: 'inline'
+    script: 'Set-Culture -CultureInfo en-GB'
+
+# Run the unit-tests.
+- task: VSTest@2
+  displayName: Run unit-tests
+  inputs:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
