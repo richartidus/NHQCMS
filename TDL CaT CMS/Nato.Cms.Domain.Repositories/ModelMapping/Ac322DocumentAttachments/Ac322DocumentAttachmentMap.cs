@@ -9,23 +9,23 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments
     /// Configures the mapping between the <see cref="Ac322DocumentAttachment"/> domain object and the database.
     /// </summary>
     /// <typeparam name="T">Type of the <see cref="Ac322DocumentAttachment"/> being mapped.</typeparam>
-    internal class Ac322DocumentAttachmentMap<T> : EntityTypeConfiguration<T>
-        where T : Ac322DocumentAttachment
+    internal class ImsDocumentAttachmentMap<T> : EntityTypeConfiguration<T>
+        where T : ImsDocumentAttachment
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Ac322DocumentAttachmentMap{T}"/> class.
         /// </summary>
-        protected Ac322DocumentAttachmentMap()
+        protected ImsDocumentAttachmentMap()
         {
             // Create the name for the unique index on Ac322Document and AttachedRevision.
             var ac322DocumentReferencedRevisionUniqueIndexName =
                 $"ix_{typeof(T).Name}" +
-                $"_{nameof(Ac322DocumentAttachment.Ac322Document)}" +
-                $"_{nameof(Ac322DocumentAttachment.AttachedRevision)}" +
+                $"_{nameof(ImsDocumentAttachment.ImsDocument)}" +
+                $"_{nameof(ImsDocumentAttachment.AttachedRevision)}" +
                 "_unique";
 
             // Unique index to ensure Ac322Document cannot have the same AttachedRevision more than once.
-            Property(ac322DocumentReferenceMap => ac322DocumentReferenceMap.Ac322DocumentId).HasColumnAnnotation(
+            Property(ac322DocumentReferenceMap => ac322DocumentReferenceMap.ImsDocumentId).HasColumnAnnotation(
                 "Index",
                 new IndexAnnotation(new IndexAttribute(ac322DocumentReferencedRevisionUniqueIndexName, 1) { IsUnique = true }));
 

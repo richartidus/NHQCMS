@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             try
             {
-                new Ac322DocumentReference(null, RevisionModels.GetValidRevision(), 1);
+                new ImsDocumentReference(null, RevisionModels.GetValidRevision(), 1);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             try
             {
-                new Ac322DocumentReference(DocumentModels.GetValidAc322DocumentModel(), null, 1);
+                new ImsDocumentReference(DocumentModels.GetValidAc322DocumentModel(), null, 1);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -58,12 +58,12 @@ namespace Nato.Cms.Domain.Models.Tests
             var expectedReferencedRevision = RevisionModels.GetValidRevision();
             const int expectedPosition = 1;
 
-            var ac322DocumentReference = new Ac322DocumentReference(
+            var ac322DocumentReference = new ImsDocumentReference(
                 expectedAc322Document,
                 expectedReferencedRevision,
                 expectedPosition);
 
-            Assert.AreEqual(expectedAc322Document, ac322DocumentReference.Ac322Document);
+            Assert.AreEqual(expectedAc322Document, ac322DocumentReference.ImsDocument);
             Assert.AreEqual(expectedReferencedRevision, ac322DocumentReference.AttachedRevision);
             Assert.AreEqual(expectedPosition, ac322DocumentReference.Position);
         }
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ModelInvalidException exception)
             {
-                Assert.IsTrue(exception.ModelErrors.ContainsKey(nameof(Ac322DocumentReference.Position)));
+                Assert.IsTrue(exception.ModelErrors.ContainsKey(nameof(ImsDocumentReference.Position)));
             }
         }
 
@@ -118,7 +118,7 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ModelInvalidException exception)
             {
-                Assert.IsTrue(exception.ModelErrors.ContainsKey(nameof(Ac322DocumentReference.Position)));
+                Assert.IsTrue(exception.ModelErrors.ContainsKey(nameof(ImsDocumentReference.Position)));
             }
         }
     }

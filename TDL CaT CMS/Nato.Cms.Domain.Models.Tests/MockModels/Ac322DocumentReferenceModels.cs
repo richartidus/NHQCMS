@@ -11,9 +11,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// Gets a valid <see cref="Ac322DocumentReference"/> for use in tests.
         /// </summary>
         /// <returns>New valid model.</returns>
-        public static Ac322DocumentReference GetValidAc322DocumentReference()
+        public static ImsDocumentReference GetValidAc322DocumentReference()
         {
-            return new Ac322DocumentReference(
+            return new ImsDocumentReference(
                 DocumentModels.GetValidAc322DocumentModel(),
                 RevisionModels.GetValidRevision(),
                 1);

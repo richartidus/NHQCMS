@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// Initializes a new instance of the <see cref="Ac322DocumentAttachmentPartialItemViewModel"/> class.
         /// </summary>
         /// <param name="attachment">Attachment the view model will represent.</param>
-        public Ac322DocumentAttachmentPartialItemViewModel(Ac322DocumentAttachment attachment)
+        public Ac322DocumentAttachmentPartialItemViewModel(ImsDocumentAttachment attachment)
         {
             if (attachment == null)
             {

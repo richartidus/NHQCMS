@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
     /// <summary>
     /// Service for working with <see cref="Ac322DocumentReference"/>.
     /// </summary>
-    public class Ac322DocumentReferenceService : PositionalEntityService<Ac322DocumentReference>
+    public class Ac322DocumentReferenceService : PositionalEntityService<ImsDocumentReference>
     {
         /// <summary>
         /// The document revision service.
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Saves change to a new or modified entity.
         /// </summary>
         /// <param name="newAc322DocumentReference">Entity to save.</param>
-        public override void Save(Ac322DocumentReference newAc322DocumentReference)
+        public override void Save(ImsDocumentReference newAc322DocumentReference)
         {
             if (newAc322DocumentReference == null)
             {
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
                     base.Save(newAc322DocumentReference);
 
                     // Resync the current draft revision metadata.
-                    var revisionToUpdate = newAc322DocumentReference.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = newAc322DocumentReference.ImsDocument.GetUnpublishedRevision();
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Deletes an <see cref="Ac322DocumentReference"/> from the data store.
         /// </summary>
         /// <param name="ac322DocumentReference">Reference to delete.</param>
-        public void Delete(Ac322DocumentReference ac322DocumentReference)
+        public void Delete(ImsDocumentReference ac322DocumentReference)
         {
             if (ac322DocumentReference == null)
             {
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
             {
                 try
                 {
-                    var revisionToUpdate = ac322DocumentReference.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = ac322DocumentReference.ImsDocument.GetUnpublishedRevision();
 
                     // Update positions that will remain to have the correct position values, then delete the
                     // reference.
@@ -194,10 +194,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Updates the position of remaining <see cref="Ac322DocumentReference"/> entities after one is deleted.
         /// </summary>
         /// <param name="referenceBeingRemoved">The reference being deleted.</param>
-        private void ReduceHigherPositions(Ac322DocumentReference referenceBeingRemoved)
+        private void ReduceHigherPositions(ImsDocumentReference referenceBeingRemoved)
         {
             // Get all references in the same document which have a higher position than the one passed in.
-            var higherReferences = referenceBeingRemoved.Ac322Document.References.Where(ac322DocumentReference =>
+            var higherReferences = referenceBeingRemoved.ImsDocument.References.Where(ac322DocumentReference =>
                 ac322DocumentReference.Position > referenceBeingRemoved.Position);
 
             // Reduce the position of each higher reference by one and save.

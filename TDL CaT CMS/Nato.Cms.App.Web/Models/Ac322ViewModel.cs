@@ -31,20 +31,20 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets a list of references assigned to the <see cref="Ac322Document"/>.
         /// </summary>
-        public IEnumerable<Ac322DocumentReference> References { get; internal set; }
-            = new List<Ac322DocumentReference>();
+        public IEnumerable<ImsDocumentReference> References { get; internal set; }
+            = new List<ImsDocumentReference>();
 
         /// <summary>
         /// Gets a list of annexes assigned to the <see cref="Ac322Document"/>.
         /// </summary>
-        public IEnumerable<Ac322DocumentAnnex> Annexes { get; internal set; }
-            = new List<Ac322DocumentAnnex>();
+        public IEnumerable<ImsDocumentAnnex> Annexes { get; internal set; }
+            = new List<ImsDocumentAnnex>();
 
         /// <summary>
         /// Gets a list of enclosures assigned to the <see cref="Ac322Document"/>.
         /// </summary>
-        public IEnumerable<Ac322DocumentEnclosure> Enclosures { get; internal set; }
-            = new List<Ac322DocumentEnclosure>();
+        public IEnumerable<ImsDocumentEnclosure> Enclosures { get; internal set; }
+            = new List<ImsDocumentEnclosure>();
 
         /// <summary>
         /// Gets a value indicating whether silence has been broken.

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -102,6 +103,21 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the user that creating the document.
         /// </summary>
         public virtual User OriginatingUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets <see cref="ImsDocumentReference"/> entities associated with this document.
+        /// </summary>
+        public virtual ICollection<ImsDocumentReference> References { get; set; }
+
+        /// <summary>
+        /// Gets or sets <see cref="ImsDocumentAnnex"/> entities associated with this document.
+        /// </summary>
+        public virtual ICollection<ImsDocumentAnnex> Annexes { get; set; }
+
+        /// <summary>
+        /// Gets or sets <see cref="ImsDocumentEnclosure"/> entities associated with this document.
+        /// </summary>
+        public virtual ICollection<ImsDocumentEnclosure> Enclosures { get; set; }
 
         /// <summary>
         /// Gets or sets addressee of the document.

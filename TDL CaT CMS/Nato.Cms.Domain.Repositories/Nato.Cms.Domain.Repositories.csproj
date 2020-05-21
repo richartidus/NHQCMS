@@ -237,6 +237,10 @@
     <Compile Include="Migrations\202005011106365_AddNhqc3sDocumentAttachments.Designer.cs">
       <DependentUpon>202005011106365_AddNhqc3sDocumentAttachments.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202005211048308_AddImsDocumentAttachments.cs" />
+    <Compile Include="Migrations\202005211048308_AddImsDocumentAttachments.Designer.cs">
+      <DependentUpon>202005211048308_AddImsDocumentAttachments.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -505,6 +509,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202005011106365_AddNhqc3sDocumentAttachments.resx">
       <DependentUpon>202005011106365_AddNhqc3sDocumentAttachments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005211048308_AddImsDocumentAttachments.resx">
+      <DependentUpon>202005211048308_AddImsDocumentAttachments.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// <param name="canEditMetadata">Whether the metadata can be edited.</param>
         public Ac322DocumentAttachmentPartialViewModel(
             Ac322Document ac322Document,
-            Expression<Func<Ac322Document, IEnumerable<Ac322DocumentAttachment>>> attachmentProperty,
+            Expression<Func<Ac322Document, IEnumerable<ImsDocumentAttachment>>> attachmentProperty,
             bool canEditMetadata)
         {
             if (ac322Document == null)

@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             ac322DocumentReferenceService.SwapPositions(referenceA, referenceB);
 
-            return Ac322ReferencePanel(referenceA.Ac322Document.Id);
+            return Ac322ReferencePanel(referenceA.ImsDocument.Id);
         }
 
         /// <summary>
@@ -255,11 +255,11 @@ namespace Nato.Cms.App.Web.Controllers
             var ac322DocumentReference = ac322DocumentReferenceService.Get(id);
 
             var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentReference.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322DocumentReference.Ac322Document))
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentReference.ImsDocument, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322DocumentReference.ImsDocument))
             {
                 throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322DocumentReference.Ac322Document.Id);
+                    "User does not have permission to edit drafts of document ID: " + ac322DocumentReference.ImsDocument.Id);
             }
 
             var viewModel = new DeleteAc322DocumentAttachmentViewModel(ac322DocumentReference);
@@ -318,7 +318,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             ac322DocumentAnnexService.SwapPositions(annexA, annexB);
 
-            return Ac322AnnexPanel(annexA.Ac322Document.Id);
+            return Ac322AnnexPanel(annexA.ImsDocument.Id);
         }
 
         /// <summary>
@@ -488,11 +488,11 @@ namespace Nato.Cms.App.Web.Controllers
             var ac322DocumentAnnex = ac322DocumentAnnexService.Get(id);
 
             var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentAnnex.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322DocumentAnnex.Ac322Document))
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentAnnex.ImsDocument, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322DocumentAnnex.ImsDocument))
             {
                 throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322DocumentAnnex.Ac322Document.Id);
+                    "User does not have permission to edit drafts of document ID: " + ac322DocumentAnnex.ImsDocument.Id);
             }
 
             var viewModel = new DeleteAc322DocumentAttachmentViewModel(ac322DocumentAnnex);
@@ -551,7 +551,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             ac322DocumentEnclosureService.SwapPositions(enclosureA, enclosureB);
 
-            return Ac322EnclosurePanel(enclosureA.Ac322Document.Id);
+            return Ac322EnclosurePanel(enclosureA.ImsDocument.Id);
         }
 
         /// <summary>
@@ -722,11 +722,11 @@ namespace Nato.Cms.App.Web.Controllers
             var ac322DocumentEnclosure = ac322DocumentEnclosureService.Get(id);
 
             var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentEnclosure.Ac322Document, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(ac322DocumentEnclosure.Ac322Document))
+                _documentPermissionServiceFactory.GetServiceForDocument(ac322DocumentEnclosure.ImsDocument, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(ac322DocumentEnclosure.ImsDocument))
             {
                 throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + ac322DocumentEnclosure.Ac322Document.Id);
+                    "User does not have permission to edit drafts of document ID: " + ac322DocumentEnclosure.ImsDocument.Id);
             }
 
             var viewModel = new DeleteAc322DocumentAttachmentViewModel(ac322DocumentEnclosure);

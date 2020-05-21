@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
     /// </summary>
     /// <typeparam name="TAc322DocumentAttachment">Type of <see cref="Ac322DocumentAttachment"/>.</typeparam>
     internal class WordprocessingDocumentAttachmentPreparer<TAc322DocumentAttachment>
-        where TAc322DocumentAttachment : Ac322DocumentAttachment
+        where TAc322DocumentAttachment : ImsDocumentAttachment
     {
         /// <summary>
         /// <see cref="WordprocessingDocument"/> that has been opened as part of <see cref="Prepare"/>.
@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
             DifferentiateStyleNames();
 
             // Add a text box if its an enclosure for the enclosure number
-            if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
+            if (_ac322DocumentAttachment.GetType().BaseType == typeof(ImsDocumentEnclosure))
             {
                 _wordprocessingDocument.MainDocumentPart.Document.Body.InsertAt(GenerateEnclosureTextBox(), 1);
             }
@@ -350,7 +350,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
                         new FontSize { Val = "24" },
                         new FontSizeComplexScript { Val = "24" }),
                     new Break(),
-                    new Text(_ac322DocumentAttachment.Ac322Document.DocumentNumber)));
+                    new Text(_ac322DocumentAttachment.ImsDocument.DocumentNumber)));
         }
 
         /// <summary>
@@ -482,11 +482,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         {
             var documentType = default(string);
 
-            if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentAnnex))
+            if (_ac322DocumentAttachment.GetType().BaseType == typeof(ImsDocumentAnnex))
             {
                 documentType = "ANNEX";
             }
-            else if (_ac322DocumentAttachment.GetType().BaseType == typeof(Ac322DocumentEnclosure))
+            else if (_ac322DocumentAttachment.GetType().BaseType == typeof(ImsDocumentEnclosure))
             {
                 documentType = "ENCLOSURE";
             }

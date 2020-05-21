@@ -112,7 +112,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         /// <returns>Stream of prepared attachment.</returns>
         private MemoryStream PrepareAttachment<TAc322DocumentAttachment>
             (TAc322DocumentAttachment attachment, uint position)
-            where TAc322DocumentAttachment : Ac322DocumentAttachment
+            where TAc322DocumentAttachment : ImsDocumentAttachment
         {
             var attachmentStream = DownloadRevisionToMemory(attachment.AttachedRevision);
 

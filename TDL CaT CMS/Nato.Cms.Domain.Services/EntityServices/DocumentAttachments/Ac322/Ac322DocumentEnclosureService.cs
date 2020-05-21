@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
     /// <summary>
     /// Service for working with <see cref="Ac322DocumentEnclosure"/>.
     /// </summary>
-    public class Ac322DocumentEnclosureService : PositionalEntityService<Ac322DocumentEnclosure>
+    public class Ac322DocumentEnclosureService : PositionalEntityService<ImsDocumentEnclosure>
     {
         /// <summary>
         /// The document revision service.
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Saves change to a new or modified entity.
         /// </summary>
         /// <param name="newAc322DocumentEnclosure">Entity to save.</param>
-        public override void Save(Ac322DocumentEnclosure newAc322DocumentEnclosure)
+        public override void Save(ImsDocumentEnclosure newAc322DocumentEnclosure)
         {
             if (newAc322DocumentEnclosure == null)
             {
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
                     base.Save(newAc322DocumentEnclosure);
 
                     // Resync the current draft revision metadata.
-                    var revisionToUpdate = newAc322DocumentEnclosure.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = newAc322DocumentEnclosure.ImsDocument.GetUnpublishedRevision();
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Deletes an <see cref="Ac322DocumentEnclosure"/> from the data store.
         /// </summary>
         /// <param name="ac322DocumentEnclosure">Enclosure to delete.</param>
-        public void Delete(Ac322DocumentEnclosure ac322DocumentEnclosure)
+        public void Delete(ImsDocumentEnclosure ac322DocumentEnclosure)
         {
             if (ac322DocumentEnclosure == null)
             {
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
             {
                 try
                 {
-                    var revisionToUpdate = ac322DocumentEnclosure.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = ac322DocumentEnclosure.ImsDocument.GetUnpublishedRevision();
 
                     // Update positions that will remain to have the correct position values, then delete the
                     // enclosure.
@@ -194,10 +194,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Updates the position of remaining <see cref="Ac322DocumentEnclosure"/> entities after one is deleted.
         /// </summary>
         /// <param name="enclosureBeingRemoved">The enclosure being deleted.</param>
-        private void ReduceHigherPositions(Ac322DocumentEnclosure enclosureBeingRemoved)
+        private void ReduceHigherPositions(ImsDocumentEnclosure enclosureBeingRemoved)
         {
             // Get all enclosures in the same document which have a higher position than the one passed in.
-            var higherEnclosures = enclosureBeingRemoved.Ac322Document.Enclosures.Where(ac322DocumentEnclosure =>
+            var higherEnclosures = enclosureBeingRemoved.ImsDocument.Enclosures.Where(ac322DocumentEnclosure =>
                 ac322DocumentEnclosure.Position > enclosureBeingRemoved.Position);
 
             // Reduce the position of each higher enclosure by one and save.

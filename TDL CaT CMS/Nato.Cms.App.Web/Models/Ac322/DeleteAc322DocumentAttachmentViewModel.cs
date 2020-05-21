@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Ac322
         /// Initializes a new instance of the <see cref="DeleteAc322DocumentAttachmentViewModel"/> class.
         /// </summary>
         /// <param name="attachment">Item the user is attempting to delete.</param>
-        public DeleteAc322DocumentAttachmentViewModel(Ac322DocumentAttachment attachment)
+        public DeleteAc322DocumentAttachmentViewModel(ImsDocumentAttachment attachment)
         {
             Id = attachment.Id;
             DocumentNumberForRevision = attachment.AttachedRevision.DocumentName;

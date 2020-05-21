@@ -173,22 +173,22 @@ namespace Nato.Cms.Domain.Models
         public bool Invited { get; set; }
 
         /// <summary>
-        /// Gets or sets <see cref="Ac322DocumentReference"/> entities associated with this document.
+        /// Gets or sets <see cref="ImsDocumentReference"/> entities associated with this document.
         /// </summary>
-        public virtual ICollection<Ac322DocumentReference> References { get; set; }
-            = new List<Ac322DocumentReference>();
+        public override ICollection<ImsDocumentReference> References { get; set; }
+            = new List<ImsDocumentReference>();
 
         /// <summary>
-        /// Gets or sets <see cref="Ac322DocumentAnnex"/> entities associated with this document.
+        /// Gets or sets <see cref="ImsDocumentAnnex"/> entities associated with this document.
         /// </summary>
-        public virtual ICollection<Ac322DocumentAnnex> Annexes { get; set; }
-            = new List<Ac322DocumentAnnex>();
+        public override ICollection<ImsDocumentAnnex> Annexes { get; set; }
+            = new List<ImsDocumentAnnex>();
 
         /// <summary>
-        /// Gets or sets <see cref="Ac322DocumentEnclosure"/> entities associated with this document.
+        /// Gets or sets <see cref="ImsDocumentEnclosure"/> entities associated with this document.
         /// </summary>
-        public virtual ICollection<Ac322DocumentEnclosure> Enclosures { get; set; }
-            = new List<Ac322DocumentEnclosure>();
+        public override ICollection<ImsDocumentEnclosure> Enclosures { get; set; }
+            = new List<ImsDocumentEnclosure>();
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
@@ -265,10 +265,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new reference being added to
+        /// Gets the next <see cref="ImsDocumentAttachment.Position"/> for a new reference being added to
         /// <see cref="References"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="ImsDocumentAttachment"/> within this document.</returns>
         public int GetNextReferencePosition()
         {
             var nextReferencePosition = StartingAttachmentPosition;
@@ -282,10 +282,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new annex being added to
+        /// Gets the next <see cref="ImsDocumentAttachment.Position"/> for a new annex being added to
         /// <see cref="Annexes"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="ImsDocumentAttachment"/> within this document.</returns>
         public int GetNextAnnexPosition()
         {
             var nextAnnexPosition = StartingAttachmentPosition;
@@ -299,10 +299,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the next <see cref="Ac322DocumentAttachment.Position"/> for a new enclosure being added to
+        /// Gets the next <see cref="ImsDocumentAttachment.Position"/> for a new enclosure being added to
         /// <see cref="Enclosures"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Ac322DocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="ImsDocumentAttachment"/> within this document.</returns>
         public int GetNextEnclosurePosition()
         {
             var nextEnclosurePosition = StartingAttachmentPosition;

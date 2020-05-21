@@ -159,9 +159,9 @@ namespace Nato.Cms.Domain.Repositories
 
             // AC/322 Document Mappings
             modelBuilder.Configurations.Add(new Ac322DocumentMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentAnnexMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentEnclosureMap());
-            modelBuilder.Configurations.Add(new Ac322DocumentReferenceMap());
+            modelBuilder.Configurations.Add(new ImsDocumentAnnexMap());
+            modelBuilder.Configurations.Add(new ImsDocumentEnclosureMap());
+            modelBuilder.Configurations.Add(new ImsDocumentReferenceMap());
 
             // NHQC3S Document Attachment Mappings
             modelBuilder.Configurations.Add(new Nhqc3sDocumentAnnexMap());

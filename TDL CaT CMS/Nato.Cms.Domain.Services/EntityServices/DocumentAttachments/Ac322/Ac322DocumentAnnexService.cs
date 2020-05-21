@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
     /// <summary>
     /// Service for working with <see cref="Ac322DocumentAnnex"/>.
     /// </summary>
-    public class Ac322DocumentAnnexService : PositionalEntityService<Ac322DocumentAnnex>
+    public class Ac322DocumentAnnexService : PositionalEntityService<ImsDocumentAnnex>
     {
         /// <summary>
         /// The document revision service.
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Saves change to a new or modified entity.
         /// </summary>
         /// <param name="newAc322DocumentAnnex">Entity to save.</param>
-        public override void Save(Ac322DocumentAnnex newAc322DocumentAnnex)
+        public override void Save(ImsDocumentAnnex newAc322DocumentAnnex)
         {
             if (newAc322DocumentAnnex == null)
             {
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
                     base.Save(newAc322DocumentAnnex);
 
                     // Resync the current draft revision metadata.
-                    var revisionToUpdate = newAc322DocumentAnnex.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = newAc322DocumentAnnex.ImsDocument.GetUnpublishedRevision();
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Deletes an <see cref="Ac322DocumentAnnex"/> from the data store.
         /// </summary>
         /// <param name="ac322DocumentAnnex">Annex to delete.</param>
-        public void Delete(Ac322DocumentAnnex ac322DocumentAnnex)
+        public void Delete(ImsDocumentAnnex ac322DocumentAnnex)
         {
             if (ac322DocumentAnnex == null)
             {
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
             {
                 try
                 {
-                    var revisionToUpdate = ac322DocumentAnnex.Ac322Document.GetUnpublishedRevision();
+                    var revisionToUpdate = ac322DocumentAnnex.ImsDocument.GetUnpublishedRevision();
 
                     // Update positions that will remain to have the correct position values, then delete the annex.
                     ReduceHigherPositions(ac322DocumentAnnex);
@@ -192,10 +192,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Ac322
         /// Updates the position of remaining <see cref="Ac322DocumentAnnex"/> entities after one is deleted.
         /// </summary>
         /// <param name="annexBeingRemoved">The annex being deleted.</param>
-        private void ReduceHigherPositions(Ac322DocumentAnnex annexBeingRemoved)
+        private void ReduceHigherPositions(ImsDocumentAnnex annexBeingRemoved)
         {
             // Get all annexes in the same document which have a higher position than the one passed in.
-            var higherAnnexes = annexBeingRemoved.Ac322Document.Annexes.Where(ac322DocumentAnnex =>
+            var higherAnnexes = annexBeingRemoved.ImsDocument.Annexes.Where(ac322DocumentAnnex =>
                 ac322DocumentAnnex.Position > annexBeingRemoved.Position);
 
             // Reduce the position of each higher annex by one and save.

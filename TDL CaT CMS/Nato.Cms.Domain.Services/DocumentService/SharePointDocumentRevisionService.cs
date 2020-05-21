@@ -988,33 +988,33 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private void DeleteAssociatedAttachments(int documentId)
         {
             // Delete any references.
-            var documentReferences = _unitOfWork.GetRepository<Ac322DocumentReference>()
+            var documentReferences = _unitOfWork.GetRepository<ImsDocumentReference>()
                                         .UnderlyingDbSet()
-                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .Where(attachment => attachment.ImsDocument.Id == documentId)
                                         .ToList();
             foreach (var documentReference in documentReferences)
             {
-                _unitOfWork.GetRepository<Ac322DocumentReference>().Delete(documentReference.Id);
+                _unitOfWork.GetRepository<ImsDocumentReference>().Delete(documentReference.Id);
             }
 
             // Delete any annexes.
-            var documentAnnexes = _unitOfWork.GetRepository<Ac322DocumentAnnex>()
+            var documentAnnexes = _unitOfWork.GetRepository<ImsDocumentAnnex>()
                                         .UnderlyingDbSet()
-                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .Where(attachment => attachment.ImsDocument.Id == documentId)
                                         .ToList();
             foreach (var documentAnnex in documentAnnexes)
             {
-                _unitOfWork.GetRepository<Ac322DocumentAnnex>().Delete(documentAnnex.Id);
+                _unitOfWork.GetRepository<ImsDocumentAnnex>().Delete(documentAnnex.Id);
             }
 
             // Delete any enclosures.
-            var documentEnclosures = _unitOfWork.GetRepository<Ac322DocumentEnclosure>()
+            var documentEnclosures = _unitOfWork.GetRepository<ImsDocumentEnclosure>()
                                         .UnderlyingDbSet()
-                                        .Where(attachment => attachment.Ac322Document.Id == documentId)
+                                        .Where(attachment => attachment.ImsDocument.Id == documentId)
                                         .ToList();
             foreach (var documentEnclosure in documentEnclosures)
             {
-                _unitOfWork.GetRepository<Ac322DocumentEnclosure>().Delete(documentEnclosure.Id);
+                _unitOfWork.GetRepository<ImsDocumentEnclosure>().Delete(documentEnclosure.Id);
             }
         }
 

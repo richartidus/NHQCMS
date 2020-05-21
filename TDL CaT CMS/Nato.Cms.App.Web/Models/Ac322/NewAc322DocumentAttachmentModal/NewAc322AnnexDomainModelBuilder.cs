@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal
         /// Builds the domain model.
         /// </summary>
         /// <returns>Populated <see cref="Ac322DocumentAnnex"/>.</returns>
-        public Ac322DocumentAnnex Build()
+        public ImsDocumentAnnex Build()
         {
             Validate();
 
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal
             var ac322DocumentRaisingAgainst = _unitOfWork.GetRepository<Ac322Document>().Get(_viewModel.Ac322DocumentId);
             var revisionAnnexing = _unitOfWork.GetRepository<Revision>().Get(_viewModel.Revision.Id);
 
-            return new Ac322DocumentAnnex(
+            return new ImsDocumentAnnex(
                 ac322DocumentRaisingAgainst,
                 revisionAnnexing,
                 ac322DocumentRaisingAgainst.GetNextAnnexPosition());

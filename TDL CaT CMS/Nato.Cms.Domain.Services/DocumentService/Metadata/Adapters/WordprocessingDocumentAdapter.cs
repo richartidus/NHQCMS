@@ -287,7 +287,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         /// <param name="references">References to generate the block from.</param>
         /// <returns>The formatted document references block.</returns>
-        private static SdtContentBlock GenerateDocumentReferencesBlock(IEnumerable<Ac322DocumentReference> references)
+        private static SdtContentBlock GenerateDocumentReferencesBlock(IEnumerable<ImsDocumentReference> references)
         {
             var contentBlock = new SdtContentBlock();
 
@@ -376,8 +376,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// <param name="enclosures">Enclosures to use in the block.</param>
         /// <returns>The formatted document annexes / enclosures block.</returns>
         private static SdtContentBlock GenerateDocumentAnnexesEnclosuresBlock(
-            IEnumerable<Ac322DocumentAnnex> annexes,
-            IEnumerable<Ac322DocumentEnclosure> enclosures)
+            IEnumerable<ImsDocumentAnnex> annexes,
+            IEnumerable<ImsDocumentEnclosure> enclosures)
         {
             var contentBlock = new SdtContentBlock();
 
