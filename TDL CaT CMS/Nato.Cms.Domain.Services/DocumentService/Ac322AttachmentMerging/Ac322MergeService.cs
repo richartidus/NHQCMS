@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using OpenXmlPowerTools;
 

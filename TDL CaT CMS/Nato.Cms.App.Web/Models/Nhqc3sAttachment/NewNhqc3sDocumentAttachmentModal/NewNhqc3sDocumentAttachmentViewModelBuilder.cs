@@ -2,7 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal

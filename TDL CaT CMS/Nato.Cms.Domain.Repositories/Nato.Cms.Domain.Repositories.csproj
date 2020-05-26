@@ -241,6 +241,10 @@
     <Compile Include="Migrations\202005211048308_AddImsDocumentAttachments.Designer.cs">
       <DependentUpon>202005211048308_AddImsDocumentAttachments.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202005220906271_RemoveNhqc3sAttachments.cs" />
+    <Compile Include="Migrations\202005220906271_RemoveNhqc3sAttachments.Designer.cs">
+      <DependentUpon>202005220906271_RemoveNhqc3sAttachments.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -268,15 +272,15 @@
     <Compile Include="Migrations\Seeders\UpdateUnsetClassificationPositionSeeder.cs" />
     <Compile Include="Migrations\Seeders\AddClassificationToMeetingSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateUnsetCommentPositionSeeder.cs" />
-    <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAnnexMap.cs" />
-    <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentEnclosureMap.cs" />
-    <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentReferenceMap.cs" />
+    <Compile Include="ModelMapping\ImsDocumentAttachments\ImsDocumentAnnexMap.cs" />
+    <Compile Include="ModelMapping\ImsDocumentAttachments\ImsDocumentEnclosureMap.cs" />
+    <Compile Include="ModelMapping\ImsDocumentAttachments\ImsDocumentReferenceMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
     <Compile Include="ModelMapping\ArchivedUserDetailsMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
-    <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
+    <Compile Include="ModelMapping\ImsDocumentAttachments\ImsDocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
     <Compile Include="ModelMapping\ImsDocumentViewConfigurationMap.cs" />
     <Compile Include="ModelMapping\GeneralDocumentMap.cs" />
@@ -289,10 +293,6 @@
     <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\Actions\AgendaActionMap.cs" />
     <Compile Include="ModelMapping\Meetings\Reports\AgendaMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
-    <Compile Include="ModelMapping\Nhqc3sDocumentAttachments\Nhqc3sDocumentAnnexMap.cs" />
-    <Compile Include="ModelMapping\Nhqc3sDocumentAttachments\Nhqc3sDocumentAttachmentMap.cs" />
-    <Compile Include="ModelMapping\Nhqc3sDocumentAttachments\Nhqc3sDocumentEnclosureMap.cs" />
-    <Compile Include="ModelMapping\Nhqc3sDocumentAttachments\Nhqc3sDocumentReferenceMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
     <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
@@ -512,6 +512,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202005211048308_AddImsDocumentAttachments.resx">
       <DependentUpon>202005211048308_AddImsDocumentAttachments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005220906271_RemoveNhqc3sAttachments.resx">
+      <DependentUpon>202005220906271_RemoveNhqc3sAttachments.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup />

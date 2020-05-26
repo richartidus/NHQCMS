@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 
 namespace Nato.Cms.App.Web.Models.Nhqc3s
 {
@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Nhqc3s
         /// Initializes a new instance of the <see cref="Nhqc3sDocumentAttachmentPartialItemViewModel"/> class.
         /// </summary>
         /// <param name="attachment">Attachment the view model will represent.</param>
-        public Nhqc3sDocumentAttachmentPartialItemViewModel(Nhqc3sDocumentAttachment attachment)
+        public Nhqc3sDocumentAttachmentPartialItemViewModel(ImsDocumentAttachment attachment)
         {
             if (attachment == null)
             {

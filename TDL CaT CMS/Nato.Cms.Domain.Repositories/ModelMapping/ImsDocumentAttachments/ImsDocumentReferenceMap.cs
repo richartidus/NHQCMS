@@ -1,9 +1,9 @@
-﻿using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+﻿using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 
-namespace Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments
+namespace Nato.Cms.Domain.Repositories.ModelMapping.ImsDocumentAttachments
 {
     /// <summary>
-    /// Configures the mapping between the <see cref="Ac322DocumentAnnex"/> domain object and the database.
+    /// Configures the mapping between the <see cref="ImsDocumentAnnex"/> domain object and the database.
     /// </summary>
     internal class ImsDocumentReferenceMap : ImsDocumentAttachmentMap<ImsDocumentReference>
     {

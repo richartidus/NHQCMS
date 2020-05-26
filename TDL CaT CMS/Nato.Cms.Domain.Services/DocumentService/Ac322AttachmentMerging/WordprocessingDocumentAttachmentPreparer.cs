@@ -6,7 +6,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Vml;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Break = DocumentFormat.OpenXml.Wordprocessing.Break;
 using DrawingXML = DocumentFormat.OpenXml.Drawing;
 using DrawingShape = DocumentFormat.OpenXml.Office2010.Word.DrawingShape;

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 
 namespace Nato.Cms.App.Web.Models.Nhqc3s
 {
@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.Nhqc3s
         /// Initializes a new instance of the <see cref="DeleteNhqc3sDocumentAttachmentViewModel"/> class.
         /// </summary>
         /// <param name="attachment">Item the user is attempting to delete.</param>
-        public DeleteNhqc3sDocumentAttachmentViewModel(Nhqc3sDocumentAttachment attachment)
+        public DeleteNhqc3sDocumentAttachmentViewModel(ImsDocumentAttachment attachment)
         {
             Id = attachment.Id;
             DocumentNumberForRevision = attachment.AttachedRevision.DocumentName;

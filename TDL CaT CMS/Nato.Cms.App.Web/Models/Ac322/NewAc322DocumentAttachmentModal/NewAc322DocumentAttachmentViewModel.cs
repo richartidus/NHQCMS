@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Editors.SearchTypeAheadEditor;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 
 namespace Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal
 {

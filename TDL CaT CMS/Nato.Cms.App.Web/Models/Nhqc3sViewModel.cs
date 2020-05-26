@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -25,20 +25,20 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets a list of references assigned to the <see cref="Nhqc3sDocument"/>.
         /// </summary>
-        public IEnumerable<Nhqc3sDocumentReference> References { get; internal set; }
-            = new List<Nhqc3sDocumentReference>();
+        public IEnumerable<ImsDocumentReference> References { get; internal set; }
+            = new List<ImsDocumentReference>();
 
         /// <summary>
         /// Gets a list of annexes assigned to the <see cref="Nhqc3sDocument"/>.
         /// </summary>
-        public IEnumerable<Nhqc3sDocumentAnnex> Annexes { get; internal set; }
-            = new List<Nhqc3sDocumentAnnex>();
+        public IEnumerable<ImsDocumentAnnex> Annexes { get; internal set; }
+            = new List<ImsDocumentAnnex>();
 
         /// <summary>
         /// Gets a list of enclosures assigned to the <see cref="Nhqc3sDocument"/>.
         /// </summary>
-        public IEnumerable<Nhqc3sDocumentEnclosure> Enclosures { get; internal set; }
-            = new List<Nhqc3sDocumentEnclosure>();
+        public IEnumerable<ImsDocumentEnclosure> Enclosures { get; internal set; }
+            = new List<ImsDocumentEnclosure>();
 
         /// <summary>
         /// Gets a value indicating whether silence has been broken.

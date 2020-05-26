@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 
 namespace Nato.Cms.App.Web.Models.Nhqc3s
 {
@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Nhqc3s
         /// <param name="canEditMetadata">Whether the metadata can be edited.</param>
         public Nhqc3sDocumentAttachmentPartialViewModel(
             Nhqc3sDocument nhqc3sDocument,
-            Expression<Func<Nhqc3sDocument, IEnumerable<Nhqc3sDocumentAttachment>>> attachmentProperty,
+            Expression<Func<Nhqc3sDocument, IEnumerable<ImsDocumentAttachment>>> attachmentProperty,
             bool canEditMetadata)
         {
             if (nhqc3sDocument == null)

@@ -1,9 +1,9 @@
-﻿using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Models
     public class Nhqc3sDocument : ImsDocument
     {
         /// <summary>
-        /// <see cref="Nhqc3sDocumentAttachment.Position"/> to use for the first <see cref="Nhqc3sDocumentAttachment"/>
+        /// <see cref="ImsDocumentAttachment.Position"/> to use for the first <see cref="ImsDocumentAttachment"/>
         /// added to <see cref="References"/>, <see cref="Annexes"/> or <see cref="Enclosures"/>.
         /// </summary>
         public const int StartingAttachmentPosition = 1;
@@ -76,22 +76,22 @@ namespace Nato.Cms.Domain.Models
         public override PaperType PaperType => PaperType.NHQC3S;
 
         /// <summary>
-        /// Gets or sets <see cref="Nhqc3sDocumentReference"/> entities associated with this document.
+        /// Gets or sets <see cref="ImsDocumentReference"/> entities associated with this document.
         /// </summary>
-        public virtual ICollection<Nhqc3sDocumentReference> References { get; set; }
-            = new List<Nhqc3sDocumentReference>();
+        public override ICollection<ImsDocumentReference> References { get; set; }
+            = new List<ImsDocumentReference>();
 
         /// <summary>
-        /// Gets or sets <see cref="Nhqc3sDocumentAnnex"/> entities associated with this document.
+        /// Gets or sets <see cref="ImsDocumentAnnex"/> entities associated with this document.
         /// </summary>
-        public virtual ICollection<Nhqc3sDocumentAnnex> Annexes { get; set; }
-            = new List<Nhqc3sDocumentAnnex>();
+        public override ICollection<ImsDocumentAnnex> Annexes { get; set; }
+            = new List<ImsDocumentAnnex>();
 
         /// <summary>
-        /// Gets or sets <see cref="Nhqc3sDocumentEnclosure"/> entities associated with this document.
+        /// Gets or sets <see cref="ImsDocumentEnclosure"/> entities associated with this document.
         /// </summary>
-        public virtual ICollection<Nhqc3sDocumentEnclosure> Enclosures { get; set; }
-            = new List<Nhqc3sDocumentEnclosure>();
+        public override ICollection<ImsDocumentEnclosure> Enclosures { get; set; }
+            = new List<ImsDocumentEnclosure>();
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
@@ -104,10 +104,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the next <see cref="Nhqc3sDocumentAttachment.Position"/> for a new reference being added to
+        /// Gets the next <see cref="ImsDocumentAttachment.Position"/> for a new reference being added to
         /// <see cref="References"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Nhqc3sDocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="ImsDocumentAttachment"/> within this document.</returns>
         public int GetNextReferencePosition()
         {
             var nextReferencePosition = StartingAttachmentPosition;
@@ -121,10 +121,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the next <see cref="Nhqc3sDocumentAttachment.Position"/> for a new annex being added to
+        /// Gets the next <see cref="ImsDocumentAttachment.Position"/> for a new annex being added to
         /// <see cref="Annexes"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Nhqc3sDocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="ImsDocumentAttachment"/> within this document.</returns>
         public int GetNextAnnexPosition()
         {
             var nextAnnexPosition = StartingAttachmentPosition;
@@ -138,10 +138,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets the next <see cref="Nhqc3sDocumentAttachment.Position"/> for a new enclosure being added to
+        /// Gets the next <see cref="ImsDocumentAttachment.Position"/> for a new enclosure being added to
         /// <see cref="Enclosures"/>.
         /// </summary>
-        /// <returns>Number to use for a new <see cref="Nhqc3sDocumentAttachment"/> within this document.</returns>
+        /// <returns>Number to use for a new <see cref="ImsDocumentAttachment"/> within this document.</returns>
         public int GetNextEnclosurePosition()
         {
             var nextEnclosurePosition = StartingAttachmentPosition;

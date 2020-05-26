@@ -1,4 +1,4 @@
-﻿using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+﻿using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {

@@ -1,7 +1,7 @@
 ﻿using System;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal
@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal
         /// Builds the domain model.
         /// </summary>
         /// <returns>Populated <see cref="Nhqc3sDocumentReference"/>.</returns>
-        public Nhqc3sDocumentReference Build()
+        public ImsDocumentReference Build()
         {
             Validate();
 
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal
             var nhqc3sDocumentRaisingAgainst = _unitOfWork.GetRepository<Nhqc3sDocument>().Get(_viewModel.Nhqc3sDocumentId);
             var revisionReferencing = _unitOfWork.GetRepository<Revision>().Get(_viewModel.Revision.Id);
 
-            return new Nhqc3sDocumentReference(
+            return new ImsDocumentReference(
                 nhqc3sDocumentRaisingAgainst,
                 revisionReferencing,
                 nhqc3sDocumentRaisingAgainst.GetNextReferencePosition());

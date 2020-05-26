@@ -8,7 +8,7 @@ using Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s;
@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             nhqc3sDocumentReferenceService.SwapPositions(referenceA, referenceB);
 
-            return Nhqc3sReferencePanel(referenceA.Nhqc3sDocument.Id);
+            return Nhqc3sReferencePanel(referenceA.ImsDocument.Id);
         }
 
         /// <summary>
@@ -254,11 +254,11 @@ namespace Nato.Cms.App.Web.Controllers
             var nhqc3sDocumentReference = nhqc3sDocumentReferenceService.Get(id);
 
             var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(nhqc3sDocumentReference.Nhqc3sDocument, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(nhqc3sDocumentReference.Nhqc3sDocument))
+                _documentPermissionServiceFactory.GetServiceForDocument(nhqc3sDocumentReference.ImsDocument, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(nhqc3sDocumentReference.ImsDocument))
             {
                 throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + nhqc3sDocumentReference.Nhqc3sDocument.Id);
+                    "User does not have permission to edit drafts of document ID: " + nhqc3sDocumentReference.ImsDocument.Id);
             }
 
             var viewModel = new DeleteNhqc3sDocumentAttachmentViewModel(nhqc3sDocumentReference);
@@ -317,7 +317,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             nhqc3sDocumentAnnexService.SwapPositions(annexA, annexB);
 
-            return Nhqc3sAnnexPanel(annexA.Nhqc3sDocument.Id);
+            return Nhqc3sAnnexPanel(annexA.ImsDocument.Id);
         }
 
         /// <summary>
@@ -487,11 +487,11 @@ namespace Nato.Cms.App.Web.Controllers
             var nhqc3sDocumentAnnex = nhqc3sDocumentAnnexService.Get(id);
 
             var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(nhqc3sDocumentAnnex.Nhqc3sDocument, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(nhqc3sDocumentAnnex.Nhqc3sDocument))
+                _documentPermissionServiceFactory.GetServiceForDocument(nhqc3sDocumentAnnex.ImsDocument, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(nhqc3sDocumentAnnex.ImsDocument))
             {
                 throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + nhqc3sDocumentAnnex.Nhqc3sDocument.Id);
+                    "User does not have permission to edit drafts of document ID: " + nhqc3sDocumentAnnex.ImsDocument.Id);
             }
 
             var viewModel = new DeleteNhqc3sDocumentAttachmentViewModel(nhqc3sDocumentAnnex);
@@ -550,7 +550,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             nhqc3sDocumentEnclosureService.SwapPositions(enclosureA, enclosureB);
 
-            return Nhqc3sEnclosurePanel(enclosureA.Nhqc3sDocument.Id);
+            return Nhqc3sEnclosurePanel(enclosureA.ImsDocument.Id);
         }
 
         /// <summary>
@@ -721,11 +721,11 @@ namespace Nato.Cms.App.Web.Controllers
             var nhqc3sDocumentEnclosure = nhqc3sDocumentEnclosureService.Get(id);
 
             var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(nhqc3sDocumentEnclosure.Nhqc3sDocument, GetCurrentUser());
-            if (!documentPermissionService.CanEditDraft(nhqc3sDocumentEnclosure.Nhqc3sDocument))
+                _documentPermissionServiceFactory.GetServiceForDocument(nhqc3sDocumentEnclosure.ImsDocument, GetCurrentUser());
+            if (!documentPermissionService.CanEditDraft(nhqc3sDocumentEnclosure.ImsDocument))
             {
                 throw new MissingPermissionException(
-                    "User does not have permission to edit drafts of document ID: " + nhqc3sDocumentEnclosure.Nhqc3sDocument.Id);
+                    "User does not have permission to edit drafts of document ID: " + nhqc3sDocumentEnclosure.ImsDocument.Id);
             }
 
             var viewModel = new DeleteNhqc3sDocumentAttachmentViewModel(nhqc3sDocumentEnclosure);

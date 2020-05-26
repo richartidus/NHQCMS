@@ -8,7 +8,7 @@ using Nato.Cms.App.Web.Models.Ac322.ChangeAc322HeaderLogoModal;
 using Nato.Cms.App.Web.Models.Ac322.NewAc322DocumentAttachmentModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;

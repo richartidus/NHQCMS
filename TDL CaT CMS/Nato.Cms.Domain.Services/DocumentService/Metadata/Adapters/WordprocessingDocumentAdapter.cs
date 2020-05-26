@@ -7,7 +7,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Extensions.OpenXml;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Paragraph = DocumentFormat.OpenXml.Wordprocessing.Paragraph;

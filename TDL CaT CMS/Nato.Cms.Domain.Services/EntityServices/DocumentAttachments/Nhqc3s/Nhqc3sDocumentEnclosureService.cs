@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
     /// <summary>
     /// Service for working with <see cref="Nhqc3sDocumentEnclosure"/>.
     /// </summary>
-    public class Nhqc3sDocumentEnclosureService : PositionalEntityService<Nhqc3sDocumentEnclosure>
+    public class Nhqc3sDocumentEnclosureService : PositionalEntityService<ImsDocumentEnclosure>
     {
         /// <summary>
         /// The document revision service.
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Saves change to a new or modified entity.
         /// </summary>
         /// <param name="newNhqc3sDocumentEnclosure">Entity to save.</param>
-        public override void Save(Nhqc3sDocumentEnclosure newNhqc3sDocumentEnclosure)
+        public override void Save(ImsDocumentEnclosure newNhqc3sDocumentEnclosure)
         {
             if (newNhqc3sDocumentEnclosure == null)
             {
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
                     base.Save(newNhqc3sDocumentEnclosure);
 
                     // Resync the current draft revision metadata.
-                    var revisionToUpdate = newNhqc3sDocumentEnclosure.Nhqc3sDocument.GetUnpublishedRevision();
+                    var revisionToUpdate = newNhqc3sDocumentEnclosure.ImsDocument.GetUnpublishedRevision();
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Deletes an <see cref="Nhqc3sDocumentEnclosure"/> from the data store.
         /// </summary>
         /// <param name="nhqc3sDocumentEnclosure">Enclosure to delete.</param>
-        public void Delete(Nhqc3sDocumentEnclosure nhqc3sDocumentEnclosure)
+        public void Delete(ImsDocumentEnclosure nhqc3sDocumentEnclosure)
         {
             if (nhqc3sDocumentEnclosure == null)
             {
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
             {
                 try
                 {
-                    var revisionToUpdate = nhqc3sDocumentEnclosure.Nhqc3sDocument.GetUnpublishedRevision();
+                    var revisionToUpdate = nhqc3sDocumentEnclosure.ImsDocument.GetUnpublishedRevision();
 
                     // Update positions that will remain to have the correct position values, then delete the
                     // enclosure.
@@ -194,10 +194,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Updates the position of remaining <see cref="Nhqc3sDocumentEnclosure"/> entities after one is deleted.
         /// </summary>
         /// <param name="enclosureBeingRemoved">The enclosure being deleted.</param>
-        private void ReduceHigherPositions(Nhqc3sDocumentEnclosure enclosureBeingRemoved)
+        private void ReduceHigherPositions(ImsDocumentEnclosure enclosureBeingRemoved)
         {
             // Get all enclosures in the same document which have a higher position than the one passed in.
-            var higherEnclosures = enclosureBeingRemoved.Nhqc3sDocument.Enclosures.Where(nhqc3sDocumentEnclosure =>
+            var higherEnclosures = enclosureBeingRemoved.ImsDocument.Enclosures.Where(nhqc3sDocumentEnclosure =>
                 nhqc3sDocumentEnclosure.Position > enclosureBeingRemoved.Position);
 
             // Reduce the position of each higher enclosure by one and save.

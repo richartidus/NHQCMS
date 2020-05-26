@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
     /// <summary>
     /// Service for working with <see cref="Nhqc3sDocumentAnnex"/>.
     /// </summary>
-    public class Nhqc3sDocumentAnnexService : PositionalEntityService<Nhqc3sDocumentAnnex>
+    public class Nhqc3sDocumentAnnexService : PositionalEntityService<ImsDocumentAnnex>
     {
         /// <summary>
         /// The document revision service.
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Saves change to a new or modified entity.
         /// </summary>
         /// <param name="newNhqc3sDocumentAnnex">Entity to save.</param>
-        public override void Save(Nhqc3sDocumentAnnex newNhqc3sDocumentAnnex)
+        public override void Save(ImsDocumentAnnex newNhqc3sDocumentAnnex)
         {
             if (newNhqc3sDocumentAnnex == null)
             {
@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
                     base.Save(newNhqc3sDocumentAnnex);
 
                     // Resync the current draft revision metadata.
-                    var revisionToUpdate = newNhqc3sDocumentAnnex.Nhqc3sDocument.GetUnpublishedRevision();
+                    var revisionToUpdate = newNhqc3sDocumentAnnex.ImsDocument.GetUnpublishedRevision();
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Deletes an <see cref="Nhqc3sDocumentAnnex"/> from the data store.
         /// </summary>
         /// <param name="nhqc3sDocumentAnnex">Annex to delete.</param>
-        public void Delete(Nhqc3sDocumentAnnex nhqc3sDocumentAnnex)
+        public void Delete(ImsDocumentAnnex nhqc3sDocumentAnnex)
         {
             if (nhqc3sDocumentAnnex == null)
             {
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
             {
                 try
                 {
-                    var revisionToUpdate = nhqc3sDocumentAnnex.Nhqc3sDocument.GetUnpublishedRevision();
+                    var revisionToUpdate = nhqc3sDocumentAnnex.ImsDocument.GetUnpublishedRevision();
 
                     // Update positions that will remain to have the correct position values, then delete the annex.
                     ReduceHigherPositions(nhqc3sDocumentAnnex);
@@ -192,10 +192,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Updates the position of remaining <see cref="Nhqc3sDocumentAnnex"/> entities after one is deleted.
         /// </summary>
         /// <param name="annexBeingRemoved">The annex being deleted.</param>
-        private void ReduceHigherPositions(Nhqc3sDocumentAnnex annexBeingRemoved)
+        private void ReduceHigherPositions(ImsDocumentAnnex annexBeingRemoved)
         {
             // Get all annexes in the same document which have a higher position than the one passed in.
-            var higherAnnexes = annexBeingRemoved.Nhqc3sDocument.Annexes.Where(nhqc3sDocumentAnnex =>
+            var higherAnnexes = annexBeingRemoved.ImsDocument.Annexes.Where(nhqc3sDocumentAnnex =>
                 nhqc3sDocumentAnnex.Position > annexBeingRemoved.Position);
 
             // Reduce the position of each higher annex by one and save.

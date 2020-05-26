@@ -1,19 +1,17 @@
-﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
 {
     /// <summary>
     /// Service for working with <see cref="Nhqc3sDocumentReference"/>.
     /// </summary>
-    public class Nhqc3sDocumentReferenceService : PositionalEntityService<Nhqc3sDocumentReference>
+    public class Nhqc3sDocumentReferenceService : PositionalEntityService<ImsDocumentReference>
     {
         /// <summary>
         /// The document revision service.
@@ -45,7 +43,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Saves change to a new or modified entity.
         /// </summary>
         /// <param name="newNhqc3sDocumentReference">Entity to save.</param>
-        public override void Save(Nhqc3sDocumentReference newNhqc3sDocumentReference)
+        public override void Save(ImsDocumentReference newNhqc3sDocumentReference)
         {
             if (newNhqc3sDocumentReference == null)
             {
@@ -59,7 +57,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
                     base.Save(newNhqc3sDocumentReference);
 
                     // Resync the current draft revision metadata.
-                    var revisionToUpdate = newNhqc3sDocumentReference.Nhqc3sDocument.GetUnpublishedRevision();
+                    var revisionToUpdate = newNhqc3sDocumentReference.ImsDocument.GetUnpublishedRevision();
                     _documentRevisionService.DraftResyncMetadata(revisionToUpdate, _userPerformingAction);
 
                     transaction.Commit();
@@ -76,7 +74,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Deletes an <see cref="Nhqc3sDocumentReference"/> from the data store.
         /// </summary>
         /// <param name="nhqc3sDocumentReference">Reference to delete.</param>
-        public void Delete(Nhqc3sDocumentReference nhqc3sDocumentReference)
+        public void Delete(ImsDocumentReference nhqc3sDocumentReference)
         {
             if (nhqc3sDocumentReference == null)
             {
@@ -87,7 +85,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
             {
                 try
                 {
-                    var revisionToUpdate = nhqc3sDocumentReference.Nhqc3sDocument.GetUnpublishedRevision();
+                    var revisionToUpdate = nhqc3sDocumentReference.ImsDocument.GetUnpublishedRevision();
 
                     // Update positions that will remain to have the correct position values, then delete the
                     // reference.
@@ -196,10 +194,10 @@ namespace Nato.Cms.Domain.Services.EntityServices.DocumentAttachments.Nhqc3s
         /// Updates the position of remaining <see cref="Nhqc3sDocumentReference"/> entities after one is deleted.
         /// </summary>
         /// <param name="referenceBeingRemoved">The reference being deleted.</param>
-        private void ReduceHigherPositions(Nhqc3sDocumentReference referenceBeingRemoved)
+        private void ReduceHigherPositions(ImsDocumentReference referenceBeingRemoved)
         {
             // Get all references in the same document which have a higher position than the one passed in.
-            var higherReferences = referenceBeingRemoved.Nhqc3sDocument.References.Where(nhqc3sDocumentReference =>
+            var higherReferences = referenceBeingRemoved.ImsDocument.References.Where(nhqc3sDocumentReference =>
                 nhqc3sDocumentReference.Position > referenceBeingRemoved.Position);
 
             // Reduce the position of each higher reference by one and save.

@@ -1,7 +1,7 @@
 ﻿using System;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Nhqc3sDocumentAttachments;
+using Nato.Cms.Domain.Models.ImsDocumentAttachments;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal
@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal
         /// Builds the domain model.
         /// </summary>
         /// <returns>Populated <see cref="Nhqc3sDocumentAnnex"/>.</returns>
-        public Nhqc3sDocumentAnnex Build()
+        public ImsDocumentAnnex Build()
         {
             Validate();
 
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Models.Nhqc3s.NewNhqc3sDocumentAttachmentModal
             var ac322DocumentRaisingAgainst = _unitOfWork.GetRepository<Nhqc3sDocument>().Get(_viewModel.Nhqc3sDocumentId);
             var revisionAnnexing = _unitOfWork.GetRepository<Revision>().Get(_viewModel.Revision.Id);
 
-            return new Nhqc3sDocumentAnnex(
+            return new ImsDocumentAnnex(
                 ac322DocumentRaisingAgainst,
                 revisionAnnexing,
                 ac322DocumentRaisingAgainst.GetNextAnnexPosition());
