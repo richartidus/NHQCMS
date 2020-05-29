@@ -287,11 +287,11 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 _documentsService.CheckUploadedFile(model.UploadedFile);
+                var currentFile = documentCheckingIn.HasDraft ? documentCheckingIn.Draft.DraftFile : documentCheckingIn.GetLatestCreatedRevision().DraftFile;
+                var currentFileExtension = currentFile.Type.Extension;
                 var fileExtension = Path.GetExtension(model.UploadedFile.FileName);
 
-                var file = documentCheckingIn.HasDraft ? documentCheckingIn.Draft.DraftFile : documentCheckingIn.GetLatestCreatedRevision().DraftFile;
-
-                if (file == null)
+                if (currentFile == null || (currentFileExtension.Equals("docx") || currentFileExtension.Equals("pptx") || currentFileExtension.Equals("xlsx")))
                 {
                     if (fileExtension.Equals(".doc") || fileExtension.Equals(".ppt") || fileExtension.Equals(".xls"))
                     {
