@@ -289,9 +289,14 @@ namespace Nato.Cms.App.Web.Controllers
                 _documentsService.CheckUploadedFile(model.UploadedFile);
                 var fileExtension = Path.GetExtension(model.UploadedFile.FileName);
 
-                if (fileExtension.Equals(".doc") || fileExtension.Equals(".ppt") || fileExtension.Equals(".xls"))
+                var file = documentCheckingIn.HasDraft ? documentCheckingIn.Draft.DraftFile : documentCheckingIn.GetLatestCreatedRevision().DraftFile;
+
+                if (file == null)
                 {
-                    throw new InvalidFileTypeException($"Unsupported File Type, please save this file as a {fileExtension}x extension.");
+                    if (fileExtension.Equals(".doc") || fileExtension.Equals(".ppt") || fileExtension.Equals(".xls"))
+                    {
+                        throw new InvalidFileTypeException($"Unsupported File Type, please save this file as a {fileExtension}x extension.");
+                    }
                 }
 
                 var fileType = UnitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(model.UploadedFile.FileName);
