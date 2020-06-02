@@ -233,6 +233,10 @@
     <Compile Include="Migrations\201911200916291_Ac322MultiRefAndParentsToImsDocument.Designer.cs">
       <DependentUpon>201911200916291_Ac322MultiRefAndParentsToImsDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.cs" />
+    <Compile Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.Designer.cs">
+      <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -267,6 +271,8 @@
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
     <Compile Include="ModelMapping\ArchivedUserDetailsMap.cs" />
+    <Compile Include="ModelMapping\BackgroundTasks\DeleteUserBackgroundTaskMap.cs" />
+    <Compile Include="ModelMapping\BackgroundTasks\DeleteUserDocumentCheckedOutRecordMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
@@ -494,6 +500,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201911200916291_Ac322MultiRefAndParentsToImsDocument.resx">
       <DependentUpon>201911200916291_Ac322MultiRefAndParentsToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.resx">
+      <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

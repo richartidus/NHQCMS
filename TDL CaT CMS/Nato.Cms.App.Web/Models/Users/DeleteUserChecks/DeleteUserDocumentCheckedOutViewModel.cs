@@ -51,8 +51,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         {
             get
             {
-                return Documents == null ||
-                    Documents.Any() == false;
+                //return Documents == null ||
+                //    Documents.Any() == false;
+                return true;
             }
         }
 
@@ -65,11 +66,11 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             {
                 var returnResult = 0;
 
-                if (Documents != null &&
-                    Documents.Any())
-                {
-                    returnResult = Documents.Count();
-                }
+                //if (Documents != null &&
+                //    Documents.Any())
+                //{
+                //    returnResult = Documents.Count();
+                //}
 
                 return returnResult;
             }
