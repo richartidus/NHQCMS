@@ -22,12 +22,19 @@ jobs:
     image: borwelldocker.azurecr.io/mdp2pdf:latest
     endpoint: 'borwell - Internal Docker'
 
-  
   steps:
   - task: CmdLine@2
     inputs:
       script: 'node /mdp2pdf/cli.bundle.js ''doc'''
+  - task: ArchiveFiles@2
+    inputs:
+      rootFolderOrFile: '$(Build.SourcesDirectory)/docs/*.pdf'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/documentation.zip'
+      replaceExistingArchive: true
 
+  
 - job: BuildAndTest
   displayName: Build and Test
 # Use Windows (latest) for build virtual machine.
