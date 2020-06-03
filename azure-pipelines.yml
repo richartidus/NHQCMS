@@ -30,6 +30,12 @@ jobs:
     inputs:
       Contents: 'doc/*.pdf'
       TargetFolder: '$(Build.ArtifactStagingDirectory)/docs'
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/'
+      ArtifactName: '$(Build.BuildNumber)-docs'
+      publishLocation: 'Container'
 
   
 - job: BuildAndTest
