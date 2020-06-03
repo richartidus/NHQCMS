@@ -87,11 +87,11 @@ namespace Nato.Cms.App.Web.Helpers
                 {
                     Value = intValue.ToString(),
                     Text = EnumHelper.GetValueDisplayName<TEnum>((Enum)enumValue),
-                    Selected = enumValue.ToString() == defaultSelectedValue.ToString()
+                    Selected = enumValue.ToString() == defaultSelectedValue?.ToString()
                 });
             }
 
-            return new SelectList(selectListItems, "Value", "Text", defaultSelectedValue != null ? Convert.ToInt32(defaultSelectedValue).ToString() : selectListItems.First().Value);
+            return new SelectList(selectListItems, "Value", "Text", defaultSelectedValue != null ? Convert.ToInt32(defaultSelectedValue).ToString() : null);
         }
     }
 }
