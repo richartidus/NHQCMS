@@ -26,13 +26,11 @@ jobs:
   - task: CmdLine@2
     inputs:
       script: 'node /mdp2pdf/cli.bundle.js ''doc'''
-  - task: ArchiveFiles@2
+  - task: CopyFiles@2
     inputs:
-      rootFolderOrFile: '$(Build.SourcesDirectory)/docs/*.pdf'
-      includeRootFolder: false
-      archiveType: 'zip'
-      archiveFile: '$(Build.ArtifactStagingDirectory)/documentation.zip'
-      replaceExistingArchive: true
+      SourceFolder: '${Build.SourcesDirectory}'
+      Contents: 'docs/*.pdf'
+      TargetFolder: '${Build.ArtifactStagingDirectory}/docs'
 
   
 - job: BuildAndTest
