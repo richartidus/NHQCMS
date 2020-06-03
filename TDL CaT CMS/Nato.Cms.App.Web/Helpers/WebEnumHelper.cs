@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Helpers
                 });
             }
 
-            return new SelectList(selectListItems, "Value", "Text", Convert.ToInt32(defaultSelectedValue).ToString());
+            return new SelectList(selectListItems, "Value", "Text", defaultSelectedValue != null ? Convert.ToInt32(defaultSelectedValue).ToString() : selectListItems.First().Value);
         }
     }
 }
