@@ -28,7 +28,7 @@ jobs:
       script: 'node /mdp2pdf/cli.bundle.js ''doc'''
   - task: CopyFiles@2
     inputs:
-      Contents: 'docs/*.pdf'
+      Contents: 'doc/*.pdf'
       TargetFolder: '${Build.ArtifactStagingDirectory}/docs'
 
   
