@@ -101,6 +101,7 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IUserSessionService>().To<UserSessionService>();
             Bind<IDeleteUserBackgroundTaskService>().To<DeleteUserBackgroundTaskService>();
             Bind<IDeleteUserDocumentCheckedOutRecordService>().To<DeleteUserDocumentCheckedOutRecordService>();
+            Bind<IBackgroundTasksManager>().To<BackgroundTasksManager>();
         }
 
         /// <summary>

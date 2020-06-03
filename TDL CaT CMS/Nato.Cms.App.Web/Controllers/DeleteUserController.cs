@@ -357,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                UserId = userId
             };
-            var jobId = BackgroundJob.Enqueue(() => _deleteUserBackgroundTasksService.Start(GetCurrentUser().Id, user.Id));
+            var jobId = BackgroundJob.Enqueue(() => _deleteUserBackgroundTasksService.StartBackgroundTask(GetCurrentUser().Id, user.Id));
             returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
 
             return returnResult;

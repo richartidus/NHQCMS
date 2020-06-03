@@ -18,6 +18,7 @@ using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.BackgroundTasks;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -25,6 +26,7 @@ using Nato.Cms.Domain.Models.Interfaces;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.BackgroundTasks;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
@@ -134,6 +136,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly INotificationService _notificationService;
 
         /// <summary>
+        /// Service for managing background tasks.
+        /// </summary>
+        private readonly IBackgroundTasksManager _backgroundTasksManager;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -153,6 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="imsDocumentPermissionService">Service for interaction with document permissions.</param>
         /// <param name="imsDocumentViewConfigurationService">Service for interaction with <see cref="ImsDocumentViewConfiguration"/> entities.</param>
         /// <param name="documentActionCommentService">Service for interaction with <see cref="DocumentActionComment"/> entities.</param>
+        /// <param name="backgroundTasksManager">The injected <see cref="IBackgroundTasksManager"/>.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -170,7 +178,8 @@ namespace Nato.Cms.App.Web.Controllers
             IImsDocumentService imsDocumentService,
             ImsDocumentPermissionService imsDocumentPermissionService,
             IImsDocumentViewConfigurationService imsDocumentViewConfigurationService,
-            IDocumentActionCommentService documentActionCommentService)
+            IDocumentActionCommentService documentActionCommentService,
+            IBackgroundTasksManager backgroundTasksManager)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -209,6 +218,7 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(imsDocumentViewConfigurationService), "Cannot be null.");
             _documentActionCommentService = documentActionCommentService
                 ?? throw new ArgumentNullException(nameof(documentActionCommentService), "Cannot be null.");
+            _backgroundTasksManager = backgroundTasksManager;
         }
 
         /// <summary>
@@ -299,6 +309,8 @@ namespace Nato.Cms.App.Web.Controllers
                 UnitOfWork.GetRepository<Revision>().Save(documentCheckingIn.Draft);
 
                 NotifyOriginator(documentCheckingIn, CollaborationChangeReason.NewCheckIn);
+
+                _backgroundTasksManager.ManageTasksForDocumentCheckIn(GetCurrentUser(), documentCheckingIn);
 
                 TempData["CheckInSuccess"] = true;
                 result = RedirectToAction("Document", new { id = model.DocumentId });
@@ -515,6 +527,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
 
                 _documentRevisionService.DraftCheckOut(documentCheckingOut.GetUnpublishedRevision(), currentUser);
+
+                _backgroundTasksManager.ManageTasksForDocumentCheckOut(GetCurrentUser(), documentCheckingOut);
 
                 TempData["CheckOutSuccess"] = true;
                 result = RedirectToAction("Document", new { id });

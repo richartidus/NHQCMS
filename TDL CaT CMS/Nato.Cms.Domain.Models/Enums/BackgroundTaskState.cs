@@ -14,9 +14,15 @@ namespace Nato.Cms.Domain.Models.Enums
         InProgress,
 
         /// <summary>
+        /// The background process is waiting for input
+        /// </summary>
+        [Display(Name = "Waiting for Input")]
+        Waiting,
+
+        /// <summary>
         /// The background process has completed
         /// </summary>
         [Display(Name = "Completed")]
-        Completed,
+        Completed
     }
 }

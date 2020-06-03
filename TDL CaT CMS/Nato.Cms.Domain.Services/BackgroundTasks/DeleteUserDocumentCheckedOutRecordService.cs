@@ -15,5 +15,11 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
             : base(unitOfWork)
         {
         }
+
+        /// <inheritdoc/>
+        public void Delete(int id)
+        {
+            UnitOfWork.GetRepository<DeleteUserDocumentCheckedOutRecord>().Delete(id);
+        }
     }
 }

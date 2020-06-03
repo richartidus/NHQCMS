@@ -29,6 +29,23 @@ namespace Nato.Cms.Domain.Services
             int? actionId = null);
 
         /// <summary>
+        /// Sends notification to user
+        /// </summary>
+        /// <param name="user">User to send notification to</param>
+        /// <param name="category">Category of notification</param>
+        /// <param name="message">Notification message</param>
+        /// <param name="controller">Controller to send to</param>
+        /// <param name="action">Controller action</param>
+        /// <param name="actionId">Action id</param>
+        void SendNotification(
+            User user,
+            Notification.Categories category,
+            string message,
+            string controller = null,
+            string action = null,
+            int? actionId = null);
+
+        /// <summary>
         /// Marks all notifications for the passed <see cref="User"/> as read.
         /// </summary>
         /// <param name="user">User to mark notifications as read for.</param>
