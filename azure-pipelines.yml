@@ -26,7 +26,7 @@ jobs:
   steps:
   - task: CmdLine@2
     inputs:
-      script: 'mdp2pdf ''doc'''
+      script: 'node mdp2pdf/cli.bundle.js ''doc'''
 
 - job: BuildAndTest
   displayName: Build and Test
