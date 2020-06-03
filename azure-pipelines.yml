@@ -29,19 +29,19 @@ jobs:
   - task: CopyFiles@2
     inputs:
       Contents: 'doc/*.pdf'
-      TargetFolder: '${Build.SourcesDirectory}/pdf-docs'
+      TargetFolder: '$(Build.SourcesDirectory)/pdf-docs'
   - task: ArchiveFiles@2
     inputs:
-      rootFolderOrFile: '${Build.SourcesDirectory}/pdf-docs'
+      rootFolderOrFile: '$(Build.SourcesDirectory)/pdf-docs'
       includeRootFolder: false
       archiveType: 'zip'
-      archiveFile: '- task: PublishPipelineArtifact@1
-  inputs:
-    targetPath: '$(Build.ArtifactStagingDirectory)/docs-$(Build.BuildId).zip'
-    artifact: 'Documentation'
-    publishLocation: 'pipeline''
+      archiveFile: '$(Build.ArtifactStagingDirectory)/docs-$(Build.BuildId).zip'
       replaceExistingArchive: true
-  
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)/docs-$(Build.BuildId).zip'
+      artifact: 'Documentation'
+      publishLocation: 'pipeline'
 
   
 - job: BuildAndTest
