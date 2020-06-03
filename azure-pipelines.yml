@@ -20,6 +20,8 @@ jobs:
     vmImage: 'ubuntu-18.04'
   container:
     image: borwelldocker.azurecr.io/mdp2pdf:latest
+    endpoint: 'borwell - Internal Docker'
+
   
   steps:
   - task: CmdLine@2
