@@ -17,7 +17,7 @@ jobs:
 - job: Documentation
   displayName: Build Documentation
   pool:
-    vmImage: 'centos8'
+    vmImage: 'ubuntu-18.04'
   container:
     image: borwelldocker.azurecr.io/mdp2pdf:latest
   
