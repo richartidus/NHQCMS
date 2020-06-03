@@ -13,76 +13,83 @@ trigger:
 - master
 - refs/tags/*
 
+jobs:
+- job: Documentation
+  displayName: Build Documentation
+  pool:
+    vmImage: 'centos8'
+  container:
+    image: borwelldocker.azurecr.io/mdp2pdf:latest
+  
+  steps:
+  - task: CmdLine@2
+    inputs:
+      script: 'mdp2pdf ''doc'''
+
+- job: BuildAndTest
+  displayName: Build and Test
 # Use Windows (latest) for build virtual machine.
-pool:
-  vmImage: 'windows-latest'
+  pool:
+    vmImage: 'windows-latest'
 
-# Variables used by the pipelines.
-variables:
-  solution: 'TDL CaT CMS/NATO CMS.sln'
-  buildPlatform: 'Any CPU'
-  buildConfiguration: 'Release'
+  # Variables used by the pipelines.
+  variables:
+    solution: 'TDL CaT CMS/NATO CMS.sln'
+    buildPlatform: 'Any CPU'
+    buildConfiguration: 'Release'
 
-steps:
+  steps:
 
-# Restore the solution using the nuget.config in the project.
-- task: NuGetCommand@2
-  displayName: Restore solution
-  inputs:
-    command: 'restore'
-    restoreSolution: '$(solution)'
-    feedsToUse: 'config'
-    nugetConfigPath: 'TDL CaT CMS/nuget.config'
+  # Restore the solution using the nuget.config in the project.
+  - task: NuGetCommand@2
+    displayName: Restore solution
+    inputs:
+      command: 'restore'
+      restoreSolution: '$(solution)'
+      feedsToUse: 'config'
+      nugetConfigPath: 'TDL CaT CMS/nuget.config'
 
-# Install client dependencies.
-- task: Npm@1
-  displayName: 'Install client dependencies'
-  inputs:
-    command: 'install'
-    workingDir: 'TDL CaT CMS/Nato.Cms.App.Web/'
+  # Install client dependencies.
+  - task: Npm@1
+    displayName: 'Install client dependencies'
+    inputs:
+      command: 'install'
+      workingDir: 'TDL CaT CMS/Nato.Cms.App.Web/'
 
-# Install mdp2pdf.
-- task: Yarn@3
-  inputs:
-    projectDirectory: 'doc/'
-    arguments: 'global add @borwell/mdp2pdf@2.0.3'
-    customRegistry: 'useFeed'
-    customFeed: 'b7260567-cab6-4c02-842d-52bf4eb17b30'
+  # Build the solution.
+  - task: VSBuild@1
+    displayName: Build solution
+    inputs:
+      solution: '$(solution)'
+      msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)/CMS Installer for IIS"'
+      platform: '$(buildPlatform)'
+      configuration: '$(buildConfiguration)'
 
-# Build the solution.
-- task: VSBuild@1
-  displayName: Build solution
-  inputs:
-    solution: '$(solution)'
-    msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)/CMS Installer for IIS"'
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+  # Copy Additional Files to the CMS Installer for IIS folder.
+  - task: CopyFiles@2
+    displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Installer for IIS folder'
+    inputs:
+      SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
+      Contents: 'AlwaysRunAppPool.ps1'
+      TargetFolder: '$(build.artifactStagingDirectory)/CMS Installer for IIS'
 
-# Copy Additional Files to the CMS Installer for IIS folder.
-- task: CopyFiles@2
-  displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Installer for IIS folder'
-  inputs:
-    SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
-    Contents: 'AlwaysRunAppPool.ps1'
-    TargetFolder: '$(build.artifactStagingDirectory)/CMS Installer for IIS'
+  # Set the culture to en-GB for the unit-tests.
+  - task: PowerShell@2
+    displayName: Set culture to en-GB
+    inputs:
+      targetType: 'inline'
+      script: 'Set-Culture -CultureInfo en-GB'
 
-# Set the culture to en-GB for the unit-tests.
-- task: PowerShell@2
-  displayName: Set culture to en-GB
-  inputs:
-    targetType: 'inline'
-    script: 'Set-Culture -CultureInfo en-GB'
+  # Run the unit-tests.
+  - task: VSTest@2
+    displayName: Run unit-tests
+    inputs:
+      platform: '$(buildPlatform)'
+      configuration: '$(buildConfiguration)'
 
-# Run the unit-tests.
-- task: VSTest@2
-  displayName: Run unit-tests
-  inputs:
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
-
-# Publish artifacts
-- task: PublishBuildArtifacts@1
-  displayName: 'Publish Artifacts'
-  inputs:
-    PathtoPublish: '$(Build.ArtifactStagingDirectory)/'
-    ArtifactName: $(Build.BuildNumber)
+  # Publish artifacts
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/'
+      ArtifactName: $(Build.BuildNumber)
