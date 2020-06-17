@@ -39,7 +39,7 @@ jobs:
     displayName: 'Publish Artifacts'
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/docs'
-      ArtifactName: 'NATO CMS (Build #$(Build.BuildNumber))/Documentation'
+      ArtifactName: 'NATO CMS - Documentation - Build #$(Build.BuildNumber)'
       publishLocation: 'Container'
 
 # ===================
@@ -119,7 +119,7 @@ jobs:
     displayName: 'Publish Artifacts'
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/web/'
-      ArtifactName: 'NATO CMS (Build #$(Build.BuildNumber))/Web Solution'
+      ArtifactName: 'NATO CMS - Web Solution - Build #$(Build.BuildNumber)'
 
 # ===================
 # Build SharePoint Solution
@@ -155,7 +155,7 @@ jobs:
     displayName: 'Publish Artifacts'
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/sp/CMS Installer for SharePoint'
-      ArtifactName: 'NATO CMS (Build #$(Build.BuildNumber))/SharePoint'
+      ArtifactName: 'NATO CMS - SharePoint - Build #$(Build.BuildNumber)'
 
 # ===================
 # Build Document Migration Tool
@@ -200,4 +200,4 @@ jobs:
     displayName: 'Publish Artifacts'
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/dmt/Document Migration Tools'
-      ArtifactName: 'NATO CMS (Build #$(Build.BuildNumber))/Document Migration Tool'
+      ArtifactName: 'NATO CMS - Document Migration Tool - Build #$(Build.BuildNumber)'
