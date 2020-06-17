@@ -149,7 +149,13 @@ jobs:
         SolutionUpdater/TaskRunner.ps1
         SolutionUpdater/UpdateSolution.ps1
       TargetFolder: '$(Build.rtifactStagingDirectory)/CMS Installer for SharePoint'
-
+  # Publish artifacts
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
+      ArtifactName: '$(Build.BuildNumber)-SharePoint'
+      publishLocation: 'Container'
 
 # ===================
 # Build Document Migration Tool
