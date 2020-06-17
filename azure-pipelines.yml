@@ -145,10 +145,10 @@ jobs:
     inputs:
       SourceFolder: 'CmsSharePointIntegration'
       Contents: |
-        Nato.Cms.SharePointIntegration/bin/Release/NATO CMS SharePoint Integration.wsp
+        Nato.Cms.SharePointIntegration\bin\Release\NATO CMS SharePoint Integration.wsp
         SolutionUpdater/TaskRunner.ps1
         SolutionUpdater/UpdateSolution.ps1
-      TargetFolder: '$(Build.rtifactStagingDirectory)/CMS Installer for SharePoint'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
   # Publish artifacts
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifacts'
