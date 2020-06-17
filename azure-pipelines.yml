@@ -38,8 +38,8 @@ jobs:
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifacts'
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/'
-      ArtifactName: '$(Build.BuildNumber)-docs'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/docs'
+      ArtifactName: 'NATO CMS - Documentation ($(Build.BuildNumber))'
       publishLocation: 'Container'
 
 # ===================
@@ -81,7 +81,7 @@ jobs:
     displayName: Build Solution
     inputs:
       solution: '$(solution)'
-      msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)/CMS Installer for IIS"'
+      msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)/web/CMS Installer for IIS"'
       platform: '$(buildPlatform)'
       configuration: '$(buildConfiguration)'
 
@@ -91,13 +91,14 @@ jobs:
     inputs:
       SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
       Contents: 'AlwaysRunAppPool.ps1'
-      TargetFolder: '$(build.artifactStagingDirectory)/CMS Installer for IIS'
+      TargetFolder: '$(build.artifactStagingDirectory)/web/CMS Installer for IIS'
 
   - task: PublishPipelineArtifact@1
     inputs:
       targetPath: '$(Pipeline.Workspace)/s/TDL CaT CMS/Nato.Cms.App.Web/bin'
       artifact: 'Web Solution - DLLs'
-      publishLocation: 'pipeline'
+      publishLocation: 'filepath'
+      fileSharePath: '$(Pipeline.Workspace)/dlls'
   
   # Set the culture to en-GB for the unit-tests.
   - task: PowerShell@2
@@ -117,8 +118,8 @@ jobs:
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifacts'
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/'
-      ArtifactName: $(Build.BuildNumber)
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/web/'
+      ArtifactName: 'NATO CMS - Web Solution $(Build.BuildNumber)'
 
 # ===================
 # Build SharePoint Solution
@@ -148,14 +149,13 @@ jobs:
         Nato.Cms.SharePointIntegration\bin\Release\NATO CMS SharePoint Integration.wsp
         SolutionUpdater/TaskRunner.ps1
         SolutionUpdater/UpdateSolution.ps1
-      TargetFolder: '$(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/sp/CMS Installer for SharePoint'
   # Publish artifacts
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifacts'
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
-      ArtifactName: '$(Build.BuildNumber)-SharePoint'
-      publishLocation: 'Container'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/sp/CMS Installer for SharePoint'
+      ArtifactName: 'NATO CMS - SharePoint ($(Build.BuildNumber))'
 
 # ===================
 # Build Document Migration Tool
@@ -194,11 +194,10 @@ jobs:
       Contents: |
         **/*
         *
-      TargetFolder: '$(Build.ArtifactStagingDirectory)/Document Migration Tools/Files'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/dmt/Document Migration Tools/Files'
   # Publish artifacts
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifacts'
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/Document Migration Tools'
-      ArtifactName: '$(Build.BuildNumber)-DMT'
-      publishLocation: 'Container'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/dmt/Document Migration Tools'
+      ArtifactName: 'NATO CMS - Document Migration Tool ($(Build.BuildNumber))'
