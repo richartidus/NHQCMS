@@ -124,7 +124,7 @@ jobs:
       buildType: 'current'
       artifactName: 'Web Solution - DLLs'
       targetPath: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/references'
-  
+
   - task: NuGetCommand@2
     displayName: Restore solution
     inputs:
@@ -142,12 +142,5 @@ jobs:
     displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Document Migration Tool/Files'
     inputs:
       SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
-      Contents: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/bin/Release'
+      Contents: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/bin/Release/**'
       TargetFolder: '$(Build.ArtifactStagingDirectory)/build/Document Migration Tools/Files'
-
-  # Publish artifacts
-  - task: PublishBuildArtifacts@1
-    displayName: 'Publish Artifacts'
-    inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/build/'
-      ArtifactName: $(Build.BuildNumber)-DMT
