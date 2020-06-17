@@ -138,7 +138,6 @@ jobs:
   - task: VSBuild@1
     inputs:
       solution: 'CmsSharePointIntegration\NATO CMS SharePoint Integration.sln'
-      msbuildArgs: 'IsPackaging=True'
       platform: 'Any CPU'
       configuration: 'Release'
   - task: CopyFiles@2
