@@ -83,7 +83,7 @@ jobs:
     inputs:
       SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
       Contents: 'AlwaysRunAppPool.ps1'
-      TargetFolder: '$(build.artifactStagingDirectory)/build/CMS Installer for IIS'
+      TargetFolder: '$(build.artifactStagingDirectory)/CMS Installer for IIS'
 
   - task: PublishPipelineArtifact@1
     inputs:
@@ -109,7 +109,7 @@ jobs:
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifacts'
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/build/'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/'
       ArtifactName: $(Build.BuildNumber)
 
 - job: BuildDMT
@@ -143,4 +143,11 @@ jobs:
     inputs:
       SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
       Contents: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/bin/Release/**'
-      TargetFolder: '$(Build.ArtifactStagingDirectory)/build/Document Migration Tools/Files'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/Document Migration Tools/Files'
+  # Publish artifacts
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/Document Migration Tools'
+      ArtifactName: '$(Build.BuildNumber)-DMT'
+      publishLocation: 'Container'
