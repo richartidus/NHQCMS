@@ -83,8 +83,14 @@ jobs:
     inputs:
       SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
       Contents: 'AlwaysRunAppPool.ps1'
-      TargetFolder: '$(build.artifactStagingDirectory)/CMS Installer for IIS'
+      TargetFolder: '$(build.artifactStagingDirectory)/build/CMS Installer for IIS'
 
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: '$(Pipeline.Workspace)/s/TDL CaT CMS/Nato.Cms.App.Web/bin'
+      artifact: 'Web Solution - DLLs'
+      publishLocation: 'pipeline'
+  
   # Set the culture to en-GB for the unit-tests.
   - task: PowerShell@2
     displayName: Set culture to en-GB
@@ -103,5 +109,46 @@ jobs:
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifacts'
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/build/'
       ArtifactName: $(Build.BuildNumber)
+
+- job: BuildDMT
+  displayName: Build - Document Migration TOol
+# Use Windows (latest) for build virtual machine.
+  pool:
+    vmImage: 'windows-latest'
+  
+  steps:
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'current'
+      artifactName: 'Web Solution - DLLs'
+      targetPath: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/references'
+  
+  - task: NuGetCommand@2
+    displayName: Restore solution
+    inputs:
+      command: 'restore'
+      restoreSolution: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool'
+      feedsToUse: 'select'
+  
+  - task: VSBuild@1
+    inputs:
+      solution: '\Tools\DocumentMigrationTool\DocumentMigrationTool\*.sln'
+      platform: 'Any CPU'
+      configuration: 'Release'
+  
+  # Copy DMT files to the build pipeline
+  - task: CopyFiles@2
+    displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Document Migration Tool/Files'
+    inputs:
+      SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
+      Contents: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/bin/Release'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/build/Document Migration Tools/Files'
+
+  # Publish artifacts
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/build/'
+      ArtifactName: $(Build.BuildNumber)-DMT
