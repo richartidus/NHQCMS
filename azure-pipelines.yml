@@ -14,6 +14,11 @@ trigger:
 - refs/tags/*
 
 jobs:
+
+# ===================
+# Build Documentation
+# ===================
+
 - job: Documentation
   displayName: Build - Documentation
   pool:
@@ -37,6 +42,9 @@ jobs:
       ArtifactName: '$(Build.BuildNumber)-docs'
       publishLocation: 'Container'
 
+# ===================
+# Build Website Solution
+# ===================
   
 - job: BuildAndTest
   displayName: Build - Web Solution
@@ -111,6 +119,43 @@ jobs:
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/'
       ArtifactName: $(Build.BuildNumber)
+
+# ===================
+# Build SharePoint Solution
+# ===================
+
+- job: BuildSP
+  displayName: Build - SharePoint Solution
+  pool:
+    name: borwell Build Agents
+    demands: SharePoint
+  
+  steps:
+  - task: NuGetCommand@2
+    inputs:
+      command: 'restore'
+      restoreSolution: 'CmsSharePointIntegration/*.sln'
+  - task: VSBuild@1
+    inputs:
+      solution: 'CmsSharePointIntegration\*.sln'
+      msbuildArgs: 'IsPackaging=True'
+      platform: 'Any CPU'
+      configuration: 'Release'
+      
+  - task: CopyFiles@2
+    displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
+    inputs:
+      SourceFolder: 'CmsSharePointIntegration'
+      Contents: |
+        Nato.Cms.SharePointIntegration/bin/Release/NATO CMS SharePoint Integration.wsp
+        SolutionUpdater/TaskRunner.ps1
+        SolutionUpdater/UpdateSolution.ps1
+      TargetFolder: '$(Build.rtifactStagingDirectory)/CMS Installer for SharePoint'
+
+
+# ===================
+# Build Document Migration Tool
+# ===================
 
 - job: BuildDMT
   displayName: Build - Document Migration Tool
