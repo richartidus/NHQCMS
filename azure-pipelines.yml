@@ -141,8 +141,10 @@ jobs:
   - task: CopyFiles@2
     displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Document Migration Tool/Files'
     inputs:
-      SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
-      Contents: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/bin/Release/**'
+      SourceFolder: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/bin/Release'
+      Contents: |
+        **/*
+        *
       TargetFolder: '$(Build.ArtifactStagingDirectory)/Document Migration Tools/Files'
   # Publish artifacts
   - task: PublishBuildArtifacts@1
