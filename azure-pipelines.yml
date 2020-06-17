@@ -15,7 +15,7 @@ trigger:
 
 jobs:
 - job: Documentation
-  displayName: Build Documentation
+  displayName: Build - Documentation
   pool:
     vmImage: 'ubuntu-18.04'
   container:
@@ -39,7 +39,7 @@ jobs:
 
   
 - job: BuildAndTest
-  displayName: Build and Test
+  displayName: Build - Web Solution
 # Use Windows (latest) for build virtual machine.
   pool:
     vmImage: 'windows-latest'
@@ -70,7 +70,7 @@ jobs:
 
   # Build the solution.
   - task: VSBuild@1
-    displayName: Build solution
+    displayName: Build Solution
     inputs:
       solution: '$(solution)'
       msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)/CMS Installer for IIS"'
@@ -113,11 +113,11 @@ jobs:
       ArtifactName: $(Build.BuildNumber)
 
 - job: BuildDMT
-  displayName: Build - Document Migration TOol
+  displayName: Build - Document Migration Tool
+  dependsOn: BuildAndTest
 # Use Windows (latest) for build virtual machine.
   pool:
     vmImage: 'windows-latest'
-  
   steps:
   - task: DownloadPipelineArtifact@2
     inputs:
