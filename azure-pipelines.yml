@@ -133,7 +133,7 @@ jobs:
   
   - task: VSBuild@1
     inputs:
-      solution: '\Tools\DocumentMigrationTool\DocumentMigrationTool\*.sln'
+      solution: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool.sln'
       platform: 'Any CPU'
       configuration: 'Release'
   
