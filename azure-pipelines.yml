@@ -96,9 +96,8 @@ jobs:
   - task: PublishPipelineArtifact@1
     inputs:
       targetPath: '$(Pipeline.Workspace)/s/TDL CaT CMS/Nato.Cms.App.Web/bin'
-      artifact: 'Web Solution - DLLs'
-      publishLocation: 'filepath'
-      fileSharePath: '$(Pipeline.Workspace)/dlls'
+      artifact: 'INTERNAL - DMT Build DLLs'
+      publishLocation: 'pipeline'
   
   # Set the culture to en-GB for the unit-tests.
   - task: PowerShell@2
@@ -171,7 +170,7 @@ jobs:
   - task: DownloadPipelineArtifact@2
     inputs:
       buildType: 'current'
-      artifactName: '$(Pipeline.Workspace)/dlls'
+      artifactName: 'INTERNAL - DMT Build DLLs'
       targetPath: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/references'
 
   - task: NuGetCommand@2
