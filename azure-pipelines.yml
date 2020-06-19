@@ -39,7 +39,7 @@ jobs:
     displayName: 'Publish Artifacts'
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/docs'
-      ArtifactName: 'NATO CMS - Documentation - Build #$(Build.BuildNumber)'
+      ArtifactName: 'Documentation'
       publishLocation: 'Container'
 
 # ===================
@@ -118,7 +118,7 @@ jobs:
     displayName: 'Publish Artifacts'
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/web/'
-      ArtifactName: 'NATO CMS - Web Solution - Build #$(Build.BuildNumber)'
+      ArtifactName: 'CMS Installer for IIS'
 
 # ===================
 # Build SharePoint Solution
@@ -154,7 +154,7 @@ jobs:
     displayName: 'Publish Artifacts'
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/sp/CMS Installer for SharePoint'
-      ArtifactName: 'NATO CMS - SharePoint - Build #$(Build.BuildNumber)'
+      ArtifactName: 'CMS Installer for SharePoint'
 
 # ===================
 # Build Document Migration Tool
@@ -199,4 +199,16 @@ jobs:
     displayName: 'Publish Artifacts'
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/dmt/Document Migration Tools'
-      ArtifactName: 'NATO CMS - Document Migration Tool - Build #$(Build.BuildNumber)'
+      ArtifactName: 'CMS Migration Tooling'
+  
+- job: ArchiveEverything
+  displayName: 'Archives Everything'
+  dependsOn: [Documentation, BuildAndTest, BuildSP, BuildDMT]
+  steps:
+  - task: ArchiveFiles@2
+    inputs:
+      rootFolderOrFile: '$(Build.ArtifactStagingDirectory)'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/CMS Package.zip'
+      replaceExistingArchive: true
