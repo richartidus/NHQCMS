@@ -142,7 +142,7 @@ jobs:
   #     configuration: 'Release'
   - task: CmdLine@2
     inputs:
-      script: 'msbuild /t:Package NATO CMS SharePoint Integration.sln'
+      script: 'C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin\msbuild.exe /t:Package NATO CMS SharePoint Integration.sln'
       workingDirectory: '$(Build.SourcesDirectory)/CmsSharePointIntegration'
   - task: CopyFiles@2
     displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
@@ -220,7 +220,7 @@ jobs:
       downloadPath: '$(Pipeline.Workspace)/archive'
   - task: ArchiveFiles@2
     inputs:
-      rootFolderOrFile: '$(Pipeline.Workspace)'
+      rootFolderOrFile: '$(Pipeline.Workspace)/archive'
       includeRootFolder: false
       archiveType: 'zip'
       archiveFile: '$(Build.ArtifactStagingDirectory)/CMS Package.zip'
