@@ -135,15 +135,12 @@ jobs:
     inputs:
       command: 'restore'
       restoreSolution: 'CmsSharePointIntegration/*.sln'
-  # - task: VSBuild@1
-  #   inputs:
-  #     solution: 'CmsSharePointIntegration\NATO CMS SharePoint Integration.sln'
-  #     platform: 'Any CPU'
-  #     configuration: 'Release'
-  - task: CmdLine@2
+  - task: VSBuild@1
     inputs:
-      script: 'C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin\msbuild.exe /t:Package NATO CMS SharePoint Integration.sln'
-      workingDirectory: '$(Build.SourcesDirectory)/CmsSharePointIntegration'
+      solution: 'CmsSharePointIntegration\NATO CMS SharePoint Integration.sln'
+      msbuildArgs: '/t:Package'
+      platform: 'Any CPU'
+      configuration: 'Release'
   - task: CopyFiles@2
     displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
     inputs:
