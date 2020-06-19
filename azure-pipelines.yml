@@ -137,10 +137,9 @@ jobs:
   - task: VSBuild@1
     inputs:
       solution: 'CmsSharePointIntegration\NATO CMS SharePoint Integration.sln'
-      msbuildArgs: 'IsPackaging=True'
+      msbuildArgs: '/p:IsPackaging=True'
       platform: 'Any CPU'
       configuration: 'Release'
-      maximumCpuCount: true
   - task: CopyFiles@2
     displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
     inputs:
