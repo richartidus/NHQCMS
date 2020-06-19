@@ -205,10 +205,19 @@ jobs:
   displayName: 'Archives Everything'
   dependsOn: [Documentation, BuildAndTest, BuildSP, BuildDMT]
   steps:
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'current'
+      targetPath: '$(Pipeline.Workspace)/archive'
   - task: ArchiveFiles@2
     inputs:
-      rootFolderOrFile: '$(Build.ArtifactStagingDirectory)'
+      rootFolderOrFile: '$(Pipeline.Workspace)'
       includeRootFolder: false
       archiveType: 'zip'
       archiveFile: '$(Build.ArtifactStagingDirectory)/CMS Package.zip'
       replaceExistingArchive: true
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/CMS Package.zip'
+      ArtifactName: 'CMS Package'
+      publishLocation: 'Container'
