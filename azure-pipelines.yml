@@ -149,6 +149,7 @@ jobs:
         SolutionUpdater/TaskRunner.ps1
         SolutionUpdater/UpdateSolution.ps1
       TargetFolder: '$(Build.ArtifactStagingDirectory)/sp/CMS Installer for SharePoint'
+      flattenFolders: true
   # Publish artifacts
   - task: PublishBuildArtifacts@1
     displayName: 'Publish Artifacts'
