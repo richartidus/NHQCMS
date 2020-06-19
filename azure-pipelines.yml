@@ -201,14 +201,19 @@ jobs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/dmt/Document Migration Tools'
       ArtifactName: 'CMS Migration Tooling'
   
+# ===================
+# Archive all the files into a zip file
+# ===================
+
 - job: ArchiveEverything
   displayName: 'Archives Everything'
   dependsOn: [Documentation, BuildAndTest, BuildSP, BuildDMT]
   steps:
-  - task: DownloadPipelineArtifact@2
+  - task: DownloadBuildArtifacts@0
     inputs:
       buildType: 'current'
-      targetPath: '$(Pipeline.Workspace)/archive'
+      downloadType: 'specific'
+      downloadPath: '$(Pipeline.Workspace)/archive'
   - task: ArchiveFiles@2
     inputs:
       rootFolderOrFile: '$(Pipeline.Workspace)'
