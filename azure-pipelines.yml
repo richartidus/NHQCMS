@@ -59,7 +59,6 @@ jobs:
     buildConfiguration: 'Release'
 
   steps:
-
   # Restore the solution using the nuget.config in the project.
   - task: NuGetCommand@2
     displayName: Restore solution
@@ -138,7 +137,7 @@ jobs:
   - task: VSBuild@1
     inputs:
       solution: 'CmsSharePointIntegration\NATO CMS SharePoint Integration.sln'
-      msbuildArgs: '/t:Package'
+      msbuildArgs: 'IsPackaging=True'
       platform: 'Any CPU'
       configuration: 'Release'
   - task: CopyFiles@2
