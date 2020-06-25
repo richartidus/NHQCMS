@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models.BackgroundTasks;
 using Nato.Cms.Domain.Models.DeleteUser.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.DeleteUser
 {
@@ -13,6 +15,11 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         /// Gets or sets the <see cref="Document"/>(s) that the <see cref="User"/> has checked out to them.
         /// </summary>
         public IEnumerable<Document> CheckedOutDocuments { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Document"/>(s) that the <see cref="User"/> has checked out to them.
+        /// </summary>
+        public DeleteUserBackgroundTask DeleteUserBackgroundTask { get; set; }
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="User"/>.
@@ -30,6 +37,16 @@ namespace Nato.Cms.Domain.Models.DeleteUser
                     CheckedOutDocuments.Count() == 0;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="User"/>.
+        /// </summary>
+        public BackgroundTaskState BackgroundTaskState { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="User"/>.
+        /// </summary>
+        public User BackgroundTaskInitiatingUser { get; set; }
 
         /// <summary>
         /// Gets the delete user request type.

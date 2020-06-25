@@ -765,7 +765,7 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public void SetArchivedEmail()
         {
-            _email = $"{Id}@deleted";
+            _email = $"user{Id}@domain.invalid";
         }
 
         /// <summary>

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.BackgroundTasks;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators.Interfaces;
 
@@ -17,13 +18,20 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         private readonly IDocumentService _documentService;
 
         /// <summary>
+        /// Pipeline to the <see cref="IDeleteUserBackgroundTaskService"/>.
+        /// </summary>
+        private readonly IDeleteUserBackgroundTaskService _deleteUserBackgroundTaskService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentCheckedOutValidator"/> class.
         /// </summary>
         /// <param name="documentService">The <see cref="IDocumentService"/> to find out what <see cref="Document"/>(s) are checked out to the <see cref="User"/>.</param>
-        public DeleteUserDocumentCheckedOutValidator(IDocumentService documentService)
+        public DeleteUserDocumentCheckedOutValidator(IDocumentService documentService, IDeleteUserBackgroundTaskService deleteUserBackgroundTaskService)
         {
             _documentService = documentService
                 ?? throw new ArgumentNullException(nameof(documentService), "Cannot be null");
+            _deleteUserBackgroundTaskService = deleteUserBackgroundTaskService
+                ?? throw new ArgumentNullException(nameof(deleteUserBackgroundTaskService), "Cannot be null");
         }
 
         /// <summary>
@@ -33,7 +41,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> has no <see cref="Document"/>(s) checked out to them.</returns>
         public override bool CanBeDeleted(User user)
         {
-            return _documentService.GetCheckedOutDocumentsForUser(user).Any() == false;
+            return _deleteUserBackgroundTaskService.GetBackgroundTaskForUserPendingDeletion(user).CheckedOutDocuments.Any() == false;
         }
     }
 }

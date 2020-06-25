@@ -35,6 +35,7 @@ namespace Nato.Cms.Domain.Services.Archiving
         public void CreateDirectory(string directory)
         {
             var directoryEntry = directory;
+
             // Ensure there is a slash on the end of the name (otherwise will be treated as a file).
             if (directory[directory.Length - 1] != '/' && directory[directory.Length - 1] != '\\')
             {

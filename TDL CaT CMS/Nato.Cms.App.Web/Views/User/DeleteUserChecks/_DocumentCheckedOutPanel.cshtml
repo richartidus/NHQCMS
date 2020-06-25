@@ -1,4 +1,5 @@
 ﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.Domain.Models.Enums
 @model Nato.Cms.App.Web.Models.Users.DeleteUserChecks.DeleteUserDocumentCheckedOutViewModel
 
 @if (Model.CanBeDeleted == false)
@@ -18,32 +19,53 @@
             </div>
         </div>
         <div class="panel-body collapse" id="documentCheckedOutPanelBody">
-            @if (Model.ActionsRequired > 1)
+            @if (Model.DeleteUserBackgroundTaskViewModel.BackgroundTaskState == BackgroundTaskState.InProgress)
             {
                 <div class="col-md-12">
                     <div class="alert alert-info" role="alert">
-                        <span class="glyphicon glyphicon-info-sign"></span> The user has the following documents checked out to them, please force discard to continue
-                          @Ajax.ModalLink(
-                              "Resolve All",
-                              "Force Discard All Checked Out",
-                              "ForceDiscardAllCheckedOut",
-                              "DeleteUser",
-                              new { userId = Model.UserId },
-                              new { @class = "btn btn-danger btn-sm pull-right alert-button", @onclick = "cancelAjaxRequests()" })
+                        @if (Model.DeleteUserBackgroundTaskViewModel.OriginatorId != Model.ViewingUserId)
+                        {
+                            <span class="glyphicon glyphicon-info-sign"></span><text> A background task to determine whether any documents are checked out to this user has been started by @Model.DeleteUserBackgroundTaskViewModel.OriginatorDisplayName &lt;@Model.DeleteUserBackgroundTaskViewModel.OriginatorEmail&gt;.</text>
+                        }
+                        else
+                        {
+                            <span class="glyphicon glyphicon-info-sign"></span><text> A background task to determine whether any documents are checked out to this user has been started. You will be notified once this task has completed.</text>
+                        }
+                        <button class="btn btn-default btn-sm btn-sm pull-right" type="button" data-dismiss="modal" onclick="cancelAjaxRequests()">
+                            Continue
+                        </button>
                     </div>
                 </div>
             }
             else
             {
-                <div class="col-md-12">
-                    <div class="alert alert-info" role="alert">
-                        <span class="glyphicon glyphicon-info-sign"></span> The user has the following documents checked out to them, please force discard to continue
+                if (Model.ActionsRequired > 1)
+                {
+                    <div class="col-md-12">
+                        <div class="alert alert-info" role="alert">
+                            <span class="glyphicon glyphicon-info-sign"></span> The user has the following documents checked out to them, please force discard to continue
+                            @Ajax.ModalLink(
+                                 "Resolve All",
+                                 "Force Discard All Checked Out",
+                                 "ForceDiscardAllCheckedOut",
+                                 "DeleteUser",
+                                 new { userId = Model.UserId },
+                                 new { @class = "btn btn-danger btn-sm pull-right alert-button", @onclick = "cancelAjaxRequests()" })
+                        </div>
                     </div>
+                }
+                else
+                {
+                    <div class="col-md-12">
+                        <div class="alert alert-info" role="alert">
+                            <span class="glyphicon glyphicon-info-sign"></span> The user has the following documents checked out to them, please force discard to continue
+                        </div>
+                    </div>
+                }
+                <div class="col-md-12">
+                    @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanelBody.cshtml", Model.Documents); }
                 </div>
             }
-            <div class="col-md-12">
-                @{ Html.RenderPartial("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanelBody.cshtml", Model.Documents); }
-            </div>
         </div>
     </div>
 }
@@ -90,6 +112,7 @@ else
     }
 
     function cancelAjaxRequests() {
+        alert("Uh?");
         $(document).trigger('deleteUserCancelRequest');
     }
 </script>

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Mvc;
 using Hangfire;
+using Hangfire.Storage;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -349,15 +350,24 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             var user = _userService.Get(userId);
-            //var domainModel = _deleteUserService
-            //    .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user);
-            //var viewModel = _deleteUserViewModelBuilderFactory
-            //    .GetViewModel(domainModel);
-            var viewModel = new DeleteUserDocumentCheckedOutViewModel
+            if (_deleteUserBackgroundTasksService.HasActiveBackgroundTask(user) != true)
             {
-               UserId = userId
-            };
-            var jobId = BackgroundJob.Enqueue(() => _deleteUserBackgroundTasksService.StartBackgroundTask(GetCurrentUser().Id, user.Id));
+                var jobId = BackgroundJob.Enqueue(() => _deleteUserBackgroundTasksService.TryStartBackgroundTask(GetCurrentUser().Id, user.Id));
+                string jobStateName = string.Empty;
+                while (jobStateName != "Processing")
+                {
+                    IStorageConnection connection = JobStorage.Current.GetConnection();
+                    JobData jobData = connection.GetJobData(jobId);
+                    jobStateName = jobData.State;
+                }
+            }
+
+            var domainModel = _deleteUserService
+                .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user);
+            var viewModel = _deleteUserViewModelBuilderFactory
+                .GetViewModel(domainModel);
+            ((DeleteUserDocumentCheckedOutViewModel)viewModel).ViewingUserId = GetCurrentUser().Id;
+
             returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
 
             return returnResult;
@@ -439,7 +449,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult ForceDiscardAllCheckedOut(int userId)
         {
-            //var jobId = BackgroundJob.Enqueue(() => _deleteUserBackgroundTasksService.Start(GetCurrentUser(), _userService.Get(userId, false)));
             return PartialView("~/Views/User/DeleteUserChecks/_ForceDiscardAllModal.cshtml", userId);
         }
 
@@ -458,6 +467,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 _documentRevisionService.DraftCheckOutForceDiscard(document.GetLatestCreatedRevision());
                 var userToDelete = _userService.Get(userId);
+                _deleteUserBackgroundTasksService.TryUpdateCheckedInDocument(userToDelete, document);
                 returnResult = DeleteUserChecks(userId);
             }
             else
@@ -481,9 +491,12 @@ namespace Nato.Cms.App.Web.Controllers
             var documentCheckedOutRequest = _deleteUserService
                 .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user)
                 as DeleteUserDocumentCheckedOutRequest;
-            foreach (var document in documentCheckedOutRequest.CheckedOutDocuments)
+
+            for (int i = documentCheckedOutRequest.DeleteUserBackgroundTask.CheckedOutDocuments.Count - 1; i >= 0; i--)
             {
+                var document = documentCheckedOutRequest.DeleteUserBackgroundTask.CheckedOutDocuments.ToArray()[i].CheckedOutDocument;
                 _documentRevisionService.DraftCheckOutForceDiscard(document.GetLatestCreatedRevision());
+                _deleteUserBackgroundTasksService.TryUpdateCheckedInDocument(user, document);
             }
 
             returnResult = DeleteUserChecks(userId);
@@ -523,6 +536,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     RemoveAllDocumentReviewerLines(userToDelete);
                     _deleteUserService.DeleteUser(userToDelete);
+                    _deleteUserBackgroundTasksService.TryStopBackgroundTask(userToDelete);
                     ProvideFeedback(MessageType.Success, "Successfully deleted user");
                 }
                 else if (_deleteUserService.CanUserBeDeleted(userToDelete) == false)

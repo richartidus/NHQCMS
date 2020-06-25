@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.BackgroundTasks;
 
 namespace Nato.Cms.Domain.Services.BackgroundTasks
 {
