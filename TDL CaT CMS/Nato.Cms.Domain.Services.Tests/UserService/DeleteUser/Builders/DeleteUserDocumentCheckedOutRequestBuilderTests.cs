@@ -111,6 +111,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         [TestMethod]
         public void Build_GivenUserThatHasDocumentsCheckedOut_ReturnsInvalidModel()
         {
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.HasActiveBackgroundTask(_checkOutUser)).Returns(true);
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUserPendingDeletion(_checkOutUser)).Returns(new Models.BackgroundTasks.DeleteUserBackgroundTask());
+
             var builder = GetInstantiatedBuilder();
             var model = builder
                 .SetUser(_checkOutUser)
@@ -125,6 +128,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         [TestMethod]
         public void Build_GivenUserThatHasNoDocumentsCheckedOut_ReturnsValidModel()
         {
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.HasActiveBackgroundTask(UserModels.GetValidUserWithAccount(2))).Returns(true);
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUserPendingDeletion(UserModels.GetValidUserWithAccount(2))).Returns(new Models.BackgroundTasks.DeleteUserBackgroundTask());
+
             var builder = GetInstantiatedBuilder();
             var model = builder
                 .SetUser(UserModels.GetValidUserWithAccount(2))
@@ -139,8 +145,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         /// <returns>An instantiated <see cref="DeleteUserDocumentCheckedOutRequestBuilder"/>.</returns>
         private DeleteUserDocumentCheckedOutRequestBuilder GetInstantiatedBuilder()
         {
-            _mockDeleteUserBackgroundTaskService.Setup(s => s.HasActiveBackgroundTask(UserModels.GetValidUserWithAccount(2))).Returns(true);
-            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUserPendingDeletion(UserModels.GetValidUserWithAccount(2))).Returns(new Models.BackgroundTasks.DeleteUserBackgroundTask());
             return new DeleteUserDocumentCheckedOutRequestBuilder(_mockDocumentService.Object, _mockDeleteUserBackgroundTaskService.Object);
         }
     }
