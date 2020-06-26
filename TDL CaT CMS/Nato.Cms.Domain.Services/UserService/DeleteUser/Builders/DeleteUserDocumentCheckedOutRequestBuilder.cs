@@ -86,12 +86,27 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         }
 
         /// <summary>
-        /// Method for getting the <see cref="User"/>that initiated the Delete User Background Task.
+        /// Method for getting the <see cref="DeleteUserBackgroundTask"/> associated with the <see cref="User"/> pending deletion.
         /// </summary>
-        /// <returns>All the <see cref="Document"/>s that are checked out to the <see cref="User"/>.</returns>
+        /// <returns>A <see cref="DeleteUserBackgroundTask"/>.</returns>
         private DeleteUserBackgroundTask GetDeleteUserBackgroundTask()
         {
-            return _deleteUserBackgroundTaskService.GetBackgroundTaskForUserPendingDeletion(_user);
+            var backgroundTask = default(DeleteUserBackgroundTask);
+
+            // We should definitely have a Delete User Background Task at this point. If we can't find it, we'll wait for hangfire to finish creating it.
+            if (_deleteUserBackgroundTaskService.HasActiveBackgroundTask(_user) != true)
+            {
+                while (backgroundTask == null)
+                {
+                    backgroundTask = _deleteUserBackgroundTaskService.GetBackgroundTaskForUserPendingDeletion(_user);
+                }
+            }
+            else
+            {
+                backgroundTask = _deleteUserBackgroundTaskService.GetBackgroundTaskForUserPendingDeletion(_user);
+            }
+
+            return backgroundTask;
         }
 
         /// <summary>

@@ -353,13 +353,6 @@ namespace Nato.Cms.App.Web.Controllers
             if (_deleteUserBackgroundTasksService.HasActiveBackgroundTask(user) != true)
             {
                 var jobId = BackgroundJob.Enqueue(() => _deleteUserBackgroundTasksService.TryStartBackgroundTask(GetCurrentUser().Id, user.Id));
-                string jobStateName = string.Empty;
-                while (jobStateName != "Processing")
-                {
-                    IStorageConnection connection = JobStorage.Current.GetConnection();
-                    JobData jobData = connection.GetJobData(jobId);
-                    jobStateName = jobData.State;
-                }
             }
 
             var domainModel = _deleteUserService
