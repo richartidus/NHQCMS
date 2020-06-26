@@ -139,6 +139,8 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         /// <returns>An instantiated <see cref="DeleteUserDocumentCheckedOutRequestBuilder"/>.</returns>
         private DeleteUserDocumentCheckedOutRequestBuilder GetInstantiatedBuilder()
         {
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.HasActiveBackgroundTask(UserModels.GetValidUserWithAccount(2))).Returns(true);
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUserPendingDeletion(UserModels.GetValidUserWithAccount(2))).Returns(new Models.BackgroundTasks.DeleteUserBackgroundTask());
             return new DeleteUserDocumentCheckedOutRequestBuilder(_mockDocumentService.Object, _mockDeleteUserBackgroundTaskService.Object);
         }
     }
