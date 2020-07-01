@@ -33,20 +33,20 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         {
             get
             {
-                return CheckedOutDocuments == null ||
-                    CheckedOutDocuments.Count() == 0;
+                return DeleteUserBackgroundTask.CheckedOutDocuments == null ||
+                    DeleteUserBackgroundTask.CheckedOutDocuments.Count() == 0;
             }
         }
 
-        /// <summary>
-        /// Gets or sets the Id of the <see cref="User"/>.
-        /// </summary>
-        public BackgroundTaskState BackgroundTaskState { get; set; }
+        ///// <summary>
+        ///// Gets or sets the Id of the <see cref="User"/>.
+        ///// </summary>
+        //public BackgroundTaskState BackgroundTaskState { get; set; }
 
-        /// <summary>
-        /// Gets or sets the Id of the <see cref="User"/>.
-        /// </summary>
-        public User BackgroundTaskInitiatingUser { get; set; }
+        ///// <summary>
+        ///// Gets or sets the Id of the <see cref="User"/>.
+        ///// </summary>
+        //public User BackgroundTaskInitiatingUser { get; set; }
 
         /// <summary>
         /// Gets the delete user request type.
