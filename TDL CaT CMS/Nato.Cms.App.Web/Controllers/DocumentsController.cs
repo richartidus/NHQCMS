@@ -287,7 +287,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 _documentsService.CheckUploadedFile(model.UploadedFile);
-                var currentFile = documentCheckingIn.HasDraft ? documentCheckingIn.Draft.DraftFile : documentCheckingIn.GetLatestCreatedRevision().DraftFile;
+                var currentFile = documentCheckingIn.Draft.DraftFile;
                 var currentFileExtension = currentFile.Type.Extension;
                 var fileExtension = Path.GetExtension(model.UploadedFile.FileName);
 
