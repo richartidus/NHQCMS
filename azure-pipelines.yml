@@ -1,0 +1,232 @@
+# ASP.NET
+# Build and test ASP.NET projects.
+# Add steps that publish symbols, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/apps/aspnet/build-aspnet-4
+
+# Build repository containing this definition file. The default is repo: self.
+# https://docs.microsoft.com/en-us/azure/devops/pipelines/repos/multi-repo-checkout?view=azure-devops#specify-multiple-repositories
+resources:
+- repo: self
+
+# Build master and any tag commit.
+trigger:
+- master
+- refs/tags/*
+
+jobs:
+
+# ===================
+# Build Documentation
+# ===================
+
+- job: Documentation
+  displayName: Build - Documentation
+  pool:
+    vmImage: 'ubuntu-18.04'
+  container:
+    image: borwelldocker.azurecr.io/mdp2pdf:latest
+    endpoint: 'borwell - Internal Docker'
+
+  steps:
+  - task: CmdLine@2
+    inputs:
+      script: 'node /mdp2pdf/cli.bundle.js ''doc'''
+  - task: CopyFiles@2
+    inputs:
+      Contents: 'doc/*.pdf'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/docs'
+      flattenFolders: true
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/docs'
+      ArtifactName: 'Documentation'
+      publishLocation: 'Container'
+
+# ===================
+# Build Website Solution
+# ===================
+  
+- job: BuildAndTest
+  displayName: Build - Web Solution
+# Use Windows (latest) for build virtual machine.
+  pool:
+    vmImage: 'windows-latest'
+
+  # Variables used by the pipelines.
+  variables:
+    solution: 'TDL CaT CMS/NATO CMS.sln'
+    buildPlatform: 'Any CPU'
+    buildConfiguration: 'Release'
+
+  steps:
+  # Restore the solution using the nuget.config in the project.
+  - task: NuGetCommand@2
+    displayName: Restore solution
+    inputs:
+      command: 'restore'
+      restoreSolution: '$(solution)'
+      feedsToUse: 'config'
+      nugetConfigPath: 'TDL CaT CMS/nuget.config'
+
+  # Install client dependencies.
+  - task: Npm@1
+    displayName: 'Install client dependencies'
+    inputs:
+      command: 'install'
+      workingDir: 'TDL CaT CMS/Nato.Cms.App.Web/'
+
+  # Build the solution.
+  - task: VSBuild@1
+    displayName: Build Solution
+    inputs:
+      solution: '$(solution)'
+      msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)/web/CMS Installer for IIS"'
+      platform: '$(buildPlatform)'
+      configuration: '$(buildConfiguration)'
+
+  # Copy Additional Files to the CMS Installer for IIS folder.
+  - task: CopyFiles@2
+    displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Installer for IIS folder'
+    inputs:
+      SourceFolder: 'TDL CaT CMS/Nato.Cms.App.Web'
+      Contents: 'AlwaysRunAppPool.ps1'
+      TargetFolder: '$(build.artifactStagingDirectory)/web/CMS Installer for IIS'
+      flattenFolders: true
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: '$(Pipeline.Workspace)/s/TDL CaT CMS/Nato.Cms.App.Web/bin'
+      artifact: 'INTERNAL - DMT Build DLLs'
+      publishLocation: 'pipeline'
+  
+  # Set the culture to en-GB for the unit-tests.
+  - task: PowerShell@2
+    displayName: Set culture to en-GB
+    inputs:
+      targetType: 'inline'
+      script: 'Set-Culture -CultureInfo en-GB'
+
+  # Run the unit-tests.
+  - task: VSTest@2
+    displayName: Run unit-tests
+    inputs:
+      platform: '$(buildPlatform)'
+      configuration: '$(buildConfiguration)'
+
+  # Publish artifacts
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/web/'
+      ArtifactName: 'CMS Installer for IIS'
+
+# ===================
+# Build SharePoint Solution
+# ===================
+
+- job: BuildSP
+  displayName: Build - SharePoint Solution
+  pool:
+    name: borwell Build Agents
+    demands: SharePoint
+  
+  steps:
+  - task: NuGetCommand@2
+    inputs:
+      command: 'restore'
+      restoreSolution: 'CmsSharePointIntegration/*.sln'
+  - task: VSBuild@1
+    inputs:
+      solution: 'CmsSharePointIntegration\NATO CMS SharePoint Integration.sln'
+      msbuildArgs: '/p:IsPackaging=True'
+      platform: 'Any CPU'
+      configuration: 'Release'
+  - task: CopyFiles@2
+    displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/CMS Installer for SharePoint'
+    inputs:
+      SourceFolder: 'CmsSharePointIntegration'
+      Contents: |
+        Nato.Cms.SharePointIntegration\bin\Release\NATO CMS SharePoint Integration.wsp
+        SolutionUpdater/TaskRunner.ps1
+        SolutionUpdater/UpdateSolution.ps1
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/sp/CMS Installer for SharePoint'
+      flattenFolders: true
+  # Publish artifacts
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/sp/CMS Installer for SharePoint'
+      ArtifactName: 'CMS Installer for SharePoint'
+
+# ===================
+# Build Document Migration Tool
+# ===================
+
+- job: BuildDMT
+  displayName: Build - Document Migration Tool
+  dependsOn: BuildAndTest
+# Use Windows (latest) for build virtual machine.
+  pool:
+    vmImage: 'windows-latest'
+  steps:
+  - task: DownloadPipelineArtifact@2
+    inputs:
+      buildType: 'current'
+      artifactName: 'INTERNAL - DMT Build DLLs'
+      targetPath: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/references'
+
+  - task: NuGetCommand@2
+    displayName: Restore solution
+    inputs:
+      command: 'restore'
+      restoreSolution: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool.sln'
+  
+  - task: VSBuild@1
+    inputs:
+      solution: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool.sln'
+      platform: 'Any CPU'
+      configuration: 'Release'
+  
+  # Copy DMT files to the build pipeline
+  - task: CopyFiles@2
+    displayName: 'Copy Additional Files to: $(Build.ArtifactStagingDirectory)/Document Migration Tool/Files'
+    inputs:
+      SourceFolder: '$(Build.SourcesDirectory)/Tools/DocumentMigrationTool/DocumentMigrationTool/DocumentMigrationTool/bin/Release'
+      Contents: |
+        **/*
+        *
+      TargetFolder: '$(Build.ArtifactStagingDirectory)/dmt/Document Migration Tools/Files'
+      flattenFolders: true
+  # Publish artifacts
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifacts'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/dmt/Document Migration Tools'
+      ArtifactName: 'CMS Migration Tooling'
+  
+# ===================
+# Archive all the files into a zip file
+# ===================
+
+- job: ArchiveEverything
+  displayName: 'Archives Everything'
+  dependsOn: [Documentation, BuildAndTest, BuildSP, BuildDMT]
+  steps:
+  - task: DownloadBuildArtifacts@0
+    inputs:
+      buildType: 'current'
+      downloadType: 'specific'
+      downloadPath: '$(Pipeline.Workspace)/archive'
+  - task: ArchiveFiles@2
+    inputs:
+      rootFolderOrFile: '$(Pipeline.Workspace)/archive'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/CMS Package.zip'
+      replaceExistingArchive: true
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/CMS Package.zip'
+      ArtifactName: 'CMS Package'
+      publishLocation: 'Container'
