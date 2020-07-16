@@ -33,7 +33,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         private BackgroundTaskState _backgroundTaskState;
 
         /// <summary>
-        /// The <see cref="BackgroundTaskState"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.
+        /// The <see cref="DeleteUserBackgroundTask"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.
         /// </summary>
         private DeleteUserBackgroundTask _deleteUserBackgroundTask;
 
