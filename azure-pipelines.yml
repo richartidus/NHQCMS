@@ -14,25 +14,6 @@ trigger:
 - refs/tags/*
 
 jobs:
-
-# ===================
-# Runs SonarCloud
-# ===================
-  - job: SonarCloud
-    displayName: SonarCloud
-    steps:
-    - task: SonarCloudPrepare@1
-      inputs:
-        SonarCloud: 'Borwell SonarCloud'
-        organization: 'borwell'
-        scannerMode: 'MSBuild'
-        projectKey: 'NAT007'
-        projectName: 'NATO - CMS'
-    - task: SonarCloudAnalyze@1
-    - task: SonarCloudPublish@1
-      inputs:
-        pollingTimeoutSec: '300'
-
   # ===================
   # Build Documentation
   # ===================
@@ -101,6 +82,19 @@ jobs:
         msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)/web/CMS Installer for IIS"'
         platform: '$(buildPlatform)'
         configuration: '$(buildConfiguration)'
+
+    # SonarCloud
+    - task: SonarCloudPrepare@1
+      inputs:
+        SonarCloud: 'Borwell SonarCloud'
+        organization: 'borwell'
+        scannerMode: 'MSBuild'
+        projectKey: 'NAT007'
+        projectName: 'NATO - CMS'
+    - task: SonarCloudAnalyze@1
+    - task: SonarCloudPublish@1
+      inputs:
+        pollingTimeoutSec: '300'
 
     # Copy Additional Files to the CMS Installer for IIS folder.
     - task: CopyFiles@2
