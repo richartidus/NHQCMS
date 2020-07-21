@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Transactions;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Collaborations;
@@ -251,13 +252,24 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         public void DeleteUser(User userToDelete)
         {
             userToDelete.EnsureNotNull(nameof(userToDelete));
-            DeleteCalendarEventsForAuthor(userToDelete);
-            RemoveUserFromMeetingAttendeeLists(userToDelete);
-            _archivedUserDetailsService.StoreArchivedUserDetails(userToDelete);
-            _membershipService.DeleteUser(userToDelete.Email);
-            _accountService.DeleteAll(userToDelete);
-            _userService.Archive(userToDelete);
-            userToDelete.SetArchivedEmail();
+            bool transactionCompleted;
+            using (TransactionScope scope = new TransactionScope())
+            {
+                DeleteCalendarEventsForAuthor(userToDelete);
+                RemoveUserFromMeetingAttendeeLists(userToDelete);
+                _archivedUserDetailsService.StoreArchivedUserDetails(userToDelete);
+                _accountService.DeleteAll(userToDelete);
+                _userService.Archive(userToDelete);
+                userToDelete.SetArchivedEmail();
+                scope.Complete();
+                transactionCompleted = true;
+            }
+
+            // TransactionScope does not support remote transactions so we need to delete the asp membership account outside of the scope.
+            if (transactionCompleted)
+            {
+                _membershipService.DeleteUser(userToDelete.Email);
+            }
         }
 
         /// <summary>
