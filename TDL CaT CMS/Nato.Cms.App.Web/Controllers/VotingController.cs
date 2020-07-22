@@ -478,7 +478,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Where(revision => selectedRevisionIds.Contains(revision.Id));
 
                 // Get the active voting period for the group.
-                var activeVotingPeriod = GetRepository<VotingPeriod>().Get().Single(votingPeriod =>
+                var activeVotingPeriod = GetRepository<VotingPeriod>().Get().OrderByDescending(votingPeriod => votingPeriod.PeriodEnd).First(votingPeriod =>
                     votingPeriod.Active
                     && votingPeriod.Meeting.Group.Id == groupId);
 
