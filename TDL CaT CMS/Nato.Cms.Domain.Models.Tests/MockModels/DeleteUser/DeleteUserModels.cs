@@ -401,7 +401,16 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                 returnResult = new DeleteUserDocumentCheckedOutRequest()
                 {
                     CheckedOutDocuments = new List<Document>(),
-                    UserId = 1
+                    UserId = 1,
+                    DeleteUserBackgroundTask = new BackgroundTasks.DeleteUserBackgroundTask
+                    {
+                        Owner = new User
+                        {
+                            NatoRankTitle = new NatoRankTitle(),
+                            Nationality = new NatoWorkingStructures.Nation("GBR")
+                        },
+                        UserPendingDeletion = new User()
+                    }
                 };
             }
             else
@@ -414,7 +423,16 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.DeleteUser
                         DocumentModels.GetValidChangeProposal(2),
                         DocumentModels.GetValidChangeProposal(3)
                     },
-                    UserId = 1
+                    UserId = 1,
+                    DeleteUserBackgroundTask = new BackgroundTasks.DeleteUserBackgroundTask
+                    {
+                        Owner = new User
+                        {
+                            NatoRankTitle = new NatoRankTitle(),
+                            Nationality = new NatoWorkingStructures.Nation("GBR")
+                        },
+                        UserPendingDeletion = new User()
+                    }
                 };
             }
 

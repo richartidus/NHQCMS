@@ -2,6 +2,8 @@
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Mvc;
+using Hangfire;
+using Hangfire.Storage;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -20,6 +22,7 @@ using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.BackgroundTasks;
 using Nato.Cms.Domain.Services.DGWM.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
@@ -120,6 +123,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IDgwmWorkflowService _workflowService;
 
         /// <summary>
+        /// Service for running background tasks.
+        /// </summary>
+        private readonly IDeleteUserBackgroundTaskService _deleteUserBackgroundTasksService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -141,6 +149,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="documentCollaborationService">Service for interaction with <see cref="DocumentCollaboration"/> entities.</param>
         /// <param name="workflowService">Service for interaction with <see cref="DgwmWorkflow"/> entities.</param>
         /// <param name="deleteUserViewModelBuilderFactory">Factory for getting and returning <see cref="IDeleteUserViewModel"/>s.</param>
+        /// <param name="deleteUserBackgroundTasksService">Service for running background tasks.</param>
         public DeleteUserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -160,7 +169,8 @@ namespace Nato.Cms.App.Web.Controllers
             IDocumentService documentService,
             IDocumentCollaborationService documentCollaborationService,
             IDgwmWorkflowService workflowService,
-            IDeleteUserViewModelBuilderFactory deleteUserViewModelBuilderFactory)
+            IDeleteUserViewModelBuilderFactory deleteUserViewModelBuilderFactory,
+            IDeleteUserBackgroundTaskService deleteUserBackgroundTasksService)
             : base(logger, unitOfWork)
         {
             _userService = userService
@@ -197,6 +207,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(workflowService), "Cannot be null");
             _deleteUserViewModelBuilderFactory = deleteUserViewModelBuilderFactory
                 ?? throw new ArgumentNullException(nameof(deleteUserViewModelBuilderFactory), "Cannot be null");
+            _deleteUserBackgroundTasksService = deleteUserBackgroundTasksService
+                ?? throw new ArgumentNullException(nameof(deleteUserBackgroundTasksService), "Cannot be null");
         }
 
         /// <summary>
@@ -338,10 +350,17 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnResult = default(ActionResult);
             var user = _userService.Get(userId);
+            if (_deleteUserBackgroundTasksService.HasActiveBackgroundTask(user) != true)
+            {
+                var jobId = BackgroundJob.Enqueue(() => _deleteUserBackgroundTasksService.TryStartBackgroundTask(GetCurrentUser().Id, user.Id));
+            }
+
             var domainModel = _deleteUserService
                 .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user);
             var viewModel = _deleteUserViewModelBuilderFactory
                 .GetViewModel(domainModel);
+            ((DeleteUserDocumentCheckedOutViewModel)viewModel).ViewingUserId = GetCurrentUser().Id;
+
             returnResult = PartialView("~/Views/User/DeleteUserChecks/_DocumentCheckedOutPanel.cshtml", viewModel);
 
             return returnResult;
@@ -441,6 +460,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 _documentRevisionService.DraftCheckOutForceDiscard(document.GetLatestCreatedRevision());
                 var userToDelete = _userService.Get(userId);
+                _deleteUserBackgroundTasksService.TryUpdateCheckedInDocument(userToDelete, document);
                 returnResult = DeleteUserChecks(userId);
             }
             else
@@ -464,9 +484,12 @@ namespace Nato.Cms.App.Web.Controllers
             var documentCheckedOutRequest = _deleteUserService
                 .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user)
                 as DeleteUserDocumentCheckedOutRequest;
-            foreach (var document in documentCheckedOutRequest.CheckedOutDocuments)
+
+            for (int i = documentCheckedOutRequest.DeleteUserBackgroundTask.CheckedOutDocuments.Count - 1; i >= 0; i--)
             {
+                var document = documentCheckedOutRequest.DeleteUserBackgroundTask.CheckedOutDocuments.ToArray()[i].CheckedOutDocument;
                 _documentRevisionService.DraftCheckOutForceDiscard(document.GetLatestCreatedRevision());
+                _deleteUserBackgroundTasksService.TryUpdateCheckedInDocument(user, document);
             }
 
             returnResult = DeleteUserChecks(userId);
@@ -506,6 +529,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     RemoveAllDocumentReviewerLines(userToDelete);
                     _deleteUserService.DeleteUser(userToDelete);
+                    _deleteUserBackgroundTasksService.TryStopBackgroundTask(userToDelete);
                     ProvideFeedback(MessageType.Success, "Successfully deleted user");
                 }
                 else if (_deleteUserService.CanUserBeDeleted(userToDelete) == false)

@@ -3,6 +3,7 @@ using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Services;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.BackgroundTasks;
 using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Services.DGWM.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -98,6 +99,9 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IArchivedUserDetailsService>().To<ArchivedUserDetailsService>();
             Bind<IDocumentService>().To<DocumentService>();
             Bind<IUserSessionService>().To<UserSessionService>();
+            Bind<IDeleteUserBackgroundTaskService>().To<DeleteUserBackgroundTaskService>();
+            Bind<IDeleteUserDocumentCheckedOutRecordService>().To<DeleteUserDocumentCheckedOutRecordService>();
+            Bind<IBackgroundTasksManager>().To<BackgroundTasksManager>();
         }
 
         /// <summary>

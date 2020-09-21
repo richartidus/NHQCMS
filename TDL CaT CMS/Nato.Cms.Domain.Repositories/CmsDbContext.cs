@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
 using Nato.Cms.Domain.Repositories.ModelMapping.Ac322DocumentAttachments;
+using Nato.Cms.Domain.Repositories.ModelMapping.BackgroundTasks;
 using Nato.Cms.Domain.Repositories.ModelMapping.DistributionLists;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports;
 using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders;
@@ -167,6 +168,10 @@ namespace Nato.Cms.Domain.Repositories
 
             // Additional Account Roles mapping.
             modelBuilder.Configurations.Add(new AdditionalAccountRoleMap());
+
+            // Background task mappings
+            modelBuilder.Configurations.Add(new DeleteUserBackgroundTaskMap());
+            modelBuilder.Configurations.Add(new DeleteUserDocumentCheckedOutRecordMap());
         }
 
         /// <summary>

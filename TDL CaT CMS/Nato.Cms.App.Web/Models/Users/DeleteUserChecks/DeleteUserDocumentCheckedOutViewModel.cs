@@ -1,11 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using Nato.Cms.App.Web.Models.BackgroundTasks;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Interfaces;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.BackgroundTasks;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Models.DeleteUser.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 {
@@ -24,11 +27,20 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 
             UserId = deleteUserDocumentCheckedOutRequest.UserId;
             Documents = deleteUserDocumentCheckedOutRequest
+                .DeleteUserBackgroundTask
                 .CheckedOutDocuments
-                .Select(document => new DeleteUserDocumentCheckedOutItemViewModel(document)
+                .Select(c => new DeleteUserDocumentCheckedOutItemViewModel(c.CheckedOutDocument)
                 {
                     CheckedOutUserId = UserId
                 });
+
+            DeleteUserBackgroundTaskViewModel = new DeleteUserBackgroundTaskViewModel
+            {
+                BackgroundTaskState = deleteUserDocumentCheckedOutRequest.DeleteUserBackgroundTask.BackgroundTaskState,
+                OriginatorId = deleteUserDocumentCheckedOutRequest.DeleteUserBackgroundTask.Owner.Id,
+                OriginatorEmail = deleteUserDocumentCheckedOutRequest.DeleteUserBackgroundTask.Owner.Email,
+                OriginatorDisplayName = deleteUserDocumentCheckedOutRequest.DeleteUserBackgroundTask.Owner.DisplayName
+            };
         }
 
         /// <summary>
@@ -51,8 +63,9 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         {
             get
             {
-                return Documents == null ||
-                    Documents.Any() == false;
+                return DeleteUserBackgroundTaskViewModel.BackgroundTaskState == BackgroundTaskState.Waiting &&
+                    (Documents == null ||
+                    Documents.Any() == false);
             }
         }
 
@@ -85,5 +98,16 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
         /// </summary>
         [Required]
         public int? UserId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Id of the <see cref="User"/> being deleted.
+        /// </summary>
+
+        public int ViewingUserId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Background Task State.
+        /// </summary>
+        public DeleteUserBackgroundTaskViewModel DeleteUserBackgroundTaskViewModel { get; set; }
     }
 }

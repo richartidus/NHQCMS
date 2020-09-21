@@ -76,6 +76,38 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Creates a new notification for a single user. Also sends an email if the category is Action.
+        /// </summary>
+        /// <param name="user">The user the notification will appear for.</param>
+        /// <param name="category">The category the notification belongs to.</param>
+        /// <param name="message">The content of the notification.</param>
+        /// <param name="controller">The controller the notification is related to. Used in links.</param>
+        /// <param name="action">The action the notification is related to. Used in links.</param>
+        /// <param name="actionId">ID parameter to pass to the action.</param>
+        public void SendNotification(
+            User user,
+            Notification.Categories category,
+            string message,
+            string controller = null,
+            string action = null,
+            int? actionId = null)
+        {
+            var notification = new Notification
+            {
+                Time = DateTime.Now,
+                User = user,
+                Message = message,
+                Action = action,
+                Controller = controller,
+                Category = category,
+                ActionId = actionId
+            };
+
+            UnitOfWork.GetRepository<Notification>().Save(notification);
+            SendNotificationEmail(notification);
+        }
+
+        /// <summary>
         /// Get the object responsible for dealing with sending emails to users within the system
         /// </summary>
         /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>

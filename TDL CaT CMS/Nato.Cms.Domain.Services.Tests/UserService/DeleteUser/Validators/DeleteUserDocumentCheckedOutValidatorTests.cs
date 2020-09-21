@@ -4,7 +4,9 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.BackgroundTasks;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Services.BackgroundTasks;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.UserService.DeleteUser.Validators;
 
@@ -22,6 +24,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         private Mock<IDocumentService> _mockDocumentService;
 
         /// <summary>
+        /// Mock <see cref="IDeleteUserBackgroundTaskService"/> for use in tests.
+        /// </summary>
+        private Mock<IDeleteUserBackgroundTaskService> _mockDeleteUserBackgroundTaskService;
+
+        /// <summary>
         /// A <see cref="User"/> with <see cref="Document"/>(s) checked out to them for use in tests.
         /// </summary>
         private User _checkOutUser;
@@ -33,6 +40,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         public void Initialise()
         {
             _mockDocumentService = new Mock<IDocumentService>();
+            _mockDeleteUserBackgroundTaskService = new Mock<IDeleteUserBackgroundTaskService>();
             _checkOutUser = UserModels.GetValidUserWithAccount(5);
             var documents = new List<Document>()
             {
@@ -54,7 +62,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         {
             try
             {
-                var validator = new DeleteUserDocumentCheckedOutValidator(null);
+                var validator = new DeleteUserDocumentCheckedOutValidator(null, _mockDeleteUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} was not thrown");
             }
             catch (ArgumentNullException ex)
@@ -69,6 +77,10 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsValid_GivenUserThatHasDocumentsCheckedOut_ReturnsFalse()
         {
+            var backgroundTask = new Models.BackgroundTasks.DeleteUserBackgroundTask();
+            backgroundTask.CheckedOutDocuments.Add(new DeleteUserDocumentCheckedOutRecord());
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.HasActiveBackgroundTask(_checkOutUser)).Returns(true);
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUserPendingDeletion(_checkOutUser)).Returns(backgroundTask);
             var validator = GetInstantiatedValidator();
             Assert.IsFalse(validator.CanBeDeleted(_checkOutUser));
         }
@@ -79,6 +91,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         [TestMethod]
         public void IsValid_GivenUserThatHasNoDocumentsCheckedOut_ReturnsTrue()
         {
+            var backgroundTask = new Models.BackgroundTasks.DeleteUserBackgroundTask();
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.HasActiveBackgroundTask(UserModels.GetValidUserWithAccount(1))).Returns(true);
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUserPendingDeletion(UserModels.GetValidUserWithAccount(1))).Returns(backgroundTask);
             var validator = GetInstantiatedValidator();
             var user = UserModels.GetValidUserWithAccount(1);
             Assert.IsTrue(validator.CanBeDeleted(user));
@@ -90,7 +105,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Validators
         /// <returns>An instantiated <see cref="DeleteUserDocumentCheckedOutValidator"/>.</returns>
         private DeleteUserDocumentCheckedOutValidator GetInstantiatedValidator()
         {
-            return new DeleteUserDocumentCheckedOutValidator(_mockDocumentService.Object);
+            return new DeleteUserDocumentCheckedOutValidator(_mockDocumentService.Object, _mockDeleteUserBackgroundTaskService.Object);
         }
     }
 }

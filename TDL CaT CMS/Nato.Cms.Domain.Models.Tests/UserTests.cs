@@ -844,7 +844,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             mockUser.SetArchivedEmail();
 
-            Assert.AreEqual($"{userId}@deleted", mockUser.Email);
+            Assert.AreEqual($"user{userId}@domain.invalid", mockUser.Email);
         }
     }
 }
