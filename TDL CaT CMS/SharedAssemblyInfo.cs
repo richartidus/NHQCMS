@@ -27,5 +27,5 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 // These values are updated via the SetBuildNumber MSBuild task in Nato.Cms.App.Web.
 // These values should NOT be changed here. They should be changed in CommonProperties.targets.
-[assembly: AssemblyVersion("3.12.1.0")]
-[assembly: AssemblyInformationalVersion("3.12.1.0")]
+[assembly: AssemblyVersion("3.12.2.0")]
+[assembly: AssemblyInformationalVersion("3.12.2.0")]
