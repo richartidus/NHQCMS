@@ -74,15 +74,6 @@ jobs:
         command: 'install'
         workingDir: 'TDL CaT CMS/Nato.Cms.App.Web/'
 
-    # SonarCloud
-    - task: SonarCloudPrepare@1
-      inputs:
-        SonarCloud: 'Borwell SonarCloud'
-        organization: 'borwell'
-        scannerMode: 'MSBuild'
-        projectKey: 'NAT007'
-        projectName: 'NATO - CMS'
-
     # Build the solution.
     - task: VSBuild@1
       displayName: Build Solution
@@ -121,11 +112,6 @@ jobs:
         platform: '$(buildPlatform)'
         configuration: '$(buildConfiguration)'
 
-    # Analyze and publish SonarCloud.
-    - task: SonarCloudAnalyze@1
-    - task: SonarCloudPublish@1
-      inputs:
-        pollingTimeoutSec: '300'
 
     # Publish artifacts
     - task: PublishBuildArtifacts@1
