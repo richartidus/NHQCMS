@@ -212,7 +212,7 @@ The CMS requires an IIS server to be configured:
 
 1. Right-click the CMS App Web pool and select 'Stop' (if available), then 'Recycle…', then 'Start'.
 
-1. Go to the Sites page and select the CMS App Web site. In the actions side bar click 'Stop' (if available), then 'Start'.
+1. Go to the Sites page and select your site. In the actions side bar click 'Stop' (if available), then 'Start'.
 
 1. Ensure that the IIS server trusts the SharePoint servers SSL certificate (if using HTTPS) by opening Internet Explorer and navigate to the SharePoint Team Site created previously. Ensure that no certificate warnings were shown when navigating to the site. If there was a certificate warning the server must be configured to trust the certificate used by the SharePoint site.
 
@@ -228,7 +228,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to install the 'Nato.Cms.App.Web.deploy': ```Nato.Cms.App.Web.deploy.cmd /y```
 
-1. Open the IIS Manager, then 'Sites' and the right click on the 'CMS App Web' and click 'Explore'
+1. Open the IIS Manager, then 'Sites' and the right click on your website and click 'Explore'
 
 1. Rename the 'Private.ConnectionStrings.config.sample' to 'Private.ConnectionStrings.config'. Then open the file in a text editor and modify the following values:
     - ```CMS_DB_SERVER``` The server name of the SQL server hosting the CMS database instance
@@ -254,11 +254,11 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to encrypt the connectionStrings section of the web.config file:
 
-    ```aspnet_regiis -pe "connectionStrings" -site "CMS App Web" -app "/"```
+    ```aspnet_regiis -pe "connectionStrings" -site "Your Website Here" -app "/"```
 
 1. Run the following command to encrypt the appSettings section of the web.config file:
 
-    ```aspnet_regiis -pe "appSettings" -site "CMS App Web" -app "/"```
+    ```aspnet_regiis -pe "appSettings" -site "Your Website Here" -app "/"```
 
 1. Run the following command to restart the IIS site:
 
@@ -325,13 +325,13 @@ On the first IIS application instance, please perform the following steps to ens
 
     `aspnet_regsql -ssadd -S CMS_DB_SERVER -sstype p -U DOMAIN\CMS_Account -P PASSWORD`
 
-1. Open `IIS Manager`, select the 'CMS App Web' site and then click on `Advanced Settings...` in the right-hand context menu.
+1. Open `IIS Manager`, select your site and then click on `Advanced Settings...` in the right-hand context menu.
 
 1. In the `ID` field, set the value to a number (eg: 8000) and then click `OK` to confirm. Note this number, as we will need to use the same number on the other instances.
 
 1. Under the `ASP.NET` header, click on `Machine Key` and untick the `Automatically generate at runtime` and `Generate a unique key for each application` for both the `Validation key` and `Decryption key` settings. Then click `Generate Keys` in the right-hand context menu and then click `Apply`. Note the `Validation key` and `Decryption key` values, as we will need to use the same values on the other instances.
 
-1. Select the 'CMS App Web' site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
+1. Select your site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
 
 1. Run the following command to restart the IIS site:
 
@@ -339,13 +339,13 @@ On the first IIS application instance, please perform the following steps to ens
 
 On the other IIS application instances, please perform the following steps to ensure load balancing works correctly:
 
-1. Open `IIS Manager`, select the 'CMS App Web' site and then click on `Advanced Settings...` in the right-hand context menu.
+1. Open `IIS Manager`, select your site and then click on `Advanced Settings...` in the right-hand context menu.
 
 1. In the `ID` field, set the value to the same number set on the first instance (eg: 8000) and then click `OK` to confirm.
 
 1. Under the `ASP.NET` header, click on `Machine Key` and untick the `Automatically generate at runtime` and `Generate a unique key for each application` for both the `Validation key` and `Decryption key` settings. Then set the `Validation key` and `Decryption key` values using the first instance details and then click `Apply`.
 
-1. Select the 'CMS App Web' site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
+1. Select your site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
 
 1. Run the following command to restart the IIS site:
 
@@ -389,11 +389,11 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to upgrade the 'Nato.Cms.App.Web.deploy': ```Nato.Cms.App.Web.deploy.cmd /y```
 
-1. Open the IIS Manager, then 'Sites' and then click on the 'CMS App Web' site. In the `Features View` in the center of the screen check the `IIS` section for a `URL Rewrite` option. If the option is missing, install the [Microsoft URL Rewrite extension](http://www.iis.net/downloads/microsoft/url-rewrite). Once installed close and re-open IIS Manager.
+1. Open the IIS Manager, then 'Sites' and then click on your site. In the `Features View` in the center of the screen check the `IIS` section for a `URL Rewrite` option. If the option is missing, install the [Microsoft URL Rewrite extension](http://www.iis.net/downloads/microsoft/url-rewrite). Once installed close and re-open IIS Manager.
 
 1. [Ensure .NET Framework 4.8 is installed](https://docs.microsoft.com/en-us/dotnet/framework/migration-guide/how-to-determine-which-versions-are-installed). If not then install the [.NET Framework 4.8 Runtime](https://dotnet.microsoft.com/download/dotnet-framework/net48).
 
-1. In IIS Manager click 'Sites' and then right click on the 'CMS App Web' and click 'Explore'
+1. In IIS Manager click 'Sites' and then right click on your site and click 'Explore'
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
     - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
@@ -410,7 +410,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to encrypt the appSettings section of the web.config file:
 
-    ```aspnet_regiis -pe "appSettings" -site "CMS App Web" -app "/"```
+    ```aspnet_regiis -pe "appSettings" -site "Your Website Here" -app "/"```
 
 1. Run the following command to restart the IIS site:
 
@@ -426,11 +426,11 @@ If the CMS application is setup behind a load balancer, you will need to reconfi
 
 For each IIS application instances, please perform the following steps to ensure load balancing works correctly:
 
-1. Open `IIS Manager`, select the 'CMS App Web' site.
+1. Open `IIS Manager`, select your site.
 
 1. Under the `ASP.NET` header, click on `Machine Key` and untick the `Automatically generate at runtime` and `Generate a unique key for each application` for both the `Validation key` and `Decryption key` settings. Then set the `Validation key` and `Decryption key` values using the first instance details and then click `Apply`.
 
-1. Select the 'CMS App Web' site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
+1. Select your site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
 
 1. Run the following command to restart the IIS site:
 
@@ -466,7 +466,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to rollback the 'Nato.Cms.App.Web.deploy': ```Nato.Cms.App.Web.deploy.cmd /y```
 
-1. Open the IIS Manager, then 'Sites' and the right click on the 'CMS App Web' and click 'Explore'
+1. Open the IIS Manager, then 'Sites' and the right click on your site and click 'Explore'
 
 1. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
     - ```ROOT_URL``` The URL to the root of the web application. This must not include the trailing slash (e.g. `https://customers.borwell.com/nato/cms`)
@@ -483,7 +483,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 1. Run the following command to encrypt the appSettings section of the web.config file:
 
-    ```aspnet_regiis -pe "appSettings" -site "CMS App Web" -app "/"```
+    ```aspnet_regiis -pe "appSettings" -site "Your Website Here" -app "/"```
 
 1. Run the following command to restart the IIS site:
 
@@ -501,11 +501,11 @@ If the CMS application is setup behind a load balancer, you will need to reconfi
 
 For each IIS application instances, please perform the following steps to ensure load balancing works correctly:
 
-1. Open `IIS Manager`, select the 'CMS App Web' site.
+1. Open `IIS Manager`, select your site.
 
 1. Under the `ASP.NET` header, click on `Machine Key` and untick the `Automatically generate at runtime` and `Generate a unique key for each application` for both the `Validation key` and `Decryption key` settings. Then set the `Validation key` and `Decryption key` values using the first instance details and then click `Apply`.
 
-1. Select the 'CMS App Web' site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
+1. Select your site. Under the `ASP.NET` header, click on `Session State` and choose the `SQL Server` option. Set the `Connection string` value to `Data Source=CMS_DB_SERVER; Integrated Security=True` and then click `Apply`.
 
 1. Run the following command to restart the IIS site:
 
