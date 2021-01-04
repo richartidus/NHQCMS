@@ -55,6 +55,11 @@
     </div>
 }
 
+<div id="searchHelper" class="alert-info text-center hidden">
+    <p>Search has returned 0 results.</p>
+    <p>Retry search using <a class="alert-link" href="@Url.Action("Search", "MeetingDocumentSearch", new { groupId = Model.GroupId })">Meeting Documents</a>?</p>
+</div>
+
 <table id="resultsTable" class="table table-hover table-middle">
     <thead>
         <tr>
@@ -118,7 +123,15 @@
             /// <param name="data" type="Object">The data to update the table with.</param>
 
             dataTableResults.clear();
-            dataTableResults.rows.add(data);
+            if (data.length == 0) {
+                if ($("#searchHelper").hasClass("hidden")) {
+                    $("#searchHelper").removeClass("hidden");
+                }
+            }
+            else {
+                $("#searchHelper").addClass("hidden");
+                dataTableResults.rows.add(data);
+            }
             dataTableResults.draw();
         }
 
