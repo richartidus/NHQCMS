@@ -244,6 +244,7 @@
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\DeleteUserController.cs" />
+    <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Extensions\AssignNewUserContextExtensions.cs" />
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
@@ -253,9 +254,11 @@
     <Compile Include="Models\BackgroundTasks\DeleteUserBackgroundTaskViewModel.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\DocumentCategory.cs" />
     <Compile Include="Models\DocumentGeneration\GroupListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\DocumentListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\IndexViewModel.cs" />
+    <Compile Include="Models\AllDocumentSearchViewModel.cs" />
     <Compile Include="Models\Editors\OptionalMultipleChoiceSelectListModel.cs" />
     <Compile Include="Models\Documents\ImsSupplementViewModelFactory.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleListViewModel.cs" />
@@ -862,6 +865,7 @@
     <Content Include="Views\Shared\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\OptionalMultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\CloseMeeting\_UpdateRecordActionItemModal.cshtml" />
+    <Content Include="Views\DocumentSearch\DocumentSearch.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
