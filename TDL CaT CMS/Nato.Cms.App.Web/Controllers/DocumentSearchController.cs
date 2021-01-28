@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -146,7 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .GetPublished<Paper>(group, meetingDocumentSpecification, propertiesToEagerLoad, true);
             }
 
-            return results = results.Count() > 1 ? results.Concat(meetingDocuments.Select(ConvertToSearchHitViewModel)) :
+            return results = results != null ? results.Concat(meetingDocuments.Select(ConvertToSearchHitViewModel)) :
                 meetingDocuments.Select(ConvertToSearchHitViewModel);
         }
 
@@ -174,7 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .GetPublished<Document>(group, otherDocumentSpecification, propertiesToEagerLoad, true);
             }
 
-            return results = results.Count() > 1 ? results.Concat(otherDocuments.Select(ConvertToSearchHitViewModel)) :
+            return results = results != null ? results.Concat(otherDocuments.Select(ConvertToSearchHitViewModel)) :
                 otherDocuments.Select(ConvertToSearchHitViewModel);
         }
 
