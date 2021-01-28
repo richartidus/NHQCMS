@@ -48,7 +48,7 @@
                     </div>
                 </div>
             </div>
-            <div id="categorySearchHelper" class="hidden">
+            <div id="category-search-assistant" class="hidden">
                 <div class="col-md-2"></div>
                 <div class="alert-info text-center col-md-10">
                     <p>Try expanding your search by selecting a different category</p>
@@ -94,7 +94,7 @@
                     </div>
                 </div>
             </div>
-            <div id="groupSearchHelper" class="hidden">
+            <div id="group-search-assistant" class="hidden">
                 <div class="col-md-2"></div>
                 <div class="alert-info text-center col-md-10">
                     <p>Try expanding your search by deselecting current group only</p>
@@ -212,30 +212,30 @@
             dataTableResults.clear();
             if (data.length == 0) {
                 if ($("#DocumentCategoryId").val() != "") {
-                    if ($("#categorySearchHelper").hasClass("hidden")) {
-                        $("#categorySearchHelper").removeClass("hidden");
+                    if ($("#category-search-assistant").hasClass("hidden")) {
+                        $("#category-search-assistant").removeClass("hidden");
                     }
                 }
                 else {
-                    if (!$("#categorySearchHelper").hasClass("hidden")) {
-                        $("#categorySearchHelper").addClass("hidden");
+                    if (!$("#category-search-assistant").hasClass("hidden")) {
+                        $("#category-search-assistant").addClass("hidden");
                     }
                 }
 
                 if ($("#CurrentGroupOnly").is(':checked')) {
-                    if ($("#groupSearchHelper").hasClass("hidden")) {
-                        $("#groupSearchHelper").removeClass("hidden");
+                    if ($("#group-search-assistant").hasClass("hidden")) {
+                        $("#group-search-assistant").removeClass("hidden");
                     }
                 }
                 else {
-                    if (!$("#groupSearchHelper").hasClass("hidden")) {
-                        $("#groupSearchHelper").addClass("hidden");
+                    if (!$("#group-search-assistant").hasClass("hidden")) {
+                        $("#group-search-assistant").addClass("hidden");
                     }
                 }
             }
             else {
-                $("#categorySearchHelper").addClass("hidden");
-                $("#groupSearchHelper").addClass("hidden");
+                $("#category-search-assistant").addClass("hidden");
+                $("#group-search-assistant").addClass("hidden");
                 dataTableResults.rows.add(data);
             }
             dataTableResults.draw();
