@@ -79,27 +79,47 @@ namespace Nato.Cms.App.Web.Controllers
             ViewModel = criteria;
             SetGroup(criteria);
 
-            var specification = BuildSearchSpecificationFromViewModel();
+            var specification = default(SpecificationBuilder<TDocument>);
 
-            var retrievedDocuments = default(IEnumerable<TDocument>);
+            var multipleCategories = false;
 
-            var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-            if (propertiesToEagerLoad == string.Empty)
+            if (criteria.GetType() == typeof(AllDocumentSearchViewModel))
             {
-                retrievedDocuments = GetRepository<TDocument>()
-                    .GetPublished<TDocument>(Group, specification, noTracking: true);
+                var viewmodel = criteria as AllDocumentSearchViewModel;
+                if (viewmodel.DocumentCategoryId == null)
+                {
+                    multipleCategories = true;
+                }
+            }
+
+            if (multipleCategories)
+            {
+                return Json(string.Empty);
             }
             else
             {
-                retrievedDocuments = GetRepository<TDocument>()
-                    .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
+                specification = BuildSearchSpecificationFromViewModel();
+
+                var retrievedDocuments = default(IEnumerable<TDocument>);
+
+                var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+                if (propertiesToEagerLoad == string.Empty)
+                {
+                    retrievedDocuments = GetRepository<TDocument>()
+                        .GetPublished<TDocument>(Group, specification, noTracking: true);
+                }
+                else
+                {
+                    retrievedDocuments = GetRepository<TDocument>()
+                        .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
+                }
+
+                retrievedDocuments = SortResults(retrievedDocuments);
+
+                var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
+
+                return Json(results);
             }
-
-            retrievedDocuments = SortResults(retrievedDocuments);
-
-            var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
-
-            return Json(results);
         }
 
         /// <summary>

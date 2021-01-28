@@ -1,0 +1,261 @@
+@model Nato.Cms.App.Web.Models.AllDocumentSearchViewModel
+
+@{
+    ViewBag.Title = string.Format("{0} Documents", Model.GroupName);
+}
+
+@section styles{
+    @Styles.Render("~/Content/DataTables-Bootstrap")
+}
+
+@using (Ajax.BeginForm("GetResults", "DocumentSearch", new AjaxOptions
+{
+    OnBegin = "OnBeginFormAjax",
+    OnSuccess = "UpdateResultsTable",
+    OnComplete = "OnCompleteFormAjax"
+}))
+{
+    @Html.HiddenFor(m => m.GroupId)
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Search Criteria</h3>
+        </div>
+        @*Section One*@
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        @*Section Two*@
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.DocumentCategoryId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(m => m.DocumentCategoryId, Model.DocumentCategories, string.Empty, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div id="categorySearchHelper" class="hidden">
+                <div class="col-md-2"></div>
+                <div class="alert-info text-center col-md-10">
+                    <p>Try expanding your search by selecting a different category</p>
+                </div>
+            </div>
+        </div>
+
+        @*Meeting options*@
+        <div id="meeting-document-criteria" class="panel-body hide">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.MeetingDocumentTypeId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(m => m.MeetingDocumentTypeId, Model.MeetingDocumentTypes, string.Empty, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        @*Other options*@
+        <div id="other-document-criteria" class="panel-body hide">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.OtherDocumentTypeId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(m => m.OtherDocumentTypeId, Model.OtherDocumentTypes, string.Empty, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        @*Section Three*@
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.CurrentGroupOnly, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.CheckBoxFor(m => m.CurrentGroupOnly, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div id="groupSearchHelper" class="hidden">
+                <div class="col-md-2"></div>
+                <div class="alert-info text-center col-md-10">
+                    <p>Try expanding your search by deselecting current group only</p>
+                </div>
+            </div>
+        </div>
+        <div class="panel-footer text-right">
+            <button data-initial="Search" id="search-submit" class="btn btn-primary">Search</button>
+        </div>
+    </div>
+}
+
+<table id="resultsTable" class="table table-hover table-middle">
+    <thead>
+        <tr>
+            <th>Document Number</th>
+            <th>Title</th>
+            <th>Date Submitted</th>
+            <th>Nation</th>
+            <th>Meeting</th>
+            <th>Document Type</th>
+            <th>Classification</th>
+        </tr>
+    </thead>
+</table>
+
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Basic")
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            $.fn.dataTable.moment("DD/MM/YYYY");
+
+            dataTableResults = $("#resultsTable").DataTable({
+                    paging: true,
+                    displayLength: 100,
+                    searching: true,
+                    columns: [
+                        {
+                            "data": "DocumentNumber",
+                            "render": renderHyperLink
+                        },
+                        {
+                            "data": "Title",
+                            "width": "30%"
+                        },
+                        {
+                            "data": "DateSubmitted",
+                            "render": function(data) {
+                                return moment(data).format("DD/MM/YYYY");
+                            }
+                        },
+                        { "data": "SubmittingNation" },
+                        { "data": "MeetingNumber" },
+                        { "data": "DocumentType" },
+                        { "data": "Classification" }
+                    ],
+                    deferRender: true,
+                    order: [0, "asc"]
+                }
+            );
+        });
+
+        $("#DocumentCategoryId").change(function () {
+            switch ($(this).val()) {
+                case "Meeting":
+                    if ($("#meeting-document-criteria").hasClass("hide")) {
+                        $("#meeting-document-criteria").removeClass("hide");
+                    }
+                    if (!$("#other-document-criteria").hasClass("hide")) {
+                        $("#other-document-criteria").addClass("hide");
+                    }
+                    break;
+                case "Other":
+                    if (!$("#meeting-document-criteria").hasClass("hide")) {
+                        $("#meeting-document-criteria").addClass("hide");
+                    }
+                    if ($("#other-document-criteria").hasClass("hide")) {
+                        $("#other-document-criteria").removeClass("hide");
+                    }
+                    break;
+                default:
+                    if (!$("#meeting-document-criteria").hasClass("hide")) {
+                        $("#meeting-document-criteria").addClass("hide");
+                    }
+                    if (!$("#other-document-criteria").hasClass("hide")) {
+                        $("#other-document-criteria").addClass("hide");
+                    }
+                    break;
+            }
+        });
+
+        function renderHyperLink(data, type, row) {
+            /// <summary>Render the hyperlink for the title.</summary>
+            /// <param name="data" type="Object">The data for the current row.</param>
+            /// <param name="type" type="Object">The type of data.</param>
+            /// <param name="row" type="Object">The row the hyperlink is applied to.</param>
+
+            var hyperLinkBase = "@Url.Action("Document", "Documents")";
+
+            return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\" target='_blank'>" + data + "</a>";
+        }
+
+        function UpdateResultsTable(data) {
+            /// <summary>Update the results table with the provided data.</summary>
+            /// <param name="data" type="Object">The data to update the table with.</param>
+
+            dataTableResults.clear();
+            if (data.length == 0) {
+                if ($("#DocumentCategoryId").val() != "") {
+                    if ($("#categorySearchHelper").hasClass("hidden")) {
+                        $("#categorySearchHelper").removeClass("hidden");
+                    }
+                }
+                else {
+                    if (!$("#categorySearchHelper").hasClass("hidden")) {
+                        $("#categorySearchHelper").addClass("hidden");
+                    }
+                }
+
+                if ($("#CurrentGroupOnly").is(':checked')) {
+                    if ($("#groupSearchHelper").hasClass("hidden")) {
+                        $("#groupSearchHelper").removeClass("hidden");
+                    }
+                }
+                else {
+                    if (!$("#groupSearchHelper").hasClass("hidden")) {
+                        $("#groupSearchHelper").addClass("hidden");
+                    }
+                }
+            }
+            else {
+                $("#categorySearchHelper").addClass("hidden");
+                $("#groupSearchHelper").addClass("hidden");
+                dataTableResults.rows.add(data);
+            }
+            dataTableResults.draw();
+        }
+
+        function OnBeginFormAjax() {
+            /// <summary>Once the ajax request has started, set the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), true);
+            setListToProcessing();
+        }
+
+        function OnCompleteFormAjax() {
+            /// <summary>On completion of the ajax request, change the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), false);
+        }
+
+        function setListToProcessing() {
+            /// <summary>Update the data table list to show a single 'Processing' row.</summary>
+
+            var processingRow = "<tr><td style='text-align:center;' colspan='8'>" + ajaxHelpers.getProcessingSpinner() + "</td></tr>";
+
+            dataTableResults.clear().draw();
+            $("#resultsTable").find("tbody").html(processingRow);
+        }
+
+    </script>
+}
