@@ -160,6 +160,12 @@
         });
 
         $("#DocumentCategoryId").change(function () {
+            $("#MeetingId option:selected").prop("selected", false);
+            $("#MeetingId option:first").attr('selected', 'selected');
+            $("#MeetingDocumentTypeId option:selected").prop("selected", false);
+            $("#MeetingDocumentTypeId option:first").attr('selected', 'selected');
+            $("#OtherDocumentTypeId option:selected").prop("selected", false);
+            $("#OtherDocumentTypeId option:first").attr('selected', 'selected');
             switch (Number($(this).val())) {
                 case 1:
                     if ($("#meeting-document-criteria").hasClass("hide")) {
