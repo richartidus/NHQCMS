@@ -1,0 +1,207 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Logging;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for search for all documents.
+    /// </summary>
+    public class DocumentSearchController : CmsController
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DocumentSearchController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for interaction with the database.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public DocumentSearchController(ILogger logger, UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the group the document search is being initiated for.
+        /// </summary>
+        protected Group Group { get; set; }
+
+        /// <summary>
+        /// Gets or sets the view model that will be returned.
+        /// </summary>
+        protected AllDocumentSearchViewModel ViewModel { get; set; }
+
+        /// <summary>
+        /// Gets the name of the main view of the searching.
+        /// </summary>
+        protected string MainSearchViewName => "DocumentSearch";
+
+        /// <summary>
+        /// Gets the name of the main view of the searching.
+        /// </summary>
+        protected string ResultsPartialViewName => "_DocumentsPartial";
+
+        /// <summary>
+        /// Method for returning the main view.
+        /// </summary>
+        /// <param name="groupId">The Id of the group to perform permission checks and build the view model.</param>
+        /// <returns>The main view.</returns>
+        [GroupSideBar("groupId")]
+        public ActionResult Search(int groupId)
+        {
+            PermissionCheck(groupId);
+
+            BuildViewModel(groupId);
+            return View(MainSearchViewName, ViewModel);
+        }
+
+        /// <summary>
+        /// Method for getting the results of the search.
+        /// </summary>
+        /// <param name="criteria">The criteria to search for.</param>
+        /// <returns>The search results of the search performed.</returns>
+        public JsonResult GetResults(AllDocumentSearchViewModel criteria)
+        {
+            return Json(string.Empty);
+        }
+
+        /// <summary>
+        /// Code executed before any public actions (in base class) to check permissions.
+        /// </summary>
+        /// <param name="groupId">The database ID of the group the search is for.</param>
+        private void PermissionCheck(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            RequireCurrentUserHasGroupPermission(group, Permission.DocumentsSearch);
+        }
+
+        /// <summary>
+        /// Sets the group propoerty of the object to the supplied view model.
+        /// </summary>
+        /// <param name="viewModel">The view model used to construct the query.</param>
+        private void SetGroup(AllDocumentSearchViewModel viewModel)
+        {
+            Group = GetRepository<Group>().Get(viewModel.GroupId);
+        }
+
+        /// <summary>
+        /// Returns properties that should be eager loaded as part of the search.
+        /// </summary>
+        /// <returns>The properties that should be eager loaded.</returns>
+        private string GetDocumentPropertiesToEagerLoad()
+        {
+            return "Revisions";
+        }
+
+        /// <summary>
+        /// Populate the view model's specific properties.
+        /// </summary>
+        private void PopulateConcreteViewModelSpecificProperties()
+        {
+            PopulateSearchViewModelSelectLists();
+            PopulateDocumentCategoriesSelectList();
+            PopulateMeetingDocumentTypesSelectList();
+            PopulateOtherDocumentTypesSelectList();
+            SetCurrentGroupOnlyState();
+        }
+
+        /// <summary>
+        /// Set the state of the <see cref="AllDocumentSearchViewModel.CurrentGroupOnly"/>.
+        /// </summary>
+        private void SetCurrentGroupOnlyState()
+        {
+            ViewModel.CurrentGroupOnly = true;
+        }
+
+        /// <summary>
+        /// Builds the view model to be returned.
+        /// </summary>
+        /// <param name="groupId">The Id of the group to build the view model with.</param>
+        private void BuildViewModel(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            ViewModel = new AllDocumentSearchViewModel { GroupId = group.Id, GroupName = group.Name };
+            PopulateConcreteViewModelSpecificProperties();
+        }
+
+        /// <summary>
+        /// Populates the originators select list.
+        /// </summary>
+        private void PopulateOriginatorSelectList()
+        {
+            ViewModel.Originators =
+                new SelectList(
+                    GetRepository<DocumentOwner>().Get().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name),
+                    "Id",
+                    "Name");
+        }
+
+        /// <summary>
+        /// Populates the select lists common to all search view models.
+        /// </summary>
+        private void PopulateSearchViewModelSelectLists()
+        {
+            PopulateOriginatorSelectList();
+            PopulateMeetingSelectList();
+        }
+
+        /// <summary>
+        /// Populates the meeting select list.
+        /// </summary>
+        private void PopulateMeetingSelectList()
+        {
+            var group = GetRepository<Group>().Get(ViewModel.GroupId);
+            ViewModel.Meetings =
+                new SelectList(
+                    group.GetAllOpenAndClosedMeetings(),
+                    "Id",
+                    "Number");
+        }
+
+        /// <summary>
+        /// Populate the <see cref="AllDocumentSearchViewModel.MeetingDocumentTypes"/> select list with the available <see cref="DocumentType"/>s.
+        /// </summary>
+        private void PopulateDocumentCategoriesSelectList()
+        {
+            var documentCategories = new List<DocumentCategory> { new DocumentCategory(1, "Meeting"), new DocumentCategory(2, "Other") };
+            ViewModel.DocumentCategories =
+                new SelectList(
+                    documentCategories,
+                    "Id",
+                    "Name");
+        }
+
+        /// <summary>
+        /// Populate the <see cref="AllDocumentSearchViewModel.MeetingDocumentTypes"/> select list with the available <see cref="DocumentType"/>s.
+        /// </summary>
+        private void PopulateMeetingDocumentTypesSelectList()
+        {
+            ViewModel.MeetingDocumentTypes =
+                new SelectList(
+                    GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof(PaperDocumentType)),
+                    "Id",
+                    "Name");
+        }
+
+        /// <summary>
+        /// Populate the <see cref="AllDocumentSearchViewModel.OtherDocumentTypes"/> select list with the available <see cref="DocumentType"/>s.
+        /// </summary>
+        private void PopulateOtherDocumentTypesSelectList()
+        {
+            var documentTypes = GetRepository<DocumentType>()
+                .Get()
+                .Where(type =>
+                    type.GetType() == typeof(GeneralDocumentType)
+                    || type.GetType() == typeof(ImsDocumentType));
+
+            ViewModel.OtherDocumentTypes = new SelectList(documentTypes, "Id", "Name");
+        }
+    }
+}
