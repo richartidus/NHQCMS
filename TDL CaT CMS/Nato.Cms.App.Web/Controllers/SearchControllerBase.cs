@@ -79,47 +79,27 @@ namespace Nato.Cms.App.Web.Controllers
             ViewModel = criteria;
             SetGroup(criteria);
 
-            var specification = default(SpecificationBuilder<TDocument>);
+            var specification = BuildSearchSpecificationFromViewModel();
 
-            var multipleCategories = false;
+            var retrievedDocuments = default(IEnumerable<TDocument>);
 
-            if (criteria.GetType() == typeof(AllDocumentSearchViewModel))
+            var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+            if (propertiesToEagerLoad == string.Empty)
             {
-                var viewmodel = criteria as AllDocumentSearchViewModel;
-                if (viewmodel.DocumentCategoryId == null)
-                {
-                    multipleCategories = true;
-                }
-            }
-
-            if (multipleCategories)
-            {
-                return Json(string.Empty);
+                retrievedDocuments = GetRepository<TDocument>()
+                    .GetPublished<TDocument>(Group, specification, noTracking: true);
             }
             else
             {
-                specification = BuildSearchSpecificationFromViewModel();
-
-                var retrievedDocuments = default(IEnumerable<TDocument>);
-
-                var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-                if (propertiesToEagerLoad == string.Empty)
-                {
-                    retrievedDocuments = GetRepository<TDocument>()
-                        .GetPublished<TDocument>(Group, specification, noTracking: true);
-                }
-                else
-                {
-                    retrievedDocuments = GetRepository<TDocument>()
-                        .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
-                }
-
-                retrievedDocuments = SortResults(retrievedDocuments);
-
-                var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
-
-                return Json(results);
+                retrievedDocuments = GetRepository<TDocument>()
+                    .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
             }
+
+            retrievedDocuments = SortResults(retrievedDocuments);
+
+            var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
+
+            return Json(results);
         }
 
         /// <summary>
