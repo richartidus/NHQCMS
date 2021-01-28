@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -271,6 +271,7 @@ namespace Nato.Cms.App.Web.Controllers
                         ? document.GetLatestPublishedRevision().ApprovedDate.Value.Date
                         : DateTime.MinValue,
                 DocumentType = document.Type.Name,
+                MeetingNumber = null,
                 SubmittingNation = document.Originator.Abbreviation,
                 Classification = document.GetLatestPublishedRevision().Classification.Name
             };

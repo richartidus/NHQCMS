@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets or sets the number of the <see cref="Meeting"/>.
         /// </summary>
         [DisplayName("Meeting Number")]
-        public int MeetingNumber { get; set; }
+        public int? MeetingNumber { get; set; }
 
         /// <summary>
         /// Gets or sets the classification of the Document.
