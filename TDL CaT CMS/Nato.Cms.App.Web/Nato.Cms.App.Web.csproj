@@ -244,7 +244,6 @@
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\DeleteUserController.cs" />
-    <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Extensions\AssignNewUserContextExtensions.cs" />
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
