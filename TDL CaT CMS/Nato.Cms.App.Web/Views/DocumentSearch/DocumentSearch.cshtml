@@ -160,8 +160,8 @@
         });
 
         $("#DocumentCategoryId").change(function () {
-            switch ($(this).val()) {
-                case "Meeting":
+            switch (Number($(this).val())) {
+                case 1:
                     if ($("#meeting-document-criteria").hasClass("hide")) {
                         $("#meeting-document-criteria").removeClass("hide");
                     }
@@ -169,7 +169,7 @@
                         $("#other-document-criteria").addClass("hide");
                     }
                     break;
-                case "Other":
+                case 2:
                     if (!$("#meeting-document-criteria").hasClass("hide")) {
                         $("#meeting-document-criteria").addClass("hide");
                     }
