@@ -17,94 +17,72 @@
 {
     @Html.HiddenFor(m => m.GroupId)
 
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-            <h3 class="panel-title">Search Criteria</h3>
-        </div>
-        @*Section One*@
-        <div class="panel-body">
-            <div class="form-horizontal">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
-                    </div>
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Search Criteria</h3>
+    </div>
+    @*Section One*@
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
                 </div>
             </div>
-        </div>
-        @*Section Two*@
-        <div class="panel-body">
-            <div class="form-horizontal">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.DocumentCategoryId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(m => m.DocumentCategoryId, Model.DocumentCategories, string.Empty, new { @class = "form-control" })
-                    </div>
+            <div class="form-group">
+                @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
                 </div>
             </div>
-            <div id="category-search-assistant" class="hidden">
-                <div class="col-md-2"></div>
-                <div class="alert-info text-center col-md-10">
-                    <p>Try expanding your search by selecting a different category</p>
-                </div>
-            </div>
-        </div>
-
-        @*Meeting options*@
-        <div id="meeting-document-criteria" class="panel-body hide">
-            <div class="form-horizontal">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.MeetingDocumentTypeId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(m => m.MeetingDocumentTypeId, Model.MeetingDocumentTypes, string.Empty, new { @class = "form-control" })
-                    </div>
-                </div>
-            </div>
-        </div>
-        @*Other options*@
-        <div id="nato-document-criteria" class="panel-body hide">
-            <div class="form-horizontal">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.OtherDocumentTypeId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.DropDownListFor(m => m.OtherDocumentTypeId, Model.OtherDocumentTypes, string.Empty, new { @class = "form-control" })
-                    </div>
-                </div>
-            </div>
-        </div>
-        @*Section Three*@
-        <div class="panel-body">
-            <div class="form-horizontal">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.CurrentGroupOnly, new { @class = "control-label col-md-2" })
-                    <div class="col-md-10">
-                        @Html.CheckBoxFor(m => m.CurrentGroupOnly, new { @class = "form-control" })
-                    </div>
-                </div>
-            </div>
-            <div id="group-search-assistant" class="hidden">
-                <div class="col-md-2"></div>
-                <div class="alert-info text-center col-md-10">
-                    <p>Try expanding your search by deselecting current group only</p>
-                </div>
-            </div>
-        </div>
-        <div class="panel-footer text-right">
-            <button data-initial="Search" id="search-submit" class="btn btn-primary">Search</button>
         </div>
     </div>
+    @*Section Two*@
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="form-group">
+                @Html.LabelFor(m => m.TypeId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.TypeId, Model.Types, string.Empty, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*Meeting options*@
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="form-group">
+                @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*Section Three*@
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="form-group">
+                @Html.LabelFor(m => m.CurrentGroupOnly, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.CheckBoxFor(m => m.CurrentGroupOnly, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+        <div id="group-search-assistant" class="hidden">
+            <div class="col-md-2"></div>
+            <div class="alert-info text-center col-md-10">
+                <p>Try expanding your search by deselecting current group only</p>
+            </div>
+        </div>
+    </div>
+    <div class="panel-footer text-right">
+        <button data-initial="Search" id="search-submit" class="btn btn-primary">Search</button>
+    </div>
+</div>
 }
 
 <table id="resultsTable" class="table table-hover table-middle">
@@ -159,37 +137,30 @@
             );
         });
 
-        $("#DocumentCategoryId").change(function () {
-            $("#MeetingId option:selected").prop("selected", false);
-            $("#MeetingId option:first").attr('selected', 'selected');
-            $("#MeetingDocumentTypeId option:selected").prop("selected", false);
-            $("#MeetingDocumentTypeId option:first").attr('selected', 'selected');
-            $("#OtherDocumentTypeId option:selected").prop("selected", false);
-            $("#OtherDocumentTypeId option:first").attr('selected', 'selected');
-            switch (Number($(this).val())) {
-                case 1:
-                    if ($("#meeting-document-criteria").hasClass("hide")) {
-                        $("#meeting-document-criteria").removeClass("hide");
-                    }
-                    if (!$("#nato-document-criteria").hasClass("hide")) {
-                        $("#nato-document-criteria").addClass("hide");
-                    }
+        $("#MeetingId").change(function () {
+            if ($(this).val() != "") {
+                var label = $('#TypeId :selected').parent().attr('label');
+                switch (label) {
+                    case "Meeting":
+                        break;
+                    case "NATO":
+                        $("#TypeId").val(0);
+                        break;
+                    default:
+                        break;
+                }               
+            }
+        });
+
+        $("#TypeId").change(function () {
+            var label = $('#TypeId :selected').parent().attr('label');
+            switch (label) {
+                case "Meeting":
                     break;
-                case 2:
-                    if (!$("#meeting-document-criteria").hasClass("hide")) {
-                        $("#meeting-document-criteria").addClass("hide");
-                    }
-                    if ($("#nato-document-criteria").hasClass("hide")) {
-                        $("#nato-document-criteria").removeClass("hide");
-                    }
+                case "NATO":
+                    $("#MeetingId").val(0);
                     break;
                 default:
-                    if (!$("#meeting-document-criteria").hasClass("hide")) {
-                        $("#meeting-document-criteria").addClass("hide");
-                    }
-                    if (!$("#nato-document-criteria").hasClass("hide")) {
-                        $("#nato-document-criteria").addClass("hide");
-                    }
                     break;
             }
         });

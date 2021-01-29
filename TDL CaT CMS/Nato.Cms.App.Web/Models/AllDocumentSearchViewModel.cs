@@ -16,36 +16,14 @@ namespace Nato.Cms.App.Web.Models
         public bool CurrentGroupOnly { get; set; }
 
         /// <summary>
-        /// Gets or sets the selected Document Category for the search view.
-        /// </summary>
-        [DisplayName("Category")]
-        public int? DocumentCategoryId { get; set; }
-
-        /// <summary>
-        /// Gets or sets a list of Document Categories for the search view.
-        /// </summary>
-        public SelectList DocumentCategories { get; set; }
-
-        /// <summary>
         /// Gets or sets the selected Meeting Document type for the search view.
         /// </summary>
         [DisplayName("Type")]
-        public int? MeetingDocumentTypeId { get; set; }
+        public int? TypeId { get; set; }
 
         /// <summary>
         /// Gets or sets the available Meeting Document types for the search view.
         /// </summary>
-        public SelectList MeetingDocumentTypes { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected Other Document type for the search view.
-        /// </summary>
-        [DisplayName("Type")]
-        public int? OtherDocumentTypeId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the available Other Document types for the search view.
-        /// </summary>
-        public SelectList OtherDocumentTypes { get; set; }
+        public IEnumerable<SelectListItem> Types { get; set; }
     }
 }
