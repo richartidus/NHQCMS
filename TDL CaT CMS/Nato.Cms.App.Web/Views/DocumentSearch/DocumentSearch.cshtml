@@ -74,7 +74,7 @@
             </div>
         </div>
         @*Other options*@
-        <div id="other-document-criteria" class="panel-body hide">
+        <div id="nato-document-criteria" class="panel-body hide">
             <div class="form-horizontal">
                 <div class="form-group">
                     @Html.LabelFor(m => m.OtherDocumentTypeId, new { @class = "control-label col-md-2" })
@@ -171,24 +171,24 @@
                     if ($("#meeting-document-criteria").hasClass("hide")) {
                         $("#meeting-document-criteria").removeClass("hide");
                     }
-                    if (!$("#other-document-criteria").hasClass("hide")) {
-                        $("#other-document-criteria").addClass("hide");
+                    if (!$("#nato-document-criteria").hasClass("hide")) {
+                        $("#nato-document-criteria").addClass("hide");
                     }
                     break;
                 case 2:
                     if (!$("#meeting-document-criteria").hasClass("hide")) {
                         $("#meeting-document-criteria").addClass("hide");
                     }
-                    if ($("#other-document-criteria").hasClass("hide")) {
-                        $("#other-document-criteria").removeClass("hide");
+                    if ($("#nato-document-criteria").hasClass("hide")) {
+                        $("#nato-document-criteria").removeClass("hide");
                     }
                     break;
                 default:
                     if (!$("#meeting-document-criteria").hasClass("hide")) {
                         $("#meeting-document-criteria").addClass("hide");
                     }
-                    if (!$("#other-document-criteria").hasClass("hide")) {
-                        $("#other-document-criteria").addClass("hide");
+                    if (!$("#nato-document-criteria").hasClass("hide")) {
+                        $("#nato-document-criteria").addClass("hide");
                     }
                     break;
             }

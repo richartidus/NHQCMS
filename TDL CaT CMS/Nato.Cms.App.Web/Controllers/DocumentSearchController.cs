@@ -170,7 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void PopulateDocumentCategoriesSelectList()
         {
-            var documentCategories = new List<DocumentCategory> { new DocumentCategory(1, "Meeting"), new DocumentCategory(2, "Other") };
+            var documentCategories = new List<DocumentCategory> { new DocumentCategory(1, "Meeting"), new DocumentCategory(2, "NATO") };
             ViewModel.DocumentCategories =
                 new SelectList(
                     documentCategories,
