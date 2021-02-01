@@ -140,28 +140,16 @@
         $("#MeetingId").change(function () {
             if ($(this).val() != "") {
                 var label = $('#TypeId :selected').parent().attr('label');
-                switch (label) {
-                    case "Meeting":
-                        break;
-                    case "NATO":
-                        $("#TypeId").val(0);
-                        break;
-                    default:
-                        break;
-                }               
+                if (label === "NATO") {
+                    $("#TypeId").val(0);
+                }           
             }
         });
 
         $("#TypeId").change(function () {
             var label = $('#TypeId :selected').parent().attr('label');
-            switch (label) {
-                case "Meeting":
-                    break;
-                case "NATO":
-                    $("#MeetingId").val(0);
-                    break;
-                default:
-                    break;
+            if (label === "NATO") {
+                $("#MeetingId").val(0);
             }
         });
 
