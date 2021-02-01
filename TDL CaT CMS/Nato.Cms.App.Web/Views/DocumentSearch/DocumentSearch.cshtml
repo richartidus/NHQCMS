@@ -21,7 +21,7 @@
     <div class="panel-heading">
         <h3 class="panel-title">Search Criteria</h3>
     </div>
-    @*Section One*@
+    @*Main Section*@
     <div class="panel-body">
         <div class="form-horizontal">
             <div class="form-group">
@@ -36,11 +36,12 @@
                     @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
                 </div>
             </div>
-        </div>
-    </div>
-    @*Section Two*@
-    <div class="panel-body">
-        <div class="form-horizontal">
+            <div class="form-group">
+                @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
+                </div>
+            </div>
             <div class="form-group">
                 @Html.LabelFor(m => m.TypeId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
@@ -53,35 +54,17 @@
                     <p>Try expanding your search by selecting a different category</p>
                 </div>
             </div>
-        </div>
-    </div>
-
-    @*Meeting options*@
-    <div class="panel-body">
-        <div class="form-horizontal">
-            <div class="form-group">
-                @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
-                </div>
-            </div>
-        </div>
-    </div>
-
-    @*Section Three*@
-    <div class="panel-body">
-        <div class="form-horizontal">
             <div class="form-group">
                 @Html.LabelFor(m => m.CurrentGroupOnly, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.CheckBoxFor(m => m.CurrentGroupOnly, new { @class = "form-control" })
                 </div>
             </div>
-        </div>
-        <div id="group-search-assistant" class="hidden">
-            <div class="col-md-2"></div>
-            <div class="alert-info text-center col-md-10">
-                <p>Try expanding your search by deselecting current group only</p>
+            <div id="group-search-assistant" class="hidden">
+                <div class="col-md-2"></div>
+                <div class="alert-info text-center col-md-10">
+                    <p>Try expanding your search by deselecting current group only</p>
+                </div>
             </div>
         </div>
     </div>
