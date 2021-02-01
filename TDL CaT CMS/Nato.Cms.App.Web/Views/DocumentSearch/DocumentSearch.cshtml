@@ -16,6 +16,7 @@
 }))
 {
     @Html.HiddenFor(m => m.GroupId)
+    @Html.HiddenFor(m => m.Category)
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -148,7 +149,11 @@
                 var label = $('#TypeId :selected').parent().attr('label');
                 if (label === "NATO") {
                     $("#TypeId").val(0);
-                }           
+                }
+                $("#Category").val("Meeting");
+            }
+            else {
+                $("#Category").val(label);
             }
         });
 
@@ -157,6 +162,7 @@
             if (label === "NATO") {
                 $("#MeetingId").val(0);
             }
+            $("#Category").val(label);
         });
 
         function renderHyperLink(data, type, row) {

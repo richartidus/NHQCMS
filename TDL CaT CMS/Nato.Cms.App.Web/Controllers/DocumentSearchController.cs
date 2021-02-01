@@ -80,12 +80,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 PermissionCheck(criteria.GroupId);
 
-                if (criteria.DocumentCategoryId == 1 || criteria.DocumentCategoryId == null)
+                if (criteria.Category == "Meeting" || criteria.Category == null)
                 {
                     results = GetResultsForMeetingDocuments(Group, propertiesToEagerLoad, results);
                 }
 
-                if (criteria.DocumentCategoryId == 2 || criteria.DocumentCategoryId == null)
+                if (criteria.Category == "NATO" || criteria.Category == null)
                 {
                     results = GetResultsForOtherDocuments(Group, propertiesToEagerLoad, results);
                 }
@@ -97,12 +97,12 @@ namespace Nato.Cms.App.Web.Controllers
 
                 foreach (var group in groups)
                 {
-                    if (criteria.DocumentCategoryId == 1 || criteria.DocumentCategoryId == null)
+                    if (criteria.Category == "Meeting" || criteria.Category == null)
                     {
                         results = GetResultsForMeetingDocuments(group, propertiesToEagerLoad, results);
                     }
 
-                    if (criteria.DocumentCategoryId == 2 || criteria.DocumentCategoryId == null)
+                    if (criteria.Category == "NATO" || criteria.Category == null)
                     {
                         results = GetResultsForOtherDocuments(group, propertiesToEagerLoad, results);
                     }
@@ -207,9 +207,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="specificationBuilder">The builder to add specification to.</param>
         private void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Document> specificationBuilder)
         {
-            if (ViewModel.OtherDocumentTypeId != null)
+            if (ViewModel.TypeId != null)
             {
-                specificationBuilder.AddAnd(document => document.Type.Id == ViewModel.OtherDocumentTypeId);
+                specificationBuilder.AddAnd(document => document.Type.Id == ViewModel.TypeId);
             }
             else
             {
@@ -225,9 +225,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="specificationBuilder">The builder to add specification to.</param>
         private void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Paper> specificationBuilder)
         {
-            if (ViewModel.MeetingDocumentTypeId != null)
+            if (ViewModel.TypeId != null)
             {
-                specificationBuilder.AddAnd(p => p.Type.Id == ViewModel.MeetingDocumentTypeId);
+                specificationBuilder.AddAnd(p => p.Type.Id == ViewModel.TypeId);
             }
         }
 
@@ -353,7 +353,6 @@ namespace Nato.Cms.App.Web.Controllers
         private void PopulateConcreteViewModelSpecificProperties()
         {
             PopulateSearchViewModelSelectLists();
-            PopulateDocumentCategoriesSelectList();
             PopulateMeetingDocumentTypesSelectList();
             PopulateOtherDocumentTypesSelectList();
             SetCurrentGroupOnlyState();

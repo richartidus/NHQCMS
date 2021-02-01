@@ -10,6 +10,11 @@ namespace Nato.Cms.App.Web.Models
     public class AllDocumentSearchViewModel : SearchViewModelBase<DocumentSearchHitViewModel>
     {
         /// <summary>
+        /// Gets or sets the name of the Category.
+        /// </summary>
+        public string Category { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether to search Current Group Only for the search view.
         /// </summary>
         [DisplayName("Search current group only")]
