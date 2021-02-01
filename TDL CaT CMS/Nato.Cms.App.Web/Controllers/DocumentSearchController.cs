@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -413,42 +413,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populate the <see cref="AllDocumentSearchViewModel.MeetingDocumentTypes"/> select list with the available <see cref="DocumentType"/>s.
-        /// </summary>
-        private void PopulateDocumentCategoriesSelectList()
-        {
-            var documentCategories = new List<DocumentCategory> { new DocumentCategory(1, "Meeting"), new DocumentCategory(2, "Other") };
-            ViewModel.DocumentCategories =
-                new SelectList(
-                    documentCategories,
-                    "Id",
-                    "Name");
-        }
-
-        /// <summary>
-        /// Populate the <see cref="AllDocumentSearchViewModel.MeetingDocumentTypes"/> select list with the available <see cref="DocumentType"/>s.
+        /// Populate the <see cref="AllDocumentSearchViewModel.Types"/> select list with the available Meeting <see cref="DocumentType"/>s.
         /// </summary>
         private void PopulateMeetingDocumentTypesSelectList()
         {
-            ViewModel.MeetingDocumentTypes =
-                new SelectList(
-                    GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof(PaperDocumentType)),
-                    "Id",
-                    "Name");
+            var group = new SelectListGroup() { Name = "Meeting" };
+
+            var documentTypes = GetRepository<DocumentType>().Get()
+                .Where(t => t.GetType() == typeof(PaperDocumentType))
+                .Select(i => new SelectListItem() { Value = $"{i.Id}", Text = $"{i.Name}", Group = group });
+
+            ViewModel.Types = documentTypes;
         }
 
         /// <summary>
-        /// Populate the <see cref="AllDocumentSearchViewModel.OtherDocumentTypes"/> select list with the available <see cref="DocumentType"/>s.
+        /// Populate the <see cref="AllDocumentSearchViewModel.Types"/> select list with the available NATO <see cref="DocumentType"/>s.
         /// </summary>
         private void PopulateOtherDocumentTypesSelectList()
         {
+            var group = new SelectListGroup() { Name = "NATO" };
+
             var documentTypes = GetRepository<DocumentType>()
                 .Get()
                 .Where(type =>
                     type.GetType() == typeof(GeneralDocumentType)
-                    || type.GetType() == typeof(ImsDocumentType));
+                    || type.GetType() == typeof(ImsDocumentType))
+                    .Select(i => new SelectListItem() { Value = $"{i.Id}", Text = $"{i.Name}", Group = group });
 
-            ViewModel.OtherDocumentTypes = new SelectList(documentTypes, "Id", "Name");
+            ViewModel.Types = ViewModel.Types.Concat(documentTypes);
         }
     }
 }
