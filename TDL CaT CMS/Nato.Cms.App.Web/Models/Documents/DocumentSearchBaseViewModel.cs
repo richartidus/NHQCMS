@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets or sets the Meeting that the document was initially submitted at.
         /// </summary>
         [DisplayName("Meeting")]
-        public int MeetingSubmittedAtId { get; set; }
+        public int? MeetingSubmittedAtId { get; set; }
 
         /// <summary>
         /// Gets or sets the number of the <see cref="Meeting"/>.
