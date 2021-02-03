@@ -66,6 +66,12 @@
                     <p>Try expanding your search by deselecting current group only</p>
                 </div>
             </div>
+            <div id="groups-dropdown" class="form-group hidden">
+                @Html.LabelFor(m => m.Groups, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+                </div>
+            </div>
         </div>
     </div>
     <div class="panel-footer text-right">
@@ -140,6 +146,15 @@
             if (label === "NATO") {
                 $("#MeetingId").val(0);
             }
+        });
+
+        $("#CurrentGroupOnly").change(function () {
+            if ($("#groups-dropdown").hasClass("hidden")) {
+                $("#groups-dropdown").removeClass("hidden");
+            }
+            else {
+                $("#groups-dropdown").addClass("hidden");
+            }            
         });
 
         function renderHyperLink(data, type, row) {
