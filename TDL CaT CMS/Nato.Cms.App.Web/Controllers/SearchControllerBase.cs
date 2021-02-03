@@ -77,30 +77,101 @@ namespace Nato.Cms.App.Web.Controllers
             PermissionCheck(criteria.GroupId);
 
             ViewModel = criteria;
-            SetGroup(criteria);
 
-            var specification = BuildSearchSpecificationFromViewModel();
+            var allDocumentViewModel = ViewModel as AllDocumentSearchViewModel;
 
-            var retrievedDocuments = default(IEnumerable<TDocument>);
+            var results = default(IEnumerable<TSearchHit>);
 
-            var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-            if (propertiesToEagerLoad == string.Empty)
+            if ( allDocumentViewModel != null ? allDocumentViewModel.CurrentGroupOnly : true)
             {
-                retrievedDocuments = GetRepository<TDocument>()
-                    .GetPublished<TDocument>(Group, specification, noTracking: true);
+                SetGroup(criteria);
+
+                var specification = BuildSearchSpecificationFromViewModel();
+
+                var retrievedDocuments = default(IEnumerable<TDocument>);
+
+                var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+                if (propertiesToEagerLoad == string.Empty)
+                {
+                    retrievedDocuments = GetRepository<TDocument>()
+                        .GetPublished<TDocument>(Group, specification, noTracking: true);
+                }
+                else
+                {
+                    retrievedDocuments = GetRepository<TDocument>()
+                        .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
+                }
+
+                retrievedDocuments = SortResults(retrievedDocuments);
+
+                results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
             }
             else
             {
-                retrievedDocuments = GetRepository<TDocument>()
-                    .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
+                var currentUser = GetCurrentUser();
+                var groups = currentUser.GetActiveGroups();
+
+                foreach (var group in groups)
+                {
+                    var specification = BuildSearchSpecificationFromViewModel();
+
+                    var retrievedDocuments = default(IEnumerable<TDocument>);
+
+                    var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+                    if (propertiesToEagerLoad == string.Empty)
+                    {
+                        retrievedDocuments = GetRepository<TDocument>()
+                            .GetPublished<TDocument>(group, specification, noTracking: true);
+                    }
+                    else
+                    {
+                        retrievedDocuments = GetRepository<TDocument>()
+                            .GetPublished<TDocument>(group, specification, propertiesToEagerLoad, true);
+                    }
+
+                    retrievedDocuments = SortResults(retrievedDocuments);
+
+                    results = results.Concat(retrievedDocuments.Select(ConvertToSearchHitViewModel));
+                }
             }
-
-            retrievedDocuments = SortResults(retrievedDocuments);
-
-            var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
 
             return Json(results);
         }
+
+        ///// <summary>
+        ///// Method for getting the results of the search.
+        ///// </summary>
+        ///// <param name="criteria">The criteria to search for.</param>
+        ///// <returns>The search results of the search performed.</returns>
+        //public virtual JsonResult GetResults1(TViewModel criteria)
+        //{
+        //    PermissionCheck(criteria.GroupId);
+
+        //    ViewModel = criteria;
+        //    SetGroup(criteria);
+
+        //    var specification = BuildSearchSpecificationFromViewModel();
+
+        //    var retrievedDocuments = default(IEnumerable<TDocument>);
+
+        //    var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+        //    if (propertiesToEagerLoad == string.Empty)
+        //    {
+        //        retrievedDocuments = GetRepository<TDocument>()
+        //            .GetPublished<TDocument>(Group, specification, noTracking: true);
+        //    }
+        //    else
+        //    {
+        //        retrievedDocuments = GetRepository<TDocument>()
+        //            .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
+        //    }
+
+        //    retrievedDocuments = SortResults(retrievedDocuments);
+
+        //    var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
+
+        //    return Json(results);
+        //}
 
         /// <summary>
         /// Sets the group propoerty of the object to the supplied view model.

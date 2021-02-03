@@ -39,75 +39,6 @@ namespace Nato.Cms.App.Web.Controllers
         protected override string ResultsPartialViewName => "_DocumentsPartial";
 
         /// <summary>
-        /// Method for getting the results of the search.
-        /// </summary>
-        /// <param name="criteria">The criteria to search for.</param>
-        /// <returns>The search results of the search performed.</returns>
-        public override JsonResult GetResults(AllDocumentSearchViewModel criteria)
-        {
-            PermissionCheck(criteria.GroupId);
-
-            ViewModel = criteria;
-
-            var results = default(IEnumerable<DocumentSearchHitViewModel>);
-
-            if (criteria.CurrentGroupOnly)
-            {
-                SetGroup(criteria);
-
-                var specification = BuildSearchSpecificationFromViewModel();
-
-                var retrievedDocuments = default(IEnumerable<Document>);
-
-                var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-                if (propertiesToEagerLoad == string.Empty)
-                {
-                    retrievedDocuments = GetRepository<Document>()
-                        .GetPublished<Document>(Group, specification, noTracking: true);
-                }
-                else
-                {
-                    retrievedDocuments = GetRepository<Document>()
-                        .GetPublished<Document>(Group, specification, propertiesToEagerLoad, true);
-                }
-
-                retrievedDocuments = SortResults(retrievedDocuments);
-
-                results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
-            }
-            else
-            {
-                var currentUser = GetCurrentUser();
-                var groups = currentUser.GetActiveGroups();
-
-                foreach (var group in groups)
-                {
-                    var specification = BuildSearchSpecificationFromViewModel();
-
-                    var retrievedDocuments = default(IEnumerable<Document>);
-
-                    var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-                    if (propertiesToEagerLoad == string.Empty)
-                    {
-                        retrievedDocuments = GetRepository<Document>()
-                            .GetPublished<Document>(group, specification, noTracking: true);
-                    }
-                    else
-                    {
-                        retrievedDocuments = GetRepository<Document>()
-                            .GetPublished<Document>(group, specification, propertiesToEagerLoad, true);
-                    }
-
-                    retrievedDocuments = SortResults(retrievedDocuments);
-
-                    results = results.Concat(retrievedDocuments.Select(ConvertToSearchHitViewModel));
-                }
-            }
-
-            return Json(results);
-        }
-
-        /// <summary>
         /// Builds specification to search for documents in database.
         /// </summary>
         /// <param name="specificationBuilder">The builder to add specification to.</param>
@@ -125,6 +56,18 @@ namespace Nato.Cms.App.Web.Controllers
 
                 specificationBuilder.AddOr(
                     document => document.Group.Id == ViewModel.GroupId && document is Paper);
+            }
+        }
+
+        /// <summary>
+        /// Builds specification to search for papers in database.
+        /// </summary>
+        /// <param name="specificationBuilder">The builder to add specification to.</param>
+        private void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Paper> specificationBuilder)
+        {
+            if (ViewModel.TypeId != null)
+            {
+                specificationBuilder.AddAnd(p => p.Type.Id == ViewModel.TypeId);
             }
         }
 
