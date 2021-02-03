@@ -90,12 +90,12 @@ namespace Nato.Cms.App.Web.Controllers
                     if (propertiesToEagerLoad == string.Empty)
                     {
                         retrievedDocuments = GetRepository<Document>()
-                            .GetPublished<Document>(Group, specification, noTracking: true);
+                            .GetPublished<Document>(group, specification, noTracking: true);
                     }
                     else
                     {
                         retrievedDocuments = GetRepository<Document>()
-                            .GetPublished<Document>(Group, specification, propertiesToEagerLoad, true);
+                            .GetPublished<Document>(group, specification, propertiesToEagerLoad, true);
                     }
 
                     retrievedDocuments = SortResults(retrievedDocuments);
