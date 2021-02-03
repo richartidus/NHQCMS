@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var results = default(IEnumerable<TSearchHit>);
 
-            if ( allDocumentViewModel != null ? allDocumentViewModel.CurrentGroupOnly : true)
+            if (allDocumentViewModel != null ? allDocumentViewModel.CurrentGroupOnly : true)
             {
                 SetGroup(criteria);
 
@@ -103,8 +103,21 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 retrievedDocuments = SortResults(retrievedDocuments);
+                if (allDocumentViewModel.MeetingId != null)
+                {
+                    results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
 
-                results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
+                    if (results as IEnumerable<DocumentSearchHitViewModel> != null)
+                    {
+                        var documentSearchHitViewModels = (IEnumerable<DocumentSearchHitViewModel>)results;
+                        results = (IEnumerable<TSearchHit>)documentSearchHitViewModels
+                            .Where(d => d.MeetingSubmittedAtId == allDocumentViewModel.MeetingId);
+                    }
+                }
+                else
+                {
+                    results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
+                }
             }
             else
             {
@@ -131,7 +144,21 @@ namespace Nato.Cms.App.Web.Controllers
 
                     retrievedDocuments = SortResults(retrievedDocuments);
 
-                    results = results.Concat(retrievedDocuments.Select(ConvertToSearchHitViewModel));
+                    if (allDocumentViewModel.MeetingId != null)
+                    {
+                        results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
+
+                        if (results as IEnumerable<DocumentSearchHitViewModel> != null)
+                        {
+                            var documentSearchHitViewModels = (IEnumerable<DocumentSearchHitViewModel>)results;
+                            results = results.Concat((IEnumerable<TSearchHit>)documentSearchHitViewModels
+                                .Where(d => d.MeetingSubmittedAtId == allDocumentViewModel.MeetingId));
+                        }
+                    }
+                    else
+                    {
+                        results = results.Concat(retrievedDocuments.Select(ConvertToSearchHitViewModel));
+                    }
                 }
             }
 
