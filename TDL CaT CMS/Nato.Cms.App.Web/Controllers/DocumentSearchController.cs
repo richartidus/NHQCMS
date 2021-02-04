@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -61,7 +61,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model that has been sent as a query.</param>
         protected override void SetGroup(AllDocumentSearchViewModel viewModel)
         {
-            return Json(string.Empty);
             if (viewModel.TypeId.HasValue)
             {
                 var requestedDocumentType = GetRepository<DocumentType>().Get(viewModel.TypeId.Value);
@@ -127,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (isPaper)
             {
-                documentSearchHitViewModel.MeetingNumber = 
+                documentSearchHitViewModel.MeetingNumber =
                     document.GetLatestPublishedRevision().Meeting.Number;
                 documentSearchHitViewModel.MeetingSubmittedAtId =
                     document.GetLatestPublishedRevision().Meeting.Id;
@@ -198,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
                     groups,
                     "Id",
                     "Name",
-                    groups.Where(g => g.Id == ViewModel.GroupId ));
+                    groups.Where(g => g.Id == ViewModel.GroupId));
         }
 
         /// <summary>
