@@ -15,8 +15,6 @@
     OnComplete = "OnCompleteFormAjax"
 }))
 {
-    @Html.HiddenFor(m => m.GroupId)
-
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Search Criteria</h3>
@@ -69,7 +67,7 @@
             <div id="groups-dropdown" class="form-group hidden">
                 @Html.LabelFor(m => m.Groups, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.DropDownListFor(m => m.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+                    @Html.DropDownListFor(m => m.GroupId, Model.Groups, new { @class = "form-control" })
                 </div>
             </div>
         </div>
@@ -154,7 +152,7 @@
             }
             else {
                 $("#groups-dropdown").addClass("hidden");
-                $("#GroupId").val(1);
+                $("#GroupId").val($("#GroupId option:first").val());
             }            
         });
 

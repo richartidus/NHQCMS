@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
@@ -8,7 +6,6 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -143,7 +140,8 @@ namespace Nato.Cms.App.Web.Controllers
                 new SelectList(
                     groups,
                     "Id",
-                    "Name");
+                    "Name",
+                    groups.Where(g => g.Id == ViewModel.GroupId ));
         }
 
         /// <summary>
