@@ -21,6 +21,11 @@ namespace Nato.Cms.App.Web.Models
         public bool CurrentGroupOnly { get; set; }
 
         /// <summary>
+        /// Gets or sets the selected Group Id for the search view.
+        /// </summary>
+        public int? SelectedGroupId { get; set; }
+
+        /// <summary>
         /// Gets or sets the Groups.
         /// </summary>
         [DisplayName("Group")]

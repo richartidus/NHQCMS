@@ -61,12 +61,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model that has been sent as a query.</param>
         protected override void SetGroup(AllDocumentSearchViewModel viewModel)
         {
+            if (viewModel.SelectedGroupId != null)
+            {
+                Group = GetRepository<Group>().Get((int)viewModel.SelectedGroupId);
+            }
+
             if (viewModel.TypeId.HasValue)
             {
                 var requestedDocumentType = GetRepository<DocumentType>().Get(viewModel.TypeId.Value);
                 if (requestedDocumentType.GetType() != typeof(ImsDocumentType))
                 {
-                    Group = GetRepository<Group>().Get(viewModel.GroupId);
+                    if (viewModel.SelectedGroupId != null)
+                    {
+                        Group = GetRepository<Group>().Get((int)viewModel.SelectedGroupId);
+                    }
+                    else
+                    {
+                        Group = GetRepository<Group>().Get(viewModel.GroupId);
+                    }
                 }
             }
         }
@@ -90,6 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateMeetingDocumentTypesSelectList();
             PopulateOtherDocumentTypesSelectList();
             SetCurrentGroupOnlyState();
+            PopulateGroupsSelectList();
         }
 
         /// <summary>
@@ -171,6 +184,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void SetCurrentGroupOnlyState()
         {
             ViewModel.CurrentGroupOnly = true;
+            ViewModel.SelectedGroupId = ViewModel.GroupId;
         }
 
         /// <summary>
@@ -196,8 +210,7 @@ namespace Nato.Cms.App.Web.Controllers
                 new SelectList(
                     groups,
                     "Id",
-                    "Name",
-                    groups.Where(g => g.Id == ViewModel.GroupId));
+                    "Name");
         }
 
         /// <summary>
