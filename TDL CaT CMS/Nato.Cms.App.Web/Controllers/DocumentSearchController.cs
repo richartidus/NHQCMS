@@ -61,6 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model that has been sent as a query.</param>
         protected override void SetGroup(AllDocumentSearchViewModel viewModel)
         {
+            return Json(string.Empty);
             if (viewModel.TypeId.HasValue)
             {
                 var requestedDocumentType = GetRepository<DocumentType>().Get(viewModel.TypeId.Value);
@@ -182,6 +183,22 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(groupId);
             ViewModel = new AllDocumentSearchViewModel { GroupId = group.Id, GroupName = group.Name };
             PopulateConcreteViewModelSpecificProperties();
+        }
+
+        /// <summary>
+        /// Populates the originators select list.
+        /// </summary>
+        private void PopulateGroupsSelectList()
+        {
+            var currentUser = GetCurrentUser();
+            var groups = currentUser.GetActiveGroups();
+
+            ViewModel.Groups =
+                new SelectList(
+                    groups,
+                    "Id",
+                    "Name",
+                    groups.Where(g => g.Id == ViewModel.GroupId ));
         }
 
         /// <summary>

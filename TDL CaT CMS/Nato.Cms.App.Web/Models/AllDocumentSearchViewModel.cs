@@ -21,6 +21,12 @@ namespace Nato.Cms.App.Web.Models
         public bool CurrentGroupOnly { get; set; }
 
         /// <summary>
+        /// Gets or sets the Groups.
+        /// </summary>
+        [DisplayName("Group")]
+        public SelectList Groups { get; set; }
+
+        /// <summary>
         /// Gets or sets the selected Meeting Document type for the search view.
         /// </summary>
         [DisplayName("Type")]
