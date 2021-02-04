@@ -2,13 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -57,18 +55,58 @@ namespace Nato.Cms.App.Web.Controllers
                 specificationBuilder.AddOr(
                     document => document.Group.Id == ViewModel.GroupId && document is Paper);
             }
+
+            if (ViewModel.MeetingId != null)
+            {
+                specificationBuilder.AddAnd(
+                    document => document.GetLatestPublishedRevision().Meeting.Id == ViewModel.MeetingId && document is Paper);
+            }
         }
 
         /// <summary>
-        /// Builds specification to search for papers in database.
+        /// Set the <see cref="Group"/> being used in the query.
         /// </summary>
-        /// <param name="specificationBuilder">The builder to add specification to.</param>
-        private void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Paper> specificationBuilder)
+        /// <param name="viewModel">View model that has been sent as a query.</param>
+        protected override void SetGroup(AllDocumentSearchViewModel viewModel)
         {
-            if (ViewModel.TypeId != null)
+            if (viewModel.TypeId.HasValue)
             {
-                specificationBuilder.AddAnd(p => p.Type.Id == ViewModel.TypeId);
+                var requestedDocumentType = GetRepository<DocumentType>().Get(viewModel.TypeId.Value);
+                if (requestedDocumentType.GetType() != typeof(ImsDocumentType))
+                {
+                    Group = GetRepository<Group>().Get(viewModel.GroupId);
+                }
             }
+        }
+
+        /// <summary>
+        /// Code executed before any public actions (in base class) to check permissions.
+        /// </summary>
+        /// <param name="groupId">The database ID of the group the search is for.</param>
+        protected override void PermissionCheck(int groupId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            RequireCurrentUserHasGroupPermission(group, Permission.DocumentsSearch);
+        }
+
+        /// <summary>
+        /// Populate the view model's specific properties.
+        /// </summary>
+        protected override void PopulateConcreteViewModelSpecificProperties()
+        {
+            PopulateSearchViewModelSelectLists();
+            PopulateMeetingDocumentTypesSelectList();
+            PopulateOtherDocumentTypesSelectList();
+            SetCurrentGroupOnlyState();
+        }
+
+        /// <summary>
+        /// Returns properties that should be eager loaded as part of the search.
+        /// </summary>
+        /// <returns>The properties that should be eager loaded.</returns>
+        protected override string GetDocumentPropertiesToEagerLoad()
+        {
+            return "Revisions";
         }
 
         /// <summary>
@@ -104,36 +142,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns properties that should be eager loaded as part of the search.
-        /// </summary>
-        /// <returns>The properties that should be eager loaded.</returns>
-        protected override string GetDocumentPropertiesToEagerLoad()
-        {
-            return "Revisions";
-        }
-
-        /// <summary>
-        /// Code executed before any public actions (in base class) to check permissions.
-        /// </summary>
-        /// <param name="groupId">The database ID of the group the search is for.</param>
-        protected override void PermissionCheck(int groupId)
-        {
-            var group = GetRepository<Group>().Get(groupId);
-            RequireCurrentUserHasGroupPermission(group, Permission.DocumentsSearch);
-        }
-
-        /// <summary>
-        /// Populate the view model's specific properties.
-        /// </summary>
-        protected override void PopulateConcreteViewModelSpecificProperties()
-        {
-            PopulateSearchViewModelSelectLists();
-            PopulateMeetingDocumentTypesSelectList();
-            PopulateOtherDocumentTypesSelectList();
-            SetCurrentGroupOnlyState();
-        }
-
-        /// <summary>
         /// Sort the results of a query.
         /// </summary>
         /// <param name="results">The results to sort.</param>
@@ -144,12 +152,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Sets the group propoerty of the object to the supplied view model.
+        /// Populate the <see cref="DocumentSearchViewModel.Types"/> select list with the available <see cref="DocumentType"/>s.
         /// </summary>
-        /// <param name="viewModel">The view model used to construct the query.</param>
-        protected override void SetGroup(AllDocumentSearchViewModel viewModel)
+        private void PopulateDocumentTypesSelectList()
         {
-            Group = GetRepository<Group>().Get(viewModel.GroupId);
+            var documentTypes = GetRepository<DocumentType>()
+                .Get()
+                .Where(type =>
+                    type.GetType() == typeof(GeneralDocumentType)
+                    || type.GetType() == typeof(ImsDocumentType));
+
+            ViewModel.Types = new SelectList(documentTypes, "Id", "Name");
         }
 
         /// <summary>
