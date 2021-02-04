@@ -77,128 +77,30 @@ namespace Nato.Cms.App.Web.Controllers
             PermissionCheck(criteria.GroupId);
 
             ViewModel = criteria;
+            SetGroup(criteria);
 
-            var allDocumentViewModel = ViewModel as AllDocumentSearchViewModel;
+            var specification = BuildSearchSpecificationFromViewModel();
 
-            var results = default(IEnumerable<TSearchHit>);
+            var retrievedDocuments = default(IEnumerable<TDocument>);
 
-            if (allDocumentViewModel != null ? allDocumentViewModel.CurrentGroupOnly : true)
+            var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+            if (propertiesToEagerLoad == string.Empty)
             {
-                SetGroup(criteria);
-
-                var specification = BuildSearchSpecificationFromViewModel();
-
-                var retrievedDocuments = default(IEnumerable<TDocument>);
-
-                var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-                if (propertiesToEagerLoad == string.Empty)
-                {
-                    retrievedDocuments = GetRepository<TDocument>()
-                        .GetPublished<TDocument>(Group, specification, noTracking: true);
-                }
-                else
-                {
-                    retrievedDocuments = GetRepository<TDocument>()
-                        .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
-                }
-
-                retrievedDocuments = SortResults(retrievedDocuments);
-                if (allDocumentViewModel.MeetingId != null)
-                {
-                    results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
-
-                    if (results as IEnumerable<DocumentSearchHitViewModel> != null)
-                    {
-                        var documentSearchHitViewModels = (IEnumerable<DocumentSearchHitViewModel>)results;
-                        results = (IEnumerable<TSearchHit>)documentSearchHitViewModels
-                            .Where(d => d.MeetingSubmittedAtId == allDocumentViewModel.MeetingId);
-                    }
-                }
-                else
-                {
-                    results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
-                }
+                retrievedDocuments = GetRepository<TDocument>()
+                    .GetPublished<TDocument>(Group, specification, noTracking: true);
             }
             else
             {
-                var currentUser = GetCurrentUser();
-                var groups = currentUser.GetActiveGroups();
-
-                foreach (var group in groups)
-                {
-                    var specification = BuildSearchSpecificationFromViewModel();
-
-                    var retrievedDocuments = default(IEnumerable<TDocument>);
-
-                    var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-                    if (propertiesToEagerLoad == string.Empty)
-                    {
-                        retrievedDocuments = GetRepository<TDocument>()
-                            .GetPublished<TDocument>(group, specification, noTracking: true);
-                    }
-                    else
-                    {
-                        retrievedDocuments = GetRepository<TDocument>()
-                            .GetPublished<TDocument>(group, specification, propertiesToEagerLoad, true);
-                    }
-
-                    retrievedDocuments = SortResults(retrievedDocuments);
-
-                    if (allDocumentViewModel.MeetingId != null)
-                    {
-                        results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
-
-                        if (results as IEnumerable<DocumentSearchHitViewModel> != null)
-                        {
-                            var documentSearchHitViewModels = (IEnumerable<DocumentSearchHitViewModel>)results;
-                            results = results.Concat((IEnumerable<TSearchHit>)documentSearchHitViewModels
-                                .Where(d => d.MeetingSubmittedAtId == allDocumentViewModel.MeetingId));
-                        }
-                    }
-                    else
-                    {
-                        results = results.Concat(retrievedDocuments.Select(ConvertToSearchHitViewModel));
-                    }
-                }
+                retrievedDocuments = GetRepository<TDocument>()
+                    .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
             }
+
+            retrievedDocuments = SortResults(retrievedDocuments);
+
+            var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
 
             return Json(results);
         }
-
-        ///// <summary>
-        ///// Method for getting the results of the search.
-        ///// </summary>
-        ///// <param name="criteria">The criteria to search for.</param>
-        ///// <returns>The search results of the search performed.</returns>
-        //public virtual JsonResult GetResults1(TViewModel criteria)
-        //{
-        //    PermissionCheck(criteria.GroupId);
-
-        //    ViewModel = criteria;
-        //    SetGroup(criteria);
-
-        //    var specification = BuildSearchSpecificationFromViewModel();
-
-        //    var retrievedDocuments = default(IEnumerable<TDocument>);
-
-        //    var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-        //    if (propertiesToEagerLoad == string.Empty)
-        //    {
-        //        retrievedDocuments = GetRepository<TDocument>()
-        //            .GetPublished<TDocument>(Group, specification, noTracking: true);
-        //    }
-        //    else
-        //    {
-        //        retrievedDocuments = GetRepository<TDocument>()
-        //            .GetPublished<TDocument>(Group, specification, propertiesToEagerLoad, true);
-        //    }
-
-        //    retrievedDocuments = SortResults(retrievedDocuments);
-
-        //    var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
-
-        //    return Json(results);
-        //}
 
         /// <summary>
         /// Sets the group propoerty of the object to the supplied view model.
