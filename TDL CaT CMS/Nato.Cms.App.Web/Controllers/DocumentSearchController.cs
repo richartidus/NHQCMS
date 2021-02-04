@@ -50,16 +50,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 specificationBuilder.AddAnd(
                     document => document is ImsDocument
-                    || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument));
-
-                specificationBuilder.AddOr(
-                    document => document.Group.Id == ViewModel.GroupId && document is Paper);
-            }
-
-            if (ViewModel.MeetingId != null)
-            {
-                specificationBuilder.AddAnd(
-                    document => document.GetLatestPublishedRevision().Meeting.Id == ViewModel.MeetingId && document is Paper);
+                    || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument)
+                    || (document.Group.Id == ViewModel.GroupId && document is Paper));
             }
         }
 
@@ -152,7 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (ViewModel.MeetingId != null)
             {
-                results = 
+                results =
                     results.Where(r => r.GetLatestPublishedRevision().Meeting.Id == ViewModel.MeetingId);
             }
 
