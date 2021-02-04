@@ -116,9 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View model, constructed from a <see cref="Paper"/>.</returns>
         protected override DocumentSearchHitViewModel ConvertToSearchHitViewModel(Document document)
         {
-            var meeting = document.GetLatestPublishedRevision().Meeting;
-
-            return new DocumentSearchHitViewModel()
+            var documentSearchHitViewModel = new DocumentSearchHitViewModel()
             {
                 Id = document.Id,
                 Title = document.Title,
@@ -128,17 +126,21 @@ namespace Nato.Cms.App.Web.Controllers
                         ? document.GetLatestPublishedRevision().ApprovedDate.Value.Date
                         : DateTime.MinValue,
                 DocumentType = document.Type.Name,
-                MeetingNumber =
-                    document.GetLatestPublishedRevision().Meeting != null
-                        ? meeting.Number
-                        : (int?)null,
-                MeetingSubmittedAtId =
-                    document.GetLatestPublishedRevision().Meeting != null
-                        ? meeting.Id
-                        : (int?)null,
                 SubmittingNation = document.Originator.Abbreviation,
                 Classification = document.GetLatestPublishedRevision().Classification.Name
             };
+
+            var isPaper = document as Paper != null;
+
+            if (isPaper)
+            {
+                documentSearchHitViewModel.MeetingNumber = 
+                    document.GetLatestPublishedRevision().Meeting.Number;
+                documentSearchHitViewModel.MeetingSubmittedAtId =
+                    document.GetLatestPublishedRevision().Meeting.Id;
+            }
+
+            return documentSearchHitViewModel;
         }
 
         /// <summary>
@@ -148,6 +150,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Sorted query results.</returns>
         protected override IEnumerable<Document> SortResults(IEnumerable<Document> results)
         {
+            if (ViewModel.MeetingId != null)
+            {
+                results = 
+                    results.Where(r => r.GetLatestPublishedRevision().Meeting.Id == ViewModel.MeetingId);
+            }
+
             return results;
         }
 
