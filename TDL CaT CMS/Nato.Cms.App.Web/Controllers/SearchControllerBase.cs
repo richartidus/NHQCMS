@@ -214,7 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Adds specification criteria common to all searches to the builder.
         /// </summary>
         /// <param name="specificationBuilder">The builder to add common specifications to.</param>
-        private void AddCommonSpecificationsToBuilder(SpecificationBuilder<TDocument> specificationBuilder)
+        protected virtual void AddCommonSpecificationsToBuilder(SpecificationBuilder<TDocument> specificationBuilder)
         {
             if (!string.IsNullOrEmpty(ViewModel.Title))
             {
