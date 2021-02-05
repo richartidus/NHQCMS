@@ -37,6 +37,22 @@ namespace Nato.Cms.App.Web.Controllers
         protected override string ResultsPartialViewName => "_DocumentsPartial";
 
         /// <summary>
+        /// Method for getting the results of the search.
+        /// </summary>
+        /// <param name="criteria">The criteria to search for.</param>
+        /// <returns>The search results of the search performed.</returns>
+        public JsonResult GetMeetingIdsForGroup(int groupId)
+        {
+            var group = GetRepository<Group>().Get(ViewModel.GroupId);
+            var meetings =
+                new SelectList(
+                    group.GetAllOpenAndClosedMeetings(),
+                    "Id",
+                    "Number");
+            return Json(meetings);
+        }
+
+        /// <summary>
         /// Adds specification criteria common to all searches to the builder.
         /// </summary>
         /// <param name="specificationBuilder">The builder to add common specifications to.</param>
