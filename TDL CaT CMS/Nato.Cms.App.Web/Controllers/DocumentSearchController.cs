@@ -142,7 +142,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (isPaper)
             {
-                documentSearchHitViewModel.MeetingNumber = 
+                documentSearchHitViewModel.MeetingNumber =
                     document.GetLatestPublishedRevision().Meeting.Number;
                 documentSearchHitViewModel.MeetingSubmittedAtId =
                     document.GetLatestPublishedRevision().Meeting.Id;
