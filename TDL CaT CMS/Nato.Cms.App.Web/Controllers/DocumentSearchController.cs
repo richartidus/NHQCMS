@@ -48,10 +48,20 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                specificationBuilder.AddAnd(
+                if (ViewModel.CurrentGroupOnly)
+                {
+                    specificationBuilder.AddAnd(
                     document => document is ImsDocument
                     || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument)
                     || (document.Group.Id == ViewModel.GroupId && document is Paper));
+                }
+                else
+                {
+                    specificationBuilder.AddAnd(
+                    document => document is ImsDocument
+                    || (document.Group.Id == ViewModel.SelectedGroupId && document is GeneralDocument)
+                    || (document.Group.Id == ViewModel.SelectedGroupId && document is Paper));
+                }
             }
         }
 
@@ -68,6 +78,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Group = GetRepository<Group>().Get(viewModel.GroupId);
                 }
+            }
+
+            if (viewModel.CurrentGroupOnly == false)
+            {
+                Group = GetRepository<Group>().Get((int)viewModel.SelectedGroupId);
             }
         }
 
@@ -89,6 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateSearchViewModelSelectLists();
             PopulateMeetingDocumentTypesSelectList();
             PopulateOtherDocumentTypesSelectList();
+            PopulateGroupsSelectList();
             SetCurrentGroupOnlyState();
         }
 
@@ -171,6 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void SetCurrentGroupOnlyState()
         {
             ViewModel.CurrentGroupOnly = true;
+            ViewModel.SelectedGroupId = ViewModel.GroupId;
         }
 
         /// <summary>
@@ -187,6 +204,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Populates the originators select list.
         /// </summary>
+        private void PopulateGroupsSelectList()
+        {
+            var currentUser = GetCurrentUser();
+            var groups = currentUser.GetActiveGroups();
+
+            ViewModel.Groups =
+                new SelectList(
+                    groups,
+                    "Id",
+                    "Name");
+        }
+
+        /// <summary>
+        /// Populates the originators select list.
+        /// </summary>
         private void PopulateOriginatorSelectList()
         {
             ViewModel.Originators =
@@ -194,28 +226,6 @@ namespace Nato.Cms.App.Web.Controllers
                     GetRepository<DocumentOwner>().Get().OrderBy(o => o.GetType().Name).ThenBy(o => o.Name),
                     "Id",
                     "Name");
-        }
-
-        /// <summary>
-        /// Populates the select lists common to all search view models.
-        /// </summary>
-        private void PopulateSearchViewModelSelectLists()
-        {
-            PopulateOriginatorSelectList();
-            PopulateMeetingSelectList();
-        }
-
-        /// <summary>
-        /// Populates the meeting select list.
-        /// </summary>
-        private void PopulateMeetingSelectList()
-        {
-            var group = GetRepository<Group>().Get(ViewModel.GroupId);
-            ViewModel.Meetings =
-                new SelectList(
-                    group.GetAllOpenAndClosedMeetings(),
-                    "Id",
-                    "Number");
         }
 
         /// <summary>
@@ -233,6 +243,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Populates the meeting select list.
+        /// </summary>
+        private void PopulateMeetingSelectList()
+        {
+            var group = GetRepository<Group>().Get(ViewModel.GroupId);
+            ViewModel.Meetings =
+                new SelectList(
+                    group.GetAllOpenAndClosedMeetings(),
+                    "Id",
+                    "Number");
+        }
+
+        /// <summary>
         /// Populate the <see cref="AllDocumentSearchViewModel.Types"/> select list with the available NATO <see cref="DocumentType"/>s.
         /// </summary>
         private void PopulateOtherDocumentTypesSelectList()
@@ -247,6 +270,15 @@ namespace Nato.Cms.App.Web.Controllers
                     .Select(i => new SelectListItem() { Value = $"{i.Id}", Text = $"{i.Name}", Group = group });
 
             ViewModel.Types = ViewModel.Types.Concat(documentTypes);
+        }
+
+        /// <summary>
+        /// Populates the select lists common to all search view models.
+        /// </summary>
+        private void PopulateSearchViewModelSelectLists()
+        {
+            PopulateOriginatorSelectList();
+            PopulateMeetingSelectList();
         }
     }
 }
