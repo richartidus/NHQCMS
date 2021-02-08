@@ -161,8 +161,8 @@
             }
         });
 
-        $("SelectedGroupId").change(function () {
-            var dropdown = $("SelectedGroupId");
+        $("#SelectedGroupId").change(function () {
+            var dropdown = $("#SelectedGroupId");
             $.getJSON("/DocumentSearch/GetMeetingIdsForGroup", { groupId: dropdown.val() }, function (response) {
                 dropdown.empty();
                 $.each(response, function (index, item) {
