@@ -53,23 +53,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Adds specification criteria common to all searches to the builder.
-        /// </summary>
-        /// <param name="specificationBuilder">The builder to add common specifications to.</param>
-        protected override void AddCommonSpecificationsToBuilder(SpecificationBuilder<Document> specificationBuilder)
-        {
-            if (!string.IsNullOrEmpty(ViewModel.Title))
-            {
-                specificationBuilder.AddAnd(p => p.Title.ToLower().Contains(ViewModel.Title.ToLower()));
-            }
-
-            if (ViewModel.OriginatorId != null)
-            {
-                specificationBuilder.AddAnd(p => p.Originator.Id == ViewModel.OriginatorId);
-            }
-        }
-
-        /// <summary>
         /// Builds specification to search for documents in database.
         /// </summary>
         /// <param name="specificationBuilder">The builder to add specification to.</param>
