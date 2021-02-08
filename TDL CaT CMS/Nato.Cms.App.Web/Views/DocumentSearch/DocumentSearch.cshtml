@@ -162,13 +162,23 @@
         });
 
         $("#SelectedGroupId").change(function () {
-            var dropdown = $("#SelectedGroupId");
-            $.getJSON("/DocumentSearch/GetMeetingIdsForGroup", { groupId: dropdown.val() }, function (response) {
-                dropdown.empty();
-                $.each(response, function (index, item) {
-                    dropdown.append($('<option></option>').text(item.Id).val(item.Number));
+            var selectedGroupId = $("#SelectedGroupId").val();
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("GetMeetingIdsForGroup", "DocumentSearch")?groupId=' + selectedGroupId,
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    cache: false,
+                    success: function (data) {
+                        $("#MeetingId").empty();
+                        if (data != null) {
+                            $('#MeetingId').append(`<option value=""></option>`);
+                            $.each(data, function (key, item) {
+                                $('#MeetingId').append(`<option value="${item.Value}">${item.Text}</option>`);
+                            });
+                        }
+                    }
                 });
-            });
         });
 
         function renderHyperLink(data, type, row) {

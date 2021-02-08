@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The search results of the search performed.</returns>
         public JsonResult GetMeetingIdsForGroup(int groupId)
         {
-            var group = GetRepository<Group>().Get(ViewModel.GroupId);
+            var group = GetRepository<Group>().Get(groupId);
             var meetings =
                 new SelectList(
                     group.GetAllOpenAndClosedMeetings(),
