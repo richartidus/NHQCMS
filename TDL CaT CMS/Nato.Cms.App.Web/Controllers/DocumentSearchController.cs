@@ -42,6 +42,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="specificationBuilder">The builder to add specification to.</param>
         protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Document> specificationBuilder)
         {
+            var currentUser = GetCurrentUser();
+            var groups = currentUser.GetActiveGroups();
+            var arr = groups.Select(g => g.Id).ToArray();
+
             if (ViewModel.TypeId != null)
             {
                 specificationBuilder.AddAnd(document => document.Type.Id == ViewModel.TypeId);
@@ -50,8 +54,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 specificationBuilder.AddAnd(
                     document => document is ImsDocument
-                    || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument)
-                    || (document.Group.Id == ViewModel.GroupId && document is Paper));
+                    //|| (document.Group.Id == ViewModel.GroupId && document is GeneralDocument)
+                    || (arr.Contains(document.Group.Id) && document is GeneralDocument)
+                    //|| (document.Group.Id == ViewModel.GroupId && document is Paper)
+                    || (arr.Contains(document.Group.Id) && document is Paper));
             }
         }
 
