@@ -54,24 +54,6 @@
                     <p>Try expanding your search by selecting a different category</p>
                 </div>
             </div>
-            <div class="form-group">
-                @Html.LabelFor(m => m.CurrentGroupOnly, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.CheckBoxFor(m => m.CurrentGroupOnly, new { @class = "form-control" })
-                </div>
-            </div>
-            <div id="group-search-assistant" class="hidden">
-                <div class="col-md-2"></div>
-                <div class="alert-info text-center col-md-10">
-                    <p>Try expanding your search by deselecting current group only</p>
-                </div>
-            </div>
-            <div id="groups-dropdown" class="form-group hidden">
-                @Html.LabelFor(m => m.SelectedGroupId, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.DropDownListFor(m => m.SelectedGroupId, Model.Groups, new { @class = "form-control" })
-                </div>
-            </div>
         </div>
     </div>
     <div class="panel-footer text-right">
@@ -151,36 +133,6 @@
             }
         });
 
-        $("#CurrentGroupOnly").change(function () {
-            if ($("#groups-dropdown").hasClass("hidden")) {
-                $("#groups-dropdown").removeClass("hidden");
-            }
-            else {
-                $("#groups-dropdown").addClass("hidden");
-                $("#SelectedGroupId").val($("#GroupId").val());
-            }
-        });
-
-        $("#SelectedGroupId").change(function () {
-            var selectedGroupId = $("#SelectedGroupId").val();
-                $.ajax({
-                    type: 'POST',
-                    url: '@Url.Action("GetMeetingIdsForGroup", "DocumentSearch")?groupId=' + selectedGroupId,
-                    contentType: 'application/json; charset=utf-8',
-                    dataType: 'json',
-                    cache: false,
-                    success: function (data) {
-                        $("#MeetingId").empty();
-                        if (data != null) {
-                            $('#MeetingId').append(`<option value=""></option>`);
-                            $.each(data, function (key, item) {
-                                $('#MeetingId').append(`<option value="${item.Value}">${item.Text}</option>`);
-                            });
-                        }
-                    }
-                });
-        });
-
         function renderHyperLink(data, type, row) {
             /// <summary>Render the hyperlink for the title.</summary>
             /// <param name="data" type="Object">The data for the current row.</param>
@@ -208,21 +160,9 @@
                         $("#category-search-assistant").addClass("hidden");
                     }
                 }
-
-                if ($("#CurrentGroupOnly").is(':checked')) {
-                    if ($("#group-search-assistant").hasClass("hidden")) {
-                        $("#group-search-assistant").removeClass("hidden");
-                    }
-                }
-                else {
-                    if (!$("#group-search-assistant").hasClass("hidden")) {
-                        $("#group-search-assistant").addClass("hidden");
-                    }
-                }
             }
             else {
                 $("#category-search-assistant").addClass("hidden");
-                $("#group-search-assistant").addClass("hidden");
                 dataTableResults.rows.add(data);
             }
             dataTableResults.draw();

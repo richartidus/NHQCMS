@@ -38,84 +38,6 @@ namespace Nato.Cms.App.Web.Controllers
         protected override string ResultsPartialViewName => "_DocumentsPartial";
 
         /// <summary>
-        /// Method for getting the results of the search.
-        /// </summary>
-        /// <param name="criteria">The criteria to search for.</param>
-        /// <returns>The search results of the search performed.</returns>
-        public JsonResult GetMeetingIdsForGroup(int groupId)
-        {
-            var group = GetRepository<Group>().Get(groupId);
-            var meetings =
-                new SelectList(
-                    group.GetAllOpenAndClosedMeetings(),
-                    "Id",
-                    "Number");
-            return Json(meetings);
-        }
-
-        /// <summary>
-        /// Method for getting the results of the search.
-        /// </summary>
-        /// <param name="criteria">The criteria to search for.</param>
-        /// <returns>The search results of the search performed.</returns>
-        public override JsonResult GetResults(AllDocumentSearchViewModel criteria)
-        {
-            PermissionCheck(criteria.GroupId);
-
-            ViewModel = criteria;
-            SetGroup(criteria);
-
-            var retrievedDocuments = default(IEnumerable<Document>);
-
-            if (criteria.SelectedGroupId == null)
-            {
-                var currentUser = GetCurrentUser();
-                var groups = currentUser.GetActiveGroups();
-
-                foreach (var group in groups)
-                {
-                    var specification = BuildSearchSpecificationFromViewModel();
-
-                    var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-                    if (propertiesToEagerLoad == string.Empty)
-                    {
-                        retrievedDocuments = GetRepository<Document>()
-                            .GetPublished<Document>(group, specification, noTracking: true);
-                    }
-                    else
-                    {
-                        retrievedDocuments = GetRepository<Document>()
-                            .GetPublished<Document>(group, specification, propertiesToEagerLoad, true);
-                    }
-
-                    retrievedDocuments = SortResults(retrievedDocuments);
-                }
-            }
-            else
-            {
-                var specification = BuildSearchSpecificationFromViewModel();
-
-                var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
-                if (propertiesToEagerLoad == string.Empty)
-                {
-                    retrievedDocuments = GetRepository<Document>()
-                        .GetPublished<Document>(Group, specification, noTracking: true);
-                }
-                else
-                {
-                    retrievedDocuments = GetRepository<Document>()
-                        .GetPublished<Document>(Group, specification, propertiesToEagerLoad, true);
-                }
-
-                retrievedDocuments = SortResults(retrievedDocuments);
-            }
-
-            var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
-
-            return Json(results);
-        }
-
-        /// <summary>
         /// Builds specification to search for documents in database.
         /// </summary>
         /// <param name="specificationBuilder">The builder to add specification to.</param>
@@ -127,20 +49,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                if (ViewModel.CurrentGroupOnly || ViewModel.SelectedGroupId == null)
-                {
-                    specificationBuilder.AddAnd(
-                    document => document is ImsDocument
-                    || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument)
-                    || (document.Group.Id == ViewModel.GroupId && document is Paper));
-                }
-                else
-                {
-                    specificationBuilder.AddAnd(
-                    document => document is ImsDocument
-                    || (document.Group.Id == ViewModel.SelectedGroupId && document is GeneralDocument)
-                    || (document.Group.Id == ViewModel.SelectedGroupId && document is Paper));
-                }
+                specificationBuilder.AddAnd(
+                document => document is ImsDocument
+                || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument)
+                || (document.Group.Id == ViewModel.GroupId && document is Paper));
             }
         }
 
@@ -157,11 +69,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Group = GetRepository<Group>().Get(viewModel.GroupId);
                 }
-            }
-
-            if (viewModel.CurrentGroupOnly == false)
-            {
-                Group = GetRepository<Group>().Get((int)viewModel.SelectedGroupId);
             }
         }
 
@@ -183,8 +90,6 @@ namespace Nato.Cms.App.Web.Controllers
             PopulateSearchViewModelSelectLists();
             PopulateMeetingDocumentTypesSelectList();
             PopulateOtherDocumentTypesSelectList();
-            PopulateGroupsSelectList();
-            SetCurrentGroupOnlyState();
         }
 
         /// <summary>
@@ -261,15 +166,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Set the state of the <see cref="AllDocumentSearchViewModel.CurrentGroupOnly"/>.
-        /// </summary>
-        private void SetCurrentGroupOnlyState()
-        {
-            ViewModel.CurrentGroupOnly = true;
-            ViewModel.SelectedGroupId = ViewModel.GroupId;
-        }
-
-        /// <summary>
         /// Builds the view model to be returned.
         /// </summary>
         /// <param name="groupId">The Id of the group to build the view model with.</param>
@@ -278,21 +174,6 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(groupId);
             ViewModel = new AllDocumentSearchViewModel { GroupId = group.Id, GroupName = group.Name };
             PopulateConcreteViewModelSpecificProperties();
-        }
-
-        /// <summary>
-        /// Populates the originators select list.
-        /// </summary>
-        private void PopulateGroupsSelectList()
-        {
-            var currentUser = GetCurrentUser();
-            var groups = currentUser.GetActiveGroups();
-
-            ViewModel.Groups =
-                new SelectList(
-                    groups,
-                    "Id",
-                    "Name");
         }
 
         /// <summary>
