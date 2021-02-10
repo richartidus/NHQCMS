@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 specificationBuilder.AddAnd(
                     document => document is ImsDocument
-                    || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument);
+                    || (document.Group.Id == ViewModel.GroupId && document is GeneralDocument));
             }
         }
 
