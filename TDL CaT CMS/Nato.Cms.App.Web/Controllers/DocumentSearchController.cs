@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -53,6 +54,68 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Method for getting the results of the search.
+        /// </summary>
+        /// <param name="criteria">The criteria to search for.</param>
+        /// <returns>The search results of the search performed.</returns>
+        public override JsonResult GetResults(AllDocumentSearchViewModel criteria)
+        {
+            PermissionCheck(criteria.GroupId);
+
+            ViewModel = criteria;
+            SetGroup(criteria);
+
+            var retrievedDocuments = default(IEnumerable<Document>);
+
+            if (criteria.SelectedGroupId == null)
+            {
+                var currentUser = GetCurrentUser();
+                var groups = currentUser.GetActiveGroups();
+
+                foreach (var group in groups)
+                {
+                    var specification = BuildSearchSpecificationFromViewModel();
+
+                    var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+                    if (propertiesToEagerLoad == string.Empty)
+                    {
+                        retrievedDocuments = GetRepository<Document>()
+                            .GetPublished<Document>(group, specification, noTracking: true);
+                    }
+                    else
+                    {
+                        retrievedDocuments = GetRepository<Document>()
+                            .GetPublished<Document>(group, specification, propertiesToEagerLoad, true);
+                    }
+
+                    retrievedDocuments = SortResults(retrievedDocuments);
+                }
+            }
+            else
+            {
+                var specification = BuildSearchSpecificationFromViewModel();
+
+                var propertiesToEagerLoad = GetDocumentPropertiesToEagerLoad();
+                if (propertiesToEagerLoad == string.Empty)
+                {
+                    retrievedDocuments = GetRepository<Document>()
+                        .GetPublished<Document>(Group, specification, noTracking: true);
+                }
+                else
+                {
+                    retrievedDocuments = GetRepository<Document>()
+                        .GetPublished<Document>(Group, specification, propertiesToEagerLoad, true);
+                }
+
+                retrievedDocuments = SortResults(retrievedDocuments);
+            }
+
+            var results = retrievedDocuments.Select(ConvertToSearchHitViewModel);
+
+            return Json(results);
+        }
+
+        /// <summary>
         /// Builds specification to search for documents in database.
         /// </summary>
         /// <param name="specificationBuilder">The builder to add specification to.</param>
@@ -64,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                if (ViewModel.CurrentGroupOnly)
+                if (ViewModel.CurrentGroupOnly || ViewModel.SelectedGroupId == null)
                 {
                     specificationBuilder.AddAnd(
                     document => document is ImsDocument
