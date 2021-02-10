@@ -136,18 +136,15 @@
             if ($(this).val() != "") {
                 var label = $('#TypeId :selected').parent().attr('label');
                 if (label === "NATO") {
-                    $("#TypeId").val(0);
+                    $("#TypeId")[0].selectedIndex = 0;
                 }
-            }
-            else {
-                $("#Category").val(label);
             }
         });
 
         $("#TypeId").change(function () {
             var label = $('#TypeId :selected').parent().attr('label');
             if (label === "NATO") {
-                $("#MeetingId").val(0);
+                $("#MeetingId")[0].selectedIndex = 0;
             }
         });
 
