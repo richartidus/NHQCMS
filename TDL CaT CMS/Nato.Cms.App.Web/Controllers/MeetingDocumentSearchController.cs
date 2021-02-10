@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for searching of documents
     /// </summary>
-    public class MeetingDocumentSearchController : SearchControllerBase<DocumentSearchViewModel, DocumentSearchHitViewModel, Paper>
+    public class MeetingDocumentSearchController : SearchControllerBase<DocumentSearchViewModel, MeetingDocumentSearchHitViewModel, Paper>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentSearchController"/> class.
@@ -66,9 +66,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="paper">Paper to convert into a view model.</param>
         /// <returns>View model, constructed from a <see cref="Paper"/>.</returns>
-        protected override DocumentSearchHitViewModel ConvertToSearchHitViewModel(Paper paper)
+        protected override MeetingDocumentSearchHitViewModel ConvertToSearchHitViewModel(Paper paper)
         {
-            return new DocumentSearchHitViewModel()
+            return new MeetingDocumentSearchHitViewModel()
             {
                 Id = paper.Id,
                 Title = paper.Title,
