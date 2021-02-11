@@ -261,6 +261,7 @@
     <Compile Include="Models\MeetingDocumentSearchHitViewModel.cs" />
     <Compile Include="Models\Editors\OptionalMultipleChoiceSelectListModel.cs" />
     <Compile Include="Models\Documents\ImsSupplementViewModelFactory.cs" />
+    <Compile Include="Models\MeetingDocumentSearchViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleListViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleViewModel.cs" />
     <Compile Include="Models\NewDocument\ImsSupplementViewModel.cs" />

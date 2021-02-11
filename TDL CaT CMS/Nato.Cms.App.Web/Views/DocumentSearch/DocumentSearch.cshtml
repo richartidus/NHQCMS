@@ -29,47 +29,52 @@
                 <div class="col-md-10">
                     @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
                 </div>
-            </div>
-            <div id="title-search-assistant" class="hidden">
                 <div class="col-md-2"></div>
-                <div class="alert-info text-center col-md-10">
-                    <p>Try expanding your search by leaving empty</p>
+                <div id="title-search-assistant" class="hidden col-md-10">
+                    <div class="col-md-2"></div>
+                    <div class="alert-info search-assistant-text text-center">
+                        Try making your search term less specific
+                    </div>
                 </div>
             </div>
+
             <div class="form-group">
                 @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, "Any Originator", new { @class = "form-control" })
                 </div>
-            </div>
-            <div id="originator-search-assistant" class="hidden">
                 <div class="col-md-2"></div>
-                <div class="alert-info text-center col-md-10">
-                    <p>Try expanding your search by selecting 'Any Originator'</p>
+                <div id="originator-search-assistant" class="hidden col-md-10">
+                    <div class="alert-info search-assistant-text text-center">
+                    Try expanding your search by selecting 'Any Originator'
+                    </div>
                 </div>
             </div>
+
+
             <div class="form-group">
                 @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, "Any Meeting", new { @class = "form-control" })
                 </div>
-            </div>
-            <div id="meeting-search-assistant" class="hidden">
                 <div class="col-md-2"></div>
-                <div class="alert-info text-center col-md-10">
-                    <p>Try expanding your search by selecting 'Any Meeting'</p>
+                <div id="meeting-search-assistant" class="hidden col-md-10">
+                    <div class="alert-info search-assistant-text text-center">
+                        Try expanding your search by selecting 'Any Meeting'
+                    </div>
                 </div>
             </div>
+
             <div class="form-group">
-                @Html.LabelFor(m => m.TypeId, new { @class = "control-label col-md-2" })
+                @Html.LabelFor(m => m.TypeId, "Document Type", new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.DropDownListFor(m => m.TypeId, Model.Types, "Any Document", new { @class = "form-control" })
+                    @Html.DropDownListFor(m => m.TypeId, Model.Types, "Any Document Type", new { @class = "form-control" })
                 </div>
-            </div>
-            <div id="type-search-assistant" class="hidden">
                 <div class="col-md-2"></div>
-                <div class="alert-info text-center col-md-10">
-                    <p>Try expanding your search by selecting 'Any Document'</p>
+                <div id="type-search-assistant" class="hidden col-md-10">
+                    <div class="alert-info search-assistant-text text-center">
+                        Try expanding your search by selecting 'Any Document Type'
+                    </div>
                 </div>
             </div>
         </div>

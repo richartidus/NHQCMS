@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller responsible for searching of documents
     /// </summary>
-    public class MeetingDocumentSearchController : SearchControllerBase<DocumentSearchViewModel, MeetingDocumentSearchHitViewModel, Paper>
+    public class MeetingDocumentSearchController : SearchControllerBase<MeetingDocumentSearchViewModel, MeetingDocumentSearchHitViewModel, Paper>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDocumentSearchController"/> class.
