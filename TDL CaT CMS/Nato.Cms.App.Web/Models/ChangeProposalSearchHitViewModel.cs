@@ -15,6 +15,18 @@ namespace Nato.Cms.App.Web.Models
         public string ChangeProposalNumber { get; set; }
 
         /// <summary>
+        /// Gets or sets the Meeting that the document was initially submitted at.
+        /// </summary>
+        [DisplayName("Meeting")]
+        public int MeetingSubmittedAtId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number of the <see cref="Meeting"/>.
+        /// </summary>
+        [DisplayName("Meeting Number")]
+        public int MeetingNumber { get; set; }
+
+        /// <summary>
         /// The <see cref="Section"/> that the Change Proposal Document has been voted to.
         /// </summary>
         public string Section { get; set; }
