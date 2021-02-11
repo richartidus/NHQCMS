@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the selected type for the search view.
         /// </summary>
-        [DisplayName("Type")]
+        [DisplayName("Document Type")]
         public int? TypeId { get; set; }
 
         /// <summary>
