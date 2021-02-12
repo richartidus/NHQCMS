@@ -14,6 +14,13 @@ margin-bottom:0.5vw;
         margin-bottom: 0.5vw;
     }
 
+#links > .col-md-12 > .row,
+#links > .col-md-12 > .row > .col-md-2,
+#links > .col-md-12 > .row > .col-md-4 {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
 .darkred {
 color: darkred;
 }

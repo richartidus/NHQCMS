@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -150,7 +151,9 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
-            if (!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
+            if (!string.IsNullOrWhiteSpace(linkText)
+                && !string.IsNullOrWhiteSpace(linkUrl)
+                && Uri.IsWellFormedUriString(linkUrl, UriKind.RelativeOrAbsolute))
             {
                 var newLink = new HomeGroupLinkModel()
                 {

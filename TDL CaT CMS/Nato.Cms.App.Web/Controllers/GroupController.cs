@@ -456,7 +456,10 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
-            if (!string.IsNullOrWhiteSpace(linkText) && !string.IsNullOrWhiteSpace(linkUrl))
+
+            if (!string.IsNullOrWhiteSpace(linkText)
+                && !string.IsNullOrWhiteSpace(linkUrl)
+                && Uri.IsWellFormedUriString(linkUrl, UriKind.RelativeOrAbsolute))
             {
                 var newLink = new HomeGroupLinkModel()
                 {
