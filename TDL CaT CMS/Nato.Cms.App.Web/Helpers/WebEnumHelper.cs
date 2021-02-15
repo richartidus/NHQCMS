@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Web.Mvc;
 using Nato.Cms.Common.Helpers;
@@ -57,12 +58,13 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <typeparam name="TEnum">Type of enum being iterated over.</typeparam>
         /// <param name="enumList">The list of enum values to convert to a select list.</param>
+        /// <param name="defaultSelectedValue">The default option that should be set to selected on the SelectList</param>
         /// <returns>SelectList of passed enum values.</returns>
         /// <remarks>
         /// This method expects the data type of the enum to be an <see cref="int"/>.
         /// Enum based on other types will fail.
         /// </remarks>
-        public static SelectList GetSelectListFromEnumList<TEnum>(IEnumerable<TEnum> enumList)
+        public static SelectList GetSelectListFromEnumList<TEnum>(IEnumerable<TEnum> enumList, Enum defaultSelectedValue = null)
         {
             var enumType = typeof(TEnum);
             if (!enumType.IsEnum)
@@ -84,11 +86,12 @@ namespace Nato.Cms.App.Web.Helpers
                 selectListItems.Add(new SelectListItem
                 {
                     Value = intValue.ToString(),
-                    Text = EnumHelper.GetValueDisplayName<TEnum>((Enum)enumValue)
+                    Text = EnumHelper.GetValueDisplayName<TEnum>((Enum)enumValue),
+                    Selected = enumValue.ToString() == defaultSelectedValue?.ToString()
                 });
             }
 
-            return new SelectList(selectListItems, "Value", "Text");
+            return new SelectList(selectListItems, "Value", "Text", defaultSelectedValue != null ? Convert.ToInt32(defaultSelectedValue).ToString() : null);
         }
     }
 }
