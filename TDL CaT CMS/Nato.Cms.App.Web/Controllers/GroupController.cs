@@ -31,6 +31,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using RegularExpressions = System.Text.RegularExpressions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -456,10 +457,12 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
+            var regexPattern = @"(?i)javascript\:[a-z\d_]+\(\S*\)";
 
             if (!string.IsNullOrWhiteSpace(linkText)
                 && !string.IsNullOrWhiteSpace(linkUrl)
-                && Uri.IsWellFormedUriString(linkUrl, UriKind.RelativeOrAbsolute))
+                && Uri.IsWellFormedUriString(linkUrl, UriKind.RelativeOrAbsolute)
+                && !RegularExpressions.Regex.IsMatch(linkUrl, regexPattern))
             {
                 var newLink = new HomeGroupLinkModel()
                 {

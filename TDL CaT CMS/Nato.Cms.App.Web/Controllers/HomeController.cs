@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Logging;
+using RegularExpressions = System.Text.RegularExpressions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -151,9 +152,12 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
+            var regexPattern = @"(?i)javascript\:[a-z\d_]+\(\S*\)";
+
             if (!string.IsNullOrWhiteSpace(linkText)
                 && !string.IsNullOrWhiteSpace(linkUrl)
-                && Uri.IsWellFormedUriString(linkUrl, UriKind.RelativeOrAbsolute))
+                && Uri.IsWellFormedUriString(linkUrl, UriKind.RelativeOrAbsolute)
+                && !RegularExpressions.Regex.IsMatch(linkUrl, regexPattern))
             {
                 var newLink = new HomeGroupLinkModel()
                 {
