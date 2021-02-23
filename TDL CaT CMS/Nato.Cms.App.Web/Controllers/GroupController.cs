@@ -434,9 +434,17 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var domainModel = model.ConvertToDomainModel();
+                var regexPattern = @"(?i)javascript\:[a-z\d_]+\(\S*\)";
+
                 foreach (var link in domainModel.QuickLinks)
                 {
-                    homelinksRepo.Save(link);
+                    if (!string.IsNullOrWhiteSpace(link.DisplayText)
+                        && !string.IsNullOrWhiteSpace(link.RedirectLink)
+                        && Uri.IsWellFormedUriString(link.RedirectLink, UriKind.RelativeOrAbsolute)
+                        && !RegularExpressions.Regex.IsMatch(link.RedirectLink, regexPattern))
+                    {
+                        homelinksRepo.Save(link);
+                    }
                 }
 
                 homeGroupRepo.Save(domainModel);
