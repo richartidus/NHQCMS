@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -1217,6 +1217,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
 
+                documentBeingRevised.Title = model.Title;
+
                 var documentPermissionService =
                     _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised, GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
@@ -1233,7 +1235,7 @@ namespace Nato.Cms.App.Web.Controllers
                     model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
                 var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService, _releasabilityService);
-                documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser());
+                documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser(), model.Title);
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
             }

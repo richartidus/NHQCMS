@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="classification">Classification to create the <see cref="Revision"/> with.</param>
         /// <param name="releasability">The releasability of the new revision.</param>
         /// <param name="author">The creator of the new revision.</param>
-        public void NewRevision(Document document, Classification classification, Releasability releasability, CmsUser author)
+        public void NewRevision(Document document, Classification classification, Releasability releasability, CmsUser author, string title = "")
         {
             if (document is GeneralDocument)
             {
