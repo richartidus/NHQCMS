@@ -23,6 +23,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         public string DocumentNumber { get; set; }
 
         /// <summary>
+        /// Title of the new revision.
+        /// </summary>
+        [Required]
+        [DisplayName("Title")]
+        public string Title { get; set; }
+
+        /// <summary>
         /// Classification of the new revision.
         /// </summary>
         [Required]

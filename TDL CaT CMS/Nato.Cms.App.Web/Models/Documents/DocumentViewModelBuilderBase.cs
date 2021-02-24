@@ -226,7 +226,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         private void AddGenericPropertiesToViewModel()
         {
             ViewModel.Id = Document.Id;
-            ViewModel.Title = Document.Title;
+            ViewModel.Title = _latestRevision.Title ?? Document.Title;
             ViewModel.DocumentNumber = GetDocumentNumber();
             ViewModel.CollaborationHistoryViewModel = GetCollaborationHistoryViewModel();
             ViewModel.SecurityClassification = _latestRevision.Classification.Name;

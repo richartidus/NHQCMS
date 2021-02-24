@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -1167,7 +1167,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new NewRevisionViewModel
                 {
                     DocumentId = documentBeingRevised.Id,
-                    Classification = new ClassificationEditorModel(documentBeingRevised.Classification.Id)
+                    Classification = new ClassificationEditorModel(documentBeingRevised.Classification.Id),
+                    Title = documentBeingRevised.Title
                 };
                 PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
 
