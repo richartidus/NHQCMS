@@ -58,6 +58,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_paperViewModel.Classification.ClassificationId.Value);
             revision.Releasability = ReleasabilityMembersHelper
             .DetermineReleasabilityFromViewModel(_paperViewModel.Releasability.ReleasabilityId, _paperViewModel.Releasability.OriginatorsChoiceMembers);
+            revision.Title = _paperViewModel.Title;
 
             return paper;
         }
