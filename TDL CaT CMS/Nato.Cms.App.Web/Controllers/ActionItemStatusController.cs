@@ -475,28 +475,36 @@ namespace Nato.Cms.App.Web.Controllers
             var documentsViewModel = new List<DocumentViewModel>();
             var user = GetCurrentUser();
             var group = GetRepository<Group>().Get(filter.DocumentGroup);
-            var documents = GetRepository<Document>().Get()
-                .Where(fr => fr.Originator.Id == user.GetDocumentOwner(group).Id && !(fr is ImsDocument));
-
-            foreach (var document in documents)
+            var actionItem = GetRepository<BaseActionItem>().Get(filter.ActionItemId);
+            var documents = new List<Document>();
+            if (filter.LimitToLastTwoMeetings)
             {
-                var latestRevision = document.GetLatestPublishedRevision();
-                if (latestRevision != null)
-                {
-                    if (latestRevision.Document.Group.Id == filter.DocumentGroup &&
-                        document.Type.Id == filter.DocumentType)
-                    {
-                        documentsViewModel.Add(
-                            new DocumentViewModel
-                            {
-                                FileRevisionId = latestRevision.Id,
-                                FileRevisionTitle = document.DocumentName,
-                            });
-                    }
-                }
+                documents = GetRepository<Document>().Get()
+                    .Where(fr => fr.Originator.Id == user.GetDocumentOwner(group).Id &&
+                        fr.Type.Id == filter.DocumentType &&
+                            (fr.Revisions.Where(r => r.Meeting.Number == actionItem.Meeting.Number &&
+                                r.Status == RevisionStatus.Approved).Any() ||
+                            fr.Revisions.Where(r => r.Meeting.Number == actionItem.Meeting.Number - 1 &&
+                                r.Status == RevisionStatus.Approved).Any()))
+                    .OrderByDescending(d => d.Id)
+                    .ToList();
+            }
+            else
+            {
+                documents = GetRepository<Document>().Get()
+                    .Where(fr => fr.Originator.Id == user.GetDocumentOwner(group).Id &&
+                        fr.Type.Id == filter.DocumentType &&
+                        fr.Revisions.Where(r => r.Status == RevisionStatus.Approved).Any())
+                    .OrderByDescending(d => d.Id)
+                    .ToList();
             }
 
-            documentsViewModel = documentsViewModel.OrderBy(d => d.FileRevisionTitle).ToList();
+            documentsViewModel.AddRange(documents.Select(d => new DocumentViewModel
+            {
+                FileRevisionId = d.Revisions.FirstOrDefault(r => r.RevisionNumber == d.Revisions.Max(mr => mr.RevisionNumber)).Id,
+                FileRevisionTitle = d.DocumentName
+            }));
+
             return documentsViewModel;
         }
 

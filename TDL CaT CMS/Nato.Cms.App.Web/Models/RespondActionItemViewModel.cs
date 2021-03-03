@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System.ComponentModel;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.ActionItemStatusList;
 
 namespace Nato.Cms.App.Web.Models
@@ -15,5 +16,8 @@ namespace Nato.Cms.App.Web.Models
         public SelectList Groups { get; set; }
 
         public int CurrentGroup { get; set; }
+
+        [DisplayName("Limit documents to the last two meetings")]
+        public bool LimitDocumentsToLastTwoMeetings { get; set; } = true;
     }
 }

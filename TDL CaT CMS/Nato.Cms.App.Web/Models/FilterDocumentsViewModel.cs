@@ -7,5 +7,7 @@
         public int DocumentType { get; set; }
 
         public int DocumentGroup { get; set; }
+
+        public bool LimitToLastTwoMeetings { get; set; }
     }
 }

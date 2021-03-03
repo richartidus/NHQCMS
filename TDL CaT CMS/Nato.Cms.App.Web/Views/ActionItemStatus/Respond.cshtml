@@ -111,10 +111,12 @@ else
                 });
                 GetDocumentResponses();
                 $('#documentGroups').val('@Model.CurrentGroup');
-                $('#documentGroups').change(function() {
+                $('#documentGroups').change(function () {
+                    $('#LimitDocumentsToLastTwoMeetings').prop('checked', true);
                     PopulateDocumentDropdown();
                 });
-                $('#documentTypes').change(function() {
+                $('#documentTypes').change(function () {
+                    $('#LimitDocumentsToLastTwoMeetings').prop('checked', true);
                     PopulateDocumentDropdown();
                 });
                 $('#documents').change(function() {
@@ -135,7 +137,8 @@ else
                 var data = {
                     ActionItemId: '@Model.ActionItem.Id',
                     DocumentType: $('#documentTypes :selected').val(),
-                    DocumentGroup: $('#documentGroups :selected').val()
+                    DocumentGroup: $('#documentGroups :selected').val(),
+                    LimitToLastTwoMeetings: $('#LimitDocumentsToLastTwoMeetings').is(':checked')
                 };
                 $.getJSON('@Url.Action("GetDocumentsBasedOnGroupAndType", "ActionItemStatus")', data, function(response) {
                     $('#documents').empty();
@@ -180,6 +183,10 @@ else
                     $('#responsesReceived').html(response);
                 });
             };
+
+            $('#LimitDocumentsToLastTwoMeetings').click(function () {
+                PopulateDocumentDropdown();
+            });
         }());
     </script>
 }
@@ -212,7 +219,13 @@ else
                 <div class="documentSelector">
                     <label>Documents:</label>
                     <select id="documents" class="form-control"></select>
-                    <br/>
+                    <div class="checkbox">
+                        <label>
+                            @Html.CheckBoxFor(model => model.LimitDocumentsToLastTwoMeetings)
+                            @Html.DisplayNameFor(model => model.LimitDocumentsToLastTwoMeetings)
+                        </label>
+                    </div>
+                    <br />
                     <label>Response To Add:</label>
                     <p id="documentConformation"></p>
                 </div>
