@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Models
             Document = document;
             Meeting = meeting;
             Title = title != string.Empty ?
-    title : document.Title;
+                    title : document.Title;
         }
 
         /// <summary>
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Models
             Releasability = releasability;
             Document = document;
             Title = title != string.Empty ?
-                title : document.Title;
+                    title : document.Title;
         }
 
         /// <summary>
