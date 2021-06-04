@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop"
 
-# Import SqlServer if not already loaded.
-if (!(Get-Module SqlServer)) {
-    Import-Module SqlServer -ErrorAction Stop
+# Import SQLPS if not already loaded.
+if (!(Get-Module SQLPS)) {
+    Import-Module SQLPS -ErrorAction Stop
 }
 
 <#
