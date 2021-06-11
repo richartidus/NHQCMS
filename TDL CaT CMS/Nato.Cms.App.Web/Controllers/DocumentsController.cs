@@ -1168,6 +1168,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     DocumentId = documentBeingRevised.Id,
                     Classification = new ClassificationEditorModel(documentBeingRevised.Classification.Id),
+                    Releasability = new ReleasabilityEditorModel(documentBeingRevised.Releasability.Id),
                     Title = documentBeingRevised.Title
                 };
                 PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
@@ -1668,6 +1669,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentName;
             model.Classification = _classificationEditorModelBuilder
+                .SetSelectedClassification(document.Classification.Id)
                 .Build();
             model.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(GetCurrentUser())
