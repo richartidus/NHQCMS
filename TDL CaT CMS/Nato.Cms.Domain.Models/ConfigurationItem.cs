@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -44,7 +43,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Storage for property <see cref="Custodian"/>.
         /// </summary>
-        private DocumentOwner _custodian;
+        private Custodian _custodian;
 
         /// <summary>
         /// Storage for property <see cref="Group"/>.
@@ -57,7 +56,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
         /// <param name="custodian">Custodian for the CI</param>
-        public ConfigurationItem(string name, string abbreviation, DocumentOwner custodian)
+        public ConfigurationItem(string name, string abbreviation, Custodian custodian)
             : this(default(int), name, abbreviation, custodian)
         {
         }
@@ -69,7 +68,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
         /// <param name="custodian">Custodian for the CI</param>
-        public ConfigurationItem(int id, string name, string abbreviation, DocumentOwner custodian)
+        public ConfigurationItem(int id, string name, string abbreviation, Custodian custodian)
             : base(id)
         {
             Name = name;
@@ -142,9 +141,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets custodian of the configuration item.
+        /// Gets or sets the custodian of the configuration item.
         /// </summary>
-        public virtual DocumentOwner Custodian
+        public virtual Custodian Custodian
         {
             get
             {
@@ -153,14 +152,7 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                if (value == null)
-                {
-                    throw new ArgumentNullException(nameof(Custodian), "Configuration must have a custodian");
-                }
-                else
-                {
-                    _custodian = value;
-                }
+                _custodian = value ?? throw new ArgumentNullException(nameof(Custodian), "Configuration must have a custodian");
             }
         }
 
@@ -176,12 +168,7 @@ namespace Nato.Cms.Domain.Models
 
             set
             {
-                if (value == null)
-                {
-                    throw new ArgumentNullException(nameof(Group), "Configuration item must be managed by a Capability Team");
-                }
-
-                _group = value;
+                _group = value ?? throw new ArgumentNullException(nameof(Group), "Configuration item must be managed by a Capability Team");
             }
         }
 
