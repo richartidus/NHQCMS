@@ -127,7 +127,7 @@ jobs:
   - job: BuildSP
     displayName: Build - SharePoint Solution
     pool:
-      name: NATO
+      name: SharePoint Build Agents
       demands: SharePoint
     
     steps:
