@@ -237,6 +237,10 @@
     <Compile Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.Designer.cs">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202106151415449_DocumentOwnerUserField.cs" />
+    <Compile Include="Migrations\202106151415449_DocumentOwnerUserField.Designer.cs">
+      <DependentUpon>202106151415449_DocumentOwnerUserField.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -503,6 +507,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.resx">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202106151415449_DocumentOwnerUserField.resx">
+      <DependentUpon>202106151415449_DocumentOwnerUserField.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

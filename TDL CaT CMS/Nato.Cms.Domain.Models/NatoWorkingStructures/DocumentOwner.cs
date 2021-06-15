@@ -73,6 +73,11 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         public abstract bool CanVote { get; }
 
         /// <summary>
+        /// Gets or sets the <see cref="User"/> that owns the document.
+        /// </summary>
+        public virtual User Owner { get; set; }
+
+        /// <summary>
         /// Gets the maximum length of <see cref="Abbreviation"/>.
         /// </summary>
         protected abstract ushort AbbreviationMaxLength { get; }

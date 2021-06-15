@@ -1,5 +1,7 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
+using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -10,6 +12,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Logging;
 
@@ -36,6 +39,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
+        /// Service for interacting with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ConfigurationItemController"/> class.
         /// </summary>
         /// <param name="logger">Logger to log information.</param>
@@ -43,17 +51,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="configurationItemService">Service for interacting with <see cref="ConfigurationItem"/> entities.</param>
         /// <param name="groupService">Service for interacting with <see cref="Group"/> entities.</param>
         /// <param name="documentOwnerService">Service for interacting with <see cref="DocumentOwner"/> entities.</param>
+        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
         public ConfigurationItemController(
             ILogger logger,
             UnitOfWork unitOfWork,
             ConfigurationItemService configurationItemService,
             GroupService groupService,
-            DocumentOwnerService<DocumentOwner> documentOwnerService)
+            DocumentOwnerService<DocumentOwner> documentOwnerService,
+            IAccountService accountService)
             : base(logger, unitOfWork)
         {
             _configurationItemService = configurationItemService;
             _groupService = groupService;
             _documentOwnerService = documentOwnerService;
+            _accountService = accountService;
         }
 
         /// <summary>
@@ -69,11 +80,14 @@ namespace Nato.Cms.App.Web.Controllers
             var group = _groupService.Get(id);
             var configurationItems = _configurationItemService
                 .GetActiveForGroup(group)
+                .ToList()
                 .Select(configurationItem => new ConfigurationItemViewModel
                 {
                     Id = configurationItem.Id,
                     Abbreviation = configurationItem.Abbreviation,
-                    Custodian = configurationItem.Custodian.Name,
+
+                    //Custodian = configurationItem.Custodian.Name,
+                    Custodian = configurationItem.Custodian.Owner != null ? $"{configurationItem.Custodian.Owner.Nationality.Name} - {configurationItem.Custodian.Owner.FullName}" : string.Empty,
                     Name = configurationItem.Name,
                     Sponsored = configurationItem.Sponsored
                 });
@@ -211,7 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", new ConfigurationItemNewViewModel
             {
                 GroupId = id,
-                Custodians = GetCustodiansSelectList()
+                Custodians = GetCustodiansSelectList(id)
             });
         }
 
@@ -227,7 +241,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(
             [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
         {
-            submittedModel.Custodians = GetCustodiansSelectList();
+            submittedModel.Custodians = GetCustodiansSelectList(submittedModel.GroupId);
             ActionResult result = View("New", submittedModel);
 
             if (ModelState.IsValid)
@@ -269,7 +283,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = configurationItem.Name,
                 Abbreviation = configurationItem.Abbreviation,
                 CustodianId = configurationItem.Custodian.Id,
-                Custodians = GetCustodiansSelectList(),
+                Custodians = GetCustodiansSelectList(configurationItem.Group.Id),
                 Sponsored = configurationItem.Sponsored
             });
         }
@@ -285,7 +299,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
-            viewModel.Custodians = GetCustodiansSelectList();
+            viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId);
             ActionResult result = View("Update", viewModel);
 
             if (ModelState.IsValid)
@@ -309,17 +323,44 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the select list to use for custodian drop-downs.
         /// </summary>
+        /// <param name="groupId">Group Id of the custodians we are interested in returning.</param>
         /// <returns>Populated select list.</returns>
-        private SelectList GetCustodiansSelectList()
+        private SelectList GetCustodiansSelectList(int groupId)
         {
+            List<User> users = _accountService.GetAll()
+                .Where(a => a.Role == AccountRole.HeadOfDelegation && a.GroupId == groupId)
+                .Select(a => a.User)
+                .DistinctBy(u => u.FullName)
+                .OrderBy(u => u.Nationality.Name)
+                .ThenBy(u => u.FullName)
+                .ToList();
+
+            List<SelectListItem> wibble = new List<SelectListItem>();
+
+            string currentNationality = string.Empty;
+
+            foreach (User user in users)
+            {
+                if (currentNationality != user.Nationality.Name)
+                {
+                    currentNationality = user.Nationality.Name;
+
+                    wibble.Add(new SelectListItem { DataValueField = string.Empty, DataTextField = user.Nationality.Name });
+                }
+
+                wibble.Add(new SelectListItem { DataValueField = user.Id.ToString(), DataTextField = $"- {user.FullName}" });
+            }
+
             return new SelectList(
-                _documentOwnerService
-                    .GetAll()
-                    .ToList()
-                    .OrderByDescending(custodian => custodian.GetType().ToString())
-                    .ThenBy(custodian => custodian.Name),
-                nameof(DocumentOwner.Id),
-                nameof(DocumentOwner.Name));
+                wibble,
+                "DataValueField",
+                "DataTextField");
+        }
+
+        public class SelectListItem{
+            public string DataValueField { get; set; }
+
+            public string DataTextField { get; set; }
         }
     }
 }

@@ -17,6 +17,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.NatoWorkingStructures
         {
             ToTable(nameof(DocumentOwner));
 
+            HasOptional(documentOwner => documentOwner.Owner)
+                .WithMany(user => user.DocumentsOwned);
+
             Property(entity => entity.Abbreviation)
                 .IsRequired()
                 .HasColumnAnnotation(

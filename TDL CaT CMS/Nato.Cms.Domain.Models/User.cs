@@ -754,11 +754,15 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public virtual ICollection<Notification> Notifications { get; set; }
 
-
         /// <summary>
         /// Gets or sets the most recent <see cref="UserSession"/>s that belong to this <see cref="User"/>.
         /// </summary>
         public virtual ICollection<UserSession> Sessions { get; set; }
+
+        /// <summary>
+        /// Gets or sets <see cref="DocumentOwner"/> that belong to this <see cref="User"/>.
+        /// </summary>
+        public virtual ICollection<DocumentOwner> DocumentsOwned { get; set; }
 
         /// <summary>
         /// Set the email to a non-routable address.
