@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 viewModel.ConfigurationItemEditionId = ChangeProposal.TargetEdition?.Id;
                 viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(ChangeProposal.ConfigurationItem.Id);
                 viewModel.Title = ChangeProposal.GetUnpublishedRevision().Title ??
-                    ChangeProposal.GetLatestPublishedRevision().Title ?? ChangeProposal.Title;
+                    (ChangeProposal.GetLatestPublishedRevision() != null ? ChangeProposal.GetLatestPublishedRevision().Title : ChangeProposal.Title);
             }
             else
             {
