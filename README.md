@@ -15,14 +15,14 @@ The following tooling/applications are required to build, run and test the proje
 
 To restore the correct packages the NuGet configuration in the development environment must use the package on [Azure DevOps](https://pkgs.dev.azure.com/borwell/9ed2c12e-0bfb-4dc6-bc0e-601980efbec7/_packaging/NATOFeed/nuget/v3/index.json) feed.
 This is due to Microsoft's Open XML SDK not being hosted on the normal NuGet package source. See the [GitHub repository](https://github.com/OfficeDev/Open-Xml-Sdk#how-to-install-the-nuget-package) for more details.
-The nexus server has been configured to prioritise the correct feed for the Open XML SDK package.
+The Azure DevOps Server has been configured to prioritise the correct feed for the Open XML SDK package.
 
-To add the nexus feed configuration the Visual Studio:
+To add the Azure DevOps feed configuration the Visual Studio:
 
 - Open tools -> NuGet Package Manager -> Package Manager Settings
 - Change view to "Package Sources".
 - Click the green `+` icon to add a new package source.
-- The `source` URL should be `https://nexus.borwell.com/repository/nuget/`
+- The `source` URL should be `https://pkgs.dev.azure.com/borwell/9ed2c12e-0bfb-4dc6-bc0e-601980efbec7/_packaging/NATOFeed/nuget/v3/index.json`
 - The name should be set to `borwell NuGet`.
 - Press update, ensuring the values are reflected in the source list above.
 - Above the list, press the `UP` arrow to move the `borwell NuGet` source to the top.
@@ -73,7 +73,7 @@ The build slave being used to build the project requires the following software 
 - Git
 - NuGet
     > `nuget.exe` must be available on the system `PATH`
-    > NuGet must be configured to use the borwell NuGet feed on `nexus.borwell.com`
+    > NuGet must be configured to use the borwell NuGet feed on `https://pkgs.dev.azure.com/borwell/9ed2c12e-0bfb-4dc6-bc0e-601980efbec7/_packaging/NATOFeed/nuget/v3/index.json`
 - Node.js
     > `npm` must be available on the system `PATH`
 - dotnet-sonarscanner dotnet tool
