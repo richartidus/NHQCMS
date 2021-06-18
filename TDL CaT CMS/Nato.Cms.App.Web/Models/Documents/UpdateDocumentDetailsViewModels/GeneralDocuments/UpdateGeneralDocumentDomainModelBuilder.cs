@@ -55,6 +55,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
                 generalDocument.Title = _generalDocumentViewModel.Title;
             }
 
+            revision.Title = _generalDocumentViewModel.Title;
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_generalDocumentViewModel.Classification.ClassificationId.Value);
             revision.Releasability = ReleasabilityMembersHelper
             .DetermineReleasabilityFromViewModel(_generalDocumentViewModel.Releasability.ReleasabilityId, _generalDocumentViewModel.Releasability.OriginatorsChoiceMembers);
