@@ -49,10 +49,10 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         {
             Validate();
 
-            var custodian = _unitOfWork.GetRepository<DocumentOwner>().Get(_viewModel.CustodianId);
+            var custodian = _unitOfWork.GetRepository<User>().Get(_viewModel.CustodianId);
             var group = _unitOfWork.GetRepository<Group>().Get(_viewModel.GroupId);
 
-            return new ConfigurationItem(_viewModel.Name, _viewModel.Abbreviation, custodian)
+            return new ConfigurationItem(_viewModel.Name, _viewModel.Abbreviation, custodian, custodian.Nationality)
             {
                 Group = group,
                 Sponsored = _viewModel.Sponsored

@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public string Abbreviation { get; set; }
 
         /// <summary>
-        /// Gets or sets the name of <see cref="ConfigurationItem.Custodian"/>.
+        /// Gets or sets the name of <see cref="ConfigurationItem.CustodianUser"/>.
         /// </summary>
         public string Custodian { get; set; }
 

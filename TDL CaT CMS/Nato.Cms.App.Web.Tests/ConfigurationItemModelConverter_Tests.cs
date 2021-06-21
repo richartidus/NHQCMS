@@ -30,10 +30,10 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.AreEqual(domainModel.Id, viewModel.Id);
             Assert.AreEqual(domainModel.Abbreviation, viewModel.Abbreviation);
-            Assert.AreEqual(domainModel.Custodian.Id, viewModel.CustodianId);
+            Assert.AreEqual(domainModel.CustodianUser.Id, viewModel.CustodianId);
             Assert.AreEqual(domainModel.Name, viewModel.Name);
             Assert.AreEqual(domainModel.Group.Id, viewModel.GroupId);
-            Assert.AreEqual(domainModel.Custodian.Name, viewModel.CustodianName);
+            Assert.AreEqual(domainModel.CustodianUser.FullName, viewModel.CustodianName);
         }
 
         /// <summary>
@@ -41,8 +41,8 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private ConfigurationItem CreateConfigurationItem()
         {
-            var custodian = new Nation("USA", 2);
-            var ci = new ConfigurationItem(2, "STANAG 5511", "5511", custodian)
+            var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
+            var ci = new ConfigurationItem(2, "STANAG 5511", "5511", custodian, custodian.Nationality)
             {
                 Abbreviation = "5511"
             };

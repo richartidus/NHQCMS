@@ -35,9 +35,9 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Id = domainModel.Id,
                 Name = domainModel.Name,
                 Abbreviation = domainModel.Abbreviation,
-                CustodianId = domainModel.Custodian.Id,
+                CustodianId = domainModel.CustodianUser.Id,
                 GroupId = domainModel.Group.Id,
-                CustodianName = domainModel.Custodian.Name
+                CustodianName = domainModel.CustodianUser.FullName
             };
 
             var configurationItemEditions =

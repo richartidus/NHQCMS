@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.Domain.Models
@@ -42,9 +43,14 @@ namespace Nato.Cms.Domain.Models
         private string _abbreviation;
 
         /// <summary>
-        /// Storage for property <see cref="Custodian"/>.
+        /// Storage for property <see cref="CustodianUser"/>.
         /// </summary>
-        private DocumentOwner _custodian;
+        private User _custodianUser;
+
+        /// <summary>
+        /// Storage for property <see cref="CustodianNation"/>.
+        /// </summary>
+        private Nation _custodianNation;
 
         /// <summary>
         /// Storage for property <see cref="Group"/>.
@@ -56,9 +62,10 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
-        /// <param name="custodian">Custodian for the CI</param>
-        public ConfigurationItem(string name, string abbreviation, DocumentOwner custodian)
-            : this(default(int), name, abbreviation, custodian)
+        /// <param name="custodianUser">Custodian user for the CI</param>
+        /// <param name="custodianNation">Custodian nation for the CI</param>
+        public ConfigurationItem(string name, string abbreviation, User custodianUser, Nation custodianNation)
+            : this(default(int), name, abbreviation, custodianUser, custodianNation)
         {
         }
 
@@ -68,13 +75,15 @@ namespace Nato.Cms.Domain.Models
         /// <param name="id">DB id for the configuration item</param>
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
-        /// <param name="custodian">Custodian for the CI</param>
-        public ConfigurationItem(int id, string name, string abbreviation, DocumentOwner custodian)
+        /// <param name="custodianUser">Custodian user for the CI</param>
+        /// <param name="custodianNation">Custodian nation for the CI</param>
+        public ConfigurationItem(int id, string name, string abbreviation, User custodianUser, Nation custodianNation)
             : base(id)
         {
             Name = name;
             Abbreviation = abbreviation;
-            Custodian = custodian;
+            CustodianUser = custodianUser;
+            CustodianNation = custodianNation;
         }
 
         /// <summary>
@@ -142,24 +151,52 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets custodian of the configuration item.
+        /// Gets or sets the original Custodian_Id lookup field
         /// </summary>
-        public virtual DocumentOwner Custodian
+        public int Custodian_Id { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="User"/> who is the custodian of this <see cref="ConfigurationItem"/>.
+        /// </summary>
+        public virtual User CustodianUser
         {
             get
             {
-                return _custodian;
+                return _custodianUser;
             }
 
             set
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException(nameof(Custodian), "Configuration must have a custodian");
+                    throw new ArgumentNullException(nameof(CustodianUser), "Configuration must have a custodian");
                 }
                 else
                 {
-                    _custodian = value;
+                    _custodianUser = value;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Nation"/> who is the custodian of this <see cref="ConfigurationItem"/>.
+        /// </summary>
+        public virtual Nation CustodianNation
+        {
+            get
+            {
+                return _custodianNation;
+            }
+
+            set
+            {
+                if (value == null)
+                {
+                    throw new ArgumentNullException(nameof(CustodianNation), "Configuration must have a custodian");
+                }
+                else
+                {
+                    _custodianNation = value;
                 }
             }
         }

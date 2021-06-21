@@ -18,11 +18,11 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var ciName = "STANAG 5501";
             var ciAbbreviation = "5501";
-            var nation = new Nation("borwell") { Abbreviation = "BOR", ShortAbbreviation = "BO" };
-            var ci = new ConfigurationItem(ciName, ciAbbreviation, nation);
+            var user = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
+            var ci = new ConfigurationItem(ciName, ciAbbreviation, user, user.Nationality);
             Assert.AreEqual(ciName, ci.Name);
             Assert.AreEqual(ciAbbreviation, ci.Abbreviation);
-            Assert.AreEqual(nation, ci.Custodian);
+            Assert.AreEqual(user, ci.CustodianUser);
         }
 
         /// <summary>
@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void SetCustodianNullFails_Test()
         {
             var ci = CreateConfigurationItem();
-            TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.Custodian);
+            TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.CustodianUser);
         }
 
         /// <summary>
@@ -101,9 +101,9 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns></returns>
         private static ConfigurationItem CreateConfigurationItem()
         {
-            var us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
+            var us = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
 
-            var ci = new ConfigurationItem("STANAG 5501", "5501", us);
+            var ci = new ConfigurationItem("STANAG 5501", "5501", us, us.Nationality);
             return ci;
         }
     }

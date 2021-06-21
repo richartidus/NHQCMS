@@ -754,7 +754,6 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public virtual ICollection<Notification> Notifications { get; set; }
 
-
         /// <summary>
         /// Gets or sets the most recent <see cref="UserSession"/>s that belong to this <see cref="User"/>.
         /// </summary>

@@ -237,6 +237,14 @@
     <Compile Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.Designer.cs">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202106161401464_AddNewUserCustodianToConfigurationItem.cs" />
+    <Compile Include="Migrations\202106161401464_AddNewUserCustodianToConfigurationItem.Designer.cs">
+      <DependentUpon>202106161401464_AddNewUserCustodianToConfigurationItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202106170911174_AddNewNationCustodianToConfigurationItem.cs" />
+    <Compile Include="Migrations\202106170911174_AddNewNationCustodianToConfigurationItem.Designer.cs">
+      <DependentUpon>202106170911174_AddNewNationCustodianToConfigurationItem.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -503,6 +511,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.resx">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202106161401464_AddNewUserCustodianToConfigurationItem.resx">
+      <DependentUpon>202106161401464_AddNewUserCustodianToConfigurationItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202106170911174_AddNewNationCustodianToConfigurationItem.resx">
+      <DependentUpon>202106170911174_AddNewNationCustodianToConfigurationItem.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

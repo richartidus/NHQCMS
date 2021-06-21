@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <summary>
         /// Sample custodian unit tests can utilise
         /// </summary>
-        private Nation m_SampleCustodian { get; set; }
+        private User m_SampleCustodian { get; set; }
 
         /// <summary>
         /// Sample configuration item tests can utilise
@@ -39,8 +39,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestInitialize]
         public void Initalise()
         {
-            m_SampleCustodian = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleCustodian);
+            m_SampleCustodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" }};
+            m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleCustodian, m_SampleCustodian.Nationality);
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             PopulateSampleConfigurationItemRepository();
             PopulateSampleConfigurationItemEditionRepository();

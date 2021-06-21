@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿using Nato.Cms.Domain.Models.NatoWorkingStructures;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Mock models for the <see cref="ConfigurationItem"/> class.
@@ -12,7 +14,7 @@
         /// <returns>Configuration Item considered valid in tests.</returns>
         public static ConfigurationItem GetValidConfigurationItem(int id = 1)
         {
-            return new ConfigurationItem(id, "Example Configuration Item", "ECI", DocumentOwnerModels.GetValidSupportStaff());
+            return new ConfigurationItem(id, "Example Configuration Item", "ECI", new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } }, new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" });
         }
     }
 }
