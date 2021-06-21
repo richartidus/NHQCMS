@@ -50,10 +50,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Gene
             var generalDocument = UnitOfWork.GetRepository<GeneralDocument>().Get(_generalDocumentViewModel.DocumentId);
             var revision = generalDocument.Revisions.FirstOrDefault(generalDocumentRevision => generalDocumentRevision.Id == _generalDocumentViewModel.RevisionId);
 
-            if (generalDocument.OnlyContainsDrafts)
-            {
-                generalDocument.Title = _generalDocumentViewModel.Title;
-            }
+            generalDocument.Title = _generalDocumentViewModel.Title;
 
             revision.Title = _generalDocumentViewModel.Title;
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_generalDocumentViewModel.Classification.ClassificationId.Value);
