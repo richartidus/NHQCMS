@@ -160,6 +160,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
                     _revision,
                     new CommentSheetMetadata(_metadataAdapter));
             }
+            else if (_revision.Document is CapabilityTeamDocument && _revision.Document.PaperType == Domain.Models.Enums.PaperType.InformationPaper )
+            {
+                capabilityTeamMetadataSync = new InformationPaperSync(
+                    _revision,
+                    new InformationPaperMetadata(_metadataAdapter));
+            }
             else if (_revision.Document is CapabilityTeamDocument)
             {
                 capabilityTeamMetadataSync = new DocumentRevisionSync
