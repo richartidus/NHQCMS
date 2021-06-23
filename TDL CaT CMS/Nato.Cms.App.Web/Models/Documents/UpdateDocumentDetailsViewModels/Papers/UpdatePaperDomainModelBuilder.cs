@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
             var paper = UnitOfWork.GetRepository<Paper>().Get(_paperViewModel.DocumentId);
             var revision = paper.Revisions.FirstOrDefault(paperRevision => paperRevision.Id == _paperViewModel.RevisionId);
 
-            if (paper.OnlyContainsDrafts)
+            if (paper.OnlyContainsDrafts || paper.PaperType == Domain.Models.Enums.PaperType.InformationPaper)
             {
                 paper.Title = _paperViewModel.Title;
             }
