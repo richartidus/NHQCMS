@@ -82,8 +82,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
 
             SetContentControlBlockValue(
                 "DescriptiveTitle",
-                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(title, "Title")),
-                true);
+                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(title, "Title")));
         }
 
         /// <summary>
@@ -251,8 +250,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         /// </summary>
         /// <param name="controlTag">The name of the tag property of the content control to change.</param>
         /// <param name="newContent">The new <see cref="SdtContentBlock"/> to use for the content control.</param>
-        /// <param name="removeControlTag">Whether to remove the control tag after its found.</param>
-        protected void SetContentControlBlockValue(string controlTag, SdtContentBlock newContent, bool removeControlTag = false)
+        protected void SetContentControlBlockValue(string controlTag, SdtContentBlock newContent)
         {
             var sdtBlocks = Package.MainDocumentPart.Document.Descendants<SdtBlock>();
             var controlBlock = sdtBlocks.FirstOrDefault(
@@ -262,11 +260,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             {
                 controlBlock.SdtContentBlock = newContent;
                 RemovePlaceholders(controlBlock);
-
-                if (removeControlTag)
-                {
-                    controlBlock.SdtProperties.GetFirstChild<Tag>().Remove();
-                }
             }
         }
 
