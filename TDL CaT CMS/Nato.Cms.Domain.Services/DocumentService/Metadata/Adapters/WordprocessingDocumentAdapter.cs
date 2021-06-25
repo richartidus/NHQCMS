@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using DocumentFormat.OpenXml;
@@ -255,6 +255,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             var sdtBlocks = Package.MainDocumentPart.Document.Descendants<SdtBlock>();
             var controlBlock = sdtBlocks.FirstOrDefault(
                 block => block.SdtProperties.GetFirstChild<Tag>()?.Val.Value == controlTag);
+
+            // if cannot find by tag, try searching by Alias
+            if (controlBlock == null)
+            {
+                controlBlock = sdtBlocks.FirstOrDefault(
+                    block => block.SdtProperties.GetFirstChild<SdtAlias>()?.Val.Value.Replace(" ", string.Empty) == controlTag);
+            }
 
             if (controlBlock != null)
             {
