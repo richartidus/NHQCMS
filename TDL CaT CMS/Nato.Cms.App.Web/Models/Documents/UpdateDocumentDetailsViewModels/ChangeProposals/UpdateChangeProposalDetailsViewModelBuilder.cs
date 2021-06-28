@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 viewModel.ConfigurationItemId = ChangeProposal.ConfigurationItem.Id;
                 viewModel.ConfigurationItemEditionId = ChangeProposal.TargetEdition?.Id;
                 viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(ChangeProposal.ConfigurationItem.Id);
-                viewModel.Title = GetLatestTitle();
+                viewModel.Title = ChangeProposal.Title;
             }
             else
             {
@@ -152,28 +152,6 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 .Where(edition => edition.ConfigurationItem.Id == configurationItemId);
 
             return new SelectList(configurationItemEditions.OrderBy(edition => edition.Name), "Id", "Name");
-        }
-
-        /// <summary>
-        /// Retrieve the Title of the <see cref="ChangeProposal"/> item.
-        /// </summary>
-        /// <returns>The Title of the <see cref="ChangeProposal"/> item.</returns>
-        private string GetLatestTitle()
-        {
-            string output = null;
-            if (ChangeProposal.GetUnpublishedRevision() != null)
-            {
-                var unpublishedRevision = ChangeProposal.GetUnpublishedRevision();
-                output = unpublishedRevision.Title;
-            }
-
-            if (ChangeProposal.GetLatestPublishedRevision() != null && string.IsNullOrEmpty(output))
-            {
-                var publishedRevision = ChangeProposal.GetLatestPublishedRevision();
-                output = publishedRevision.Title;
-            }
-
-            return output ?? ChangeProposal.Title;
         }
     }
 }
