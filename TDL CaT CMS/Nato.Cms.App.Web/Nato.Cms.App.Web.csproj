@@ -251,6 +251,7 @@
     <Compile Include="Filters\Authorization\RequireSuperUserOrIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Hangfire\MvcAntiforgeryToken.cs" />
+    <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Models\BackgroundTasks\DeleteUserBackgroundTaskViewModel.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
@@ -771,6 +772,9 @@
     <Content Include="NTDLIP\Views\DataLink\Add.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
+    <Content Include="Private.AppSettings.config" />
+    <Content Include="Private.ConnectionStrings.config" />
+    <Content Include="stylecop.json" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />

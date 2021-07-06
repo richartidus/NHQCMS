@@ -302,13 +302,13 @@ namespace Nato.Cms.Domain.Services.Tests
         private void SetupChangeProposal()
         {
             var documentType = new CapabilityTeamDocumentType("Change Proposal", false);
-            var owner = new Nation("United Kingdom", 0)
-            {
-                Abbreviation = "GBR"
-            };
-            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", owner);
+            var documentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
+            //var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
+            var custodian = new Account();
 
-            ChangeProposal = new ChangeProposal("SD-1234-5516-GBR-M12", owner, configurationItem, 1234, documentType, GroupModels.GetValidGroup(), 0);
+            var configurationItem = new ConfigurationItem("STANAG 5516", "5516", documentOwner, custodian);
+
+            ChangeProposal = new ChangeProposal("SD-1234-5516-GBR-M12", documentOwner, configurationItem, 1234, documentType, GroupModels.GetValidGroup(), 0);
         }
 
         /// <summary>

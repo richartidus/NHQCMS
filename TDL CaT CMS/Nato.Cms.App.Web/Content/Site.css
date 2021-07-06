@@ -634,3 +634,16 @@ input[type=file] {
 .modal-open .ui-autocomplete {
     z-index: 100000;
 }
+.dropdown-header {
+    padding: 0px;
+    font-size: inherit;
+}
+.dropdown-subheader {
+    padding: 0px 0px 0px 10px;
+}
+.dropdown-item {
+    padding: 0px 0px 0px 20px;
+}
+.disabled {
+    color: #333;
+}

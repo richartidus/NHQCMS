@@ -17,9 +17,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     public class ConfigurationItemEditionControllerTests
     {
         /// <summary>
-        /// Sample custodian unit tests can utilise
+        /// Gets or sets the sample document owner unit tests can utilise
         /// </summary>
-        private Nation m_SampleCustodian { get; set; }
+        private Nation m_SampleDocumentOwner { get; set; }
+
+        /// <summary>
+        /// Gets or sets the sample custodian unit tests can utilise
+        /// </summary>
+        private Account m_SampleCustodian { get; set; }
 
         /// <summary>
         /// Sample configuration item tests can utilise
@@ -39,8 +44,10 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestInitialize]
         public void Initalise()
         {
-            m_SampleCustodian = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleCustodian);
+            m_SampleDocumentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
+            //m_SampleCustodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
+            m_SampleCustodian = new Account();
+            m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleDocumentOwner, m_SampleCustodian);
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             PopulateSampleConfigurationItemRepository();
             PopulateSampleConfigurationItemEditionRepository();

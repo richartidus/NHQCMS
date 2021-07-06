@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.ConfigurationItems
 {
@@ -23,9 +24,9 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public string Abbreviation { get; set; }
 
         /// <summary>
-        /// Gets or sets the name of <see cref="ConfigurationItem.Custodian"/>.
+        /// Gets or sets the name of <see cref="ConfigurationItem.DocumentOwner"/>.
         /// </summary>
-        public string Custodian { get; set; }
+        public NatoWorkingStructureAccount Custodian { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this is a sponsored item.

@@ -315,9 +315,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<ConfigurationItem> items = new List<ConfigurationItem>
             {
-                new ConfigurationItem(0, "STANAG 5516", "5516", MockNationSetup().Object.Get(1)) { Group = GroupModels.GetValidGroup() },
-                new ConfigurationItem(1, "STANAG 5511", "5511", MockNationSetup().Object.Get(1)) { Group = GroupModels.GetValidGroup() },
-                new ConfigurationItem(2, "STANAG 5522", "5522", MockNationSetup().Object.Get(1)) { Group = GroupModels.GetValidGroup() }
+                new ConfigurationItem(0, "STANAG 5516", "5516", MockNationSetup().Object.Get(1), new Account()) { Group = GroupModels.GetValidGroup() },
+                new ConfigurationItem(1, "STANAG 5511", "5511", MockNationSetup().Object.Get(1), new Account()) { Group = GroupModels.GetValidGroup() },
+                new ConfigurationItem(2, "STANAG 5522", "5522", MockNationSetup().Object.Get(1), new Account()) { Group = GroupModels.GetValidGroup() }
             };
 
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ConfigurationItem>, ConfigurationItem>(items);
