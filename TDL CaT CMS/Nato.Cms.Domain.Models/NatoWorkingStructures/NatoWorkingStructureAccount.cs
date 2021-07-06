@@ -67,14 +67,21 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
             {
                 string titleNameAndCountry = string.Empty;
 
-                titleNameAndCountry = Account.User.NatoRankTitle.Name.Trim();
+                titleNameAndCountry = (Account.User.NatoRankTitle?.Name ?? string.Empty).Trim();
 
-                titleNameAndCountry = (titleNameAndCountry + " " + Account.User.FirstName.Trim()).Trim();
-                titleNameAndCountry = (titleNameAndCountry + " " + Account.User.LastName.Trim()).Trim();
+                titleNameAndCountry = (titleNameAndCountry + " " + (Account.User.FirstName ?? string.Empty).Trim()).Trim();
+                titleNameAndCountry = (titleNameAndCountry + " " + (Account.User.LastName ?? string.Empty).Trim()).Trim();
 
-                if (titleNameAndCountry != string.Empty && Account.User.Nationality.Abbreviation.Trim() != string.Empty)
+                if (titleNameAndCountry != string.Empty)
                 {
-                    titleNameAndCountry += $", {Account.User.Nationality.Abbreviation.Trim()}";
+                    if ((Account.User.Nationality?.Abbreviation ?? string.Empty).Trim() != string.Empty)
+                    {
+                        titleNameAndCountry += $", {Account.User.Nationality.Abbreviation.Trim()}";
+                    }
+                    else if ((Account.User.Nationality?.Name ?? string.Empty).Trim() != string.Empty)
+                    {
+                        titleNameAndCountry += $", {Account.User.Nationality.Name.Trim()}";
+                    }
                 }
 
                 return titleNameAndCountry;

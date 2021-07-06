@@ -48,9 +48,20 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
             // Setup UnitOfWork.
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var multiDocumentGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultiDocumentGroup>, MultiDocumentGroup>(multiLinks);
-            var documentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            //var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
-            var custodian = new Account();
+            var documentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            var custodian = new Account()
+            {
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
+            };
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", documentOwner, custodian);
             configurationItem.Group = GroupModels.GetValidGroup();
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
@@ -102,9 +113,20 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
             // Setup UnitOfWork.
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var multiDocumentGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultiDocumentGroup>, MultiDocumentGroup>(multiLinks);
-            var documentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            //var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
-            var custodian = new Account();
+            var documentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            var custodian = new Account()
+            {
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
+            };
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", documentOwner, custodian);
             configurationItem.Group = GroupModels.GetValidGroup();
             changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
@@ -176,9 +198,20 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
 
             // Setup UnitOfWork.
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
-            var documentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            //var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
-            var custodian = new Account();
+            var documentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            var custodian = new Account()
+            {
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
+            };
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", documentOwner, custodian);
             configurationItem.Group = GroupModels.GetValidGroup();
             changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));

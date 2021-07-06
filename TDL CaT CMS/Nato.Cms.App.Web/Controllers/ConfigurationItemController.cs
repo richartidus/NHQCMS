@@ -504,7 +504,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     if (!natoWorkingStructureAccounts
                         .Where(natoWorkingStructureAccount =>
-                            natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id && 
+                            natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id &&
                             natoWorkingStructureAccount.Account.Id == configurationItem.Custodian.Id)
                         .Any())
                     {
@@ -695,10 +695,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     User = new User()
                     {
-                        NatoRankTitle = natoRankTitleMr,
                         FirstName = "Unknown",
-                        LastName = "User",
-                        Nationality = FilterToNation(configurationItem.DocumentOwner)
+                        Nationality = new Nation(configurationItem.DocumentOwner.Name)
                     }
                 };
             }

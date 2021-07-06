@@ -51,9 +51,20 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void SetConfigurationItem_Test()
         {
-            var nation = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            //var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
-            var custodian = new Account();
+            var nation = new Nation("United Kingdom", 1)
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            var custodian = new Account()
+            {
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = nation
+                }
+            };
 
             var ciEd = new ConfigurationItemEdition("Ed 2 Original");
             var ci = new ConfigurationItem("STANAG 5511", "5511", nation, custodian);

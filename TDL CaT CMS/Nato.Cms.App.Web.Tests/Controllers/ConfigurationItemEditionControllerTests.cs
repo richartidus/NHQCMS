@@ -44,9 +44,20 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestInitialize]
         public void Initalise()
         {
-            m_SampleDocumentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            //m_SampleCustodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
-            m_SampleCustodian = new Account();
+            m_SampleDocumentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            m_SampleCustodian = new Account()
+            {
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = m_SampleDocumentOwner
+                }
+            };
             m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleDocumentOwner, m_SampleCustodian);
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             PopulateSampleConfigurationItemRepository();

@@ -14,9 +14,20 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void ConvertToConfigurationItemEditionViewModel_Test()
         {
-            var documentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            //var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
-            var custodian = new Account();
+            var documentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            var custodian = new Account()
+            {
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
+            };
             var configurationItem = new ConfigurationItem("STANAG 5516", "5516", documentOwner, custodian);
             var edition = new ConfigurationItemEdition(1, "Edition 3");
             edition.ConfigurationItem = configurationItem;

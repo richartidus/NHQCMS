@@ -302,9 +302,20 @@ namespace Nato.Cms.Domain.Services.Tests
         private void SetupChangeProposal()
         {
             var documentType = new CapabilityTeamDocumentType("Change Proposal", false);
-            var documentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            //var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
-            var custodian = new Account();
+            var documentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            var custodian = new Account()
+            {
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
+            };
 
             var configurationItem = new ConfigurationItem("STANAG 5516", "5516", documentOwner, custodian);
 

@@ -41,10 +41,20 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private ConfigurationItem CreateConfigurationItem()
         {
-            var documentOwner = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            //var custodian = new User() { FirstName = "John", LastName = "Smith", Nationality = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" } };
-            var custodian = new Account();
-
+            var documentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            var custodian = new Account()
+            {
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
+            };
             var ci = new ConfigurationItem(2, "STANAG 5511", "5511", documentOwner, custodian)
             {
                 Abbreviation = "5511"
