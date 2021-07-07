@@ -772,9 +772,6 @@
     <Content Include="NTDLIP\Views\DataLink\Add.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
-    <Content Include="Private.AppSettings.config" />
-    <Content Include="Private.ConnectionStrings.config" />
-    <Content Include="stylecop.json" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
