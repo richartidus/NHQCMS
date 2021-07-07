@@ -1,8 +1,10 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.ConfigurationItems;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -12,6 +14,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Logging;
+using ConfigurationItemViewModel = Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemViewModel;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -304,6 +307,51 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Returns the view for archiving a <see cref="ConfigurationItem"/> entity.
+        /// </summary>
+        /// <param name="id">Id for the <see cref="ConfigurationItem"/> to archive.</param>
+        /// <returns>View for archiving a <see cref="ConfigurationItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(
+            Permission.ChangeProposalManageConfigurationItems,
+            "id",
+            ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
+        public ActionResult CreateNewBaseline(int id)
+        {
+            var configurationItem = _configurationItemService.Get(id);
+
+            List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
+                .UnderlyingDbSet()
+                .Where(cp => cp.ConfigurationItem.Id == id)
+                .ToList();
+
+            changeProposals = changeProposals
+                .Where(cp => cp.CurrentSectionLetter() == "F")
+                .ToList();
+
+            var changeProposalsList = changeProposals
+                .Select(changeProposal => new CheckableListTableViewModel
+                {
+                    Id = changeProposal.Id,
+                    Label = changeProposal.Title
+                })
+                .OrderBy(changeProposal => changeProposal.Label)
+                .ToList();
+
+            return View(new ConfigurationItemNewBaselineViewModel
+            {
+                Id = configurationItem.Id,
+                Abbreviation = configurationItem.Abbreviation,
+                Custodian = configurationItem.Custodian.Name,
+                Name = configurationItem.Name,
+                Sponsored = configurationItem.Sponsored,
+                GroupId = configurationItem.Group.Id,
+                ChangeProposalsList = changeProposalsList
+            });
         }
 
         /// <summary>
