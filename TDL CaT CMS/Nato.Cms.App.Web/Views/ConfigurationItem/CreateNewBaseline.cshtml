@@ -6,6 +6,7 @@
     {
         @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.GroupId)
 
     <div class="form-horizontal">
         <div class="form-group">
