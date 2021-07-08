@@ -324,24 +324,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var configurationItem = _configurationItemService.Get(id);
 
-            List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
-                .UnderlyingDbSet()
-                .Where(cp => cp.ConfigurationItem.Id == id)
-                .ToList();
-
-            changeProposals = changeProposals
-                .Where(cp => cp.CurrentSectionLetter() == "F")
-                .ToList();
-
-            var changeProposalsList = changeProposals
-                .Select(changeProposal => new CheckableListTableViewModel
-                {
-                    Id = changeProposal.Id,
-                    Label = changeProposal.Title
-                })
-                .OrderBy(changeProposal => changeProposal.Label)
-                .ToList();
-
             return View(new ConfigurationItemNewBaselineViewModel
             {
                 Id = configurationItem.Id,
@@ -350,8 +332,31 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id,
-                ChangeProposalsList = changeProposalsList
+                ChangeProposalsList = GetChangeProposalCheckList(configurationItem.Id)
             });
+        }
+
+        /// <summary>
+        /// Gets the <see cref="ChangeProposal"/>s to use for change proposal check list.
+        /// </summary>
+        /// <param name="configurationItemId">Id for <see cref="ConfigurationItem"/>.</param>
+        /// <returns>Populated select list.</returns>
+        private List<CheckableListTableViewModel> GetChangeProposalCheckList(int configurationItemId)
+        {
+            List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
+                .UnderlyingDbSet()
+                .Where(cp => cp.ConfigurationItem.Id == configurationItemId)
+                .ToList();
+
+            return changeProposals
+                .Where(cp => cp.CurrentSectionLetter() == "F")
+                .Select(changeProposal => new CheckableListTableViewModel
+                {
+                    Id = changeProposal.Id,
+                    Label = changeProposal.Title
+                })
+                .OrderBy(changeProposal => changeProposal.Label)
+                .ToList();
         }
 
         /// <summary>
