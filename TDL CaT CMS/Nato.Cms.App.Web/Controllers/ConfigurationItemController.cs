@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
@@ -310,10 +310,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns the view for archiving a <see cref="ConfigurationItem"/> entity.
+        /// Returns the view for creating a new baseline for a <see cref="ConfigurationItem"/> entity.
         /// </summary>
-        /// <param name="id">Id for the <see cref="ConfigurationItem"/> to archive.</param>
-        /// <returns>View for archiving a <see cref="ConfigurationItem"/>.</returns>
+        /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
+        /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(
             Permission.ChangeProposalManageConfigurationItems,
