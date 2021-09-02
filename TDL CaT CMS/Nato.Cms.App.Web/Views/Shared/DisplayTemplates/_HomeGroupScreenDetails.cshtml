@@ -66,19 +66,19 @@
         }
         $("#WelcomeMessage").wysibb(wbbOpt);
     })
-    $('#addLink').click(function() {
-        var LinkText = $('#NewLinkText').val();
-        var LinkUrl = $('#NewLinkUrl').val();
+    $('#addLink').click(function () {
 
+        var token = $('input[name="__RequestVerificationToken"]').val();
 
         $.ajax({
             url: '@Url.Action("AddLink")',
-            type: 'GET',
-            datatype: 'json',
+            type: 'Post',
             data: {
-                linkText: LinkText,
-                linkUrl: LinkUrl,
-                groupID: getGroupId()
+                DisplayText: $('#NewLinkText').val(),
+                RedirectLink: $('#NewLinkUrl').val(),
+                GroupID: getGroupId(),
+                __RequestVerificationToken: token
+
             },
             success: function(returnData) {
                 $('#links').html(returnData);

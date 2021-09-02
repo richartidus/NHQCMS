@@ -2,7 +2,7 @@
 {
     public class HomeGroupLinkViewModel
     {
-        public int Id { get; set; }
+        public int? Id { get; set; }
 
         public int? GroupID { get; set; }
 
