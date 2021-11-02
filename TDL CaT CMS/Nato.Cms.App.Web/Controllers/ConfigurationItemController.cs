@@ -500,7 +500,9 @@ namespace Nato.Cms.App.Web.Controllers
                 ConfigurationItem configurationItem = _configurationItemService
                     .Get((int)configurationItemId);
 
-                if (configurationItem != null)
+                if (configurationItem != null &&
+                    configurationItem.DocumentOwner != null &&
+                    configurationItem.Custodian != null)
                 {
                     if (!natoWorkingStructureAccounts
                         .Where(natoWorkingStructureAccount =>
