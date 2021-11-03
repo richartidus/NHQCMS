@@ -9,7 +9,7 @@ The following tooling/applications are required to build, run and test the proje
 - &gt;= Visual Studio 2017 with C# 6.0, .NET Framework 4.8 with ASP.NET and IIS Express
 - [Papercut](https://github.com/ChangemakerStudios/Papercut)
 - &gt;= SQL Server Express 2017
-- SharePoint 2016 (Provided by `sp-16-nat001-dev` which is hosted on-premises)
+- SharePoint 2016 (Provided by `sp16-nat001-dev` which is hosted on-premises)
 
 ### NuGet Configuration
 
