@@ -634,3 +634,7 @@ input[type=file] {
 .modal-open .ui-autocomplete {
     z-index: 100000;
 }
+.search-assistant-text {
+    margin-top: 0.125em;
+    padding: 0.25em;
+}
