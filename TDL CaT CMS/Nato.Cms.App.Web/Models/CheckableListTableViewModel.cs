@@ -24,6 +24,16 @@ namespace Nato.Cms.App.Web.Models
         public string Label { get; set; }
 
         /// <summary>
+        /// Gets or sets the Chamge Proposal Number text to be shown as text next to the Checkbox
+        /// </summary>
+        public string ChangeProposalNumber { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Document Section text to be shown as text next to the Checkbox
+        /// </summary>
+        public string DocumentSection { get; set; }
+
+        /// <summary>
         /// Whether the checkbox is checked or not
         /// </summary>
         public bool Checked { get; set; }

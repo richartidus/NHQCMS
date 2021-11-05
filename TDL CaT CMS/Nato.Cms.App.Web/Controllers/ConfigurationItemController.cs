@@ -332,7 +332,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id,
-                ChangeProposalsList = GetChangeProposalCheckList(configurationItem.Id)
+                ChangeProposalsList = GetChangeProposalCheckList(configurationItem.Id),
             });
         }
 
@@ -347,13 +347,15 @@ namespace Nato.Cms.App.Web.Controllers
                 .UnderlyingDbSet()
                 .Where(cp => cp.ConfigurationItem.Id == configurationItemId)
                 .ToList();
-
+            List<string> sectionLetters = new List<string> { "F", "I", "G" };
             return changeProposals
-                .Where(cp => cp.CurrentSectionLetter() == "F")
+                .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))
                 .Select(changeProposal => new CheckableListTableViewModel
                 {
                     Id = changeProposal.Id,
-                    Label = changeProposal.Title
+                    Label = changeProposal.Title,
+                    ChangeProposalNumber = changeProposal.DocumentName,
+                    DocumentSection = changeProposal.CurrentSectionLetter()
                 })
                 .OrderBy(changeProposal => changeProposal.Label)
                 .ToList();
