@@ -211,6 +211,8 @@ jobs:
   - job: ArchiveEverything
     displayName: 'Archives Everything'
     dependsOn: [Documentation, BuildAndTest, BuildSP, BuildDMT]
+    pool:
+      vmImage: 'ubuntu-latest'
     steps:
     - task: DownloadBuildArtifacts@0
       inputs:
