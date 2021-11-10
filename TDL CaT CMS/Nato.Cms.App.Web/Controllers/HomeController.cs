@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -9,6 +10,7 @@ using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Logging;
+using RegularExpressions = System.Text.RegularExpressions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -128,9 +130,17 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var domainModel = model.ConvertToDomainModel();
+                var regexPattern = @"(?i)javascript\:[a-z\d_]+\(\S*\)";
+
                 foreach (var link in domainModel.QuickLinks)
                 {
-                    homeLinksRepo.Save(link);
+                    if (!string.IsNullOrWhiteSpace(link.DisplayText)
+                        && !string.IsNullOrWhiteSpace(link.RedirectLink)
+                        && Uri.IsWellFormedUriString(link.RedirectLink, UriKind.RelativeOrAbsolute)
+                        && !RegularExpressions.Regex.IsMatch(link.RedirectLink, regexPattern))
+                    {
+                        homeLinksRepo.Save(link);
+                    }
                 }
 
                 GetRepository<HomeGroupModel>().Save(domainModel);
@@ -150,7 +160,12 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult AddLink(string linkText, string linkUrl)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
-            if (!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
+            var regexPattern = @"(?i)javascript\:[a-z\d_]+\(\S*\)";
+
+            if (!string.IsNullOrWhiteSpace(linkText)
+                && !string.IsNullOrWhiteSpace(linkUrl)
+                && Uri.IsWellFormedUriString(linkUrl, UriKind.RelativeOrAbsolute)
+                && !RegularExpressions.Regex.IsMatch(linkUrl, regexPattern))
             {
                 var newLink = new HomeGroupLinkModel()
                 {

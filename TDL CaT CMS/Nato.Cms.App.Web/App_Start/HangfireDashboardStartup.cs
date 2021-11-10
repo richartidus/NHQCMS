@@ -1,6 +1,7 @@
 ﻿using Hangfire;
 using Microsoft.Owin;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Hangfire;
 using Owin;
 
 [assembly: OwinStartup(typeof(Nato.Cms.App.Web.App_Start.HangfireDashboardStartup))]
@@ -22,7 +23,9 @@ namespace Nato.Cms.App.Web.App_Start
             // Initialise Hangfire dashboard.
             app.UseHangfireDashboard(
                 "/Hangfire",
-                new DashboardOptions { AppPath = null, Authorization = new[] { new RequireSuperUserHangfireFilter() } });
+                new DashboardOptions { AppPath = null, Authorization = new[] { new RequireSuperUserHangfireFilter() } },
+                JobStorage.Current,
+                new MvcAntiforgeryToken());
         }
     }
 }

@@ -77,6 +77,24 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Factory method that creates a new revision of the document
+        /// </summary>
+        /// <param name="meetingRaisedAt">Meeting the revision is being raised at</param>
+        /// <param name="classification">Classification of the revision</param>
+        /// <param name="releasability">Releasability of the revision</param>
+        /// <param name="title">Title of the revision</param>
+        /// <returns>New revision</returns>
+        public Revision NewRevision(Meeting meetingRaisedAt, Classification classification, Releasability releasability, string title)
+        {
+            CheckIsRevisable(meetingRaisedAt);
+            var newRevisionNumber = Revisions.Any() ? Revisions.Count() : 0;
+            var newRevision = new Revision(newRevisionNumber, meetingRaisedAt, classification, releasability, this, title);
+            Revisions.Add(newRevision);
+
+            return newRevision;
+        }
+
+        /// <summary>
         /// Check if the document can be revised
         /// </summary>
         /// <param name="meetingToBeRaisedAt">Meeting the revision is being raised at</param>
