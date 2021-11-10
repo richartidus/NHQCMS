@@ -19,5 +19,17 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Document Type")]
         public string DocumentType { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Meeting that the document was initially submitted at.
+        /// </summary>
+        [DisplayName("Meeting")]
+        public int? MeetingSubmittedAtId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number of the <see cref="Meeting"/>.
+        /// </summary>
+        [DisplayName("Meeting Number")]
+        public int? MeetingNumber { get; set; }
     }
 }

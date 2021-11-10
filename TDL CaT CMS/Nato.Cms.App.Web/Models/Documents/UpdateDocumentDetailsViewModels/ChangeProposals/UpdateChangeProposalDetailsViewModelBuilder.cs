@@ -90,6 +90,7 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                 viewModel.ConfigurationItemId = ChangeProposal.ConfigurationItem.Id;
                 viewModel.ConfigurationItemEditionId = ChangeProposal.TargetEdition?.Id;
                 viewModel.ConfigurationItemEditions = GetConfigurationItemEditionsSelectList(ChangeProposal.ConfigurationItem.Id);
+                viewModel.Title = ChangeProposal.Title;
             }
             else
             {

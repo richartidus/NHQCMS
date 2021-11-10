@@ -53,6 +53,7 @@ namespace Nato.Cms.Domain.Models
             Classification classification,
             Releasability releasability,
             Document document,
+            string title = "",
             int id = default(int))
             : base(id)
         {
@@ -68,6 +69,8 @@ namespace Nato.Cms.Domain.Models
             Releasability = releasability;
             Document = document;
             Meeting = meeting;
+            Title = title != string.Empty ?
+                    title : document.Title;
         }
 
         /// <summary>
@@ -89,6 +92,7 @@ namespace Nato.Cms.Domain.Models
             Classification classification,
             Releasability releasability,
             Document document,
+            string title = "",
             int id = default(int))
             : base(id)
         {
@@ -103,6 +107,8 @@ namespace Nato.Cms.Domain.Models
             Classification = classification;
             Releasability = releasability;
             Document = document;
+            Title = title != string.Empty ?
+                    title : document.Title;
         }
 
         /// <summary>
@@ -262,6 +268,11 @@ namespace Nato.Cms.Domain.Models
                 _meeting = value;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Title"/> of the <see cref="Revision"/>.
+        /// </summary>
+        public string Title { get; set; }
 
         /// <summary>
         /// Sets to <see cref="RevisionStatus.Approved"/> and the date of the approval.
