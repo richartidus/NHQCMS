@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -143,6 +143,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var revisionDocumentId = revision.Document.Id;
                     var revisionDocument = _unitOfWork.GetRepository<Document>().Get(revisionDocumentId);
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
+
+                    // Update title to title of new last revision
+                    var newLatestRevision = revisionDocument.Revisions
+                        .Where(r => r.Id != revision.Id)
+                        .LastOrDefault();
+
+                    revisionDocument.Title = newLatestRevision.Title;
 
                     // If we only have a draft revision...
                     if (hasOnlyDraftRevision)

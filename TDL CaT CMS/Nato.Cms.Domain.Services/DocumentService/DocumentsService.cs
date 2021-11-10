@@ -582,7 +582,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             changeProposal.NewRevision(
                 changeProposalDetails.Meeting,
                 changeProposalDetails.Classification,
-                changeProposalDetails.Releasability);
+                changeProposalDetails.Releasability,
+                changeProposalDetails.Title);
 
             changeProposal.CoordinatedImplementationRequired = changeProposalDetails.CoordinatedImplementation;
             changeProposal.NatoEffectiveDate = changeProposalDetails.Ned;
