@@ -108,5 +108,10 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets edition ordering.
         /// </summary>
         public int StatusOrder { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the edition is a proposed baseline.
+        /// </summary>
+        public bool Proposed { get; set; }
     }
 }

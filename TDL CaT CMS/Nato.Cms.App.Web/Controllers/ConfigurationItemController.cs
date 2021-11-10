@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
@@ -72,13 +73,16 @@ namespace Nato.Cms.App.Web.Controllers
             var group = _groupService.Get(id);
             var configurationItems = _configurationItemService
                 .GetActiveForGroup(group)
+                .Include(configurationItem => configurationItem.Editions)
                 .Select(configurationItem => new ConfigurationItemViewModel
                 {
                     Id = configurationItem.Id,
                     Abbreviation = configurationItem.Abbreviation,
                     Custodian = configurationItem.Custodian.Name,
                     Name = configurationItem.Name,
-                    Sponsored = configurationItem.Sponsored
+                    Sponsored = configurationItem.Sponsored,
+                    ContainsProposed = configurationItem.Editions
+                        .Where(edition => !edition.Archived && edition.Proposed).Count() > 0
                 });
 
             return View("Index", new ConfigurationItemListViewModel(group, configurationItems));
@@ -332,6 +336,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id,
+                ContainsProposed = configurationItem.Editions
+                        .Where(edition => !edition.Archived && edition.Proposed).Count() > 0,
                 ChangeProposalsList = GetChangeProposalCheckList(configurationItem.Id),
             });
         }
@@ -347,7 +353,20 @@ namespace Nato.Cms.App.Web.Controllers
                 .UnderlyingDbSet()
                 .Where(cp => cp.ConfigurationItem.Id == configurationItemId)
                 .ToList();
-            List<string> sectionLetters = new List<string> { "F", "I", "G" };
+
+            int? proposedConfigurationItemEditionId = GetRepository<ConfigurationItemEdition>()
+                .UnderlyingDbSet()
+                .Where(cie => cie.ConfigurationItem.Id == configurationItemId && !cie.Archived && cie.Proposed)
+                .FirstOrDefault()?
+                .Id;
+
+            List<int> associatedChangeProposalIds = GetRepository<ChangeProposal>()
+                    .UnderlyingDbSet()
+                    .Where(cp => cp.EditionIncorporatedIn.Id == (proposedConfigurationItemEditionId ?? -1))
+                    .Select(cp => cp.Id)
+                    .ToList();
+
+            List<string> sectionLetters = new List<string> { "F" };
             return changeProposals
                 .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))
                 .Select(changeProposal => new CheckableListTableViewModel
@@ -355,7 +374,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Id = changeProposal.Id,
                     Label = changeProposal.Title,
                     ChangeProposalNumber = changeProposal.DocumentName,
-                    DocumentSection = changeProposal.CurrentSectionLetter()
+                    DocumentSection = changeProposal.CurrentSectionLetter(),
+                    Checked = associatedChangeProposalIds.Contains(changeProposal.Id)
                 })
                 .OrderBy(changeProposal => changeProposal.Label)
                 .ToList();
