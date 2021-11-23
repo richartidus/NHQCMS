@@ -459,11 +459,11 @@ namespace Nato.Cms.App.Web.Controllers
                             .Get(checkedChangeProposalId);
                         var section = GetRepository<Section>()
                             .Get(sectionI.Id);
-                        var meeting = GetRepository<Meeting>()
-                            .Get(7008);
 
-                        Movement history = new Movement(changeProposal, section, meeting);
-                        history.MovedTime = DateTime.Now;
+                        Movement history = new Movement(changeProposal, section, null)
+                        {
+                            MovedTime = DateTime.Now
+                        };
 
                         GetRepository<Movement>()
                             .Save(history);
