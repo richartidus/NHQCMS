@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
@@ -10,7 +11,7 @@ using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -24,15 +25,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interacting with <see cref="ConfigurationItem"/> entities.
         /// </summary>
-        private readonly ConfigurationItemEditionService _configurationItemEditionService;
+        private readonly IConfigurationItemEditionService _configurationItemEditionService;
 
         public ConfigurationItemEditionController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            ConfigurationItemEditionService configurationItemEditionService)
+            IConfigurationItemEditionService configurationItemEditionService)
             : base(logger, unitOfWork)
         {
-            _configurationItemEditionService = configurationItemEditionService;
+            _configurationItemEditionService = configurationItemEditionService
+                ?? throw new ArgumentNullException(nameof(configurationItemEditionService), "Cannot be null."); ;
         }
 
         /// <summary>
@@ -111,34 +113,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return base.New(model);
         }
-
-        /// <summary>
-        /// Override the base Delete action so we can add attributes to it.
-        /// </summary>
-        /// TEMP COMMENT OUT TO WORK OUT WHAT IS HAPPENING WITH DELETED EDITIONS!
-        //[HttpPost]
-        //[RequireInGroupWithPermission(
-        //    Permission.ChangeProposalManageConfigurationItems,
-        //    "ConfigurationItemId",
-        //    ResolverIdSource.ConfigurationItemId)]
-        //[GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
-        //public override ActionResult Delete(ConfigurationItemEditionViewModel model)
-        //{
-        //    List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
-        //        .UnderlyingDbSet()
-        //        .Where(changeProposal =>
-        //            changeProposal.EditionIncorporatedIn.Id == model.Id)
-        //        .ToList();
-
-        //    foreach (ChangeProposal changeProposal in changeProposals)
-        //    {
-        //        changeProposal.EditionIncorporatedIn = null;
-        //        GetRepository<ChangeProposal>()
-        //            .Save(changeProposal);
-        //    }
-
-        //    return base.Delete(model);
-        //}
 
         /// <summary>
         /// Overrides the base Update method so attributes can be used.
