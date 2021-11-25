@@ -4,16 +4,16 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class AddProposalFlagToConfigurationItemEditions : DbMigration
+    public partial class AddStatusToConfigurationItemEditions : DbMigration
     {
         public override void Up()
         {
-            AddColumn("dbo.ConfigurationItemEdition", "Proposed", c => c.Boolean(nullable: false));
+            AddColumn("dbo.ConfigurationItemEdition", "Status", c => c.Int(nullable: false));
         }
         
         public override void Down()
         {
-            DropColumn("dbo.ConfigurationItemEdition", "Proposed");
+            DropColumn("dbo.ConfigurationItemEdition", "Status");
         }
     }
 }
