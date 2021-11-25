@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Logging;
 using ConfigurationItemViewModel = Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemViewModel;
 
@@ -541,5 +542,52 @@ namespace Nato.Cms.App.Web.Controllers
                 nameof(DocumentOwner.Id),
                 nameof(DocumentOwner.Name));
         }
+
+        private ConfigurationItemListViewModel BuildViewModelForGroup(Group group)
+        {
+            var currentUser = GetCurrentUser();
+
+            // Is the user associated to the group?
+            var currentUserRoleInGroup = default(AccountRole?);
+            try
+            {
+                currentUserRoleInGroup = currentUser.GetRoleInGroup(group);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User is not in the group (i.e. they are a collaborator). Leave role in group null.
+            }
+
+            return new ConfigurationItemListViewModel
+            {
+                GroupId = group.Id,
+                GroupName = group.Name,
+                GroupUserRole = currentUserRoleInGroup,
+                CanManageConfigurationItems = CurrentUserHasPermission(group, Permission.ChangeProposalManageConfigurationItems),
+            };
+        }
+
+        /// <summary>
+        /// Determines if the currently logged in user has a specific permission.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>Result of query</returns>
+        private bool CurrentUserHasPermission(Group group, Permission permission)
+        {
+            var hasPermission = false;
+
+            try
+            {
+                hasPermission = UserHasGroupPermission(GetCurrentUser(), group, permission);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User is not in the group (i.e. they are a collaborator).
+            }
+
+            return hasPermission;
+        }
+
     }
 }

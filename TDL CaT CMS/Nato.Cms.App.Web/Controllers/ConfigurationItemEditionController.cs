@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var configurationItem = GetRepository<ConfigurationItem>().Get(id);
 
-                var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>());
+                var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>(), GetRepository<ChangeProposal>());
                 var viewModel = converter.ToViewModel(configurationItem);
                 view = View("Index", viewModel);
             }
@@ -137,7 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Configuration item edtion view model</returns>
         protected override ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
         {
-            var converter = new ConfigurationItemEditionModelConverter();
+            var converter = new ConfigurationItemEditionModelConverter(GetRepository<ChangeProposal>());
             var viewModel = converter.ToViewModel(edition);
             return viewModel;
         }

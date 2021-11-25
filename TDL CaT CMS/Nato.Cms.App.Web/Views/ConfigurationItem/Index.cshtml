@@ -46,23 +46,29 @@
                     <td>@item.Custodian</td>
                     <td>@Html.DisplayFor(model => item.Sponsored)</td>
                     <td class="text-right">
-                        @Html.ActionLink(
-                            item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
-                            "CreateNewBaseline",
-                            new { item.Id },
-                            new { @class = "btn btn-sm btn-primary" })
+                        @if (Model.CanManageConfigurationItems)
+                        {
+                            @Html.ActionLink(
+                                item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
+                                "CreateNewBaseline",
+                                new { item.Id },
+                                new { @class = "btn btn-sm btn-primary" })
+                        }
                         @Html.ActionLink(
                             "Editions",
                             "Index",
                             "ConfigurationItemEdition",
                             new { item.Id },
                             new { @class = "btn btn-sm btn-default" })
-                        @Html.ActionLink(
-                            "Archive",
-                            "Archive",
-                            new {item.Id},
-                            new {@class = "btn btn-sm btn-warning"})
-                    </td>
+                        @if (Model.CanManageConfigurationItems)
+                        {
+                            @Html.ActionLink(
+                                    "Archive",
+                                    "Archive",
+                                    new { item.Id },
+                                    new { @class = "btn btn-sm btn-warning" })
+                        }
+                        </td>
                 </tr>
             }
             </tbody>

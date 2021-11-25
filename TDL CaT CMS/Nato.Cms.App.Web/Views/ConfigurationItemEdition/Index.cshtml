@@ -14,23 +14,47 @@
         <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Name)
+                @Html.DisplayNameFor(model => model.Name) (@Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().ChangeProposalNumber))
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().Label)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().DocumentSection)
             </th>
             <th class="dt-no-sort"></th>
         </tr>
         </thead>
         <tbody>
-        @foreach (var item in Model.Editions)
-        {
-            <tr>
-                <td>
-                    @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-                </td>
-                <td class="text-right">
-                    @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
-                </td>
-            </tr>
-        }
+            @foreach (var item in Model.Editions)
+            {
+                <tr>
+                    <td colspan="3">
+                        @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+                    </td>
+
+                    <td class="text-right">
+                        @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+                    </td>
+                </tr>
+                foreach (var Associated in item.AssociatedChangeProposals)
+                {
+                    <tr>
+                        <td style="padding-left: 5%">
+                            @Associated.ChangeProposalNumber 
+                        </td>
+                        <td>
+                            @Associated.Label 
+                        </td>
+                        <td>
+                            @Associated.DocumentSection
+                        </td>
+                        <td>
+                        </td>
+                    </tr>
+                }
+
+            }
         </tbody>
     </table>
 
