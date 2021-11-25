@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Nato.Cms.Domain.Models.Enums;
+using System;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -110,8 +111,8 @@ namespace Nato.Cms.Domain.Models
         public int StatusOrder { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the edition is a proposed baseline.
+        /// Gets or sets a value indicating the status of the edition.
         /// </summary>
-        public bool Proposed { get; set; }
+        public EditionStatuses Status { get; set; }
     }
 }

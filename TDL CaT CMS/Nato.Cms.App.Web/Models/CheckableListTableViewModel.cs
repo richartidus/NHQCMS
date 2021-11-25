@@ -6,7 +6,7 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// Represents a checkable item in a CheckableListTable EditorFor view
     /// </summary>
-    [Bind(Include="Id,Checked")]
+    [Bind(Include = "Id, Checked, ChangeProposalNumber")]
     public class CheckableListTableViewModel
     {
         /// <summary>

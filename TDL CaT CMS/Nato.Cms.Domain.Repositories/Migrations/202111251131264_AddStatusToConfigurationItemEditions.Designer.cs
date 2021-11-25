@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddProposalFlagToConfigurationItemEditions : IMigrationMetadata
+    public sealed partial class AddStatusToConfigurationItemEditions : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddProposalFlagToConfigurationItemEditions));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddStatusToConfigurationItemEditions));
         
         string IMigrationMetadata.Id
         {
-            get { return "202111091419118_AddProposalFlagToConfigurationItemEditions"; }
+            get { return "202111251131264_AddStatusToConfigurationItemEditions"; }
         }
         
         string IMigrationMetadata.Source
