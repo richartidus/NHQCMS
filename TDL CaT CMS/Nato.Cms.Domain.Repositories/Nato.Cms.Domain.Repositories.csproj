@@ -237,9 +237,9 @@
     <Compile Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.Designer.cs">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\202111091419118_AddProposalFlagToConfigurationItemEditions.cs" />
-    <Compile Include="Migrations\202111091419118_AddProposalFlagToConfigurationItemEditions.Designer.cs">
-      <DependentUpon>202111091419118_AddProposalFlagToConfigurationItemEditions.cs</DependentUpon>
+    <Compile Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.cs" />
+    <Compile Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.Designer.cs">
+      <DependentUpon>202111251131264_AddStatusToConfigurationItemEditions.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -508,8 +508,8 @@
     <EmbeddedResource Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.resx">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202111091419118_AddProposalFlagToConfigurationItemEditions.resx">
-      <DependentUpon>202111091419118_AddProposalFlagToConfigurationItemEditions.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.resx">
+      <DependentUpon>202111251131264_AddStatusToConfigurationItemEditions.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
