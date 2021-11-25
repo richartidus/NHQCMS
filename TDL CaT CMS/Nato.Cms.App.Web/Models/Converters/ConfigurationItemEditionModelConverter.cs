@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Converters
 
 			foreach (var changeProposal in changeProposals)
 			{
-				viewModel.AssociatedChangeProposals.Add(m_changeProposalConverter.ToViewModel(changeProposal));
+                 viewModel.AssociatedChangeProposals.Add(m_changeProposalConverter.ToViewModel(changeProposal));
 			}
 
 			return viewModel;
