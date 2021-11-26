@@ -15,7 +15,6 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
-using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Logging;
 using ConfigurationItemViewModel = Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemViewModel;
 

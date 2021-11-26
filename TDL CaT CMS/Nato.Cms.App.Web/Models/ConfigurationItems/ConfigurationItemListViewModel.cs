@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.ConfigurationItems
 {
