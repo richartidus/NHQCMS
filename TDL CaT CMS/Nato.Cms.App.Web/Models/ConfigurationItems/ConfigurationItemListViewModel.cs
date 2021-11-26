@@ -9,12 +9,15 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
     /// </summary>
     public class ConfigurationItemListViewModel
     {
-        //public ConfigurationItemListViewModel(Group group, IEnumerable<ConfigurationItemViewModel> configurationItems)
-        //{
-        //    GroupId = group.Id;
-        //    GroupName = group.Name;
-        //    ConfigurationItems = configurationItems;
-        //}
+
+        public ConfigurationItemListViewModel(Group group, IEnumerable<ConfigurationItemViewModel> configurationItems, AccountRole? accountRole, bool canManageConfigurationItems)
+        {
+            GroupId = group.Id;
+            GroupName = group.Name;
+            ConfigurationItems = configurationItems;
+            GroupUserRole = accountRole;
+            CanManageConfigurationItems = canManageConfigurationItems;
+        }
 
         /// <summary>
         /// Gets the <see cref="DataStoreEntityBase.Id"/> of the <see cref="Group"/> the <see cref="ConfigurationItems"/> are for.

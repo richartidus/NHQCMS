@@ -86,8 +86,21 @@ namespace Nato.Cms.App.Web.Controllers
                     ContainsProposed = configurationItem.Editions
                         .Where(edition => !edition.Archived && edition.Proposed).Count() > 0
                 });
+            var currentUser = GetCurrentUser();
+            var accountRole = default(AccountRole?);
+            try
+            {
+                accountRole = currentUser.GetRoleInGroup(group);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User is not in the group (i.e. they are a collaborator). Leave role in group null.
+            }
 
-            return View("Index", new ConfigurationItemListViewModel(group, configurationItems));
+
+            var authorised = CurrentUserHasPermission(group, Permission.ChangeProposalManageConfigurationItems);
+
+            return View("Index", new ConfigurationItemListViewModel(group, configurationItems, accountRole, authorised));
         }
 
         /// <summary>
@@ -111,8 +124,20 @@ namespace Nato.Cms.App.Web.Controllers
                     Name = configurationItem.Name,
                     Sponsored = configurationItem.Sponsored
                 });
+            var currentUser = GetCurrentUser();
+            var accountRole = default(AccountRole?);
+            try
+            {
+                accountRole = currentUser.GetRoleInGroup(group);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User is not in the group (i.e. they are a collaborator). Leave role in group null.
+            }
 
-            return View("Archived", new ConfigurationItemListViewModel(group, configurationItems));
+
+            var authorised = CurrentUserHasPermission(group, Permission.ChangeProposalManageConfigurationItems);
+            return View("Archived", new ConfigurationItemListViewModel(group, configurationItems, accountRole, authorised));
         }
 
         /// <summary>
@@ -541,30 +566,6 @@ namespace Nato.Cms.App.Web.Controllers
                     .ThenBy(custodian => custodian.Name),
                 nameof(DocumentOwner.Id),
                 nameof(DocumentOwner.Name));
-        }
-
-        private ConfigurationItemListViewModel BuildViewModelForGroup(Group group)
-        {
-            var currentUser = GetCurrentUser();
-
-            // Is the user associated to the group?
-            var currentUserRoleInGroup = default(AccountRole?);
-            try
-            {
-                currentUserRoleInGroup = currentUser.GetRoleInGroup(group);
-            }
-            catch (GroupAccountNotFoundException)
-            {
-                // User is not in the group (i.e. they are a collaborator). Leave role in group null.
-            }
-
-            return new ConfigurationItemListViewModel
-            {
-                GroupId = group.Id,
-                GroupName = group.Name,
-                GroupUserRole = currentUserRoleInGroup,
-                CanManageConfigurationItems = CurrentUserHasPermission(group, Permission.ChangeProposalManageConfigurationItems),
-            };
         }
 
         /// <summary>
