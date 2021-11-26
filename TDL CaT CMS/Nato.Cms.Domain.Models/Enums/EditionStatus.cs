@@ -3,7 +3,7 @@
     /// <summary>
     /// The status of an edition.
     /// </summary>
-    public enum EditionStatuses
+    public enum EditionStatus
     {
         /// <summary>
         /// Default value when it isn't anything else

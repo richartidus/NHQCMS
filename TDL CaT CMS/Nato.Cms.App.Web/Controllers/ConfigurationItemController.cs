@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Name = configurationItem.Name,
                     Sponsored = configurationItem.Sponsored,
                     ContainsProposed = configurationItem.Editions
-                        .Where(edition => !edition.Archived && edition.Status == EditionStatuses.Proposal).Count() > 0
+                        .Where(edition => !edition.Archived && edition.Status == EditionStatus.Proposal).Count() > 0
                 });
 
             return View("Index", new ConfigurationItemListViewModel(group, configurationItems));
@@ -343,12 +343,12 @@ namespace Nato.Cms.App.Web.Controllers
                 ContainsProposed = configurationItem.Editions
                         .Where(edition =>
                             !edition.Archived &&
-                            edition.Status == EditionStatuses.Proposal)
+                            edition.Status == EditionStatus.Proposal)
                         .Any(),
                 ProposedEditionName = configurationItem.Editions
                         .Where(edition =>
                             !edition.Archived &&
-                            edition.Status == EditionStatuses.Proposal)
+                            edition.Status == EditionStatus.Proposal)
                         .FirstOrDefault()?
                         .Name ?? string.Empty,
                 ChangeProposalsList = GetChangeProposalCheckList(configurationItem.Id),
@@ -398,7 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(configurationItemEdition =>
                     configurationItemEdition.ConfigurationItem.Id == viewModel.Id &&
                     !configurationItemEdition.Archived &&
-                    configurationItemEdition.Status == EditionStatuses.Proposal)
+                    configurationItemEdition.Status == EditionStatus.Proposal)
                 .FirstOrDefault();
 
                 if (proposedConfigurationItemEdition is null)
@@ -407,7 +407,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         ConfigurationItem = GetRepository<ConfigurationItem>()
                             .Get(viewModel.Id),
-                        Status = EditionStatuses.Proposal
+                        Status = EditionStatus.Proposal
                     };
                     GetRepository<ConfigurationItemEdition>()
                         .Save(configurationItemEdition);
@@ -469,7 +469,7 @@ namespace Nato.Cms.App.Web.Controllers
                             .Save(history);
                     }
 
-                    proposedConfigurationItemEdition.Status = EditionStatuses.None;
+                    proposedConfigurationItemEdition.Status = EditionStatus.None;
                     GetRepository<ConfigurationItemEdition>()
                         .Save(proposedConfigurationItemEdition);
                 }
@@ -492,7 +492,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(configurationItemEdition =>
                     configurationItemEdition.ConfigurationItem.Id == configurationItemId &&
                     !configurationItemEdition.Archived &&
-                    configurationItemEdition.Status == EditionStatuses.Proposal)
+                    configurationItemEdition.Status == EditionStatus.Proposal)
                 .FirstOrDefault()?
                 .Id;
 
