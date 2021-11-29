@@ -113,6 +113,6 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets a value indicating the status of the edition.
         /// </summary>
-        public EditionStatuses Status { get; set; }
+        public EditionStatus Status { get; set; }
     }
 }
