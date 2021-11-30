@@ -10,54 +10,44 @@
         @Html.ActionLink("New...", "New", new { id = Model.Id })
     </p>
 
-    <table class="table table-hover table-middle sortable-table">
-        <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name) (@Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().ChangeProposalNumber))
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().Label)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().DocumentSection)
-            </th>
-            <th class="dt-no-sort"></th>
-        </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model.Editions)
-            {
-                <tr>
-                    <td colspan="3">
-                        @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-                    </td>
-
-                    <td class="text-right">
-                        @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
-                    </td>
-                </tr>
-                foreach (var Associated in item.AssociatedChangeProposals)
-                {
+    @foreach (var item in Model.Editions)
+	{
+        <div>
+            @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+            @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+            <table class="table">
+                <thead>
                     <tr>
-                        <td style="padding-left: 5%">
-                            @Associated.ChangeProposalNumber 
+                        <th width="40%">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().ChangeProposalNumber)
+                        </th>
+                        <th width="40%">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().Label)
+                        </th>
+                        <th width="20%">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().DocumentSection)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var Associated in item.AssociatedChangeProposals)
+                    {
+                    <tr>
+                        <td>
+                            @Associated.ChangeProposalNumber
                         </td>
                         <td>
-                            @Associated.Label 
+                            @Associated.Label
                         </td>
                         <td>
                             @Associated.DocumentSection
                         </td>
-                        <td>
-                        </td>
                     </tr>
-                }
-
-            }
-        </tbody>
-    </table>
-
+                    }
+                </tbody>
+            </table>
+        </div>
+	}
     <div>
         @Html.ActionLink("Back to Configuration Items", "Index", "ConfigurationItem", new { id = Model.GroupId }, null)
     </div>
