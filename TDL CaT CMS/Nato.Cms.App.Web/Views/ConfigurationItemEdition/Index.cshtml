@@ -12,28 +12,34 @@
 
     @foreach (var item in Model.Editions)
 	{
-        <div>
-            @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-            @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
-            @if (item.AssociatedChangeProposals.Count > 0)
+    <div>
+        @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+        <div style="margin-top: 5px;">
+            @if (Model.IsCurrentUserSuperUserOrNatoSupportStaff)
             {
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th width="40%">
-                                @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().ChangeProposalNumber)
-                            </th>
-                            <th width="40%">
-                                @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().Label)
-                            </th>
-                            <th width="20%">
-                                @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().DocumentSection)
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var Associated in item.AssociatedChangeProposals)
-                        {
+                @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
+            }
+            @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+        </div>
+        @if (item.AssociatedChangeProposals.Count > 0)
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th width="40%">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().ChangeProposalNumber)
+                        </th>
+                        <th width="40%">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().Label)
+                        </th>
+                        <th width="20%">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().DocumentSection)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var Associated in item.AssociatedChangeProposals)
+                    {
                         <tr>
                             <td>
                                 @Associated.ChangeProposalNumber
@@ -45,19 +51,19 @@
                                 @Associated.DocumentSection
                             </td>
                         </tr>
-                        }
-                    </tbody>
-                </table>
-            }
-            @if (item.AssociatedChangeProposals.Count == 0)
-            {
-                <div style="padding: 10px; margin-top: 10px;">
-                    <strong> No Associated DCP/DCRs </strong>
-                </div>
-                <hr style="border: none; height: 2px; background-color: #ddd; margin-top:-4px">
-            }
-            
-        </div>
+                    }
+                </tbody>
+            </table>
+        }
+        @if (item.AssociatedChangeProposals.Count == 0)
+        {
+            <div style="padding: 10px; margin-top: 10px;">
+                <strong> No Associated DCP/DCRs </strong>
+            </div>
+            <hr style="border: none; height: 2px; background-color: #ddd; margin-top:-4px">
+        }
+
+    </div>
 	}
     <div>
         @Html.ActionLink("Back to Configuration Items", "Index", "ConfigurationItem", new { id = Model.GroupId }, null)
