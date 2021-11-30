@@ -515,6 +515,13 @@ namespace Nato.Cms.App.Web.Controllers
 
             List<string> sectionLetters = new List<string> { "F" };
 
+            var currentUser = GetCurrentUser();
+
+            if (currentUser.SuperUser || currentUser.IsNatoSupportStaff())
+            {
+                sectionLetters.AddRange(new List<string> { "G", "I" });
+            }
+
             return changeProposals
                 .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))
                 .Select(changeProposal => new CheckableListTableViewModel
