@@ -3,6 +3,7 @@ using Moq;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests
@@ -23,15 +24,16 @@ namespace Nato.Cms.App.Web.Tests
             {
                 DefaultValue = DefaultValue.Mock
             };
-            var mockChangePorposalRepository = new Mock<GenericRepository<ChangeProposal>>()
+            var mockChangeProposalRepository = new Mock<GenericRepository<ChangeProposal>>()
             {
                 DefaultValue = DefaultValue.Mock
             };
 
 
             var domainModel = CreateConfigurationItem();
-            var converter = new ConfigurationItemModelConverter(mockRepository.Object, mockChangePorposalRepository.Object);
-            var viewModel = converter.ToViewModel(domainModel);
+            var converter = new ConfigurationItemModelConverter(mockRepository.Object, mockChangeProposalRepository.Object);
+            var user = UserModels.GetValidUser();
+            var viewModel = converter.ToViewModel(domainModel, user);
 
             Assert.AreEqual(domainModel.Id, viewModel.Id);
             Assert.AreEqual(domainModel.Abbreviation, viewModel.Abbreviation);

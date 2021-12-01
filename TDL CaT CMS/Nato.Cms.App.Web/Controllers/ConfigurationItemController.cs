@@ -15,7 +15,6 @@ using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
-using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Logging;
 using ConfigurationItemViewModel = Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemViewModel;
 
@@ -84,7 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Name = configurationItem.Name,
                     Sponsored = configurationItem.Sponsored,
                     ContainsProposed = configurationItem.Editions
-                        .Where(edition => !edition.Archived && edition.Proposed).Count() > 0
+                        .Where(edition => !edition.Archived && edition.Status == EditionStatus.Proposal).Count() > 0
                 });
             var currentUser = GetCurrentUser();
             var accountRole = default(AccountRole?);
@@ -369,12 +368,12 @@ namespace Nato.Cms.App.Web.Controllers
                 ContainsProposed = configurationItem.Editions
                         .Where(edition =>
                             !edition.Archived &&
-                            edition.Proposed)
+                            edition.Status == EditionStatus.Proposal)
                         .Any(),
                 ProposedEditionName = configurationItem.Editions
                         .Where(edition =>
                             !edition.Archived &&
-                            edition.Proposed)
+                            edition.Status == EditionStatus.Proposal)
                         .FirstOrDefault()?
                         .Name ?? string.Empty,
                 ChangeProposalsList = GetChangeProposalCheckList(configurationItem.Id),
@@ -424,7 +423,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(configurationItemEdition =>
                     configurationItemEdition.ConfigurationItem.Id == viewModel.Id &&
                     !configurationItemEdition.Archived &&
-                    configurationItemEdition.Proposed)
+                    configurationItemEdition.Status == EditionStatus.Proposal)
                 .FirstOrDefault();
 
                 if (proposedConfigurationItemEdition is null)
@@ -432,8 +431,8 @@ namespace Nato.Cms.App.Web.Controllers
                     ConfigurationItemEdition configurationItemEdition = new ConfigurationItemEdition(viewModel.ProposedEditionName)
                     {
                         ConfigurationItem = GetRepository<ConfigurationItem>()
-                        .Get(viewModel.Id),
-                        Proposed = true
+                            .Get(viewModel.Id),
+                        Status = EditionStatus.Proposal
                     };
                     GetRepository<ConfigurationItemEdition>()
                         .Save(configurationItemEdition);
@@ -485,17 +484,17 @@ namespace Nato.Cms.App.Web.Controllers
                             .Get(checkedChangeProposalId);
                         var section = GetRepository<Section>()
                             .Get(sectionI.Id);
-                        var meeting = GetRepository<Meeting>()
-                            .Get(7008);
 
-                        Movement history = new Movement(changeProposal, section, meeting);
-                        history.MovedTime = DateTime.Now;
+                        Movement history = new Movement(changeProposal, section, null)
+                        {
+                            MovedTime = DateTime.Now
+                        };
 
                         GetRepository<Movement>()
                             .Save(history);
                     }
 
-                    proposedConfigurationItemEdition.Proposed = false;
+                    proposedConfigurationItemEdition.Status = EditionStatus.None;
                     GetRepository<ConfigurationItemEdition>()
                         .Save(proposedConfigurationItemEdition);
                 }
@@ -513,20 +512,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Populated select list.</returns>
         private List<CheckableListTableViewModel> GetChangeProposalCheckList(int configurationItemId)
         {
-            List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
-                .UnderlyingDbSet()
-                .Where(changeProposal =>
-                    changeProposal.ConfigurationItem.Id == configurationItemId)
-                .ToList();
-
             int? proposedConfigurationItemEditionId = GetRepository<ConfigurationItemEdition>()
                 .UnderlyingDbSet()
                 .Where(configurationItemEdition =>
                     configurationItemEdition.ConfigurationItem.Id == configurationItemId &&
                     !configurationItemEdition.Archived &&
-                    configurationItemEdition.Proposed)
+                    configurationItemEdition.Status == EditionStatus.Proposal)
                 .FirstOrDefault()?
                 .Id;
+
+            List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
+                .UnderlyingDbSet()
+                .Where(changeProposal =>
+                    changeProposal.ConfigurationItem.Id == configurationItemId &&
+                    (
+                        changeProposal.EditionIncorporatedIn == null ||
+                        changeProposal.EditionIncorporatedIn.Id == proposedConfigurationItemEditionId))
+                .ToList();
 
             List<int> associatedChangeProposalIds = GetRepository<ChangeProposal>()
                     .UnderlyingDbSet()
@@ -537,6 +539,13 @@ namespace Nato.Cms.App.Web.Controllers
                     .ToList();
 
             List<string> sectionLetters = new List<string> { "F" };
+
+            var currentUser = GetCurrentUser();
+
+            if (currentUser.SuperUser || currentUser.IsNatoSupportStaff())
+            {
+                sectionLetters.AddRange(new List<string> { "G", "I" });
+            }
 
             return changeProposals
                 .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))

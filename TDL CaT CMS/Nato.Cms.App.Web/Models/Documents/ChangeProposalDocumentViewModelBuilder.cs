@@ -180,7 +180,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                             Id = movement.Id,
                             Section = movement.Section.Name,
                             Date = movement.MovedTime,
-                            Meeting = movement.Meeting.Number
+                            Meeting = movement.Meeting?.Number ?? 0
                         }).ToList();
             return movements;
         }

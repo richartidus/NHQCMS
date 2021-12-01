@@ -254,6 +254,7 @@
     <Compile Include="Models\BackgroundTasks\DeleteUserBackgroundTaskViewModel.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\ConfigurationItemEditions\ConfigurationItemEditionAssociatedChangeProposalViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemNewBaselineViewModel.cs" />
     <Compile Include="Models\Converters\ChangeProposalModelConverter.cs" />
     <Compile Include="Models\DocumentGeneration\GroupListItemViewModel.cs" />
@@ -866,6 +867,7 @@
     <Content Include="Views\Shared\EditorTemplates\OptionalMultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\CloseMeeting\_UpdateRecordActionItemModal.cshtml" />
     <Content Include="Views\ConfigurationItem\CreateNewBaseline.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\AssociateChangeProposals.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -2106,7 +2108,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>50869</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>https://localhost:44300/</IISUrl>
+          <IISUrl>https://localhost:44300/NATO CMS</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

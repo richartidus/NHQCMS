@@ -1,6 +1,6 @@
 ﻿using System.Linq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -31,8 +31,9 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// Converts from the domain model to the view model
         /// </summary>
         /// <param name="domainModel">Domain model to convert from</param>
+        /// <param name="currentUser">Current user to convert from</param>
         /// <returns>The converted view model</returns>
-        public ConfigurationItemViewModel ToViewModel(ConfigurationItem domainModel)
+        public ConfigurationItemViewModel ToViewModel(ConfigurationItem domainModel, User currentUser)
         {
             var viewModel = new ConfigurationItemViewModel()
             {
@@ -41,7 +42,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Abbreviation = domainModel.Abbreviation,
                 CustodianId = domainModel.Custodian.Id,
                 GroupId = domainModel.Group.Id,
-                CustodianName = domainModel.Custodian.Name
+                CustodianName = domainModel.Custodian.Name,
+                IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff()
             };
 
             var configurationItemEditions =

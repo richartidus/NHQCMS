@@ -634,3 +634,12 @@ input[type=file] {
 .modal-open .ui-autocomplete {
     z-index: 100000;
 }
+
+.emptyTableDivStyle {
+    padding: 10px;
+    margin-bottom: 25px;
+    border-width: 0px;
+    border-bottom-width: 2px !important;
+    border-bottom-color: #ddd;
+    border-style: solid;
+}
