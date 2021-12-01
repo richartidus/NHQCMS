@@ -3,9 +3,6 @@
 @{
     ViewBag.Title = string.Format("{0} Editions", Model.Name);
 }
-<header>
-    <link rel="stylesheet" href="~/styles.css" />
-</header>
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     <p>
@@ -16,7 +13,7 @@
 	{
     <div>
         @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-        <div style="margin-top: 5px;">
+        <div class="row-fluid">
             @if (Model.IsCurrentUserSuperUserOrNatoSupportStaff)
             {
                 @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
