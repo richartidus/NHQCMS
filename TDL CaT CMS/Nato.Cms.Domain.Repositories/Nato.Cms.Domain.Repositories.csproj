@@ -241,6 +241,14 @@
     <Compile Include="Migrations\202102241457531_AddTitleToRevision.Designer.cs">
       <DependentUpon>202102241457531_AddTitleToRevision.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.cs" />
+    <Compile Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.Designer.cs">
+      <DependentUpon>202111251131264_AddStatusToConfigurationItemEditions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202112021232290_CorrectionAfterMerge.cs" />
+    <Compile Include="Migrations\202112021232290_CorrectionAfterMerge.Designer.cs">
+      <DependentUpon>202112021232290_CorrectionAfterMerge.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -510,6 +518,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202102241457531_AddTitleToRevision.resx">
       <DependentUpon>202102241457531_AddTitleToRevision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.resx">
+      <DependentUpon>202111251131264_AddStatusToConfigurationItemEditions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112021232290_CorrectionAfterMerge.resx">
+      <DependentUpon>202112021232290_CorrectionAfterMerge.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

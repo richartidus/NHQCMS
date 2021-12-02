@@ -31,5 +31,10 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// Gets or sets a value indicating whether this is a sponsored item.
         /// </summary>
         public bool Sponsored { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the configuration item contains a proposed baseline edition.
+        /// </summary>
+        public bool ContainsProposed { get; set; }
     }
 }

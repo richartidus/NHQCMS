@@ -255,6 +255,8 @@
     <Compile Include="Models\BackgroundTasks\DeleteUserBackgroundTaskViewModel.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\ConfigurationItemEditions\ConfigurationItemEditionAssociatedChangeProposalViewModel.cs" />
+    <Compile Include="Models\ConfigurationItems\ConfigurationItemNewBaselineViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\GroupListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\DocumentListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\IndexViewModel.cs" />
@@ -868,6 +870,8 @@
     <Content Include="Views\Shared\EditorTemplates\OptionalMultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\CloseMeeting\_UpdateRecordActionItemModal.cshtml" />
     <Content Include="Views\DocumentSearch\DocumentSearch.cshtml" />
+    <Content Include="Views\ConfigurationItem\CreateNewBaseline.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\AssociateChangeProposals.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />

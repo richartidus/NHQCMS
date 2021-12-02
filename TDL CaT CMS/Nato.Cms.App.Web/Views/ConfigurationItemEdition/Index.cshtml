@@ -27,6 +27,10 @@
                     @Html.ActionLink(item.Name, "Update", new { id = item.Id })
                 </td>
                 <td class="text-right">
+                    @if (Model.IsCurrentUserSuperUserOrNatoSupportStaff)
+                    {
+                        @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
+                    }
                     @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
                 </td>
             </tr>

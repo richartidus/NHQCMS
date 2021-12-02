@@ -5,7 +5,7 @@ namespace Nato.Cms.App.Web.Models
     /// <summary>
     /// Represents a checkable item in a CheckableListTable EditorFor view
     /// </summary>
-    [Bind(Include="Id,Checked")]
+    [Bind(Include = "Id, Checked, ChangeProposalNumber")]
     public class CheckableListTableViewModel
     {
         /// <summary>
@@ -22,6 +22,16 @@ namespace Nato.Cms.App.Web.Models
         /// Text to show next to the checkbox
         /// </summary>
         public string Label { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Chamge Proposal Number text to be shown as text next to the Checkbox
+        /// </summary>
+        public string ChangeProposalNumber { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Document Section text to be shown as text next to the Checkbox
+        /// </summary>
+        public string DocumentSection { get; set; }
 
         /// <summary>
         /// Whether the checkbox is checked or not

@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemListViewModel
+@model Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemListViewModel
 @{
     ViewBag.Title = $"{Model.GroupName} Configuration Items";
 }
@@ -46,6 +46,11 @@
                     <td>@item.Custodian</td>
                     <td>@Html.DisplayFor(model => item.Sponsored)</td>
                     <td class="text-right">
+                        @Html.ActionLink(
+                            item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
+                            "CreateNewBaseline",
+                            new { item.Id },
+                            new { @class = "btn btn-sm btn-primary" })
                         @Html.ActionLink(
                             "Editions",
                             "Index",
