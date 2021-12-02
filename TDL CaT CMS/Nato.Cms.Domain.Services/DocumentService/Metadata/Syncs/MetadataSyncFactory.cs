@@ -1,5 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DgwmRevision;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Handlers.DocumentRevision;
@@ -162,10 +163,25 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs
             }
             else if (_revision.Document is CapabilityTeamDocument)
             {
-                capabilityTeamMetadataSync = new DocumentRevisionSync
-                    <DocumentRevisionMetadata>(
-                    _revision,
-                    new DocumentRevisionMetadata(_metadataAdapter));
+                switch (_revision.Document.PaperType)
+                {
+                    case PaperType.WorkingPaper:
+                        capabilityTeamMetadataSync = new WorkingPaperSync(
+                            _revision,
+                            new WorkingPaperMetadata(_metadataAdapter));
+                        break;
+                    case PaperType.InformationPaper:
+                        capabilityTeamMetadataSync = new InformationPaperSync(
+                            _revision,
+                            new InformationPaperMetadata(_metadataAdapter));
+                        break;
+                    default:
+                        capabilityTeamMetadataSync = new DocumentRevisionSync
+                            <DocumentRevisionMetadata>(
+                            _revision,
+                            new DocumentRevisionMetadata(_metadataAdapter));
+                        break;
+                }
             }
             else if (_revision.Document is GeneralDocument)
             {

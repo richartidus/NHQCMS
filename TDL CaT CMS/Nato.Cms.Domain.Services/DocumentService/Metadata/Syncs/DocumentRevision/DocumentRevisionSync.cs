@@ -65,6 +65,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DocumentRevisi
                 revision => revision.RevisionNumber,
                 handler => handler.Revision,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
+            SyncMetadataProperty(
+                Revision,
+                revision => revision.Title,
+                handler => handler.Title,
+                MetadataSourcePriority.AlwaysCmsDataStoreProperty);
+
         }
     }
 }

@@ -1,8 +1,10 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 
@@ -115,7 +117,7 @@ namespace Nato.Cms.App.Web.Builders
                 .SetAccessRequest((AccessRequest)account)
                 .Build();
 
-            return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
+            return WebEnumHelper.GetSelectListFromEnumList(allowedRoles, allowedRoles.Any(role => role == AccountRole.User) ? AccountRole.User : allowedRoles.First());
         }
     }
 }

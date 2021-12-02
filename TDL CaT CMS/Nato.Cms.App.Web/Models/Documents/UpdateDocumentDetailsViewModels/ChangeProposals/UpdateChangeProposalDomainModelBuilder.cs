@@ -73,16 +73,17 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Chan
                     constructedChangeProposal = GetNewChangeProposal(existingChangeProposal);
                 }
 
-                constructedChangeProposal.Title = _changeProposalViewModel.Title;
                 constructedChangeProposal.TargetEdition = GetConfigurationItemEdition(constructedChangeProposal);
                 constructedChangeProposal.NationalCode = _changeProposalViewModel.NationalCode;
             }
 
             constructedChangeProposal.CoordinatedImplementationRequired = _changeProposalViewModel.Cir;
             constructedChangeProposal.NatoEffectiveDate = _changeProposalViewModel.Ned;
+            constructedChangeProposal.Title = _changeProposalViewModel.Title;
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_changeProposalViewModel.Classification.ClassificationId.Value);
             revision.Releasability = ReleasabilityMembersHelper
             .DetermineReleasabilityFromViewModel(_changeProposalViewModel.Releasability.ReleasabilityId, _changeProposalViewModel.Releasability.OriginatorsChoiceMembers);
+            revision.Title = _changeProposalViewModel.Title;
 
             return constructedChangeProposal;
         }

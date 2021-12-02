@@ -237,6 +237,10 @@
     <Compile Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.Designer.cs">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202102241457531_AddTitleToRevision.cs" />
+    <Compile Include="Migrations\202102241457531_AddTitleToRevision.Designer.cs">
+      <DependentUpon>202102241457531_AddTitleToRevision.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.cs" />
     <Compile Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.Designer.cs">
       <DependentUpon>202111251131264_AddStatusToConfigurationItemEditions.cs</DependentUpon>
@@ -507,6 +511,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.resx">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202102241457531_AddTitleToRevision.resx">
+      <DependentUpon>202102241457531_AddTitleToRevision.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202111251131264_AddStatusToConfigurationItemEditions.resx">
       <DependentUpon>202111251131264_AddStatusToConfigurationItemEditions.cs</DependentUpon>

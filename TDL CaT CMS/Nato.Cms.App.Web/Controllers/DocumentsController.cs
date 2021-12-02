@@ -297,11 +297,16 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 _documentsService.CheckUploadedFile(model.UploadedFile);
+                var currentFile = documentCheckingIn.Draft.DraftFile;
+                var currentFileExtension = currentFile.Type.Extension;
                 var fileExtension = Path.GetExtension(model.UploadedFile.FileName);
 
-                if (fileExtension.Equals(".doc") || fileExtension.Equals(".ppt") || fileExtension.Equals(".xls"))
+                if (currentFile == null || (currentFileExtension.Equals("docx") || currentFileExtension.Equals("pptx") || currentFileExtension.Equals("xlsx")))
                 {
-                    throw new InvalidFileTypeException($"Unsupported File Type, please save this file as a {fileExtension}x extension.");
+                    if (fileExtension.Equals(".doc") || fileExtension.Equals(".ppt") || fileExtension.Equals(".xls"))
+                    {
+                        throw new InvalidFileTypeException($"Unsupported File Type, please save this file as a {fileExtension}x extension.");
+                    }
                 }
 
                 var fileType = UnitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(model.UploadedFile.FileName);
@@ -1167,7 +1172,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModel = new NewRevisionViewModel
                 {
                     DocumentId = documentBeingRevised.Id,
-                    Classification = new ClassificationEditorModel(documentBeingRevised.Classification.Id)
+                    Classification = new ClassificationEditorModel(documentBeingRevised.Classification.Id),
+                    Releasability = new ReleasabilityEditorModel(documentBeingRevised.Releasability.Id),
+                    Title = documentBeingRevised.Title
                 };
                 PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
 
@@ -1216,6 +1223,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 documentBeingRevised = GetRepository<Document>().Get(model.DocumentId);
 
+                documentBeingRevised.Title = model.Title;
+
                 var documentPermissionService =
                     _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised, GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
@@ -1232,7 +1241,7 @@ namespace Nato.Cms.App.Web.Controllers
                     model.Releasability.ReleasabilityId, model.Releasability.OriginatorsChoiceMembers);
 
                 var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService, _releasabilityService);
-                documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser());
+                documentRevisioner.NewRevision(documentBeingRevised, classification, releasability, GetCurrentUser(), model.Title);
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
             }
@@ -1665,6 +1674,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.DocumentId = document.Id;
             model.DocumentNumber = document.DocumentName;
             model.Classification = _classificationEditorModelBuilder
+                .SetSelectedClassification(document.Classification.Id)
                 .Build();
             model.Releasability = _releasabilityEditorModelBuilder
                 .SetEditorUser(GetCurrentUser())

@@ -13,6 +13,22 @@ namespace Nato.Cms.App.Web.Models.Editors.ReleasabilityEditor
     public class ReleasabilityEditorModel
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ReleasabilityEditorModel"/> class.
+        /// </summary>
+        public ReleasabilityEditorModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReleasabilityEditorModel"/> class.
+        /// </summary>
+        /// <param name="id">The Id to set.</param>
+        public ReleasabilityEditorModel(int id)
+        {
+            ReleasabilityId = id;
+        }
+
+        /// <summary>
         /// Gets or sets the selected <see cref="Releasability"/>.
         /// </summary>
         [Required]
