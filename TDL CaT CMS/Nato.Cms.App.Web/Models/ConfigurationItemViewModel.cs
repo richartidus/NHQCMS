@@ -59,5 +59,10 @@ namespace Nato.Cms.App.Web.Models
         /// Editions of the configuration item
         /// </summary>
         public List<ConfigurationItemEditionViewModel> Editions { get; set; }
+
+        /// <summary>
+        /// Indicates if the current user is a super user or NATO support staff
+        /// </summary>
+        public bool IsCurrentUserSuperUserOrNatoSupportStaff { get; set; }
     }
 }
