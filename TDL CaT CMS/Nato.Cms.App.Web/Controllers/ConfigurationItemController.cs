@@ -372,7 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = configurationItem.Id,
                 Abbreviation = configurationItem.Abbreviation,
-                Custodian = configurationItem.Custodian.Name,
+                Custodian = new NatoWorkingStructureAccount(configurationItem.DocumentOwner, configurationItem.Custodian),
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id,
@@ -947,7 +947,12 @@ namespace Nato.Cms.App.Web.Controllers
                         configurationItem.DocumentOwner,
                         configurationItem.Custodian),
                     Name = configurationItem.Name,
-                    Sponsored = configurationItem.Sponsored
+                    Sponsored = configurationItem.Sponsored,
+                    ContainsProposed = configurationItem.Editions
+                        .Where(edition =>
+                            !edition.Archived &&
+                            edition.Status == EditionStatus.Proposal)
+                        .Any()
                 }));
         }
     }

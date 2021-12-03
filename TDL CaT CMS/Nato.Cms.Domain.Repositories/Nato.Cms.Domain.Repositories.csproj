@@ -257,6 +257,10 @@
     <Compile Include="Migrations\202112021232290_CorrectionAfterMerge.Designer.cs">
       <DependentUpon>202112021232290_CorrectionAfterMerge.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202112031224568_CorrectionAfterMerge1.cs" />
+    <Compile Include="Migrations\202112031224568_CorrectionAfterMerge1.Designer.cs">
+      <DependentUpon>202112031224568_CorrectionAfterMerge1.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -539,6 +543,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202112021232290_CorrectionAfterMerge.resx">
       <DependentUpon>202112021232290_CorrectionAfterMerge.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202112031224568_CorrectionAfterMerge1.resx">
+      <DependentUpon>202112031224568_CorrectionAfterMerge1.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
