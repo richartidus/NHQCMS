@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -39,6 +40,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         private int m_CiEditionRepositorySaveCallCount { get; set; }
 
         /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IConfigurationItemEditionService> _configurationItemEditionService;
+
+        /// <summary>
         /// Initilises the sample data for
         /// </summary>
         [TestInitialize]
@@ -62,6 +68,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             PopulateSampleConfigurationItemRepository();
             PopulateSampleConfigurationItemEditionRepository();
+            _configurationItemEditionService = new Mock<IConfigurationItemEditionService>();
         }
 
         /// <summary>
@@ -73,7 +80,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             // Arrange
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object);
 
             // act
             var view = controller.New(1) as ViewResult;
@@ -98,7 +106,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object);
 
             var returnedAction = controller.New(viewModel);
 
@@ -115,7 +124,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var viewModel = new ConfigurationItemEditionViewModel() { };
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
@@ -134,7 +144,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(mockCiEditionRepo.Object);
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
@@ -152,7 +163,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
@@ -169,7 +181,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var viewModel = new ConfigurationItemEditionViewModel();
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -196,7 +209,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object);
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 

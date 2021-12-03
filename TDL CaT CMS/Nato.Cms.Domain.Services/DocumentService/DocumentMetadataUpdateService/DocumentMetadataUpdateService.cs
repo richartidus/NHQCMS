@@ -75,12 +75,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.DocumentMetadataUpdateService
             SharePointRevisionService.DraftCheckOut(revisionToUpdate, currentUser);
             var fileStream = SharePointRevisionService.DraftFileStream(revisionToUpdate, currentUser);
             SharePointRevisionService.DraftCheckIn(revisionToUpdate, fileStream, revisionToUpdate.DraftFile.Type, currentUser, "Updated Metadata", true);
-
-            // If there is only one revision, we can also rename the file within SharePoint.
-            if (document.Revisions.Count == 1)
-            {
-                SharePointRevisionService.UpdateRevisionFileName(revisionToUpdate, currentUser);
-            }
+            
+            SharePointRevisionService.UpdateRevisionFileName(revisionToUpdate, currentUser);
 
             // Save the changes.
             UnitOfWork.GetRepository<T>().Save(document);

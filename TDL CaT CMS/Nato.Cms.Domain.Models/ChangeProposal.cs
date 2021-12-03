@@ -174,6 +174,15 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Current section change proposal.
+        /// </summary>
+        /// <returns>The current section for the change proposal.</returns>
+        public string CurrentSectionLetter()
+        {
+            return CurrentSection() != null ? CurrentSection().Name : " ";
+        }
+
+        /// <summary>
         /// Gets the latest comment sheet for the passed owner, meeting and Change Proposal revision.
         /// </summary>
         /// <param name="documentOwner">The originator of the comment sheet.</param>
