@@ -40,6 +40,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 CustodianId = domainModel.DocumentOwner.Id,
                 GroupId = domainModel.Group.Id,
                 CustodianName = (new NatoWorkingStructureAccount(domainModel.DocumentOwner, domainModel.Custodian)).TitleNameAndCountry,
+                CanCreateNew = true,
                 IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff()
             };
 

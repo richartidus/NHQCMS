@@ -22,5 +22,15 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can associate
+        /// </summary>
+        public bool CanAssociate { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can delete
+        /// </summary>
+        public bool CanDelete { get; set; }
     }
 }

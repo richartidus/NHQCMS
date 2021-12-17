@@ -314,7 +314,8 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentOwnerId = configurationItem.DocumentOwner.Id,
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem.Id),
-                Sponsored = configurationItem.Sponsored
+                Sponsored = configurationItem.Sponsored,
+                CanUpdate = false
             });
         }
 
@@ -931,10 +932,22 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (!ShowAllConfigurationItems())
             {
+                User currentUser = GetCurrentUser();
+
+                // List of all account ids the user is associated with.
+                List<int> currentUserAccountIds = _accountService
+                    .GetAll()
+                    .Where(account =>
+                        account.GroupId == groupId &&
+                        account.UserId == currentUser.Id)
+                    .Select(account => account.Id)
+                    .ToList();
+
+                // List of all NATO working structure ids the user is a head of delegation for.
                 List<int> natoWorkingStructureIds = GetCurrentUserHeadsOfDelegationNatoWorkingStructureIds(groupId);
 
                 configurationItems = configurationItems
-                    .Where(configurationItem => natoWorkingStructureIds.Contains(configurationItem.DocumentOwner.Id))
+                    .Where(configurationItem => currentUserAccountIds.Contains(configurationItem.Custodian.Id) || natoWorkingStructureIds.Contains(configurationItem.DocumentOwner.Id))
                     .ToList();
             }
 
@@ -948,11 +961,13 @@ namespace Nato.Cms.App.Web.Controllers
                         configurationItem.Custodian),
                     Name = configurationItem.Name,
                     Sponsored = configurationItem.Sponsored,
+                    CanCreateNewBaselines = true,
                     ContainsProposed = configurationItem.Editions
                         .Where(edition =>
                             !edition.Archived &&
                             edition.Status == EditionStatus.Proposal)
-                        .Any()
+                        .Any(),
+                    CanArchive = true
                 }));
         }
     }

@@ -34,8 +34,18 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public bool Sponsored { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the user can create a new baseline.
+        /// </summary>
+        public bool CanCreateNewBaselines { get; set; }
+
+        /// <summary>
         /// Gets or sets a value indicating whether the configuration item contains a proposed baseline edition.
         /// </summary>
         public bool ContainsProposed { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can archive
+        /// </summary>
+        public bool CanArchive { get; set; }
     }
 }
