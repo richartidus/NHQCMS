@@ -3,41 +3,66 @@
 @{
     ViewBag.Title = string.Format("{0} Editions", Model.Name);
 }
-
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     <p>
         @Html.ActionLink("New...", "New", new { id = Model.Id })
     </p>
 
-    <table class="table table-hover table-middle sortable-table">
-        <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th class="dt-no-sort"></th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach (var item in Model.Editions)
+    @foreach (var item in Model.Editions)
+	{
+    <div>
+        @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+        <div class="row-fluid">
+            @if (Model.IsCurrentUserSuperUserOrNatoSupportStaff)
+            {
+                @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
+            }
+            @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+        </div>
+        @if (item.AssociatedChangeProposals.Count > 0)
         {
-            <tr>
-                <td>
-                    @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-                </td>
-                <td class="text-right">
-                    @if (Model.IsCurrentUserSuperUserOrNatoSupportStaff)
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th class="col-md-4">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().ChangeProposalNumber)
+                        </th>
+                        <th class="col-md-7">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().Label)
+                        </th>
+                        <th class="col-md-1">
+                            @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().DocumentSection)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var Associated in item.AssociatedChangeProposals)
                     {
-                        @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
+                        <tr>
+                            <td>
+                                @Associated.ChangeProposalNumber
+                            </td>
+                            <td>
+                                @Associated.Label
+                            </td>
+                            <td>
+                                @Associated.DocumentSection
+                            </td>
+                        </tr>
                     }
-                    @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
-                </td>
-            </tr>
+                </tbody>
+            </table>
         }
-        </tbody>
-    </table>
+        @if (item.AssociatedChangeProposals.Count == 0)
+        {
+            <div class="emptyTableDivStyle">
+                <strong> No Associated DCP/DCRs </strong>
+            </div>
+        }
 
+    </div>
+	}
     <div>
         @Html.ActionLink("Back to Configuration Items", "Index", "ConfigurationItem", new { id = Model.GroupId }, null)
     </div>

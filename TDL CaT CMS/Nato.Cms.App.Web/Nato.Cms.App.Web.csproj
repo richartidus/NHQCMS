@@ -257,6 +257,7 @@
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
     <Compile Include="Models\ConfigurationItemEditions\ConfigurationItemEditionAssociatedChangeProposalViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemNewBaselineViewModel.cs" />
+    <Compile Include="Models\Converters\ChangeProposalModelConverter.cs" />
     <Compile Include="Models\DocumentGeneration\GroupListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\DocumentListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\IndexViewModel.cs" />
