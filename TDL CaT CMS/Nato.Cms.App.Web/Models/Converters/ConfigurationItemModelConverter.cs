@@ -12,15 +12,19 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <summary>
         /// Model converter for configuration item edition
         /// </summary>
-        private ConfigurationItemEditionModelConverter m_configurationItemEditionConverter =
-            new ConfigurationItemEditionModelConverter();
+        private ConfigurationItemEditionModelConverter m_configurationItemEditionConverter;
 
         private GenericRepository<ConfigurationItemEdition> m_configurationItemEditionRepository;
+        private GenericRepository<ChangeProposal> m_changePropsalRepository;
 
         public ConfigurationItemModelConverter(
-            GenericRepository<ConfigurationItemEdition> configurationItemEditionRepository)
+            GenericRepository<ConfigurationItemEdition> configurationItemEditionRepository,
+            GenericRepository<ChangeProposal> changePropsalRepository)
         {
             m_configurationItemEditionRepository = configurationItemEditionRepository;
+            m_changePropsalRepository = changePropsalRepository;
+
+            m_configurationItemEditionConverter = new ConfigurationItemEditionModelConverter(m_changePropsalRepository);
         }
 
         /// <summary>
