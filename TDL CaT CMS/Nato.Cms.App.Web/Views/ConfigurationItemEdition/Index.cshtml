@@ -11,17 +11,19 @@
             @Html.ActionLink("New...", "New", new { id = Model.Id })
         </p>
     }
-@*Commit Merge*@
     @foreach (var item in Model.Editions)
 	{
     <div>
         @Html.ActionLink(item.Name, "Update", new { id = item.Id })
         <div class="row-fluid">
-            @if (Model.IsCurrentUserSuperUserOrNatoSupportStaff)
+            @if (item.CanAssociate)
             {
                 @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
             }
-            @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+            @if (item.CanDelete)
+            {
+                @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+            }            
         </div>
         @if (item.AssociatedChangeProposals.Count > 0)
         {
@@ -63,38 +65,6 @@
                 <strong> No Associated DCP/DCRs </strong>
             </div>
         }
-    @*Commit 6885 - Bob 
-    <table class="table table-hover table-middle sortable-table">
-        <thead>
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.Name)
-                </th>
-                <th class="dt-no-sort"></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model.Editions)
-            {
-                <tr>
-                    <td>
-                        @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-                    </td>
-                    <td class="text-right">
-                        @if (item.CanAssociate)
-                        {
-                            @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
-                        }
-                        @if (item.CanDelete)
-                        {
-                            @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>*@
-
     </div>
 	}
     <div>
