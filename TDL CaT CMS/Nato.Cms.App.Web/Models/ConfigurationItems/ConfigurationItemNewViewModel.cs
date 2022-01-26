@@ -38,7 +38,47 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// </summary>
         [Required]
         [DisplayName("Custodian")]
+        public string Custodian
+        {
+            get
+            {
+                if (DocumentOwnerId == 0 || CustodianId == 0)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return $"{DocumentOwnerId.ToString()}|{CustodianId.ToString()}";
+                }
+            }
+
+            set
+            {
+                string[] parts = (value ?? string.Empty).Split('|');
+
+                int newDocumentOwnerId = -1;
+                int newCustodianId = -1;
+
+                if (parts.Length == 2)
+                {
+                    if (int.TryParse(parts[0], out newDocumentOwnerId) && int.TryParse(parts[1], out newCustodianId))
+                    {
+                        DocumentOwnerId = newDocumentOwnerId;
+                        CustodianId = newCustodianId;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// </summary>
         public int CustodianId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// </summary>
+        public int DocumentOwnerId { get; set; }
 
         /// <summary>
         /// Gets or sets the list of available custodians to select from.

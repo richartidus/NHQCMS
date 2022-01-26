@@ -87,7 +87,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var configurationItem = GetRepository<ConfigurationItem>().Get(id);
                 var newEdition = new ConfigurationItemEditionViewModel
                 {
-                    ConfigurationItemId = configurationItem.Id
+                    ConfigurationItemId = configurationItem.Id,
+                    CanAssociate = true,
+                    CanDelete = true
                 };
 
                 view = View("New", newEdition);

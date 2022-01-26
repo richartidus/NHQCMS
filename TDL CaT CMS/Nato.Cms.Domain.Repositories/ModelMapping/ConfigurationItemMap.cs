@@ -21,7 +21,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .IsRequired()
                 .HasMaxLength(ConfigurationItem.AbbreviationMaxLength);
 
-            HasRequired(ci => ci.Custodian);
+            HasRequired(ci => ci.DocumentOwner);
+
+            HasOptional(ci => ci.Custodian);
 
             HasRequired(ci => ci.Group);
 

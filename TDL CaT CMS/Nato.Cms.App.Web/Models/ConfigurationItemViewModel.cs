@@ -56,6 +56,11 @@ namespace Nato.Cms.App.Web.Models
         public string Abbreviation { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the user can create new
+        /// </summary>
+        public bool CanCreateNew { get; set; }
+
+        /// <summary>
         /// Editions of the configuration item
         /// </summary>
         public List<ConfigurationItemEditionViewModel> Editions { get; set; }
