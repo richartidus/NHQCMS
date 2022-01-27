@@ -5,20 +5,32 @@
 }
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    <p>
-        @Html.ActionLink("New...", "New", new { id = Model.Id })
-    </p>
-
+    @if (Model.CanManageConfigurationItems)
+    {
+        <p>
+            @Html.ActionLink("New...", "New", new { id = Model.Id })
+        </p>
+    }
     @foreach (var item in Model.Editions)
 	{
     <div>
-        @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+        @if (Model.CanManageConfigurationItems)
+        {
+            @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+        }
+        @if (Model.CanManageConfigurationItems == false)
+        {
+            <p>@item.Name</p>
+        }
         <div class="row-fluid">
             @if (Model.IsCurrentUserSuperUserOrNatoSupportStaff)
             {
                 @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
             }
-            @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+            @if (Model.CanManageConfigurationItems)
+            {
+                @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+            }
         </div>
         @if (item.AssociatedChangeProposals.Count > 0)
         {

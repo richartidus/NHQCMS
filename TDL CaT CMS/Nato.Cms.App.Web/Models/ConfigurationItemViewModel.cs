@@ -64,5 +64,10 @@ namespace Nato.Cms.App.Web.Models
         /// Indicates if the current user is a super user or NATO support staff
         /// </summary>
         public bool IsCurrentUserSuperUserOrNatoSupportStaff { get; set; }
+
+        /// <summary>
+        /// Gets or sets role of the user within the group.
+        /// </summary>
+        public bool CanManageConfigurationItems { get; set; }
     }
 }

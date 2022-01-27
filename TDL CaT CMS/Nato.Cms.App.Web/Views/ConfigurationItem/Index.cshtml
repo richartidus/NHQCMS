@@ -7,9 +7,12 @@
     <h2 class="inline-block">@ViewBag.Title</h2>
 
     <div class="pull-right btn-toolbar">
-        <div class="btn-group">
-            @Html.ActionLink("New", "New", new { id = Model.GroupId }, new { @class = "btn btn-primary" })
-        </div>
+        @if (Model.CanManageConfigurationItems)
+        {
+            <div class="btn-group">
+                @Html.ActionLink("New", "New", new { id = Model.GroupId }, new { @class = "btn btn-primary" })
+            </div>
+        }
         <div class="btn-group">
             @Html.ActionLink("View Archived", "Archived", new { id = Model.GroupId }, new { @class = "btn btn-default" })
         </div>
@@ -41,16 +44,26 @@
             @foreach (var item in Model.ConfigurationItems)
             {
                 <tr>
-                    <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                    @if (Model.CanManageConfigurationItems == true)
+                    {
+                        <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                    }
+                    @if (Model.CanManageConfigurationItems == false)
+                    {
+                        <td>@item.Name</td>
+                    }
                     <td>@item.Abbreviation</td>
                     <td>@item.Custodian</td>
                     <td>@Html.DisplayFor(model => item.Sponsored)</td>
                     <td class="text-right">
-                        @Html.ActionLink(
-                            item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
-                            "CreateNewBaseline",
-                            new { item.Id },
-                            new { @class = "btn btn-sm btn-primary" })
+                        @if (Model.CanManageConfigurationItems)
+                        {
+                            @Html.ActionLink(
+                                item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
+                                "CreateNewBaseline",
+                                new { item.Id },
+                                new { @class = "btn btn-sm btn-primary" })
+                        }
                         @Html.ActionLink(
                             "Editions",
                             "Index",
@@ -65,7 +78,7 @@
                                 new { item.Id },
                                 new { @class = "btn btn-sm btn-warning" })
                         }
-                        </td>
+                    </td>
                 </tr>
             }
             </tbody>

@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <param name="domainModel">Domain model to convert from</param>
         /// <param name="currentUser">Current user to convert from</param>
         /// <returns>The converted view model</returns>
-        public ConfigurationItemViewModel ToViewModel(ConfigurationItem domainModel, User currentUser)
+        public ConfigurationItemViewModel ToViewModel(ConfigurationItem domainModel, User currentUser, bool authorised)
         {
             var viewModel = new ConfigurationItemViewModel()
             {
@@ -43,7 +43,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                 CustodianId = domainModel.Custodian.Id,
                 GroupId = domainModel.Group.Id,
                 CustodianName = domainModel.Custodian.Name,
-                IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff()
+                IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff(),
+                CanManageConfigurationItems = authorised
             };
 
             var configurationItemEditions =

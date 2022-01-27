@@ -11,7 +11,9 @@ using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -22,6 +24,12 @@ namespace Nato.Cms.App.Web.Controllers
     public class ConfigurationItemEditionController
         : StandardMvcControllerBase<ConfigurationItemEditionViewModel, ConfigurationItemEdition>
     {
+
+        /// <summary>
+        /// Service for interacting with <see cref="Group"/> entities.
+        /// </summary>
+        private readonly GroupService _groupService;
+
         /// <summary>
         /// Service for interacting with <see cref="ConfigurationItem"/> entities.
         /// </summary>
@@ -30,11 +38,13 @@ namespace Nato.Cms.App.Web.Controllers
         public ConfigurationItemEditionController(
             ILogger logger,
             UnitOfWork unitOfWork,
+            GroupService groupService,
             IConfigurationItemEditionService configurationItemEditionService)
             : base(logger, unitOfWork)
         {
             _configurationItemEditionService = configurationItemEditionService
-                ?? throw new ArgumentNullException(nameof(configurationItemEditionService), "Cannot be null."); ;
+                ?? throw new ArgumentNullException(nameof(configurationItemEditionService), "Cannot be null.");
+            _groupService = groupService; 
         }
 
         /// <summary>
@@ -42,29 +52,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the configuration item to manage editions for</param>
         /// <returns>View</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        //[RequireInGroupWithPermission(
+            //Permission.ChangeProposalManageConfigurationItems,
+            //"id",
+            //ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Index(int id)
         {
             ActionResult view;
-
             try
             {
                 var configurationItem = GetRepository<ConfigurationItem>().Get(id);
                 var currentUser = GetCurrentUser();
-
+                var group = _groupService.Get(id);
+                var authorised = CurrentUserHasPermission(group, Permission.ChangeProposalManageConfigurationItems);
                 var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>(), GetRepository<ChangeProposal>());
-                var viewModel = converter.ToViewModel(configurationItem, currentUser);
+                var viewModel = converter.ToViewModel(configurationItem, currentUser, authorised);
                 view = View("Index", viewModel);
             }
             catch (EntityNotFoundException)
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-
             return view;
         }
 
@@ -74,10 +83,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>view for creating new edition</returns>
         /// <param name="id">Id of the configuration item</param>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "id",
+        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult New(int id)
         {
@@ -88,8 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var newEdition = new ConfigurationItemEditionViewModel
                 {
                     ConfigurationItemId = configurationItem.Id
-                };
-
+                };                
                 view = View("New", newEdition);
             }
             catch (EntityNotFoundException)
@@ -104,10 +112,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// Override the base New action so we can add attributes to it.
         /// </summary>
         [HttpPost]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "ConfigurationItemId",
-            ResolverIdSource.ConfigurationItemId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "ConfigurationItemId",
+        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public override ActionResult New(ConfigurationItemEditionViewModel model)
         {
@@ -119,10 +127,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the configuration item edition to update.</param>
         /// <returns>View to update the configuration item edition.</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "id",
+        //    ResolverIdSource.ConfigurationItemEditionId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(int id)
         {
@@ -134,10 +142,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to update the configuration item edition with.</param>
         /// <returns>View model with the outcome of the update.</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "Id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "Id",
+        //    ResolverIdSource.ConfigurationItemEditionId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(ConfigurationItemEditionViewModel model)
         {
@@ -150,10 +158,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
         /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "id",
+        //    ResolverIdSource.ConfigurationItemEditionId)]
         [GroupSideBar(
             "id",
             ResolverIdSource.ConfigurationItemEditionId)]
@@ -177,10 +185,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="command">The command the submit is being made with.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "id",
+        //    ResolverIdSource.ConfigurationItemEditionId)]
         [GroupSideBar(
             "id",
             ResolverIdSource.ConfigurationItemEditionId)]
@@ -359,5 +367,28 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return RedirectToAction("Index", new { id = model.ConfigurationItemId });
         }
+
+        /// <summary>
+        /// Determines if the currently logged in user has a specific permission.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>Result of query</returns>
+        private bool CurrentUserHasPermission(Group group, Permission permission)
+        {
+            var hasPermission = false;
+
+            try
+            {
+                hasPermission = UserHasGroupPermission(GetCurrentUser(), group, permission);
+            }
+            catch (GroupAccountNotFoundException)
+            {
+                // User is not in the group (i.e. they are a collaborator).
+            }
+
+            return hasPermission;
+        }
+
     }
 }
