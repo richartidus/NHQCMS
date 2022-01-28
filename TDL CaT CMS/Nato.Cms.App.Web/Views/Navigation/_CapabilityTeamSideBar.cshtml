@@ -63,9 +63,7 @@ else
                 <li>
                     <a href="@Url.Action("Search", "ProposalSearch", new { groupId = Model.GroupId })">Change Proposals</a>
                 </li>
-                <li>
-                    <a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Items</a>
-                </li>
+
                 <li>
                     <a href="@Url.Action("Search", "MeetingDocumentSearch", new { groupId = Model.GroupId })">Meeting Documents</a>
                 </li>
@@ -95,12 +93,12 @@ else
                             <a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a>
                         </li>
                     }
-                    @if (Model.CanManageConfigurationItems)
-                    {
-                        <li>
-                            <a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Item Management</a>
-                        </li>
-                    }
+                    @*@if (Model.CanManageConfigurationItems)
+                    {*@
+                    <li>
+                        <a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Item Management</a>
+                    </li>
+                    @*}*@
                     @if (Model.CanManageMeetings)
                     {
                         <li>
