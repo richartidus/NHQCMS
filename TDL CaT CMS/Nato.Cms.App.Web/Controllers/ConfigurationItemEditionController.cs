@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the configuration item to manage editions for</param>
         /// <returns>View</returns>
-        [CustomPermissions(CustomPermissionsAttribute.NatoWorkingStructure.Custodian, "id", ResolverIdSource.ConfigurationItemEditionId)]
+        [RequireInUserInGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.ConfigurationItemEditionId)]
         //[RequireInGroupWithPermission(
         //    Permission.ChangeProposalManageConfigurationItems,
         //    "id",
@@ -366,54 +366,73 @@ namespace Nato.Cms.App.Web.Controllers
     }
 }
 
-public class CustomPermissionsAttribute : BaseAuthorizeAttribute
-{
-    /// <summary>
-    /// The <see cref="NatoWorkingStructure"/> the user's <see cref="Group"/> <see cref="Account"/> requires.
-    /// </summary>
-    private readonly NatoWorkingStructure _requiredPermission;
+//public class CustomPermissionsAttribute : BaseAuthorizeAttribute
+//{
+//    /// <summary>
+//    /// The <see cref="NatoWorkingStructure"/> the user's <see cref="Group"/> <see cref="Account"/> requires.
+//    /// </summary>
+//    private readonly NatoWorkingStructure _requiredPermission;
 
-    /// <summary>
-    /// The name of the property which holds the ID to resolve the <see cref="Group"/> from.
-    /// </summary>
-    private readonly string _idProperty;
+//    /// <summary>
+//    /// The name of the property which holds the ID to resolve the <see cref="Group"/> from.
+//    /// </summary>
+//    private readonly string _idProperty;
 
-    /// <summary>
-    /// The source object to resolve the <see cref="Group"/> ID from.
-    /// </summary>
-    private readonly ResolverIdSource _resolverIdSource;
+//    /// <summary>
+//    /// The source object to resolve the <see cref="Group"/> ID from.
+//    /// </summary>
+//    private readonly ResolverIdSource _resolverIdSource;
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="CustomPermissionsAttribute"/> class.
-    /// </summary>
-    /// <param name="idProperty">The name of the property which holds the ID of the object to get the required <see cref="Group"/> from.</param>
-    /// <param name="resolverIdSource">The source to resolve the <see cref="Group"/> ID from.</param>
-    /// <param name="requiredPermission">The <see cref="NatoWorkingStructure"/> the user's <see cref="Group"/> <see cref="Account"/> requires.</param>
-    public CustomPermissionsAttribute(NatoWorkingStructure requiredPermission, string idProperty, ResolverIdSource resolverIdSource = ResolverIdSource.GroupId)
-    {
-        _requiredPermission = requiredPermission;
-        _idProperty = idProperty;
-        _resolverIdSource = resolverIdSource;
-    }
+//    /// <summary>
+//    /// Initializes a new instance of the <see cref="CustomPermissionsAttribute"/> class.
+//    /// </summary>
+//    /// <param name="idProperty">The name of the property which holds the ID of the object to get the required <see cref="Group"/> from.</param>
+//    /// <param name="resolverIdSource">The source to resolve the <see cref="Group"/> ID from.</param>
+//    /// <param name="requiredPermission">The <see cref="NatoWorkingStructure"/> the user's <see cref="Group"/> <see cref="Account"/> requires.</param>
+//    public CustomPermissionsAttribute(NatoWorkingStructure requiredPermission, string idProperty, ResolverIdSource resolverIdSource = ResolverIdSource.GroupId)
+//    {
+//        _requiredPermission = requiredPermission;
+//        _idProperty = idProperty;
+//        _resolverIdSource = resolverIdSource;
+//    }
 
     /// <summary>
     /// Adds group check with permission to the standard MVC authorization method.
     /// </summary>
     /// <param name="filterContext">The context the authorization is running in.</param>
-    public override void OnAuthorization(AuthorizationContext context)
-    {
-        if (context == null)
-        {
-            context.Result = GetAccessDeniedResult();
-        }
-    }
+    //public override void OnAuthorization(AuthorizationContext filterContext)
+    //{
+    //    base.OnAuthorization(filterContext);
 
-    public enum NatoWorkingStructure
-    {
-        DLSS = 1,
-        ACO = 2,
-        ACT = 3,
-        HoD = 4,
-        Custodian = 5
-    }
-}
+    //    // Services are injected here; injecting in constructor causes caching issue.
+    //    var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+    //    var unitOfWork = kernel.Get<UnitOfWork>();
+    //    var logger = kernel.Get<ILogger>();
+
+    //    // Fetch the current user.
+    //    var currentUser = unitOfWork.GetRepository<User>()
+    //        .GetByUsername(filterContext.HttpContext.User.Identity.Name);
+
+    //    // Fetch the group resolver.
+    //    var groupIdToResolve = FetchIdValue(filterContext, _idProperty);
+    //    var groupResolverFactory = new GroupResolverFactory(unitOfWork);
+    //    var groupResolver = groupResolverFactory.GetResolver(_resolverIdSource);
+
+
+
+
+    //    if (filterContext != null)
+    //    {
+    //        filterContext.Result = GetAccessDeniedResult();
+    //    }
+    //}
+
+    //public enum NatoWorkingStructure
+    //{
+    //    DLSS = 1,
+    //    ACO = 2,
+    //    ACT = 3,
+    //    HoD = 4,
+    //    Custodian = 5
+    //}
+//}
