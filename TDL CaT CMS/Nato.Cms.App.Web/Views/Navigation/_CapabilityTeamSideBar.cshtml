@@ -89,12 +89,11 @@ else
                             <a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a>
                         </li>
                     }
-                    @if (Model.CanManageConfigurationItems)
-                    {
+
                         <li>
                             <a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Item Management</a>
                         </li>
-                    }
+                    
                     @if (Model.CanManageMeetings)
                     {
                         <li>

@@ -44,7 +44,14 @@
             @foreach (var item in Model.ConfigurationItems)
             {
                 <tr>
-                    <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                    @if(item.CanArchive || item.CanCreateNewBaselines)
+                    {
+                        <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                    } else
+                    {
+                        <td>@item.Name</td>
+                    }
+
                     <td>@item.Abbreviation</td>
                     <td>@item.Custodian.TitleNameAndCountry</td>
                     <td>@Html.DisplayFor(model => item.Sponsored)</td>
@@ -63,6 +70,7 @@
                             "ConfigurationItemEdition",
                             new { item.Id },
                             new { @class = "btn btn-sm btn-default" })
+
                         @if (item.CanArchive)
                         {
                             @Html.ActionLink(

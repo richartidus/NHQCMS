@@ -7,10 +7,12 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.ConfigurationItemEditions;
+using Nato.Cms.App.Web.Models.ConfigurationItems;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
@@ -38,14 +40,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns view containing all editions for a given configuratin item
         /// </summary>
         /// <param name="id">Id of the configuration item to manage editions for</param>
         /// <returns>View</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [CustomPermissions(CustomPermissionsAttribute.NatoWorkingStructure.Custodian, "id", ResolverIdSource.ConfigurationItemEditionId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "id",
+        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Index(int id)
         {
@@ -361,5 +363,57 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return RedirectToAction("Index", new { id = model.ConfigurationItemId });
         }
+    }
+}
+
+public class CustomPermissionsAttribute : BaseAuthorizeAttribute
+{
+    /// <summary>
+    /// The <see cref="NatoWorkingStructure"/> the user's <see cref="Group"/> <see cref="Account"/> requires.
+    /// </summary>
+    private readonly NatoWorkingStructure _requiredPermission;
+
+    /// <summary>
+    /// The name of the property which holds the ID to resolve the <see cref="Group"/> from.
+    /// </summary>
+    private readonly string _idProperty;
+
+    /// <summary>
+    /// The source object to resolve the <see cref="Group"/> ID from.
+    /// </summary>
+    private readonly ResolverIdSource _resolverIdSource;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CustomPermissionsAttribute"/> class.
+    /// </summary>
+    /// <param name="idProperty">The name of the property which holds the ID of the object to get the required <see cref="Group"/> from.</param>
+    /// <param name="resolverIdSource">The source to resolve the <see cref="Group"/> ID from.</param>
+    /// <param name="requiredPermission">The <see cref="NatoWorkingStructure"/> the user's <see cref="Group"/> <see cref="Account"/> requires.</param>
+    public CustomPermissionsAttribute(NatoWorkingStructure requiredPermission, string idProperty, ResolverIdSource resolverIdSource = ResolverIdSource.GroupId)
+    {
+        _requiredPermission = requiredPermission;
+        _idProperty = idProperty;
+        _resolverIdSource = resolverIdSource;
+    }
+
+    /// <summary>
+    /// Adds group check with permission to the standard MVC authorization method.
+    /// </summary>
+    /// <param name="filterContext">The context the authorization is running in.</param>
+    public override void OnAuthorization(AuthorizationContext context)
+    {
+        if (context == null)
+        {
+            context.Result = GetAccessDeniedResult();
+        }
+    }
+
+    public enum NatoWorkingStructure
+    {
+        DLSS = 1,
+        ACO = 2,
+        ACT = 3,
+        HoD = 4,
+        Custodian = 5
     }
 }

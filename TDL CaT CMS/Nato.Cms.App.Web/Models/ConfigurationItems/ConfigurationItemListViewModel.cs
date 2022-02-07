@@ -31,6 +31,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// </summary>
         public bool CanCreateNew { get; set; }
 
+
         /// <summary>
         /// Gets the <see cref="ConfigurationItem"/>s associated with <see cref="GroupId"/>.
         /// </summary>

@@ -123,13 +123,15 @@ namespace Nato.Cms.App.Web.Controllers
             _natoRankTitleService = natoRankTitleService;
         }
 
+        
+
         /// <summary>
         /// Returns view with list of configuration items for the group supplied.
         /// </summary>
         /// <param name="id">Id of the group to show configuration items for.</param>
         /// <returns>View showing active configuration items for a group.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
+        //[RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
@@ -929,28 +931,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 };
             }
-
-            if (!ShowAllConfigurationItems())
-            {
-                User currentUser = GetCurrentUser();
-
-                // List of all account ids the user is associated with.
-                List<int> currentUserAccountIds = _accountService
-                    .GetAll()
-                    .Where(account =>
-                        account.GroupId == groupId &&
-                        account.UserId == currentUser.Id)
-                    .Select(account => account.Id)
-                    .ToList();
-
-                // List of all NATO working structure ids the user is a head of delegation for.
-                List<int> natoWorkingStructureIds = GetCurrentUserHeadsOfDelegationNatoWorkingStructureIds(groupId);
-
-                configurationItems = configurationItems
-                    .Where(configurationItem => currentUserAccountIds.Contains(configurationItem.Custodian.Id) || natoWorkingStructureIds.Contains(configurationItem.DocumentOwner.Id))
-                    .ToList();
-            }
-
+            
             return new ConfigurationItemListViewModel(group, configurationItems
                 .Select(configurationItem => new ConfigurationItemViewModel
                 {
@@ -961,14 +942,36 @@ namespace Nato.Cms.App.Web.Controllers
                         configurationItem.Custodian),
                     Name = configurationItem.Name,
                     Sponsored = configurationItem.Sponsored,
-                    CanCreateNewBaselines = true,
                     ContainsProposed = configurationItem.Editions
                         .Where(edition =>
                             !edition.Archived &&
                             edition.Status == EditionStatus.Proposal)
                         .Any(),
-                    CanArchive = true
+                    CanArchive = IsDLSS() || IsCustodian(configurationItem),
+                    CanCreateNewBaselines = IsDLSS() || IsCustodian(configurationItem)
                 }));
         }
+
+        private bool IsDLSS()
+        {
+            User user = GetCurrentUser();
+            return user.SuperUser;
+        }
+
+        private bool IsCustodian(ConfigurationItem configurationItem)
+        {
+            return configurationItem.Custodian.UserId == GetCurrentUser().Id ? true : false;
+        }
+
+        private bool IsHoD(int groupId)
+        {
+            User currentUser = GetCurrentUser();
+
+            List<int> natoWorkingStructureIds = GetCurrentUserHeadsOfDelegationNatoWorkingStructureIds(groupId);
+
+            return natoWorkingStructureIds.Contains(currentUser.Id);
+        }
     }
+
 }
+    
