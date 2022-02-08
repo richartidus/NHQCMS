@@ -24,9 +24,14 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public string Abbreviation { get; set; }
 
         /// <summary>
+        /// Gets or sets the name of <see cref="Custodian"/>.
+        /// </summary>
+        public User Custodian { get; set; }
+
+        /// <summary>
         /// Gets or sets the name of <see cref="ConfigurationItem.DocumentOwner"/>.
         /// </summary>
-        public NatoWorkingStructureAccount Custodian { get; set; }
+        public DocumentOwner DocumentOwner { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this is a sponsored item.

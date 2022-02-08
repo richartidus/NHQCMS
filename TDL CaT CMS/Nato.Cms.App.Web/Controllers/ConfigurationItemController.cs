@@ -47,6 +47,12 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IAccountService _accountService;
 
         /// <summary>
+        /// Service for interacting with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+
+        /// <summary>
         /// Service for interacting with <see cref="AdditionalAccountRole"/> entities.
         /// </summary>
         private readonly IAdditionalAccountRoleService _additionalAccountRoleService;
@@ -91,6 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="multinationalOrganisationService">Service for interacting with <see cref="MultinationalOrganisation"/> entities.</param>
         /// <param name="nationService">Service for interacting with <see cref="Nation"/> entities.</param>
         /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
+        /// <param name="userService">Service for interacting with <see cref="User"/> entities.</param>
         /// <param name="natoAgencyService">Service for interacting with <see cref="NatoAgency"/> entities.</param>
         /// <param name="natoBodyService">Service for interacting with <see cref="NatoBody"/> entities.</param>
         /// <param name="supportStaffService">Service for interacting with <see cref="SupportStaff"/> entities.</param>
@@ -102,6 +109,7 @@ namespace Nato.Cms.App.Web.Controllers
             GroupService groupService,
             DocumentOwnerService<DocumentOwner> documentOwnerService,
             IAccountService accountService,
+            IUserService userService,
             IAdditionalAccountRoleService additionalAccountRoleService,
             IMultinationalOrganisationService multinationalOrganisationService,
             INationService nationService,
@@ -169,7 +177,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = configurationItem.Id,
                 Abbreviation = configurationItem.Abbreviation,
-                Custodian = new NatoWorkingStructureAccount(configurationItem.DocumentOwner, configurationItem.Custodian),
+                Custodian = configurationItem.Custodian,
+                DocumentOwner = configurationItem.DocumentOwner,
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id
@@ -215,7 +224,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = configurationItem.Id,
                 Abbreviation = configurationItem.Abbreviation,
-                Custodian = new NatoWorkingStructureAccount(configurationItem.DocumentOwner, configurationItem.Custodian),
+                Custodian = configurationItem.Custodian,
+                DocumentOwner = configurationItem.DocumentOwner,
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id
@@ -385,7 +395,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = configurationItem.Id,
                 Abbreviation = configurationItem.Abbreviation,
-                Custodian = new NatoWorkingStructureAccount(configurationItem.DocumentOwner, configurationItem.Custodian),
+                Custodian = configurationItem.Custodian,
+                DocumentOwner = configurationItem.DocumentOwner,
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id,
@@ -987,13 +998,10 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (ConfigurationItem configurationItem in configurationItems
                 .Where(configurationItem => configurationItem.Custodian is null))
             {
-                configurationItem.Custodian = new Account()
+                configurationItem.Custodian = new User()
                 {
-                    User = new User()
-                    {
-                        FirstName = "Unknown",
-                        Nationality = new Nation(configurationItem.DocumentOwner.Name)
-                    }
+                    FirstName = "Unknown",
+                    Nationality = new Nation(configurationItem.DocumentOwner.Name)
                 };
             }
 
@@ -1011,9 +1019,8 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Id = configurationItem.Id,
                     Abbreviation = configurationItem.Abbreviation,
-                    Custodian = new NatoWorkingStructureAccount(
-                        configurationItem.DocumentOwner,
-                        configurationItem.Custodian),
+                    Custodian = configurationItem.Custodian,
+                    DocumentOwner = configurationItem.DocumentOwner,
                     Name = configurationItem.Name,
                     Sponsored = configurationItem.Sponsored,
                     ContainsProposed = configurationItem.Editions
