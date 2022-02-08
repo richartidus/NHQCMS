@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using Nato.Cms.Domain.Models;
@@ -39,35 +38,35 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 
                     // Retrieve all accounts that are associated with the group
                     IQueryable<User> groupUser = DbContext.Set<User>()
-                        .Where(user => Convert.ToInt16(user.GetActiveGroups()) == configurationItem.Group.Id)
-                        .Where(user => user.Archived == false);
+                        .Where(User => User.Accounts.GroupId == configurationItem.Group.Id)
+                        .Where(account => account.Archived == false);
 
-                    //// Retrieve all the accounts with the associated additional acount roles
-                    //var additionalAccountRoleAccounts = DbContext.Set<AdditionalAccountRole>()
-                    //    .Where(additionalAccountRole =>
-                    //        additionalAccountRole.Id == configurationItem.DocumentOwner.Id &&
-                    //        additionalAccountRole.Archived == false)
-                    //    .Join(
-                    //        groupAccounts,
-                    //        additionalAccountRole => additionalAccountRole.Id,
-                    //        groupAccount => groupAccount.AdditionalAccountRole.Id,
-                    //        (additionalAccountRole, groupAccount) => new { additionalAccountRole, groupAccount })
-                    //    .ToList();
+                    // Retrieve all the accounts with the associated additional acount roles
+                    var additionalAccountRoleAccounts = DbContext.Set<AdditionalAccountRole>()
+                        .Where(additionalAccountRole =>
+                            additionalAccountRole.Id == configurationItem.DocumentOwner.Id &&
+                            additionalAccountRole.Archived == false)
+                        .Join(
+                            groupAccounts,
+                            additionalAccountRole => additionalAccountRole.Id,
+                            groupAccount => groupAccount.AdditionalAccountRole.Id,
+                            (additionalAccountRole, groupAccount) => new { additionalAccountRole, groupAccount })
+                        .ToList();
 
-                    //// Retrieve all the accounts with associated multinational organisations
-                    //var multinationalOrganisationAccounts = DbContext.Set<MultinationalOrganisation>()
-                    //    .Where(multinationalOrganisation =>
-                    //        multinationalOrganisation.Id == configurationItem.DocumentOwner.Id &&
-                    //        multinationalOrganisation.Archived == false)
-                    //    .Join(
-                    //        groupAccounts,
-                    //        multinationalOrganisation => multinationalOrganisation.Id,
-                    //        groupAccount => groupAccount.User.AssociatedBody.Id,
-                    //        (multinationalOrganisation, groupAccount) => new { multinationalOrganisation, groupAccount })
-                    //    .ToList();
+                    // Retrieve all the accounts with associated multinational organisations
+                    var multinationalOrganisationAccounts = DbContext.Set<MultinationalOrganisation>()
+                        .Where(multinationalOrganisation =>
+                            multinationalOrganisation.Id == configurationItem.DocumentOwner.Id &&
+                            multinationalOrganisation.Archived == false)
+                        .Join(
+                            groupAccounts,
+                            multinationalOrganisation => multinationalOrganisation.Id,
+                            groupAccount => groupAccount.User.AssociatedBody.Id,
+                            (multinationalOrganisation, groupAccount) => new { multinationalOrganisation, groupAccount })
+                        .ToList();
 
                     // Retrieve all the accounts with the associated nations
-                    var nationUsers = DbContext.Set<Nation>()
+                    var nationAccounts = DbContext.Set<Nation>()
                         .Where(nation =>
                             nation.Id == configurationItem.DocumentOwner.Id &&
                             nation.Archived == false)
