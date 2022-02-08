@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
     /// <summary>
     /// Authorization attribute that requires an <see cref="Account"/> to have a <see cref="Permission"/> within a <see cref="Group"/>.
     /// </summary>
-    public class RequireInUserInGroupPermissionAttribute : BaseAuthorizeAttribute
+    public class RequireIsUserCustodianOfGroupPermissionAttribute : BaseAuthorizeAttribute
     {
         /// <summary>
         /// The <see cref="Permission"/> the user's <see cref="Group"/> <see cref="Account"/> requires.
@@ -35,12 +35,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly ResolverIdSource _resolverIdSource;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RequireInUserInGroupPermissionAttribute"/> class.
+        /// Initializes a new instance of the <see cref="RequireIsUserCustodianOfGroupPermissionAttribute"/> class.
         /// </summary>
-        /// <param name="idProperty">The name of the property which holds the ID of the object to get the required <see cref="Group"/> from.</param>
-        /// <param name="resolverIdSource">The source to resolve the <see cref="Group"/> ID from.</param>
-        /// <param name="requiredPermission">The <see cref="Permission"/> the user's <see cref="Group"/> <see cref="Account"/> requires.</param>
-        public RequireInUserInGroupPermissionAttribute(Permission requiredPermission, string idProperty, ResolverIdSource resolverIdSource = ResolverIdSource.GroupId)
+        /// <param name="idProperty">The name of the property which holds the ID of the object to get the required <see cref="ConfigurationItem"/> from.</param>
+        /// <param name="resolverIdSource">The source to resolve the <see cref="ConfigurationItem"/> ID from.</param>
+        /// <param name="requiredPermission">The <see cref="Permission"/> the user's <see cref="ConfigurationItem"/> <see cref="Account"/> requires.</param>
+        public RequireIsUserCustodianOfGroupPermissionAttribute(Permission requiredPermission, string idProperty, ResolverIdSource resolverIdSource = ResolverIdSource.ConfigurationItemId)
         {
             _requiredPermission = requiredPermission;
             _idProperty = idProperty;
@@ -65,24 +65,22 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
             // Fetch the group resolver.
-            var groupIdToResolve = FetchIdValue(filterContext, _idProperty);
-            var groupResolverFactory = new GroupResolverFactory(unitOfWork);
-            var groupResolver = groupResolverFactory.GetResolver(_resolverIdSource);
+            var configurationItemIdToResolve = FetchIdValue(filterContext, _idProperty);
+            var configurationItemResolver = new ConfigurationItemResolver(unitOfWork);
 
             try
             {
 
                 // Fetch the group.
-                var group = groupResolver.GetGroup(groupIdToResolve);
-
+                var group = configurationItemResolver.GetGroup(configurationItemIdToResolve);
+                
                 // Fetch the account for the group.
                 var account = group.GetAccount(currentUser);
 
-                // Check the account has the required permission.
-                var roleChecker = new PermissionChecker(
-                    unitOfWork.GetRepository<GlobalPermission>(),
-                    unitOfWork.GetRepository<AccountPermission>());
-                roleChecker.RequirePermission(account, _requiredPermission);
+                // Check the user is a custodian.
+                var configurationItem = unitOfWork.GetRepository<ConfigurationItem>().Get(configurationItemIdToResolve);
+                var isCustodian = configurationItem.Custodian.Id == currentUser.Id;
+                
             }
             catch (MissingPermissionException exception)
             {
@@ -94,17 +92,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 logger.Fatal(exception.Message);
                 filterContext.Result = GetAccessDeniedResult();
             }
-
-
-
-
-            if (filterContext != null)
-            {
-                filterContext.Result = GetAccessDeniedResult();
-            }
-
-
-
         }
     }
 }
