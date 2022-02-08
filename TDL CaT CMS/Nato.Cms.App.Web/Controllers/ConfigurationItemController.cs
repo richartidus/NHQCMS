@@ -653,14 +653,22 @@ namespace Nato.Cms.App.Web.Controllers
                         .Select(nationUsers => new NatoWorkingStructureUser(nationUsers.nation, nationUsers.groupUsers))
                         .ToList());
 
-					// Select all the HoDs associated with NATO bodies
-					natoWorkingStructureUser.AddRange(natoBodyUser
-						.Where(natoBodyUser => natoBodyUser.groupUsers.GetRoleInGroup(configurationItem.Group) == AccountRole.HeadOfDelegation)
-						.Select(natoBodyAccount => new NatoWorkingStructureUser(natoBodyAccount.natoBody, natoBodyAccount.groupUsers))
-						.ToList());
+                    // Select all the HoDs associated with NATO bodies
+                    List<Account> userAccounts = _accountService
+                        .GetAll()
+                        .Where(userAccounts => userAccounts.Role == AccountRole.HeadOfDelegation)
+                        .ToList();
 
-					// Select all the support staff
-					natoWorkingStructureUser.AddRange(supportStaffUser
+                    foreach (Account account in userAccounts)
+					{
+                        natoWorkingStructureUser.AddRange(natoBodyUser
+                            .Where(natoBodyUser => natoBodyUser.natoBody.Id == account.Id)
+                            .Select(natoBodyAccount => new NatoWorkingStructureUser(natoBodyAccount.natoBody, natoBodyAccount.groupUsers))
+                            .ToList());
+                    }
+                    
+                    // Select all the support staff
+                    natoWorkingStructureUser.AddRange(supportStaffUser
                         .Select(supportStaffUser => new NatoWorkingStructureUser(supportStaffUser.supportStaff, supportStaffUser.groupUsers))
                         .ToList());
                 }
