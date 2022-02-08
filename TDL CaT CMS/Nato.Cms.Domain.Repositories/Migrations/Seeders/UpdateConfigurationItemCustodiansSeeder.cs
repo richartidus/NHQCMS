@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
         /// </summary>
         public override void Seed()
         {
-            List<Account> selectedAccounts = new List<Account>();
+            List<User> selectedUsers = new List<User>();
 
             List<ConfigurationItem> configurationItems = DbContext.Set<ConfigurationItem>()
                 .ToList();
@@ -34,11 +34,11 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
             {
                 if (configurationItem.Custodian == null)
                 {
-                    selectedAccounts.Clear();
+                    selectedUsers.Clear();
 
                     // Retrieve all accounts that are associated with the group
-                    IQueryable<Account> groupAccounts = DbContext.Set<Account>()
-                        .Where(account => account.GroupId == configurationItem.Group.Id)
+                    IQueryable<User> groupUser = DbContext.Set<User>()
+                        .Where(User => User.Accounts.GroupId == configurationItem.Group.Id)
                         .Where(account => account.Archived == false);
 
                     // Retrieve all the accounts with the associated additional acount roles

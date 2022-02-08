@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Abbreviation = domainModel.Abbreviation,
                 CustodianId = domainModel.DocumentOwner.Id,
                 GroupId = domainModel.Group.Id,
-                CustodianName = (new NatoWorkingStructureAccount(domainModel.DocumentOwner, domainModel.Custodian)).TitleNameAndCountry,
+                CustodianName = (new NatoWorkingStructureUser(domainModel.DocumentOwner, domainModel.Custodian)).TitleNameAndCountry,
                 IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff()
             };
 

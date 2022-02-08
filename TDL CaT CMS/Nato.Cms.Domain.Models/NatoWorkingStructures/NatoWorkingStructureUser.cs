@@ -4,26 +4,26 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.Domain.Models.NatoWorkingStructures
 {
     /// <summary>
-    /// fffff
+    /// Creates a Nato Working Structure
     /// </summary>
-    public class NatoWorkingStructureAccount
+    public class NatoWorkingStructureUser
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoWorkingStructureAccount"/> class.
+        /// Initializes a new instance of the <see cref="NatoWorkingStructureUser"/> class.
         /// </summary>
-        public NatoWorkingStructureAccount()
+        public NatoWorkingStructureUser()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NatoWorkingStructureAccount"/> class.
+        /// Initializes a new instance of the <see cref="NatoWorkingStructureUser"/> class.
         /// </summary>
         /// <param name="natoWorkingStructure">a</param>
-        /// <param name="account">b</param>
-        public NatoWorkingStructureAccount(NatoWorkingStructure natoWorkingStructure, Account account)
+        /// <param name="user">b</param>
+        public NatoWorkingStructureUser(NatoWorkingStructure natoWorkingStructure, User user)
         {
             NatoWorkingStructure = natoWorkingStructure;
-            Account = account;
+            User = user;
         }
 
         /// <summary>
@@ -32,9 +32,9 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
         public NatoWorkingStructure NatoWorkingStructure { get; set; }
 
         /// <summary>
-        /// Gets or sets the associated <see cref="Account"/>.
+        /// Gets or sets the associated <see cref="User"/>.
         /// </summary>
-        public Account Account { get; set; }
+        public User User { get; set; }
 
         /// <summary>
         /// Gets something.
@@ -67,22 +67,22 @@ namespace Nato.Cms.Domain.Models.NatoWorkingStructures
             {
                 string titleNameAndCountry = string.Empty;
 
-                if (Account != null)
+                if (User != null)
                 {
-                    titleNameAndCountry = (Account.User.NatoRankTitle?.Name ?? string.Empty).Trim();
+                    titleNameAndCountry = (User.NatoRankTitle?.Name ?? string.Empty).Trim();
 
-                    titleNameAndCountry = (titleNameAndCountry + " " + (Account.User.FirstName ?? string.Empty).Trim()).Trim();
-                    titleNameAndCountry = (titleNameAndCountry + " " + (Account.User.LastName ?? string.Empty).Trim()).Trim();
+                    titleNameAndCountry = (titleNameAndCountry + " " + (User.FirstName ?? string.Empty).Trim()).Trim();
+                    titleNameAndCountry = (titleNameAndCountry + " " + (User.LastName ?? string.Empty).Trim()).Trim();
 
                     if (titleNameAndCountry != string.Empty)
                     {
-                        if ((Account.User.Nationality?.Abbreviation ?? string.Empty).Trim() != string.Empty)
+                        if ((User.Nationality?.Abbreviation ?? string.Empty).Trim() != string.Empty)
                         {
-                            titleNameAndCountry += $", {Account.User.Nationality.Abbreviation.Trim()}";
+                            titleNameAndCountry += $", {User.Nationality.Abbreviation.Trim()}";
                         }
-                        else if ((Account.User.Nationality?.Name ?? string.Empty).Trim() != string.Empty)
+                        else if ((User.Nationality?.Name ?? string.Empty).Trim() != string.Empty)
                         {
-                            titleNameAndCountry += $", {Account.User.Nationality.Name.Trim()}";
+                            titleNameAndCountry += $", {User.Nationality.Name.Trim()}";
                         }
                     }
                 }
