@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Storage for property <see cref="Account"/>.
         /// </summary>
-        private User _custodian;
+        private Account _custodian;
 
         /// <summary>
         /// Storage for property <see cref="Group"/>.
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="abbreviation">Abbreviated form of the CI</param>
         /// <param name="documentOwner">Document owner custodian for the CI</param>
         /// <param name="custodian">User custodian for the CI</param>
-        public ConfigurationItem(string name, string abbreviation, DocumentOwner documentOwner, User custodian)
+        public ConfigurationItem(string name, string abbreviation, DocumentOwner documentOwner, Account custodian)
             : this(default(int), name, abbreviation, documentOwner, custodian)
         {
         }
@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="abbreviation">Abbreviated form of the CI</param>
         /// <param name="documentOwner">Document owner custodian for the CI</param>
         /// <param name="custodian">User custodian for the CI</param>
-        public ConfigurationItem(int id, string name, string abbreviation, DocumentOwner documentOwner, User custodian)
+        public ConfigurationItem(int id, string name, string abbreviation, DocumentOwner documentOwner, Account custodian)
             : base(id)
         {
             Name = name;
@@ -173,9 +173,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the custodian <see cref="User"/> of the configuration item.
+        /// Gets or sets the custodian <see cref="Account"/> of the configuration item.
         /// </summary>
-        public virtual User Custodian
+        public virtual Account Custodian
         {
             get
             {
