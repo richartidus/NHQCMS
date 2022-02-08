@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUserService _userService;
 
         /// <summary>
-        /// Service for interacting with <see cref="User"/> entities.
+        /// Service for interacting with <see cref="Account"/> entities.
         /// </summary>
         private readonly IAccountService _accountService;
 
@@ -95,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="additionalAccountRoleService">Service for interacting with <see cref="AdditionalAccountRole"/> entities.</param>
         /// <param name="multinationalOrganisationService">Service for interacting with <see cref="MultinationalOrganisation"/> entities.</param>
         /// <param name="nationService">Service for interacting with <see cref="Nation"/> entities.</param>
+        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
         /// <param name="natoAgencyService">Service for interacting with <see cref="NatoAgency"/> entities.</param>
         /// <param name="natoBodyService">Service for interacting with <see cref="NatoBody"/> entities.</param>
         /// <param name="supportStaffService">Service for interacting with <see cref="SupportStaff"/> entities.</param>
@@ -599,8 +600,7 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList NewGetCustodiansSelectList(int groupId, ConfigurationItem configurationItem = null)
         {
             List<NatoWorkingStructureUser> natoWorkingStructureUser = new List<NatoWorkingStructureUser>();
-
-
+            
             // Retrieve all User that are associated with the group
             IQueryable<User> groupUsers = _userService
                 .GetAll()
@@ -648,25 +648,25 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (ShowAllConfigurationItems())
                 {
-                    //Group group = _groupService.Get(groupId);
-                    //List<int> usersingroup = _accountService.GetAll().Where(user => user.Id == GetCurrentUser().Id).ToList();
                     //// Select all the Users associated with nations
-                    ///
                     natoWorkingStructureUser.AddRange(nationUsers
                         .Select(nationUsers => new NatoWorkingStructureUser(nationUsers.nation, nationUsers.groupUsers))
                         .ToList());
 
-                    var userAccounts = _accountService
+                    // Select all the HoDs associated with NATO bodies
+                    List<Account> userAccounts = _accountService
                         .GetAll()
                         .Where(userAccounts => userAccounts.Role == AccountRole.HeadOfDelegation)
                         .ToList();
 
-                    // Select all the HoDs associated with NATO bodies
-                    natoWorkingStructureUser.AddRange(natoBodyUser
-                        .Where(natoBodyUser => natoBodyUser. )
-                        .Select(natoBodyAccount => new NatoWorkingStructureUser(natoBodyAccount.natoBody, natoBodyAccount.groupUsers))
-                        .ToList());
-
+                    foreach (Account account in userAccounts)
+					{
+                        natoWorkingStructureUser.AddRange(natoBodyUser
+                            .Where(natoBodyUser => natoBodyUser.natoBody.Id == account.Id)
+                            .Select(natoBodyAccount => new NatoWorkingStructureUser(natoBodyAccount.natoBody, natoBodyAccount.groupUsers))
+                            .ToList());
+                    }
+                    
                     // Select all the support staff
                     natoWorkingStructureUser.AddRange(supportStaffUser
                         .Select(supportStaffUser => new NatoWorkingStructureUser(supportStaffUser.supportStaff, supportStaffUser.groupUsers))
@@ -709,98 +709,105 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                //// Retrieve all the accounts with the associated nations
-                //var nationAccounts = _nationService
-                //    .GetAll()
-                //    .OrderBy(nation => nation.Name)
-                //    .Join(
-                //        groupAccounts,
-                //        nation => nation.Id,
-                //        groupAccount => groupAccount.User.Nationality.Id,
-                //        (nation, groupAccount) => new { nation, groupAccount })
-                //    .ToList();
+                // Retrieve all the Users with the associated nations
+                var nationUsers = _nationService
+                    .GetAll()
+                    .OrderBy(nation => nation.Name)
+                    .Join(
+                        groupUsers,
+                        nation => nation.Id,
+                        groupUsers => groupUsers.Nationality.Id,
+                        (nation, groupUsers) => new { nation, groupUsers })
+                    .ToList();
 
-                //// Retrieve all the accounts with the associated NATO bodies
-                //var natoBodyAccounts = _natoBodyService
-                //    .GetAll()
-                //    .Where(natoBody => natoBody.Name == "Allied Command Operations" || natoBody.Name == "Allied Command Transformation")
-                //    .OrderBy(natoBody => natoBody.Name)
-                //    .Join(
-                //        groupAccounts,
-                //        natoBody => natoBody.Id,
-                //        groupAccount => groupAccount.User.AssociatedBody.Id,
-                //        (natoBody, groupAccount) => new { natoBody, groupAccount })
-                //    .ToList();
+                // Retrieve all the accounts with the associated NATO bodies
+                var natoBodyUser = _natoBodyService
+                    .GetAll()
+                    .Where(natoBody => natoBody.Name == "Allied Command Operations" || natoBody.Name == "Allied Command Transformation")
+                    .OrderBy(natoBody => natoBody.Name)
+                    .Join(
+                        groupUsers,
+                        natoBody => natoBody.Id,
+                        groupUsers => groupUsers.AssociatedBody.Id,
+                        (natoBody, groupUsers) => new { natoBody, groupUsers })
+                    .ToList();
 
-                //// Retrieve all the accounts with associated support staff
-                //var supportStaffAccounts = _supportStaffService
-                //    .GetAll()
-                //    .Where(supportStaff => supportStaff.Name == "Data Link Support Staff")
-                //    .OrderBy(supportStaff => supportStaff.Name)
-                //    .Join(
-                //        groupAccounts,
-                //        supportStaff => supportStaff.Id,
-                //        groupAccount => groupAccount.User.AssociatedBody.Id,
-                //        (supportStaff, groupAccount) => new { supportStaff, groupAccount })
-                //    .ToList();
+                // Retrieve all the accounts with associated support staff
+                var supportStaffUser = _supportStaffService
+                    .GetAll()
+                    .Where(supportStaff => supportStaff.Name == "Data Link Support Staff")
+                    .OrderBy(supportStaff => supportStaff.Name)
+                    .Join(
+                        groupUsers,
+                        supportStaff => supportStaff.Id,
+                        groupUsers => groupUsers.AssociatedBody.Id,
+                        (supportStaff, groupUsers) => new { supportStaff, groupUsers })
+                    .ToList();
 
-                //if (ShowAllConfigurationItems())
-                //{
-                //    // Select all the HoDs associated with nations
-                //    natoWorkingStructureAccounts.AddRange(nationAccounts
-                //        .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
-                //        .ToList());
+                if (ShowAllConfigurationItems())
+                {
+                    //// Select all the Users associated with nations
+                    natoWorkingStructureUser.AddRange(nationUsers
+                        .Select(nationUsers => new NatoWorkingStructureUser(nationUsers.nation, nationUsers.groupUsers))
+                        .ToList());
 
-                //    // Select all the HoDs associated with NATO bodies
-                //    natoWorkingStructureAccounts.AddRange(natoBodyAccounts
-                //        .Where(natoBodyAccount => natoBodyAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
-                //        .Select(natoBodyAccount => new NatoWorkingStructureAccount(natoBodyAccount.natoBody, natoBodyAccount.groupAccount))
-                //        .ToList());
+                    // Select all the HoDs associated with NATO bodies
+                    List<Account> userAccounts = _accountService
+                        .GetAll()
+                        .Where(userAccounts => userAccounts.Role == AccountRole.HeadOfDelegation)
+                        .ToList();
 
-                //    // Select all the support staff
-                //    natoWorkingStructureAccounts.AddRange(supportStaffAccounts
-                //        .Select(supportStaffAccount => new NatoWorkingStructureAccount(supportStaffAccount.supportStaff, supportStaffAccount.groupAccount))
-                //        .ToList());
-                //}
-                //else
-                //{
-                //    User currentUser = GetCurrentUser();
-                //    List<Account> currentAccounts = groupAccounts
-                //        .Where(account => account.GroupId == configurationItem.Group.Id && account.UserId == currentUser.Id)
-                //        .ToList();
+                    foreach (Account account in userAccounts)
+                    {
+                        natoWorkingStructureUser.AddRange(natoBodyUser
+                            .Where(natoBodyUser => natoBodyUser.natoBody.Id == account.Id)
+                            .Select(natoBodyAccount => new NatoWorkingStructureUser(natoBodyAccount.natoBody, natoBodyAccount.groupUsers))
+                            .ToList());
+                    }
 
-                //    foreach (Account currentAccount in currentAccounts)
-                //    {
+                    // Select all the support staff
+                    natoWorkingStructureUser.AddRange(supportStaffUser
+                        .Select(supportStaffUser => new NatoWorkingStructureUser(supportStaffUser.supportStaff, supportStaffUser.groupUsers))
+                        .ToList());
+                }
+                else
+                {
+                    User UserCurrentedLogged = GetCurrentUser();
+                    List<User> currentUserList = groupUsers
+                        .Where(User => User.Id == configurationItem.Group.Id && User.Id == UserCurrentedLogged.Id)
+                        .ToList();
 
-                //        var currentNationAccounts = nationAccounts
-                //            .Where(nationAccount => nationAccount.groupAccount.Id == currentAccount.Id);
+                    foreach (User currentUser in groupUsers)
+                    {
+                        var currentNationUsers = nationUsers
+                            .Where(nationUser => nationUser.groupUsers.Id == currentUser.Id);
 
-                //        if (currentNationAccounts.Any())
-                //        {
-                //            // Select all nation accounts associated with the current user
-                //            natoWorkingStructureAccounts.AddRange(nationAccounts
-                //                .Where(nationAccount => nationAccount.nation.Id == currentNationAccounts.First().nation.Id)
-                //                .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
-                //                .ToList());
-                //        }
+                        if (currentNationUsers.Any())
+                        {
+                            // Select all nation accounts associated with the current user
+                            natoWorkingStructureUser.AddRange(nationUsers
+                                .Where(nationUsers => nationUsers.nation.Id == currentNationUsers.First().nation.Id)
+                                .Select(nationUsers => new NatoWorkingStructureUser(nationUsers.nation, nationUsers.groupUsers))
+                                .ToList());
+                        }
 
-                //        var currentNatoBodyAccounts = natoBodyAccounts
-                //            .Where(natoBodyAccount => natoBodyAccount.groupAccount.Id == currentAccount.Id);
+                        var currentNatoBodyUsers = natoBodyUser
+                            .Where(natoBodyUser => natoBodyUser.groupUsers.Id == UserCurrentedLogged.Id);
 
-                //        if (currentNatoBodyAccounts.Any())
-                //        {
-                //            // Select all nato body accounts associated with the current user
-                //            natoWorkingStructureAccounts.AddRange(natoBodyAccounts
-                //                .Where(natoBodyAccount => natoBodyAccount.natoBody.Id == currentNatoBodyAccounts.First().natoBody.Id)
-                //                .Select(natoBodyAccount => new NatoWorkingStructureAccount(natoBodyAccount.natoBody, natoBodyAccount.groupAccount))
-                //                .ToList());
-                //        }
-                //    }
-                //}
+                        if (currentNatoBodyUsers.Any())
+                        {
+                            // Select all nato body accounts associated with the current user
+                            natoWorkingStructureUser.AddRange(natoBodyUser
+                                .Where(natoBodyUser => natoBodyUser.natoBody.Id == currentNatoBodyUsers.First().natoBody.Id)
+                                .Select(natoBodyUser => new NatoWorkingStructureUser(natoBodyUser.natoBody, natoBodyUser.groupUsers))
+                                .ToList());
+                        }
+                    }
+                }
             }
 
-			// If the configuration item is already assocuated with a custodian then make sure they appear in the list.
-		    if (configurationItem != null)
+            // If the configuration item is already assocuated with a custodian then make sure they appear in the list.
+            if (configurationItem != null)
             {
                 if (configurationItem.DocumentOwner != null &&
                     configurationItem.Custodian != null)
