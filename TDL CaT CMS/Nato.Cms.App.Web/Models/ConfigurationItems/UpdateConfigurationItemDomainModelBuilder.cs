@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
             _domainModel.Sponsored = _viewModel.Sponsored;
 
             _domainModel.DocumentOwner = _unitOfWork.GetRepository<DocumentOwner>().Get(_viewModel.DocumentOwnerId);
-            _domainModel.Custodian = _unitOfWork.GetRepository<Account>().Get(_viewModel.CustodianId);
+            _domainModel.Custodian = _unitOfWork.GetRepository<User>().Get(_viewModel.CustodianId);
 
             return _domainModel;
         }

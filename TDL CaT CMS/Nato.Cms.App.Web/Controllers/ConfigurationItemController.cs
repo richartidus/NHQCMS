@@ -802,21 +802,21 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             // If the configuration item is already assocuated with a custodian then make sure they appear in the list.
-            if (configurationItem != null)
-            {
-                if (configurationItem.DocumentOwner != null &&
-                    configurationItem.Custodian != null)
-                {
-                    if (!natoWorkingStructureAccounts
-                        .Where(natoWorkingStructureAccount =>
-                            natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id &&
-                            natoWorkingStructureAccount.Account.Id == configurationItem.Custodian.Id)
-                        .Any())
-                    {
-                        natoWorkingStructureAccounts.Add(new NatoWorkingStructureAccount(configurationItem.DocumentOwner, configurationItem.Custodian));
-                    }
-                }
-            }
+            //if (configurationItem != null)
+            //{
+            //    //if (configurationItem.DocumentOwner != null &&
+            //    //    configurationItem.Custodian != null)
+            //    //{
+            //    //    if (!natoWorkingStructureAccounts
+            //    //        .Where(natoWorkingStructureAccount =>
+            //    //            natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id &&
+            //    //            natoWorkingStructureAccount.Account.Id == configurationItem.Custodian.Id)
+            //    //        .Any())
+            //    //    {
+            //    //        natoWorkingStructureAccounts.Add(new NatoWorkingStructureAccount(configurationItem.DocumentOwner, configurationItem.Custodian));
+            //    //    }
+            //    //}
+            //}
 
             // Create ordered list broken down by NATO Working Structure type, Name and Account
             NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;

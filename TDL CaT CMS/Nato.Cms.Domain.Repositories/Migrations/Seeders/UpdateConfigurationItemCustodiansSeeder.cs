@@ -146,7 +146,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Seeders
 
                     if (selectedAccounts.Count == 1)
                     {
-                        configurationItem.Custodian = selectedAccounts.First();
+                        //configurationItem.Custodian = selectedAccounts.First();
                     }
                 }
             }

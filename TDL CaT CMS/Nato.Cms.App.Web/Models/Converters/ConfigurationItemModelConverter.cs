@@ -32,6 +32,28 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>The converted view model</returns>
         public ConfigurationItemViewModel ToViewModel(ConfigurationItem domainModel, User currentUser)
         {
+            string ConfigurationItemtitleNameAndCountry = string.Empty;
+
+            if ( currentUser != null)
+            {
+                ConfigurationItemtitleNameAndCountry = (currentUser.NatoRankTitle?.Name ?? string.Empty).Trim();
+
+                ConfigurationItemtitleNameAndCountry = (ConfigurationItemtitleNameAndCountry + " " + (currentUser.FirstName ?? string.Empty).Trim()).Trim();
+                ConfigurationItemtitleNameAndCountry = (ConfigurationItemtitleNameAndCountry + " " + (currentUser.LastName ?? string.Empty).Trim()).Trim();
+
+                if (ConfigurationItemtitleNameAndCountry != string.Empty)
+                {
+                    if ((currentUser.Nationality?.Abbreviation ?? string.Empty).Trim() != string.Empty)
+                    {
+                        ConfigurationItemtitleNameAndCountry += $", {currentUser.Nationality.Abbreviation.Trim()}";
+                    }
+                    else if ((currentUser.Nationality?.Name ?? string.Empty).Trim() != string.Empty)
+                    {
+                        ConfigurationItemtitleNameAndCountry += $", {currentUser.Nationality.Name.Trim()}";
+                    }
+                }
+            }
+
             var viewModel = new ConfigurationItemViewModel()
             {
                 Id = domainModel.Id,
@@ -39,7 +61,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Abbreviation = domainModel.Abbreviation,
                 CustodianId = domainModel.DocumentOwner.Id,
                 GroupId = domainModel.Group.Id,
-                CustodianName = (new NatoWorkingStructureAccount(domainModel.DocumentOwner, domainModel.Custodian)).TitleNameAndCountry,
+                CustodianName = ConfigurationItemtitleNameAndCountry,
                 IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff()
             };
 
