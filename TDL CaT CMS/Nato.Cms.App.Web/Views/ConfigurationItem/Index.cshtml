@@ -43,13 +43,13 @@
                 <tr>
                     <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
                     <td>@item.Abbreviation</td>
-                    @if (item.Custodian.NatoRankTitle != null)
-                    {
+                    @if (item.Custodian.Id != 0)
+                    { 
                         <td>@item.Custodian.DisplayName</td>
                     }
                     else
                     {
-                        <td>Unknown, @item.Custodian.Nationality.Name</td>
+                        <td> </td>
                     }
                     <td>@Html.DisplayFor(model => item.Sponsored)</td>
                     <td class="text-right">

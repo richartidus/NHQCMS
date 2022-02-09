@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// <summary>
         /// Gets or sets the sample custodian unit tests can utilise
         /// </summary>
-        private Account m_SampleCustodian { get; set; }
+        private User m_SampleCustodian { get; set; }
 
         /// <summary>
         /// Sample configuration item tests can utilise
@@ -55,14 +55,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            m_SampleCustodian = new Account()
+            m_SampleCustodian = new User()
             {
-                User = new User()
-                {
-                    FirstName = "John",
-                    LastName = "Smith",
-                    Nationality = m_SampleDocumentOwner
-                }
+                FirstName = "John",
+                LastName = "Smith",
+                Nationality = m_SampleDocumentOwner
             };
             m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleDocumentOwner, m_SampleCustodian);
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();

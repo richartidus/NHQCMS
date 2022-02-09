@@ -130,10 +130,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         /// Creates a mock <see cref="GenericRepository{Account}"/> repository with samples.
         /// </summary>
         /// <returns><see cref="Mock"/> for the mocked repository.</returns>
-        public static Mock<GenericRepository<Account>> MockAccountSetup()
+        public static Mock<GenericRepository<User>> MockAccountSetup()
         {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
-                new List<Account> { AccountModels.GetValidAccount() });
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new List<User> { UserModels.GetValidUser() });
         }
 
         /// <summary>

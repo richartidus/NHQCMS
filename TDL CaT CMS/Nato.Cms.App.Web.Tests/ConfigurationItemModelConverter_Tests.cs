@@ -48,14 +48,11 @@ namespace Nato.Cms.App.Web.Tests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            var custodian = new Account()
+            var custodian = new User()
             {
-                User = new User()
-                {
-                    FirstName = "John",
-                    LastName = "Smith",
-                    Nationality = documentOwner
-                }
+                FirstName = "John",
+                LastName = "Smith",
+                Nationality = documentOwner
             };
             var ci = new ConfigurationItem(2, "STANAG 5511", "5511", documentOwner, custodian)
             {

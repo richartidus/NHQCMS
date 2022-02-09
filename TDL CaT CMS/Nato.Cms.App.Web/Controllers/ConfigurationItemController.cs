@@ -833,8 +833,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     currentType = natoWorkingStructureAccount.Type;
                     currentId = -1;
-
-                    selectList.Add(new SelectListItem() { Value = string.Empty, Text = $"<H>{natoWorkingStructureAccount.Type.ToString()}" });
                 }
 
                 if (natoWorkingStructureAccount.NatoWorkingStructure.Id != currentId)
@@ -844,7 +842,7 @@ namespace Nato.Cms.App.Web.Controllers
                     selectList.Add(new SelectListItem() { Value = string.Empty, Text = $"<S>{natoWorkingStructureAccount.NatoWorkingStructure.Name}" });
                 }
 
-                selectList.Add(new SelectListItem() { Value = $"{natoWorkingStructureAccount.NatoWorkingStructure.Id}|{natoWorkingStructureAccount.Account.Id}", Text = natoWorkingStructureAccount.TitleNameAndCountry });
+                selectList.Add(new SelectListItem() { Value = $"{natoWorkingStructureAccount.Account.UserId}", Text = natoWorkingStructureAccount.TitleNameAndCountry });
             }
 
             return new SelectList(
