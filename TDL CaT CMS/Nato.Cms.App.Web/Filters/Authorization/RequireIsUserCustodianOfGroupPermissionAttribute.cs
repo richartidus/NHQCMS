@@ -82,12 +82,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 var isCustodian = configurationItem.Custodian.Id == currentUser.Id;
                 
             }
-            catch (MissingPermissionException exception)
-            {
-                logger.Fatal(exception.Message);
-                filterContext.Result = GetAccessDeniedResult();
-            }
-            catch (GroupAccountNotFoundException exception)
+            catch (InvalidCustodianException exception)
             {
                 logger.Fatal(exception.Message);
                 filterContext.Result = GetAccessDeniedResult();
