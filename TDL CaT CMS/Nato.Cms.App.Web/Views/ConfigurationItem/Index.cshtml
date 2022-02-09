@@ -43,7 +43,14 @@
                 <tr>
                     <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
                     <td>@item.Abbreviation</td>
-                    <td>@item.Custodian.TitleNameAndCountry</td>
+                    @if (item.Custodian.NatoRankTitle != null)
+                    {
+                        <td>@item.Custodian.DisplayName</td>
+                    }
+                    else
+                    {
+                        <td>Unknown, @item.Custodian.Nationality.Name</td>
+                    }
                     <td>@Html.DisplayFor(model => item.Sponsored)</td>
                     <td class="text-right">
                         @Html.ActionLink(
@@ -60,8 +67,8 @@
                         @Html.ActionLink(
                             "Archive",
                             "Archive",
-                            new {item.Id},
-                            new {@class = "btn btn-sm btn-warning"})
+                            new { item.Id },
+                            new { @class = "btn btn-sm btn-warning" })
                     </td>
                 </tr>
             }
