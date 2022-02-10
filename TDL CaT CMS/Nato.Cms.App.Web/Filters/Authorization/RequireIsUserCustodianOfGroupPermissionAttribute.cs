@@ -70,17 +70,25 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 
             try
             {
-
                 // Fetch the group.
                 var group = configurationItemResolver.GetGroup(configurationItemIdToResolve);
                 
                 // Fetch the account for the group.
                 var account = group.GetAccount(currentUser);
 
-                // Check the user is a custodian.
                 var configurationItem = unitOfWork.GetRepository<ConfigurationItem>().Get(configurationItemIdToResolve);
-                var isCustodian = configurationItem.Custodian.Id == currentUser.Id;
-                
+
+                //check if custodianItem.Id is not null
+                if(configurationItem.Custodian != null)
+                {
+                    // Check the user is a custodian.
+                    var isCustodian = configurationItem.Custodian.Id == account.Id;
+
+                    if (!isCustodian)
+                    {
+                        filterContext.Result = GetAccessDeniedResult();
+                    }
+                }
             }
             catch (InvalidCustodianException exception)
             {

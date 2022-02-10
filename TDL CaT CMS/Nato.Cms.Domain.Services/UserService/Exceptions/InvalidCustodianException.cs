@@ -3,7 +3,7 @@
 namespace Nato.Cms.Domain.Services.UserService.Exceptions
 {
     /// <summary>
-    /// Exception thrown when the user already has an account in a group.
+    /// Exception thrown when the user is not a Custodian of a group.
     /// </summary>
     [Serializable]
     public class InvalidCustodianException : Exception

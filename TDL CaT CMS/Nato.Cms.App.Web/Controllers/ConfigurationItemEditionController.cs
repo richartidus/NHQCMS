@@ -44,6 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group item to manage editions for</param>
         /// <returns>View</returns>
         [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         //[RequireInGroupWithPermission(
         //    Permission.ChangeProposalManageConfigurationItems,
         //    "id",

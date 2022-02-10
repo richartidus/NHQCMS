@@ -382,8 +382,8 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// HOD: Edit Configuration Item
         /// </summary>
-        [Display(Name = "HOD")]
-        HODCanEditConfigurationItem = 1203,
+        [Display(Name = "Head of Delegation")]
+        HeadOfDelegation = 2,
 
         /// <summary>
         /// Custodian: Edit Configuration Item
