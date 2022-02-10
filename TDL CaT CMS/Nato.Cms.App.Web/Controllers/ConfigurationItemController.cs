@@ -802,24 +802,30 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             // If the configuration item is already assocuated with a custodian then make sure they appear in the list.
-            //if (configurationItem != null)
-            //{
-            //    //if (configurationItem.DocumentOwner != null &&
-            //    //    configurationItem.Custodian != null)
-            //    //{
-            //    //    if (!natoWorkingStructureAccounts
-            //    //        .Where(natoWorkingStructureAccount =>
-            //    //            natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id &&
-            //    //            natoWorkingStructureAccount.Account.Id == configurationItem.Custodian.Id)
-            //    //        .Any())
-            //    //    {
-            //    //        natoWorkingStructureAccounts.Add(new NatoWorkingStructureAccount(configurationItem.DocumentOwner, configurationItem.Custodian));
-            //    //    }
-            //    //}
-            //}
+            if (configurationItem != null)
+            {
+                if (configurationItem.DocumentOwner != null &&
+                    configurationItem.Custodian != null)
+                {
+                    if (!natoWorkingStructureAccounts
+                        .Where(natoWorkingStructureAccount =>
+                            natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id &&
+                            natoWorkingStructureAccount.Account.Id == configurationItem.Custodian.Id)
+                        .Any())
+                    {
+
+                        Account custodianAccount = _accountService
+                            .GetAll()
+                            .Where(account => account.UserId == configurationItem.Custodian.Id)
+                            .FirstOrDefault();
+
+                        natoWorkingStructureAccounts.Add(new NatoWorkingStructureAccount(configurationItem.DocumentOwner, custodianAccount));
+                    }
+                }
+            }
 
             // Create ordered list broken down by NATO Working Structure type, Name and Account
-            NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
+			NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
             int currentId = -1;
 
             List<SelectListItem> selectList = new List<SelectListItem>();
@@ -842,7 +848,7 @@ namespace Nato.Cms.App.Web.Controllers
                     selectList.Add(new SelectListItem() { Value = string.Empty, Text = $"<S>{natoWorkingStructureAccount.NatoWorkingStructure.Name}" });
                 }
 
-                selectList.Add(new SelectListItem() { Value = $"{natoWorkingStructureAccount.Account.UserId}", Text = natoWorkingStructureAccount.TitleNameAndCountry });
+                selectList.Add(new SelectListItem() { Value = $"{natoWorkingStructureAccount.NatoWorkingStructure.Id}|{natoWorkingStructureAccount.Account.UserId}", Text = natoWorkingStructureAccount.TitleNameAndCountry });
             }
 
             return new SelectList(
