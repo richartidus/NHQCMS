@@ -35,7 +35,8 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(domainModel.DocumentOwner.Id, viewModel.CustodianId);
             Assert.AreEqual(domainModel.Name, viewModel.Name);
             Assert.AreEqual(domainModel.Group.Id, viewModel.GroupId);
-            Assert.AreEqual(domainModel.DocumentOwner.Name, viewModel.CustodianName);
+            string configurationItemTitleNameCountry = System.Convert.ToString(domainModel.Custodian.NatoRankTitle) + " " + domainModel.Custodian.FirstName + " " + domainModel.Custodian.LastName + ", " + domainModel.DocumentOwner.Abbreviation;
+            Assert.AreEqual(configurationItemTitleNameCountry, viewModel.CustodianName);
         }
 
         /// <summary>
@@ -50,9 +51,10 @@ namespace Nato.Cms.App.Web.Tests
             };
             var custodian = new User()
             {
-                FirstName = "John",
-                LastName = "Smith",
-                Nationality = documentOwner
+                FirstName = "Foo",
+                LastName = "Bar",
+                Nationality = documentOwner,
+                NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
             };
             var ci = new ConfigurationItem(2, "STANAG 5511", "5511", documentOwner, custodian)
             {
