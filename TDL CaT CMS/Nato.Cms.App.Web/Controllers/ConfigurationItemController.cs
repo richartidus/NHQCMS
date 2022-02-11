@@ -265,7 +265,7 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", new ConfigurationItemNewViewModel
             {
                 GroupId = id,
-                Custodians = NewGetCustodiansSelectList(id)
+                Custodians = GetCustodiansSelectList(id)
             });
         }
 
@@ -281,7 +281,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(
             [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
         {
-            submittedModel.Custodians = NewGetCustodiansSelectList(submittedModel.GroupId);
+            submittedModel.Custodians = GetCustodiansSelectList(submittedModel.GroupId);
             ActionResult result = View("New", submittedModel);
 
             if (ModelState.IsValid)
@@ -324,7 +324,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Abbreviation = configurationItem.Abbreviation,
                 DocumentOwnerId = configurationItem.DocumentOwner.Id,
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
-                Custodians = NewGetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
+                Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored
             };
 
@@ -336,7 +336,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Abbreviation = configurationItem.Abbreviation,
                 DocumentOwnerId = configurationItem.DocumentOwner.Id,
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
-                Custodians = NewGetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
+                Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored
             });
         }
@@ -355,7 +355,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
-            viewModel.Custodians = NewGetCustodiansSelectList(viewModel.GroupId);
+            viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId);
             ActionResult result = View("Update", viewModel);
 
             if (ModelState.IsValid)
@@ -602,7 +602,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">The group id the custodians list must be generated for.</param>
         /// <param name="configurationItem">The current configuration item.</param>
         /// <returns>Populated select list.</returns>
-        private SelectList NewGetCustodiansSelectList(int groupId, ConfigurationItem configurationItem = null)
+        private SelectList GetCustodiansSelectList(int groupId, ConfigurationItem configurationItem = null)
         {
             List<NatoWorkingStructureAccount> natoWorkingStructureAccounts = new List<NatoWorkingStructureAccount>();
 
@@ -802,27 +802,27 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             // If the configuration item is already assocuated with a custodian then make sure they appear in the list.
-            if (configurationItem != null)
-            {
-                if (configurationItem.DocumentOwner != null &&
-                    configurationItem.Custodian != null)
-                {
-                    if (!natoWorkingStructureAccounts
-                        .Where(natoWorkingStructureAccount =>
-                            natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id &&
-                            natoWorkingStructureAccount.Account.Id == configurationItem.Custodian.Id)
-                        .Any())
-                    {
+            //if (configurationItem != null)
+            //{
+            //    if (configurationItem.DocumentOwner != null &&
+            //        configurationItem.Custodian != null)
+            //    {
+            //        if (!natoWorkingStructureAccounts
+            //            .Where(natoWorkingStructureAccount =>
+            //                natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id &&
+            //                natoWorkingStructureAccount.Account.Id == configurationItem.Custodian.Id)
+            //            .Any())
+            //        {
 
-                        Account custodianAccount = _accountService
-                            .GetAll()
-                            .Where(account => account.UserId == configurationItem.Custodian.Id)
-                            .FirstOrDefault();
+            //            Account custodianAccount = _accountService
+            //                .GetAll()
+            //                .Where(account => account.UserId == configurationItem.Custodian.Id)
+            //                .First();
 
-                        natoWorkingStructureAccounts.Add(new NatoWorkingStructureAccount(configurationItem.DocumentOwner, custodianAccount));
-                    }
-                }
-            }
+            //            natoWorkingStructureAccounts.Add(new NatoWorkingStructureAccount(configurationItem.DocumentOwner, custodianAccount));
+            //        }
+            //    }
+            //}
 
             // Create ordered list broken down by NATO Working Structure type, Name and Account
 			NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
