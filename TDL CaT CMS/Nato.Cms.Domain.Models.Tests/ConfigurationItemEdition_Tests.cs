@@ -56,11 +56,14 @@ namespace Nato.Cms.Domain.Models.Tests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            var custodian = new User()
+            var custodian = new Account()
             {
+                User = new User()
+                {
                     FirstName = "John",
                     LastName = "Smith",
                     Nationality = nation
+                }
             };
 
             var ciEd = new ConfigurationItemEdition("Ed 2 Original");

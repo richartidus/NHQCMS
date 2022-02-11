@@ -53,11 +53,14 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            var custodian = new User()
+            var custodian = new Account()
             {
-                FirstName = "John",
-                LastName = "Smith",
-                Nationality = documentOwner
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
             };
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", documentOwner, custodian);
             configurationItem.Group = GroupModels.GetValidGroup();
@@ -115,10 +118,14 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            var custodian = new User()
+            var custodian = new Account()
             {
-                FirstName = "John",
-                LastName = "Smith",
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
             };
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", documentOwner, custodian);
             configurationItem.Group = GroupModels.GetValidGroup();
@@ -196,11 +203,14 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            var custodian = new User()
+            var custodian = new Account()
             {
-                FirstName = "John",
-                LastName = "Smith",
-                Nationality = documentOwner
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
             };
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", documentOwner, custodian);
             configurationItem.Group = GroupModels.GetValidGroup();

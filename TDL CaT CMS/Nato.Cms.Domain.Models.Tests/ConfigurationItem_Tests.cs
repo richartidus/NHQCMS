@@ -23,11 +23,14 @@ namespace Nato.Cms.Domain.Models.Tests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            var custodian = new User()
+            var custodian = new Account()
             {
-                FirstName = "John",
-                LastName = "Smith",
-                Nationality = documentOwner
+                User = new User()
+                {
+                    FirstName = "John",
+                    LastName = "Smith",
+                    Nationality = documentOwner
+                }
             };
             var ci = new ConfigurationItem(ciName, ciAbbreviation, documentOwner, custodian);
             Assert.AreEqual(ciName, ci.Name);
@@ -116,11 +119,14 @@ namespace Nato.Cms.Domain.Models.Tests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            var custodian = new User()
+            var custodian = new Account()
             {
+                User = new User()
+                {
                     FirstName = "John",
                     LastName = "Smith",
                     Nationality = documentOwner
+                }
             };
 
             var ci = new ConfigurationItem("STANAG 5501", "5501", documentOwner, custodian);
