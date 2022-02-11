@@ -12,7 +12,7 @@
         /// <returns>Configuration Item considered valid in tests.</returns>
         public static ConfigurationItem GetValidConfigurationItem(int id = 1)
         {
-            return new ConfigurationItem(id, "Example Configuration Item", "ECI", DocumentOwnerModels.GetValidSupportStaff(), new Account());
+            return new ConfigurationItem(id, "Example Configuration Item", "ECI", DocumentOwnerModels.GetValidSupportStaff(), new User());
         }
     }
 }

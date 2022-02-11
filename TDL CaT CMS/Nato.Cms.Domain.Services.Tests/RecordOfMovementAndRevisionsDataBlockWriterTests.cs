@@ -307,14 +307,11 @@ namespace Nato.Cms.Domain.Services.Tests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB"
             };
-            var custodian = new Account()
+            var custodian = new User()
             {
-                User = new User()
-                {
-                    FirstName = "John",
-                    LastName = "Smith",
-                    Nationality = documentOwner
-                }
+                FirstName = "John",
+                LastName = "Smith",
+                Nationality = documentOwner
             };
 
             var configurationItem = new ConfigurationItem("STANAG 5516", "5516", documentOwner, custodian);

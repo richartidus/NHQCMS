@@ -839,8 +839,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     currentType = natoWorkingStructureAccount.Type;
                     currentId = -1;
-
-                    selectList.Add(new SelectListItem() { Value = string.Empty, Text = $"<H>{natoWorkingStructureAccount.Type.ToString()}" });
                 }
 
                 if (natoWorkingStructureAccount.NatoWorkingStructure.Id != currentId)
