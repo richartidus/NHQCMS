@@ -88,6 +88,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                     {
                         filterContext.Result = GetAccessDeniedResult();
                     }
+                } else {
+                    filterContext.Result = GetAccessDeniedResult();
                 }
             }
             catch (InvalidCustodianException exception)

@@ -144,9 +144,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group to show configuration items for.</param>
         /// <returns>View showing archived configuration items for a group.</returns>
         [HttpGet]
-        //[RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        //[RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
-        //[RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
         [GroupSideBar("id")]
         public ActionResult Archived(int id)
         {
@@ -161,10 +158,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
-        //[RequireInGroupWithPermission(
-        //    Permission.ChangeProposalManageConfigurationItems,
-        //    "id",
-        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Archive(int id)
         {
@@ -205,10 +198,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to reinstate.</param>
         /// <returns>View for reinstating a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Reinstate(int id)
         {
@@ -232,10 +223,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            nameof(ConfigurationItemArchiveViewModel.Id),
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemArchiveViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Reinstate(ConfigurationItemArchiveViewModel viewModel)
         {
@@ -251,8 +240,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the group to assoicate the <see cref="ConfigurationItem"/> with.</param>
         /// <returns>View containing the New form.</returns>
         [HttpGet]
-        //[RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id")]
         public ActionResult New(int id)
@@ -270,9 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="submittedModel">Data submitted for the new item.</param>
         /// <returns>Redirect to Index on success, otherwise form with validation results.</returns>
         [HttpPost]
-        //[ValidateAntiForgeryToken]
-        //[RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, nameof(ConfigurationItemNewViewModel.GroupId))]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [ValidateAntiForgeryToken]
         [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemNewViewModel.GroupId))]
         public ActionResult New(
@@ -307,10 +292,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
-        //[RequireInGroupWithPermission(
-        //    Permission.ChangeProposalManageConfigurationItems,
-        //    nameof(ConfigurationItemUpdateViewModel.Id),
-        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(int id)
         {
@@ -372,10 +353,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
-        //[RequireInGroupWithPermission(
-        //    Permission.ChangeProposalManageConfigurationItems,
-        //    "id",
-        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult CreateNewBaseline(int id)
         {
@@ -413,10 +390,6 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
-        //[RequireInGroupWithPermission(
-        //    Permission.ChangeProposalManageConfigurationItems,
-        //    "id",
-        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult CreateNewBaseline(ConfigurationItemNewBaselineViewModel viewModel, string command)
         {
