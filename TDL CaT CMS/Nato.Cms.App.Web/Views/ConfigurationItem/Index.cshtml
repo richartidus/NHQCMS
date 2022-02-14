@@ -64,13 +64,15 @@
                                 new { item.Id },
                                 new { @class = "btn btn-sm btn-primary" })
                         }
-                        @Html.ActionLink(
-                            "Editions",
-                            "Index",
-                            "ConfigurationItemEdition",
-                            new { item.Id },
-                            new { @class = "btn btn-sm btn-default" })
-
+                        @if (item.CanViewEditions)
+                        {
+                            @Html.ActionLink(
+                                "Editions",
+                                "Index",
+                                "ConfigurationItemEdition",
+                                new { item.Id },
+                                new { @class = "btn btn-sm btn-default" })
+                        }
                         @if (item.CanArchive)
                         {
                             @Html.ActionLink(

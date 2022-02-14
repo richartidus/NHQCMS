@@ -77,10 +77,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>view for creating new edition</returns>
         /// <param name="id">Id of the configuration item</param>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "id",
+        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult New(int id)
         {
@@ -109,10 +111,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Override the base New action so we can add attributes to it.
         /// </summary>
         [HttpPost]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "ConfigurationItemId",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "ConfigurationItemId",
+        //    ResolverIdSource.ConfigurationItemId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public override ActionResult New(ConfigurationItemEditionViewModel model)
         {
@@ -124,10 +128,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the configuration item edition to update.</param>
         /// <returns>View to update the configuration item edition.</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        /// [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "id",
+        //    ResolverIdSource.ConfigurationItemEditionId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(int id)
         {
@@ -139,10 +146,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to update the configuration item edition with.</param>
         /// <returns>View model with the outcome of the update.</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "Id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        /// [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "Id",
+        //    ResolverIdSource.ConfigurationItemEditionId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(ConfigurationItemEditionViewModel model)
         {
@@ -155,10 +164,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
         /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        //[RequireInGroupWithPermission(
+        //    Permission.ChangeProposalManageConfigurationItems,
+        //    "id",
+        //    ResolverIdSource.ConfigurationItemEditionId)]
         [GroupSideBar(
             "id",
             ResolverIdSource.ConfigurationItemEditionId)]

@@ -47,5 +47,10 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// Gets or sets a value indicating whether the user can archive
         /// </summary>
         public bool CanArchive { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can archive
+        /// </summary>
+        public bool CanViewEditions { get; set; }
     }
 }

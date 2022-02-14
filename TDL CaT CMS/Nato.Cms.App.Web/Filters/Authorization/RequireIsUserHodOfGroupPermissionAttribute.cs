@@ -77,11 +77,10 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 var account = group.GetAccount(currentUser);
 
                 // Check the user is a hod.
-                // Check the account has the required permission.
-                var roleChecker = new PermissionChecker(
-                    unitOfWork.GetRepository<GlobalPermission>(),
-                    unitOfWork.GetRepository<AccountPermission>());
-                roleChecker.RequirePermission(account, _requiredPermission);
+                if(!(currentUser.Id == account.UserId && account.Role.ToString() == Permission.HeadOfDelegation.ToString()))
+                {
+                    filterContext.Result = GetAccessDeniedResult();
+                }
 
             }
             catch (InvalidHodException exception)
