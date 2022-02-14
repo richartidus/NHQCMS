@@ -383,7 +383,7 @@ namespace Nato.Cms.Domain.Models.Enums
         /// HOD: Edit Configuration Item
         /// </summary>
         [Display(Name = "Head of Delegation")]
-        HeadOfDelegation = 2 ,
+        HeadOfDelegation = 2,
 
         /// <summary>
         /// Custodian: Edit Configuration Item
