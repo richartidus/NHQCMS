@@ -47,7 +47,7 @@ namespace Nato.Cms.Domain.Models
         private DocumentOwner _documentOwner;
 
         /// <summary>
-        /// Storage for property <see cref="Account"/>.
+        /// Storage for property <see cref="User"/>.
         /// </summary>
         private User _custodian;
 
@@ -173,7 +173,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the custodian <see cref="Account"/> of the configuration item.
+        /// Gets or sets the custodian <see cref="User"/> of the configuration item.
         /// </summary>
         public virtual User Custodian
         {
