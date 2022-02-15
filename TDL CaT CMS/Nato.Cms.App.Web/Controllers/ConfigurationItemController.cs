@@ -306,7 +306,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem.Id),
                 Sponsored = configurationItem.Sponsored,
-                CanUpdate = false
+                CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
             });
         }
 
@@ -317,10 +317,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            nameof(ConfigurationItemUpdateViewModel.Id),
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
