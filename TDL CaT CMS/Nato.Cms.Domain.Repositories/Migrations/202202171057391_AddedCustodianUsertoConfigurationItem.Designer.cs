@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class AddTitleToRevision : IMigrationMetadata
+    public sealed partial class AddedCustodianUsertoConfigurationItem : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddTitleToRevision));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddedCustodianUsertoConfigurationItem));
         
         string IMigrationMetadata.Id
         {
-            get { return "202102241457531_AddTitleToRevision"; }
+            get { return "202202171057391_AddedCustodianUsertoConfigurationItem"; }
         }
         
         string IMigrationMetadata.Source
