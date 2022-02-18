@@ -34,6 +34,16 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the user can associate
+        /// </summary>
+        public bool CanAssociate { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can delete
+        /// </summary>
+        public bool CanDelete { get; set; }
+
+        /// <summary>
         /// Gets or sets associated Change Proposals of the configuration edition item
         /// </summary>
         public List<CheckableListTableChangeProposalExtensionViewModel> AssociatedChangeProposals { get; set; }

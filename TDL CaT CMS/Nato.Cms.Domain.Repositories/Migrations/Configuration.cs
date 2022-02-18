@@ -89,6 +89,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
 
             // Updates the Document Prefix in Groups for AC/322 documents.
             new UpdateGroupDocumentPrefixSeeder(context).Seed();
+
+            // Updating Configuration Items without Custodians.
+            new UpdateConfigurationItemCustodiansSeeder(context).Seed();
         }
     }
 }
