@@ -18,24 +18,11 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var ciName = "STANAG 5501";
             var ciAbbreviation = "5501";
-            var documentOwner = new Nation("United Kingdom")
-            {
-                Abbreviation = "GBR",
-                ShortAbbreviation = "GB"
-            };
-            var custodian = new Account()
-            {
-                User = new User()
-                {
-                    FirstName = "John",
-                    LastName = "Smith",
-                    Nationality = documentOwner
-                }
-            };
-            var ci = new ConfigurationItem(ciName, ciAbbreviation, documentOwner, custodian);
+            var nation = new Nation("borwell") { Abbreviation = "BOR", ShortAbbreviation = "BO" };
+            var ci = new ConfigurationItem(ciName, ciAbbreviation, nation);
             Assert.AreEqual(ciName, ci.Name);
             Assert.AreEqual(ciAbbreviation, ci.Abbreviation);
-            Assert.AreEqual(documentOwner, ci.DocumentOwner);
+            Assert.AreEqual(nation, ci.Custodian);
         }
 
         /// <summary>
@@ -105,7 +92,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void SetCustodianNullFails_Test()
         {
             var ci = CreateConfigurationItem();
-            TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.DocumentOwner);
+            TestHelpers.AssignNullValueFails_TestHelper(ci, x => x.Custodian);
         }
 
         /// <summary>
@@ -114,22 +101,9 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns></returns>
         private static ConfigurationItem CreateConfigurationItem()
         {
-            var documentOwner = new Nation("United Kingdom")
-            {
-                Abbreviation = "GBR",
-                ShortAbbreviation = "GB"
-            };
-            var custodian = new Account()
-            {
-                User = new User()
-                {
-                    FirstName = "John",
-                    LastName = "Smith",
-                    Nationality = documentOwner
-                }
-            };
+            var us = new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US" };
 
-            var ci = new ConfigurationItem("STANAG 5501", "5501", documentOwner, custodian);
+            var ci = new ConfigurationItem("STANAG 5501", "5501", us);
             return ci;
         }
     }

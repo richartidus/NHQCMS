@@ -237,14 +237,6 @@
     <Compile Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.Designer.cs">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\202106231011336_ConfigurationItemRenameCustodianToDocumentOwner.cs" />
-    <Compile Include="Migrations\202106231011336_ConfigurationItemRenameCustodianToDocumentOwner.Designer.cs">
-      <DependentUpon>202106231011336_ConfigurationItemRenameCustodianToDocumentOwner.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\202106301457064_ConfigurationItemAddCustodianAccount.cs" />
-    <Compile Include="Migrations\202106301457064_ConfigurationItemAddCustodianAccount.Designer.cs">
-      <DependentUpon>202106301457064_ConfigurationItemAddCustodianAccount.cs</DependentUpon>
-    </Compile>
     <Compile Include="Migrations\202102241457531_AddTitleToRevision.cs" />
     <Compile Include="Migrations\202102241457531_AddTitleToRevision.Designer.cs">
       <DependentUpon>202102241457531_AddTitleToRevision.cs</DependentUpon>
@@ -256,10 +248,6 @@
     <Compile Include="Migrations\202112021232290_CorrectionAfterMerge.cs" />
     <Compile Include="Migrations\202112021232290_CorrectionAfterMerge.Designer.cs">
       <DependentUpon>202112021232290_CorrectionAfterMerge.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\202112031224568_CorrectionAfterMerge1.cs" />
-    <Compile Include="Migrations\202112031224568_CorrectionAfterMerge1.Designer.cs">
-      <DependentUpon>202112031224568_CorrectionAfterMerge1.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -278,7 +266,6 @@
     <Compile Include="Migrations\Seeders\SetNoneReleasabilityToIncludeAllCommunitiesAndNationsSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetActionOfficersNotifiedToTrueSeeder.cs" />
     <Compile Include="Migrations\Seeders\SetMeetingAttendeeSeeder.cs" />
-    <Compile Include="Migrations\Seeders\UpdateConfigurationItemCustodiansSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeCreatePermissionSeeder.cs" />
     <Compile Include="Migrations\Seeders\UpdateDocumentTypeSeeder.cs" />
     <Compile Include="Migrations\Seeders\InitialDataSeeder.cs" />
@@ -529,12 +516,6 @@
     <EmbeddedResource Include="Migrations\202006021018006_AddDeleteUserBackgroundTask.resx">
       <DependentUpon>202006021018006_AddDeleteUserBackgroundTask.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202106231011336_ConfigurationItemRenameCustodianToDocumentOwner.resx">
-      <DependentUpon>202106231011336_ConfigurationItemRenameCustodianToDocumentOwner.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202106301457064_ConfigurationItemAddCustodianAccount.resx">
-      <DependentUpon>202106301457064_ConfigurationItemAddCustodianAccount.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202102241457531_AddTitleToRevision.resx">
       <DependentUpon>202102241457531_AddTitleToRevision.cs</DependentUpon>
     </EmbeddedResource>
@@ -543,9 +524,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202112021232290_CorrectionAfterMerge.resx">
       <DependentUpon>202112021232290_CorrectionAfterMerge.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\202112031224568_CorrectionAfterMerge1.resx">
-      <DependentUpon>202112031224568_CorrectionAfterMerge1.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

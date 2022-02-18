@@ -42,14 +42,9 @@ namespace Nato.Cms.Domain.Models
         private string _abbreviation;
 
         /// <summary>
-        /// Storage for property <see cref="DocumentOwner"/>.
+        /// Storage for property <see cref="Custodian"/>.
         /// </summary>
-        private DocumentOwner _documentOwner;
-
-        /// <summary>
-        /// Storage for property <see cref="Account"/>.
-        /// </summary>
-        private Account _custodian;
+        private DocumentOwner _custodian;
 
         /// <summary>
         /// Storage for property <see cref="Group"/>.
@@ -61,10 +56,9 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
-        /// <param name="documentOwner">Document owner custodian for the CI</param>
-        /// <param name="custodian">User custodian for the CI</param>
-        public ConfigurationItem(string name, string abbreviation, DocumentOwner documentOwner, Account custodian)
-            : this(default(int), name, abbreviation, documentOwner, custodian)
+        /// <param name="custodian">Custodian for the CI</param>
+        public ConfigurationItem(string name, string abbreviation, DocumentOwner custodian)
+            : this(default(int), name, abbreviation, custodian)
         {
         }
 
@@ -74,14 +68,12 @@ namespace Nato.Cms.Domain.Models
         /// <param name="id">DB id for the configuration item</param>
         /// <param name="name">Name of the configuration item</param>
         /// <param name="abbreviation">Abbreviated form of the CI</param>
-        /// <param name="documentOwner">Document owner custodian for the CI</param>
-        /// <param name="custodian">User custodian for the CI</param>
-        public ConfigurationItem(int id, string name, string abbreviation, DocumentOwner documentOwner, Account custodian)
+        /// <param name="custodian">Custodian for the CI</param>
+        public ConfigurationItem(int id, string name, string abbreviation, DocumentOwner custodian)
             : base(id)
         {
             Name = name;
             Abbreviation = abbreviation;
-            DocumentOwner = documentOwner;
             Custodian = custodian;
         }
 
@@ -150,32 +142,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the document owner of the configuration item.
+        /// Gets custodian of the configuration item.
         /// </summary>
-        public virtual DocumentOwner DocumentOwner
-        {
-            get
-            {
-                return _documentOwner;
-            }
-
-            set
-            {
-                if (value == null)
-                {
-                    throw new ArgumentNullException(nameof(DocumentOwner), "Configuration must have a document owner");
-                }
-                else
-                {
-                    _documentOwner = value;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the custodian <see cref="Account"/> of the configuration item.
-        /// </summary>
-        public virtual Account Custodian
+        public virtual DocumentOwner Custodian
         {
             get
             {

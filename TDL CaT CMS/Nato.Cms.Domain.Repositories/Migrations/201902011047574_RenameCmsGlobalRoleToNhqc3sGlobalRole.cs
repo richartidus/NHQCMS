@@ -7,12 +7,12 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     {
         public override void Up()
         {
-            //RenameTable(name: "dbo.CmsGlobalRole", newName: "Nhqc3sGlobalRole");
+            RenameTable(name: "dbo.CmsGlobalRole", newName: "Nhqc3sGlobalRole");
         }
         
         public override void Down()
         {
-            //RenameTable(name: "dbo.Nhqc3sGlobalRole", newName: "CmsGlobalRole");
+            RenameTable(name: "dbo.Nhqc3sGlobalRole", newName: "CmsGlobalRole");
         }
     }
 }

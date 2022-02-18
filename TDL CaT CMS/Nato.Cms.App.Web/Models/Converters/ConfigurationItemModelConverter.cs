@@ -1,6 +1,5 @@
 ﻿using System.Linq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Converters
@@ -41,10 +40,9 @@ namespace Nato.Cms.App.Web.Models.Converters
                 Id = domainModel.Id,
                 Name = domainModel.Name,
                 Abbreviation = domainModel.Abbreviation,
-                CustodianId = domainModel.DocumentOwner.Id,
+                CustodianId = domainModel.Custodian.Id,
                 GroupId = domainModel.Group.Id,
-                CustodianName = (new NatoWorkingStructureAccount(domainModel.DocumentOwner, domainModel.Custodian)).TitleNameAndCountry,
-                CanCreateNew = true,
+                CustodianName = domainModel.Custodian.Name,
                 IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff()
             };
 

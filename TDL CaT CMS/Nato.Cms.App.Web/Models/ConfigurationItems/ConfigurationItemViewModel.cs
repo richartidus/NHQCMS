@@ -1,5 +1,4 @@
 ﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.ConfigurationItems
 {
@@ -24,9 +23,9 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public string Abbreviation { get; set; }
 
         /// <summary>
-        /// Gets or sets the name of <see cref="ConfigurationItem.DocumentOwner"/>.
+        /// Gets or sets the name of <see cref="ConfigurationItem.Custodian"/>.
         /// </summary>
-        public NatoWorkingStructureAccount Custodian { get; set; }
+        public string Custodian { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this is a sponsored item.
@@ -34,18 +33,8 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public bool Sponsored { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the user can create a new baseline.
-        /// </summary>
-        public bool CanCreateNewBaselines { get; set; }
-
-        /// <summary>
         /// Gets or sets a value indicating whether the configuration item contains a proposed baseline edition.
         /// </summary>
         public bool ContainsProposed { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the user can archive
-        /// </summary>
-        public bool CanArchive { get; set; }
     }
 }

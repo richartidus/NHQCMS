@@ -35,9 +35,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             {
                 Id = edition.Id,
                 Name = edition.Name,
-                ConfigurationItemId = edition.ConfigurationItem.Id,
-                CanAssociate = true,
-                CanDelete = true
+                ConfigurationItemId = edition.ConfigurationItem.Id
             };
 
             var changeProposals =
