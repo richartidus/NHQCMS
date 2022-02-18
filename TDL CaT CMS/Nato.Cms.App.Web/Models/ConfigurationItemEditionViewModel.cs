@@ -10,11 +10,11 @@ namespace Nato.Cms.App.Web.Models
     {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConfigurationItemEditionViewModel"/> class.
+        /// Initializes a new instance of the <see cref="CheckableListTableChangeProposalExtensionViewModel"/> class.
         /// </summary>
         public ConfigurationItemEditionViewModel()
         {
-            AssociatedChangeProposals = new List<CheckableListTableViewModel>();
+            AssociatedChangeProposals = new List<CheckableListTableChangeProposalExtensionViewModel>();
         }
 
         /// <summary>
@@ -36,6 +36,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets associated Change Proposals of the configuration edition item
         /// </summary>
-        public List<CheckableListTableViewModel> AssociatedChangeProposals { get; set; }
+        public List<CheckableListTableChangeProposalExtensionViewModel> AssociatedChangeProposals { get; set; }
     }
 }

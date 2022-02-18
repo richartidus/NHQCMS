@@ -231,7 +231,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="configurationItemId">Id for <see cref="ConfigurationItem"/>.</param>
         /// <param name="configurationItemEditionId">Id for <see cref="ConfigurationItemEdition"/>.</param>
         /// <returns>Populated select list.</returns>
-        private List<CheckableListTableViewModel> GetChangeProposalCheckList(int configurationItemId, int configurationItemEditionId)
+        private List<CheckableListTableChangeProposalExtensionViewModel> GetChangeProposalCheckList(int configurationItemId, int configurationItemEditionId)
         {
             List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
                 .UnderlyingDbSet()
@@ -261,7 +261,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return changeProposals
                 .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))
-                .Select(changeProposal => new CheckableListTableViewModel
+                .Select(changeProposal => new CheckableListTableChangeProposalExtensionViewModel
                 {
                     Id = changeProposal.Id,
                     Label = changeProposal.Title,

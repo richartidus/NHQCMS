@@ -12,9 +12,9 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// </summary>
         /// <param name="changeProposal">Domain model to convert</param>
         /// <returns>Converted view model</returns>
-        public CheckableListTableViewModel ToViewModel(ChangeProposal changeProposal)
+        public CheckableListTableChangeProposalExtensionViewModel ToViewModel(ChangeProposal changeProposal)
         {
-            var viewModel = new CheckableListTableViewModel()
+            var viewModel = new CheckableListTableChangeProposalExtensionViewModel()
             {
                 Id = changeProposal.Id,
                 Label = changeProposal.Title,
