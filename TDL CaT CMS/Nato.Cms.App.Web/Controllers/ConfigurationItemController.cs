@@ -1023,7 +1023,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private bool IsCustodian(ConfigurationItem configurationItem)
         {
-            return configurationItem.Custodian.UserId == GetCurrentUser().Id ? true : false;
+            return configurationItem.Custodian.Id == GetCurrentUser().Id ? true : false;
         }
 
         private bool IsHoD(int groupId)
