@@ -16,7 +16,14 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
+                @if (Model.CanUpdate)
+                {
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
+                }
+                else
+                {
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus", @readonly = "true" })
+                }
                 @Html.ValidationMessageFor(model => model.Name)
             </div>
         </div>
@@ -24,17 +31,31 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Abbreviation)
+                @if (Model.CanUpdate)
+                {
+                    @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Abbreviation)
+                }
+                else
+                {
+                    @Model.Abbreviation
+                }
             </div>
         </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.HiddenFor(model => model.Custodian)
-                @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
-                @Html.ValidationMessageFor(model => model.Custodian)
+                @if (Model.CanUpdate)
+                {
+                    @Html.HiddenFor(model => model.Custodian)
+                    @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
+                    @Html.ValidationMessageFor(model => model.Custodian)
+                }
+                else
+                {
+                    @Model.Custodian
+                }
             </div>
         </div>
 
@@ -52,7 +73,10 @@
 
         <div class="form-group">
             <div class="col-md-offset-2 col-md-3">
-                <input type="submit" value="Update" class="btn btn-primary" />
+                @if (Model.CanUpdate)
+                {
+                    <input type="submit" value="Update" class="btn btn-primary" />
+                }
             </div>
         </div>
     }

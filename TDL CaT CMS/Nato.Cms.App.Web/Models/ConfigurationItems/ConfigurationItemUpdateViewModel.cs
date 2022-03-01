@@ -96,5 +96,10 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// </summary>
         [Required]
         public bool Sponsored { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can update
+        /// </summary>
+        public bool CanUpdate { get; set; }
     }
 }

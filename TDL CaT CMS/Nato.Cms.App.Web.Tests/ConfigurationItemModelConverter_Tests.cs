@@ -24,9 +24,14 @@ namespace Nato.Cms.App.Web.Tests
             {
                 DefaultValue = DefaultValue.Mock
             };
+            var mockChangeProposalRepository = new Mock<GenericRepository<ChangeProposal>>()
+            {
+                DefaultValue = DefaultValue.Mock
+            };
+
 
             var domainModel = CreateConfigurationItem();
-            var converter = new ConfigurationItemModelConverter(mockRepository.Object);
+            var converter = new ConfigurationItemModelConverter(mockRepository.Object, mockChangeProposalRepository.Object);
             var user = UserModels.GetValidUser();
             var viewModel = converter.ToViewModel(domainModel, user);
 
