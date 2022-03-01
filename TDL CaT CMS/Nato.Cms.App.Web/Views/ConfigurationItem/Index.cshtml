@@ -31,66 +31,68 @@
     {
         <table class="table table-hover table-middle sortable-table">
             <thead>
-            <tr>
-                <th>@Html.DisplayNameFor(model => model.ConfigurationItems.First().Name)</th>
-                <th>@Html.DisplayNameFor(model => model.ConfigurationItems.First().Abbreviation)</th>
-                <th>@Html.DisplayNameFor(model => model.ConfigurationItems.First().Custodian)</th>
-                <th class="dt-no-sort">@Html.DisplayNameFor(model => model.ConfigurationItems.First().Sponsored)</th>
-                <th class="dt-no-sort"></th>
-            </tr>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.ConfigurationItems.First().Name)</th>
+                    <th>@Html.DisplayNameFor(model => model.ConfigurationItems.First().Abbreviation)</th>
+                    <th>@Html.DisplayNameFor(model => model.ConfigurationItems.First().Custodian)</th>
+                    <th class="dt-no-sort">@Html.DisplayNameFor(model => model.ConfigurationItems.First().Sponsored)</th>
+                    <th class="dt-no-sort"></th>
+                </tr>
             </thead>
 
             <tbody>
-            @foreach (var item in Model.ConfigurationItems)
-            {
-                <tr>
-                    @if(item.CanArchive || item.CanCreateNewBaselines)
-                    {
-                        <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
-                    } else
-                    {
-                        <td>@item.Name</td>
-                    }
+                @foreach (var item in Model.ConfigurationItems)
+                {
+                    <tr>
+                        @if (item.CanArchive || item.CanCreateNewBaselines)
+                        {
+                            <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
+                        }
+                        else
+                        {
+                            <td>@item.Name</td>
+                        }
 
-                    <td>@item.Abbreviation</td>
-                    @if (item.Custodian.Id != 0)
-                    { 
-                        <td>@item.Custodian.DisplayName</td>
-                    }
-                    else
-                    {
-                        <td> </td>
-                    }
-                    <td>@Html.DisplayFor(model => item.Sponsored)</td>
-                    <td class="text-right">
-                        @if (item.CanCreateNewBaselines)
+                        <td>@item.Abbreviation</td>
+                        @if (item.Custodian.Id != 0)
                         {
-                            @Html.ActionLink(
-                                "CreateNewBaseline",
-                                new { item.Id },
-                                new { @class = "btn btn-sm btn-primary" })
+                            <td>@item.Custodian.DisplayName</td>
                         }
-                        @if (item.CanViewEditions)
+                        else
                         {
-                            @Html.ActionLink(
-                                "Editions",
-                                "Index",
-                                "ConfigurationItemEdition",
-                                new { item.Id },
-                                new { @class = "btn btn-sm btn-default" })
+                            <td> </td>
                         }
-                        @if (item.CanArchive)
-                        {
-                            @Html.ActionLink(
-                                "Archive",
-                                "Archive",
-                                new {item.Id},
-                                new {@class = "btn btn-sm btn-warning"})
-                        }
-                                item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
-                    </td>
-                </tr>
-            }
+                        <td>@Html.DisplayFor(model => item.Sponsored)</td>
+                        <td class="text-right">
+                            @if (item.CanCreateNewBaselines)
+                            {
+                                @Html.ActionLink(
+                                    item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
+                                    "CreateNewBaseline",
+                                    new { item.Id },
+                                    new { @class = "btn btn-sm btn-primary" })
+                            }
+                            @if (item.CanViewEditions)
+                            {
+                                @Html.ActionLink(
+                                    "Editions",
+                                    "Index",
+                                    "ConfigurationItemEdition",
+                                    new { item.Id },
+                                    new { @class = "btn btn-sm btn-default" })
+                            }
+                            @if (item.CanArchive)
+                            {
+                                @Html.ActionLink(
+                                    "Archive",
+                                    "Archive",
+                                    new { item.Id },
+                                    new { @class = "btn btn-sm btn-warning" })
+                            }
+
+                        </td>
+                    </tr>
+                }
             </tbody>
         </table>
     }
