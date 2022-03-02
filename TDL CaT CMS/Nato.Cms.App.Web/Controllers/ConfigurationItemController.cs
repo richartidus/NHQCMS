@@ -344,7 +344,10 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
-            viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId);
+
+            ConfigurationItem configurationItem = _configurationItemService.Get(viewModel.Id);
+
+            viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId, configurationItem);
             ActionResult result = View("Update", viewModel);
 
             if (ModelState.IsValid)
