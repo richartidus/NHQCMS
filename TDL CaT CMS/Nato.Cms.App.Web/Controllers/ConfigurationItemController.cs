@@ -140,7 +140,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group to show configuration items for.</param>
         /// <returns>View showing active configuration items for a group.</returns>
         [HttpGet]
-        //[RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {

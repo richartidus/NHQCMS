@@ -72,17 +72,14 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 // Fetch the group.
                 var group = configurationItemResolver.GetGroup(configurationItemIdToResolve);
-                
-                // Fetch the account for the group.
-                var account = group.GetAccount(currentUser);
 
                 var configurationItem = unitOfWork.GetRepository<ConfigurationItem>().Get(configurationItemIdToResolve);
 
-                //check if custodianItem.Id is not null
+                //check if custodianItem is not null
                 if(configurationItem.Custodian != null)
                 {
                     // Check the user is a custodian.
-                    var isCustodian = configurationItem.Custodian.Id == account.Id;
+                    var isCustodian = configurationItem.Custodian.Id == currentUser.Id;
 
                     if (!isCustodian)
                     {

@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
         /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianCanEditEditionPermissionAttribute(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.ConfigurationItemEditionId)]
         [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(
             "id",
