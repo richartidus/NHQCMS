@@ -148,8 +148,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
         /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireIsUserCustodianCanEditEditionPermissionAttribute(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.ConfigurationItemEditionId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianCanEditEditionPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.ConfigurationItemEditionId)]
+        [RequireIsUserHodOfGroupCanEditEditionPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(
             "id",
             ResolverIdSource.ConfigurationItemEditionId)]
@@ -173,13 +173,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="command">The command the submit is being made with.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemEditionId)]
-        [GroupSideBar(
-            "id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        [RequireIsUserCustodianCanEditEditionPermissionAttribute(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.ConfigurationItemEditionId)]
+        [RequireIsUserHodOfGroupCanEditEditionPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [GroupSideBar("id",ResolverIdSource.ConfigurationItemEditionId)]
         public ActionResult AssociateChangeProposals(ConfigurationItemEditionAssociatedChangeProposalViewModel viewModel)
         {
             List<int> checkedChangeProposalIds = new List<int>();

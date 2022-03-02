@@ -36,12 +36,14 @@
             </div>
 
             @Html.ValidationSummary(false, "Unable to create New Baseline.", new { @class = "alert alert-danger" }, "strong")
-
+            @if (Model.ChangeProposalsList.Count() > 0) { 
             <div class="form-group">
                 <div class="col-md-3">
                     <input type="submit" name="command" value="Update" class="btn btn-primary" />
                 </div>
             </div>
+            }
+            
         </div>
     }
 

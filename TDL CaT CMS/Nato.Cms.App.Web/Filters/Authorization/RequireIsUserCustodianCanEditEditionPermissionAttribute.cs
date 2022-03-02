@@ -71,10 +71,10 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             try
             {
                 // Fetch the group.
-                var edition = configurationItemEditionResolver.GetGroup(configurationItemIdEditionToResolve);
+                var group = configurationItemEditionResolver.GetGroup(configurationItemIdEditionToResolve);
                 
                 // Fetch the account for the group.
-                var account = edition.GetAccount(currentUser);
+                var account = group.GetAccount(currentUser);
 
                 var configurationItemEdition = unitOfWork.GetRepository<ConfigurationItemEdition>().Get(configurationItemIdEditionToResolve);
 
@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 if(configurationItemEdition.ConfigurationItem.Custodian != null)
                 {
                     // Check the user is a custodian.
-                    var isCustodian = configurationItemEdition.ConfigurationItem.Custodian.Id == account.Id;
+                    var isCustodian = configurationItemEdition.ConfigurationItem.Custodian.Id == currentUser.Id;
 
                     if (!isCustodian)
                     {
