@@ -456,29 +456,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Add a link to the <see cref="HomeGroupModel"/>.
         /// </summary>
-        /// <param name="linkText">Text to display for the link.</param>
-        /// <param name="linkUrl">URL the link will target.</param>
-        /// <param name="groupID">Database ID of the <see cref="Group"/>.</param>
+        /// <param name="vm">The <see cref="HomeGroupLinkViewModel"/>.</param>
         /// <returns>View containing updated links.</returns>
-        [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         [RequireInGroupWithPermission(Permission.GroupsManage, "groupID")]
-        public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
+        public PartialViewResult AddLink(HomeGroupLinkViewModel vm)
         {
-            var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
-            var regexPattern = @"(?i)javascript\:[a-z\d_]+\(\S*\)";
-
-            if (!string.IsNullOrWhiteSpace(linkText)
-                && !string.IsNullOrWhiteSpace(linkUrl)
-                && Uri.IsWellFormedUriString(linkUrl, UriKind.RelativeOrAbsolute)
-                && !RegularExpressions.Regex.IsMatch(linkUrl, regexPattern))
+            var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == vm.GroupID.Value).First();
+            if (ModelState.IsValid)
             {
-                var newLink = new HomeGroupLinkModel()
+                var regexPattern = @"(?i)javascript\:[a-z\d_]+\(\S*\)";
+
+                if (!string.IsNullOrWhiteSpace(vm.DisplayText)
+                    && !string.IsNullOrWhiteSpace(vm.RedirectLink)
+                    && Uri.IsWellFormedUriString(vm.RedirectLink, UriKind.RelativeOrAbsolute)
+                    && !RegularExpressions.Regex.IsMatch(vm.RedirectLink, regexPattern))
                 {
-                    DisplayText = linkText,
-                    RedirectLink = linkUrl
-                };
-                model.QuickLinks.Add(newLink);
-                GetRepository<HomeGroupModel>().Save(model);
+                    var newLink = new HomeGroupLinkModel()
+                    {
+                        DisplayText = vm.DisplayText,
+                        RedirectLink = vm.RedirectLink
+                    };
+                    model.QuickLinks.Add(newLink);
+                    GetRepository<HomeGroupModel>().Save(model);
+                }
             }
 
             var viewModel = HomeViewHelper.ConvertToViewModel(model);
