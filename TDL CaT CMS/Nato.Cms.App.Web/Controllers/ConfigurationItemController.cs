@@ -300,8 +300,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the <see cref="ConfigurationItem"/> to update.</param>
         /// <returns>View to update an <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        //[RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(int id)
         {
@@ -736,7 +736,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (ShowAllConfigurationItems())
                 {
-                    // Select all the HoDs associated with nations
+                    // Select all the Users associated with nations
                     natoWorkingStructureAccounts.AddRange(nationAccounts
                         .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
                         .ToList());
