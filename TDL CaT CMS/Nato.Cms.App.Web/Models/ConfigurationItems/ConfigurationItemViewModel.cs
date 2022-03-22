@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using System.ComponentModel;
 
 namespace Nato.Cms.App.Web.Models.ConfigurationItems
 {
@@ -31,6 +32,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// <summary>
         /// Gets or sets the name of <see cref="ConfigurationItem.DocumentOwner"/>.
         /// </summary>
+        [DisplayName("Document Owner")]
         public DocumentOwner DocumentOwner { get; set; }
 
         /// <summary>

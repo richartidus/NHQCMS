@@ -48,13 +48,48 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         {
             get
             {
-                if (DocumentOwnerId == 0 || CustodianId == 0)
+                if (CustodianId == 0)
                 {
                     return string.Empty;
                 }
                 else
                 {
-                    return $"{DocumentOwnerId.ToString()}|{CustodianId.ToString()}";
+                    return $"{CustodianId.ToString()}";
+                }
+            }
+
+            set
+            {
+                string[] parts = (value ?? string.Empty).Split('|');
+
+                int newCustodianId = -1;
+
+                if (parts.Length == 2)
+                {
+                    if (int.TryParse(parts[0], out newCustodianId))
+                    {
+                        CustodianId = newCustodianId;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// </summary>
+        [Required]
+        [DisplayName("Document Owner")]
+        public string DocumentOwner
+        {
+            get
+            {
+                if (DocumentOwnerId == 0)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return $"{DocumentOwnerId.ToString()}";
                 }
             }
 
@@ -63,14 +98,12 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
                 string[] parts = (value ?? string.Empty).Split('|');
 
                 int newDocumentOwnerId = -1;
-                int newCustodianId = -1;
 
                 if (parts.Length == 2)
                 {
-                    if (int.TryParse(parts[0], out newDocumentOwnerId) && int.TryParse(parts[1], out newCustodianId))
+                    if (int.TryParse(parts[0], out newDocumentOwnerId))
                     {
                         DocumentOwnerId = newDocumentOwnerId;
-                        CustodianId = newCustodianId;
                     }
                 }
             }
@@ -85,6 +118,11 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
         /// </summary>
         public int DocumentOwnerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of available document owners to select from.
+        /// </summary>
+        public SelectList DocumentOwners { get; set; }
 
         /// <summary>
         /// Gets or sets the list of available custodians to select from.

@@ -60,6 +60,22 @@
         </div>
 
         <div class="form-group">
+            @Html.LabelFor(model => model.DocumentOwner, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @if (Model.CanUpdate)
+                {
+                    @Html.HiddenFor(model => model.DocumentOwner)
+                    @Html.BootstrapDropDownListFor("DocumentOwner", Model.DocumentOwners, Model.DocumentOwner)
+                    @Html.ValidationMessageFor(model => model.DocumentOwner)
+                }
+                else
+                {
+                    @Model.DocumentOwner
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
             <div class="col-md-offset-2 col-md-3">
                 <div class="checkbox">
                     <label>

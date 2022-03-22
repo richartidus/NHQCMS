@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Service for interacting with <see cref="NatoAgency"/> entities.
         /// </summary>
         private readonly INatoAgencyService _natoAgencyService;
-
+        
         /// <summary>
         /// Service for interacting with <see cref="NatoBody"/> entities.
         /// </summary>
@@ -324,12 +324,32 @@ namespace Nato.Cms.App.Web.Controllers
                 GroupId = configurationItem.Group.Id,
                 Name = configurationItem.Name,
                 Abbreviation = configurationItem.Abbreviation,
-                DocumentOwnerId = configurationItem.DocumentOwner.Id,
+                DocumentOwnerId = configurationItem.DocumentOwner == null ? 0 : configurationItem.DocumentOwner.Id,
+                DocumentOwners = GetDocumentOwnersSelectList(configurationItem),
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored,
                 CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
             });
+        }
+
+        private SelectList GetDocumentOwnersSelectList(ConfigurationItem configurationItem)
+        {
+            var allDocumentOwners = _documentOwnerService.GetAll();
+
+            List<SelectListItem> selectList = new List<SelectListItem>();
+
+
+            foreach (var owner in allDocumentOwners)
+            {
+                if (configurationItem.DocumentOwner.Id == owner.Id)
+                {
+                    selectList.Add(new SelectListItem() { Value = owner.Id.ToString(), Text = $"{owner.Name}", Selected = true });
+                }
+                selectList.Add(new SelectListItem() { Value = owner.Id.ToString(), Text = owner.Name });
+            }
+
+            return new SelectList(selectList, "Value", "Text");
         }
 
         /// <summary>
@@ -346,7 +366,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
 
             ConfigurationItem configurationItem = _configurationItemService.Get(viewModel.Id);
-
+            //viewModel.DocumentOwners = GetDocumentOwnersSelectList(configurationItem);
             viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId, configurationItem);
             ActionResult result = View("Update", viewModel);
 
