@@ -16,7 +16,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @if (Model.CanUpdate)
+                @if (Model.CanUpdate || Model.Custodian == "")
                 {
                     @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
                 }
@@ -31,7 +31,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @if (Model.CanUpdate)
+                @if (Model.CanUpdate || Model.Custodian == "")
                 {
                     @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.Abbreviation)
@@ -46,7 +46,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @if (Model.CanUpdate)
+                @if (Model.CanUpdate || Model.Custodian == "")
                 {
                     @Html.HiddenFor(model => model.Custodian)
                     @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
