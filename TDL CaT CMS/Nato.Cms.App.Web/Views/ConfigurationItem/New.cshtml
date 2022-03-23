@@ -1,8 +1,8 @@
 ﻿@model Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemNewViewModel
+@using Nato.Cms.App.Web.Helpers
 @{
     ViewBag.Title = "New Configuration Item";
 }
-
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
@@ -31,10 +31,11 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.CustodianId, new { @class = "control-label col-md-2" })
+                @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.DropDownListFor(model => model.CustodianId, Model.Custodians, string.Empty, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.CustodianId)
+                    @Html.HiddenFor(model => model.Custodian)
+                    @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
+                    @Html.ValidationMessageFor(model => model.Custodian)
                 </div>
             </div>
 

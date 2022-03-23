@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Converters
@@ -35,14 +36,37 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <returns>The converted view model</returns>
         public ConfigurationItemViewModel ToViewModel(ConfigurationItem domainModel, User currentUser)
         {
+            string ConfigurationItemtitleNameAndCountry = string.Empty;
+
+            if ( currentUser != null)
+            {
+                ConfigurationItemtitleNameAndCountry = (currentUser.NatoRankTitle?.Name ?? string.Empty).Trim();
+
+                ConfigurationItemtitleNameAndCountry = (ConfigurationItemtitleNameAndCountry + " " + (currentUser.FirstName ?? string.Empty).Trim()).Trim();
+                ConfigurationItemtitleNameAndCountry = (ConfigurationItemtitleNameAndCountry + " " + (currentUser.LastName ?? string.Empty).Trim()).Trim();
+
+                if (ConfigurationItemtitleNameAndCountry != string.Empty)
+                {
+                    if ((currentUser.Nationality?.Abbreviation ?? string.Empty).Trim() != string.Empty)
+                    {
+                        ConfigurationItemtitleNameAndCountry += $", {currentUser.Nationality.Abbreviation.Trim()}";
+                    }
+                    else if ((currentUser.Nationality?.Name ?? string.Empty).Trim() != string.Empty)
+                    {
+                        ConfigurationItemtitleNameAndCountry += $", {currentUser.Nationality.Name.Trim()}";
+                    }
+                }
+            }
+
             var viewModel = new ConfigurationItemViewModel()
             {
                 Id = domainModel.Id,
                 Name = domainModel.Name,
                 Abbreviation = domainModel.Abbreviation,
-                CustodianId = domainModel.Custodian.Id,
+                CustodianId = domainModel.DocumentOwner.Id,
                 GroupId = domainModel.Group.Id,
-                CustodianName = domainModel.Custodian.Name,
+                CustodianName = ConfigurationItemtitleNameAndCountry,
+                CanCreateNew = true,
                 IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff()
             };
 

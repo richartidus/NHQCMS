@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class CorrectionAfterMerge : IMigrationMetadata
+    public sealed partial class ConfigurationItemRenameCustodianToDocumentOwner : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(CorrectionAfterMerge));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(ConfigurationItemRenameCustodianToDocumentOwner));
         
         string IMigrationMetadata.Id
         {
-            get { return "202112021232290_CorrectionAfterMerge"; }
+            get { return "202106231011336_ConfigurationItemRenameCustodianToDocumentOwner"; }
         }
         
         string IMigrationMetadata.Source

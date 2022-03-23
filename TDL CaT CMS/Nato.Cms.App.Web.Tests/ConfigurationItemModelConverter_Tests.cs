@@ -37,10 +37,11 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.AreEqual(domainModel.Id, viewModel.Id);
             Assert.AreEqual(domainModel.Abbreviation, viewModel.Abbreviation);
-            Assert.AreEqual(domainModel.Custodian.Id, viewModel.CustodianId);
+            Assert.AreEqual(domainModel.DocumentOwner.Id, viewModel.CustodianId);
             Assert.AreEqual(domainModel.Name, viewModel.Name);
             Assert.AreEqual(domainModel.Group.Id, viewModel.GroupId);
-            Assert.AreEqual(domainModel.Custodian.Name, viewModel.CustodianName);
+            string configurationItemTitleNameCountry = System.Convert.ToString(domainModel.Custodian.NatoRankTitle) + " " + domainModel.Custodian.FirstName + " " + domainModel.Custodian.LastName + ", " + domainModel.DocumentOwner.Abbreviation;
+            Assert.AreEqual(configurationItemTitleNameCountry, viewModel.CustodianName);
         }
 
         /// <summary>
@@ -48,8 +49,19 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private ConfigurationItem CreateConfigurationItem()
         {
-            var custodian = new Nation("USA", 2);
-            var ci = new ConfigurationItem(2, "STANAG 5511", "5511", custodian)
+            var documentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            var custodian = new User()
+            {
+                FirstName = "Foo",
+                LastName = "Bar",
+                Nationality = documentOwner,
+                NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
+            };
+            var ci = new ConfigurationItem(2, "STANAG 5511", "5511", documentOwner, custodian)
             {
                 Abbreviation = "5511"
             };

@@ -1,4 +1,5 @@
 ﻿@model Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemUpdateViewModel
+@using Nato.Cms.App.Web.Helpers
 @{
     ViewBag.Title = "Update Configuration Item";
 }
@@ -8,13 +9,21 @@
     @using (Html.BeginForm("Update", "ConfigurationItem", FormMethod.Post, new { @class = "form-horizontal", enctype = "multipart/form-data" }))
     {
         @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.GroupId)
         @Html.ValidationSummary(true, "Unable to update Configuration Item.", new { @class = "alert alert-danger" }, "strong")
         @Html.HiddenFor(model => model.Id)
 
         <div class="form-group">
             @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
+                @if (Model.CanUpdate || Model.Custodian == "")
+                {
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
+                }
+                else
+                {
+                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus", @readonly = "true" })
+                }
                 @Html.ValidationMessageFor(model => model.Name)
             </div>
         </div>
@@ -22,16 +31,31 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Abbreviation)
+                @if (Model.CanUpdate || Model.Custodian == "")
+                {
+                    @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Abbreviation)
+                }
+                else
+                {
+                    @Model.Abbreviation
+                }
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.CustodianId, new { @class = "control-label col-md-2" })
+            @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.DropDownListFor(model => model.CustodianId, Model.Custodians, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.CustodianId)
+                @if (Model.CanUpdate || Model.Custodian == "")
+                {
+                    @Html.HiddenFor(model => model.Custodian)
+                    @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
+                    @Html.ValidationMessageFor(model => model.Custodian)
+                }
+                else
+                {
+                    @Model.Custodian
+                }
             </div>
         </div>
 
@@ -49,7 +73,10 @@
 
         <div class="form-group">
             <div class="col-md-offset-2 col-md-3">
-                <input type="submit" value="Update" class="btn btn-primary" />
+                @if (Model.CanUpdate || Model.Custodian == "")
+                {
+                    <input type="submit" value="Update" class="btn btn-primary" />
+                }
             </div>
         </div>
     }

@@ -358,5 +358,40 @@ namespace Nato.Cms.Domain.Models.Enums
         ViewPublishedDgwmDocumentRevision = 1105,
 
         #endregion
+
+        #region NATO Working Structures
+
+        /// <summary>
+        /// DLSS: Edit Configuration Item
+        /// </summary>
+        [Display(Name = "DLSS")]
+        DLSSCanEditConfigurationItem = 1200,
+
+        /// <summary>
+        /// ACO: Edit Configuration Item
+        /// </summary>
+        [Display(Name = "ACO")]
+        ACOCanEditConfigurationItem = 1201,
+
+        /// <summary>
+        /// ACT: Edit Configuration Item
+        /// </summary>
+        [Display(Name = "ACT")]
+        ACTCanEditConfigurationItem = 1202,
+
+        /// <summary>
+        /// HOD: Edit Configuration Item
+        /// </summary>
+        [Display(Name = "Head of Delegation")]
+        HeadOfDelegation = 2,
+
+        /// <summary>
+        /// Custodian: Edit Configuration Item
+        /// </summary>
+        [Display(Name = "Custodian")]
+        CustodianCanEditConfigurationItem = 1204,
+
+
+        #endregion
     }
 }

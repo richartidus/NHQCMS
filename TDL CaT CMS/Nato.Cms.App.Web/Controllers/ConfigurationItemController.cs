@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Logging;
 using ConfigurationItemViewModel = Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemViewModel;
@@ -41,6 +42,48 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
 
         /// <summary>
+        /// Service for interacting with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly IAccountService _accountService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUserService _userService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="AdditionalAccountRole"/> entities.
+        /// </summary>
+        private readonly IAdditionalAccountRoleService _additionalAccountRoleService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="MultinationalOrganisation"/> entities.
+        /// </summary>
+        private readonly IMultinationalOrganisationService _multinationalOrganisationService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="Nation"/> entities.
+        /// </summary>
+        private readonly INationService _nationService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="NatoAgency"/> entities.
+        /// </summary>
+        private readonly INatoAgencyService _natoAgencyService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="NatoBody"/> entities.
+        /// </summary>
+        private readonly INatoBodyService _natoBodyService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="SupportStaffService"/> entities.
+        /// </summary>
+        private readonly ISupportStaffService _supportStaffService;
+
+        private readonly INatoRankTitleService _natoRankTitleService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ConfigurationItemController"/> class.
         /// </summary>
         /// <param name="logger">Logger to log information.</param>
@@ -48,45 +91,56 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="configurationItemService">Service for interacting with <see cref="ConfigurationItem"/> entities.</param>
         /// <param name="groupService">Service for interacting with <see cref="Group"/> entities.</param>
         /// <param name="documentOwnerService">Service for interacting with <see cref="DocumentOwner"/> entities.</param>
+        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
+        /// <param name="additionalAccountRoleService">Service for interacting with <see cref="AdditionalAccountRole"/> entities.</param>
+        /// <param name="multinationalOrganisationService">Service for interacting with <see cref="MultinationalOrganisation"/> entities.</param>
+        /// <param name="nationService">Service for interacting with <see cref="Nation"/> entities.</param>
+        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
+        /// <param name="userService">Service for interacting with <see cref="User"/> entities.</param>
+        /// <param name="natoAgencyService">Service for interacting with <see cref="NatoAgency"/> entities.</param>
+        /// <param name="natoBodyService">Service for interacting with <see cref="NatoBody"/> entities.</param>
+        /// <param name="supportStaffService">Service for interacting with <see cref="SupportStaff"/> entities.</param>
+        /// <param name="natoRankTitleService">Service for interacting with <see cref="NatoRankTitle"/> entities.</param>
         public ConfigurationItemController(
             ILogger logger,
             UnitOfWork unitOfWork,
             ConfigurationItemService configurationItemService,
             GroupService groupService,
-            DocumentOwnerService<DocumentOwner> documentOwnerService)
+            DocumentOwnerService<DocumentOwner> documentOwnerService,
+            IAccountService accountService,
+            IUserService userService,
+            IAdditionalAccountRoleService additionalAccountRoleService,
+            IMultinationalOrganisationService multinationalOrganisationService,
+            INationService nationService,
+            INatoAgencyService natoAgencyService,
+            INatoBodyService natoBodyService,
+            ISupportStaffService supportStaffService,
+            INatoRankTitleService natoRankTitleService)
             : base(logger, unitOfWork)
         {
             _configurationItemService = configurationItemService;
             _groupService = groupService;
             _documentOwnerService = documentOwnerService;
+            _accountService = accountService;
+            _userService = userService;
+            _additionalAccountRoleService = additionalAccountRoleService;
+            _multinationalOrganisationService = multinationalOrganisationService;
+            _nationService = nationService;
+            _natoAgencyService = natoAgencyService;
+            _natoBodyService = natoBodyService;
+            _supportStaffService = supportStaffService;
+            _natoRankTitleService = natoRankTitleService;
         }
-
         /// <summary>
         /// Returns view with list of configuration items for the group supplied.
         /// </summary>
         /// <param name="id">Id of the group to show configuration items for.</param>
         /// <returns>View showing active configuration items for a group.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
-            var group = _groupService.Get(id);
-            var configurationItems = _configurationItemService
-                .GetActiveForGroup(group)
-                .Include(configurationItem => configurationItem.Editions)
-                .Select(configurationItem => new ConfigurationItemViewModel
-                {
-                    Id = configurationItem.Id,
-                    Abbreviation = configurationItem.Abbreviation,
-                    Custodian = configurationItem.Custodian.Name,
-                    Name = configurationItem.Name,
-                    Sponsored = configurationItem.Sponsored,
-                    ContainsProposed = configurationItem.Editions
-                        .Where(edition => !edition.Archived && edition.Status == EditionStatus.Proposal).Count() > 0
-                });
-
-            return View("Index", new ConfigurationItemListViewModel(group, configurationItems));
+            return View("Index", BuildConfigurationItemListViewModel(id, false));
         }
 
         /// <summary>
@@ -95,23 +149,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group to show configuration items for.</param>
         /// <returns>View showing archived configuration items for a group.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
         [GroupSideBar("id")]
         public ActionResult Archived(int id)
         {
-            var group = _groupService.Get(id);
-            var configurationItems = _configurationItemService
-                .GetArchivedForGroup(group)
-                .Select(configurationItem => new ConfigurationItemViewModel
-                {
-                    Id = configurationItem.Id,
-                    Abbreviation = configurationItem.Abbreviation,
-                    Custodian = configurationItem.Custodian.Name,
-                    Name = configurationItem.Name,
-                    Sponsored = configurationItem.Sponsored
-                });
-
-            return View("Archived", new ConfigurationItemListViewModel(group, configurationItems));
+            return View("Archived", BuildConfigurationItemListViewModel(id, true));
         }
 
         /// <summary>
@@ -120,10 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to archive.</param>
         /// <returns>View for archiving a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Archive(int id)
         {
@@ -133,7 +171,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = configurationItem.Id,
                 Abbreviation = configurationItem.Abbreviation,
-                Custodian = configurationItem.Custodian.Name,
+                Custodian = configurationItem.Custodian,
+                DocumentOwner = configurationItem.DocumentOwner,
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id
@@ -147,10 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            nameof(ConfigurationItemArchiveViewModel.Id),
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemArchiveViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Archive(ConfigurationItemArchiveViewModel viewModel)
         {
@@ -166,10 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to reinstate.</param>
         /// <returns>View for reinstating a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Reinstate(int id)
         {
@@ -179,7 +212,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = configurationItem.Id,
                 Abbreviation = configurationItem.Abbreviation,
-                Custodian = configurationItem.Custodian.Name,
+                Custodian = configurationItem.Custodian,
+                DocumentOwner = configurationItem.DocumentOwner,
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id
@@ -193,10 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            nameof(ConfigurationItemArchiveViewModel.Id),
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemArchiveViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Reinstate(ConfigurationItemArchiveViewModel viewModel)
         {
@@ -212,14 +243,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the group to assoicate the <see cref="ConfigurationItem"/> with.</param>
         /// <returns>View containing the New form.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
             return View("New", new ConfigurationItemNewViewModel
             {
                 GroupId = id,
-                Custodians = GetCustodiansSelectList()
+                Custodians = GetCustodiansSelectList(id)
             });
         }
 
@@ -230,12 +261,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success, otherwise form with validation results.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, nameof(ConfigurationItemNewViewModel.GroupId))]
+        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemNewViewModel.GroupId))]
         public ActionResult New(
             [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
         {
-            submittedModel.Custodians = GetCustodiansSelectList();
+            submittedModel.Custodians = GetCustodiansSelectList(submittedModel.GroupId);
             ActionResult result = View("New", submittedModel);
 
             if (ModelState.IsValid)
@@ -262,23 +293,35 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the <see cref="ConfigurationItem"/> to update.</param>
         /// <returns>View to update an <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            nameof(ConfigurationItemUpdateViewModel.Id),
-            ResolverIdSource.ConfigurationItemId)]
+        //[RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(int id)
         {
             var configurationItem = _configurationItemService.Get(id);
+            var vm = new ConfigurationItemUpdateViewModel
+            {
+                Id = configurationItem.Id,
+                GroupId = configurationItem.Group.Id,
+                Name = configurationItem.Name,
+                Abbreviation = configurationItem.Abbreviation,
+                DocumentOwnerId = configurationItem.DocumentOwner.Id,
+                CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
+                Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
+                Sponsored = configurationItem.Sponsored
+            };
+
             return View("Update", new ConfigurationItemUpdateViewModel
             {
                 Id = configurationItem.Id,
                 GroupId = configurationItem.Group.Id,
                 Name = configurationItem.Name,
                 Abbreviation = configurationItem.Abbreviation,
-                CustodianId = configurationItem.Custodian.Id,
-                Custodians = GetCustodiansSelectList(),
-                Sponsored = configurationItem.Sponsored
+                DocumentOwnerId = configurationItem.DocumentOwner.Id,
+                CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
+                Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
+                Sponsored = configurationItem.Sponsored,
+                CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
             });
         }
 
@@ -289,14 +332,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            nameof(ConfigurationItemUpdateViewModel.Id),
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
-            viewModel.Custodians = GetCustodiansSelectList();
+
+            ConfigurationItem configurationItem = _configurationItemService.Get(viewModel.Id);
+
+            viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId, configurationItem);
             ActionResult result = View("Update", viewModel);
 
             if (ModelState.IsValid)
@@ -323,10 +366,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
         /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult CreateNewBaseline(int id)
         {
@@ -336,7 +376,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = configurationItem.Id,
                 Abbreviation = configurationItem.Abbreviation,
-                Custodian = configurationItem.Custodian.Name,
+                Custodian = configurationItem.Custodian,
+                DocumentOwner = configurationItem.DocumentOwner,
                 Name = configurationItem.Name,
                 Sponsored = configurationItem.Sponsored,
                 GroupId = configurationItem.Group.Id,
@@ -362,10 +403,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="command">The command the submit is being made with.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult CreateNewBaseline(ConfigurationItemNewBaselineViewModel viewModel, string command)
         {
@@ -539,17 +577,483 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the select list to use for custodian drop-downs.
         /// </summary>
+        /// <param name="groupId">The group id the custodians list must be generated for.</param>
+        /// <param name="configurationItem">The current configuration item.</param>
         /// <returns>Populated select list.</returns>
-        private SelectList GetCustodiansSelectList()
+        private SelectList GetCustodiansSelectList(int groupId, ConfigurationItem configurationItem = null)
         {
-            return new SelectList(
-                _documentOwnerService
+            List<NatoWorkingStructureAccount> natoWorkingStructureAccounts = new List<NatoWorkingStructureAccount>();
+
+
+            // Retrieve all accounts that are associated with the group
+            IQueryable<Account> groupAccounts = _accountService
+                .GetAll()
+                .Where(account => account.GroupId == groupId)
+                .OrderBy(account => account.User.FirstName)
+                .ThenBy(account => account.User.LastName);
+
+            if (configurationItem != null)
+            {
+                // Retrieve all the accounts with the associated nations
+                var nationAccounts = _nationService
                     .GetAll()
-                    .ToList()
-                    .OrderByDescending(custodian => custodian.GetType().ToString())
-                    .ThenBy(custodian => custodian.Name),
-                nameof(DocumentOwner.Id),
-                nameof(DocumentOwner.Name));
+                    .Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
+                    .OrderBy(nation => nation.Name)
+                    .Join(
+                        groupAccounts,
+                        nation => nation.Id,
+                        groupAccount => groupAccount.User.Nationality.Id,
+                        (nation, groupAccount) => new { nation, groupAccount })
+                    .ToList();
+
+                // Retrieve all the accounts with the associated NATO bodies
+                var natoBodyAccounts = _natoBodyService
+                    .GetAll()
+                    .Where(natoBody => natoBody.Name == "Allied Command Operations" || natoBody.Name == "Allied Command Transformation")
+                    .OrderBy(natoBody => natoBody.Name)
+                    .Join(
+                        groupAccounts,
+                        natoBody => natoBody.Id,
+                        groupAccount => groupAccount.User.AssociatedBody.Id,
+                        (natoBody, groupAccount) => new { natoBody, groupAccount })
+                    .ToList();
+
+                // Retrieve all the accounts with associated support staff
+                var supportStaffAccounts = _supportStaffService
+                    .GetAll()
+                    .Where(supportStaff => supportStaff.Name == "Data Link Support Staff")
+                    .OrderBy(supportStaff => supportStaff.Name)
+                    .Join(
+                        groupAccounts,
+                        supportStaff => supportStaff.Id,
+                        groupAccount => groupAccount.User.AssociatedBody.Id,
+                        (supportStaff, groupAccount) => new { supportStaff, groupAccount })
+                    .ToList();
+
+                if (ShowAllConfigurationItems())
+                {
+
+                    // Select all the HoDs associated with nations
+                    natoWorkingStructureAccounts.AddRange(nationAccounts
+                        //.Where(nationAccount => nationAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
+                        .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+                        .ToList());
+
+                    // Select all the HoDs associated with NATO bodies
+                    natoWorkingStructureAccounts.AddRange(natoBodyAccounts
+                        .Where(natoBodyAccount => natoBodyAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
+                        .Select(natoBodyAccount => new NatoWorkingStructureAccount(natoBodyAccount.natoBody, natoBodyAccount.groupAccount))
+                        .ToList());
+
+                    // Select all the support staff
+                    natoWorkingStructureAccounts.AddRange(supportStaffAccounts
+                        .Select(supportStaffAccount => new NatoWorkingStructureAccount(supportStaffAccount.supportStaff, supportStaffAccount.groupAccount))
+                        .ToList());
+                }
+                else
+                {
+                    User currentUser = GetCurrentUser();
+                    List<Account> currentAccounts = groupAccounts
+                        .Where(account => account.GroupId == configurationItem.Group.Id && account.UserId == currentUser.Id)
+                        .ToList();
+
+                    foreach (Account currentAccount in currentAccounts)
+                    {
+
+
+                        var currentNationAccounts = nationAccounts
+                            .Where(nationAccount => nationAccount.groupAccount.Id == currentAccount.Id);
+
+                        if (currentNationAccounts.Any())
+                        {
+                            // Select all nation accounts associated with the current user
+                            natoWorkingStructureAccounts.AddRange(nationAccounts
+                                .Where(nationAccount => nationAccount.nation.Id == currentNationAccounts.First().nation.Id)
+                                .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+                                .ToList());
+                        }
+
+                        var currentNatoBodyAccounts = natoBodyAccounts
+                            .Where(natoBodyAccount => natoBodyAccount.groupAccount.Id == currentAccount.Id);
+
+                        if (currentNatoBodyAccounts.Any())
+                        {
+                            // Select all nato body accounts associated with the current user
+                            natoWorkingStructureAccounts.AddRange(natoBodyAccounts
+                                .Where(natoBodyAccount => natoBodyAccount.natoBody.Id == currentNatoBodyAccounts.First().natoBody.Id)
+                                .Select(natoBodyAccount => new NatoWorkingStructureAccount(natoBodyAccount.natoBody, natoBodyAccount.groupAccount))
+                                .ToList());
+                        }
+                    }
+                }
+            }
+            else
+            {
+                // Retrieve all the accounts with the associated nations
+                var nationAccounts = _nationService
+                    .GetAll()
+                    .OrderBy(nation => nation.Name)
+                    .Join(
+                        groupAccounts,
+                        nation => nation.Id,
+                        groupAccount => groupAccount.User.Nationality.Id,
+                        (nation, groupAccount) => new { nation, groupAccount })
+                    .ToList();
+
+                // Retrieve all the accounts with the associated NATO bodies
+                var natoBodyAccounts = _natoBodyService
+                    .GetAll()
+                    .Where(natoBody => natoBody.Name == "Allied Command Operations" || natoBody.Name == "Allied Command Transformation")
+                    .OrderBy(natoBody => natoBody.Name)
+                    .Join(
+                        groupAccounts,
+                        natoBody => natoBody.Id,
+                        groupAccount => groupAccount.User.AssociatedBody.Id,
+                        (natoBody, groupAccount) => new { natoBody, groupAccount })
+                    .ToList();
+
+                // Retrieve all the accounts with associated support staff
+                var supportStaffAccounts = _supportStaffService
+                    .GetAll()
+                    .Where(supportStaff => supportStaff.Name == "Data Link Support Staff")
+                    .OrderBy(supportStaff => supportStaff.Name)
+                    .Join(
+                        groupAccounts,
+                        supportStaff => supportStaff.Id,
+                        groupAccount => groupAccount.User.AssociatedBody.Id,
+                        (supportStaff, groupAccount) => new { supportStaff, groupAccount })
+                    .ToList();
+
+                if (ShowAllConfigurationItems())
+                {
+                    // Select all the Users associated with nations
+                    natoWorkingStructureAccounts.AddRange(nationAccounts
+                        .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+                        .ToList());
+
+                    // Select all the HoDs associated with NATO bodies
+                    natoWorkingStructureAccounts.AddRange(natoBodyAccounts
+                        .Where(natoBodyAccount => natoBodyAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
+                        .Select(natoBodyAccount => new NatoWorkingStructureAccount(natoBodyAccount.natoBody, natoBodyAccount.groupAccount))
+                        .ToList());
+
+                    // Select all the support staff
+                    natoWorkingStructureAccounts.AddRange(supportStaffAccounts
+                        .Select(supportStaffAccount => new NatoWorkingStructureAccount(supportStaffAccount.supportStaff, supportStaffAccount.groupAccount))
+                        .ToList());
+                }
+                else
+                {
+                    User currentUser = GetCurrentUser();
+                    List<Account> currentAccounts = groupAccounts
+                        .Where(account => account.GroupId == configurationItem.Group.Id && account.UserId == currentUser.Id)
+                        .ToList();
+
+                    foreach (Account currentAccount in currentAccounts)
+                    {
+
+                        var currentNationAccounts = nationAccounts
+                            .Where(nationAccount => nationAccount.groupAccount.Id == currentAccount.Id);
+
+                        if (currentNationAccounts.Any())
+                        {
+                            // Select all nation accounts associated with the current user
+                            natoWorkingStructureAccounts.AddRange(nationAccounts
+                                .Where(nationAccount => nationAccount.nation.Id == currentNationAccounts.First().nation.Id)
+                                .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+                                .ToList());
+                        }
+
+                        var currentNatoBodyAccounts = natoBodyAccounts
+                            .Where(natoBodyAccount => natoBodyAccount.groupAccount.Id == currentAccount.Id);
+
+                        if (currentNatoBodyAccounts.Any())
+                        {
+                            // Select all nato body accounts associated with the current user
+                            natoWorkingStructureAccounts.AddRange(natoBodyAccounts
+                                .Where(natoBodyAccount => natoBodyAccount.natoBody.Id == currentNatoBodyAccounts.First().natoBody.Id)
+                                .Select(natoBodyAccount => new NatoWorkingStructureAccount(natoBodyAccount.natoBody, natoBodyAccount.groupAccount))
+                                .ToList());
+                        }
+                    }
+                }
+            }
+            // Create ordered list broken down by NATO Working Structure type, Name and Account
+			NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
+            int currentId = -1;
+
+            List<SelectListItem> selectList = new List<SelectListItem>();
+
+            foreach (NatoWorkingStructureAccount natoWorkingStructureAccount in natoWorkingStructureAccounts
+                .OrderBy(nWSAccount => nWSAccount.Type)
+                .ThenBy(nWSAccount => nWSAccount.NatoWorkingStructure.Name)
+                .ThenBy(nWSAccount => nWSAccount.TitleNameAndCountry))
+            {
+                if (natoWorkingStructureAccount.Type != currentType)
+                {
+                    currentType = natoWorkingStructureAccount.Type;
+                    currentId = -1;
+                }
+
+                if (natoWorkingStructureAccount.NatoWorkingStructure.Id != currentId)
+                {
+                    currentId = natoWorkingStructureAccount.NatoWorkingStructure.Id;
+
+                    selectList.Add(new SelectListItem() { Value = string.Empty, Text = $"<S>{natoWorkingStructureAccount.NatoWorkingStructure.Name}" });
+                }
+
+                selectList.Add(new SelectListItem() { Value = $"{natoWorkingStructureAccount.NatoWorkingStructure.Id}|{natoWorkingStructureAccount.Account.UserId}", Text = natoWorkingStructureAccount.TitleNameAndCountry });
+            }
+
+            return new SelectList(
+                selectList,
+                "Value",
+                "Text");
+        }
+
+        private Nation FilterToNation(NatoWorkingStructure natoWorkingStructure)
+        {
+            var nations = _nationService
+                .GetAll();
+
+            if (nations
+                .Where(nation => nation.Id == natoWorkingStructure.Id)
+                .Any())
+            {
+                return (Nation)natoWorkingStructure;
+            }
+            else
+            {
+                return nations
+                    .Where(nation => nation.ShortAbbreviation == "uk")
+                    .FirstOrDefault();
+            }
+        }
+
+        /// <summary>
+        /// Works out if all configuration items should be shown to the current user or not.
+        /// </summary>
+        /// <returns>Boolean indicating if all configuration items should be shown.</returns>
+        private bool ShowAllConfigurationItems()
+        {
+            User currentUser = GetCurrentUser();
+
+            return currentUser.SuperUser || currentUser.Accounts.Any(a => a.Role == AccountRole.Administrator);
+        }
+
+        /// <summary>
+        /// For the current user return a list of nato working structure ids that they are a head of delegation for.
+        /// </summary>
+        /// <param name="groupId">The group id we are checking within.</param>
+        /// <returns>List of nato working strucutre ids.</returns>
+        private List<int> GetCurrentUserHeadsOfDelegationNatoWorkingStructureIds(int groupId)
+        {
+            List<int> natoWorkingStructureIds = new List<int>();
+
+            User currentUser = GetCurrentUser();
+
+            // List of all head of delegation account the user is associated with.
+            List<Account> accountHeadOfDelegations = _accountService
+                .GetAll()
+                .Where(account =>
+                    account.GroupId == groupId &&
+                    account.UserId == currentUser.Id &&
+                    account.Role == AccountRole.HeadOfDelegation)
+                .ToList();
+
+            foreach (Account accountHeadOfDelegation in accountHeadOfDelegations)
+            {
+                int? additionalAccountRoleId = accountHeadOfDelegation.AdditionalAccountRole?.Id;
+
+                if (additionalAccountRoleId != null)
+                {
+                    // For matching additional account roles add the nato working structure ids.
+                    foreach (AdditionalAccountRole additionalAccountRole in _additionalAccountRoleService
+                        .GetAll()
+                        .Where(additionalAccountRole => additionalAccountRole.Id == additionalAccountRoleId))
+                    {
+                        natoWorkingStructureIds.Add(additionalAccountRole.Id);
+                    }
+                }
+
+                int? associatedBodyId = accountHeadOfDelegation.User?.AssociatedBody?.Id;
+
+                if (associatedBodyId != null)
+                {
+                    // For matching multinational organisations add the nato working structure ids.
+                    foreach (MultinationalOrganisation multinationalOrganisation in _multinationalOrganisationService
+                        .GetAll()
+                        .Where(multinationalOrganisation => multinationalOrganisation.Id == associatedBodyId))
+                    {
+                        natoWorkingStructureIds.Add(multinationalOrganisation.Id);
+                    }
+
+                    // For matching nato bodies add the nato working structure ids.
+                    foreach (NatoBody natoBody in _natoBodyService
+                        .GetAll()
+                        .Where(natoBody => natoBody.Id == associatedBodyId))
+                    {
+                        natoWorkingStructureIds.Add(natoBody.Id);
+                    }
+
+                    // For matching support staff add the nato working structure ids.
+                    foreach (SupportStaff supportStaff in _supportStaffService
+                        .GetAll()
+                        .Where(supportStaff => supportStaff.Id == associatedBodyId))
+                    {
+                        natoWorkingStructureIds.Add(supportStaff.Id);
+                    }
+                }
+
+                int? nationalityId = accountHeadOfDelegation.User?.Nationality?.Id;
+
+                if (nationalityId != null)
+                {
+                    // For matching nations add the nato working structure ids.
+                    foreach (Nation nation in _nationService
+                        .GetAll()
+                        .Where(nation => nation.Id == nationalityId))
+                    {
+                        natoWorkingStructureIds.Add(nation.Id);
+                    }
+                }
+            }
+
+            return natoWorkingStructureIds;
+        }
+
+        /// <summary>
+        /// A shared function to build a configuration item list view model.
+        /// </summary>
+        /// <param name="groupId">Group id the configuration item list view model is for.</param>
+        /// <param name="archived">If the model is for archived configuration items or not.</param>
+        /// <returns>A configuration item list view model.</returns>
+        private ConfigurationItemListViewModel BuildConfigurationItemListViewModel(int groupId, bool archived)
+        {
+            Group group = _groupService.Get(groupId);
+            List<ConfigurationItem> configurationItems;
+
+            if (archived)
+            {
+                configurationItems = _configurationItemService
+                    .GetArchivedForGroup(group)
+                    .ToList();
+            }
+            else
+            {
+                configurationItems = _configurationItemService
+                    .GetActiveForGroup(group)
+                    .ToList();
+            }
+
+            NatoRankTitle natoRankTitleMr = _natoRankTitleService
+                .GetAll()
+                .Where(natoRankTitle => natoRankTitle.Name == "Mr")
+                .FirstOrDefault();
+
+            foreach (ConfigurationItem configurationItem in configurationItems
+                .Where(configurationItem => configurationItem.Custodian is null))
+            {
+
+				IQueryable<Account> groupAccounts = _accountService
+					.GetAll()
+					.Where(account => account.GroupId == groupId)
+					.OrderBy(account => account.User.FirstName)
+					.ThenBy(account => account.User.LastName);
+
+				var nationHoDAccounts = _nationService
+					.GetAll()
+					.Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
+					.OrderBy(nation => nation.Name)
+                    .Join(
+						groupAccounts,
+						nation => nation.Id,
+						groupAccount => groupAccount.User.Nationality.Id,
+						(nation, groupAccount) => new { nation, groupAccount })
+					.ToList();
+
+                var defaultedHodAccount = nationHoDAccounts
+					.Where(nationAccount => nationAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
+					.Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+					.FirstOrDefault();
+
+                new ConfigurationItemUpdateViewModel
+                {
+                    Id = configurationItem.Id,
+                    GroupId = configurationItem.Group.Id,
+                    Name = configurationItem.Name,
+                    Abbreviation = configurationItem.Abbreviation,
+                    DocumentOwnerId = configurationItem.DocumentOwner.Id,
+                    CustodianId = configurationItem.Custodian == null ? 0 : defaultedHodAccount.Account.UserId,
+                    Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
+                    Sponsored = configurationItem.Sponsored,
+                    CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
+                };
+
+                var HoDUserDefault = new User();
+				try
+                {
+                    HoDUserDefault = _userService
+                    .GetAll()
+                    .Where(user => user.Id == defaultedHodAccount.Account.UserId)
+                    .FirstOrDefault();
+
+                    configurationItem.Custodian = HoDUserDefault;
+                }
+				catch
+				{
+					configurationItem.Custodian = new User()
+					{
+						FirstName = "Unknown",
+						Nationality = new Nation(configurationItem.DocumentOwner.Name)
+					};
+				}
+			}
+
+            return new ConfigurationItemListViewModel(group, configurationItems
+                .Select(configurationItem => new ConfigurationItemViewModel
+                {
+                    Id = configurationItem.Id,
+                    Abbreviation = configurationItem.Abbreviation,
+                    Custodian = configurationItem.Custodian,
+                    DocumentOwner = configurationItem.DocumentOwner,
+                    Name = configurationItem.Name,
+                    Sponsored = configurationItem.Sponsored,
+                    ContainsProposed = configurationItem.Editions
+                        .Where(edition =>
+                            !edition.Archived &&
+                            edition.Status == EditionStatus.Proposal)
+                        .Any(),
+                    CanArchive = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
+                    CanCreateNewBaselines = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
+                    CanViewEditions = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId)
+                }));
+        }
+
+        private bool IsDLSS()
+        {
+            User user = GetCurrentUser();
+            return user.SuperUser;
+        }
+
+        private bool IsCustodian(ConfigurationItem configurationItem)
+        {
+            if ( configurationItem.Custodian != null)
+			{
+                return configurationItem.Custodian.Id == GetCurrentUser().Id ? true : false;
+            }
+            return false;
+        }
+
+        private bool IsHoD(int groupId)
+        {
+            User currentUser = GetCurrentUser();
+
+            List<int> natoWorkingStructureIds = GetCurrentUserHeadsOfDelegationNatoWorkingStructureIds(groupId);
+
+            return natoWorkingStructureIds.Contains(currentUser.Id);
         }
     }
+
 }
+    
