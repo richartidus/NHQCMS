@@ -2,7 +2,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.ConfigurationItems
 {
@@ -40,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// Gets or sets the ID of the <see cref="Document"/> responsible for the new item.
         /// </summary>
         [Required]
         [DisplayName("Custodian")]
@@ -74,11 +73,18 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
             }
         }
 
+       
+
         /// <summary>
-        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// Gets or sets the ID of the <see cref="Document"/> responsible for the new item.
+        /// </summary>
+        public int CustodianId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="Document"/> responsible for the new item.
         /// </summary>
         [Required]
-        [DisplayName("Document Owner")]
+        [DisplayName("DocumentOwner")]
         public string DocumentOwner
         {
             get
@@ -89,33 +95,19 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
                 }
                 else
                 {
-                    return $"{DocumentOwnerId.ToString()}";
+                    return DocumentOwnerId.ToString();
                 }
             }
 
             set
             {
-                string[] parts = (value ?? string.Empty).Split('|');
-
-                int newDocumentOwnerId = -1;
-
-                if (parts.Length == 2)
-                {
-                    if (int.TryParse(parts[0], out newDocumentOwnerId))
-                    {
-                        DocumentOwnerId = newDocumentOwnerId;
-                    }
-                }
+                
+                DocumentOwnerId.ToString();
             }
         }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
-        /// </summary>
-        public int CustodianId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// Gets or sets the ID of the <see cref="Document"/> responsible for the new item.
         /// </summary>
         public int DocumentOwnerId { get; set; }
 

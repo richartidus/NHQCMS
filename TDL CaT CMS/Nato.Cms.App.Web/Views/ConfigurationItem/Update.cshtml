@@ -44,22 +44,6 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
-            <div class="col-md-3">
-                @if (Model.CanUpdate)
-                {
-                    @Html.HiddenFor(model => model.Custodian)
-                    @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
-                    @Html.ValidationMessageFor(model => model.Custodian)
-                }
-                else
-                {
-                    @Model.Custodian
-                }
-            </div>
-        </div>
-
-        <div class="form-group">
             @Html.LabelFor(model => model.DocumentOwner, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
                 @if (Model.CanUpdate)
@@ -71,6 +55,22 @@
                 else
                 {
                     @Model.DocumentOwner
+                }
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @if (Model.CanUpdate)
+                {
+                    @Html.HiddenFor(model => model.Custodian)
+                    @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
+                    @Html.ValidationMessageFor(model => model.Custodian)
+                }
+                else
+                {
+                    @Model.Custodian
                 }
             </div>
         </div>

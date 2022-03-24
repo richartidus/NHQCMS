@@ -366,7 +366,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
 
             ConfigurationItem configurationItem = _configurationItemService.Get(viewModel.Id);
-            //viewModel.DocumentOwners = GetDocumentOwnersSelectList(configurationItem);
+
             viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId, configurationItem);
             ActionResult result = View("Update", viewModel);
 
