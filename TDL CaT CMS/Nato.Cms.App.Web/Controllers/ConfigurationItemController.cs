@@ -51,7 +51,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IUserService _userService;
 
-
         /// <summary>
         /// Service for interacting with <see cref="AdditionalAccountRole"/> entities.
         /// </summary>
@@ -123,6 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
             _groupService = groupService;
             _documentOwnerService = documentOwnerService;
             _accountService = accountService;
+            _userService = userService;
             _additionalAccountRoleService = additionalAccountRoleService;
             _multinationalOrganisationService = multinationalOrganisationService;
             _nationService = nationService;
@@ -131,9 +131,6 @@ namespace Nato.Cms.App.Web.Controllers
             _supportStaffService = supportStaffService;
             _natoRankTitleService = natoRankTitleService;
         }
-
-        
-
         /// <summary>
         /// Returns view with list of configuration items for the group supplied.
         /// </summary>
@@ -164,8 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to archive.</param>
         /// <returns>View for archiving a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Archive(int id)
         {
@@ -190,8 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemArchiveViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Archive(ConfigurationItemArchiveViewModel viewModel)
         {
@@ -207,8 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to reinstate.</param>
         /// <returns>View for reinstating a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Reinstate(int id)
         {
@@ -233,8 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemArchiveViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Reinstate(ConfigurationItemArchiveViewModel viewModel)
         {
@@ -300,8 +293,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the <see cref="ConfigurationItem"/> to update.</param>
         /// <returns>View to update an <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        //[RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(int id)
         {
@@ -359,8 +352,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
@@ -394,8 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
         /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult CreateNewBaseline(int id)
         {
@@ -432,8 +423,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="command">The command the submit is being made with.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult CreateNewBaseline(ConfigurationItemNewBaselineViewModel viewModel, string command)
         {
@@ -443,7 +433,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                viewModel.ChangeProposalsList = viewModel.ChangeProposalsList ?? new List<CheckableListTableViewModel>();
+                viewModel.ChangeProposalsList = viewModel.ChangeProposalsList ?? new List<CheckableListTableChangeProposalExtensionViewModel>();
 
                 checkedChangeProposalIds = viewModel.ChangeProposalsList
                     .Where(changeProposal => changeProposal.Checked)
@@ -553,7 +543,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="configurationItemId">Id for <see cref="ConfigurationItem"/>.</param>
         /// <returns>Populated select list.</returns>
-        private List<CheckableListTableViewModel> GetChangeProposalCheckList(int configurationItemId)
+        private List<CheckableListTableChangeProposalExtensionViewModel> GetChangeProposalCheckList(int configurationItemId)
         {
             int? proposedConfigurationItemEditionId = GetRepository<ConfigurationItemEdition>()
                 .UnderlyingDbSet()
@@ -592,7 +582,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return changeProposals
                 .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))
-                .Select(changeProposal => new CheckableListTableViewModel
+                .Select(changeProposal => new CheckableListTableChangeProposalExtensionViewModel
                 {
                     Id = changeProposal.Id,
                     Label = changeProposal.Title,
@@ -756,7 +746,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (ShowAllConfigurationItems())
                 {
-                    // Select all the HoDs associated with nations
+                    // Select all the Users associated with nations
                     natoWorkingStructureAccounts.AddRange(nationAccounts
                         .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
                         .ToList());
@@ -808,30 +798,6 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
-
-            // If the configuration item is already assocuated with a custodian then make sure they appear in the list.
-            //if (configurationItem != null)
-            //{
-            //    if (configurationItem.DocumentOwner != null &&
-            //        configurationItem.Custodian != null)
-            //    {
-            //        if (!natoWorkingStructureAccounts
-            //            .Where(natoWorkingStructureAccount =>
-            //                natoWorkingStructureAccount.NatoWorkingStructure.Id == configurationItem.DocumentOwner.Id &&
-            //                natoWorkingStructureAccount.Account.Id == configurationItem.Custodian.Id)
-            //            .Any())
-            //        {
-
-            //            Account custodianAccount = _accountService
-            //                .GetAll()
-            //                .Where(account => account.UserId == configurationItem.Custodian.Id)
-            //                .First();
-
-            //            natoWorkingStructureAccounts.Add(new NatoWorkingStructureAccount(configurationItem.DocumentOwner, custodianAccount));
-            //        }
-            //    }
-            //}
-
             // Create ordered list broken down by NATO Working Structure type, Name and Account
 			NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
             int currentId = -1;
@@ -976,8 +942,6 @@ namespace Nato.Cms.App.Web.Controllers
             return natoWorkingStructureIds;
         }
 
-
-
         /// <summary>
         /// A shared function to build a configuration item list view model.
         /// </summary>
@@ -1010,13 +974,62 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (ConfigurationItem configurationItem in configurationItems
                 .Where(configurationItem => configurationItem.Custodian is null))
             {
-                configurationItem.Custodian = new User()
+
+				IQueryable<Account> groupAccounts = _accountService
+					.GetAll()
+					.Where(account => account.GroupId == groupId)
+					.OrderBy(account => account.User.FirstName)
+					.ThenBy(account => account.User.LastName);
+
+				var nationHoDAccounts = _nationService
+					.GetAll()
+					.Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
+					.OrderBy(nation => nation.Name)
+                    .Join(
+						groupAccounts,
+						nation => nation.Id,
+						groupAccount => groupAccount.User.Nationality.Id,
+						(nation, groupAccount) => new { nation, groupAccount })
+					.ToList();
+
+                var defaultedHodAccount = nationHoDAccounts
+					.Where(nationAccount => nationAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
+					.Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+					.FirstOrDefault();
+
+                new ConfigurationItemUpdateViewModel
                 {
-                    FirstName = "Unknown",
-                    Nationality = new Nation(configurationItem.DocumentOwner.Name)
+                    Id = configurationItem.Id,
+                    GroupId = configurationItem.Group.Id,
+                    Name = configurationItem.Name,
+                    Abbreviation = configurationItem.Abbreviation,
+                    DocumentOwnerId = configurationItem.DocumentOwner.Id,
+                    CustodianId = configurationItem.Custodian == null ? 0 : defaultedHodAccount.Account.UserId,
+                    Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
+                    Sponsored = configurationItem.Sponsored,
+                    CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
                 };
-            }
-            
+
+                var HoDUserDefault = new User();
+				try
+                {
+                    HoDUserDefault = _userService
+                    .GetAll()
+                    .Where(user => user.Id == defaultedHodAccount.Account.UserId)
+                    .FirstOrDefault();
+
+                    configurationItem.Custodian = HoDUserDefault;
+                }
+				catch
+				{
+					configurationItem.Custodian = new User()
+					{
+						FirstName = "Unknown",
+						Nationality = new Nation(configurationItem.DocumentOwner.Name)
+					};
+				}
+			}
+
             return new ConfigurationItemListViewModel(group, configurationItems
                 .Select(configurationItem => new ConfigurationItemViewModel
                 {
@@ -1045,7 +1058,11 @@ namespace Nato.Cms.App.Web.Controllers
 
         private bool IsCustodian(ConfigurationItem configurationItem)
         {
-            return configurationItem.Custodian.Id == GetCurrentUser().Id ? true : false;
+            if ( configurationItem.Custodian != null)
+			{
+                return configurationItem.Custodian.Id == GetCurrentUser().Id ? true : false;
+            }
+            return false;
         }
 
         private bool IsHoD(int groupId)
