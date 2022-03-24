@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// Gets or sets the ID of the <see cref="Custodian"/> responsible for the new item.
         /// </summary>
         [Required]
         [DisplayName("Custodian")]
@@ -71,14 +71,44 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// Gets or sets the ID of the <see cref="CustodianId"/> responsible for the new item.
         /// </summary>
         public int CustodianId { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
         /// </summary>
+        [Required]
+        [DisplayName("DocumentOwner")]
+        public string DocumentOwner
+        {
+            get
+            {
+                if (DocumentOwnerId == 0)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return DocumentOwnerId.ToString();
+                }
+            }
+
+            set
+            {
+                DocumentOwnerId.ToString();
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="DocumentOwnerId"/> responsible for the new item.
+        /// </summary>
         public int DocumentOwnerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of available document owners to select from.
+        /// </summary>
+        public SelectList DocumentOwners { get; set; }
 
         /// <summary>
         /// Gets or sets the list of available custodians to select from.

@@ -250,7 +250,8 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", new ConfigurationItemNewViewModel
             {
                 GroupId = id,
-                Custodians = GetCustodiansSelectList(id)
+                Custodians = GetCustodiansSelectList(id),
+                DocumentOwners = GetDocumentOwnersSelectList()
             });
         }
 
@@ -326,7 +327,7 @@ namespace Nato.Cms.App.Web.Controllers
             });
         }
 
-        private SelectList GetDocumentOwnersSelectList(ConfigurationItem configurationItem)
+        private SelectList GetDocumentOwnersSelectList(ConfigurationItem configurationItem = null)
         {
             var allDocumentOwners = _documentOwnerService.GetAll();
 
@@ -335,11 +336,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var owner in allDocumentOwners)
             {
-                if (configurationItem.DocumentOwner.Id == owner.Id)
+                if (configurationItem != null && configurationItem.DocumentOwner.Id == owner.Id)
                 {
                     selectList.Add(new SelectListItem() { Value = owner.Id.ToString(), Text = $"{owner.Name}", Selected = true });
                 }
-                selectList.Add(new SelectListItem() { Value = owner.Id.ToString(), Text = owner.Name });
+                else
+                {
+                    selectList.Add(new SelectListItem() { Value = owner.Id.ToString(), Text = owner.Name });
+                }
             }
 
             return new SelectList(selectList, "Value", "Text");
