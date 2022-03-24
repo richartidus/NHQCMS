@@ -260,6 +260,7 @@
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Models\BackgroundTasks\DeleteUserBackgroundTaskViewModel.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
+    <Compile Include="Models\CheckableListTableChangeProposalExtensionViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
     <Compile Include="Models\ConfigurationItemEditions\ConfigurationItemEditionAssociatedChangeProposalViewModel.cs" />
     <Compile Include="Models\ConfigurationItems\ConfigurationItemNewBaselineViewModel.cs" />

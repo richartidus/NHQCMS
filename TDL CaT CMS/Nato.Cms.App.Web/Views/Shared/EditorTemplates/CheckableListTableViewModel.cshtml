@@ -4,16 +4,10 @@
     <td>
         @Html.HiddenFor(model => model.Id)
         @Html.HiddenFor(model => model.Forced)
-        @Html.HiddenFor(model => model.ChangeProposalNumber)
-        @Html.ActionLink(Model.ChangeProposalNumber, "../Documents/Document", new { ID = Model.Id })
     </td>
     <td>
         @Html.HiddenFor(model => model.Label)
         @Html.DisplayFor(model => model.Label)
-    </td>
-    <td>
-        @Html.HiddenFor(model => model.DocumentSection)
-        @Html.DisplayFor(model => model.DocumentSection)
     </td>
     <td>
         @if (Model.Forced)
