@@ -321,7 +321,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored,
-                CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
+                CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
             });
         }
 
@@ -989,7 +989,7 @@ namespace Nato.Cms.App.Web.Controllers
                     CustodianId = configurationItem.Custodian == null ? 0 : defaultedHodAccount.Account.UserId,
                     Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                     Sponsored = configurationItem.Sponsored,
-                    CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
+                    CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
                 };
 
                 var HoDUserDefault = new User();
@@ -1026,13 +1026,19 @@ namespace Nato.Cms.App.Web.Controllers
                             !edition.Archived &&
                             edition.Status == EditionStatus.Proposal)
                         .Any(),
-                    CanArchive = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem),
-                    CanCreateNewBaselines = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem),
-                    CanViewEditions = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem)
+                    CanArchive = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem),
+                    CanCreateNewBaselines = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem),
+                    CanViewEditions = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem)
                 }));
         }
 
         private bool IsDLSS()
+        {
+            User user = GetCurrentUser();
+            return user.IsDLSS();
+        }
+
+        private bool IsSuperUser()
         {
             User user = GetCurrentUser();
             return user.SuperUser;

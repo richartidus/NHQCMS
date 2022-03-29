@@ -843,6 +843,27 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// IsDLSS - IsNatoSupportStaff above returns true for DLSS and other groups like IT Support Staff.
+        /// We sometimes need to check specifically for DLSS.
+        /// </summary>
+        /// <returns>True if the instance user is a member of DLSS.</returns>
+        public bool IsDLSS()
+        {
+            const int DlssId = 308;
+
+            var documentOwner = GetUserOwner();
+            if (documentOwner is SupportStaff)
+            {
+                if (documentOwner.Id == DlssId)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
         /// Returns a boolean value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>.
         /// </summary>
         /// <returns>
