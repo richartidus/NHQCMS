@@ -321,7 +321,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored,
-                CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
+                CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
             });
         }
 
@@ -990,7 +990,7 @@ namespace Nato.Cms.App.Web.Controllers
                     CustodianId = configurationItem.Custodian == null ? 0 : defaultedHodAccount.Account.UserId,
                     Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                     Sponsored = configurationItem.Sponsored,
-                    CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
+                    CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
                 };
 
                 var HoDUserDefault = new User();
@@ -1027,13 +1027,19 @@ namespace Nato.Cms.App.Web.Controllers
                             !edition.Archived &&
                             edition.Status == EditionStatus.Proposal)
                         .Any(),
-                    CanArchive = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
-                    CanCreateNewBaselines = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
-                    CanViewEditions = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId)
+                    CanArchive = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
+                    CanCreateNewBaselines = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
+                    CanViewEditions = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId)
                 }));
         }
 
         private bool IsDLSS()
+        {
+            User user = GetCurrentUser();
+            return user.IsNatoSupportStaff();
+        }
+
+        private bool IsSuperUser()
         {
             User user = GetCurrentUser();
             return user.SuperUser;
