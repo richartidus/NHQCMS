@@ -745,8 +745,11 @@ namespace Nato.Cms.App.Web.Controllers
                 else
                 {
                     User currentUser = GetCurrentUser();
+
+                    // This query was using configurationItem.Group.Id as a criterion but configurationItem was null when creating
+                    // CIs as a HoD, causing an exception. Have removed the criterion.
                     List<Account> currentAccounts = groupAccounts
-                        .Where(account => account.GroupId == configurationItem.Group.Id && account.UserId == currentUser.Id)
+                        .Where(account => account.UserId == currentUser.Id)
                         .ToList();
 
                     foreach (Account currentAccount in currentAccounts)
