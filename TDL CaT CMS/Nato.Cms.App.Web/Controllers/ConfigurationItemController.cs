@@ -322,6 +322,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored,
                 CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
+                CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
             });
         }
 
@@ -554,7 +555,6 @@ namespace Nato.Cms.App.Web.Controllers
             List<string> sectionLetters = new List<string> { "F" };
 
             var currentUser = GetCurrentUser();
-
             if (currentUser.SuperUser || currentUser.IsNatoSupportStaff())
             {
                 sectionLetters.AddRange(new List<string> { "G", "I" });
@@ -782,7 +782,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             // Create ordered list broken down by NATO Working Structure type, Name and Account
-			NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
+            NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
             int currentId = -1;
 
             List<SelectListItem> selectList = new List<SelectListItem>();
@@ -958,27 +958,27 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(configurationItem => configurationItem.Custodian is null))
             {
 
-				IQueryable<Account> groupAccounts = _accountService
-					.GetAll()
-					.Where(account => account.GroupId == groupId)
-					.OrderBy(account => account.User.FirstName)
-					.ThenBy(account => account.User.LastName);
+                IQueryable<Account> groupAccounts = _accountService
+                    .GetAll()
+                    .Where(account => account.GroupId == groupId)
+                    .OrderBy(account => account.User.FirstName)
+                    .ThenBy(account => account.User.LastName);
 
-				var nationHoDAccounts = _nationService
-					.GetAll()
-					.Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
-					.OrderBy(nation => nation.Name)
+                var nationHoDAccounts = _nationService
+                    .GetAll()
+                    .Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
+                    .OrderBy(nation => nation.Name)
                     .Join(
-						groupAccounts,
-						nation => nation.Id,
-						groupAccount => groupAccount.User.Nationality.Id,
-						(nation, groupAccount) => new { nation, groupAccount })
-					.ToList();
+                        groupAccounts,
+                        nation => nation.Id,
+                        groupAccount => groupAccount.User.Nationality.Id,
+                        (nation, groupAccount) => new { nation, groupAccount })
+                    .ToList();
 
                 var defaultedHodAccount = nationHoDAccounts
-					.Where(nationAccount => nationAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
-					.Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
-					.FirstOrDefault();
+                    .Where(nationAccount => nationAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
+                    .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+                    .FirstOrDefault();
 
                 new ConfigurationItemUpdateViewModel
                 {
@@ -991,10 +991,11 @@ namespace Nato.Cms.App.Web.Controllers
                     Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                     Sponsored = configurationItem.Sponsored,
                     CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
+                    CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
                 };
 
                 var HoDUserDefault = new User();
-				try
+                try
                 {
                     HoDUserDefault = _userService
                     .GetAll()
@@ -1003,15 +1004,15 @@ namespace Nato.Cms.App.Web.Controllers
 
                     configurationItem.Custodian = HoDUserDefault;
                 }
-				catch
-				{
-					configurationItem.Custodian = new User()
-					{
-						FirstName = "Unknown",
-						Nationality = new Nation(configurationItem.DocumentOwner.Name)
-					};
-				}
-			}
+                catch
+                {
+                    configurationItem.Custodian = new User()
+                    {
+                        FirstName = "Unknown",
+                        Nationality = new Nation(configurationItem.DocumentOwner.Name)
+                    };
+                }
+            }
 
             return new ConfigurationItemListViewModel(group, configurationItems
                 .Select(configurationItem => new ConfigurationItemViewModel
@@ -1030,6 +1031,9 @@ namespace Nato.Cms.App.Web.Controllers
                     CanArchive = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
                     CanCreateNewBaselines = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
                     CanViewEditions = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId)
+                    CanArchive = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem),
+                    CanCreateNewBaselines = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem),
+                    CanViewEditions = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem)
                 }));
         }
 
@@ -1047,22 +1051,19 @@ namespace Nato.Cms.App.Web.Controllers
 
         private bool IsCustodian(ConfigurationItem configurationItem)
         {
-            if ( configurationItem.Custodian != null)
-			{
+            if (configurationItem.Custodian != null)
+            {
                 return configurationItem.Custodian.Id == GetCurrentUser().Id ? true : false;
             }
             return false;
         }
 
-        private bool IsHoD(int groupId)
+        private bool IsHoD(int groupId, ConfigurationItem configurationItem)
         {
-            User currentUser = GetCurrentUser();
 
             List<int> natoWorkingStructureIds = GetCurrentUserHeadsOfDelegationNatoWorkingStructureIds(groupId);
 
-            return natoWorkingStructureIds.Contains(currentUser.Id);
+            return natoWorkingStructureIds.Contains(configurationItem.DocumentOwner.Id);
         }
     }
-
 }
-    
