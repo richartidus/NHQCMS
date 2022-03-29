@@ -1036,7 +1036,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool IsDLSS()
         {
             User user = GetCurrentUser();
-            return user.IsNatoSupportStaff();
+            return user.IsDLSS();
         }
 
         private bool IsSuperUser()
