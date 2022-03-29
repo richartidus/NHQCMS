@@ -243,7 +243,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the group to assoicate the <see cref="ConfigurationItem"/> with.</param>
         /// <returns>View containing the New form.</returns>
         [HttpGet]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserDLSSofGroupPermission(Permission.DLSSCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
@@ -261,7 +261,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success, otherwise form with validation results.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserDLSSofGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemNewViewModel.GroupId))]
         public ActionResult New(
             [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
@@ -1005,14 +1005,13 @@ namespace Nato.Cms.App.Web.Controllers
                 catch
                 {
                     configurationItem.Custodian = new User()
-                    {
+                    { 
                         FirstName = "Unknown",
                         Nationality = new Nation(configurationItem.DocumentOwner.Name)
                     };
                 }
             }
-
-            return new ConfigurationItemListViewModel(group, configurationItems
+            return new ConfigurationItemListViewModel(GetCurrentUser(), group, configurationItems
                 .Select(configurationItem => new ConfigurationItemViewModel
                 {
                     Id = configurationItem.Id,
