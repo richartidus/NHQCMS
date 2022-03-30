@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     // Remove any associated collaborations from the database.
                     DeleteAssociatedCollaborations(revision);
-
+                    
                     // If we have a draft file, delete it from the database.
                     if (revision.DraftFile != null)
                     {
@@ -149,7 +149,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         .Where(r => r.Id != revision.Id)
                         .LastOrDefault();
 
-                    revisionDocument.Title = newLatestRevision.Title;
+                    // 7498 newLatestRevision will be null if we're trying to delete
+                    // a newly added draft. Guard against null reference exception.
+                    if (newLatestRevision != null)
+                    {
+                        revisionDocument.Title = newLatestRevision.Title;
+                    }
 
                     // If we only have a draft revision...
                     if (hasOnlyDraftRevision)
