@@ -29,26 +29,33 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IConfigurationItemEditionService _configurationItemEditionService;
 
+        /// <summary>
+        /// Service for interacting with <see cref="ChangeProposal" /> entities.
+        /// </summary>
+        private readonly IChangeProposalService _changeProposalService;
+
+        /// <param name="logger"></param>
+        /// <param name="unitOfWork"></param>
+        /// <param name="configurationItemEditionService"></param>
         public ConfigurationItemEditionController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IConfigurationItemEditionService configurationItemEditionService)
+            IConfigurationItemEditionService configurationItemEditionService,
+            IChangeProposalService changeProposalService)
             : base(logger, unitOfWork)
         {
             _configurationItemEditionService = configurationItemEditionService
-                ?? throw new ArgumentNullException(nameof(configurationItemEditionService), "Cannot be null."); ;
+                ?? throw new ArgumentNullException(nameof(configurationItemEditionService), "Cannot be null."); 
+
+            _changeProposalService = changeProposalService
+                ?? throw new ArgumentNullException(nameof(changeProposalService), "Cannot be null.");
         }
 
         /// <summary>
         /// </summary>
         /// <param name="id">Id of the group item to manage editions for</param>
         /// <returns>View</returns>
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
-        //[RequireInGroupWithPermission(
-        //    Permission.ChangeProposalManageConfigurationItems,
-        //    "id",
-        //    ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Index(int id)
         {
@@ -77,8 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>view for creating new edition</returns>
         /// <param name="id">Id of the configuration item</param>
         [HttpGet]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult New(int id)
         {
@@ -107,8 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Override the base New action so we can add attributes to it.
         /// </summary>
         [HttpPost]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public override ActionResult New(ConfigurationItemEditionViewModel model)
         {
@@ -120,9 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the configuration item edition to update.</param>
         /// <returns>View to update the configuration item edition.</returns>
-        /// [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupEditionsPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(int id)
         {
@@ -134,8 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to update the configuration item edition with.</param>
         /// <returns>View model with the outcome of the update.</returns>
-        /// [RequireIsUserCustodianOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+         [RequireIsUserCustodianOrHoDOfGroupEditionsPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(ConfigurationItemEditionViewModel model)
         {
@@ -148,22 +150,45 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
         /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
         [HttpGet]
-        [RequireIsUserCustodianCanEditEditionPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.ConfigurationItemEditionId)]
-        [RequireIsUserHodOfGroupCanEditEditionPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupEditionsPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(
             "id",
             ResolverIdSource.ConfigurationItemEditionId)]
         public ActionResult AssociateChangeProposals(int id)
         {
+            // Get the configuration item edition.
             var configurationEditionItem = _configurationItemEditionService.Get(id);
 
-            return View(new ConfigurationItemEditionAssociatedChangeProposalViewModel()
+            // Get a list of Ids for change proposals that are already associated with this edition.
+            var associatedChangeProposals = _changeProposalService.GetChangeProposalsForEdition(id);
+
+            IEnumerable<int> associatedChangeProposalIds = associatedChangeProposals.Select(x => x.Id);
+
+            // Create viewmodel.
+            EditionChangeProposalsViewModel vm = new EditionChangeProposalsViewModel();
+
+            // Set properties on viewmodel.
+            vm.Id = configurationEditionItem.Id;
+            vm.ConfigurationItemId = configurationEditionItem.ConfigurationItem.Id;
+            vm.EditionName = configurationEditionItem.Name;
+
+            var changeProposals = GetChangeProposalCheckList(vm.ConfigurationItemId, vm.Id);
+            foreach (var cp in changeProposals)
             {
-                Id = configurationEditionItem.Id,
-                ConfigurationItemId = configurationEditionItem.ConfigurationItem.Id,
-                Name = configurationEditionItem.Name,
-                ChangeProposalsList = GetChangeProposalCheckList(configurationEditionItem.ConfigurationItem.Id, configurationEditionItem.Id),
-            });
+                EditionChangeProposalsItemViewModel item = new EditionChangeProposalsItemViewModel();
+
+                // Set the item (table row) properties.
+                item.Id = cp.Id;
+                item.ChangeProposalNumber = cp.ChangeProposalNumber;
+                item.ChangeProposalTitle = cp.Label;
+                item.Section = cp.DocumentSection;
+
+                // Set IsSelected true if this change proposal is already associated, otherwise false.
+                item.IsSelected = (associatedChangeProposalIds.Contains(item.Id));
+                vm.ChangeProposals.Add(item);
+            }
+
+            return View(vm);
         }
 
         /// <summary>
@@ -173,15 +198,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="command">The command the submit is being made with.</param>
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
-        [RequireIsUserCustodianCanEditEditionPermissionAttribute(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.ConfigurationItemEditionId)]
-        [RequireIsUserHodOfGroupCanEditEditionPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserCustodianOrHoDOfGroupEditionsPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id",ResolverIdSource.ConfigurationItemEditionId)]
-        public ActionResult AssociateChangeProposals(ConfigurationItemEditionAssociatedChangeProposalViewModel viewModel)
+        public ActionResult AssociateChangeProposals(EditionChangeProposalsViewModel viewModel)
         {
             List<int> checkedChangeProposalIds = new List<int>();
 
-            checkedChangeProposalIds = viewModel.ChangeProposalsList
-                .Where(changeProposal => changeProposal.Checked)
+            checkedChangeProposalIds = viewModel.ChangeProposals
+                .Where(changeProposal => changeProposal.IsSelected)
                 .Select(changeProposal => changeProposal.Id)
                 .ToList();
 
@@ -242,14 +266,7 @@ namespace Nato.Cms.App.Web.Controllers
                         changeProposal.Id)
                     .ToList();
 
-            List<string> sectionLetters = new List<string> { "F" };
-
-            var currentUser = GetCurrentUser();
-
-            if (currentUser.SuperUser || currentUser.IsNatoSupportStaff())
-            {
-                sectionLetters.AddRange(new List<string> { "G", "I" });
-            }
+            List<string> sectionLetters = new List<string> { "F", "G", "I" };
 
             return changeProposals
                 .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))

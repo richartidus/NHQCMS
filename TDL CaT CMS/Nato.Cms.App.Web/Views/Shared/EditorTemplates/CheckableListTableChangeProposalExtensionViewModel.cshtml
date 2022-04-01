@@ -1,0 +1,31 @@
+﻿@model Nato.Cms.App.Web.Models.CheckableListTableChangeProposalExtensionViewModel
+
+<tr>
+    <td>
+        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.Forced)
+        @Html.HiddenFor(model => model.ChangeProposalNumber)
+        @Html.ActionLink(Model.ChangeProposalNumber, "../Documents/Document", new { ID = Model.Id })
+    </td>
+    <td>
+        @Html.HiddenFor(model => model.Label)
+        @Html.DisplayFor(model => model.Label)
+    </td>
+    <td>
+        @Html.HiddenFor(model => model.DocumentSection)
+        @Html.DisplayFor(model => model.DocumentSection)
+    </td>
+    <td>
+        @if (Model.Forced)
+        {
+            @* Hidden for is required because disabled inputs don't submit. *@
+            @Html.HiddenFor(model => model.Checked, new { id = "hidden" + Model.Id })
+            @Html.CheckBoxFor(model => model.Checked, new { id="chk" + Model.Id, data_id = Model.Id, disabled = "disabled" })
+        }
+        else
+        {
+            @Html.CheckBoxFor(model => model.Checked, new { @class="associatedCheckbox", id="chk-" + Model.Id, data_id = Model.Id })
+            @Html.HiddenFor(model => model.Checked, new { @class="associatedHidden", id="hid-" + Model.Id, data_id=Model.Id })
+        }
+    </td>
+</tr>
