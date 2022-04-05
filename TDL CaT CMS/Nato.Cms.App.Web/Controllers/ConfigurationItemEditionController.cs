@@ -183,7 +183,7 @@ namespace Nato.Cms.App.Web.Controllers
                 item.ChangeProposalTitle = cp.Label;
                 item.Section = cp.DocumentSection;
 
-                // Set IsSelected true if this change proposal is already associated, otherwise false.
+                // Set IsSelected true if this change proposal is already associated, otherwise
                 item.IsSelected = (associatedChangeProposalIds.Contains(item.Id));
                 vm.ChangeProposals.Add(item);
             }
