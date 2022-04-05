@@ -19,5 +19,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         /// <param name="editionId">The Id of the ConfigurationItemEdition to retrieve ChangeProposals for.</param>
         /// <returns>A list of associated ChangeProposals.</returns>
         List<ChangeProposal> GetChangeProposalsForEdition(int editionId);
+
+        List<ChangeProposal> GetChangeProposalsForConfigurationItem(int configurationItemId);
     }
 }

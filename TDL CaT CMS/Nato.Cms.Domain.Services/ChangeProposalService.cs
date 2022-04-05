@@ -36,5 +36,14 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 .Where(changeProposal => changeProposal.EditionIncorporatedIn.Id == editionId)
                 .ToList();
         }
+
+        // Return a list of ChangeProposals that are valid options for the specified ConfigurationItem.
+        public List<ChangeProposal> GetChangeProposalsForConfigurationItem(int configurationItemId)
+        {
+            return Repository
+                .UnderlyingDbSet(true)
+                .Where(changeProposal => changeProposal.ConfigurationItem.Id == configurationItemId)
+                .ToList();
+        }
     }
 }
