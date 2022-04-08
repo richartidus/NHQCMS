@@ -319,7 +319,8 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentOwners = GetDocumentOwnersSelectList(configurationItem),
                 DocumentOwnerName = GetDocumentOwner(configurationItem),
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
-                Custodian = GetCustodian(configurationItem),
+                Custodian = configurationItem.Custodian.DisplayName,
+                CustodianName = GetCustodian(configurationItem),
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored,
                 CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
@@ -365,7 +366,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 return _userService.GetAll()
                     .Where(u => u.Id == configurationItem.Custodian.Id)
-                    .FirstOrDefault().FullName;
+                    .FirstOrDefault().DisplayName;
             } else
             {
                 IQueryable<Account> groupAccounts = _accountService
@@ -485,7 +486,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var user in users)
             {
-                selectList.Add(new SelectListItem { Value = user.Id.ToString(), Text = user.FullName });
+                selectList.Add(new SelectListItem { Value = user.Id.ToString(), Text = user.DisplayName });
             }
 
             return selectList;

@@ -103,8 +103,8 @@
 
                 <div class="dropdown">
 
-                    <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button">
-                        <span id="Custodian-dropdown-text" style="float: left;">@Model.Custodian</span>
+                    <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button" disabled>
+                        <span id="Custodian-dropdown-text" style="float: left;">@Model.CustodianName</span>
                         <span class="caret" style="float: right; margin-top: 0.5em"></span>
                     </button>
                     <ul id="custodian-Dropdown" aria-labelledby="Custodian-dropdown" class="dropdown-menu" role="menu">
@@ -147,6 +147,8 @@
 
         $(document).ready(function () {
             var documentOwners = @Html.Raw(Json.Encode(Model.DocumentOwners));
+            var custodians = @Html.Raw(Json.Encode(Model.Custodians));
+
 
             var selectedDocumentOwner = documentOwners.filter(
                 function (data) {
@@ -154,13 +156,25 @@
                 }
             )[0];
             console.log(documentOwners);
-            console.log("Selected Document Owner: " + selectedDocumentOwner.Value);
+            console.log("Selected Document Owner: " + selectedDocumentOwner.Text);
+
+            var selectedCustodian = custodians.filter(
+                function (data) {
+                    return data.Value == $('#Custodian-dropdown-text').text();
+                }
+            )[0];
+            console.log(custodians);
+            console.log(selectedCustodian);
 
             $('#DocumentOwner-dropdown-text').val(selectedDocumentOwner.Text);
+
+            
 
             $('#DocumentOwner-dropdown').on('click', function () {
                 $('#Custodian').val("");
                 $('#Custodian-dropdown-text').empty();
+
+                $('#Custodian-dropdown').prop('disabled', false);
             });
 
             $('#Custodian-dropdown').on('click', function () {
@@ -168,11 +182,12 @@
                 var documentOwner = $('#DocumentOwnerId').val();
                 console.log("New documentOwner: " + documentOwner);
 
-                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + selectedDocumentOwner.Value, function (data) {
+                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
                     
                     $('#custodian-Dropdown').empty();
+
                     data.forEach(user => $('#custodian-Dropdown')
-                        .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
+                        .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');assignText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
                 });
                 $('#DocumentOwnerId').val(documentOwner.split('|')[1]);
             });
@@ -180,13 +195,10 @@
 
         function assignValue(id) {
             $('#Custodian').val(id);
-
-            //line below temporary fix
-            document.getElementById('Custodian-dropdown-text').innerText = id
         }
 
         function assignText(text) {
-            document.getElementById('Custodian-dropdown-text').innerText = text;
+            $('#Custodian-dropdown-text').text(text);
         }
     </script>
 }

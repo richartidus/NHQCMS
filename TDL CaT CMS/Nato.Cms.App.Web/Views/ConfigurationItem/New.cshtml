@@ -91,12 +91,14 @@
 
         $(document).ready(function() {
             $("#create-form").submit(onFormSubmit);
+            $('#Custodian-dropdown').prop('disabled', true);
 
             $('#documentOwner').on('hidden.bs.dropdown', function () {
                 var documentOwner = $('#DocumentOwner').val();
                 $('#DocumentOwner').val(documentOwner.split('|')[1]);
                 $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
-                    
+
+                    $('#Custodian-dropdown').prop('disabled', false);
                     $('#custodian-Dropdown').empty();
                     data.forEach(user => $('#custodian-Dropdown')
                         .append('<li class="dropdown-item" role="presentation"><a onclick="assignCustodianId(' + user.Value + ');assignCustodianText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));

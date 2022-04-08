@@ -95,6 +95,9 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         [Required]
         public string DocumentOwnerName { get; set; }
 
+        [Required]
+        public string CustodianName { get; set; }
+
         /// <summary>
         /// Gets or sets the ID of the <see cref="DocumentOwnerId"/> responsible for the new item.
         /// </summary>
