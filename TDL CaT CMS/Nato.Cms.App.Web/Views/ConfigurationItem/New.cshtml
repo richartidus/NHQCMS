@@ -99,20 +99,18 @@
                     
                     $('#custodian-Dropdown').empty();
                     data.forEach(user => $('#custodian-Dropdown')
-                        .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
+                        .append('<li class="dropdown-item" role="presentation"><a onclick="assignCustodianId(' + user.Value + ');assignCustodianText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
                 });
             });
         });
         
-        function assignValue(id) {
-            document.getElementById('Custodian').value = id;
-
-            //line below temporary fix
-            document.getElementById('Custodian-dropdown-text').innerText = id
+        function assignCustodianId(id) {
+            $('#Custodian').val(id);
         }
 
-        function assignText(text) {
-            document.getElementById('Custodian-dropdown-text').innerText = text;
+        //this function needs to be added to the onclick event
+        function assignCustodianText(text) {
+            $('#Custodian-dropdown-text').text(text);
         }
 
         function onFormSubmit() {
