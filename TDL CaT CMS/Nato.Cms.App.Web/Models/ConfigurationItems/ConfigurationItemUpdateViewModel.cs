@@ -42,7 +42,6 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// Gets or sets the ID of the <see cref="Custodian"/> responsible for the new item.
         /// </summary>
         [Required]
-        [DisplayName("Custodian")]
         public string Custodian
         {
             get
@@ -53,38 +52,26 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
                 }
                 else
                 {
-                    return $"{CustodianId.ToString()}";
+                    return CustodianId.ToString();
                 }
             }
 
             set
             {
-                string[] parts = (value ?? string.Empty).Split('|');
-
-                int newCustodianId = -1;
-
-                if (parts.Length == 2)
-                {
-                    if (int.TryParse(parts[0], out newCustodianId))
-                    {
-                        CustodianId = newCustodianId;
-                    }
-                }
+                //CustodianId = System.Convert.ToInt32(value);
             }
         }
-
-       
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="CustodianId"/> responsible for the new item.
         /// </summary>
+        [DisplayName("Custodian")]
         public int CustodianId { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
         /// </summary>
         [Required]
-        [DisplayName("DocumentOwner")]
         public string DocumentOwner
         {
             get
@@ -101,14 +88,15 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
 
             set
             {
-                
-                DocumentOwnerId.ToString();
+                //DocumentOwnerId = System.Convert.ToInt32(value);
             }
         }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="DocumentOwnerId"/> responsible for the new item.
         /// </summary>
+        [Required]
+        [DisplayName("Document Owner")]
         public int DocumentOwnerId { get; set; }
 
         /// <summary>

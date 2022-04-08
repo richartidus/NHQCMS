@@ -8,11 +8,11 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
     /// </summary>
     public class ConfigurationItemListViewModel
     {
-        public ConfigurationItemListViewModel(Group group, IEnumerable<ConfigurationItemViewModel> configurationItems)
+        public ConfigurationItemListViewModel(Group group, IEnumerable<ConfigurationItemViewModel> configurationItems, bool canCreateNew)
         {
             GroupId = group.Id;
             GroupName = group.Name;
-            CanCreateNew = true;
+            CanCreateNew = canCreateNew;
             ConfigurationItems = configurationItems;
         }
 
