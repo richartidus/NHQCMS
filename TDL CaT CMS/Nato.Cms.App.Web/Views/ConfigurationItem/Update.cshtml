@@ -54,14 +54,14 @@
                     <div class="dropdown">
 
                         <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="DocumentOwner-dropdown" type="button">
-                            <span id="DocumentOwner-dropdown-text" style="float: left;">@Model.DocumentOwner</span>
+                            <span id="DocumentOwner-dropdown-text" style="float: left;">@Model.DocumentOwnerName</span>
                             <span class="caret" style="float: right; margin-top: 0.5em"></span>
                         </button>
                         <ul id="DocumentOwner-Dropdown" aria-labelledby="DocumentOwner-dropdown" class="dropdown-menu" role="menu">
                             @foreach(var owner in Model.DocumentOwners)
                             {
                                <li class="dropdown-item" role="presentation">
-                                   <a itemvalue="@owner.Value" onclick="document.getElementById('DocumentOwner-dropdown-text').innerText = this.innerText; document.getElementById('DocumentOwner').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@owner.Text </a>
+                                   <a itemvalue="@owner.Value" onclick="document.getElementById('DocumentOwner-dropdown-text').innerText = this.innerText; document.getElementById('DocumentOwnerId').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@owner.Text </a>
                                </li>
                             }
                         </ul>
@@ -99,7 +99,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.CustodianId, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.HiddenFor(model => model.CustodianId)
+                @Html.HiddenFor(model => model.Custodian)
 
                 <div class="dropdown">
 
@@ -147,27 +147,28 @@
 
         $(document).ready(function () {
             var documentOwners = @Html.Raw(Json.Encode(Model.DocumentOwners));
-            var custodians = @Html.Raw(Json.Encode(Model.Custodians));
-            console.log(custodians);
 
             var selectedDocumentOwner = documentOwners.filter(
                 function (data) {
                     return data.Text == $('#DocumentOwner-dropdown-text').text()
                 }
             )[0];
+            console.log(documentOwners);
+            console.log("Selected Document Owner: " + selectedDocumentOwner.Value);
 
-            $('#DocumentOwnerId').val(selectedDocumentOwner);
-
+            $('#DocumentOwner-dropdown-text').val(selectedDocumentOwner.Text);
 
             $('#DocumentOwner-dropdown').on('click', function () {
-                document.getElementById('CustodianId').value = "";
-                document.getElementById('Custodian-dropdown-text').textContent = '';
+                $('#Custodian').val("");
+                $('#Custodian-dropdown-text').empty();
             });
 
             $('#Custodian-dropdown').on('click', function () {
 
-                var documentOwner = $('#DocumentOwner').val();
-                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
+                var documentOwner = $('#DocumentOwnerId').val();
+                console.log("New documentOwner: " + documentOwner);
+
+                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + selectedDocumentOwner.Value, function (data) {
                     
                     $('#custodian-Dropdown').empty();
                     data.forEach(user => $('#custodian-Dropdown')
@@ -178,7 +179,7 @@
         });
 
         function assignValue(id) {
-            document.getElementById('CustodianId').value = id;
+            $('#Custodian').val(id);
 
             //line below temporary fix
             document.getElementById('Custodian-dropdown-text').innerText = id

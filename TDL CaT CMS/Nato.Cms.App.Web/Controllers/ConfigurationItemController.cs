@@ -308,19 +308,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(int id)
         {
             var configurationItem = _configurationItemService.Get(id);
+            
             var vm = new ConfigurationItemUpdateViewModel
-            {
-                Id = configurationItem.Id,
-                GroupId = configurationItem.Group.Id,
-                Name = configurationItem.Name,
-                Abbreviation = configurationItem.Abbreviation,
-                DocumentOwnerId = configurationItem.DocumentOwner.Id,
-                CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
-                Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
-                Sponsored = configurationItem.Sponsored
-            };
-
-            return View("Update", new ConfigurationItemUpdateViewModel
             {
                 Id = configurationItem.Id,
                 GroupId = configurationItem.Group.Id,
@@ -328,13 +317,16 @@ namespace Nato.Cms.App.Web.Controllers
                 Abbreviation = configurationItem.Abbreviation,
                 DocumentOwnerId = configurationItem.DocumentOwner == null ? 0 : configurationItem.DocumentOwner.Id,
                 DocumentOwners = GetDocumentOwnersSelectList(configurationItem),
-                DocumentOwner = GetDocumentOwner(configurationItem),
+                DocumentOwnerName = GetDocumentOwner(configurationItem),
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
                 Custodian = GetCustodian(configurationItem),
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored,
                 CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
-            });
+            };
+
+
+            return View("Update", vm);
         }
 
         private string GetDocumentOwner(ConfigurationItem configurationItem)
