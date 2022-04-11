@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 
                     if (!isCustodian)
                     {
-                        if (!currentUser.SuperUser)
+                        if (!(currentUser.SuperUser || currentUser.IsDLSS()))
                         {
                             filterContext.Result = GetAccessDeniedResult();
                         }
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 }
                 else
                 {
-                    if (!currentUser.SuperUser)
+                    if (!(currentUser.SuperUser || currentUser.IsDLSS()))
                     {
                         filterContext.Result = GetAccessDeniedResult();
                     }

@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 // Check the user is a hod.
                 if(!(currentUser.Id == account.UserId && account.Role.ToString() == Permission.HeadOfDelegation.ToString()))
                 {
-                    if (!currentUser.SuperUser)
+                    if (!(currentUser.SuperUser || currentUser.IsDLSS()))
                     {
                         filterContext.Result = GetAccessDeniedResult();
                     }

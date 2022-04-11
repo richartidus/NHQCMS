@@ -3,6 +3,7 @@ using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
+    [Bind(Include = "ChangeProposalNumber")]
     public class CheckableListTableChangeProposalExtensionViewModel : CheckableListTableViewModel
     {
         /// <summary>

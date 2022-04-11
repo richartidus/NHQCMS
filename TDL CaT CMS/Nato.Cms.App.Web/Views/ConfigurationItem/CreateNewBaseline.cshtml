@@ -1,26 +1,24 @@
-﻿@model Nato.Cms.App.Web.Models.ConfigurationItems.ConfigurationItemNewBaselineViewModel
+﻿@model Nato.Cms.App.Web.Models.BaselineChangeProposalsViewModel
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
-        @Html.HiddenFor(model => model.Id)
+        @Html.HiddenFor(model => model.ConfigurationItemId)
         @Html.HiddenFor(model => model.GroupId)
-        @Html.HiddenFor(model => model.ContainsProposed)
-
     <div class="form-horizontal">
         <div class="form-group">
-            @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
+            @Html.LabelFor(model => model.ConfigurationItemName, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.DisplayFor(model => model.Name, new { @class = "form-control" })
+                @Html.DisplayFor(model => model.ConfigurationItemName, new { @class = "form-control" })
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ProposedEditionName, new { @class = "control-label col-md-2" })
+            @Html.LabelFor(model => model.EditionName, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @Html.TextBoxFor(model => model.ProposedEditionName, new { @class = "form-control", @autofocus = "autofocus" })
+                @Html.TextBoxFor(model => model.EditionName, new { @class = "form-control", @autofocus = "autofocus" })
             </div>
         </div>
 
@@ -35,7 +33,27 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @Html.EditorFor(model => model.ChangeProposalsList)
+                    @for (int itemIndex = 0; itemIndex < Model.ChangeProposals.Count; itemIndex++)
+                    {
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(i => Model.ChangeProposals[itemIndex].Id)
+                                @Html.DisplayFor(i => Model.ChangeProposals[itemIndex].ChangeProposalNumber)
+                                @Html.HiddenFor(i => Model.ChangeProposals[itemIndex].ChangeProposalNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(i => Model.ChangeProposals[itemIndex].ChangeProposalTitle)
+                                @Html.HiddenFor(i => Model.ChangeProposals[itemIndex].ChangeProposalTitle)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(i => Model.ChangeProposals[itemIndex].Section)
+                                @Html.HiddenFor(i => Model.ChangeProposals[itemIndex].Section)
+                            </td>
+                            <td>
+                                @Html.CheckBoxFor(i => Model.ChangeProposals[itemIndex].IsSelected)
+                            </td>
+                        </tr>
+                    }
                 </tbody>
             </table>
         </div>
@@ -47,15 +65,7 @@
 
         <div class="form-group">
             <div class="col-md-3">
-                @if (Model.ContainsProposed)
-                {
-                    <input type="submit" name="command" value="Update" class="btn btn-primary" />
-                    <input type="submit" name="command" value="Complete" class="btn btn-primary" />
-                }
-                else
-                {
-                    <input type="submit" name="command" value="Create" class="btn btn-primary" />
-                }
+                <input type="submit" name="command" value="Submit" class="btn btn-primary" />
             </div>
         </div>
     </div>

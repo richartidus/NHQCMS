@@ -81,8 +81,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 bool IsHoD = false;
                 bool IsCustodianOfCI = false;
 
-                //check if custodianItem is not null
-                if (!currentUser.SuperUser)
+                if (!(currentUser.SuperUser || currentUser.IsDLSS()))
                 {
                     if (!(currentUser.Id == account.UserId && account.Role.ToString() == Permission.HeadOfDelegation.ToString()))
                     {

@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.ConfigurationItemEditions.ConfigurationItemEditionAssociatedChangeProposalViewModel
+﻿@model Nato.Cms.App.Web.Models.EditionChangeProposalsViewModel
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
@@ -10,9 +10,9 @@
 
         <div class="form-horizontal">
             <div class="form-group">
-                @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
+                @Html.LabelFor(model => model.EditionName, new { @class = "control-label col-md-2" })
                 <div class="col-md-3">
-                    @Html.DisplayFor(model => model.Name, new { @class = "form-control" })
+                    @Html.DisplayFor(model => model.EditionName, new { @class = "form-control" })
                 </div>
             </div>
 
@@ -27,7 +27,30 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @Html.EditorFor(model => model.ChangeProposalsList)
+                        @* Important to use the for syntax (not foreach) to get indexed controls to render with correct names. *@
+                        @* Rendered control names need to be in the correct format for the model binder to bind to properties  *@
+                        @* when we post back to the controller.                                                                *@
+                        @for (int itemIndex = 0; itemIndex < Model.ChangeProposals.Count; itemIndex++)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.HiddenFor(i => Model.ChangeProposals[itemIndex].Id)
+                                    @Html.DisplayFor(i => Model.ChangeProposals[itemIndex].ChangeProposalNumber)
+                                    @Html.HiddenFor(i => Model.ChangeProposals[itemIndex].ChangeProposalNumber)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(i => Model.ChangeProposals[itemIndex].ChangeProposalTitle)
+                                    @Html.HiddenFor(i => Model.ChangeProposals[itemIndex].ChangeProposalTitle)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(i => Model.ChangeProposals[itemIndex].Section)
+                                    @Html.HiddenFor(i => Model.ChangeProposals[itemIndex].Section)
+                                </td>
+                                <td>
+                                    @Html.CheckBoxFor(i => Model.ChangeProposals[itemIndex].IsSelected)
+                                </td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
@@ -36,7 +59,7 @@
             </div>
 
             @Html.ValidationSummary(false, "Unable to create New Baseline.", new { @class = "alert alert-danger" }, "strong")
-            @if (Model.ChangeProposalsList.Count() > 0) { 
+            @if (Model.ChangeProposals.Count() > 0) { 
             <div class="form-group">
                 <div class="col-md-3">
                     <input type="submit" name="command" value="Update" class="btn btn-primary" />

@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                 CustodianId = domainModel.DocumentOwner.Id,
                 GroupId = domainModel.Group.Id,
                 CustodianName = ConfigurationItemtitleNameAndCountry,
-                CanCreateNew = true,
+                CanCreateNew = currentUser.SuperUser || currentUser.IsDLSS(),
                 IsCurrentUserSuperUserOrNatoSupportStaff = currentUser.SuperUser || currentUser.IsNatoSupportStaff()
             };
 

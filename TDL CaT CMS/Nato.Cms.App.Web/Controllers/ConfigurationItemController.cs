@@ -94,6 +94,10 @@ namespace Nato.Cms.App.Web.Controllers
 
         private readonly INatoRankTitleService _natoRankTitleService;
 
+        private readonly IChangeProposalService _changeProposalService;
+
+        private readonly IConfigurationItemEditionService _configurationItemEditionService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="ConfigurationItemController"/> class.
         /// </summary>
@@ -128,6 +132,8 @@ namespace Nato.Cms.App.Web.Controllers
             INatoBodyService natoBodyService,
             ISupportStaffService supportStaffService,
             INatoRankTitleService natoRankTitleService,
+            IChangeProposalService changeProposalService,
+            IConfigurationItemEditionService configurationItemEditionService)
             ICommunityService communityService)
             : base(logger, unitOfWork)
         {
@@ -144,6 +150,8 @@ namespace Nato.Cms.App.Web.Controllers
             _supportStaffService = supportStaffService;
             _natoRankTitleService = natoRankTitleService;
             _communityService = communityService;
+            _changeProposalService = changeProposalService;
+            _configurationItemEditionService = configurationItemEditionService;
         }
         /// <summary>
         /// Returns view with list of configuration items for the group supplied.
@@ -257,7 +265,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the group to assoicate the <see cref="ConfigurationItem"/> with.</param>
         /// <returns>View containing the New form.</returns>
         [HttpGet]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserDLSSofGroupPermission(Permission.DLSSCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
@@ -276,7 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success, otherwise form with validation results.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireIsUserHodOfGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
+        [RequireIsUserDLSSofGroupPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar(nameof(ConfigurationItemNewViewModel.GroupId))]
         public ActionResult New(
             [Bind(Exclude = nameof(ConfigurationItemNewViewModel.Custodians))] ConfigurationItemNewViewModel submittedModel)
@@ -341,6 +349,16 @@ namespace Nato.Cms.App.Web.Controllers
             var documentOwner = "";
             if (configurationItem.DocumentOwner.Id != 0)
             {
+                Id = configurationItem.Id,
+                GroupId = configurationItem.Group.Id,
+                Name = configurationItem.Name,
+                Abbreviation = configurationItem.Abbreviation,
+                DocumentOwnerId = configurationItem.DocumentOwner.Id,
+                CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
+                Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
+                Sponsored = configurationItem.Sponsored,
+                CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
+            });
                 switch (configurationItem.DocumentOwner.Id)
                 {
                     case 107:
@@ -537,6 +555,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
         /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
+        /// A Baseline is a special case of ConfigurationItemEdition, with the CurrentBaseline field set to 1.
+        /// There should only be one Baseline for each ConfigurationItemEdition.
         [HttpGet]
         [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
@@ -544,28 +564,71 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var configurationItem = _configurationItemService.Get(id);
 
-            return View(new ConfigurationItemNewBaselineViewModel
+            // Get all ConfigurationItemEditions.
+            var baselines = _configurationItemEditionService.GetAll();
+
+            // Select the Baseline for the configurationItem we're working on.
+            var baseline = baselines.Where(b => (b.ConfigurationItem.Id == id) && b.CurrentBaseline).FirstOrDefault();
+
+            BaselineChangeProposalsViewModel vm = new BaselineChangeProposalsViewModel();
+
+            // Header properties
+            vm.ConfigurationItemId = configurationItem.Id;
+            vm.ConfigurationItemName = configurationItem.Name;
+            vm.GroupId = configurationItem.Group.Id;
+
+            if (baseline != null)
             {
-                Id = configurationItem.Id,
-                Abbreviation = configurationItem.Abbreviation,
-                Custodian = configurationItem.Custodian,
-                DocumentOwner = configurationItem.DocumentOwner,
-                Name = configurationItem.Name,
-                Sponsored = configurationItem.Sponsored,
-                GroupId = configurationItem.Group.Id,
-                ContainsProposed = configurationItem.Editions
-                        .Where(edition =>
-                            !edition.Archived &&
-                            edition.Status == EditionStatus.Proposal)
-                        .Any(),
-                ProposedEditionName = configurationItem.Editions
-                        .Where(edition =>
-                            !edition.Archived &&
-                            edition.Status == EditionStatus.Proposal)
-                        .FirstOrDefault()?
-                        .Name ?? string.Empty,
-                ChangeProposalsList = GetChangeProposalCheckList(configurationItem.Id),
-            });
+                // We're editing an existing baseline.
+                vm.EditionName = baseline.Name;
+
+                // Get all changeProposals for the current ConfigurationItem.
+                var changeProposals = _changeProposalService
+                    .GetChangeProposalsForConfigurationItem(id)
+                    .Where(cp => cp.CurrentSectionLetter() == "F" || cp.CurrentSectionLetter() == "G" || cp.CurrentSectionLetter() == "I")
+                    .OrderBy(cp => cp.DocumentNumber);
+
+                // Get the change proposals that are currently associated with the baseline/edition.
+                var baselineChangeProposals = _changeProposalService.GetChangeProposalsForEdition(baseline.Id);
+
+                // Get a list of associated change proposal IDs.
+                IEnumerable<int> associatedBaselineChangeProposalIds = baselineChangeProposals.Select(x => x.Id);
+
+                // Add a viewmodel for each change proposal, setting IsSelected where appropriate.
+                foreach (var cp in changeProposals)
+                {
+                    EditionChangeProposalsItemViewModel item = new EditionChangeProposalsItemViewModel();
+
+                    // Set the table row properties.
+                    item.Id = cp.Id;
+                    item.ChangeProposalNumber = cp.DocumentNumber;
+                    item.ChangeProposalTitle = cp.Title;
+                    item.Section = cp.CurrentSectionLetter();
+
+                    item.IsSelected = (associatedBaselineChangeProposalIds.Contains(item.Id));
+
+                    vm.ChangeProposals.Add(item);
+                }
+            }
+            else
+            {
+                var changeProposals = GetChangeProposalCheckList(id);
+
+                foreach(var cp in changeProposals)
+                {
+                    EditionChangeProposalsItemViewModel item = new EditionChangeProposalsItemViewModel();
+
+                    // Set the table row properties.
+                    item.Id = cp.Id;
+                    item.ChangeProposalNumber = cp.ChangeProposalNumber;
+                    item.ChangeProposalTitle = cp.Label;
+                    item.Section = cp.DocumentSection;
+
+                    vm.ChangeProposals.Add(item);
+                }
+            }
+
+            return View(vm);
         }
 
         /// <summary>
@@ -577,48 +640,42 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
-        public ActionResult CreateNewBaseline(ConfigurationItemNewBaselineViewModel viewModel, string command)
+        public ActionResult CreateNewBaseline(BaselineChangeProposalsViewModel viewModel, string command)
         {
-            ActionResult result = View(viewModel);
-
-            List<int> checkedChangeProposalIds = new List<int>();
-
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                viewModel.ChangeProposalsList = viewModel.ChangeProposalsList ?? new List<CheckableListTableChangeProposalExtensionViewModel>();
+                return View(viewModel);
+            }
+            else
+            {
+                // Get list of change proposals that were checked in the UI.
+                List<int> checkedChangeProposalIds = new List<int>();
 
-                checkedChangeProposalIds = viewModel.ChangeProposalsList
-                    .Where(changeProposal => changeProposal.Checked)
+                checkedChangeProposalIds = viewModel.ChangeProposals
+                    .Where(changeProposal => changeProposal.IsSelected)
                     .Select(changeProposal => changeProposal.Id)
                     .ToList();
 
-                if (command.ToLower() == "complete")
-                {
-                    if (checkedChangeProposalIds.Count == 0)
-                    {
-                        ModelState.AddModelError("noChangeProposals", "You must select at least 1 change proposal to be able to complete");
-                    }
-                }
-            }
-
-            if (ModelState.IsValid)
-            {
+                // Get the ConfigurationItemEdition we are operating on - must be not archived and must have status=Proposal.
                 ConfigurationItemEdition proposedConfigurationItemEdition = GetRepository<ConfigurationItemEdition>()
-                .UnderlyingDbSet()
-                .Where(configurationItemEdition =>
-                    configurationItemEdition.ConfigurationItem.Id == viewModel.Id &&
-                    !configurationItemEdition.Archived &&
-                    configurationItemEdition.Status == EditionStatus.Proposal)
-                .FirstOrDefault();
+                    .UnderlyingDbSet()
+                    .Where(configurationItemEdition =>
+                        configurationItemEdition.ConfigurationItem.Id == viewModel.Id &&
+                        !configurationItemEdition.Archived &&
+                        configurationItemEdition.Status == EditionStatus.Proposal)
+                    .FirstOrDefault();
 
                 if (proposedConfigurationItemEdition is null)
                 {
-                    ConfigurationItemEdition configurationItemEdition = new ConfigurationItemEdition(viewModel.ProposedEditionName)
+                    // ConfigurationItemEdition doesn't exist, create a new one.
+                    ConfigurationItemEdition configurationItemEdition = new ConfigurationItemEdition(viewModel.EditionName)
                     {
                         ConfigurationItem = GetRepository<ConfigurationItem>()
                             .Get(viewModel.Id),
-                        Status = EditionStatus.Proposal
+                        Status = EditionStatus.Proposal,
+                        CurrentBaseline = true
                     };
+
                     GetRepository<ConfigurationItemEdition>()
                         .Save(configurationItemEdition);
 
@@ -626,11 +683,27 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    proposedConfigurationItemEdition.Name = viewModel.ProposedEditionName;
+                    // It does exist, update the name.
+                    proposedConfigurationItemEdition.Name = viewModel.EditionName;
+                    proposedConfigurationItemEdition.CurrentBaseline = true;
                     GetRepository<ConfigurationItemEdition>()
                         .Save(proposedConfigurationItemEdition);
                 }
 
+                // Ensure there are no other ConfigurationItemEditions for the current ConfigurationItem which have CurrentBaseline set.
+                var otherConfigurationItemEditions = _configurationItemEditionService.Get()
+                    .Where(e => e.ConfigurationItem.Id == viewModel.Id && e.Id != proposedConfigurationItemEdition.Id && e.CurrentBaseline == true);
+
+                foreach (var cie in otherConfigurationItemEditions)
+                {
+                    cie.CurrentBaseline = false;
+                    GetRepository<ConfigurationItemEdition>()
+                        .Save(cie);
+                }
+
+
+                // Set the EditionIncorporatedIn field for each checked change proposal to the ConfigurationItemEdition
+                // we're working on.
                 foreach (int checkedChangeProposalId in checkedChangeProposalIds)
                 {
                     ChangeProposal changeProposal = GetRepository<ChangeProposal>()
@@ -640,6 +713,8 @@ namespace Nato.Cms.App.Web.Controllers
                         .Save(changeProposal);
                 }
 
+                // Get a list of ChangeProposals for the current ConfigurationItem which are NOT in the list
+                // of checked ChangeProposals.
                 List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
                     .UnderlyingDbSet()
                     .Where(changeProposal =>
@@ -648,6 +723,7 @@ namespace Nato.Cms.App.Web.Controllers
                         !checkedChangeProposalIds.Contains(changeProposal.Id))
                     .ToList();
 
+                // On each ChangeProposal set the EditionIncorporatedIn field to null i.e. clear association.
                 foreach (ChangeProposal changeProposal in changeProposals)
                 {
                     changeProposal.EditionIncorporatedIn = null;
@@ -655,39 +731,37 @@ namespace Nato.Cms.App.Web.Controllers
                         .Save(changeProposal);
                 }
 
-                if (command.ToLower() == "complete")
+                // Get SectionI.
+                Section sectionI = GetRepository<Section>()
+                    .UnderlyingDbSet()
+                    .Where(section =>
+                        section.Name == "I")
+                    .FirstOrDefault();
+
+                // Add the movement history.
+                foreach (int checkedChangeProposalId in checkedChangeProposalIds)
                 {
-                    Section sectionI = GetRepository<Section>()
-                        .UnderlyingDbSet()
-                        .Where(section =>
-                            section.Name == "I")
-                        .FirstOrDefault();
+                    var changeProposal = GetRepository<ChangeProposal>()
+                        .Get(checkedChangeProposalId);
+                    var section = GetRepository<Section>()
+                        .Get(sectionI.Id);
 
-                    foreach (int checkedChangeProposalId in checkedChangeProposalIds)
+                    Movement history = new Movement(changeProposal, section, null)
                     {
-                        var changeProposal = GetRepository<ChangeProposal>()
-                            .Get(checkedChangeProposalId);
-                        var section = GetRepository<Section>()
-                            .Get(sectionI.Id);
+                        MovedTime = DateTime.Now
+                    };
 
-                        Movement history = new Movement(changeProposal, section, null)
-                        {
-                            MovedTime = DateTime.Now
-                        };
-
-                        GetRepository<Movement>()
-                            .Save(history);
-                    }
-
-                    proposedConfigurationItemEdition.Status = EditionStatus.None;
-                    GetRepository<ConfigurationItemEdition>()
-                        .Save(proposedConfigurationItemEdition);
+                    GetRepository<Movement>()
+                        .Save(history);
                 }
 
-                result = RedirectToAction("Index", new { id = viewModel.GroupId });
-            }
+                // We set Status to Proposal above (line 440), why set it to None here?
+                // proposedConfigurationItemEdition.Status = EditionStatus.None;
+                GetRepository<ConfigurationItemEdition>()
+                    .Save(proposedConfigurationItemEdition);
 
-            return result;
+                return RedirectToAction("Index", new { id = viewModel.GroupId });
+            }
         }
 
         /// <summary>
@@ -723,14 +797,13 @@ namespace Nato.Cms.App.Web.Controllers
                         changeProposal.Id)
                     .ToList();
 
-            List<string> sectionLetters = new List<string> { "F" };
+            List<string> sectionLetters = new List<string> { "F" , "G", "I" };
 
-            var currentUser = GetCurrentUser();
-
-            if (currentUser.SuperUser || currentUser.IsNatoSupportStaff())
-            {
-                sectionLetters.AddRange(new List<string> { "G", "I" });
-            }
+            //var currentUser = GetCurrentUser();
+            //if (currentUser.SuperUser || currentUser.IsNatoSupportStaff())
+            //{
+            //    sectionLetters.AddRange(new List<string> { "G", "I" });
+            //}
 
             return changeProposals
                 .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))
@@ -917,8 +990,11 @@ namespace Nato.Cms.App.Web.Controllers
                 else
                 {
                     User currentUser = GetCurrentUser();
+
+                    // This query was using configurationItem.Group.Id as a criterion but configurationItem was null when creating
+                    // CIs as a HoD, causing an exception. Have removed the criterion.
                     List<Account> currentAccounts = groupAccounts
-                        .Where(account => account.GroupId == configurationItem.Group.Id && account.UserId == currentUser.Id)
+                        .Where(account => account.UserId == currentUser.Id)
                         .ToList();
 
                     foreach (Account currentAccount in currentAccounts)
@@ -951,7 +1027,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
             // Create ordered list broken down by NATO Working Structure type, Name and Account
-			NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
+            NatoWorkingStructureType currentType = NatoWorkingStructureType.Unknown;
             int currentId = -1;
 
             List<SelectListItem> selectList = new List<SelectListItem>();
@@ -1127,27 +1203,27 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(configurationItem => configurationItem.Custodian is null))
             {
 
-				IQueryable<Account> groupAccounts = _accountService
-					.GetAll()
-					.Where(account => account.GroupId == groupId)
-					.OrderBy(account => account.User.FirstName)
-					.ThenBy(account => account.User.LastName);
+                IQueryable<Account> groupAccounts = _accountService
+                    .GetAll()
+                    .Where(account => account.GroupId == groupId)
+                    .OrderBy(account => account.User.FirstName)
+                    .ThenBy(account => account.User.LastName);
 
-				var nationHoDAccounts = _nationService
-					.GetAll()
-					.Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
-					.OrderBy(nation => nation.Name)
+                var nationHoDAccounts = _nationService
+                    .GetAll()
+                    .Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
+                    .OrderBy(nation => nation.Name)
                     .Join(
-						groupAccounts,
-						nation => nation.Id,
-						groupAccount => groupAccount.User.Nationality.Id,
-						(nation, groupAccount) => new { nation, groupAccount })
-					.ToList();
+                        groupAccounts,
+                        nation => nation.Id,
+                        groupAccount => groupAccount.User.Nationality.Id,
+                        (nation, groupAccount) => new { nation, groupAccount })
+                    .ToList();
 
                 var defaultedHodAccount = nationHoDAccounts
-					.Where(nationAccount => nationAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
-					.Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
-					.FirstOrDefault();
+                    .Where(nationAccount => nationAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
+                    .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+                    .FirstOrDefault();
 
                 new ConfigurationItemUpdateViewModel
                 {
@@ -1159,11 +1235,11 @@ namespace Nato.Cms.App.Web.Controllers
                     CustodianId = configurationItem.Custodian == null ? 0 : defaultedHodAccount.Account.UserId,
                     Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                     Sponsored = configurationItem.Sponsored,
-                    CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id)
+                    CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
                 };
 
                 var HoDUserDefault = new User();
-				try
+                try
                 {
                     HoDUserDefault = _userService
                     .GetAll()
@@ -1172,17 +1248,16 @@ namespace Nato.Cms.App.Web.Controllers
 
                     configurationItem.Custodian = HoDUserDefault;
                 }
-				catch
-				{
-					configurationItem.Custodian = new User()
-					{
-						FirstName = "Unknown",
-						Nationality = new Nation(configurationItem.DocumentOwner.Name)
-					};
-				}
-			}
-
-            return new ConfigurationItemListViewModel(group, configurationItems
+                catch
+                {
+                    configurationItem.Custodian = new User()
+                    { 
+                        FirstName = "Unknown",
+                        Nationality = new Nation(configurationItem.DocumentOwner.Name)
+                    };
+                }
+            }
+            return new ConfigurationItemListViewModel(GetCurrentUser(), group, configurationItems
                 .Select(configurationItem => new ConfigurationItemViewModel
                 {
                     Id = configurationItem.Id,
@@ -1196,13 +1271,19 @@ namespace Nato.Cms.App.Web.Controllers
                             !edition.Archived &&
                             edition.Status == EditionStatus.Proposal)
                         .Any(),
-                    CanArchive = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
-                    CanCreateNewBaselines = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId),
-                    CanViewEditions = IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId)
+                    CanArchive = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem),
+                    CanCreateNewBaselines = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem),
+                    CanViewEditions = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(groupId, configurationItem)
                 }), IsDLSS());
         }
 
         private bool IsDLSS()
+        {
+            User user = GetCurrentUser();
+            return user.IsDLSS();
+        }
+
+        private bool IsSuperUser()
         {
             User user = GetCurrentUser();
             return user.SuperUser;
@@ -1210,22 +1291,19 @@ namespace Nato.Cms.App.Web.Controllers
 
         private bool IsCustodian(ConfigurationItem configurationItem)
         {
-            if ( configurationItem.Custodian != null)
-			{
+            if (configurationItem.Custodian != null)
+            {
                 return configurationItem.Custodian.Id == GetCurrentUser().Id ? true : false;
             }
             return false;
         }
 
-        private bool IsHoD(int groupId)
+        private bool IsHoD(int groupId, ConfigurationItem configurationItem)
         {
-            User currentUser = GetCurrentUser();
 
             List<int> natoWorkingStructureIds = GetCurrentUserHeadsOfDelegationNatoWorkingStructureIds(groupId);
 
-            return natoWorkingStructureIds.Contains(currentUser.Id);
+            return natoWorkingStructureIds.Contains(configurationItem.DocumentOwner.Id);
         }
     }
-
 }
-    
