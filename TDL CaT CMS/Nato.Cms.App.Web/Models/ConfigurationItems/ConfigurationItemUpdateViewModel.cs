@@ -91,11 +91,9 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
                 //DocumentOwnerId = System.Convert.ToInt32(value);
             }
         }
-
-        [Required]
+        
         public string DocumentOwnerName { get; set; }
 
-        [Required]
         public string CustodianName { get; set; }
 
         /// <summary>

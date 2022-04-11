@@ -71,6 +71,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly INationService _nationService;
 
+        private List<User> NatoNations;
+
+        private List<User> NatoBodies;
+
+        private List<User> SStaff;
+
         /// <summary>
         /// Service for interacting with <see cref="NatoAgency"/> entities.
         /// </summary>
@@ -460,20 +466,19 @@ namespace Nato.Cms.App.Web.Controllers
             switch (documentOwnerIdArray[0])
             {
                 case "nn":
-                    var nnUsers = _userService.GetAll().Where(x => x.Nationality.Id.ToString() == documentOwnerId).ToList();
-                    selectList = FilterCustodians(nnUsers);
+                    NatoNations = _userService.GetAll().Where(x => x.Nationality.Id.ToString() == documentOwnerId).ToList();
+                    selectList = FilterCustodians(NatoNations);
                     break;
 
                 case "nb":
-                    var nbUsers = _userService.GetAll().Where(x => x.AssociatedBody.Id.ToString() == documentOwnerId).ToList();
+                    NatoBodies = _userService.GetAll().Where(x => x.AssociatedBody.Id.ToString() == documentOwnerId).ToList();
 
-                    selectList = FilterCustodians(nbUsers);
+                    selectList = FilterCustodians(NatoBodies);
                     break;
-
+                    
                 case "ss":
-                    var ssUsers = _userService.GetAll().Where(x => x.AssociatedBody.Id.ToString() == documentOwnerId).ToList();
-
-                    selectList = FilterCustodians(ssUsers);
+                    SStaff = _userService.GetAll().Where(x => x.AssociatedBody.Id.ToString() == documentOwnerId).ToList();
+                    selectList = FilterCustodians(SStaff);
                     break;
             }
 
@@ -503,10 +508,10 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
-
+            
             ConfigurationItem configurationItem = _configurationItemService.Get(viewModel.Id);
 
-            //viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId, configurationItem);
+            viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId, configurationItem);
             ActionResult result = View("Update", viewModel);
 
             if (ModelState.IsValid)
@@ -523,7 +528,7 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelErrors(exception.ModelErrors);
                 }
             }
-
+                        
             return result;
         }
 
