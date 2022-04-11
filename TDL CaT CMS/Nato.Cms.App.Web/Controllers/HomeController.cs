@@ -44,6 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>The index view result.</returns>
         [HttpGet]
+        [Authorize]
         public ActionResult Index()
         {
             HomeGroupModel homeModel;
