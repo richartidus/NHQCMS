@@ -352,13 +352,13 @@ namespace Nato.Cms.App.Web.Controllers
                 switch (configurationItem.DocumentOwner.Id)
                 {
                     case 107:
-                        documentOwner = "ACO";
+                        documentOwner = configurationItem.DocumentOwner.Name;
                         break;
                     case 108:
-                        documentOwner = "ACT";
+                        documentOwner = configurationItem.DocumentOwner.Name;
                         break;
                     case 308:
-                        documentOwner = "DLS";
+                        documentOwner = configurationItem.DocumentOwner.Name;
                         break;
                     default:
 

@@ -156,16 +156,21 @@
                 documentOwner = $('#DocumentOwnerId').val();
             });
 
+            $('#custodian-Dropdown').click(function () {
+                checkValuesForUpdateBtn();
+            });
+
             $('#Custodian-dropdown').on('click', function () {
 
-                checkValuesForUpdateBtn();
                 $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
                     $('#custodian-Dropdown').empty();
                     data.forEach(user => $('#custodian-Dropdown')
                         .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');assignText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
 
+                    $('#DocumentOwnerId').val(documentOwner.split('|')[1]);
+                    checkValuesForUpdateBtn();
                 });
-                $('#DocumentOwnerId').val(documentOwner.split('|')[1]);
+                
             });
 
             $('form :input').change(function () {
@@ -173,14 +178,15 @@
                 ciAbbreviation = ($('#Abbreviation').val()) ? true : false;
                 checkValuesForUpdateBtn();
             });
+            checkValuesForUpdateBtn();
         });
 
         function checkValuesForUpdateBtn() {
             ciName = ($('#Name').val()) ? true : false;
             ciAbbreviation = ($('#Abbreviation').val()) ? true : false;
             var documentOwner = ($('#DocumentOwnerId').val()) ? true : false;
-            var custodian = ($('#CustodianId').val()) ? true : false;
-     
+            var custodian = ($('#CustodianId').val() > 0) ? true : false;
+
             var notAllPopulated = (!(ciName && ciAbbreviation && documentOwner && custodian)) ? true : false;
 
             $('#updateBtn').prop("disabled", notAllPopulated);
