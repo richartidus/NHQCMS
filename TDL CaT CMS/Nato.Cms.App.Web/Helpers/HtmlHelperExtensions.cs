@@ -41,6 +41,7 @@ namespace Nato.Cms.App.Web.Helpers
 
             if (selectedItem != string.Empty)
             {
+
                 defaultButtonText = selectList
                     .Where(item => item.Value == selectedItem)
                     .Select(item => item.Text)

@@ -127,7 +127,7 @@ jobs:
   - job: BuildSP
     displayName: Build - SharePoint Solution
     pool:
-      name: borwell Build Agents
+      name: SharePoint Build Agents
       demands: SharePoint
     
     steps:
@@ -211,6 +211,8 @@ jobs:
   - job: ArchiveEverything
     displayName: 'Archives Everything'
     dependsOn: [Documentation, BuildAndTest, BuildSP, BuildDMT]
+    pool:
+      vmImage: 'ubuntu-latest'
     steps:
     - task: DownloadBuildArtifacts@0
       inputs:

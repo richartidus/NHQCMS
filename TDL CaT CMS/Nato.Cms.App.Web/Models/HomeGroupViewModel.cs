@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Models
             foreach (var link in QuickLinks)
             {
                 domainModel.QuickLinks.Add(
-                    new HomeGroupLinkModel(link.Id)
+                    new HomeGroupLinkModel(link.Id.Value)
                     {
                         RedirectLink = link.RedirectLink,
                         DisplayText = link.DisplayText,

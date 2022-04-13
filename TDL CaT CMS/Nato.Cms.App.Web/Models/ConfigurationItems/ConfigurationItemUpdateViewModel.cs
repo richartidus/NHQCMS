@@ -2,7 +2,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.ConfigurationItems
 {
@@ -40,51 +39,74 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// Gets or sets the ID of the <see cref="Custodian"/> responsible for the new item.
         /// </summary>
         [Required]
-        [DisplayName("Custodian")]
         public string Custodian
         {
             get
             {
-                if (DocumentOwnerId == 0 || CustodianId == 0)
+                if (CustodianId == 0)
                 {
                     return string.Empty;
                 }
                 else
                 {
-                    return $"{DocumentOwnerId.ToString()}|{CustodianId.ToString()}";
+                    return CustodianId.ToString();
                 }
             }
 
             set
             {
-                string[] parts = (value ?? string.Empty).Split('|');
-
-                int newDocumentOwnerId = -1;
-                int newCustodianId = -1;
-
-                if (parts.Length == 2)
-                {
-                    if (int.TryParse(parts[0], out newDocumentOwnerId) && int.TryParse(parts[1], out newCustodianId))
-                    {
-                        DocumentOwnerId = newDocumentOwnerId;
-                        CustodianId = newCustodianId;
-                    }
-                }
+                //CustodianId = System.Convert.ToInt32(value);
             }
         }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
+        /// Gets or sets the ID of the <see cref="CustodianId"/> responsible for the new item.
         /// </summary>
+        [DisplayName("Custodian")]
         public int CustodianId { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
         /// </summary>
+        [Required]
+        public string DocumentOwner
+        {
+            get
+            {
+                if (DocumentOwnerId == 0)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return DocumentOwnerId.ToString();
+                }
+            }
+
+            set
+            {
+                //DocumentOwnerId = System.Convert.ToInt32(value);
+            }
+        }
+        
+        public string DocumentOwnerName { get; set; }
+
+        public string CustodianName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="DocumentOwnerId"/> responsible for the new item.
+        /// </summary>
+        [Required]
+        [DisplayName("Document Owner")]
         public int DocumentOwnerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of available document owners to select from.
+        /// </summary>
+        public SelectList DocumentOwners { get; set; }
 
         /// <summary>
         /// Gets or sets the list of available custodians to select from.

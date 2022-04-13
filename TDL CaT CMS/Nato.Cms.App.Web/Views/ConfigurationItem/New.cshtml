@@ -11,52 +11,71 @@
         @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.GroupId)
 
-        <div class="form-horizontal">
-            @Html.ValidationSummary(true, "Unable to create Configuration Item.", new { @class = "alert alert-danger" }, "strong")
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "Unable to create Configuration Item.", new { @class = "alert alert-danger" }, "strong")
 
-            <div class="form-group">
-                @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
-                <div class="col-md-3">
-                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", autofocus = "autofocus" })
-                    @Html.ValidationMessageFor(model => model.Name)
-                </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.Name, new { @class = "form-control", autofocus = "autofocus" })
+                @Html.ValidationMessageFor(model => model.Name)
             </div>
+        </div>
 
-            <div class="form-group">
-                @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
-                <div class="col-md-3">
-                    @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.Abbreviation)
-                </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Abbreviation)
             </div>
+        </div>
 
-            <div class="form-group">
-                @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
-                <div class="col-md-3">
-                    @Html.HiddenFor(model => model.Custodian)
-                    @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
-                    @Html.ValidationMessageFor(model => model.Custodian)
-                </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.DocumentOwnerId, new { @class = "control-label col-md-2" })
+            <div class="col-md-3" id="documentOwner">
+                @Html.HiddenFor(model => model.DocumentOwner)
+                @Html.BootstrapDropDownListFor("DocumentOwner", Model.DocumentOwners, Model.DocumentOwner)
+                @Html.ValidationMessageFor(model => model.DocumentOwner)
             </div>
+        </div>        
+        <div class="form-group">
+            @Html.LabelFor(model => model.CustodianId, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.HiddenFor(model => model.Custodian)
 
-            <div class="form-group">
-                <div class="col-md-offset-2 col-md-3">
-                    <div class="checkbox">
-                        <label>
-                            @Html.CheckBoxFor(model => model.Sponsored)
-                            @Html.DisplayNameFor(model => model.Sponsored)
-                        </label>
-                        @Html.ValidationMessageFor(model => model.Sponsored)
-                    </div>
+                <div class="dropdown">
+
+                    <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button">
+                        <span id="Custodian-dropdown-text" style="float: left;"></span>
+                        <span class="caret" style="float: right; margin-top: 0.5em"></span>
+                    </button>
+                    <ul id="custodian-Dropdown" aria-labelledby="Custodian-dropdown" class="dropdown-menu" role="menu">
+                    </ul>
+
                 </div>
-            </div>
 
-            <div class="form-group">
-                <div class="col-md-offset-2 col-md-3">
-                    <button type="submit" class="btn btn-primary" data-initial="Create">Create</button>
+                @Html.ValidationMessageFor(model => model.Custodian)
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-3">
+                <div class="checkbox">
+                    <label>
+                        @Html.CheckBoxFor(model => model.Sponsored)
+                        @Html.DisplayNameFor(model => model.Sponsored)
+                    </label>
+                    @Html.ValidationMessageFor(model => model.Sponsored)
                 </div>
             </div>
         </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-3">
+                <button id="submitBtn" type="submit" class="btn btn-primary" data-initial="Create" disabled="disabled">Create</button>
+            </div>
+        </div>
+    </div>
     }
 
     <div>
@@ -68,12 +87,63 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script type="text/javascript">
-        $(document).ready(function() {
+
+        var ciName;
+        var ciAbbreviation;
+
+
+        $(document).ready(function () {
             $("#create-form").submit(onFormSubmit);
+            $('#Custodian-dropdown').prop('disabled', true);
+
+            $('#documentOwner').on('hidden.bs.dropdown', function () {
+                $('#Custodian-dropdown-text').empty();
+                var documentOwner = $('#DocumentOwner').val();
+                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
+                    $('#custodian-Dropdown').empty();
+                    $('#Custodian').val("");
+
+                    $('#Custodian-dropdown').prop('disabled', false);
+                    checkValuesForSubmitBtn();
+                    data.forEach(user => $('#custodian-Dropdown')
+                        .append('<li class="dropdown-item" role="presentation"><a onclick="assignCustodianId(' + user.Value + ');assignCustodianText(\'' + user.Text + '\');checkValuesForSubmitBtn();" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
+
+                    $('#DocumentOwner').val(documentOwner.split('|')[1]);
+                });
+            });
+
+            $('form :input').change(function () {
+                ciName = ($('#Name').val()) ? true : false;
+                ciAbbreviation = ($('#Abbreviation').val()) ? true : false;
+                console.log(ciName, ciAbbreviation);
+                checkValuesForSubmitBtn();
+            });
+
         });
+
+        function checkValuesForSubmitBtn() {
+            ciName = ($('#Name').val()) ? true : false;
+            ciAbbreviation = ($('#Abbreviation').val()) ? true : false;
+            var documentOwner = ($('#DocumentOwner').val()) ? true : false;
+            var custodian = ($('#Custodian').val()) ? true : false;
+            console.log(ciName, ciAbbreviation, documentOwner, custodian);
+            var notAllPopulated = (!(ciName && ciAbbreviation && documentOwner && custodian)) ? true : false;
+
+            $('#submitBtn').prop("disabled", notAllPopulated);
+        }
+        
+        function assignCustodianId(id) {
+            $('#Custodian').val(id);
+        }
+
+        function assignCustodianText(text) {
+            $('#Custodian-dropdown-text').text(text);
+        }
+
 
         function onFormSubmit() {
             /// <summary>Checks if the form is valid and shows a loading button if necessary.</summary>
+            
 
             var submittedForm = $(this);
             if (inputHelpers.formIsValid(submittedForm)) {
@@ -81,5 +151,7 @@
                 inputHelpers.setButtonProcessingState(submitButton, true);
             }
         }
+
+        
     </script>
 }

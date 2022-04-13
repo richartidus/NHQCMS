@@ -44,18 +44,58 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Custodian, new { @class = "control-label col-md-2" })
+            @Html.LabelFor(model => model.DocumentOwnerId, new { @class = "control-label col-md-2" })
             <div class="col-md-3">
-                @if (Model.CanUpdate || Model.Custodian == "")
+                @if (Model.CanUpdate)
                 {
-                    @Html.HiddenFor(model => model.Custodian)
-                    @Html.BootstrapDropDownListFor("Custodian", Model.Custodians, Model.Custodian)
-                    @Html.ValidationMessageFor(model => model.Custodian)
+                    @Html.HiddenFor(model => model.DocumentOwnerId)
+                    
+                    <div class="dropdown">
+
+                        <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="DocumentOwner-dropdown" type="button">
+                            <span id="DocumentOwner-dropdown-text" style="float: left;">@Model.DocumentOwnerName</span>
+                            <span class="caret" style="float: right; margin-top: 0.5em"></span>
+                        </button>
+                        <ul id="DocumentOwner-Dropdown" aria-labelledby="DocumentOwner-dropdown" class="dropdown-menu" role="menu">
+                            @foreach(var owner in Model.DocumentOwners)
+                            {
+                               <li class="dropdown-item" role="presentation">
+                                   <a itemvalue="@owner.Value" onclick="document.getElementById('DocumentOwner-dropdown-text').innerText = this.innerText; document.getElementById('DocumentOwnerId').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@owner.Text </a>
+                               </li>
+                            }
+                        </ul>
+
+                    </div>
+
+
+
+
+                    @Html.ValidationMessageFor(model => model.DocumentOwner)
                 }
                 else
                 {
-                    @Model.Custodian
+                    @Model.DocumentOwner
                 }
+            </div>
+        </div>
+        
+        <div class="form-group">
+            @Html.LabelFor(model => model.CustodianId, new { @class = "control-label col-md-2" })
+            <div class="col-md-3">
+                @Html.HiddenFor(model => model.CustodianId)
+
+                <div class="dropdown">
+
+                    <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button" disabled>
+                        <span id="Custodian-dropdown-text" style="float: left;">@Model.CustodianName</span>
+                        <span class="caret" style="float: right; margin-top: 0.5em"></span>
+                    </button>
+                    <ul id="custodian-Dropdown" aria-labelledby="Custodian-dropdown" class="dropdown-menu" role="menu">
+                    </ul>
+
+                </div>
+
+                @Html.ValidationMessageFor(model => model.Custodian)
             </div>
         </div>
 
@@ -75,7 +115,7 @@
             <div class="col-md-offset-2 col-md-3">
                 @if (Model.CanUpdate || Model.Custodian == "")
                 {
-                    <input type="submit" value="Update" class="btn btn-primary" />
+                    <input id="updateBtn" type="submit" value="Update" class="btn btn-primary" />
                 }
             </div>
         </div>
@@ -86,4 +126,72 @@
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+    <script type="text/javascript">
+        var ciName;
+        var ciAbbreviation;
+
+        $(document).ready(function () {
+            var documentOwners = @Html.Raw(Json.Encode(Model.DocumentOwners));
+
+            var documentOwner;
+
+            var selectedDocumentOwner = documentOwners.filter(
+                function (data) {
+                    return data.Text == $('#DocumentOwner-dropdown-text').text()
+                }
+            )[0];
+
+            $('#DocumentOwner-dropdown-text').val(selectedDocumentOwner.Text);
+
+            $('#DocumentOwner-dropdown').on('click', function () {
+                $('#CustodianId').val("");
+                $('#Custodian-dropdown-text').empty();
+
+                $('#Custodian-dropdown').prop('disabled', false);
+                documentOwner = $('#DocumentOwnerId').val();
+                checkValuesForUpdateBtn();
+            });
+
+            $('#DocumentOwner-Dropdown li').click(function () {
+                documentOwner = $('#DocumentOwnerId').val();
+            });
+
+            $('#Custodian-dropdown').on('click', function () {
+
+                checkValuesForUpdateBtn();
+                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
+                    $('#custodian-Dropdown').empty();
+                    data.forEach(user => $('#custodian-Dropdown')
+                        .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');assignText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
+
+                });
+                $('#DocumentOwnerId').val(documentOwner.split('|')[1]);
+            });
+
+            $('form :input').change(function () {
+                ciName = ($('#Name').val()) ? true : false;
+                ciAbbreviation = ($('#Abbreviation').val()) ? true : false;
+                checkValuesForUpdateBtn();
+            });
+        });
+
+        function checkValuesForUpdateBtn() {
+            ciName = ($('#Name').val()) ? true : false;
+            ciAbbreviation = ($('#Abbreviation').val()) ? true : false;
+            var documentOwner = ($('#DocumentOwnerId').val()) ? true : false;
+            var custodian = ($('#CustodianId').val()) ? true : false;
+     
+            var notAllPopulated = (!(ciName && ciAbbreviation && documentOwner && custodian)) ? true : false;
+
+            $('#updateBtn').prop("disabled", notAllPopulated);
+        }
+
+        function assignValue(id) {
+            $('#CustodianId').val(id);
+        }
+
+        function assignText(text) {
+            $('#Custodian-dropdown-text').text(text);
+        }
+    </script>
 }

@@ -37,6 +37,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly GroupService _groupService;
 
         /// <summary>
+        /// Service for interacting with <see cref="CommunityService"/> entities.
+        /// </summary>
+        private readonly ICommunityService _communityService;
+
+        /// <summary>
         /// Service for interacting with <see cref="DocumentOwner"/> entities.
         /// </summary>
         private readonly DocumentOwnerService<DocumentOwner> _documentOwnerService;
@@ -66,11 +71,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly INationService _nationService;
 
+        private List<User> NatoNations;
+
+        private List<User> NatoBodies;
+
+        private List<User> SStaff;
+
         /// <summary>
         /// Service for interacting with <see cref="NatoAgency"/> entities.
         /// </summary>
         private readonly INatoAgencyService _natoAgencyService;
-
+        
         /// <summary>
         /// Service for interacting with <see cref="NatoBody"/> entities.
         /// </summary>
@@ -105,6 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="natoBodyService">Service for interacting with <see cref="NatoBody"/> entities.</param>
         /// <param name="supportStaffService">Service for interacting with <see cref="SupportStaff"/> entities.</param>
         /// <param name="natoRankTitleService">Service for interacting with <see cref="NatoRankTitle"/> entities.</param>
+        /// <param name="communityService">Service for interacting with <see cref="Community"/> entities.</param>
         public ConfigurationItemController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -121,7 +133,8 @@ namespace Nato.Cms.App.Web.Controllers
             ISupportStaffService supportStaffService,
             INatoRankTitleService natoRankTitleService,
             IChangeProposalService changeProposalService,
-            IConfigurationItemEditionService configurationItemEditionService)
+            IConfigurationItemEditionService configurationItemEditionService,
+            ICommunityService communityService)
             : base(logger, unitOfWork)
         {
             _configurationItemService = configurationItemService;
@@ -136,6 +149,7 @@ namespace Nato.Cms.App.Web.Controllers
             _natoBodyService = natoBodyService;
             _supportStaffService = supportStaffService;
             _natoRankTitleService = natoRankTitleService;
+            _communityService = communityService;
             _changeProposalService = changeProposalService;
             _configurationItemEditionService = configurationItemEditionService;
         }
@@ -258,7 +272,8 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", new ConfigurationItemNewViewModel
             {
                 GroupId = id,
-                Custodians = GetCustodiansSelectList(id)
+                Custodians = GetCustodiansSelectList(id),
+                DocumentOwners = GetDocumentOwnersSelectList()
             });
         }
 
@@ -307,30 +322,185 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(int id)
         {
             var configurationItem = _configurationItemService.Get(id);
+            
             var vm = new ConfigurationItemUpdateViewModel
             {
                 Id = configurationItem.Id,
                 GroupId = configurationItem.Group.Id,
                 Name = configurationItem.Name,
                 Abbreviation = configurationItem.Abbreviation,
-                DocumentOwnerId = configurationItem.DocumentOwner.Id,
+                DocumentOwnerId = configurationItem.DocumentOwner == null ? 0 : configurationItem.DocumentOwner.Id,
+                DocumentOwners = GetDocumentOwnersSelectList(configurationItem),
+                DocumentOwnerName = GetDocumentOwner(configurationItem),
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
-                Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
-                Sponsored = configurationItem.Sponsored
-            };
-
-            return View("Update", new ConfigurationItemUpdateViewModel
-            {
-                Id = configurationItem.Id,
-                GroupId = configurationItem.Group.Id,
-                Name = configurationItem.Name,
-                Abbreviation = configurationItem.Abbreviation,
-                DocumentOwnerId = configurationItem.DocumentOwner.Id,
-                CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
+                Custodian = configurationItem.Custodian == null ? "Unknown" : configurationItem.Custodian.DisplayName,
+                CustodianName = configurationItem.Custodian == null ? "Unknown" : GetCustodian(configurationItem),
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored,
-                CanUpdate = IsSuperUser() || IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
-            });
+                CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)
+            };
+
+
+            return View("Update", vm);
+        }
+
+        private string GetDocumentOwner(ConfigurationItem configurationItem)
+        {
+            var documentOwner = "";
+            if (configurationItem.DocumentOwner.Id != 0)
+            {
+                switch (configurationItem.DocumentOwner.Id)
+                {
+                    case 107:
+                        documentOwner = "ACO";
+                        break;
+                    case 108:
+                        documentOwner = "ACT";
+                        break;
+                    case 308:
+                        documentOwner = "DLS";
+                        break;
+                    default:
+
+                        documentOwner = _nationService.GetAll()
+                            .Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
+                            .FirstOrDefault()
+                            .Name;
+                        break;
+                }
+            }
+
+            return documentOwner;
+        }
+
+        private string GetCustodian(ConfigurationItem configurationItem)
+        {
+
+            if (configurationItem.Custodian != null && configurationItem.Custodian.Id != 0)
+            {
+                return _userService.GetAll()
+                    .Where(u => u.Id == configurationItem.Custodian.Id)
+                    .FirstOrDefault().DisplayName;
+            } else
+            {
+                IQueryable<Account> groupAccounts = _accountService
+                    .GetAll()
+                    .Where(account => account.GroupId == configurationItem.Group.Id);
+
+                var nationHoDAccounts = _nationService
+                    .GetAll()
+                    .Where(nation => nation.Id == configurationItem.DocumentOwner.Id)
+                    .Join(
+                        groupAccounts,
+                        nation => nation.Id,
+                        groupAccount => groupAccount.User.Nationality.Id,
+                        (nation, groupAccount) => new { nation, groupAccount })
+                    .ToList();
+
+                return nationHoDAccounts
+                    .Where(nationAccount => nationAccount.groupAccount.Role == AccountRole.HeadOfDelegation)
+                    .Select(nationAccount => new NatoWorkingStructureAccount(nationAccount.nation, nationAccount.groupAccount))
+                    .FirstOrDefault().TitleNameAndCountry.ToString();
+            }
+        }
+
+        private SelectList GetDocumentOwnersSelectList(ConfigurationItem configurationItem = null)
+        {
+            
+            var communityNations = _communityService
+                .GetAll()
+                .Where(community => community.Abbreviation == "NATO")
+                .FirstOrDefault()
+                .Nations;
+
+            var natoBodyAccounts = _natoBodyService
+                 .GetAll()
+                 .Where(natoBody => natoBody.Name == "Allied Command Operations" || natoBody.Name == "Allied Command Transformation")
+                 .OrderBy(natoBody => natoBody.Name)
+                 .ToList();
+
+            // Retrieve all the accounts with associated support staff
+            var supportStaffAccounts = _supportStaffService
+                .GetAll()
+                .Where(supportStaff => supportStaff.Name == "Data Link Support Staff")
+                .OrderBy(supportStaff => supportStaff.Name)
+                .ToList();
+
+            List<SelectListItem> selectList = new List<SelectListItem>();
+
+            foreach(var nation in communityNations)
+            {
+
+                selectList.Add(new SelectListItem() { Value = "nn|" + nation.Id.ToString(), Text = nation.Name, Selected = configurationItem != null && configurationItem.DocumentOwner.Id == nation.Id ? true : false });
+            }
+
+            foreach(var natoBody in natoBodyAccounts)
+            {
+                selectList.Add(new SelectListItem() { Value = "nb|" + natoBody.Id.ToString(), Text = natoBody.Name, Selected = configurationItem != null && configurationItem.DocumentOwner.Id == natoBody.Id ? true : false });
+            }
+
+            foreach (var staff in supportStaffAccounts)
+            {
+                selectList.Add(new SelectListItem() { Value = "ss|" + staff.Id.ToString(), Text = staff.Name, Selected = configurationItem != null && configurationItem.DocumentOwner.Id == staff.Id ? true : false });
+            }
+            
+            if(configurationItem != null)
+            {
+                foreach(var item in selectList)
+                {
+                    if (item.Value == "nn|" + configurationItem.Id || item.Value == "nb|" + configurationItem.Id || item.Value == "ss|" + configurationItem.Id)
+                    {
+                        item.Selected = true;
+                    }
+                }
+            }
+
+            return new SelectList(
+                selectList,
+                "Value",
+                "Text");
+        }
+
+        [HttpGet]
+        public JsonResult CustodiansForDocumentOwner(string documentOwnerId)
+        {
+            var documentOwnerIdArray = documentOwnerId.Split('|');
+
+            documentOwnerId = documentOwnerIdArray[1];
+            List<SelectListItem> selectList = new List<SelectListItem>();
+            
+            switch (documentOwnerIdArray[0])
+            {
+                case "nn":
+                    NatoNations = _userService.GetAll().Where(x => x.Nationality.Id.ToString() == documentOwnerId).ToList();
+                    selectList = FilterCustodians(NatoNations);
+                    break;
+
+                case "nb":
+                    NatoBodies = _userService.GetAll().Where(x => x.AssociatedBody.Id.ToString() == documentOwnerId).ToList();
+
+                    selectList = FilterCustodians(NatoBodies);
+                    break;
+                    
+                case "ss":
+                    SStaff = _userService.GetAll().Where(x => x.AssociatedBody.Id.ToString() == documentOwnerId).ToList();
+                    selectList = FilterCustodians(SStaff);
+                    break;
+            }
+
+            return Json(selectList, JsonRequestBehavior.AllowGet);
+        }
+
+        private List<SelectListItem> FilterCustodians(List<User> users)
+        {
+            List<SelectListItem> selectList = new List<SelectListItem>();
+
+            foreach (var user in users)
+            {
+                selectList.Add(new SelectListItem { Value = user.Id.ToString(), Text = user.DisplayName });
+            }
+
+            return selectList;
         }
 
         /// <summary>
@@ -344,7 +514,7 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar(nameof(ConfigurationItemUpdateViewModel.Id), ResolverIdSource.ConfigurationItemId)]
         public ActionResult Update(ConfigurationItemUpdateViewModel viewModel)
         {
-
+            
             ConfigurationItem configurationItem = _configurationItemService.Get(viewModel.Id);
 
             viewModel.Custodians = GetCustodiansSelectList(viewModel.GroupId, configurationItem);
@@ -364,7 +534,7 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelErrors(exception.ModelErrors);
                 }
             }
-
+                        
             return result;
         }
 
