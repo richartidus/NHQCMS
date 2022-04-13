@@ -44,6 +44,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         /// </summary>
         private Mock<IConfigurationItemEditionService> _configurationItemEditionService;
 
+        private Mock<IChangeProposalService> _changeProposalService;
+
+
         /// <summary>
         /// Initilises the sample data for
         /// </summary>
@@ -66,6 +69,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             PopulateSampleConfigurationItemRepository();
             PopulateSampleConfigurationItemEditionRepository();
             _configurationItemEditionService = new Mock<IConfigurationItemEditionService>();
+            _changeProposalService = new Mock<IChangeProposalService>();
         }
 
         /// <summary>
@@ -78,7 +82,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object,
-                _configurationItemEditionService.Object);
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
 
             // act
             var view = controller.New(1) as ViewResult;
@@ -104,7 +109,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object,
-                _configurationItemEditionService.Object);
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
 
             var returnedAction = controller.New(viewModel);
 
@@ -122,7 +128,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object,
-                _configurationItemEditionService.Object);
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
@@ -142,7 +149,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object,
-                _configurationItemEditionService.Object);
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
@@ -161,7 +169,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object,
-                _configurationItemEditionService.Object);
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
@@ -179,7 +188,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object,
-                _configurationItemEditionService.Object);
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -207,7 +217,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
                 mockUnitOfWork.Object,
-                _configurationItemEditionService.Object);
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 
