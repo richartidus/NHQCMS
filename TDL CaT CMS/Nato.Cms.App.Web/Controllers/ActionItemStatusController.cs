@@ -586,8 +586,6 @@ namespace Nato.Cms.App.Web.Controllers
                     .OrderBy(recordActionItem => recordActionItem.Number);
             }
 
-            Logger.Trace($"In GetAllActionItemsForGivenMeeting; meeting Id = {meeting.Id}");
-
             return actionItemsForMeeting;
         }
 
