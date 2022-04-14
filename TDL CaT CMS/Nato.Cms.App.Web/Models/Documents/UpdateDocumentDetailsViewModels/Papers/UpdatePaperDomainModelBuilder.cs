@@ -50,14 +50,13 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels.Pape
             var paper = UnitOfWork.GetRepository<Paper>().Get(_paperViewModel.DocumentId);
             var revision = paper.Revisions.FirstOrDefault(paperRevision => paperRevision.Id == _paperViewModel.RevisionId);
 
-            if (paper.OnlyContainsDrafts)
-            {
-                paper.Title = _paperViewModel.Title;
-            }
+            // Set the title of the new document.
+            paper.Title = _paperViewModel.Title;
 
             revision.Classification = UnitOfWork.GetRepository<Classification>().Get(_paperViewModel.Classification.ClassificationId.Value);
             revision.Releasability = ReleasabilityMembersHelper
             .DetermineReleasabilityFromViewModel(_paperViewModel.Releasability.ReleasabilityId, _paperViewModel.Releasability.OriginatorsChoiceMembers);
+            revision.Title = _paperViewModel.Title;
 
             return paper;
         }

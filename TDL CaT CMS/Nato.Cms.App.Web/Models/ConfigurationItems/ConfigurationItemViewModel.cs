@@ -1,4 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
+using System.ComponentModel;
 
 namespace Nato.Cms.App.Web.Models.ConfigurationItems
 {
@@ -23,13 +25,39 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         public string Abbreviation { get; set; }
 
         /// <summary>
-        /// Gets or sets the name of <see cref="ConfigurationItem.Custodian"/>.
+        /// Gets or sets the name of <see cref="Custodian"/>.
         /// </summary>
-        public string Custodian { get; set; }
+        public User Custodian { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of <see cref="ConfigurationItem.DocumentOwner"/>.
+        /// </summary>
+        [DisplayName("Document Owner")]
+        public DocumentOwner DocumentOwner { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this is a sponsored item.
         /// </summary>
         public bool Sponsored { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can create a new baseline.
+        /// </summary>
+        public bool CanCreateNewBaselines { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the configuration item contains a proposed baseline edition.
+        /// </summary>
+        public bool ContainsProposed { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can archive
+        /// </summary>
+        public bool CanArchive { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user can archive
+        /// </summary>
+        public bool CanViewEditions { get; set; }
     }
 }

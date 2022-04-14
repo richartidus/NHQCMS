@@ -32,13 +32,76 @@ namespace Nato.Cms.App.Web.Models.ConfigurationItems
         /// </summary>
         [Required]
         public int GroupId { get; set; }
+        
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="Custodian"/> responsible for the new item.
+        /// </summary>
+        [Required]
+        public string Custodian
+        {
+            get
+            {
+                if (CustodianId == 0)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return CustodianId.ToString();
+                }
+            }
+
+            set
+            {
+                CustodianId = System.Convert.ToInt32(value);
+            }
+        }
+
+
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="CustodianId"/> responsible for the new item.
+        /// </summary>
+        [DisplayName("Custodian")]
+        public int CustodianId { get; set; }
+
+
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="DocumentOwner"/> responsible for the new item.
         /// </summary>
         [Required]
-        [DisplayName("Custodian")]
-        public int CustodianId { get; set; }
+        public string DocumentOwner
+        {
+            get
+            {
+                if (DocumentOwnerId == 0)
+                {
+                    return string.Empty;
+                }
+                else
+                {
+                    return DocumentOwnerId.ToString();
+                }
+            }
+
+            set
+            {
+                DocumentOwnerId = System.Convert.ToInt32(value);
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="DocumentOwnerId"/> responsible for the new item.
+        /// </summary>
+        [Required]
+        [DisplayName("Document Owner")]
+        public int DocumentOwnerId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of available document owners to select from.
+        /// </summary>
+        public SelectList DocumentOwners { get; set; }
 
         /// <summary>
         /// Gets or sets the list of available custodians to select from.

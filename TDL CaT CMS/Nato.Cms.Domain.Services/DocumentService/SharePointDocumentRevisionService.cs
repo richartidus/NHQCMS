@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     // Remove any associated collaborations from the database.
                     DeleteAssociatedCollaborations(revision);
-
+                    
                     // If we have a draft file, delete it from the database.
                     if (revision.DraftFile != null)
                     {
@@ -143,6 +143,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var revisionDocumentId = revision.Document.Id;
                     var revisionDocument = _unitOfWork.GetRepository<Document>().Get(revisionDocumentId);
                     _unitOfWork.GetRepository<Revision>().Delete(revision.Id);
+
+                    // Update title to title of new last revision
+                    var newLatestRevision = revisionDocument.Revisions
+                        .Where(r => r.Id != revision.Id)
+                        .LastOrDefault();
+
+                    // 7498 newLatestRevision will be null if we're trying to delete
+                    // a newly added draft. Guard against null reference exception.
+                    if (newLatestRevision != null)
+                    {
+                        revisionDocument.Title = newLatestRevision.Title;
+                    }
 
                     // If we only have a draft revision...
                     if (hasOnlyDraftRevision)

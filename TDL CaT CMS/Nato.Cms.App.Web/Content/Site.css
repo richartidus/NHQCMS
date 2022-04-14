@@ -634,3 +634,30 @@ input[type=file] {
 .modal-open .ui-autocomplete {
     z-index: 100000;
 }
+
+.emptyTableDivStyle {
+    padding: 10px;
+    margin-bottom: 25px;
+    border-width: 0px;
+    border-bottom-width: 2px !important;
+    border-bottom-color: #ddd;
+    border-style: solid;
+}
+.search-assistant-text {
+    margin-top: 0.125em;
+    padding: 0.25em;
+}
+}
+.dropdown-header {
+    padding: 0px;
+    font-size: inherit;
+}
+.dropdown-subheader {
+    padding: 0px 0px 0px 10px;
+}
+.dropdown-item {
+    padding: 0px 0px 0px 20px;
+}
+.disabled {
+    color: #333;
+}

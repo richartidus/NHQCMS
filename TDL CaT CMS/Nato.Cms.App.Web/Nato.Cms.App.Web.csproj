@@ -244,21 +244,40 @@
     <Compile Include="App_Start\RazorGeneratorMvcStart.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\DeleteUserController.cs" />
+    <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Extensions\AssignNewUserContextExtensions.cs" />
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireIsUserCustodianCanEditEditionPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireIsUserCustodianOrHoDOfGroupEditionsPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireIsUserHodOfGroupCanEditEditionPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireIsUserCustodianOrHoDOfGroupPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireIsUserDLSSofGroupPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireIsUserHodOfGroupPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireIsUserCustodianOfGroupPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireSuperUserOrIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Hangfire\MvcAntiforgeryToken.cs" />
+    <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Models\BackgroundTasks\DeleteUserBackgroundTaskViewModel.cs" />
+    <Compile Include="Models\BaselineChangeProposalsViewModel.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
+    <Compile Include="Models\CheckableListTableChangeProposalExtensionViewModel.cs" />
     <Compile Include="Models\Classifications\ClassificationViewModel.cs" />
+    <Compile Include="Models\ConfigurationItemEditions\ConfigurationItemEditionAssociatedChangeProposalViewModel.cs" />
+    <Compile Include="Models\ConfigurationItems\ConfigurationItemNewBaselineViewModel.cs" />
+    <Compile Include="Models\Converters\ChangeProposalModelConverter.cs" />
     <Compile Include="Models\DocumentGeneration\GroupListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\DocumentListItemViewModel.cs" />
     <Compile Include="Models\DocumentGeneration\IndexViewModel.cs" />
+    <Compile Include="Models\AllDocumentSearchViewModel.cs" />
+    <Compile Include="Models\EditionChangeProposalsItemViewModel.cs" />
+    <Compile Include="Models\EditionChangeProposalsViewModel.cs" />
+    <Compile Include="Models\MeetingDocumentSearchHitViewModel.cs" />
     <Compile Include="Models\Editors\OptionalMultipleChoiceSelectListModel.cs" />
     <Compile Include="Models\Documents\ImsSupplementViewModelFactory.cs" />
+    <Compile Include="Models\MeetingDocumentSearchViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleListViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingSimpleViewModel.cs" />
     <Compile Include="Models\NewDocument\ImsSupplementViewModel.cs" />
@@ -771,6 +790,8 @@
     <Content Include="NTDLIP\Views\DataLink\Add.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
+    <None Include="Private.AppSettings.config" />
+    <None Include="Private.ConnectionStrings.config" />
     <None Include="Views\ActionItemStatus\_DeleteActioneeFromExemptListModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityEditorModel.cshtml" />
     <Content Include="Views\SharePointExplorer\_FieldList.cshtml" />
@@ -863,6 +884,10 @@
     <Content Include="Views\Shared\_ImsCommonPropertiesMetadata.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\OptionalMultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\CloseMeeting\_UpdateRecordActionItemModal.cshtml" />
+    <Content Include="Views\DocumentSearch\DocumentSearch.cshtml" />
+    <Content Include="Views\ConfigurationItem\CreateNewBaseline.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\AssociateChangeProposals.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CheckableListTableChangeProposalExtensionViewModel.cshtml" />
     <None Include="Views\SharePointExplorer\_ContextList.cshtml" />
     <Content Include="Content\AttendanceList\attendance-list.css" />
     <Content Include="Content\Calendar\calendar-events.css" />
@@ -2043,6 +2068,10 @@
       <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
       <Name>Nato.Cms.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
+      <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
+      <Name>Nato.Cms.Domain.Models</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj">
       <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
       <Name>Nato.Cms.Domain.Repositories</Name>
@@ -2050,10 +2079,6 @@
     <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
       <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
       <Name>Nato.Cms.Domain.Services</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
-      <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
-      <Name>Nato.Cms.Domain.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj">
       <Project>{8e4f4ae6-f590-4b0a-8cf8-9594a04f2eba}</Project>

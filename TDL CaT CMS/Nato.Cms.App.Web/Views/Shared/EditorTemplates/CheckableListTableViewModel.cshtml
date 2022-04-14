@@ -4,10 +4,11 @@
     <td>
         @Html.HiddenFor(model => model.Id)
         @Html.HiddenFor(model => model.Forced)
+    </td>
+    <td>
         @Html.HiddenFor(model => model.Label)
         @Html.DisplayFor(model => model.Label)
     </td>
-
     <td>
         @if (Model.Forced)
         {

@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -17,9 +18,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     public class ConfigurationItemEditionControllerTests
     {
         /// <summary>
-        /// Sample custodian unit tests can utilise
+        /// Gets or sets the sample document owner unit tests can utilise
         /// </summary>
-        private Nation m_SampleCustodian { get; set; }
+        private Nation m_SampleDocumentOwner { get; set; }
+
+        /// <summary>
+        /// Gets or sets the sample custodian unit tests can utilise
+        /// </summary>
+        private User m_SampleCustodian { get; set; }
 
         /// <summary>
         /// Sample configuration item tests can utilise
@@ -34,16 +40,36 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         private int m_CiEditionRepositorySaveCallCount { get; set; }
 
         /// <summary>
+        /// Mock service for use in tests.
+        /// </summary>
+        private Mock<IConfigurationItemEditionService> _configurationItemEditionService;
+
+        private Mock<IChangeProposalService> _changeProposalService;
+
+
+        /// <summary>
         /// Initilises the sample data for
         /// </summary>
         [TestInitialize]
         public void Initalise()
         {
-            m_SampleCustodian = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
-            m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleCustodian);
+            m_SampleDocumentOwner = new Nation("United Kingdom")
+            {
+                Abbreviation = "GBR",
+                ShortAbbreviation = "GB"
+            };
+            m_SampleCustodian = new User()
+            {
+                FirstName = "John",
+                LastName = "Smith",
+                Nationality = m_SampleDocumentOwner
+            };
+            m_SampleConfigurationItem = new ConfigurationItem(1, "STANAG 5516", "5516", m_SampleDocumentOwner, m_SampleCustodian);
             mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             PopulateSampleConfigurationItemRepository();
             PopulateSampleConfigurationItemEditionRepository();
+            _configurationItemEditionService = new Mock<IConfigurationItemEditionService>();
+            _changeProposalService = new Mock<IChangeProposalService>();
         }
 
         /// <summary>
@@ -55,7 +81,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             // Arrange
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
 
             // act
             var view = controller.New(1) as ViewResult;
@@ -80,7 +108,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
 
             var returnedAction = controller.New(viewModel);
 
@@ -97,7 +127,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var viewModel = new ConfigurationItemEditionViewModel() { };
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
             controller.ModelState.AddModelError("test", "test");
             var actionResult = controller.New(viewModel) as ViewResult;
 
@@ -116,7 +148,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockUnitOfWork.RegisterMockRepository(mockCiEditionRepo.Object);
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
@@ -134,7 +168,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
 
             var result = controller.Update(viewModel) as RedirectToRouteResult;
 
@@ -151,7 +187,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var viewModel = new ConfigurationItemEditionViewModel();
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.Update(viewModel) as ViewResult;
@@ -178,7 +216,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             };
             var controller = new ConfigurationItemEditionController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object);
+                mockUnitOfWork.Object,
+                _configurationItemEditionService.Object,
+                _changeProposalService.Object);
 
             var actionResult = controller.Update(viewModel) as ViewResult;
 

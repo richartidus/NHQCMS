@@ -72,7 +72,9 @@ namespace Nato.Cms.App.Web.Models.Documents.UpdateDocumentDetailsViewModels
         {
             if (BaseViewModel == null)
             {
-                viewModel.Title = BaseDocument.Title;
+                viewModel.Title = BaseDocument.GetUnpublishedRevision() != null ?
+                    (BaseDocument.GetUnpublishedRevision().Title ?? BaseDocument.Title) :
+                    BaseDocument.Title;
             }
 
             viewModel.DocumentId = BaseDocument.Id;

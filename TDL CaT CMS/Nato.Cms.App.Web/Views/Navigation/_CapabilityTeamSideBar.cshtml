@@ -64,68 +64,61 @@ else
                     <a href="@Url.Action("Search", "ProposalSearch", new { groupId = Model.GroupId })">Change Proposals</a>
                 </li>
                 <li>
-                    <a href="@Url.Action("Search", "MeetingDocumentSearch", new { groupId = Model.GroupId })">Meeting Documents</a>
-                </li>
-                <li>
-                    <a href="@Url.Action("Search", "OtherDocumentSearch", new { groupId = Model.GroupId })">Other Documents</a>
+                    <a href="@Url.Action("Search", "DocumentSearch", new { groupId = Model.GroupId })">Meeting & Other Documents</a>
                 </li>
             </ul>
         </div>
 
-        if (Model.CanManage)
-        {
-            <span class="sub-header dropdown-panel-header" data-toggle="collapse" data-target="#management-panel">
-                <i class="fa fa-chevron-right arrow" aria-hidden="true"></i>
-                Management
-            </span>
-            <div id="management-panel" class="collapse collapse-panel">
-                <ul>
-                    @if (Model.CanCastVotes)
-                    {
-                        <li>
-                            <a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a>
-                        </li>
-                    }
-                    @if (Model.CanManagePendingAccess)
-                    {
-                        <li>
-                            <a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a>
-                        </li>
-                    }
-                    @if (Model.CanManageConfigurationItems)
-                    {
-                        <li>
-                            <a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Item Management</a>
-                        </li>
-                    }
-                    @if (Model.CanManageMeetings)
-                    {
-                        <li>
-                            <a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Meeting Management</a>
-                        </li>
-                    }
-                    @if (Model.CanManageVotingPeriods)
-                    {
-                        <li>
-                            <a href="@Url.Action("VotingPeriodDocumentsIndex", "Voting", new { groupId = Model.GroupId })">Voting Management</a>
-                        </li>
-                    }
-                    @if (Model.CanManageManageGroups)
-                    {
-                        <li>
-                            <a href="@Url.Action("Edit", "Group", new { groupId = Model.GroupId })">Landing Page Management</a>
-                        </li>
-                    }
-                    @if (Model.CanManageMissingFiles)
-                    {
-                        <li>
-                            <a href="@Url.Action("Index", "MissingFile" , new { id=Model.GroupId })">Missing File Management</a>
-                        </li>
-                    }
-                </ul>
-            </div>
-        }
+        <span class="sub-header dropdown-panel-header" data-toggle="collapse" data-target="#management-panel">
+            <i class="fa fa-chevron-right arrow" aria-hidden="true"></i>
+            Management
+        </span>
+        <div id="management-panel" class="collapse collapse-panel">
+            <ul>
+                @if (Model.CanManage && Model.CanCastVotes)
+                {
+                    <li>
+                        <a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a>
+                    </li>
+                }
+                @if (Model.CanManage && Model.CanManagePendingAccess)
+                {
+                    <li>
+                        <a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a>
+                    </li>
+                }
 
+                    <li>
+                        <a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Item Management</a>
+                    </li>
+                    
+                @if (Model.CanManage && Model.CanManageMeetings)
+                {
+                    <li>
+                        <a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Meeting Management</a>
+                    </li>
+                }
+                @if (Model.CanManage && Model.CanManageVotingPeriods)
+                {
+                    <li>
+                        <a href="@Url.Action("VotingPeriodDocumentsIndex", "Voting", new { groupId = Model.GroupId })">Voting Management</a>
+                    </li>
+                }
+                @if (Model.CanManage && Model.CanManageManageGroups)
+                {
+                    <li>
+                        <a href="@Url.Action("Edit", "Group", new { groupId = Model.GroupId })">Landing Page Management</a>
+                    </li>
+                }
+                @if (Model.CanManage && Model.CanManageMissingFiles)
+                {
+                    <li>
+                        <a href="@Url.Action("Index", "MissingFile" , new { id=Model.GroupId })">Missing File Management</a>
+                    </li>
+                }
+            </ul>
+        </div>
+        
         <span class="sub-header dropdown-panel-header" data-toggle="collapse" data-target="#meeting-items-panel">
             <i class="fa fa-chevron-right arrow" aria-hidden="true"></i>
             Meeting Items

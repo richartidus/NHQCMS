@@ -1,0 +1,272 @@
+@model Nato.Cms.App.Web.Models.AllDocumentSearchViewModel
+
+@{
+    ViewBag.Title = string.Format("{0} Documents", Model.GroupName);
+}
+
+@section styles{
+    @Styles.Render("~/Content/DataTables-Bootstrap")
+}
+
+@using (Ajax.BeginForm("GetResults", "DocumentSearch", new AjaxOptions
+{
+    OnBegin = "OnBeginFormAjax",
+    OnSuccess = "UpdateResultsTable",
+    OnComplete = "OnCompleteFormAjax"
+}))
+{
+    @Html.HiddenFor(m => m.GroupId)
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Search Criteria</h3>
+    </div>
+    @*Main Section*@
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                </div>
+                <div class="col-md-2"></div>
+                <div id="title-search-assistant" class="hidden col-md-10">
+                    <div class="col-md-2"></div>
+                    <div class="alert-info search-assistant-text text-center">
+                        Try making your search term less specific
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, "Any Originator", new { @class = "form-control" })
+                </div>
+                <div class="col-md-2"></div>
+                <div id="originator-search-assistant" class="hidden col-md-10">
+                    <div class="alert-info search-assistant-text text-center">
+                    Try expanding your search by selecting 'Any Originator'
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, "Any Meeting", new { @class = "form-control" })
+                </div>
+                <div class="col-md-2"></div>
+                <div id="meeting-search-assistant" class="hidden col-md-10">
+                    <div class="alert-info search-assistant-text text-center">
+                        Try expanding your search by selecting 'Any Meeting'
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.TypeId, new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(m => m.TypeId, Model.Types, "Any Document Type", new { @class = "form-control" })
+                </div>
+                <div class="col-md-2"></div>
+                <div id="type-search-assistant" class="hidden col-md-10">
+                    <div class="alert-info search-assistant-text text-center">
+                        Try expanding your search by selecting 'Any Document Type'
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-footer text-right">
+        <button data-initial="Search" id="search-submit" class="btn btn-primary">Search</button>
+    </div>
+</div>
+}
+
+<table id="resultsTable" class="table table-hover table-middle">
+    <thead>
+        <tr>
+            <th>Document Number</th>
+            <th>Title</th>
+            <th>Date Submitted</th>
+            <th>Nation</th>
+            <th>Meeting</th>
+            <th>Document Type</th>
+            <th>Classification</th>
+        </tr>
+    </thead>
+</table>
+
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Basic")
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+
+            $.fn.dataTable.moment("DD/MM/YYYY");
+
+            dataTableResults = $("#resultsTable").DataTable({
+                    paging: true,
+                    displayLength: 100,
+                    searching: true,
+                    columns: [
+                        {
+                            "data": "DocumentNumber",
+                            "render": renderHyperLink
+                        },
+                        {
+                            "data": "Title",
+                            "width": "30%"
+                        },
+                        {
+                            "data": "DateSubmitted",
+                            "render": function(data) {
+                                return moment(data).format("DD/MM/YYYY");
+                            }
+                        },
+                        { "data": "SubmittingNation" },
+                        { "data": "MeetingNumber" },
+                        { "data": "DocumentType" },
+                        { "data": "Classification" }
+                    ],
+                    deferRender: true,
+                    order: [0, "asc"]
+                }
+            );
+        });
+
+        $("#MeetingId").change(function () {
+            if ($(this).val() != "") {
+                var label = $('#TypeId :selected').parent().attr('label');
+                if (label === "NATO") {
+                    $("#TypeId")[0].selectedIndex = 0;
+                }
+            }
+        });
+
+        $("#TypeId").change(function () {
+            var label = $('#TypeId :selected').parent().attr('label');
+            if (label === "NATO") {
+                $("#MeetingId")[0].selectedIndex = 0;
+            }
+        });
+
+        function renderHyperLink(data, type, row) {
+            /// <summary>Render the hyperlink for the title.</summary>
+            /// <param name="data" type="Object">The data for the current row.</param>
+            /// <param name="type" type="Object">The type of data.</param>
+            /// <param name="row" type="Object">The row the hyperlink is applied to.</param>
+
+            var hyperLinkBase = "@Url.Action("Document", "Documents")";
+
+            return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\" target='_blank'>" + data + "</a>";
+        }
+
+        function HideHelpers() {
+            $("#meeting-search-assistant").addClass("hidden");
+            $("#originator-search-assistant").addClass("hidden");
+            $("#title-search-assistant").addClass("hidden");
+            $("#type-search-assistant").addClass("hidden");
+        }
+
+        function UpdateHelpers() {
+            UpdateMeetingHelpers();
+            UpdateOriginatorHelpers();
+            UpdateTitleHelpers();
+            UpdateTypeHelpers();
+        }
+
+        function UpdateMeetingHelpers() {
+            if ($("#MeetingId").val() != "") {
+                if ($("#meeting-search-assistant").hasClass("hidden")) {
+                    $("#meeting-search-assistant").removeClass("hidden");
+                }
+            }
+            else {
+                if (!$("#meeting-search-assistant").hasClass("hidden")) {
+                    $("#meeting-search-assistant").addClass("hidden");
+                }
+            }
+        }
+
+        function UpdateOriginatorHelpers() {
+            if ($("#OriginatorId").val() != "") {
+                if ($("#originator-search-assistant").hasClass("hidden")) {
+                    $("#originator-search-assistant").removeClass("hidden");
+                }
+            }
+            else {
+                if (!$("#originator-search-assistant").hasClass("hidden")) {
+                    $("#originator-search-assistant").addClass("hidden");
+                }
+            }
+        }
+
+        function UpdateTitleHelpers() {
+            if ($("#Title").val() != "") {
+                if ($("#title-search-assistant").hasClass("hidden")) {
+                    $("#title-search-assistant").removeClass("hidden");
+                }
+            }
+            else {
+                if (!$("#title-search-assistant").hasClass("hidden")) {
+                    $("#title-search-assistant").addClass("hidden");
+                }
+            }
+        }
+
+        function UpdateTypeHelpers() {
+            if ($("#TypeId").val() != "") {
+                if ($("#type-search-assistant").hasClass("hidden")) {
+                    $("#type-search-assistant").removeClass("hidden");
+                }
+            }
+            else {
+                if (!$("#type-search-assistant").hasClass("hidden")) {
+                    $("#type-search-assistant").addClass("hidden");
+                }
+            }
+        }
+
+
+        function UpdateResultsTable(data) {
+            /// <summary>Update the results table with the provided data.</summary>
+            /// <param name="data" type="Object">The data to update the table with.</param>
+
+            dataTableResults.clear();
+            if (data.length == 0) {
+                UpdateHelpers();
+            }
+            else {
+                HideHelpers();
+                dataTableResults.rows.add(data);
+            }
+            dataTableResults.draw();
+        }
+
+        function OnBeginFormAjax() {
+            /// <summary>Once the ajax request has started, set the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), true);
+            setListToProcessing();
+        }
+
+        function OnCompleteFormAjax() {
+            /// <summary>On completion of the ajax request, change the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), false);
+        }
+
+        function setListToProcessing() {
+            /// <summary>Update the data table list to show a single 'Processing' row.</summary>
+
+            var processingRow = "<tr><td style='text-align:center;' colspan='8'>" + ajaxHelpers.getProcessingSpinner() + "</td></tr>";
+
+            dataTableResults.clear().draw();
+            $("#resultsTable").find("tbody").html(processingRow);
+        }
+
+    </script>
+}

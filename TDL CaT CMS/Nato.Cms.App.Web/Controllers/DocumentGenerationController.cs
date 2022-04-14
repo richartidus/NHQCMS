@@ -30,6 +30,7 @@ using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint.Exceptions;
 
@@ -1466,19 +1467,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Correct document partial view for supplied request details.</returns>
         private ActionResult GetNewDocumentPartial(NewDocumentPartialViewRequest request)
         {
-            var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
-            var group = GetRepository<Group>().Get(request.GroupId);
-            var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(
-                UnitOfWork,
-                GetCurrentUser(),
-                _imsHeaderLogoService,
-                group,
-                ReleasabilityEditorModelBuilder,
-                ClassificationEditorModelBuilder);
-            var viewConfiguration = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType);
-            RequireCurrentUserHasGroupPermission(group, viewConfiguration.Permission);
+            // #7503 PermissionChecker throws MissingPermissionException if non-superuser
+            // DLSS user tries to create a NATO document.  Need to catch this and return
+            // and access denied ErrorAlertView.
+            try
+            {
+                var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
+                var group = GetRepository<Group>().Get(request.GroupId);
+                var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(
+                    UnitOfWork,
+                    GetCurrentUser(),
+                    _imsHeaderLogoService,
+                    group,
+                    ReleasabilityEditorModelBuilder,
+                    ClassificationEditorModelBuilder);
+                var viewConfiguration = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType);
+                RequireCurrentUserHasGroupPermission(group, viewConfiguration.Permission);
 
-            return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
+                return PartialView(viewConfiguration.ViewName, viewConfiguration.Model);
+            }
+            catch (MissingPermissionException exception)
+            {
+                ViewBag.ErrorTitle = "Access Denied";
+                ViewBag.ErrorDescription = exception.Message;
+                return PartialView("ErrorAlert");
+            }
         }
 
         /// <summary>

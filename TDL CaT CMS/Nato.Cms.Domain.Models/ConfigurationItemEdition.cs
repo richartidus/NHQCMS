@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Nato.Cms.Domain.Models.Enums;
+using System;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -108,5 +109,10 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets edition ordering.
         /// </summary>
         public int StatusOrder { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating the status of the edition.
+        /// </summary>
+        public EditionStatus Status { get; set; }
     }
 }

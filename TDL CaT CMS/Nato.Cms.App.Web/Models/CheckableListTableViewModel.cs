@@ -1,11 +1,12 @@
-﻿using System.Web.Mvc;
+﻿using System.ComponentModel;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// Represents a checkable item in a CheckableListTable EditorFor view
     /// </summary>
-    [Bind(Include="Id,Checked")]
+    [Bind(Include = "Id, Checked")]
     public class CheckableListTableViewModel
     {
         /// <summary>
@@ -21,6 +22,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Text to show next to the checkbox
         /// </summary>
+        [DisplayName("Title")]
         public string Label { get; set; }
 
         /// <summary>

@@ -1,12 +1,19 @@
-﻿using System.Net;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.ConfigurationItemEditions;
+using Nato.Cms.App.Web.Models.ConfigurationItems;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -17,22 +24,38 @@ namespace Nato.Cms.App.Web.Controllers
     public class ConfigurationItemEditionController
         : StandardMvcControllerBase<ConfigurationItemEditionViewModel, ConfigurationItemEdition>
     {
+        /// <summary>
+        /// Service for interacting with <see cref="ConfigurationItem"/> entities.
+        /// </summary>
+        private readonly IConfigurationItemEditionService _configurationItemEditionService;
+
+        /// <summary>
+        /// Service for interacting with <see cref="ChangeProposal" /> entities.
+        /// </summary>
+        private readonly IChangeProposalService _changeProposalService;
+
+        /// <param name="logger"></param>
+        /// <param name="unitOfWork"></param>
+        /// <param name="configurationItemEditionService"></param>
         public ConfigurationItemEditionController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IConfigurationItemEditionService configurationItemEditionService,
+            IChangeProposalService changeProposalService)
             : base(logger, unitOfWork)
         {
+            _configurationItemEditionService = configurationItemEditionService
+                ?? throw new ArgumentNullException(nameof(configurationItemEditionService), "Cannot be null."); 
+
+            _changeProposalService = changeProposalService
+                ?? throw new ArgumentNullException(nameof(changeProposalService), "Cannot be null.");
         }
 
         /// <summary>
-        /// Returns view containing all editions for a given configuratin item
         /// </summary>
-        /// <param name="id">Id of the configuration item to manage editions for</param>
+        /// <param name="id">Id of the group item to manage editions for</param>
         /// <returns>View</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult Index(int id)
         {
@@ -41,9 +64,10 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var configurationItem = GetRepository<ConfigurationItem>().Get(id);
+                var currentUser = GetCurrentUser();
 
-                var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>());
-                var viewModel = converter.ToViewModel(configurationItem);
+                var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>(), GetRepository<ChangeProposal>());
+                var viewModel = converter.ToViewModel(configurationItem, currentUser);
                 view = View("Index", viewModel);
             }
             catch (EntityNotFoundException)
@@ -60,10 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>view for creating new edition</returns>
         /// <param name="id">Id of the configuration item</param>
         [HttpGet]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public ActionResult New(int id)
         {
@@ -73,7 +94,9 @@ namespace Nato.Cms.App.Web.Controllers
                 var configurationItem = GetRepository<ConfigurationItem>().Get(id);
                 var newEdition = new ConfigurationItemEditionViewModel
                 {
-                    ConfigurationItemId = configurationItem.Id
+                    ConfigurationItemId = configurationItem.Id,
+                    CanAssociate = true,
+                    CanDelete = true
                 };
 
                 view = View("New", newEdition);
@@ -90,10 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Override the base New action so we can add attributes to it.
         /// </summary>
         [HttpPost]
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "ConfigurationItemId",
-            ResolverIdSource.ConfigurationItemId)]
+        [RequireIsUserCustodianOrHoDOfGroupPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public override ActionResult New(ConfigurationItemEditionViewModel model)
         {
@@ -105,10 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the configuration item edition to update.</param>
         /// <returns>View to update the configuration item edition.</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+        [RequireIsUserCustodianOrHoDOfGroupEditionsPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(int id)
         {
@@ -120,14 +137,149 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Model to update the configuration item edition with.</param>
         /// <returns>View model with the outcome of the update.</returns>
-        [RequireInGroupWithPermission(
-            Permission.ChangeProposalManageConfigurationItems,
-            "Id",
-            ResolverIdSource.ConfigurationItemEditionId)]
+         [RequireIsUserCustodianOrHoDOfGroupEditionsPermission(Permission.HeadOfDelegation, "id", ResolverIdSource.GroupId)]
         [GroupSideBar("id", ResolverIdSource.ConfigurationItemEditionId)]
         public override ActionResult Update(ConfigurationItemEditionViewModel model)
         {
             return base.Update(model);
+        }
+
+        /// <summary>
+        /// Returns the view for creating a new baseline for a <see cref="ConfigurationItem"/> entity.
+        /// </summary>
+        /// <param name="id">Id for the <see cref="ConfigurationItem"/> to create a new baseline for.</param>
+        /// <returns>View for creating a new baseline for a <see cref="ConfigurationItem"/>.</returns>
+        [HttpGet]
+        [RequireIsUserCustodianOrHoDOfGroupEditionsPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [GroupSideBar(
+            "id",
+            ResolverIdSource.ConfigurationItemEditionId)]
+        public ActionResult AssociateChangeProposals(int id)
+        {
+            // Get the configuration item edition.
+            var configurationEditionItem = _configurationItemEditionService.Get(id);
+
+            // Get a list of Ids for change proposals that are already associated with this edition.
+            var associatedChangeProposals = _changeProposalService.GetChangeProposalsForEdition(id);
+
+            IEnumerable<int> associatedChangeProposalIds = associatedChangeProposals.Select(x => x.Id);
+
+            // Create viewmodel.
+            EditionChangeProposalsViewModel vm = new EditionChangeProposalsViewModel();
+
+            // Set properties on viewmodel.
+            vm.Id = configurationEditionItem.Id;
+            vm.ConfigurationItemId = configurationEditionItem.ConfigurationItem.Id;
+            vm.EditionName = configurationEditionItem.Name;
+
+            var changeProposals = GetChangeProposalCheckList(vm.ConfigurationItemId, vm.Id);
+            foreach (var cp in changeProposals)
+            {
+                EditionChangeProposalsItemViewModel item = new EditionChangeProposalsItemViewModel();
+
+                // Set the item (table row) properties.
+                item.Id = cp.Id;
+                item.ChangeProposalNumber = cp.ChangeProposalNumber;
+                item.ChangeProposalTitle = cp.Label;
+                item.Section = cp.DocumentSection;
+
+                // Set IsSelected true if this change proposal is already associated, otherwise
+                item.IsSelected = (associatedChangeProposalIds.Contains(item.Id));
+                vm.ChangeProposals.Add(item);
+            }
+
+            return View(vm);
+        }
+
+        /// <summary>
+        /// Returns the view for creating a new baseline for a <see cref="ConfigurationItem"/> entity.
+        /// </summary>
+        /// <param name="viewModel">View model to update the <see cref="ConfigurationItem"/> with.</param>
+        /// <param name="command">The command the submit is being made with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [RequireIsUserCustodianOrHoDOfGroupEditionsPermission(Permission.CustodianCanEditConfigurationItem, "id", ResolverIdSource.GroupId)]
+        [GroupSideBar("id",ResolverIdSource.ConfigurationItemEditionId)]
+        public ActionResult AssociateChangeProposals(EditionChangeProposalsViewModel viewModel)
+        {
+            List<int> checkedChangeProposalIds = new List<int>();
+
+            checkedChangeProposalIds = viewModel.ChangeProposals
+                .Where(changeProposal => changeProposal.IsSelected)
+                .Select(changeProposal => changeProposal.Id)
+                .ToList();
+
+            ConfigurationItemEdition selectedConfigurationItemEdition = GetRepository<ConfigurationItemEdition>()
+                .UnderlyingDbSet()
+                .Where(configurationItemEdition =>
+                    configurationItemEdition.Id == viewModel.Id)
+                .FirstOrDefault();
+
+            foreach (int checkedChangeProposalId in checkedChangeProposalIds)
+            {
+                ChangeProposal changeProposal = GetRepository<ChangeProposal>()
+                    .Get(checkedChangeProposalId);
+                changeProposal.EditionIncorporatedIn = selectedConfigurationItemEdition;
+                GetRepository<ChangeProposal>()
+                    .Save(changeProposal);
+            }
+
+            List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
+                .UnderlyingDbSet()
+                .Where(changeProposal =>
+                    changeProposal.EditionIncorporatedIn.Id == viewModel.Id &&
+                    !checkedChangeProposalIds.Contains(changeProposal.Id))
+                .ToList();
+
+            foreach (ChangeProposal changeProposal in changeProposals)
+            {
+                changeProposal.EditionIncorporatedIn = null;
+                GetRepository<ChangeProposal>()
+                    .Save(changeProposal);
+            }
+
+            return RedirectToAction("Index", new { id = viewModel.ConfigurationItemId });
+        }
+
+        /// <summary>
+        /// Gets the <see cref="ChangeProposal"/>s to use for change proposal check list.
+        /// </summary>
+        /// <param name="configurationItemId">Id for <see cref="ConfigurationItem"/>.</param>
+        /// <param name="configurationItemEditionId">Id for <see cref="ConfigurationItemEdition"/>.</param>
+        /// <returns>Populated select list.</returns>
+        private List<CheckableListTableChangeProposalExtensionViewModel> GetChangeProposalCheckList(int configurationItemId, int configurationItemEditionId)
+        {
+            List<ChangeProposal> changeProposals = GetRepository<ChangeProposal>()
+                .UnderlyingDbSet()
+                .Where(changeProposal =>
+                    changeProposal.ConfigurationItem.Id == configurationItemId &&
+                    (
+                        changeProposal.EditionIncorporatedIn == null ||
+                        changeProposal.EditionIncorporatedIn.Id == configurationItemEditionId))
+                .ToList();
+
+            List<int> associatedChangeProposalIds = GetRepository<ChangeProposal>()
+                    .UnderlyingDbSet()
+                    .Where(changeProposal =>
+                        changeProposal.EditionIncorporatedIn.Id == configurationItemEditionId)
+                    .Select(changeProposal =>
+                        changeProposal.Id)
+                    .ToList();
+
+            List<string> sectionLetters = new List<string> { "F", "G", "I" };
+
+            return changeProposals
+                .Where(cp => sectionLetters.Contains(cp.CurrentSectionLetter()))
+                .Select(changeProposal => new CheckableListTableChangeProposalExtensionViewModel
+                {
+                    Id = changeProposal.Id,
+                    Label = changeProposal.Title,
+                    ChangeProposalNumber = changeProposal.DocumentName,
+                    DocumentSection = changeProposal.CurrentSectionLetter(),
+                    Checked = associatedChangeProposalIds.Contains(changeProposal.Id)
+                })
+                .OrderBy(changeProposal => changeProposal.Label)
+                .ToList();
         }
 
         /// <summary>
@@ -137,7 +289,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Configuration item edtion view model</returns>
         protected override ConfigurationItemEditionViewModel ConvertToViewModel(ConfigurationItemEdition edition)
         {
-            var converter = new ConfigurationItemEditionModelConverter();
+            var converter = new ConfigurationItemEditionModelConverter(GetRepository<ChangeProposal>());
             var viewModel = converter.ToViewModel(edition);
             return viewModel;
         }
