@@ -14,13 +14,14 @@ namespace Nato.Cms.App.Web.Models
         {
             Groups = new List<NavBarGroupModel>();
             CurrentUserIsSuperUser = false;
-            CurrentUserIsNatoHqStaff = false;
-        }
+			CurrentUserIsNatoHqStaff = false;
+            CurrentUserIsHoD = false;
+		}
 
-        /// <summary>
-        /// Gets or sets list of groups to shown in the group management menu drop down
-        /// </summary>
-        public IEnumerable<NavBarGroupModel> Groups { get; set; }
+		/// <summary>
+		/// Gets or sets list of groups to shown in the group management menu drop down
+		/// </summary>
+		public IEnumerable<NavBarGroupModel> Groups { get; set; }
 
         /// <summary>
         /// Gets or sets the view model for unread notifications for the current user
@@ -38,6 +39,11 @@ namespace Nato.Cms.App.Web.Models
         public bool CurrentUserIsNatoHqStaff { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the current user is a HoD or not. Used to show/hide Administration options
+        /// </summary>
+        public bool CurrentUserIsHoD { get; set; }
+
+        /// <summary>
         /// Gets or sets a value the ID of the current user in the CMS database.
         /// </summary>
         public int CurrentUserId { get; set; }
@@ -50,6 +56,16 @@ namespace Nato.Cms.App.Web.Models
             get
             {
                 return CurrentUserIsSuperUser == true || CurrentUserIsNatoHqStaff == true;
+            }
+        }
+        /// <summary>
+        /// Gets a value indicating whether the current user is either a super user or Nato hq staff or was a HoD
+        /// </summary>
+        public bool CurrentUserIsSuperUserOrNatoHqStaffOrHoD
+        {
+            get
+            {
+                return CurrentUserIsSuperUser == true || CurrentUserIsNatoHqStaff == true || CurrentUserIsHoD == true;
             }
         }
     }

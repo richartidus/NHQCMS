@@ -371,15 +371,29 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
-                viewModel.CurrentUser = currentUser;
 
-                if (currentUser.Id == viewModel.Id || currentUser.SuperUser)
+                viewModel.CurrentUser = currentUser;
+                if (currentUser.Id == viewModel.Id || (currentUser.IsHod(currentUser) && (user.Nationality == currentUser.Nationality)) || currentUser.IsDLSS() || currentUser.SuperUser)
                 {
-                    viewModel.IsCurrentUser = true;
-                    ViewBag.ShowEditButton = true;
-                }
+
+                    if (currentUser.Id == viewModel.Id || currentUser.SuperUser)
+                    {
+                        viewModel.IsCurrentUser = true;
+                        ViewBag.ShowEditButton = true;
+                    }
 
                 result = View("Details", viewModel);
+                }
+                else
+				{
+                    var error = new ErrorAlertView
+                    {
+                        Title = "Unauthorised",
+                        Message = "You do not have the correct role to view this users details."
+                    };
+
+                    result = error.ErrorViewResult;
+                }
             }
             catch (EntityNotFoundException)
             {
@@ -409,17 +423,62 @@ namespace Nato.Cms.App.Web.Controllers
         /// Loads the Index view containing a list of Users.
         /// </summary>
         /// <returns>View containing User page.</returns>
-        [RequireSuperUserOrIsNatoSupportStaff]
+        [RequireSuperUserOrIsNatoSupportStaffOrHoD]
         public ActionResult Index()
         {
-            var users = GetRepository<User>()
+            var currentUser = GetCurrentUser();
+            UserViewModel viewModel = new UserViewModel();
+
+            if (currentUser.IsDLSS() == true || currentUser.SuperUser == true )
+            {
+                var users = GetRepository<User>()
                 .Get()
                 .Select(user => new UserRowViewModel(user));
 
-            var viewModel = new UserViewModel(users)
+                viewModel = new UserViewModel(users)
+                {
+                    IsSuperUser = GetCurrentUser().SuperUser
+                };
+            }
+            else
             {
-                IsSuperUser = GetCurrentUser().SuperUser
-            };
+                var userHoDAccounts = GetRepository<Account>()
+                    .Get()
+                    .Where(account => (account.UserId == currentUser.Id ) && (account.Role == AccountRole.HeadOfDelegation));
+
+                var accounts = GetRepository<Account>().Get();
+
+                // The list of users we will create viewmodels from.
+                List<User> managedUsers = new List<User>();
+
+                // Loop through the hodAccounts and get a list of users in each group.
+                foreach (var hodAccount in userHoDAccounts)
+                {
+                    // Get list of users in this group.
+                    var groupUsers = accounts
+                        .Where(account => account.GroupId == hodAccount.GroupId && account.User.Nationality == hodAccount.User.Nationality)
+                        .Select(account => account.User);
+
+                    // Add to the list of users for viewmodels.
+                    managedUsers.AddRange(groupUsers);
+                }
+
+                var filteredUserVM = managedUsers
+                    .Select(user => user)
+                    .Distinct();
+
+                List<UserRowViewModel> userRowViewModels = new List<UserRowViewModel>();
+                foreach (var u in filteredUserVM)
+                {
+                    var userVM = new UserRowViewModel(u);
+                    userRowViewModels.Add(userVM);
+                }
+
+                viewModel = new UserViewModel(userRowViewModels)
+                {
+                    IsSuperUser = GetCurrentUser().SuperUser
+                };
+            }
 
             return View("Index", viewModel);
         }

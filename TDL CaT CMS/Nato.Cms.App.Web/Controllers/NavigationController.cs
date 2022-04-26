@@ -53,6 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
                     UnreadNotifications = GetNotificationsForUser(currentUser.Id),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
                     CurrentUserIsNatoHqStaff = currentUser.IsNatoSupportStaff(),
+                    CurrentUserIsHoD = (currentUser.Accounts.Any(cu => cu.Role == AccountRole.HeadOfDelegation)),
                     CurrentUserId = currentUser.Id
                 };
 

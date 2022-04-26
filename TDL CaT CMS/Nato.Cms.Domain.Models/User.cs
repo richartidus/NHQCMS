@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
@@ -40,9 +41,17 @@ namespace Nato.Cms.Domain.Models
             @"[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?";
 
         /// <summary>
+        /// Checks if the User is a HOD of at least one Group.
+        /// </summary>
+        public bool IsHod(User user)
+		{
+            return user.Accounts.Any(a => a.Role == AccountRole.HeadOfDelegation);
+        }
+
+		/// <summary>
         /// Regular expression for removing whitespace.
         /// </summary>
-        private const string RemoveWhitespaceRegularExpression = @"\s+";
+		private const string RemoveWhitespaceRegularExpression = @"\s+";
 
         /// <summary>
         /// Member variable for the <see cref="NatoGrade"/> property.

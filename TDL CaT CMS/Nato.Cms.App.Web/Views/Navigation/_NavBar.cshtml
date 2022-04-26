@@ -127,7 +127,7 @@
                             <li>@Html.ActionLink("SharePoint Explorer", "Index", "SharePointExplorer")</li>
                         }
                         <li>@Html.ActionLink("Support Staff", "Index", "SupportStaff")</li>
-                        @if (Model.CurrentUserIsSuperUserOrNatoHqStaff)
+                        @if (Model.CurrentUserIsSuperUserOrNatoHqStaffOrHoD)
                         {
                             <li>@Html.ActionLink("Users", "Index", "User")</li>
                         }
