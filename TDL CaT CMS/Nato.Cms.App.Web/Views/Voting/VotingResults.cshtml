@@ -3,21 +3,40 @@
 @{
     ViewBag.Title = $"{Model.GroupName} Voting Information";
 }
-
+<head>
+    <link rel="stylesheet" href="~/Content/Site.css">
+</head>
 <div class="clearfix">
     <div id="meeting" class="pull-left">
         Meeting Archive: @Html.DropDownListFor(model => model.VotingPeriodId, Model.AvailableVotingPeriods)
     </div>
+    <ul class="nav navbar-nav">
+        <li class="dropdown">
+            <a href="#" id="NationHideDropDown" class="NationSelectVoting dropdown-toggle" data-toggle="dropdown" onclick="ShowDropDownCloseButton()">
+                <span class="hidden-md hidden-sm">Hide Nations</span>
+                <span class="caret"></span>
+            </a>
+
+            <ul class="dropdown-menu scrollable-menu" role="menu">
+                @foreach (KeyValuePair<int, string> Nation in Model.Results.First().VotingEntities)
+                {
+                    <li id="@Nation.Key-button" onclick="hideSelectedNation(@Nation.Key)">@Nation.Value Shown</li>
+                }
+            </ul>
+        </li>
+    </ul>
+    <button id="CloseDropDownButton" class="CloseVotingNationsDropDownButton hidden" onclick="HideDropDown()">
+        <span class="glyphicon glyphicon-remove"></span>
+    </button>
 </div>
-
 <hr />
-
 <h3>@ViewBag.Title (@Model.VotingPeriod.VotingPeriodStartDate.ToString("d") - @Model.VotingPeriod.VotingPeriodEndDate.ToString("d"))</h3>
 
 <div id="results" class="voting-results">
     @if (Model.Results.Any())
     {
         <table id="votingResultsTable" class="table table-bordered table-striped text-center vertical-center">
+
             <thead>
                 <tr>
                     <th>Change Proposal</th>
@@ -25,7 +44,7 @@
 
                     @foreach (KeyValuePair<int, string> votingEntity in Model.Results.First().VotingEntities)
                     {
-                        <th class="dt-no-sort">@votingEntity.Value</th>
+                        <th id="@votingEntity.Key" class="dt-no-sort @votingEntity.Key">@votingEntity.Value</th>
                     }
                 </tr>
             </thead>
@@ -36,22 +55,22 @@
                         <tr>
                             @if (model.IsVotingExpiredPrematurely)
                             {
-                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId}, new { @class = "premature-voting-period" })</td>
+                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, new { @class = "premature-voting-period" })</td>
                             }
                             else
                             {
-                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId}, null)</td>
+                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, null)</td>
                             }
                             <td>@Html.DisplayFor(m => model.SectionName)</td>
                             @foreach (KeyValuePair<int, string> votingEntity in model.VotingEntities)
                             {
                                 if (model.Votes.ContainsKey(votingEntity.Key))
                                 {
-                                    <td>@Html.DisplayFor(m => model.Votes[votingEntity.Key].Name)</td>
+                                    <td class="@votingEntity.Key" id="@votingEntity.Key">@Html.DisplayFor(m => model.Votes[votingEntity.Key].Name)</td>
                                 }
                                 else
                                 {
-                                    <td>-</td>
+                                    <td class="@votingEntity.Key" id="@votingEntity.Key">-</td>
                                 }
                             }
                         </tr>
@@ -72,25 +91,47 @@
 {
     @Scripts.Render("~/bundles/DataTables-Basic")
 
-    <script type="text/javascript">
-        $(document).ready(function () {
-            $('#@Html.IdFor(model => model.VotingPeriodId)').change(function () {
-                var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })' + '&periodId=' + $('#@Html.IdFor(model => model.VotingPeriodId)').val();
-                window.location.href = url;
-            });
-
-            $.fn.dataTable.moment('DD/MM/YYYY');
-            $('#votingResultsTable').DataTable({
-                fixedColumns: {
-                    leftColumns: 2
-                },
-                paging: false,
-                scrollY: 'calc(100vh - 370px)',
-                scrollX: true,
-                "order": []
-            });
-
-            $('#votingResultsTable').width('100%');
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#@Html.IdFor(model => model.VotingPeriodId)').change(function () {
+            var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })' + '&periodId=' + $('#@Html.IdFor(model => model.VotingPeriodId)').val();
+            window.location.href = url;
         });
-    </script>
+
+        $.fn.dataTable.moment('DD/MM/YYYY');
+        $('#votingResultsTable').DataTable({
+            fixedColumns: {
+                leftColumns: 2
+            },
+            paging: false,
+            scrollY: 'calc(100vh - 370px)',
+            scrollX: true,
+            "order": []
+        });
+
+        $('#votingResultsTable').width('100%');
+        window.dispatchEvent(new Event('resize'));
+
+    });
+
+    function ShowDropDownCloseButton() {
+        $('#CloseDropDownButton').removeClass('hidden');
+    }
+
+    function HideDropDown() {
+        console.log('Hide');
+        $('#NationHideDropDown').attr('data-toggle', 'dropdown');
+        $('#CloseDropDownButton').addClass('hidden');
+        window.dispatchEvent(new Event('resize'));
+    }
+
+    function hideSelectedNation(nationId) {
+        console.log(nationId);
+        $('#NationHideDropDown').removeAttr('data-toggle');
+        $('.' + nationId).toggleClass('hidden').removeAttr('style');
+        window.dispatchEvent(new Event('resize'));
+        $('#' + nationId + '-button').toggleClass('grey-Text-Out-Dropdown');
+    }
+
+</script>
 }
