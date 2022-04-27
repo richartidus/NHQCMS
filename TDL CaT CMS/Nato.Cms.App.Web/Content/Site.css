@@ -574,6 +574,7 @@ input[type=file] {
 
 .voting-results {
     font-size: 10px;
+    margin-top: -35px;
 }
 
 /*End Voting infomation*/

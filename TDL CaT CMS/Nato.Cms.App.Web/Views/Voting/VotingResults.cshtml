@@ -10,6 +10,7 @@
     <div id="meeting" class="pull-left">
         Meeting Archive: @Html.DropDownListFor(model => model.VotingPeriodId, Model.AvailableVotingPeriods)
     </div>
+
     <ul class="nav navbar-nav">
         <li class="dropdown">
             <a href="#" id="NationHideDropDown" class="NationSelectVoting dropdown-toggle" data-toggle="dropdown" onclick="ShowDropDownCloseButton()">
@@ -25,18 +26,22 @@
             </ul>
         </li>
     </ul>
+
     <button id="CloseDropDownButton" class="CloseVotingNationsDropDownButton hidden" onclick="HideDropDown()">
         <span class="glyphicon glyphicon-remove"></span>
     </button>
+
 </div>
+
 <hr />
 <h3>@ViewBag.Title (@Model.VotingPeriod.VotingPeriodStartDate.ToString("d") - @Model.VotingPeriod.VotingPeriodEndDate.ToString("d"))</h3>
+
+<button class="RefreshButton btn btn-primary" onclick="refreshclick()">Refresh</button>
 
 <div id="results" class="voting-results">
     @if (Model.Results.Any())
     {
-        <table id="votingResultsTable" class="table table-bordered table-striped text-center vertical-center">
-
+        <table id="votingResultsTable" class="table table-bordered table-striped text-center vertical-center voting-results-table-styling">
             <thead>
                 <tr>
                     <th>Change Proposal</th>
@@ -91,7 +96,7 @@
 {
     @Scripts.Render("~/bundles/DataTables-Basic")
 
-<script type="text/javascript">
+    <script type="text/javascript">
     $(document).ready(function () {
         $('#@Html.IdFor(model => model.VotingPeriodId)').change(function () {
             var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })' + '&periodId=' + $('#@Html.IdFor(model => model.VotingPeriodId)').val();
@@ -133,5 +138,9 @@
         $('#' + nationId + '-button').toggleClass('grey-Text-Out-Dropdown');
     }
 
-</script>
+    function refreshclick() {
+        window.location.reload()
+    }
+
+    </script>
 }
