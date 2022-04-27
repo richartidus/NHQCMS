@@ -590,9 +590,9 @@ input[type=file] {
 .text-impact-red {
     color: #5f1313;
 }
-    .text-impact-red:hover {
-        color: black;
-    }
+.text-impact-red:hover {
+    color: black;
+}
 
 .no-underline,
 .no-underline:hover {
@@ -647,11 +647,6 @@ input[type=file] {
     margin-top: 0.125em;
     padding: 0.25em;
 }
-}
-.dropdown-header {
-    padding: 0px;
-    font-size: inherit;
-}
 .dropdown-subheader {
     padding: 0px 0px 0px 10px;
 }
@@ -664,14 +659,10 @@ input[type=file] {
 .grey-Text-Out-Dropdown {
     color: lightgrey;
 }
-
-.CloseVotingNationsDropDownButton {
-    background-color: red;
-    padding-left: 3px;
-    padding-top: 3px;
-}
-
 .NationSelectVoting {
     padding-top: 0px !important;
     padding-bottom: 8px !important;
+}
+.dropdown-menu{
+    width: max-content;
 }
