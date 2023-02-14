@@ -24,7 +24,7 @@ jobs:
     container:
       #image: borwelldocker.azurecr.io/mdp2pdf:latest
       #endpoint: 'borwell - Internal Docker'
-      image: borwelldocker.azurecr.io/md2pdf:latest
+      image: borwelldocker.azurecr.io/mdp2pdf:latest
       endpoint: 'docker.borwell.com'
     steps:
     - task: CmdLine@2
