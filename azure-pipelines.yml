@@ -22,10 +22,10 @@ jobs:
     pool:
       vmImage: 'ubuntu-18.04'
     container:
-      image: borwelldocker.azurecr.io/mdp2pdf:latest
-      endpoint: 'borwell - Internal Docker'
-      #image: borwelldockerregistry.azurecr.io/md2pdf:latest
-      #endpoint: 'docker.borwell.com'
+      #image: borwelldocker.azurecr.io/mdp2pdf:latest
+      #endpoint: 'borwell - Internal Docker'
+      image: borwelldocker.azurecr.io/md2pdf:latest
+      endpoint: 'docker.borwell.com'
     steps:
     - task: CmdLine@2
       inputs:
