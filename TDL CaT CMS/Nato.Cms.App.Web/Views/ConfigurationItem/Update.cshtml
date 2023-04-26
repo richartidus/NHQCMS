@@ -162,7 +162,7 @@
 
             $('#Custodian-dropdown').on('click', function () {
 
-                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
+                $.get('/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
                     $('#custodian-Dropdown').empty();
                     data.forEach(user => $('#custodian-Dropdown')
                         .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');assignText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));

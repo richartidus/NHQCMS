@@ -481,7 +481,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     selectList = FilterCustodians(NatoBodies);
                     break;
-                    
+
                 case "ss":
                     SStaff = _userService.GetAll().Where(x => x.AssociatedBody.Id.ToString() == documentOwnerId).ToList();
                     selectList = FilterCustodians(SStaff);
