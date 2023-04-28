@@ -322,7 +322,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(int id)
         {
             var configurationItem = _configurationItemService.Get(id);
-            
+
             var vm = new ConfigurationItemUpdateViewModel
             {
                 Id = configurationItem.Id,
@@ -406,7 +406,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private SelectList GetDocumentOwnersSelectList(ConfigurationItem configurationItem = null)
         {
-            
+
             var communityNations = _communityService
                 .GetAll()
                 .Where(community => community.Abbreviation == "NATO")
@@ -443,10 +443,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 selectList.Add(new SelectListItem() { Value = "ss|" + staff.Id.ToString(), Text = staff.Name, Selected = configurationItem != null && configurationItem.DocumentOwner.Id == staff.Id ? true : false });
             }
-            
-            if(configurationItem != null)
+
+            if (configurationItem != null)
             {
-                foreach(var item in selectList)
+                foreach (var item in selectList)
                 {
                     if (item.Value == "nn|" + configurationItem.Id || item.Value == "nb|" + configurationItem.Id || item.Value == "ss|" + configurationItem.Id)
                     {
@@ -468,7 +468,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             documentOwnerId = documentOwnerIdArray[1];
             List<SelectListItem> selectList = new List<SelectListItem>();
-            
+
             switch (documentOwnerIdArray[0])
             {
                 case "nn":
@@ -481,7 +481,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     selectList = FilterCustodians(NatoBodies);
                     break;
-                    
+
                 case "ss":
                     SStaff = _userService.GetAll().Where(x => x.AssociatedBody.Id.ToString() == documentOwnerId).ToList();
                     selectList = FilterCustodians(SStaff);

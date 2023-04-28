@@ -60,7 +60,7 @@
                             @foreach(var owner in Model.DocumentOwners)
                             {
                                <li class="dropdown-item" role="presentation">
-                                   <a itemvalue="@owner.Value" onclick="document.getElementById('DocumentOwner-dropdown-text').innerText = this.innerText; document.getElementById('DocumentOwnerId').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@owner.Text </a>
+                                   <a itemvalue="@owner.Value" onclick="document.getElementById('DocumentOwner-dropdown-text').innerText = this.innerText; document.getElementById('DocumentOwnerId').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@owner.Text</a>
                                </li>
                             }
                         </ul>
@@ -84,9 +84,10 @@
             <div class="col-md-3">
                 @Html.HiddenFor(model => model.CustodianId)
 
+
                 <div class="dropdown">
 
-                    <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button" disabled>
+                    <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button">
                         <span id="Custodian-dropdown-text" style="float: left;">@Model.CustodianName</span>
                         <span class="caret" style="float: right; margin-top: 0.5em"></span>
                     </button>
@@ -94,6 +95,25 @@
                     </ul>
 
                 </div>
+
+                @*
+                <div class="dropdown">
+
+                    <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button">
+                        <span id="DocumentOwner-dropdown-text" style="float: left;">@Model.CustodianName</span>
+                        <span class="caret" style="float: right; margin-top: 0.5em"></span>
+                    </button>
+                    <ul id="DocumentOwner-Dropdown" aria-labelledby="DocumentOwner-dropdown" class="dropdown-menu" role="menu">
+                        @foreach (var custodian in Model.Custodians)
+                        {
+                            <li class="dropdown-item" role="presentation">
+                                <a itemvalue="@custodian.Value" onclick="document.getElementById('Custodian-dropdown-text').innerText = this.innerText; document.getElementById('CustodianId').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@custodian.Text</a>
+                            </li>
+                        }
+                    </ul>
+
+                </div>
+                *@
 
                 @Html.ValidationMessageFor(model => model.Custodian)
             </div>
@@ -126,7 +146,7 @@
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
-    <script type="text/javascript">
+<script type="text/javascript">
         var ciName;
         var ciAbbreviation;
 
@@ -141,6 +161,13 @@
                 }
             )[0];
 
+            $("#DocumentOwner-Dropdown *").each(function () {
+
+                if ($(this).text() == '@Html.Raw(Model.DocumentOwnerName)') {
+                    documentOwner = $(this).attr('itemvalue');
+                }
+            });
+
             $('#DocumentOwner-dropdown-text').val(selectedDocumentOwner.Text);
 
             $('#DocumentOwner-dropdown').on('click', function () {
@@ -150,6 +177,7 @@
                 $('#Custodian-dropdown').prop('disabled', false);
                 documentOwner = $('#DocumentOwnerId').val();
                 checkValuesForUpdateBtn();
+
             });
 
             $('#DocumentOwner-Dropdown li').click(function () {
@@ -162,15 +190,16 @@
 
             $('#Custodian-dropdown').on('click', function () {
 
-                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
-                    $('#custodian-Dropdown').empty();
+                $('#custodian-Dropdown').empty();
+                $.get('/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
+
                     data.forEach(user => $('#custodian-Dropdown')
                         .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');assignText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
 
                     $('#DocumentOwnerId').val(documentOwner.split('|')[1]);
                     checkValuesForUpdateBtn();
                 });
-                
+
             });
 
             $('form :input').change(function () {
@@ -199,5 +228,5 @@
         function assignText(text) {
             $('#Custodian-dropdown-text').text(text);
         }
-    </script>
+</script>
 }
