@@ -68,6 +68,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var converter = new ConfigurationItemModelConverter(GetRepository<ConfigurationItemEdition>(), GetRepository<ChangeProposal>());
                 var viewModel = converter.ToViewModel(configurationItem, currentUser);
+                viewModel.CanCreateNew = IsCustodian(configurationItem);
                 view = View("Index", viewModel);
             }
             catch (EntityNotFoundException)
@@ -95,8 +96,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var newEdition = new ConfigurationItemEditionViewModel
                 {
                     ConfigurationItemId = configurationItem.Id,
-                    CanAssociate = true,
-                    CanDelete = true
+                    CanAssociate = IsCustodian(configurationItem),
+                    CanDelete = IsCustodian(configurationItem)
                 };
 
                 view = View("New", newEdition);
@@ -367,6 +368,16 @@ namespace Nato.Cms.App.Web.Controllers
             ConfigurationItemEditionViewModel model)
         {
             return RedirectToAction("Index", new { id = model.ConfigurationItemId });
+        }
+
+        private bool IsCustodian(ConfigurationItem configurationItem)
+        {
+            if (configurationItem.Custodian != null)
+            {
+                return configurationItem.Custodian.Id == GetCurrentUser().Id ? true : false;
+            }
+
+            return false;
         }
     }
 }

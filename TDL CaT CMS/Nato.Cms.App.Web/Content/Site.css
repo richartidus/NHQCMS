@@ -661,3 +661,10 @@ input[type=file] {
 .disabled {
     color: #333;
 }
+.btn-primary.disabled {
+    color: #e6f3ff;
+}
+.btn-warning.disabled {
+    color: #fff5e7;
+}
+
