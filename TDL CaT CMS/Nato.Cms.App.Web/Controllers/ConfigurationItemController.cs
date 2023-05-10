@@ -333,8 +333,8 @@ namespace Nato.Cms.App.Web.Controllers
                 DocumentOwners = GetDocumentOwnersSelectList(configurationItem),
                 DocumentOwnerName = GetDocumentOwner(configurationItem),
                 CustodianId = configurationItem.Custodian == null ? 0 : configurationItem.Custodian.Id,
-                Custodian = configurationItem.Custodian == null ? "Unknown" : configurationItem.Custodian.DisplayName,
-                CustodianName = configurationItem.Custodian == null ? "Unknown" : GetCustodian(configurationItem),
+                Custodian = configurationItem.Custodian == null ? string.Empty : configurationItem.Custodian.DisplayName,
+                CustodianName = configurationItem.Custodian == null ? string.Empty : GetCustodian(configurationItem),
                 Custodians = GetCustodiansSelectList(configurationItem.Group.Id, configurationItem),
                 Sponsored = configurationItem.Sponsored,
                 CanUpdate = IsDLSS() || IsCustodian(configurationItem) || IsHoD(configurationItem.Group.Id, configurationItem)

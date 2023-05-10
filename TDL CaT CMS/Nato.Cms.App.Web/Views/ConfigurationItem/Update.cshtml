@@ -96,25 +96,6 @@
 
                 </div>
 
-                @*
-                <div class="dropdown">
-
-                    <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button">
-                        <span id="DocumentOwner-dropdown-text" style="float: left;">@Model.CustodianName</span>
-                        <span class="caret" style="float: right; margin-top: 0.5em"></span>
-                    </button>
-                    <ul id="DocumentOwner-Dropdown" aria-labelledby="DocumentOwner-dropdown" class="dropdown-menu" role="menu">
-                        @foreach (var custodian in Model.Custodians)
-                        {
-                            <li class="dropdown-item" role="presentation">
-                                <a itemvalue="@custodian.Value" onclick="document.getElementById('Custodian-dropdown-text').innerText = this.innerText; document.getElementById('CustodianId').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@custodian.Text</a>
-                            </li>
-                        }
-                    </ul>
-
-                </div>
-                *@
-
                 @Html.ValidationMessageFor(model => model.Custodian)
             </div>
         </div>
