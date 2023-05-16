@@ -466,7 +466,11 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentOwnerIdArray = documentOwnerId.Split('|');
 
-            documentOwnerId = documentOwnerIdArray[1];
+            if (documentOwnerId != string.Empty)
+            {
+                documentOwnerId = documentOwnerIdArray[1];
+            }
+
             List<SelectListItem> selectList = new List<SelectListItem>();
 
             switch (documentOwnerIdArray[0])
