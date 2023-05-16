@@ -45,7 +45,7 @@
                 @foreach (var item in Model.ConfigurationItems)
                 {
                 <tr>
-                    @if (item.CanArchive || item.CanCreateNewBaselines)
+                    @if (item.CanArchive || item.CanCreateNewBaselines || item.CanUpdate)
                     {
                         <td>@Html.ActionLink(item.Name, "Update", new { id = item.Id })</td>
                     }
@@ -55,7 +55,7 @@
                     }
 
                     <td>@item.Abbreviation</td>
-                    @if (item.Custodian.Id != 0)
+                    @if (item.Custodian != null && item.Custodian.Id != 0)
                     {
                         <td>@item.Custodian.DisplayName</td>
                     }
@@ -69,10 +69,19 @@
                         @if (item.CanCreateNewBaselines)
                         {
                             @Html.ActionLink(
-                                item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
-                                "CreateNewBaseline",
-                                new { item.Id },
-                                new { @class = "btn btn-sm btn-primary" })
+                                     item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
+                                     "CreateNewBaseline",
+                                     new { item.Id },
+                                     new { @class = "btn btn-sm btn-primary" })
+                        }
+                        else
+                        {
+
+                            @Html.ActionLink(
+                                     item.ContainsProposed ? "Update New Baseline" : "Create New Baseline",
+                                     "CreateNewBaseline",
+                                     new { item.Id },
+                                     new { @class = "btn btn-sm btn-primary disabled" })
                         }
                         @if (item.CanViewEditions)
                         {
@@ -86,10 +95,18 @@
                         @if (item.CanArchive)
                         {
                             @Html.ActionLink(
-                                "Archive",
-                                "Archive",
-                                new { item.Id },
-                                new { @class = "btn btn-sm btn-warning" })
+                                     "Archive",
+                                     "Archive",
+                                     new { item.Id },
+                                     new { @class = "btn btn-sm btn-warning" })
+                        }
+                        else
+                        {
+                            @Html.ActionLink(
+                                    "Archive",
+                                    "Archive",
+                                    new { item.Id },
+                                    new { @class = "btn btn-sm btn-warning disabled" })
                         }
 
                     </td>

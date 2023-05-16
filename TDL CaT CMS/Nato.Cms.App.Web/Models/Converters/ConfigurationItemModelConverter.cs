@@ -78,7 +78,24 @@ namespace Nato.Cms.App.Web.Models.Converters
                 viewModel.Editions.Add(m_configurationItemEditionConverter.ToViewModel(edition));
             }
 
-            return viewModel;
+            foreach (var edition in viewModel.Editions)
+            {
+                edition.CanAssociate = IsCustodian(configurationItemEditions.Where(cie => cie.ConfigurationItem.Id == edition.ConfigurationItemId).FirstOrDefault().ConfigurationItem, currentUser);
+                edition.CanDelete = IsCustodian(configurationItemEditions.Where(cie => cie.ConfigurationItem.Id == edition.ConfigurationItemId).FirstOrDefault().ConfigurationItem, currentUser);
+
+            }
+
+                return viewModel;
+        }
+
+        private bool IsCustodian(ConfigurationItem configurationItem, User currentUser)
+        {
+            if (configurationItem.Custodian != null)
+            {
+                return configurationItem.Custodian.Id == currentUser.Id ? true : false;
+            }
+
+            return false;
         }
     }
 }
