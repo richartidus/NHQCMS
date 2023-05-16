@@ -62,7 +62,8 @@ namespace Nato.Cms.App.Web.Models.Converters
         public class ChangeProposalOrder
         {
             public int Id { get; set; }
+
             public string SortOrder { get; set; }
-		}
+        }
     }
 }
