@@ -186,7 +186,7 @@ namespace Nato.Cms.Domain.Models
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException(nameof(Custodian), "Configuration must have a custodian");
+                    //throw new ArgumentNullException(nameof(Custodian), "Configuration must have a custodian");
                 }
                 else
                 {

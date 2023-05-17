@@ -35,6 +35,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		CommonProperties.targets = CommonProperties.targets
 		CustomDictionary.xml = CustomDictionary.xml
+		global.json = global.json
 		NATO CMS Rule Set.ruleset = NATO CMS Rule Set.ruleset
 		SharedAssemblyInfo.cs = SharedAssemblyInfo.cs
 	EndProjectSection

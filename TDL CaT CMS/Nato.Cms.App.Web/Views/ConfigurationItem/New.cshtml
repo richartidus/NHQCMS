@@ -99,7 +99,7 @@
             $('#documentOwner').on('hidden.bs.dropdown', function () {
                 $('#Custodian-dropdown-text').empty();
                 var documentOwner = $('#DocumentOwner').val();
-                $.get('/NATO%20CMS/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
+                $.get('/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
                     $('#custodian-Dropdown').empty();
                     $('#Custodian').val("");
 
