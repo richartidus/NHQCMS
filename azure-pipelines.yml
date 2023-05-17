@@ -76,6 +76,10 @@ jobs:
         workingDir: 'TDL CaT CMS/Nato.Cms.App.Web/'
 
     # Build the solution.
+    - task: UseDotNet@2
+      inputs:
+        packageType: 'sdk'
+        version: '5.0.408'
     - task: VSBuild@1
       displayName: Build Solution
       inputs:
