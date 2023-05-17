@@ -20,7 +20,7 @@ jobs:
   - job: Documentation
     displayName: Build - Documentation
     pool:
-      vmImage: 'ubuntu-18.04'
+      vmImage: 'ubuntu-latest'
     container:
       #image: borwelldocker.azurecr.io/mdp2pdf:latest
       #endpoint: 'borwell - Internal Docker'
