@@ -50,7 +50,7 @@ jobs:
     displayName: Build - Web Solution
   # Use Windows (latest) for build virtual machine.
     pool:
-      vmImage: 'windows-latest'
+      vmImage: 'windows-2019'
 
     # Variables used by the pipelines.
     variables:
