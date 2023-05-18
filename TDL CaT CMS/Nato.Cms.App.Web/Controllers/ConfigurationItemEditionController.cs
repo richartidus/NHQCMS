@@ -372,7 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private bool IsCustodian(ConfigurationItem configurationItem)
         {
-            if (configurationItem.Custodian != null)
+            if (configurationItem.Custodian != null && configurationItem.Custodian.Id > 0)
             {
                 return configurationItem.Custodian.Id == GetCurrentUser().Id ? true : false;
             }
