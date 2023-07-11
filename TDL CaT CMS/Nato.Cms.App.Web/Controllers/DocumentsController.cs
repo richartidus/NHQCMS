@@ -297,10 +297,11 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 _documentsService.CheckUploadedFile(model.UploadedFile);
-                var currentFile = documentCheckingIn.Draft.DraftFile;
-                var currentFileExtension = currentFile.Type.Extension;
+                //var currentFile = documentCheckingIn.Draft.DraftFile;
+                //var currentFileExtension = currentFile.Type.Extension;
                 var fileExtension = Path.GetExtension(model.UploadedFile.FileName);
 
+                /*
                 if (currentFile == null || (currentFileExtension.Equals("docx") || currentFileExtension.Equals("pptx") || currentFileExtension.Equals("xlsx")))
                 {
                     if (fileExtension.Equals(".doc") || fileExtension.Equals(".ppt") || fileExtension.Equals(".xls"))
@@ -308,6 +309,7 @@ namespace Nato.Cms.App.Web.Controllers
                         throw new InvalidFileTypeException($"Unsupported File Type, please save this file as a {fileExtension}x extension.");
                     }
                 }
+                */
 
                 var fileType = UnitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(model.UploadedFile.FileName);
                 _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), "Checked in via the NATO CMS.");
