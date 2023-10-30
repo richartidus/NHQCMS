@@ -98,6 +98,7 @@ The build slave being used to build the project requires the following software 
 
 **IMPORTANT**
 The project has been moved from Jenkins onto Azure DevOps and at this point (1/11/2021) the build pipelines are still under construction. There is a goal to eventually host the development and staging servers in Azure but as yet, this is not implemented and as a result, the build pipeline does not implement CI/CD but terminates at the point of building the deployment artifacts.
+N.B. The build pipeline is now fully operational.
 
 The Sharepoint build agent is now hosted at [Microsoft Azure: BuildAgentVM](https://portal.azure.com/#@borwell.com/resource/subscriptions/56a239e1-0ebf-4e07-9efc-4abdba36a491/resourceGroups/Sharepoint2016BuildAgentRG/providers/Microsoft.Compute/virtualMachines/BuildAgentVM/overview) / [
 Azure Dev Ops: SharePointAgent](https://dev.azure.com/borwell/NATO%20CMS/_settings/agentqueues?queueId=457&view=agents). In order to minimise costs, the agent should be stopped when not in use.
