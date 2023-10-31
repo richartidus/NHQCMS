@@ -83,7 +83,7 @@ The build slave being used to build the project requires the following software 
 - Git
 - NuGet
     > `nuget.exe` must be available on the system `PATH`
-    > NuGet must be configured to use the borwell NuGet feed on `nexus.borwell.com`
+    > NuGet must be configured to use the borwell NuGet feed NATOFeed
 - Node.js
     > `npm` must be available on the system `PATH`
 - dotnet-sonarscanner dotnet tool
