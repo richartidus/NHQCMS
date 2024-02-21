@@ -40,6 +40,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             {
                 var targetGroup = unitOfWork.GetRepository<Group>().Get(accessRequest.GroupId.Value);
                 var targetNation = unitOfWork.GetRepository<Nation>().Get(accessRequest.NationId);
+                var targetDelegation = unitOfWork.GetRepository<Nation>().Get(accessRequest.DelegationId);
 
                 allowedRoles.AddRange(GetAvailableRoles(targetGroup, targetNation));
             }

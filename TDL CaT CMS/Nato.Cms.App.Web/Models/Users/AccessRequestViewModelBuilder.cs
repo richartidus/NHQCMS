@@ -115,6 +115,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.SupportStaffs = GetSupportStaffSelectList();
             _viewModel.MilitaryServices = GetMilitaryServiceSelectList();
             _viewModel.Nationalities = GetNationalitiesList();
+            _viewModel.Delegations = GetNationalitiesList();
             _viewModel.MultinationalOrganisations = GetMultinationalOrganisations();
         }
 

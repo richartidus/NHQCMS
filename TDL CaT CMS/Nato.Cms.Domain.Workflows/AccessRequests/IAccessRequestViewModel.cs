@@ -30,6 +30,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         int NationId { get; set; }
 
         /// <summary>
+        /// Gets or sets the Database ID of the users delegation.
+        /// </summary>
+        int DelegationId { get; set; }
+
+        /// <summary>
         /// Gets or sets the Users primary email address.
         /// </summary>
         string Email { get; set; }
