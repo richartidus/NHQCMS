@@ -409,7 +409,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Loads the Index view containing a list of Users.
         /// </summary>
         /// <returns>View containing User page.</returns>
-        [RequireSuperUserOrIsNatoSupportStaff]
+        //[RequireSuperUserOrIsNatoSupportStaff]
+        [RequireSuperUserOrNatoSupportStaffOrGroupManager]
         public ActionResult Index()
         {
             var users = GetRepository<User>()

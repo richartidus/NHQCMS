@@ -52,6 +52,12 @@ namespace Nato.Cms.App.Web.Models
                 return CurrentUserIsSuperUser == true || CurrentUserIsNatoHqStaff == true;
             }
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user is a Group Manager.
+        /// </summary>
+        public bool CurrentUserIsGroupManager { get; set; }
+
     }
 
     /// <summary>

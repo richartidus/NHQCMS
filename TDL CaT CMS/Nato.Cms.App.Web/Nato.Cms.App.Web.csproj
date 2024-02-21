@@ -257,6 +257,7 @@
     <Compile Include="Filters\Authorization\RequireIsUserHodOfGroupPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsUserCustodianOfGroupPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireSuperUserOrIsNatoSupportStaffAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireSuperUserOrNatoSupportStaffOrGroupManagerAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Hangfire\MvcAntiforgeryToken.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />
