@@ -18,6 +18,7 @@
                 <th>@Html.DisplayNameFor(model => model.Meetings.First().Classification)</th>
                 <th>@Html.DisplayNameFor(model => model.Meetings.First().Releasability)</th>
                 <th>Meeting Status</th>
+                <th>Download Archive</th>
             </tr>
         </thead>
 
@@ -33,6 +34,11 @@
                     <td>@Html.DisplayFor(modelItem => item.Classification)</td>
                     <td>@Html.DisplayFor(modelItem => item.Releasability)</td>
                     <td>@item.MeetingStatus</td>
+                    <td>
+                        <a href="@Url.Action("GenerateMeetingZipFolder", "MeetingFile", new { id = item.Id })">
+                            <span class="glyphicon glyphicon-compressed"></span>Download Zip
+                        </a>
+                    </td>
                 </tr>
             }
         </tbody>
