@@ -37,16 +37,19 @@
                     <td>
                         @if (item.MeetingStatus != Nato.Cms.Domain.Models.Enums.MeetingStatus.Planned)
                         {
-                            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Actions <span class="caret"></span>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-right">
-                                <li>
-                                    <a href="@Url.Action("GenerateMeetingZipFolder", "MeetingFile", new { id = item.Id })">
-                                        <span class="glyphicon glyphicon-compressed"></span>Download Zip
-                                    </a>
-                                </li>
-                            </ul>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Actions <span class="caret"></span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-right">
+                                    <li class="dropdown-header">Actions</li>
+                                    <li>
+                                        <a href="@Url.Action("GenerateMeetingZipFolder", "MeetingFile", new { id = item.Id })">
+                                            <span class="glyphicon glyphicon-compressed"></span>&nbsp;Download ZIP Archive
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
                         }
                     </td>
                 </tr>
