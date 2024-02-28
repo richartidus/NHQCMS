@@ -40,7 +40,13 @@
             <td>Nationality</td>
             <td>@Model.Account.User.Nationality.Name</td>
         </tr>
-
+        @if (Model.Account.User.Delegation != null)
+        {
+            <tr>
+                <td>Delegation</td>
+                <td>@Model.Account.User.Delegation.Name</td>
+            </tr>
+        }
         <tr>
             <td>Organisation / Company</td>
             <td>@Model.Account.User.Organisation</td>

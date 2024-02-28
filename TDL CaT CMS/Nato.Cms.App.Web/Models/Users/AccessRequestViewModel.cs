@@ -77,9 +77,8 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the ID of the delegation the user is representing.
         /// </summary>
-        [Required]
         [DisplayName("Delegation")]
-        public int DelegationId { get; set; }
+        public int? DelegationId { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="MultinationalOrganisation"/> the user is requesting (if applicable).

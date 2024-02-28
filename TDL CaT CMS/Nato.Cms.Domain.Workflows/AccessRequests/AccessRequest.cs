@@ -97,7 +97,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the ID of the users delegation.
         /// </summary>
-        public int DelegationId { get; set; }
+        public int? DelegationId { get; set; }
 
         /// <summary>
         /// Gets or sets the organisation / company the user belongs to.
@@ -257,6 +257,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             LastName = user.LastName;
             FirstName = user.FirstName;
             NationId = user.Nationality.Id;
+            DelegationId = user.Delegation?.Id;
             Organisation = user.Organisation;
             Position = user.Position;
             Email = user.Email;

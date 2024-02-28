@@ -707,6 +707,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 LastName = request.LastName,
                 FirstName = request.FirstName,
                 Nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId),
+                Delegation = UnitOfWork.GetRepository<Nation>().Get(request.DelegationId.Value),
                 AssociatedBody = GetAssociatedBody(request),
                 NatoAgency = GetNatoAgency(request),
                 OfficeSymbol = GetOfficeSymbol(request),
