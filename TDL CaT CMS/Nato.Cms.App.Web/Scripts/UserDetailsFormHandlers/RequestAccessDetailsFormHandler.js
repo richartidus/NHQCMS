@@ -80,7 +80,6 @@ RequestAccessDetailsFormHandler.prototype.bindEventHandlers = function() {
 
     // Bind request access specific inputs.
     this.inputFields.group.change($.proxy(this.onGroupNationalityChange, this));
-    // this.inputFields.nationality.change($.proxy(this.onGroupNationalityChange, this));
     this.inputFields.delegation.change($.proxy(this.onGroupDelegationChange, this));
     this.inputFields.natoOrganisation.change($.proxy(this.onNatoOrganisationChange, this));
     this.inputFields.associatedBody.change($.proxy(this.onAssociatedBodyChange, this));
