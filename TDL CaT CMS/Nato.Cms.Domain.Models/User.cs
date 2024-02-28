@@ -785,7 +785,7 @@ namespace Nato.Cms.Domain.Models
             {
                 if (MultinationalOrganisation == null)
                 {
-                    // Safety net to stop this method from breaking where users have not set their Delegation
+                    // Default to Nationality. Safety net to stop this method from breaking the application where users have not set their Delegation
                     participatingEntity = Delegation != null ? Delegation : Nationality;
                 }
                 else
