@@ -8,12 +8,6 @@ namespace Nato.Cms.Domain.Models.Enums
     public enum PermissionRole
     {
         /// <summary>
-        /// Indicates that the <see cref="Permission"/> is for an Administrator account.
-        /// </summary>
-        [Display(Name = "Administrator")]
-        Administrator = 0,
-
-        /// <summary>
         /// Indicates that the <see cref="Permission"/> is for a Group Manager account.
         /// </summary>
         [Display(Name = "Group Manager")]
