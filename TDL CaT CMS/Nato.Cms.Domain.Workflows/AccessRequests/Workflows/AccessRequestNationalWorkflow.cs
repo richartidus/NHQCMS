@@ -35,13 +35,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequestViewModel accessRequest)
         {
             var allowedRoles = new List<AccountRole>();
+            var targetNationId = accessRequest.DelegationId == null ? accessRequest.NationId : accessRequest.DelegationId.Value;
 
             if (accessRequest.GroupId.HasValue)
             {
                 var targetGroup = unitOfWork.GetRepository<Group>().Get(accessRequest.GroupId.Value);
-                var targetDelegation = unitOfWork.GetRepository<Nation>().Get(accessRequest.DelegationId.Value);
+                var targetNation = unitOfWork.GetRepository<Nation>().Get(targetNationId);
 
-                allowedRoles.AddRange(GetAvailableRoles(targetGroup, targetDelegation));
+                allowedRoles.AddRange(GetAvailableRoles(targetGroup, targetNation));
             }
 
             return allowedRoles;
