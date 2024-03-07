@@ -80,7 +80,7 @@ RequestAccessDetailsFormHandler.prototype.bindEventHandlers = function() {
 
     // Bind request access specific inputs.
     this.inputFields.group.change($.proxy(this.onGroupNationalityChange, this));
-    this.inputFields.nationality.change($.proxy(this.onGroupNationalityChange, this));
+    this.inputFields.delegation.change($.proxy(this.onGroupDelegationChange, this));
     this.inputFields.natoOrganisation.change($.proxy(this.onNatoOrganisationChange, this));
     this.inputFields.associatedBody.change($.proxy(this.onAssociatedBodyChange, this));
     this.inputFields.associatedBody.on('hide', $.proxy(this.onAssociatedBodyHide, this));
@@ -199,6 +199,11 @@ RequestAccessDetailsFormHandler.prototype.updateGroupDropdown = function (select
 
 RequestAccessDetailsFormHandler.prototype.onGroupNationalityChange = function () {
     /// <summary>Event handler for when the Group or Nationality fields are changed. Reloads User Types field from server.</summary>
+
+    this.getValidUserTypes();
+}
+RequestAccessDetailsFormHandler.prototype.onGroupDelegationChange = function () {
+    /// <summary>Event handler for when the Group or Delegation fields are changed. Reloads User Types field from server.</summary>
 
     this.getValidUserTypes();
 }

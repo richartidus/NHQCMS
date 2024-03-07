@@ -710,6 +710,11 @@ namespace Nato.Cms.Domain.Models
         public virtual Nation Country { get; set; }
 
         /// <summary>
+        /// Gets or sets the users Delegation.
+        /// </summary>
+        public virtual Nation Delegation { get; set; }
+
+        /// <summary>
         /// Gets or sets the participating entity the user is associated with.
         /// </summary>
         public virtual DocumentOwner AssociatedBody { get; set; }
@@ -780,7 +785,8 @@ namespace Nato.Cms.Domain.Models
             {
                 if (MultinationalOrganisation == null)
                 {
-                    participatingEntity = Nationality;
+                    // Default to Nationality. Safety net to stop this method from breaking the application where users have not set their Delegation
+                    participatingEntity = Delegation != null ? Delegation : Nationality;
                 }
                 else
                 {

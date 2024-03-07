@@ -31,6 +31,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public string Nationality { get; set; }
 
         /// <summary>
+        /// Gets or sets the delegation of the user as a string. Used for views.
+        /// </summary>
+        public string Delegation { get; set; }
+
+        /// <summary>
         /// Gets or sets the ID of the group the user is requesting an account in.
         /// </summary>
         public int? GroupId { get; set; }
@@ -88,6 +93,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the ID of the users nationality.
         /// </summary>
         public int NationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ID of the users delegation.
+        /// </summary>
+        public int? DelegationId { get; set; }
 
         /// <summary>
         /// Gets or sets the organisation / company the user belongs to.
@@ -247,6 +257,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             LastName = user.LastName;
             FirstName = user.FirstName;
             NationId = user.Nationality.Id;
+            DelegationId = user.Delegation?.Id;
             Organisation = user.Organisation;
             Position = user.Position;
             Email = user.Email;
