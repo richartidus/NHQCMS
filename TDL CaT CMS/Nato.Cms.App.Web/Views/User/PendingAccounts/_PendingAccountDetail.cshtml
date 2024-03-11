@@ -40,11 +40,23 @@
             <td>Nationality</td>
             <td>@Model.Account.User.Nationality.Name</td>
         </tr>
-        @if (Model.Account.User.Delegation != null)
+        @if (Model.Account.User.Status == Nato.Cms.Domain.Models.Enums.Statuses.National)
         {
             <tr>
-                <td>Delegation</td>
-                <td>@Model.Account.User.Delegation.Name</td>
+                @if (Model.Account.User.Delegation != null)
+                {
+                    <td>Delegation</td>
+                    <td>
+                        @Model.Account.User.Delegation.Name
+                    </td>
+                }
+                else
+                {
+                    <td>Delegation (Default)</td>
+                    <td>
+                        @Model.Account.User.DefaultDelegation
+                    </td>
+                }
             </tr>
         }
         <tr>
@@ -81,7 +93,7 @@
         @if (Model.Account.User.State != null)
         {
             <tr>
-                <td>House Number</td>
+                <td>State</td>
                 <td>@Model.Account.User.State</td>
             </tr>
         }

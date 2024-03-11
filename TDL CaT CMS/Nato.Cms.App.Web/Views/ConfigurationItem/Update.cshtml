@@ -67,9 +67,6 @@
 
                     </div>
 
-
-
-
                     @Html.ValidationMessageFor(model => model.DocumentOwner)
                 }
                 else
@@ -84,26 +81,16 @@
             <div class="col-md-3">
                 @Html.HiddenFor(model => model.CustodianId)
 
-
                 <div class="dropdown">
 
                     <button class="form-control dropdown-toggle btn-default btn" data-toggle="dropdown" id="Custodian-dropdown" type="button">
                         <span id="Custodian-dropdown-text" style="float: left;">@Model.CustodianName</span>
                         <span class="caret" style="float: right; margin-top: 0.5em"></span>
                     </button>
-                    @*
-                    <ul id="custodian-Dropdown" aria-labelledby="Custodian-dropdown" class="dropdown-menu" role="menu">
-                    </ul>
-                    *@
-                    <ul id="custodian-Dropdown" aria-labelledby="Custodian-dropdown" class="dropdown-menu" role="menu">
-                        @foreach (var custodian in Model.Custodians)
-                        {
-                            <li class="dropdown-item" role="presentation">
-                                <a itemvalue="@custodian.Value" onclick="document.getElementById('custodian-dropdown-text').innerText = this.innerText; document.getElementById('custodianId').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@custodian.Text</a>
-                            </li>
-                        }
-                    </ul>
 
+                    <ul id="custodian-Dropdown" aria-labelledby="Custodian-dropdown" class="dropdown-menu" role="menu">
+                    </ul>
+ 
                 </div>
 
                 @Html.ValidationMessageFor(model => model.Custodian)
@@ -185,8 +172,8 @@
                 $.get('/ConfigurationItem/CustodiansForDocumentOwner?documentOwnerId=' + documentOwner, function (data) {
 
                     data.forEach(user => $('#custodian-Dropdown')
-                        .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');assignText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
-
+                        // .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');assignText(\'' + user.Text + '\');" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
+                        .append('<li class="dropdown-item" role="presentation"><a onclick="assignValue(' + user.Value + ');assignText(this.innerHTML);" itemvalue="' + user.Value + '" style="cursor: pointer;">' + user.Text + '</a></li>'));
                     $('#DocumentOwnerId').val(documentOwner.split('|')[1]);
                     checkValuesForUpdateBtn();
                 });

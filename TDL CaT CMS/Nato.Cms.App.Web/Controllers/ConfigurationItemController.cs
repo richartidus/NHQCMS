@@ -152,6 +152,7 @@ namespace Nato.Cms.App.Web.Controllers
             _changeProposalService = changeProposalService;
             _configurationItemEditionService = configurationItemEditionService;
         }
+
         /// <summary>
         /// Returns view with list of configuration items for the group supplied.
         /// </summary>
