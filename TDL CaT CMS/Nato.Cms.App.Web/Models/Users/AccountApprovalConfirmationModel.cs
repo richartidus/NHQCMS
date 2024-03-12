@@ -35,6 +35,7 @@ namespace Nato.Cms.App.Web.Models.Users
             FirstName = account.User.FirstName;
             LastName = account.User.LastName;
             Nationality = account.User.Nationality.Name;
+            Delegation = account.User.DefaultDelegation.Name;
             WorkingEntity = account.User.Status;
             EmailAddress = account.User.Email;
             Action = approvalActionType;
@@ -59,6 +60,12 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Display(Name = "Nationality")]
         public string Nationality { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Delegation of the <see cref="User"/>.
+        /// </summary>
+        [Display(Name = "Delegation")]
+        public string Delegation { get; set; }
 
         /// <summary>
         /// Gets or sets the Working Entity for the <see cref="User"/>.

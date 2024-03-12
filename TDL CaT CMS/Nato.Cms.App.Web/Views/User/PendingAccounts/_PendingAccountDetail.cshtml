@@ -40,7 +40,7 @@
             <td>Nationality</td>
             <td>@Model.Account.User.Nationality.Name</td>
         </tr>
-        @if (Model.Account.User.Status == Nato.Cms.Domain.Models.Enums.Statuses.National)
+        @if (Model.Account.User.Status == Nato.Cms.Domain.Models.Enums.Statuses.National || Model.Account.User.Status == Nato.Cms.Domain.Models.Enums.Statuses.Industry)
         {
             <tr>
                 @if (Model.Account.User.Delegation != null)
