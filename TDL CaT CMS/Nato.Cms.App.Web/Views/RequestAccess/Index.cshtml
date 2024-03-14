@@ -17,19 +17,19 @@
             <h4>Personal</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.Status)
-                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
+                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control", title="Organisation that you work for or represent" })
                 @Html.ValidationMessageFor(model => model.Status)
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.SubStatus)
-                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control" })
+                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control", title = "Military or Civilian" })
                 @Html.ValidationMessageFor(model => model.SubStatus)
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.RankId)
-                @Html.DropDownListFor(model => model.RankId, Model.Ranks, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.RankId, Model.Ranks, string.Empty, new { @class = "form-control", title = "The rank that you hold. Eg: Capt = Captain, Gen = General etc" })
                 @Html.ValidationMessageFor(model => model.RankId)
             </div>
 
@@ -41,31 +41,31 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.TitleId)
-                @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control", title = "Your title (non military). Eg: Mr, Mrs etc" })
                 @Html.ValidationMessageFor(model => model.TitleId)
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.NatoGradeId)
-                @Html.DropDownListFor(model => model.NatoGradeId, Model.NatoGrades, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.NatoGradeId, Model.NatoGrades, string.Empty, new { @class = "form-control", title = "NATO Grade" })
                 @Html.ValidationMessageFor(model => model.NatoGradeId)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.LastName)
-                @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", title = "Surname / Last name" })
                 @Html.ValidationMessageFor(model => model.LastName)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.FirstName)
-                @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", title = "First name" })
                 @Html.ValidationMessageFor(model => model.FirstName)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.NationId)
-                @Html.DataDropDownListFor(model => model.NationId, Model.Nationalities, string.Empty, new { @class = "form-control" })
+                @Html.DataDropDownListFor(model => model.NationId, Model.Nationalities, string.Empty, new { @class = "form-control", title = "Nationality" })
                 @Html.ValidationMessageFor(model => model.NationId)
             </div>
 
@@ -73,7 +73,7 @@
                 @Html.LabelFor(model => model.MultinationalOrganisationId)
 
                 <div class="input-group">
-                    @Html.DropDownListFor(model => model.MultinationalOrganisationId, Model.MultinationalOrganisations, string.Empty, new { @class = "form-control" })
+                    @Html.DropDownListFor(model => model.MultinationalOrganisationId, Model.MultinationalOrganisations, string.Empty, new { @class = "form-control", title = "Request New Other NATO / Non-NATO Organisation" })
 
                     <span class="input-group-btn">
                         @Ajax.ModalLink(
@@ -92,7 +92,7 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.OrganisationId)
-                @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control", title = "Organisation within NATO" })
                 @Html.ValidationMessageFor(model => model.OrganisationId)
             </div>
 
@@ -104,37 +104,37 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.AssociatedBodyId, "Support Staff Group")
-                @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.AssociatedBodyId, Model.SupportStaffs, string.Empty, new { @class = "form-control", title = "Support Staff Group" })
                 @Html.ValidationMessageFor(model => model.AssociatedBodyId, "The Support Staff is field is required.")
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
-                @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control", title = "Organisation / Company" })
                 @Html.ValidationMessageFor(model => model.Organisation)
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.GroupId)
-                @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.GroupId, Model.Groups, string.Empty, new { @class = "form-control", title = "Group" })
                 @Html.ValidationMessageFor(model => model.GroupId)
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.UserType)
-                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control", data_UserType_EndPoint = Url.Action("ValidUserTypes") })
+                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control", data_UserType_EndPoint = Url.Action("ValidUserTypes"), title = "Type of user" })
                 @Html.ValidationMessageFor(model => model.UserType)
             </div>
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.Position)
-                @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.Position, new { @class = "form-control", title = "Position / Job Title" })
                 @Html.ValidationMessageFor(model => model.Position)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Reason)
-                @Html.TextAreaFor(model => model.Reason, new { @class = "form-control", rows = 3 })
+                @Html.TextAreaFor(model => model.Reason, new { @class = "form-control", rows = 3, title = "Give reason to why you want to join the NATO CMS" })
                 @Html.ValidationMessageFor(model => model.Reason)
             </div>
         </div>
@@ -143,19 +143,19 @@
             <h4>Contact</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.Email)
-                @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.Email, new { @class = "form-control", title = "Email" })
                 @Html.ValidationMessageFor(model => model.Email)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.EmailConfirm)
-                @Html.TextBoxFor(model => model.EmailConfirm, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.EmailConfirm, new { @class = "form-control", title = "Repeat Email address" })
                 @Html.ValidationMessageFor(model => model.EmailConfirm)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
-                @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control", title = "NATO / National Communications Nework contact details" })
                 @Html.ValidationMessageFor(model => model.NsnDsn)
             </div>
 
@@ -163,7 +163,7 @@
                 @Html.LabelFor(model => model.Phone)
                 <div class="input-group">
                     <div class="input-group-addon">+</div>
-                    @Html.TextBoxFor(model => model.Phone, new { @class = "form-control" })
+                    @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", title = "Telephone number" })
                 </div>
                 @Html.ValidationMessageFor(model => model.Phone)
             </div>
@@ -172,14 +172,14 @@
                 @Html.LabelFor(model => model.Fax) <small class="optional-tag">Optional</small>
                 <div class="input-group">
                     <div class="input-group-addon">+</div>
-                    @Html.TextBoxFor(model => model.Fax, new { @class = "form-control" })
+                    @Html.TextBoxFor(model => model.Fax, new { @class = "form-control", title = "Fax number" })
                 </div>
                 @Html.ValidationMessageFor(model => model.Fax)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.AdditionalEmail) <small class="optional-tag">Optional</small>
-                @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control", title = "Additional Email address" })
                 @Html.ValidationMessageFor(model => model.AdditionalEmail)
             </div>
         </div>
@@ -188,43 +188,43 @@
             <h4>Address</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.AddressLine1)
-                @Html.TextBoxFor(model => model.AddressLine1, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.AddressLine1, new { @class = "form-control", title = "Address Line 1" })
                 @Html.ValidationMessageFor(model => model.AddressLine1)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.AddressLine2)
-                @Html.TextBoxFor(model => model.AddressLine2, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.AddressLine2, new { @class = "form-control", title = "Address Line 2" })
                 @Html.ValidationMessageFor(model => model.AddressLine2)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.AddressLine3)
-                @Html.TextBoxFor(model => model.AddressLine3, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.AddressLine3, new { @class = "form-control", title = "Address Line 3" })
                 @Html.ValidationMessageFor(model => model.AddressLine3)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.City)
-                @Html.TextBoxFor(model => model.City, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.City, new { @class = "form-control", title = "City / Town" })
                 @Html.ValidationMessageFor(model => model.City)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.State) <small class="optional-tag">Optional</small>
-                @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.State, new { @class = "form-control", title = "State / County" })
                 @Html.ValidationMessageFor(model => model.State)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.ZipCode)
-                @Html.TextBoxFor(model => model.ZipCode, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.ZipCode, new { @class = "form-control", title = "Zip / Postal Code" })
                 @Html.ValidationMessageFor(model => model.ZipCode)
             </div>
 
             <div class="form-group">
                 @Html.LabelFor(model => model.CountryId)
-                @Html.DropDownListFor(model => model.CountryId, Model.Countries, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.CountryId, Model.Countries, string.Empty, new { @class = "form-control", title = "Country" })
                 @Html.ValidationMessageFor(model => model.CountryId)
             </div>
         </div>
