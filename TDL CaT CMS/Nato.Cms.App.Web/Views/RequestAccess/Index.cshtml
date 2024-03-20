@@ -23,7 +23,7 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.SubStatus)
-                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control", title = "Military or Civilian" })
+                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control", title = "Military or Civilian (Civilian role has restricted functionality)" })
                 @Html.ValidationMessageFor(model => model.SubStatus)
             </div>
 
