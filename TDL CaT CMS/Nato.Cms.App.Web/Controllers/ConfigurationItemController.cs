@@ -110,7 +110,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="additionalAccountRoleService">Service for interacting with <see cref="AdditionalAccountRole"/> entities.</param>
         /// <param name="multinationalOrganisationService">Service for interacting with <see cref="MultinationalOrganisation"/> entities.</param>
         /// <param name="nationService">Service for interacting with <see cref="Nation"/> entities.</param>
-        /// <param name="accountService">Service for interacting with <see cref="Account"/> entities.</param>
         /// <param name="userService">Service for interacting with <see cref="User"/> entities.</param>
         /// <param name="natoAgencyService">Service for interacting with <see cref="NatoAgency"/> entities.</param>
         /// <param name="natoBodyService">Service for interacting with <see cref="NatoBody"/> entities.</param>
@@ -346,7 +345,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private string GetDocumentOwner(ConfigurationItem configurationItem)
         {
-            var documentOwner = "";
+            var documentOwner = string.Empty;
             if (configurationItem.DocumentOwner.Id != 0)
             {
                 switch (configurationItem.DocumentOwner.Id)
@@ -428,13 +427,13 @@ namespace Nato.Cms.App.Web.Controllers
 
             List<SelectListItem> selectList = new List<SelectListItem>();
 
-            foreach(var nation in communityNations)
+            foreach (var nation in communityNations)
             {
 
                 selectList.Add(new SelectListItem() { Value = "nn|" + nation.Id.ToString(), Text = nation.Name, Selected = configurationItem != null && configurationItem.DocumentOwner.Id == nation.Id ? true : false });
             }
 
-            foreach(var natoBody in natoBodyAccounts)
+            foreach (var natoBody in natoBodyAccounts)
             {
                 selectList.Add(new SelectListItem() { Value = "nb|" + natoBody.Id.ToString(), Text = natoBody.Name, Selected = configurationItem != null && configurationItem.DocumentOwner.Id == natoBody.Id ? true : false });
             }
@@ -476,7 +475,7 @@ namespace Nato.Cms.App.Web.Controllers
             switch (documentOwnerIdArray[0])
             {
                 case "nn":
-                    NatoNations = _userService.GetAll().Where(x => x.Nationality.Id.ToString() == documentOwnerId).ToList();
+                    NatoNations = _userService.GetAll().Where(x => (x.Delegation == null ? x.Nationality.Id.ToString() : x.Delegation.Id.ToString()) == documentOwnerId).ToList();
                     selectList = FilterCustodians(NatoNations);
                     break;
 
@@ -838,7 +837,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Join(
                         groupAccounts,
                         nation => nation.Id,
-                        groupAccount => groupAccount.User.Nationality.Id,
+                        groupAccount => groupAccount.User.Delegation == null ? groupAccount.User.Nationality.Id : groupAccount.User.Delegation.Id,
                         (nation, groupAccount) => new { nation, groupAccount })
                     .ToList();
 

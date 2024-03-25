@@ -239,7 +239,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the users display name.
         /// </summary>
-        public string DisplayName => $"{NatoRankTitle.Name} {FirstName} {LastName}, {Nationality.Abbreviation}";
+        public string DisplayName => $"{NatoRankTitle.Name} {FirstName} {LastName}, {(Delegation != null ? Delegation.Abbreviation : Nationality.Abbreviation)}";
 
         /// <summary>
         /// Gets or sets the status the user belongs to.
@@ -836,7 +836,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>The name of the user and their nationality.</returns>
         public override string ToString()
         {
-            return $"{NatoRankTitle.Name} {FirstName} {LastName}, {Nationality.Abbreviation}";
+            return $"{NatoRankTitle.Name} {FirstName} {LastName}, {(Delegation != null ? Delegation.Abbreviation : Nationality.Abbreviation)}";
         }
 
         /// <summary>
@@ -872,12 +872,15 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Returns a boolean value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>.
         /// </summary>
-        /// <returns>
-        /// Boolean value indicating whether the <see cref="Status"/> for the user is set to <see cref="Statuses.NATO"/>.
-        /// </returns>
         public bool IsNato()
         {
             return Status == Statuses.NATO;
         }
+
+        /// <summary>
+        /// Gets a default value for <see cref="Delegation"/>.
+        /// </summary>
+        /// <returns>Returns a <see cref="User"/>'s nationality where their delegation is not set.</returns>
+        public Nation DefaultDelegation => Delegation == null ? Nationality : Delegation;
     }
 }

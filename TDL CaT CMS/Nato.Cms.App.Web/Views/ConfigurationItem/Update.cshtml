@@ -91,7 +91,17 @@
                         <span id="Custodian-dropdown-text" style="float: left;">@Model.CustodianName</span>
                         <span class="caret" style="float: right; margin-top: 0.5em"></span>
                     </button>
+                    @*
                     <ul id="custodian-Dropdown" aria-labelledby="Custodian-dropdown" class="dropdown-menu" role="menu">
+                    </ul>
+                    *@
+                    <ul id="custodian-Dropdown" aria-labelledby="Custodian-dropdown" class="dropdown-menu" role="menu">
+                        @foreach (var custodian in Model.Custodians)
+                        {
+                            <li class="dropdown-item" role="presentation">
+                                <a itemvalue="@custodian.Value" onclick="document.getElementById('custodian-dropdown-text').innerText = this.innerText; document.getElementById('custodianId').value = this.getAttribute('itemvalue');" role="menuitem" style="cursor: pointer;" tabindex="-1">@custodian.Text</a>
+                            </li>
+                        }
                     </ul>
 
                 </div>
