@@ -71,6 +71,17 @@
                     </p>
                 </div>
             </div>
+            @if (Model.WorkingEntity == Nato.Cms.Domain.Models.Enums.Statuses.National || Model.WorkingEntity == Nato.Cms.Domain.Models.Enums.Statuses.Industry)
+            {
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Delegation, new { @class = "control-label col-md-3" })
+                    <div class="col-md-9">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(model => model.Delegation)
+                        </p>
+                    </div>
+                </div>
+            }
             <div class="form-group">
                 @Html.LabelFor(model => model.WorkingEntity, new { @class = "control-label col-md-3" })
                 <div class="col-md-9">

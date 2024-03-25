@@ -108,6 +108,15 @@ namespace Nato.Cms.App.Web.Models.RequestAccess
                 viewModel.Nationality = string.Empty;
             }
 
+            if (_accessRequestViewModel.DelegationId != null)
+            {
+                viewModel.Delegation = _nationService.Get(_accessRequestViewModel.DelegationId.Value).Name;
+            }
+            else
+            {
+                viewModel.Delegation = string.Empty;
+            }
+
             if (!_accessRequestViewModel.OrganisationId.HasValue)
             {
                 if (_accessRequestViewModel.Status == Statuses.MultinationalOrganisation &&

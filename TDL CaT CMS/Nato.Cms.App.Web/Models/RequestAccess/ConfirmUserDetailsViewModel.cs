@@ -69,6 +69,11 @@ namespace Nato.Cms.App.Web.Models.RequestAccess
         public string Nationality { get; set; }
 
         /// <summary>
+        /// Gets or sets the delegation of the user requesting access to the system.
+        /// </summary>
+        public string Delegation { get; set; }
+
+        /// <summary>
         /// Gets or sets the Organisation of the user requesting access to the system.
         /// </summary>
         public string Organisation { get; set; }
