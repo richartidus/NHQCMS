@@ -373,7 +373,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var currentUser = GetCurrentUser();
                 viewModel.CurrentUser = currentUser;
 
-                if (currentUser.Id == viewModel.Id || currentUser.SuperUser)
+                if (currentUser.Id == viewModel.Id || currentUser.SuperUser || currentUser.Accounts.Any(x => x.Role == AccountRole.GroupManager))
                 {
                     viewModel.IsCurrentUser = true;
                     ViewBag.ShowEditButton = true;
@@ -409,7 +409,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// Loads the Index view containing a list of Users.
         /// </summary>
         /// <returns>View containing User page.</returns>
-        [RequireSuperUserOrIsNatoSupportStaff]
+        //[RequireSuperUserOrIsNatoSupportStaff]
+        [RequireSuperUserOrNatoSupportStaffOrGroupManager]
         public ActionResult Index()
         {
             var users = GetRepository<User>()
@@ -711,7 +712,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">View model containing the data from the form.</param>
         /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
         [HttpPost]
-        [RequireCurrentOrSuperUser("Id", ResolverIdSource.UserId)]
+        [RequireCurrentOrSuperUserOrGroupManager("Id", ResolverIdSource.UserId)]
         public override ActionResult Update(UserDetailsViewModel model)
         {
             var result = default(ActionResult);
@@ -756,8 +757,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of <see cref="User"/> to update.</param>
         /// <returns>Form to update the user's details.</returns>
         [HttpGet]
-        [RequireCurrentOrSuperUser("id", ResolverIdSource.UserId)]
-
+        [RequireCurrentOrSuperUserOrGroupManager("id", ResolverIdSource.UserId)]
         public override ActionResult Update(int id)
         {
             _userService.Get(id);

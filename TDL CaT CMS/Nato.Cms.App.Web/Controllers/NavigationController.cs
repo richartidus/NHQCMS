@@ -43,6 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 var currentUser = GetCurrentUser();
+                var isGroupManager = currentUser.Accounts.Any(a => a.AccountPermissionRole() == PermissionRole.GroupManager);
                 var groups = currentUser.GetActiveGroups();
 
                 var navBarModel = new NavBarModel
@@ -53,7 +54,8 @@ namespace Nato.Cms.App.Web.Controllers
                     UnreadNotifications = GetNotificationsForUser(currentUser.Id),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
                     CurrentUserIsNatoHqStaff = currentUser.IsNatoSupportStaff(),
-                    CurrentUserId = currentUser.Id
+                    CurrentUserId = currentUser.Id,
+                    CurrentUserIsGroupManager = isGroupManager
                 };
 
                 view = PartialView("_NavBar", navBarModel);

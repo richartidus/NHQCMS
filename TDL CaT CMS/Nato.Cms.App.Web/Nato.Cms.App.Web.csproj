@@ -249,6 +249,7 @@
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagerAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsUserCustodianCanEditEditionPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsUserCustodianOrHoDOfGroupEditionsPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsUserHodOfGroupCanEditEditionPermissionAttribute.cs" />
@@ -257,6 +258,7 @@
     <Compile Include="Filters\Authorization\RequireIsUserHodOfGroupPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsUserCustodianOfGroupPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireSuperUserOrIsNatoSupportStaffAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireSuperUserOrNatoSupportStaffOrGroupManagerAttribute.cs" />
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Hangfire\MvcAntiforgeryToken.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />

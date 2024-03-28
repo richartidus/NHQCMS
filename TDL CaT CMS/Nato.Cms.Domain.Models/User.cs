@@ -873,5 +873,6 @@ namespace Nato.Cms.Domain.Models
         {
             return Status == Statuses.NATO;
         }
+
     }
 }
