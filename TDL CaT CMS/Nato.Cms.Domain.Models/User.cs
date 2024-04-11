@@ -239,7 +239,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the users display name.
         /// </summary>
-        public string DisplayName => $"{NatoRankTitle.Name} {FirstName} {LastName}, {(Delegation != null ? Delegation.Abbreviation : Nationality.Abbreviation)}";
+        public string DisplayName => $"{NatoRankTitle.Name} {FirstName} {LastName}, {Nationality.Abbreviation}";
 
         /// <summary>
         /// Gets or sets the status the user belongs to.
@@ -836,7 +836,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>The name of the user and their nationality.</returns>
         public override string ToString()
         {
-            return $"{NatoRankTitle.Name} {FirstName} {LastName}, {(Delegation != null ? Delegation.Abbreviation : Nationality.Abbreviation)}";
+            return $"{NatoRankTitle.Name} {FirstName} {LastName}, {Nationality.Abbreviation}";
         }
 
         /// <summary>
