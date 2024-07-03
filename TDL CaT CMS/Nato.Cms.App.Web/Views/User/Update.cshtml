@@ -17,81 +17,103 @@
         @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
         @Html.HiddenFor(model => model.Id)
 
-        <div class="col-md-4">
-            <h4>Personal</h4>
+    <div class="col-md-4">
+        <h4>Personal</h4>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Status)
+            @Html.EnumDropDownListFor(model => model.Status, new
+            {
+                @class = "form-control",
+                @readonly = true,
+                @disabled = "disabled",
+                data_toggle = "tooltip",
+                data_placement = "top",
+                title = "This field cannot be changed."
+            })
+            @Html.HiddenFor(model => model.Status)
+        </div>
+
+        @if (Model.Status == Statuses.National)
+        {
             <div class="form-group">
-                @Html.LabelFor(model => model.Status)
-                @Html.EnumDropDownListFor(model => model.Status, new
+                @Html.LabelFor(model => model.DelegationId)
+                @Html.DropDownListFor(model => model.DelegationId, Model.Delegations, string.Empty, new
+                {
+                    @class = "form-control",
+                })
+                @Html.ValidationMessageFor(model => model.DelegationId)
+            </div>
+        }
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.SubStatus)
+            @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.SubStatus)
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.RankId)
+            @Html.DropDownListFor(model => model.RankId, Model.Ranks, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.RankId)
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.MilitaryServiceId)
+            @Html.DropDownListFor(model => model.MilitaryServiceId, Model.MilitaryServices, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.MilitaryServiceId)
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.TitleId)
+            @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.TitleId)
+        </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.NatoGradeId)
+            @Html.DropDownListFor(model => model.NatoGradeId, Model.NatoGrades, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.NatoGradeId)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.LastName)
+            @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.LastName)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.FirstName)
+            @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.FirstName)
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NationId)
+            @Html.DropDownListFor(model => model.NationId, Model.Nationalities, string.Empty, new
+            {
+                @class = "form-control",
+            })
+            @Html.ValidationMessageFor(model => model.NationId)
+        </div>
+
+        @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.NatoOrganisationName)
+                @Html.TextBoxFor(model => model.NatoOrganisationName, new
                 {
                     @class = "form-control",
                     @readonly = true,
-                    @disabled = "disabled",
                     data_toggle = "tooltip",
                     data_placement = "top",
                     title = "This field cannot be changed."
                 })
-                @Html.HiddenFor(model => model.Status)
             </div>
 
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.SubStatus)
-                @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.SubStatus)
-            </div>
-
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.RankId)
-                @Html.DropDownListFor(model => model.RankId, Model.Ranks, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.RankId)
-            </div>
-
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.MilitaryServiceId)
-                @Html.DropDownListFor(model => model.MilitaryServiceId, Model.MilitaryServices, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.MilitaryServiceId)
-            </div>
-
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.TitleId)
-                @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.TitleId)
-            </div>
-
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.NatoGradeId)
-                @Html.DropDownListFor(model => model.NatoGradeId, Model.NatoGrades, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.NatoGradeId)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.LastName)
-                @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.LastName)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.FirstName)
-                @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.FirstName)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Nationality)
-                @Html.TextBoxFor(model => model.Nationality, new
-                {
-                    @class = "form-control",
-                    @readonly = true,
-                    data_toggle = "tooltip",
-                    data_placement = "top",
-                    title = "This field cannot be changed."
-                })
-            </div>
-
-            @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
+            if (string.IsNullOrWhiteSpace(Model.SupportStaffName) == false)
             {
                 <div class="form-group">
-                    @Html.LabelFor(model => model.NatoOrganisationName)
-                    @Html.TextBoxFor(model => model.NatoOrganisationName, new
+                    @Html.LabelFor(model => model.SupportStaffName)
+                    @Html.TextBoxFor(model => model.SupportStaffName, new
                     {
                         @class = "form-control",
                         @readonly = true,
@@ -100,44 +122,30 @@
                         title = "This field cannot be changed."
                     })
                 </div>
-
-                if (string.IsNullOrWhiteSpace(Model.SupportStaffName) == false)
-                {
-                    <div class="form-group">
-                        @Html.LabelFor(model => model.SupportStaffName)
-                        @Html.TextBoxFor(model => model.SupportStaffName, new
-                        {
-                            @class = "form-control",
-                            @readonly = true,
-                            data_toggle = "tooltip",
-                            data_placement = "top",
-                            title = "This field cannot be changed."
-                        })
-                    </div>
-                }
             }
+        }
 
-            @if (Model.OfficeSymbols != null)
-            {
-                <div class="form-group">
-                    @Html.LabelFor(model => model.OfficeSymbolId) <small class="optional-tag">Optional</small>
-                    @Html.DropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.OfficeSymbolId)
-                </div>
-            }
-
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.Organisation)
-                @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Organisation)
+        @if (Model.OfficeSymbols != null)
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.OfficeSymbolId) <small class="optional-tag">Optional</small>
+                @Html.DropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.OfficeSymbolId)
             </div>
+        }
 
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.Position)
-                @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Position)
-            </div>
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.Organisation)
+            @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Organisation)
         </div>
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.Position)
+            @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Position)
+        </div>
+    </div>
 
         <div class="col-md-4">
             <h4>Contact</h4>
@@ -279,7 +287,7 @@
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
     @Scripts.Render("~/bundles/AjaxPanel")
 
-    <script type="text/javascript">
+<script type="text/javascript">
         function getUserDetailInputs() {
             /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
             /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
@@ -316,5 +324,5 @@
             editor.initialiseEditor();
         }
 
-    </script>
+</script>
 }

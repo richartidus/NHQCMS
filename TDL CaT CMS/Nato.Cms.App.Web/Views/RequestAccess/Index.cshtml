@@ -22,6 +22,12 @@
             </div>
 
             <div class="form-group hide">
+                @Html.LabelFor(model => model.DelegationId)
+                @Html.DropDownListFor(model => model.DelegationId, Model.Delegations, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.DelegationId)
+            </div>
+
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.SubStatus)
                 @Html.EnumDropDownListFor(model => model.SubStatus, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.SubStatus)
@@ -65,14 +71,8 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.NationId)
-                @Html.DataDropDownListFor(model => model.NationId, Model.Nationalities, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.NationId, Model.Nationalities, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.NationId)
-            </div>
-
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.DelegationId)
-                @Html.DataDropDownListFor(model => model.DelegationId, Model.Delegations, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.DelegationId)
             </div>
 
             <div class="form-group hide">
@@ -291,12 +291,12 @@
 
             return {
                 status: $("#@Html.IdFor(model => model.Status)"),
+                delegation: $("#@Html.IdFor(model => model.DelegationId)"),
                 subStatus: $("#@Html.IdFor(model => model.SubStatus)"),
                 rank: $("#@Html.IdFor(model => model.RankId)"),
                 title: $("#@Html.IdFor(model => model.TitleId)"),
                 natoGrade: $("#@Html.IdFor(model => model.NatoGradeId)"),
                 nationality: $("#@Html.IdFor(model => model.NationId)"),
-                delegation: $("#@Html.IdFor(model => model.DelegationId)"),
                 natoOrganisation: $("#@Html.IdFor(model => model.OrganisationId)"),
                 officeSymbol: $("#@Html.IdFor(model => model.OfficeSymbolId)"),
                 associatedBody: $("#@Html.IdFor(model => model.AssociatedBodyId)"),

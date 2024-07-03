@@ -14,6 +14,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.Enums;
@@ -726,7 +727,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     user = UpdateUser(user, model);
-                    userRepository.Save(user);
+                   userRepository.Save(user);
 
                     TempData["UpdateSuccess"] = true;
                     result = RedirectToAction("Details", "User", new { id = model.Id });
@@ -1009,11 +1010,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private UserDetailsViewModel GetModelWithPopulatedSelectLists(UserDetailsViewModel model)
         {
+            var nations = GetRepository<Nation>().Get().OrderBy(nation => nation.Name);
             model.Titles = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Title).ToSelectList();
             model.Ranks = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Rank).ToSelectList();
             model.NatoGrades = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.NatoGrade).ToSelectList();
-
-            model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Nationalities = GetNationalitiesList();
+            model.Delegations = GetNationalitiesList();
+            model.Countries = new SelectList(nations, "Id", "Name");
 
             model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
 
@@ -1125,6 +1128,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Updated <see cref="User"/> model.</returns>
         private User UpdateUser(User user, UserDetailsViewModel model)
         {
+            var nationality = GetRepository<Nation>().Get(model.NationId);
+            user.Nationality = nationality;
+
+            if (model.Status == Statuses.National)
+            {
+                var delegation = GetRepository<Nation>().Get(model.DelegationId.Value);
+                user.Delegation = delegation;
+            }
+
+
             if (model.SuperUser &&
                 user.IsNatoSupportStaff() == false)
             {
@@ -1361,6 +1374,24 @@ namespace Nato.Cms.App.Web.Controllers
             var identity = User.Identity as FormsIdentity;
             var sessionId = int.Parse(identity.Ticket.UserData);
             _userSessionService.Delete(sessionId);
+        }
+
+        /// <summary>
+        /// Get a list for the Nationality & Delegation fields.
+        /// </summary>
+        /// <returns>A list for the Nationality & Delegation fields.</returns>
+        private IEnumerable<DataSelectListItem> GetNationalitiesList()
+        {
+            var natoCommunity = GetRepository<Community>().GetNatoCommunity();
+            return GetRepository<Nation>()
+                .Get()
+                .Select(nation => new DataSelectListItem
+                {
+                    Value = nation.Id.ToString(),
+                    Text = nation.Name,
+                    DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
+                })
+                .OrderBy(nation => nation.Text);
         }
     }
 }

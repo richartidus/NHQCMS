@@ -6,6 +6,25 @@
             <td>Working Entity</td>
             <td>@Html.DisplayFor(m => Model.Account.User.Status)</td>
         </tr>
+        @if (Model.Account.User.Status == Nato.Cms.Domain.Models.Enums.Statuses.National)
+        {
+            <tr>
+                @if (Model.Account.User.Delegation != null)
+                {
+                    <td>Delegation</td>
+                    <td>
+                        @Model.Account.User.Delegation.Name
+                    </td>
+                }
+                else
+                {
+                    <td>Delegation (Default)</td>
+                    <td>
+                        @Model.Account.User.DefaultDelegation
+                    </td>
+                }
+            </tr>
+        }
         <tr>
             <td>Group</td>
             <td>@Model.Account.Group.Name</td>
@@ -40,25 +59,6 @@
             <td>Nationality</td>
             <td>@Model.Account.User.Nationality.Name</td>
         </tr>
-        @if (Model.Account.User.Status == Nato.Cms.Domain.Models.Enums.Statuses.National || Model.Account.User.Status == Nato.Cms.Domain.Models.Enums.Statuses.Industry)
-        {
-            <tr>
-                @if (Model.Account.User.Delegation != null)
-                {
-                    <td>Delegation</td>
-                    <td>
-                        @Model.Account.User.Delegation.Name
-                    </td>
-                }
-                else
-                {
-                    <td>Delegation (Default)</td>
-                    <td>
-                        @Model.Account.User.DefaultDelegation
-                    </td>
-                }
-            </tr>
-        }
         <tr>
             <td>Organisation / Company</td>
             <td>@Model.Account.User.Organisation</td>

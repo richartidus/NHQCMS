@@ -11,66 +11,74 @@
                     <td>@Html.DisplayFor(model => model.Status)</td>
                 </tr>
 
-                @if (Model.Status != Nato.Cms.Domain.Models.Enums.Statuses.Industry)
-                {
+                    @if (Model.Status == Nato.Cms.Domain.Models.Enums.Statuses.National)
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.DelegationName)</td>
+                            <td>@Html.DisplayFor(model => model.DelegationName)</td>
+                        </tr>
+                    }
+
+                    @if (Model.Status != Nato.Cms.Domain.Models.Enums.Statuses.Industry)
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.SubStatus)</td>
+                            <td>@Html.DisplayFor(model => model.SubStatus)</td>
+                        </tr>
+                    }
+
                     <tr>
-                        <td>@Html.DisplayNameFor(model => model.SubStatus)</td>
-                        <td>@Html.DisplayFor(model => model.SubStatus)</td>
+                        <td>@Html.DisplayNameFor(model => model.RankTitleName)</td>
+                        <td>@Html.DisplayFor(model => model.RankTitleName)</td>
                     </tr>
-                }
 
-                <tr>
-                    <td>@Html.DisplayNameFor(model => model.RankTitleName)</td>
-                    <td>@Html.DisplayFor(model => model.RankTitleName)</td>
-                </tr>
+                    @if (Model.MilitaryServiceName != null)
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.MilitaryServiceName)</td>
+                            <td>@Html.DisplayFor(model => model.MilitaryServiceName)</td>
+                        </tr>
+                    }
 
-                @if (Model.MilitaryServiceName != null)
-                {
+                    @if (Model.NatoGradeName != null)
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.NatoGradeName)</td>
+                            <td>@Html.DisplayFor(model => model.NatoGradeName)</td>
+                        </tr>
+                    }
+
                     <tr>
-                        <td>@Html.DisplayNameFor(model => model.MilitaryServiceName)</td>
-                        <td>@Html.DisplayFor(model => model.MilitaryServiceName)</td>
+                        <td>@Html.DisplayNameFor(model => model.LastName)</td>
+                        <td>@Html.DisplayFor(model => model.LastName)</td>
                     </tr>
-                }
-
-                @if (Model.NatoGradeName != null)
-                {
                     <tr>
-                        <td>@Html.DisplayNameFor(model => model.NatoGradeName)</td>
-                        <td>@Html.DisplayFor(model => model.NatoGradeName)</td>
+                        <td>@Html.DisplayNameFor(model => model.FirstName)</td>
+                        <td>@Html.DisplayFor(model => model.FirstName)</td>
                     </tr>
-                }
-
-                <tr>
-                    <td>@Html.DisplayNameFor(model => model.LastName)</td>
-                    <td>@Html.DisplayFor(model => model.LastName)</td>
-                </tr>
-                <tr>
-                    <td>@Html.DisplayNameFor(model => model.FirstName)</td>
-                    <td>@Html.DisplayFor(model => model.FirstName)</td>
-                </tr>
-                <tr>
-                    <td>@Html.DisplayNameFor(model => model.NationalityName)</td>
-                    <td>@Html.DisplayFor(model => model.NationalityName)</td>
-                </tr>
-
-                <tr>
-                    <td>@Html.DisplayNameFor(model => model.OrganisationName)</td>
-                    <td>@Html.DisplayFor(model => model.OrganisationName)</td>
-                </tr>
-
-                @if (Model.OfficeSymbolName != null)
-                {
                     <tr>
-                        <td>@Html.DisplayNameFor(model => model.OfficeSymbolName)</td>
-                        <td>@Html.DisplayFor(model => model.OfficeSymbolName)</td>
+                        <td>@Html.DisplayNameFor(model => model.NationalityName)</td>
+                        <td>@Html.DisplayFor(model => model.NationalityName)</td>
                     </tr>
-                }
 
-                <tr>
-                    <td>@Html.DisplayNameFor(model => model.Position)</td>
-                    <td>@Html.DisplayFor(model => model.Position)</td>
-                </tr>
-            </tbody>
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.OrganisationName)</td>
+                        <td>@Html.DisplayFor(model => model.OrganisationName)</td>
+                    </tr>
+
+                    @if (Model.OfficeSymbolName != null)
+                    {
+                        <tr>
+                            <td>@Html.DisplayNameFor(model => model.OfficeSymbolName)</td>
+                            <td>@Html.DisplayFor(model => model.OfficeSymbolName)</td>
+                        </tr>
+                    }
+
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.Position)</td>
+                        <td>@Html.DisplayFor(model => model.Position)</td>
+                    </tr>
+                </tbody>
         </table>
     </div>
 </div>

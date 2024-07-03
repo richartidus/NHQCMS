@@ -1,6 +1,8 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -162,6 +164,30 @@ namespace Nato.Cms.App.Web.Models.Users
         [MaxLength(User.AddressMaxLength)]
         [DisplayName("ZIP Code")]
         public string ZipCode { get; set; }
+
+        /// <summary>
+        /// Gets or sets the users nationality.
+        /// </summary>
+        [Required]
+        [DisplayName("Nationality")]
+        public int NationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nations for Nationality drop-down.
+        /// </summary>
+        public IEnumerable<DataSelectListItem> Nationalities { get; set; }
+
+        /// <summary>
+        /// Gets or sets the nation of the users delegation.
+        /// </summary>
+        [Required]
+        [DisplayName("Delegation")]
+        public int? DelegationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nations for country drop-down.
+        /// </summary>
+        public IEnumerable<DataSelectListItem> Delegations { get; set; }
 
         /// <summary>
         /// Gets or sets the country of the users address.

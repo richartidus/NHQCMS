@@ -68,19 +68,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public string Reason { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the users nationality.
-        /// </summary>
-        [Required]
-        [DisplayName("Nationality")]
-        public int NationId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the ID of the delegation the user is representing.
-        /// </summary>
-        [DisplayName("Delegation")]
-        public int? DelegationId { get; set; }
-
-        /// <summary>
         /// Gets or sets the <see cref="MultinationalOrganisation"/> the user is requesting (if applicable).
         /// </summary>
         [DisplayName("Other NATO / Non-NATO Organisation")]
@@ -95,22 +82,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the list of user types that the user can request to be in the group.
         /// </summary>
         public SelectList UserTypes { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of nations for nationality drop-down.
-        /// </summary>
-        /// <remarks>
-        /// Not a SelectList because data attributes are used client-side.
-        /// </remarks>
-        public IEnumerable<DataSelectListItem> Nationalities { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of nations for the Delegation drop-down.
-        /// </summary>
-        /// <remarks>
-        /// Not a SelectList because data attributes are used client-side.
-        /// </remarks>
-        public IEnumerable<DataSelectListItem> Delegations { get; set; }
 
         /// <summary>
         /// Gets or sets the list of organisations for the organisation drop-down.

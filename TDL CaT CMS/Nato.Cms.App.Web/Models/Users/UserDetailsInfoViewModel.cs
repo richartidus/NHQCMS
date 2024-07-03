@@ -29,6 +29,7 @@ namespace Nato.Cms.App.Web.Models.Users
             LastName = user.LastName;
             FirstName = user.FirstName;
             NationalityName = user.Nationality.Name;
+            DelegationName = (user.Status == Domain.Models.Enums.Statuses.National) ? user.DefaultDelegation.Name : string.Empty;
             OrganisationName = user.Organisation;
             OfficeSymbolName = user.OfficeSymbol?.Name;
             Position = user.Position;
@@ -97,6 +98,12 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [DisplayName("Nationality")]
         public string NationalityName { get; private set; }
+
+        /// <summary>
+        /// Gets the delegation of the user.
+        /// </summary>
+        [DisplayName("Delegation")]
+        public string DelegationName { get; private set; }
 
         /// <summary>
         /// Gets the organisation/company of the user.

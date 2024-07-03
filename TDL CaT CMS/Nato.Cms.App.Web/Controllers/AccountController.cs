@@ -95,6 +95,41 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to delete an <see cref="Account"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Account"/> to delete.</param>
+        /// <returns>Don't know yet</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireCurrentOrSuperUserOrGroupManagePermission(
+            nameof(DeleteAccountViewModel.AccountId), ResolverIdSource.AccountId)]
+        public ActionResult SilentDelete(DeleteAccountViewModel viewModel)
+        {
+            ActionResult result = RedirectToAction("Details", "User", new { id = viewModel.UserId });
+
+            // Get the user the account is assigned to before we delete the account, so we can redirect to the users
+            // details page after deleting.
+            var accountBeingDeleted = _accountService.Get(viewModel.AccountId);
+            var accountUser = accountBeingDeleted.User;
+
+            try
+            {
+                DeleteAccount(viewModel, accountBeingDeleted);
+            }
+            catch (ModelInvalidException modelInvalidException)
+            {
+                ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                result = View(_deleteAccountViewModelBuilder
+                    .WithViewModel(viewModel)
+                    .WithAccount(accountBeingDeleted)
+                    .IsLastHod(_accountService.IsLastHodOfParticipatingEntity(accountBeingDeleted))
+                    .Build());
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Delete the account, validating that a new <see cref="AccountRole.HeadOfDelegation"/> has been selected if necessary.
         /// </summary>
         /// <param name="viewModel">View model containing details of the delete operation.</param>

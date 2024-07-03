@@ -140,6 +140,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
     var selectedStatus = inputHelpers.getValueAsInt(this.inputFields.status);
 
     var inputsToHide = [
+        this.inputFields.delegation,
         this.inputFields.natoOrganisation,
         this.inputFields.officeSymbol,
         this.inputFields.associatedBody,
@@ -153,6 +154,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
     switch (selectedStatus) {
         case Enum.Statuses.National:
             inputsToRequire = [
+                this.inputFields.delegation,
                 this.inputFields.group
             ];
             break;

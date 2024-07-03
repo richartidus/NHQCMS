@@ -40,7 +40,8 @@ namespace Nato.Cms.App.Web.Models.Users
             MilitaryService = user.MilitaryService?.Name;
             LastName = user.LastName;
             FirstName = user.FirstName;
-            Nationality = user.Nationality.Name;
+            NationId = user.Nationality.Id;
+            DelegationId = user.DefaultDelegation.Id;
             Position = user.Position;
             OrganisationId = user.OrganisationId;
             OfficeSymbolId = user.OfficeSymbol?.Id;
@@ -121,14 +122,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public string MilitaryService { get; private set; }
 
         /// <summary>
-        /// Gets the nationality of the user.
-        /// </summary>
-        /// <remarks>
-        /// This field cannot be updated and is used for views only.
-        /// </remarks>
-        public string Nationality { get; private set; }
-
-        /// <summary>
         /// Gets the users email address.
         /// </summary>
         /// <remarks>
@@ -201,7 +194,6 @@ namespace Nato.Cms.App.Web.Models.Users
             OrganisationId = user.OrganisationId;
             Status = user.Status;
             Email = user.Email;
-            Nationality = user.Nationality.Name;
 
             return this;
         }
