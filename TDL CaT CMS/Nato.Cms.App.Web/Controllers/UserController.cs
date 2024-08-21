@@ -16,8 +16,11 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
+using Nato.Cms.App.Web.Models.RequestAccess;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.Enums;
+using Nato.Cms.App.Web.Services.ListBuilderService;
+using Nato.Cms.App.Web.Services.UserServices;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -25,7 +28,9 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
@@ -102,6 +107,16 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUserService _userService;
 
         /// <summary>
+        /// Service for managing updates to <see cref="User"/> entities.
+        /// </summary>
+        private readonly IUpdateUserService _updateUserService;
+
+        /// <summary>
+        /// Service for building select lists
+        /// </summary>
+        private readonly IListBuilderService _listBuilderService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UserController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -112,6 +127,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="sharePointWebService">Service for communicating with SharePoint.</param>
         /// <param name="userSessionService">Service for interaction with <see cref="UserSession"/> entities.</param>
         /// <param name="userService">Service for interaction with <see cref="User"/> entities.</param>
+        /// <param name="updateUserService">Service for managing updates to <see cref="User"/> entities.</param>
+        /// <param name="listBuilderService">Service for building select lists.</param>
         public UserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -120,7 +137,9 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler,
             ISharePointWebService sharePointWebService,
             IUserSessionService userSessionService,
-            IUserService userService)
+            IUserService userService,
+            IUpdateUserService updateUserService,
+            IListBuilderService listBuilderService)
             : base(logger, unitOfWork)
         {
             _membershipService = membershipService
@@ -138,6 +157,10 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(userSessionService), "Cannot be null");
             _userService = userService
                 ?? throw new ArgumentNullException(nameof(userService), "Cannot be null");
+            _updateUserService = updateUserService
+                ?? throw new ArgumentNullException(nameof(updateUserService), "Cannot be null");
+            _listBuilderService = listBuilderService
+                ?? throw new ArgumentNullException(nameof(listBuilderService), "Cannot be null");
         }
 
         /// <summary>
@@ -715,6 +738,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireCurrentOrSuperUser("Id", ResolverIdSource.UserId)]
         public override ActionResult Update(UserDetailsViewModel model)
         {
+            // _updateUserService.
             var result = default(ActionResult);
             var userRepository = GetRepository<User>();
             var user = userRepository.Get(model.Id);
@@ -726,8 +750,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    user = UpdateUser(user, model);
-                   userRepository.Save(user);
+                    user = _updateUserService.UpdateUser(GetCurrentUser(), model);
+                    // user = UpdateUser(user, model);
+                   // userRepository.Save(user);
 
                     TempData["UpdateSuccess"] = true;
                     result = RedirectToAction("Details", "User", new { id = model.Id });
@@ -758,7 +783,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Form to update the user's details.</returns>
         [HttpGet]
         [RequireCurrentOrSuperUser("id", ResolverIdSource.UserId)]
-
         public override ActionResult Update(int id)
         {
             _userService.Get(id);
@@ -848,6 +872,34 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Method for getting the confirm user details modal for those requesting access to the system.
+        /// </summary>
+        /// <param name="model">The model to build the return model with.</param>
+        /// <returns>The confirm user details modal.</returns>
+        [HttpGet]
+        public ActionResult UpdateUserConfirmation(UserDetailsViewModel userDetailsViewModel)
+        {
+            var returnResult = default(ActionResult);
+
+            /*
+            var builder = new ConfirmUserDetailsViewModelBuilder(
+            _nationService,
+            _natoRankTitleService,
+                _natoAgencyService,
+                _supportStaffService,
+                _multinationalOrganisationService,
+                _natoBodyService);
+            var viewModel = builder
+                .WithViewModel(model)
+                .Build();
+            */
+            var viewModel = _updateUserService.GetUpdatedUserDetails(GetCurrentUser(), userDetailsViewModel);
+            returnResult = PartialView("~/Views/User/_UpdateUserConfirmationModal.cshtml", viewModel);
+
+            return returnResult;
         }
 
         /// <summary>
@@ -1014,8 +1066,8 @@ namespace Nato.Cms.App.Web.Controllers
             model.Titles = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Title).ToSelectList();
             model.Ranks = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Rank).ToSelectList();
             model.NatoGrades = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.NatoGrade).ToSelectList();
-            model.Nationalities = GetNationalitiesList();
-            model.Delegations = GetNationalitiesList();
+            model.Nationalities = _listBuilderService.GetNationalities();
+            model.Delegations = _listBuilderService.GetDelegations();
             model.Countries = new SelectList(nations, "Id", "Name");
 
             model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
@@ -1374,24 +1426,6 @@ namespace Nato.Cms.App.Web.Controllers
             var identity = User.Identity as FormsIdentity;
             var sessionId = int.Parse(identity.Ticket.UserData);
             _userSessionService.Delete(sessionId);
-        }
-
-        /// <summary>
-        /// Get a list for the Nationality & Delegation fields.
-        /// </summary>
-        /// <returns>A list for the Nationality & Delegation fields.</returns>
-        private IEnumerable<DataSelectListItem> GetNationalitiesList()
-        {
-            var natoCommunity = GetRepository<Community>().GetNatoCommunity();
-            return GetRepository<Nation>()
-                .Get()
-                .Select(nation => new DataSelectListItem
-                {
-                    Value = nation.Id.ToString(),
-                    Text = nation.Name,
-                    DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
-                })
-                .OrderBy(nation => nation.Text);
         }
     }
 }

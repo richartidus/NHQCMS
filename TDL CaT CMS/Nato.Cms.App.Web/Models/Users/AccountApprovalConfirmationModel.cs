@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Models.Users
             FirstName = account.User.FirstName;
             LastName = account.User.LastName;
             Nationality = account.User.Nationality.Name;
-            Delegation = account.User.DefaultDelegation.Name;
+            Delegation = account.User.TryGetDefaultDelegation() != null ? account.User.TryGetDefaultDelegation().Name : string.Empty;
             WorkingEntity = account.User.Status;
             EmailAddress = account.User.Email;
             Action = approvalActionType;

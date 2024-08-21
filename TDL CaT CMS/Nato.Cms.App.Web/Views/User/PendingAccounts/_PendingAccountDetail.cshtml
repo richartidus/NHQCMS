@@ -1,4 +1,6 @@
 ﻿@using Nato.Cms.App.Web.Models;
+@using Nato.Cms.Domain.Models;
+
 @model PendingAccountApprovalViewModel
 <table class="table table-bordered">
     <tbody>
@@ -9,20 +11,22 @@
         @if (Model.Account.User.Status == Nato.Cms.Domain.Models.Enums.Statuses.National)
         {
             <tr>
-                @if (Model.Account.User.Delegation != null)
+                @if (Model.Account.User.TryGetDefaultDelegation() != null)
                 {
                     <td>Delegation</td>
                     <td>
-                        @Model.Account.User.Delegation.Name
+                        @Model.Account.User.TryGetDefaultDelegation().Name
                     </td>
                 }
                 else
                 {
-                    <td>Delegation (Default)</td>
+                    <td>Delegation</td>
                     <td>
-                        @Model.Account.User.DefaultDelegation
+                        Not Available
                     </td>
+
                 }
+
             </tr>
         }
         <tr>

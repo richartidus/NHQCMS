@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models.Users
             LastName = user.LastName;
             FirstName = user.FirstName;
             NationalityName = user.Nationality.Name;
-            DelegationName = (user.Status == Domain.Models.Enums.Statuses.National) ? user.DefaultDelegation.Name : string.Empty;
+            DelegationName = (user.Status != Domain.Models.Enums.Statuses.NATO && user.TryGetDefaultDelegation() != null) ? user.TryGetDefaultDelegation().Name : string.Empty;
             OrganisationName = user.Organisation;
             OfficeSymbolName = user.OfficeSymbol?.Name;
             Position = user.Position;

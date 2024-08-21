@@ -5,6 +5,8 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Editors;
+using Nato.Cms.App.Web.Services.ListBuilderService;
+using Nato.Cms.App.Web.Services.ListBuilderService.Implementations;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -44,15 +46,22 @@ namespace Nato.Cms.App.Web.Models.Users
         private AccessRequestViewModel _viewModel;
 
         /// <summary>
+        /// Service for building select lists
+        /// </summary>
+        private readonly IListBuilderService _listBuilderService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AccessRequestViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         /// <param name="permissionChecker">Permission Checker.</param>
+        /// <param name="listBuilderService">Service for building select lists.</param>
         public AccessRequestViewModelBuilder(
             UnitOfWork unitOfWork,
             ISharePointWebService sharePointWebService,
-            PermissionChecker permissionChecker)
+            PermissionChecker permissionChecker,
+            IListBuilderService listBuilderService)
         {
             if (sharePointWebService == null)
             {
@@ -62,6 +71,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _unitOfWork = unitOfWork ?? throw new ArgumentNullException(nameof(unitOfWork));
             _supportStaffService = new SupportStaffService(_unitOfWork, sharePointWebService, permissionChecker);
             _multinationalOrganisationService = new MultinationalOrganisationService(_unitOfWork, sharePointWebService, permissionChecker);
+            _listBuilderService = listBuilderService ?? throw new ArgumentNullException(nameof(listBuilderService));
         }
 
         /// <summary>
@@ -114,8 +124,8 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.Organisations = GetOrganisationsSelectList();
             _viewModel.SupportStaffs = GetSupportStaffSelectList();
             _viewModel.MilitaryServices = GetMilitaryServiceSelectList();
-            _viewModel.Nationalities = GetNationalitiesList();
-            _viewModel.Delegations = GetNationalitiesList();
+            _viewModel.Nationalities = _listBuilderService.GetNationalities();
+            _viewModel.Delegations = _listBuilderService.GetDelegations();
             _viewModel.MultinationalOrganisations = GetMultinationalOrganisations();
         }
 
@@ -244,24 +254,6 @@ namespace Nato.Cms.App.Web.Models.Users
                 _unitOfWork.GetRepository<MilitaryService>().Get().OrderBy(service => service.Name),
                 "Id",
                 "Name");
-        }
-
-        /// <summary>
-        /// Get a list for the Nationality field.
-        /// </summary>
-        /// <returns>A list for the Nationality field.</returns>
-        private IEnumerable<DataSelectListItem> GetNationalitiesList()
-        {
-            var natoCommunity = _unitOfWork.GetRepository<Community>().GetNatoCommunity();
-            return _unitOfWork.GetRepository<Nation>()
-                .Get()
-                .Select(nation => new DataSelectListItem
-                {
-                    Value = nation.Id.ToString(),
-                    Text = nation.Name,
-                    DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
-                })
-                .OrderBy(nation => nation.Text);
         }
 
         /// <summary>

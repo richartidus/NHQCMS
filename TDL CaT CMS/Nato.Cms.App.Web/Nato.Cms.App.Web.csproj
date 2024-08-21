@@ -245,6 +245,7 @@
     <Compile Include="Controllers\DeleteUserController.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Extensions\AssignNewUserContextExtensions.cs" />
+    <Compile Include="Extensions\EnumExtensions.cs" />
     <Compile Include="Extensions\ModelExtensions\DgwmWorkflowExtensions.cs" />
     <Compile Include="Exceptions\InvalidGroupJoinRequestException.cs" />
     <Compile Include="Filters\Authorization\RequireBreakSilencePermissionAttribute.cs" />
@@ -632,6 +633,7 @@
     <Compile Include="Models\SharePointExplorer\ContentTypeWrapper.cs" />
     <Compile Include="Models\SharePointExplorer\NodeType.cs" />
     <Compile Include="Models\SupportStaffs\SupportStaffViewModel.cs" />
+    <Compile Include="Models\Users\UpdateUserConfirmationViewModel.cs" />
     <Compile Include="Models\Users\AccountApprovalConfirmationModel.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -776,6 +778,7 @@
     <Content Include="Scripts\Editors\ComplexSearchTypeAheadEditor.js" />
     <Content Include="Scripts\Editors\SearchTypeAheadEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
+    <Content Include="Scripts\UserDetailsFormHandlers\UpdateUserDetailsFormHandler.js" />
     <Content Include="Scripts\Validators\EndOfCommentOrSilence.js" />
     <Content Include="Views\Ac322\_NewAc322AnnexModal.cshtml" />
     <Content Include="Views\Ac322\_NewAc322EnclosureModal.cshtml" />
@@ -1285,6 +1288,10 @@
     <Content Include="Scripts\Helpers\modalHelpers.js" />
     <Content Include="Scripts\Editors\ActioneeListEditor.js" />
     <Compile Include="App_Start\HangfireDashboardStartup.cs" />
+    <Compile Include="Services\ListBuilderService\IListBuilderService.cs" />
+    <Compile Include="Services\ListBuilderService\Implementations\ListBuilderService.cs" />
+    <Compile Include="Services\UserServices\Implementations\UpdateUserService.cs" />
+    <Compile Include="Services\UserServices\IUpdateUserService.cs" />
     <Compile Include="Validators\CurrentPasswordAttribute.cs" />
     <Compile Include="Validators\EndOfCommentOrSilenceTimeAttribute.cs" />
     <Compile Include="Validators\EndOfCommentOrSilenceAttribute.cs" />
@@ -1712,6 +1719,7 @@
     <Content Include="Views\User\DeleteUserChecks\_CollaborationOriginatorPanel.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_CollaborationOriginatorPanelBody.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_AssignNewCollaborationOriginatorModal.cshtml" />
+    <Content Include="Views\User\_UpdateUserConfirmationModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

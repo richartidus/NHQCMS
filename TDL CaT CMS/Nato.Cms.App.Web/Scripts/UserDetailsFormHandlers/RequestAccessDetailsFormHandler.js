@@ -36,6 +36,7 @@ RequestAccessDetailsFormHandler.prototype.validateInputFields = function () {
 
     // Validate request access inputs.
     var expectedInputs = [
+        'delegation',
         'nationality',
         'natoOrganisation',
         'officeSymbol',
@@ -165,6 +166,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
             break;
         case Enum.Statuses.Industry:
             inputsToRequire = [
+                this.inputFields.delegation,
                 this.inputFields.group
             ];
             break;

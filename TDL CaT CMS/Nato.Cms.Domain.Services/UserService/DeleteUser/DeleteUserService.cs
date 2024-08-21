@@ -179,7 +179,6 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(deleteUserBuilderFactory), "Cannot be null");
             _deleteUserBackgroundTaskService = deleteUserBackgroundTaskService
                 ?? throw new ArgumentNullException(nameof(deleteUserBackgroundTaskService), "Cannot be null");
-
         }
 
         /// <summary>

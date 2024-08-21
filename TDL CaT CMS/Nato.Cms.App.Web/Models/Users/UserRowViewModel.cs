@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.Users
 
             Id = user.Id;
             Nation = user.Nationality.Name;
-            Delegation = user.DefaultDelegation.Name;
+            Delegation = user.TryGetDefaultDelegation() != null ? user.TryGetDefaultDelegation().Name : string.Empty;
             Status = EnumHelper.GetValueDisplayName<Statuses>(user.Status);
             Name = user.DisplayName;
             Email = user.Email;
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.Users
         public string Nation { get; private set; }
 
         /// <summary>
-        /// Gets the <see cref="NatoWorkingStructure.Name"/> of the <see cref="User.DefaultDelegation"/>.
+        /// Gets the <see cref="NatoWorkingStructure.Name"/> of the <see cref="User.Delegation"/>.
         /// </summary>
         public string Delegation { get; private set; }
 

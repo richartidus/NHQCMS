@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Models.Users
             LastName = user.LastName;
             FirstName = user.FirstName;
             NationId = user.Nationality.Id;
-            DelegationId = user.DefaultDelegation.Id;
+            DelegationId = user.TryGetDefaultDelegation()?.Id;
             Position = user.Position;
             OrganisationId = user.OrganisationId;
             OfficeSymbolId = user.OfficeSymbol?.Id;

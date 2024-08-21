@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.Domain.Models
@@ -146,6 +147,28 @@ namespace Nato.Cms.Domain.Models
             }
 
             return returnStatus;
+        }
+
+        /// <summary>
+        /// Gets a default Delegation (<see cref="Nation"/>) if the <see cref="User"/>'s Nationality is a NATO <see cref="Nation"/>.
+        /// </summary>
+        /// <param name="user">The user to get the delegation for.</param>
+        /// <returns>A <see cref="Nation"/> or null</returns>
+        public static Nation TryGetDefaultDelegation(this User user)
+        {
+            // Existing Users will not necessarily have set their Delegation
+            if (user.Delegation != null)
+            {
+                return user.Delegation;
+            }
+            else if (user.Nationality.IsNatoNation)
+            {
+                return user.Nationality;
+            }
+            else
+            {
+                return null;
+            }
         }
     }
 }

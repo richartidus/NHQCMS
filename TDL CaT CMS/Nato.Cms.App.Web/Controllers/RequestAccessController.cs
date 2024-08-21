@@ -6,14 +6,16 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.RequestAccess;
 using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.App.Web.Services.ListBuilderService;
+using Nato.Cms.App.Web.Services.ListBuilderService.Implementations;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
@@ -91,6 +93,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly PermissionChecker _permissionChecker;
 
         /// <summary>
+        /// Service for building select lists.
+        /// </summary>
+        private readonly IListBuilderService _listBuilderService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RequestAccessController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -105,6 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="supportStaffService">Service for interaction with <see cref="SupportStaff"/> entities.</param>
         /// <param name="multinationalOrganisationService">Service for interaction with <see cref="MultinationalOrganisation"/> entities.</param>
         /// <param name="natoBodyService">Service for interaction with <see cref="NatoBody"/> entities.</param>
+        /// <param name="listBuilderService">Service for building select lists.</param>
         public RequestAccessController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -117,7 +125,8 @@ namespace Nato.Cms.App.Web.Controllers
             ISupportStaffService supportStaffService,
             IMultinationalOrganisationService multinationalOrganisationService,
             INatoBodyService natoBodyService,
-            PermissionChecker permissionChecker)
+            PermissionChecker permissionChecker,
+            IListBuilderService listBuilderService)
             : base(logger, unitOfWork)
         {
             _accessRequestFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
@@ -148,6 +157,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(sharePointWebService), "Cannot be null.");
             _permissionChecker = permissionChecker
                 ?? throw new ArgumentNullException(nameof(permissionChecker), "Cannot be null.");
+            _listBuilderService = listBuilderService
+                ?? throw new ArgumentNullException(nameof(listBuilderService), "Cannot be null.");
         }
 
         /// <summary>
@@ -399,7 +410,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            var viewModelBuilder = new AccessRequestViewModelBuilder(UnitOfWork, _sharePointWebService, _permissionChecker);
+            var viewModelBuilder = new AccessRequestViewModelBuilder(UnitOfWork, _sharePointWebService, _permissionChecker, _listBuilderService);
             viewModelBuilder.SetViewModel(model);
 
             return viewModelBuilder.Build();

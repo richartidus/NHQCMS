@@ -705,12 +705,6 @@ namespace Nato.Cms.Domain.Models
         public virtual Nation Nationality { get; set; }
 
         /// <summary>
-        /// Gets a default value for <see cref="Delegation"/>.
-        /// </summary>
-        /// <returns>Returns a <see cref="User"/>'s nationality where their delegation is not set.</returns>
-        public Nation DefaultDelegation => Delegation == null ? Nationality : Delegation;
-
-        /// <summary>
         /// Gets or sets the users country for their address.
         /// </summary>
         public virtual Nation Country { get; set; }
@@ -876,8 +870,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Returns a boolean value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>.
+        /// Gets a value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>.
         /// </summary>
+        /// <returns>A boolean</returns>
         public bool IsNato()
         {
             return Status == Statuses.NATO;

@@ -180,7 +180,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the nation of the users delegation.
         /// </summary>
-        [Required]
         [DisplayName("Delegation")]
         public int? DelegationId { get; set; }
 
