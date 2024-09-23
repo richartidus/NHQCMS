@@ -1,14 +1,22 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Accounts;
+using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -127,6 +135,53 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Provide the valid user types available to a user, from their access request.
+        /// </summary>
+        /// <param name="viewModel">Access request to derive user types from.</param>
+        /// <returns>User types available to a user, from their access request.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult NominateHod(NominateHodJsonRequestViewModel viewModel)
+        {
+            var result = default(JsonContainer);
+            var groupId = _accountService.Get(viewModel.currentHodAccountId).GroupId;
+            var currentUser = GetCurrentUser();
+            var hodAccount = currentUser.Accounts.Where(account => account.Id == viewModel.currentHodAccountId).FirstOrDefault();
+            var groupManagerAccount = currentUser.Accounts.Where(account => account.GroupId == groupId && account.Role == AccountRole.GroupManager).FirstOrDefault();
+
+            // if (GetCurrentUser().Accounts.Any(account => account.Id == viewModel.currentHodAccountId) == false)
+            if (hodAccount == null && groupManagerAccount == null && currentUser.SuperUser == false)
+            {
+                result = new JsonContainer
+                {
+                    Success = false,
+                    ErrorMessage = "Access Denied."
+                };
+            }
+            else
+            {
+                try
+                {
+                    _accountService.AssignHod(viewModel.currentHodAccountId, viewModel.nomineeAccountId);
+                    result = new JsonContainer
+                    {
+                        Success = true,
+                    };
+                }
+                catch (Exception exception)
+                {
+                    result = new JsonContainer
+                    {
+                        Success = false,
+                        ErrorMessage = exception.Message
+                    };
+                }
+            }
+
+            return Json(result);
         }
 
         /// <summary>

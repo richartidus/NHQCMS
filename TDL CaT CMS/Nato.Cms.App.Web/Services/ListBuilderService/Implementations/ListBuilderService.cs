@@ -11,6 +11,9 @@ using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using System.Web.Mvc;
+using Nato.Cms.Domain.Models.Enums;
+using System.Security.Principal;
 
 namespace Nato.Cms.App.Web.Services.ListBuilderService.Implementations
 {
@@ -66,6 +69,22 @@ namespace Nato.Cms.App.Web.Services.ListBuilderService.Implementations
                     DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
                 })
                 .OrderBy(nation => nation.Text);
+        }
+
+        /// <inheritdoc/>
+        public SelectList GetCandidateHods(Account groupAccount)
+        {
+            var availableHods = new List<Account>();
+
+            availableHods = _unitOfWork.GetRepository<Account>()
+                .Get(account => account.Status == AccountStatus.Activated)
+            .Where(account => account.Role == AccountRole.User)
+            .Where(account => account.Group.Id == groupAccount.Group.Id)
+                .Where(account => account.User.GetUserOwner().Id == groupAccount.User.GetUserOwner().Id)
+                .Where(account => account.Id != groupAccount.Id)
+                .ToList();
+
+            return new SelectList(availableHods, "Id", "User.DisplayName");
         }
     }
 }

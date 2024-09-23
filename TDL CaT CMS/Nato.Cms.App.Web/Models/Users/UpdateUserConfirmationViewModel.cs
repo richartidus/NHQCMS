@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Accounts;
 using Nato.Cms.App.Web.Models.Users.Enums;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -214,6 +217,11 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the number of group accounts held by this <see cref="User"/>
         /// </summary>
         public int GroupAccounts { get; set; }
+
+        /// <summary>
+        /// Gets or sets the candidate Heads of Delegation for the group accounts held by this <see cref="User"/>
+        /// </summary>
+        public List<NominateHodViewModel> CandidateHods { get; set; }
 
         /// <summary>
         /// Calculate and set the <see cref="NatoOrganisation"/> and <see cref="SupportStaff"/> fields.

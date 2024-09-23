@@ -72,6 +72,14 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <returns>The active <see cref="AccountRole.HeadOfDelegation"/>s for the <see cref="Group"/>.</returns>
         public static IEnumerable<Account> GetActiveHeadOfDelegations(this Group group, DocumentOwner documentOwner)
         {
+            /*
+            var accounts = group.Accounts
+                .Where(account =>
+                    account.Status == AccountStatus.Activated
+                    && account.Role == AccountRole.HeadOfDelegation
+                    && account.User.GetUserOwner().Id == documentOwner.Id);
+            */
+
             return group.Accounts
                 .Where(account =>
                     account.Status == AccountStatus.Activated

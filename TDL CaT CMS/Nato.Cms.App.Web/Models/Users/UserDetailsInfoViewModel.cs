@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 
 namespace Nato.Cms.App.Web.Models.Users
@@ -29,7 +30,11 @@ namespace Nato.Cms.App.Web.Models.Users
             LastName = user.LastName;
             FirstName = user.FirstName;
             NationalityName = user.Nationality.Name;
-            DelegationName = (user.Status != Domain.Models.Enums.Statuses.NATO && user.TryGetDefaultDelegation() != null) ? user.TryGetDefaultDelegation().Name : string.Empty;
+            if (user.Status == Statuses.National || user.Status == Statuses.Industry)
+            {
+                DelegationName = user.TryGetDefaultDelegation() != null ? user.TryGetDefaultDelegation().Name : string.Empty;
+            }
+
             OrganisationName = user.Organisation;
             OfficeSymbolName = user.OfficeSymbol?.Name;
             Position = user.Position;

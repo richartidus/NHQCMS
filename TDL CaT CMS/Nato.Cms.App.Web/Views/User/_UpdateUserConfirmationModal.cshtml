@@ -1,9 +1,20 @@
-﻿@model Nato.Cms.App.Web.Models.Users.UpdateUserConfirmationViewModel
+﻿@using Newtonsoft.Json;
 
-<div class="alert alert-info" role="alert">
-    <span class="glyphicon glyphicon-info-sign"></span>
-    Please confirm that the following information is correct
-</div>
+@model Nato.Cms.App.Web.Models.Users.UpdateUserConfirmationViewModel
+
+@{
+    List<int> HodAccountIds;
+
+    string JsonHodAccountIds = string.Empty;
+}
+
+@if (Model.CandidateHods.Count == 0)
+{
+    <div class="alert alert-info" role="alert">
+        <span class="glyphicon glyphicon-info-sign"></span>
+        Please confirm that the following information is correct
+    </div>
+}
 <div class="row">
     <div class="col-md-6">
         <div class="form-horizontal">
@@ -31,16 +42,16 @@
         }
         @if (Model.WorkingEntity != "Industry")
         {
-        <div class="form-horizontal">
-            <div class="form-group compact">
-                @Html.LabelFor(m => m.SubStatus, new { @class = "control-label col-sm-6" })
-                <div class="col-sm-6 filled">
-                    <p class="form-control-static">
-                        @Html.DisplayFor(m => m.SubStatus)
-                    </p>
+            <div class="form-horizontal">
+                <div class="form-group compact">
+                    @Html.LabelFor(m => m.SubStatus, new { @class = "control-label col-sm-6" })
+                    <div class="col-sm-6 filled">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(m => m.SubStatus)
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
         }
         @if (Model.SubStatus == "Military")
         {
@@ -284,84 +295,99 @@
 </div>
 @if (Model.ShowDelegationChangeWarning)
 {
-    <div class="alert alert-warning below" role="alert">
-        <span class="glyphicon glyphicon-warning-sign"></span>
-        You are requesting a change of Delegation from @Model.ExistingDelegation to @Model.Delegation for this user. This will result in the current Group Accounts (@Model.GroupAccounts)
-        for this user being deleted and replacement Group Accounts under the @Model.Delegation Delegation being submitted for authorisation/approval.
-    </div>
-}
-@*
-    <div class="form-horizontal">
-        <div class="form-group">
-            @Html.LabelFor(m => m.FirstName, new { @class = "control-label col-sm-6" })
-            <div class="col-sm-6">
-                <p class="form-control-static">
-                    @Html.DisplayFor(m => m.FirstName)
-                </p>
-            </div>
-        </div>
-    </div>
-    <div class="form-horizontal">
-        <div class="form-group">
-            @Html.LabelFor(m => m.LastName, new { @class = "control-label col-sm-6" })
-            <div class="col-sm-6">
-                <p class="form-control-static">
-                    @Html.DisplayFor(m => m.LastName)
-                </p>
-            </div>
-        </div>
-    </div>
-    <div class="form-horizontal">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Nationality, new { @class = "control-label col-sm-6" })
-            <div class="col-sm-6">
-                <p class="form-control-static">
-                    @Html.DisplayFor(m => m.Nationality)
-                </p>
-            </div>
-        </div>
-    </div>
-    @if (Model.Status == Nato.Cms.Domain.Models.Enums.Statuses.National || Model.Status == Nato.Cms.Domain.Models.Enums.Statuses.Industry)
+
+    if (Model.CandidateHods.Count > 0)
     {
-        <div class="form-horizontal">
-            <div class="form-group">
-                @Html.LabelFor(m => m.Delegation, new { @class = "control-label col-sm-6" })
-                <div class="col-sm-6">
-                    <p class="form-control-static">
-                        @Html.DisplayFor(m => m.Delegation)
-                    </p>
-                </div>
+        <div class="alert alert-info below" role="alert">
+            <span class="glyphicon glyphicon-alert"></span>
+            You are requesting a change of Delegation from @Model.ExistingDelegation to @Model.Delegation for @Model.LastName, @Model.FirstName.<br />
+            Please nominate a @Model.ExistingDelegation Head of Delegation for the following Groups:
+        </div>
+
+        <div class="row" id="candidate-hods">
+            <div class="col-md-8">
+
+                @{
+                    HodAccountIds = Model.CandidateHods.Select(account => account.AccountId).ToList<int>();
+
+                    JsonHodAccountIds = JsonConvert.SerializeObject(HodAccountIds);
+                }
+
+                @foreach (Nato.Cms.App.Web.Models.Accounts.NominateHodViewModel candidates in Model.CandidateHods)
+                {
+                    @*
+                        <tr>
+                            <td>@Html.DisplayNameFor(candidateList => candidateList.Delegation)</td>
+                            <td>
+                                @Html.DropDownListFor(candidates => candidates.NomineeId, candidates.Nominees, string.Empty, new { @class = "col-sm-10 form-control" })
+                            </td>
+                        </tr>
+                    *@
+
+                    Html.RenderPartial("_NominateHod", candidates);
+                }
             </div>
+        </div>
+
+        <div class="toast" id="nominate-toast">
+            <div class="toast-button">
+                <button type="button" class="close" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="toast-body">
+                <strong><span id="nominate-toast-result"></span></strong> - <span id="nominate-toast-message"></span>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+
+            $('#updateUserConfirmationModal').on('shown.bs.modal', function () {
+                alert('TADAAA!');
+                // nominateHodRequestHelper.hodAccounts = @JsonHodAccountIds;
+                // nominateHoDRequestHelper.initialiseForm();
+            });
+
+            $(document).ready(function () {
+                // nominateHoDRequestHelper.hodAccounts = @JsonHodAccountIds;
+                nominateHodRequestHelper.initialiseForm(@JsonHodAccountIds);
+            });
+
+            /// <summary>Gets the modal contents.</summary>
+            function nominateHodRequest(event) {
+
+                // var accountId = htmlElement.id.split('-')[0];
+                // alert(event.data);
+                //nominateHoDRequestHelper.payload.nomineeId = 999;
+
+                // var hodAccount = nominateHoDRequestHelper.hodAccounts.find(item => item.id === event.data);
+                // hodAccount.hasFocus = true;
+                // hodAccount.isProcessed = true;
+
+                nominateHodRequestHelper.setupRequest(event.data);
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("NominateHod", "Account")',
+                    data: nominateHodRequestHelper.payload,
+                    success: function (data) {
+                        nominateHodRequestHelper.onAjaxSuccess(data);
+                    },
+                    error: function (data) {
+                        nominateHodRequestHelper.onAjaxError(data);
+                    }
+                });
+            };
+
+        </script>
+    }
+    else
+    {
+        <div class="alert alert-warning below" role="alert">
+            <span class="glyphicon glyphicon-warning-sign"></span>
+            You are requesting a change of Delegation from @Model.ExistingDelegation to @Model.Delegation for @Model.LastName, @Model.FirstName. This will result in their current Group Accounts (@Model.GroupAccounts)
+            being deleted and replacement Group Accounts under the @Model.Delegation Delegation being submitted for authorisation/approval.
         </div>
     }
-    <div class="form-horizontal">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Organisation, new { @class = "control-label col-sm-6" })
-            <div class="col-sm-6">
-                <p class="form-control-static">
-                    @Html.DisplayFor(m => m.Organisation)
-                </p>
-            </div>
-        </div>
-    </div>
-    <div class="form-horizontal">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Email, new { @class = "control-label col-sm-6" })
-            <div class="col-sm-6">
-                <p class="form-control-static">
-                    @Html.DisplayFor(m => m.Email)
-                </p>
-            </div>
-        </div>
-    </div>
-    <div class="form-horizontal">
-        <div class="form-group">
-            @Html.LabelFor(m => m.Reason, new { @class = "control-label col-sm-6" })
-            <div class="col-sm-6">
-                <p class="form-control-static">
-                    @Html.DisplayFor(m => m.Reason)
-                </p>
-            </div>
-        </div>
-    </div>
-*@
+}
+

@@ -265,24 +265,25 @@
         </div>
 
         <div class="col-md-12">
-            <hr />
+            <div class="form-footer">
 
-            @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
-            @if (Model.IsCurrentUser == false)
-            {
-                @Ajax.ModalLink(
-                    "Delete User",
-                    "Delete User",
-                    "DeleteUserChecks",
-                    "DeleteUser",
-                    new { userId = Model.Id },
-                    new { @class = "btn btn-danger" },
-                    AjaxModalSize.Large)
-            }
-            @*
-                <button class="btn btn-primary pull-right" id="confirmDetailsModalBtn" type="submit">Save Changes</button>
-            *@
-            <button class="btn btn-primary pull-right" id="confirmDetailsModalBtn"  type="button">Save Changes</button>
+                @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
+                @if (Model.IsCurrentUser == false)
+                {
+                    @Ajax.ModalLink(
+                        "Delete User",
+                        "Delete User",
+                        "DeleteUserChecks",
+                        "DeleteUser",
+                        new { userId = Model.Id },
+                        new { @class = "btn btn-danger" },
+                        AjaxModalSize.Large)
+                }
+                @*
+                    <button class="btn btn-primary pull-right" id="confirmDetailsModalBtn" type="submit">Save Changes</button>
+                *@
+                <button class="btn btn-primary" id="confirmDetailsModalBtn" type="button">Save Changes</button>
+            </div>
         </div>
     }
 </div>
@@ -313,8 +314,9 @@
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter")
     @Scripts.Render("~/bundles/UserDetailsFormHandlers")
+    @Scripts.Render("~/bundles/AjaxPanel")
 
-<script type="text/javascript">
+    <script type="text/javascript">
 
         /// <summary>The form to post.</summary>
         var form = $('form');
@@ -410,5 +412,5 @@
         });
     }
 
-</script>
+    </script>
 }

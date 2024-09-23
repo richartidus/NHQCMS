@@ -24,6 +24,7 @@ using System.Collections.Generic;
 using Nato.Cms.App.Web.Models.Accounts;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.App.Web.Extensions;
+using Nato.Cms.App.Web.Services.ListBuilderService;
 
 namespace Nato.Cms.App.Web.Services.UserServices.Implementations
 {
@@ -48,6 +49,11 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
         private readonly IAccountService _accountService;
 
         /// <summary>
+        /// Service for building select lists.
+        /// </summary>
+        private readonly IListBuilderService _listBulderService;
+
+        /// <summary>
         /// The pipeline to the database.
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
@@ -69,6 +75,7 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
         /// <param name="notificationService">Service for interaction with <see cref="Notification"/> entities.</param>
         /// <param name="groupService">Service for interaction with <see cref="Group"/> entities.</param>
         /// <param name="accountService">Service for interaction with <see cref="Account"/> entities.</param>
+        /// <param name="listBuilderService">Service for building select lists.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="logger">Service for writing log messages.</param>
@@ -77,6 +84,7 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
             INotificationService notificationService,
             IGroupService groupService,
             IAccountService accountService,
+            IListBuilderService listBuilderService,
             IUrlService urlService,
             IMailHandler mailHandler,
             ILogger logger)
@@ -89,6 +97,8 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
             _accountService = accountService
                 ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
+            _listBulderService = listBuilderService
+                ?? throw new ArgumentNullException(nameof(notificationService), "Cannot be null");
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
             _logger = logger
                 ?? throw new ArgumentNullException(nameof(logger), "Cannot be null");
@@ -97,22 +107,28 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
         /// <inheritdoc/>
         public User UpdateUser(User currentUser, UserDetailsViewModel viewModel)
         {
-            var user = _unitOfWork.GetRepository<User>().Get(viewModel.Id);
-            //var groupAccounts = null;
+            var userToUpdate = _unitOfWork.GetRepository<User>().Get(viewModel.Id);
 
-            if (viewModel.Status == Statuses.National
-                && ((user.Delegation != null && viewModel.DelegationId != user.Delegation.Id)
-                || (user.Delegation == null && viewModel.DelegationId != user.Nationality.Id)))
+            if ((viewModel.Status == Statuses.National || viewModel.Status == Statuses.Industry)
+                && ((userToUpdate.Delegation != null && viewModel.DelegationId != userToUpdate.Delegation.Id)
+                || (userToUpdate.Delegation == null && viewModel.DelegationId != userToUpdate.Nationality.Id)))
             {
                 var groupAccounts = GetGroupAccounts(viewModel.Id);
                 foreach (Account account in groupAccounts)
                 {
-                    // delete
-                    // request
+                    // var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(currentUser, group);
+                    // accessRequest.Reason = model.Reason;
+                    // accessRequest.UserType = model.UserType;
+
+                    // var workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
+
+                    // workflow.CreateRequestForExistingUser(accessRequest, user);
                 }
             }
 
-            return user;
+            userToUpdate = UpdateUserRecord(currentUser, userToUpdate, viewModel);
+
+            return userToUpdate;
         }
 
         /// <inheritdoc/>
@@ -120,7 +136,9 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
         {
             var user = _unitOfWork.GetRepository<User>().Get(userDetailsViewModel.Id);
             var groupAccounts = GetGroupAccounts(userDetailsViewModel.Id);
+            var existingDelegationName = user.TryGetDefaultDelegation() != null ? user.TryGetDefaultDelegation().Name : string.Empty;
             var showDelegationChangeWarning = false;
+            var candidateHods = new List<NominateHodViewModel>();
 
             if (
                 (userDetailsViewModel.Status == Statuses.National || userDetailsViewModel.Status == Statuses.Industry)
@@ -128,8 +146,21 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
                 || (user.Delegation == null && userDetailsViewModel.DelegationId != user.Nationality.Id)))
             {
                 showDelegationChangeWarning = true;
+
                 foreach (Account account in groupAccounts)
                 {
+                    if (_accountService.IsLastHodOfParticipatingEntity(account))
+                    {
+                        var candidateHod = new NominateHodViewModel
+                        {
+                            AccountId = account.Id,
+                            DelegationName = existingDelegationName,
+                            GroupName = account.Group.Name,
+                            Nominees = _listBulderService.GetCandidateHods(account)
+                        };
+
+                        candidateHods.Add(candidateHod);
+                    }
                     // delete
                     // request
                 }
@@ -167,7 +198,8 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
                 Country = nationRepository.Get(userDetailsViewModel.CountryId).Name,
                 ShowDelegationChangeWarning = showDelegationChangeWarning,
                 GroupAccounts = groupAccounts.Count,
-                ExistingDelegation = user.TryGetDefaultDelegation() != null ? user.TryGetDefaultDelegation().Name : string.Empty
+                ExistingDelegation = existingDelegationName,
+                CandidateHods = candidateHods
             };
 
             return updateUserConfirmationViewModel;
@@ -260,7 +292,7 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
             userToUpdate.Country = country;
 
             // Only super users can update the status of another super user.
-            //var currentUser = GetCurrentUser();
+            // var currentUser = GetCurrentUser();
             if (currentUser.SuperUser && currentUser.Id != userToUpdate.Id)
             {
                 userToUpdate.SuperUser = viewModel.SuperUser;

@@ -260,6 +260,8 @@
     <Compile Include="Filters\Validation\RequiredIfAttribute.cs" />
     <Compile Include="Hangfire\MvcAntiforgeryToken.cs" />
     <Compile Include="Helpers\HtmlHelperExtensions.cs" />
+    <Compile Include="Models\Accounts\NominateHodJsonRequestViewModel.cs" />
+    <Compile Include="Models\Accounts\NominateHodViewModel.cs" />
     <Compile Include="Models\BackgroundTasks\DeleteUserBackgroundTaskViewModel.cs" />
     <Compile Include="Models\BaselineChangeProposalsViewModel.cs" />
     <Compile Include="Models\Branches\BranchItemViewModel.cs" />
@@ -778,6 +780,7 @@
     <Content Include="Scripts\Editors\ComplexSearchTypeAheadEditor.js" />
     <Content Include="Scripts\Editors\SearchTypeAheadEditor.js" />
     <Content Include="Scripts\jquery.validateSetDateFormat.js" />
+    <Content Include="Scripts\UserDetailsFormHandlers\NominateHodRequestHelper.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\UpdateUserDetailsFormHandler.js" />
     <Content Include="Scripts\Validators\EndOfCommentOrSilence.js" />
     <Content Include="Views\Ac322\_NewAc322AnnexModal.cshtml" />
@@ -1720,6 +1723,7 @@
     <Content Include="Views\User\DeleteUserChecks\_CollaborationOriginatorPanelBody.cshtml" />
     <Content Include="Views\User\DeleteUserChecks\_AssignNewCollaborationOriginatorModal.cshtml" />
     <Content Include="Views\User\_UpdateUserConfirmationModal.cshtml" />
+    <Content Include="Views\User\_NominateHod.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

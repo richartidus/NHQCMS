@@ -785,7 +785,7 @@ namespace Nato.Cms.Domain.Models
             {
                 if (MultinationalOrganisation == null)
                 {
-                    // Default to Nationality. Safety net to stop this method from breaking the application where users have not set their Delegation
+                    // Safety net to stop this method from breaking the application where users have not set their Delegation
                     participatingEntity = Delegation != null ? Delegation : Nationality;
                 }
                 else
@@ -793,6 +793,12 @@ namespace Nato.Cms.Domain.Models
                     participatingEntity = MultinationalOrganisation;
                 }
             }
+            /*
+            else if (AssociatedBody.Abbreviation == "ACO" || AssociatedBody.Abbreviation == "ACT")
+            {
+                participatingEntity = Delegation != null ? Delegation : Nationality;
+            }
+            */
             else
             {
                 participatingEntity = AssociatedBody;
