@@ -14,6 +14,19 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
     public class AccountRoleExtensionsTests
     {
         /// <summary>
+        /// Ensures that providing a <see cref="AccountRole.Administrator"/> returns
+        /// a <see cref="PermissionRole.Administrator"/>.
+        /// </summary>
+        [TestMethod]
+        public void AccountPermissionRole_GivenAdministrator_ReturnsAdministrator()
+        {
+            const PermissionRole expectedRole = PermissionRole.Administrator;
+            var account = AccountModels.GetValidAccount();
+            var accountRole = AccountRole.Administrator;
+            Assert.AreEqual(expectedRole, accountRole.AccountPermissionRole(account));
+        }
+
+        /// <summary>
         /// Ensures that providing a <see cref="AccountRole.GroupManager"/> returns
         /// a <see cref="PermissionRole.GroupManager"/>.
         /// </summary>

@@ -19,7 +19,10 @@ namespace Nato.Cms.Domain.Models.Extensions
 
             switch (role)
             {
-                
+                case AccountRole.Administrator:
+                    returnRole = PermissionRole.Administrator;
+                    break;
+
                 case AccountRole.GroupManager:
 
                     returnRole = PermissionRole.GroupManager;
