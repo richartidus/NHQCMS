@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 namespace Nato.Cms.Domain.Services.BackgroundTasks
 {
     /// <inheritdoc/>
-    public class DeleteUserBackgroundTaskService : BaseDbEntityService<DeleteUserBackgroundTask>, IDeleteUserBackgroundTaskService
+    public class UserBackgroundTaskService : BaseDbEntityService<UserBackgroundTask>, IUserBackgroundTaskService
     {
         /// <summary>
         /// Notification service for sending out notifications to users within the system
@@ -24,9 +24,9 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         private readonly IDocumentService _documentService;
 
         /// <summary>
-        /// Pipeline to the <see cref="IDeleteUserDocumentCheckedOutRecordService"/>.
+        /// Pipeline to the <see cref="IUserDocumentCheckedOutRecordService"/>.
         /// </summary>
-        private readonly IDeleteUserDocumentCheckedOutRecordService _deleteUserDocumentCheckedOutRecordService;
+        private readonly IUserDocumentCheckedOutRecordService _userDocumentCheckedOutRecordService;
 
         /// <summary>
         /// Pipeline to the <see cref="IUserService"/>.
@@ -34,59 +34,59 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         private readonly IUserService _userService;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserBackgroundTaskService"/> class.
+        /// Initializes a new instance of the <see cref="UserBackgroundTaskService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work, for interaction with the database.</param>
         /// <param name="notificationService">Service to use to send notifications.</param>
         /// <param name="documentService">The injected <see cref="IDocumentService"/> Service.</param>
-        /// <param name="deleteUserDocumentCheckedOutRecordService">The injected <see cref="IDeleteUserDocumentCheckedOutRecordService"/> Service.</param>
+        /// <param name="userDocumentCheckedOutRecordService">The injected <see cref="IUserDocumentCheckedOutRecordService"/> Service.</param>
         /// <param name="userService">The injected <see cref="IUserService"/> Service.</param>
-        public DeleteUserBackgroundTaskService(
+        public UserBackgroundTaskService(
             UnitOfWork unitOfWork,
             INotificationService notificationService,
             IDocumentService documentService,
-            IDeleteUserDocumentCheckedOutRecordService deleteUserDocumentCheckedOutRecordService,
+            IUserDocumentCheckedOutRecordService userDocumentCheckedOutRecordService,
             IUserService userService)
             : base(unitOfWork)
         {
             _notificationService = notificationService;
             _documentService = documentService;
-            _deleteUserDocumentCheckedOutRecordService = deleteUserDocumentCheckedOutRecordService;
+            _userDocumentCheckedOutRecordService = userDocumentCheckedOutRecordService;
             _userService = userService;
         }
 
         /// <inheritdoc/>
-        public void TryStartBackgroundTask(int ownerId, int userPendingDeletionId)
+        public void TryStartBackgroundTask(int ownerId, int userAwaitingTaskId)
         {
             var owner = _userService.Get(ownerId);
-            var userPendingDeletion = _userService.Get(userPendingDeletionId);
+            var userAwaitingTask = _userService.Get(userAwaitingTaskId);
             var existingTasks = GetAll().Where(t =>
                 (t.BackgroundTaskState == BackgroundTaskState.InProgress
                 || t.BackgroundTaskState == BackgroundTaskState.Waiting)
-                && t.UserPendingDeletion.Id == userPendingDeletionId);
+                && t.UserAwaitingTask.Id == userAwaitingTaskId);
 
             if (existingTasks.Any() == false)
             {
-                var backgroundTask = new DeleteUserBackgroundTask
+                var backgroundTask = new UserBackgroundTask
                 {
                     Owner = owner,
-                    UserPendingDeletion = userPendingDeletion,
+                    UserAwaitingTask = userAwaitingTask,
                     BackgroundTaskState = BackgroundTaskState.InProgress
                 };
 
                 Save(backgroundTask);
 
                 backgroundTask.CheckedOutDocuments.AddRange(
-                    _documentService.GetCheckedOutDocumentsForUser(userPendingDeletion).Select(document =>
-                        GetCheckedOutDocumentRecordForUserPendingDeletion(backgroundTask, document)));
+                    _documentService.GetCheckedOutDocumentsForUser(userAwaitingTask).Select(document =>
+                        GetCheckedOutDocumentRecordForUserAwaitingTask(backgroundTask, document)));
 
                 _notificationService.SendNotification(
                     owner,
                     Notification.Categories.Action,
-                    $"Pre user deletion checks for documents checked out to {userPendingDeletion.FirstName} {userPendingDeletion.LastName} have completed.",
+                    $"Pre user update checks for documents checked out to {userAwaitingTask.LastName}, {userAwaitingTask.FirstName} have completed.",
                     "User",
                     "Update",
-                    userPendingDeletionId);
+                    userAwaitingTaskId);
 
                 backgroundTask.BackgroundTaskState = BackgroundTaskState.Waiting;
 
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         {
             var backgroundTask = GetAll().Where(t =>
                 (t.BackgroundTaskState == BackgroundTaskState.InProgress || t.BackgroundTaskState == BackgroundTaskState.Waiting)
-                && t.UserPendingDeletion.Id == user.Id).FirstOrDefault();
+                && t.UserAwaitingTask.Id == user.Id).FirstOrDefault();
 
             if (backgroundTask != null)
             {
@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
 
                 if (checkedOutDocumentRecord != null)
                 {
-                    _deleteUserDocumentCheckedOutRecordService.Delete(checkedOutDocumentRecord.Id);
+                    _userDocumentCheckedOutRecordService.Delete(checkedOutDocumentRecord.Id);
                 }
             }
         }
@@ -117,7 +117,7 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         {
             var backgroundTask = GetAll().Where(t =>
                 (t.BackgroundTaskState == BackgroundTaskState.InProgress || t.BackgroundTaskState == BackgroundTaskState.Waiting)
-                && t.UserPendingDeletion.Id == user.Id).FirstOrDefault();
+                && t.UserAwaitingTask.Id == user.Id).FirstOrDefault();
 
             if (backgroundTask != null)
             {
@@ -125,23 +125,23 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
 
                 if (checkedOutDocumentRecord == null)
                 {
-                    var newCheckedOutDocumentRecord = new DeleteUserDocumentCheckedOutRecord
+                    var newCheckedOutDocumentRecord = new UserDocumentCheckedOutRecord
                     {
-                        DeleteUserBackgroundTask = backgroundTask,
+                        UserBackgroundTask = backgroundTask,
                         CheckedOutDocument = document
                     };
 
-                    _deleteUserDocumentCheckedOutRecordService.Save(newCheckedOutDocumentRecord);
+                    _userDocumentCheckedOutRecordService.Save(newCheckedOutDocumentRecord);
                 }
             }
         }
 
         /// <inheritdoc/>
-        public DeleteUserBackgroundTask GetBackgroundTaskForUserPendingDeletion(User user)
+        public UserBackgroundTask GetBackgroundTaskForUser(User user)
         {
             var backgroundTask = GetAll().Where(t =>
                 (t.BackgroundTaskState == BackgroundTaskState.InProgress || t.BackgroundTaskState == BackgroundTaskState.Waiting)
-                && t.UserPendingDeletion.Id == user.Id).FirstOrDefault();
+                && t.UserAwaitingTask.Id == user.Id).FirstOrDefault();
 
             // if backgroundTask is null, hangfire hasn't started the job yet
             return backgroundTask;
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         {
             return GetAll().Where(t =>
                 (t.BackgroundTaskState == BackgroundTaskState.InProgress || t.BackgroundTaskState == BackgroundTaskState.Waiting)
-                && t.UserPendingDeletion.Id == user.Id).Any();
+                && t.UserAwaitingTask.Id == user.Id).Any();
         }
 
         /// <inheritdoc/>
@@ -160,7 +160,7 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         {
             var backgroundTask = GetAll().Where(t =>
                 (t.BackgroundTaskState == BackgroundTaskState.InProgress || t.BackgroundTaskState == BackgroundTaskState.Waiting)
-                && t.UserPendingDeletion.Id == user.Id).FirstOrDefault();
+                && t.UserAwaitingTask.Id == user.Id).FirstOrDefault();
 
             if (backgroundTask != null)
             {
@@ -169,16 +169,16 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
             }
         }
 
-        private DeleteUserDocumentCheckedOutRecord GetCheckedOutDocumentRecordForUserPendingDeletion(DeleteUserBackgroundTask backgroundTask, Document checkedOutDocument)
+        private UserDocumentCheckedOutRecord GetCheckedOutDocumentRecordForUserAwaitingTask(UserBackgroundTask backgroundTask, Document checkedOutDocument)
         {
-            var deleteUserDocumentCheckedOutRecord = new DeleteUserDocumentCheckedOutRecord
+            var userDocumentCheckedOutRecord = new UserDocumentCheckedOutRecord
             {
-                DeleteUserBackgroundTask = backgroundTask,
+                UserBackgroundTask = backgroundTask,
                 CheckedOutDocument = checkedOutDocument
             };
 
-            _deleteUserDocumentCheckedOutRecordService.Save(deleteUserDocumentCheckedOutRecord);
-            return deleteUserDocumentCheckedOutRecord;
+            _userDocumentCheckedOutRecordService.Save(userDocumentCheckedOutRecord);
+            return userDocumentCheckedOutRecord;
         }
     }
 }

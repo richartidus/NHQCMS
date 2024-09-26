@@ -170,8 +170,8 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new AdditionalAccountRoleMap());
 
             // Background task mappings
-            modelBuilder.Configurations.Add(new DeleteUserBackgroundTaskMap());
-            modelBuilder.Configurations.Add(new DeleteUserDocumentCheckedOutRecordMap());
+            modelBuilder.Configurations.Add(new UserBackgroundTaskMap());
+            modelBuilder.Configurations.Add(new UserDocumentCheckedOutRecordMap());
         }
 
         /// <summary>

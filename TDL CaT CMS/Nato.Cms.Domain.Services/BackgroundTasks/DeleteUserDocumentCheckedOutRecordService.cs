@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Services.EntityServices;
 namespace Nato.Cms.Domain.Services.BackgroundTasks
 {
     /// <inheritdoc/>
-    public class DeleteUserDocumentCheckedOutRecordService : BaseDbEntityService<DeleteUserDocumentCheckedOutRecord>, IDeleteUserDocumentCheckedOutRecordService
+    public class DeleteUserDocumentCheckedOutRecordService : BaseDbEntityService<UserDocumentCheckedOutRecord>, IUserDocumentCheckedOutRecordService
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentCheckedOutRecordService"/> class.
@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         /// <inheritdoc/>
         public void Delete(int id)
         {
-            UnitOfWork.GetRepository<DeleteUserDocumentCheckedOutRecord>().Delete(id);
+            UnitOfWork.GetRepository<UserDocumentCheckedOutRecord>().Delete(id);
         }
     }
 }

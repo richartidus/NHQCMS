@@ -7,29 +7,29 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
     public class BackgroundTasksManager : IBackgroundTasksManager
     {
         /// <summary>
-        /// Service for interaction with <see cref="DeleteUserBackgroundTask"/> entities.
+        /// Service for interaction with <see cref="UserBackgroundTask"/> entities.
         /// </summary>
-        private readonly IDeleteUserBackgroundTaskService _deleteUserBackgroundTaskService;
+        private readonly IUserBackgroundTaskService _userBackgroundTaskService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BackgroundTasksManager"/> class.
         /// </summary>
-        /// <param name="deleteUserBackgroundTaskService">The injected <see cref="IDeleteUserBackgroundTaskService"/> Service.</param>
-        public BackgroundTasksManager(IDeleteUserBackgroundTaskService deleteUserBackgroundTaskService)
+        /// <param name="userBackgroundTaskService">The injected <see cref="IUserBackgroundTaskService"/> Service.</param>
+        public BackgroundTasksManager(IUserBackgroundTaskService userBackgroundTaskService)
         {
-            _deleteUserBackgroundTaskService = deleteUserBackgroundTaskService;
+            _userBackgroundTaskService = userBackgroundTaskService;
         }
 
         /// <inheritdoc/>
         public void ManageTasksForDocumentCheckIn(User user, Document document)
         {
-            _deleteUserBackgroundTaskService.TryUpdateCheckedInDocument(user, document);
+            _userBackgroundTaskService.TryUpdateCheckedInDocument(user, document);
         }
 
         /// <inheritdoc/>
         public void ManageTasksForDocumentCheckOut(User user, Document document)
         {
-            _deleteUserBackgroundTaskService.TryUpdateCheckedOutDocument(user, document);
+            _userBackgroundTaskService.TryUpdateCheckedOutDocument(user, document);
         }
     }
 }

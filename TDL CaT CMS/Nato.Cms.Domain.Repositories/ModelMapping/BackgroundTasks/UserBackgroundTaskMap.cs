@@ -5,16 +5,16 @@ using Nato.Cms.Domain.Models.BackgroundTasks;
 namespace Nato.Cms.Domain.Repositories.ModelMapping.BackgroundTasks
 {
     /// <summary>
-    /// Maps <see cref="DeleteUserBackgroundTask"/> to the database structure.
+    /// Maps <see cref="UserBackgroundTask"/> to the database structure.
     /// </summary>
-    internal class DeleteUserBackgroundTaskMap : EntityTypeConfiguration<DeleteUserBackgroundTask>
+    internal class UserBackgroundTaskMap : EntityTypeConfiguration<UserBackgroundTask>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DeleteUserBackgroundTaskMap"/> class.
+        /// Initializes a new instance of the <see cref="UserBackgroundTaskMap"/> class.
         /// </summary>
-        public DeleteUserBackgroundTaskMap()
+        public UserBackgroundTaskMap()
         {
-            ToTable(nameof(DeleteUserBackgroundTask));
+            ToTable(nameof(UserBackgroundTask));
             HasRequired<User>(u => u.Owner)
             .WithMany()
             .WillCascadeOnDelete(false);

@@ -1,12 +1,12 @@
-﻿using Nato.Cms.Domain.Models.Enums;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.BackgroundTasks
 {
     /// <summary>
     /// Entity to store details about a background task.
     /// </summary>
-    public class DeleteUserBackgroundTask : DataStoreEntityBase
+    public class UserBackgroundTask : DataStoreEntityBase
     {
         /// <summary>
         /// Gets or sets the Owner identifier.
@@ -19,14 +19,14 @@ namespace Nato.Cms.Domain.Models.BackgroundTasks
         public virtual User Owner { get; set; }
 
         /// <summary>
-        /// Gets or sets the UserPendingDeletion identifier.
+        /// Gets or sets the UserAwaitingTask identifier.
         /// </summary>
-        public int UserPendingDeletionId { get; set; }
+        public int UserAwaitingTaskId { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="User"/> that the task is running against.
         /// </summary>
-        public virtual User UserPendingDeletion { get; set; }
+        public virtual User UserAwaitingTask { get; set; }
 
         /// <summary>
         /// Gets or sets the Working Entity for the <see cref="User"/>.
@@ -36,6 +36,6 @@ namespace Nato.Cms.Domain.Models.BackgroundTasks
         /// <summary>
         /// Gets or sets the Working Entity for the <see cref="User"/>.
         /// </summary>
-        public virtual ICollection<DeleteUserDocumentCheckedOutRecord> CheckedOutDocuments { get; set; } = new List<DeleteUserDocumentCheckedOutRecord>();
+        public virtual ICollection<UserDocumentCheckedOutRecord> CheckedOutDocuments { get; set; } = new List<UserDocumentCheckedOutRecord>();
     }
 }

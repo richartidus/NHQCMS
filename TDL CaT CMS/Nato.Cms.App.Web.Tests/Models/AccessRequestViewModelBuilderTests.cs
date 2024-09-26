@@ -2,6 +2,7 @@
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.App.Web.Services.ListBuilderService;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             try
             {
-                new AccessRequestViewModelBuilder(null, null, null);
+                new AccessRequestViewModelBuilder(null, null, null,null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -289,7 +290,7 @@ namespace Nato.Cms.App.Web.Tests.Models
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockMilitaryServiceSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockCommunitySetup().Object);
 
-            return new AccessRequestViewModelBuilder(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
+            return new AccessRequestViewModelBuilder(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>(), MockObject.Get<IListBuilderService>());
         }
     }
 }

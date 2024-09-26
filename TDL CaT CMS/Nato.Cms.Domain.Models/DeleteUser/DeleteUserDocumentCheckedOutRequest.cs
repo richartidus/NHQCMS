@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         /// <summary>
         /// Gets or sets the <see cref="Document"/>(s) that the <see cref="User"/> has checked out to them.
         /// </summary>
-        public DeleteUserBackgroundTask DeleteUserBackgroundTask { get; set; }
+        public UserBackgroundTask UserBackgroundTask { get; set; }
 
         /// <summary>
         /// Gets or sets the Id of the <see cref="User"/>.
@@ -33,8 +33,8 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         {
             get
             {
-                return DeleteUserBackgroundTask.CheckedOutDocuments == null ||
-                    DeleteUserBackgroundTask.CheckedOutDocuments.Count() == 0;
+                return UserBackgroundTask.CheckedOutDocuments == null ||
+                    UserBackgroundTask.CheckedOutDocuments.Count() == 0;
             }
         }
 
