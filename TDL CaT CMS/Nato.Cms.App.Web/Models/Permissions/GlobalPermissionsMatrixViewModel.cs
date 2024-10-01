@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Models.Permissions
             get
             {
                 return PermissionsMatrix.AllCheckedItems
-                    .Select(item => new GlobalPermission((PermissionRole)item.ColumnId, (Permission)item.RowId));
+                    .Select(item => new GlobalPermission((PermissionRole)item.ColumnId, (Permission)item.RowId)).Where(item => item.Role != PermissionRole.Administrator);
             }
         }
     }
