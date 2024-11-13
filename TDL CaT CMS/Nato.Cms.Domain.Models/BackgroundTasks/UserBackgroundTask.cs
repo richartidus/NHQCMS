@@ -36,6 +36,6 @@ namespace Nato.Cms.Domain.Models.BackgroundTasks
         /// <summary>
         /// Gets or sets the Working Entity for the <see cref="User"/>.
         /// </summary>
-        public virtual ICollection<UserDocumentCheckedOutRecord> CheckedOutDocuments { get; set; } = new List<UserDocumentCheckedOutRecord>();
+        public virtual ICollection<UserDocumentCheckedOutRecord> CheckedOutDocuments { get; set; } = new List<UserDocumentCheckedOutRecord>().FindAll(r => r.Archived == false);
     }
 }

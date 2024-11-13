@@ -14,6 +14,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.BackgroundTasks
         public UserDocumentCheckedOutRecordMap()
         {
             ToTable(nameof(UserDocumentCheckedOutRecord));
+            HasKey(userDocumentCheckedOutRecord => userDocumentCheckedOutRecord.Id);
         }
     }
 }

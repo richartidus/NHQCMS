@@ -262,6 +262,10 @@
     <Compile Include="Migrations\202409261051081_UpdateBackgroundTaskKeysindexes.Designer.cs">
       <DependentUpon>202409261051081_UpdateBackgroundTaskKeysindexes.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202411051236597_ReconfigureCascadeOnUserBackgroundTask.cs" />
+    <Compile Include="Migrations\202411051236597_ReconfigureCascadeOnUserBackgroundTask.Designer.cs">
+      <DependentUpon>202411051236597_ReconfigureCascadeOnUserBackgroundTask.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -547,6 +551,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202409261051081_UpdateBackgroundTaskKeysindexes.resx">
       <DependentUpon>202409261051081_UpdateBackgroundTaskKeysindexes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411051236597_ReconfigureCascadeOnUserBackgroundTask.resx">
+      <DependentUpon>202411051236597_ReconfigureCascadeOnUserBackgroundTask.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -33,8 +33,8 @@ namespace Nato.Cms.Domain.Models.DeleteUser
         {
             get
             {
-                return UserBackgroundTask.CheckedOutDocuments == null ||
-                    UserBackgroundTask.CheckedOutDocuments.Count() == 0;
+                return UserBackgroundTask.CheckedOutDocuments.Where(d => d.Archived == false) == null ||
+                    UserBackgroundTask.CheckedOutDocuments.Where(d => d.Archived == false).Count() == 0;
             }
         }
 

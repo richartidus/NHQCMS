@@ -15,7 +15,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.BackgroundTasks
         public UserBackgroundTaskMap()
         {
             ToTable(nameof(UserBackgroundTask));
-            HasRequired<User>(u => u.Owner)
+            HasKey(userBackgroundTask => userBackgroundTask.Id);
+            HasRequired<User>(u => u.UserAwaitingTask)
             .WithMany()
             .WillCascadeOnDelete(false);
         }

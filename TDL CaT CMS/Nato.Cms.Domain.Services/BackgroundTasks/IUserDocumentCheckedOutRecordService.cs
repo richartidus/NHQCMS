@@ -13,5 +13,11 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         /// </summary>
         /// <param name="id">The identifier of the <see cref="UserDocumentCheckedOutRecord"/> to de</param>
         void Delete(int id);
+
+        /// <summary>
+        /// Archives a <see cref="UserDocumentCheckedOutRecord"/> entity.
+        /// </summary>
+        /// <param name="id">The identifier of the <see cref="UserDocumentCheckedOutRecord"/> to de</param>
+        void Archive(int id);
     }
 }

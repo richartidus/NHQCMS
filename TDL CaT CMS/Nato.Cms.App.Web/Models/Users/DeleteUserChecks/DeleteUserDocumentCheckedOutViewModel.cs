@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
             UserId = deleteUserDocumentCheckedOutRequest.UserId;
             Documents = deleteUserDocumentCheckedOutRequest
                 .UserBackgroundTask
-                .CheckedOutDocuments
+                .CheckedOutDocuments.Where(r => r.Archived == false)
                 .Select(c => new DeleteUserDocumentCheckedOutItemViewModel(c.CheckedOutDocument)
                 {
                     CheckedOutUserId = UserId

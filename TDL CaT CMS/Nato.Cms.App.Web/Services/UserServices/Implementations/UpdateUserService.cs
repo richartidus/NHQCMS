@@ -1,30 +1,28 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
-using System.Net.Mail;
-using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
-using Nato.Cms.App.Web.Exceptions;
+using Hangfire;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Accounts;
 using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.App.Web.Services.ListBuilderService;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.BackgroundTasks;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using Nato.Cms.Logging;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
-using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Logging;
-using System.Collections.Generic;
-using Nato.Cms.App.Web.Models.Accounts;
-using Nato.Cms.Domain.Models.Exceptions;
-using Nato.Cms.App.Web.Extensions;
-using Nato.Cms.App.Web.Services.ListBuilderService;
 
 namespace Nato.Cms.App.Web.Services.UserServices.Implementations
 {
@@ -69,6 +67,11 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
         private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
 
         /// <summary>
+        /// Service for running background tasks.
+        /// </summary>
+        private readonly IUserBackgroundTaskService _userBackgroundTasksService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UpdateUserService"/> class.
         /// </summary>
         /// <param name="unitOfWork">The pipeline to the database.</param>
@@ -79,6 +82,7 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="logger">Service for writing log messages.</param>
+        /// <param name="userBackgroundTasksService">Service for running background tasks.</param>
         public UpdateUserService(
             UnitOfWork unitOfWork,
             INotificationService notificationService,
@@ -87,7 +91,8 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
             IListBuilderService listBuilderService,
             IUrlService urlService,
             IMailHandler mailHandler,
-            ILogger logger)
+            ILogger logger,
+            IUserBackgroundTaskService userBackgroundTasksService)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cannot be null");
@@ -102,6 +107,8 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
             _logger = logger
                 ?? throw new ArgumentNullException(nameof(logger), "Cannot be null");
+            _userBackgroundTasksService = userBackgroundTasksService
+                ?? throw new ArgumentNullException(nameof(userBackgroundTasksService), "Cannot be null");
         }
 
         /// <inheritdoc/>
@@ -113,16 +120,45 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
                 && ((userToUpdate.Delegation != null && viewModel.DelegationId != userToUpdate.Delegation.Id)
                 || (userToUpdate.Delegation == null && viewModel.DelegationId != userToUpdate.Nationality.Id)))
             {
+                // Start background task
+                if (_userBackgroundTasksService.HasActiveBackgroundTask(userToUpdate) != true)
+                {
+                    var jobId = BackgroundJob.Enqueue(() => _userBackgroundTasksService.TryStartDocumentsCheckedOutTask(currentUser.Id, userToUpdate.Id, true));
+                }
+
                 var groupAccounts = GetGroupAccounts(viewModel.Id);
+
                 foreach (Account account in groupAccounts)
                 {
-                    // var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(currentUser, group);
-                    // accessRequest.Reason = model.Reason;
-                    // accessRequest.UserType = model.UserType;
-
-                    // var workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
-
-                    // workflow.CreateRequestForExistingUser(accessRequest, user);
+                    if (_accountService.IsLastHodOfParticipatingEntity(account))
+                    {
+                        throw new ModelInvalidException("Account", "Cannot delete account. A replacement Head of Delegation is required.");
+                    }
+                    else
+                    {
+                        using (var transaction = GetDbTransaction())
+                        {
+                            try
+                            {
+                                var accountGroup = account.Group;
+                                var accountRole = account.Role;
+                                _unitOfWork.GetRepository<Account>().Delete(account.Id);
+                                var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(userToUpdate, accountGroup);
+                                var defaultDelegation = userToUpdate.Delegation != null ? userToUpdate.Delegation.Abbreviation : userToUpdate.Nationality.Abbreviation;
+                                accessRequest.Reason = $"The user is moving from the {defaultDelegation} delegation";
+                                accessRequest.UserType = accountRole;
+                                var workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
+                                workflow.CreateRequestForExistingUser(accessRequest, userToUpdate);
+                                transaction.Commit();
+                            }
+                            catch (Exception e)
+                            {
+                                var test = e;
+                                transaction.Rollback();
+                                throw;
+                            }
+                        }
+                    }
                 }
             }
 
@@ -184,7 +220,7 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
                 LastName = userDetailsViewModel.LastName,
                 Organisation = userDetailsViewModel.Organisation,
                 Position = userDetailsViewModel.Position,
-                EmailAddress = userDetailsViewModel.Email,
+                EmailAddress = user.Email, // fix for the incoming email address not binding
                 AdditionalEmailAddress = userDetailsViewModel.AdditionalEmail,
                 NsnDsn = userDetailsViewModel.NsnDsn,
                 Phone = userDetailsViewModel.Phone,
@@ -423,6 +459,15 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
             {
                 _accountService.Delete(accountBeingDeleted);
             }
+        }
+
+        /// <summary>
+        /// Gets a new database transaction context.
+        /// </summary>
+        /// <returns>New DbContextTransaction via the repository facade.</returns>
+        private ITransaction GetDbTransaction()
+        {
+            return _unitOfWork.GetRepository<User>().BeginTransaction();
         }
     }
 }

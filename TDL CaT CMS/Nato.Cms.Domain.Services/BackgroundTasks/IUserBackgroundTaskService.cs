@@ -16,7 +16,8 @@ namespace Nato.Cms.Domain.Services.BackgroundTasks
         /// </summary>
         /// <param name="ownerId">The identifier for the user who has started the background task</param>
         /// <param name="userAwaitingTaskId">The identifier for the user who the background task is running against</param>
-        void TryStartBackgroundTask(int ownerId, int userAwaitingTaskId);
+        /// <param name="discardSilently">Indicates whether the task should discard the checked out documents</param>
+        void TryStartDocumentsCheckedOutTask(int ownerId, int userAwaitingTaskId, bool discardSilently = false);
 
         /// <summary>
         /// Where required, modifies the list of checked out documents for a <see cref="User"/> being updated.

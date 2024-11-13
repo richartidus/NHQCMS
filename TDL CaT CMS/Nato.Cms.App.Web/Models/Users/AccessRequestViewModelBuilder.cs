@@ -41,14 +41,14 @@ namespace Nato.Cms.App.Web.Models.Users
         private readonly MultinationalOrganisationService _multinationalOrganisationService;
 
         /// <summary>
-        /// View model being populated.
-        /// </summary>
-        private AccessRequestViewModel _viewModel;
-
-        /// <summary>
         /// Service for building select lists
         /// </summary>
         private readonly IListBuilderService _listBuilderService;
+
+        /// <summary>
+        /// View model being populated.
+        /// </summary>
+        private AccessRequestViewModel _viewModel;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AccessRequestViewModelBuilder"/> class.

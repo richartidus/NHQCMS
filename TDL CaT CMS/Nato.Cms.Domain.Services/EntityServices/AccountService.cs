@@ -305,8 +305,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
             var accountGroup = account.Group;
 
             // Delete the account and notify the user.
-            // UnitOfWork.GetRepository<Account>().Delete(account.Id);
-            // NotifyOwnerOfDelete(accountUser, accountGroup);
+            UnitOfWork.GetRepository<Account>().Delete(account.Id);
+            NotifyOwnerOfDelete(accountUser, accountGroup);
         }
 
         /// <summary>

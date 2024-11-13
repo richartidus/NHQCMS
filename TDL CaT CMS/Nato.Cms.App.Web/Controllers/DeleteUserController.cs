@@ -352,7 +352,7 @@ namespace Nato.Cms.App.Web.Controllers
             var user = _userService.Get(userId);
             if (_userBackgroundTasksService.HasActiveBackgroundTask(user) != true)
             {
-                var jobId = BackgroundJob.Enqueue(() => _userBackgroundTasksService.TryStartBackgroundTask(GetCurrentUser().Id, user.Id));
+                var jobId = BackgroundJob.Enqueue(() => _userBackgroundTasksService.TryStartDocumentsCheckedOutTask(GetCurrentUser().Id, user.Id, false));
             }
 
             var domainModel = _deleteUserService
@@ -484,10 +484,11 @@ namespace Nato.Cms.App.Web.Controllers
             var documentCheckedOutRequest = _deleteUserService
                 .GetDeleteUserRequest(DeleteUserRequestType.DocumentCheckedOut, user)
                 as DeleteUserDocumentCheckedOutRequest;
+            var activeCheckedOutDocuments = documentCheckedOutRequest.UserBackgroundTask.CheckedOutDocuments.Where(d => d.Archived == false).ToList();
 
-            for (int i = documentCheckedOutRequest.UserBackgroundTask.CheckedOutDocuments.Count - 1; i >= 0; i--)
+            for (int i = activeCheckedOutDocuments.Count - 1; i >= 0; i--)
             {
-                var document = documentCheckedOutRequest.UserBackgroundTask.CheckedOutDocuments.ToArray()[i].CheckedOutDocument;
+                var document = activeCheckedOutDocuments.ToArray()[i].CheckedOutDocument;
                 _documentRevisionService.DraftCheckOutForceDiscard(document.GetLatestCreatedRevision());
                 _userBackgroundTasksService.TryUpdateCheckedInDocument(user, document);
             }
@@ -528,8 +529,8 @@ namespace Nato.Cms.App.Web.Controllers
                     _deleteUserService.CanUserBeDeleted(userToDelete))
                 {
                     RemoveAllDocumentReviewerLines(userToDelete);
-                    _deleteUserService.DeleteUser(userToDelete);
                     _userBackgroundTasksService.TryStopBackgroundTask(userToDelete);
+                    _deleteUserService.DeleteUser(userToDelete);
                     ProvideFeedback(MessageType.Success, "Successfully deleted user");
                 }
                 else if (_deleteUserService.CanUserBeDeleted(userToDelete) == false)

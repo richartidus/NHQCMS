@@ -751,8 +751,8 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     user = _updateUserService.UpdateUser(GetCurrentUser(), model);
-                   // user = UpdateUser(user, model);
-                   // userRepository.Save(user);
+                    user = UpdateUser(user, model);
+                    userRepository.Save(user);
 
                     TempData["UpdateSuccess"] = true;
                     result = RedirectToAction("Details", "User", new { id = model.Id });

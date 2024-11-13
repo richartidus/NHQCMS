@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> has no <see cref="Document"/>(s) checked out to them.</returns>
         public override bool CanBeDeleted(User user)
         {
-            return _userBackgroundTaskService.GetBackgroundTaskForUser(user).CheckedOutDocuments.Any() == false;
+            return _userBackgroundTaskService.GetBackgroundTaskForUser(user).CheckedOutDocuments.Where(d => d.Archived == false).Any() == false;
         }
     }
 }
