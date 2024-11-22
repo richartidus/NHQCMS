@@ -883,19 +883,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult UpdateUserConfirmation(UserDetailsViewModel userDetailsViewModel)
         {
             var returnResult = default(ActionResult);
-
-            /*
-            var builder = new ConfirmUserDetailsViewModelBuilder(
-            _nationService,
-            _natoRankTitleService,
-                _natoAgencyService,
-                _supportStaffService,
-                _multinationalOrganisationService,
-                _natoBodyService);
-            var viewModel = builder
-                .WithViewModel(model)
-                .Build();
-            */
             var viewModel = _updateUserService.GetUpdatedUserDetails(GetCurrentUser(), userDetailsViewModel);
             returnResult = PartialView("~/Views/User/_UpdateUserConfirmationModal.cshtml", viewModel);
 

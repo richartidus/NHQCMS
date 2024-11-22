@@ -104,17 +104,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
                     DeleteAccount(accountToDelete);
                     userAccount.Role = AccountRole.HeadOfDelegation;
-                    // UnitOfWork.GetRepository<Account>().Save(userAccount);
-
-                    // NotifyUserOfAccountRoleChange(userAccount, outgoingUser, AccountRole.HeadOfDelegation);
-
-                    /*
-                    var accountsToNotify = UnitOfWork.GetRepository<Account>()
-                        .Get(account => account.Group.Id == userAccount.Group.Id
-                            && (account.User.Nationality.Id == userAccount.User.Nationality.Id
-                            || (account.User.Nationality.Id != userAccount.User.Nationality.Id
-                                && account.Role == AccountRole.GroupManager)));
-                    */
+                    UnitOfWork.GetRepository<Account>().Save(userAccount);
+                    NotifyUserOfAccountRoleChange(userAccount, outgoingUser, AccountRole.HeadOfDelegation);
 
                     var accountsToNotify = UnitOfWork.GetRepository<Account>()
                         .Get(account => account.Group.Id == userAccount.Group.Id)
@@ -123,7 +114,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
                     foreach (var recipient in accountsToNotify)
                     {
-                        // NotifyUsersOfHodChange(recipient, outgoingUser, userAccount.User);
+                        NotifyUsersOfHodChange(recipient, outgoingUser, userAccount.User);
                     }
 
                     transaction.Commit();
@@ -179,35 +170,26 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 try
                 {
                     var actioningUser = actioningHod.User;
-
                     nominatedHod.Role = AccountRole.HeadOfDelegation;
-                    // UnitOfWork.GetRepository<Account>().Save(userAccount);
+                    UnitOfWork.GetRepository<Account>().Save(nominatedHod);
 
-                    // NotifyUserOfAccountRoleChange(userAccount, outgoingUser, AccountRole.HeadOfDelegation);
+                    NotifyUserOfAccountRoleChange(nominatedHod, actioningUser, AccountRole.HeadOfDelegation);
 
                     var accountsToNotify = UnitOfWork.GetRepository<Account>()
                         .Get(account => account.Group.Id == nominatedHod.Group.Id)
                         .ToList()
                         .Where(account => account.User.TryGetDefaultDelegation() == nominatedHod.User.TryGetDefaultDelegation() || account.Role == AccountRole.GroupManager);
 
-                    /*
-                    var oldAccountsToNotify = UnitOfWork.GetRepository<Account>()
-                            .Get(account => account.Group.Id == nominatedHod.Group.Id
-                                && (account.User.Nationality.Id == nominatedHod.User.Nationality.Id
-                                || (account.User.Nationality.Id != nominatedHod.User.Nationality.Id
-                                    && account.Role == AccountRole.GroupManager)));
-                    */
-
                     foreach (var recipient in accountsToNotify)
                     {
-                    // NotifyUsersOfHodChange(recipient, outgoingUser, userAccount.User);
+                        NotifyUsersOfHodChange(recipient, actioningUser, nominatedHod.User);
                     }
 
-                    // transaction.Commit();
+                    transaction.Commit();
                 }
                 catch (Exception)
                 {
-                    // transaction.Rollback();
+                    transaction.Rollback();
                     throw;
                 }
             }

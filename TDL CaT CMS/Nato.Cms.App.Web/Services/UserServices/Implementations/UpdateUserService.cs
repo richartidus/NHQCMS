@@ -197,8 +197,6 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
 
                         candidateHods.Add(candidateHod);
                     }
-                    // delete
-                    // request
                 }
             }
 
@@ -362,103 +360,12 @@ namespace Nato.Cms.App.Web.Services.UserServices.Implementations
         /// Updates the <see cref="Group"/> <see cref="Account"/>s of the user being updated.
         /// </summary>
         /// <param name="userId">The identifier of the <see cref="User"/> being updated</param>
+        /// <returns>A list of <see cref="Account"/>s.</returns>
         private List<Account> GetGroupAccounts(int userId)
         {
             var groupAccounts = _unitOfWork.GetRepository<Account>().Get()
                 .Where(account => account.UserId == userId && account.Archived == false);
             return groupAccounts.ToList();
-        }
-
-        /// <summary>
-        /// Processes a request to join a group.
-        /// </summary>
-        /// <param name="model">View model containing information regarding the access request.</param>
-        private void RequestAccess(RequestAccountViewModel model)
-        {
-            /*
-                try
-                {
-                    var group = _groupService.GetActiveGroup(model.GroupId);
-
-                    var currentUser = GetCurrentUser();
-                    ValidateUserType(GetCurrentUser(), group, model.UserType);
-
-                    using (var transaction = UnitOfWork.GetRepository<User>().BeginTransaction())
-                    {
-                        try
-                        {
-                            var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(currentUser, group);
-                            accessRequest.Reason = model.Reason;
-                            accessRequest.UserType = model.UserType;
-
-                            var workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
-
-                            workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
-
-                            transaction.Commit();
-                        }
-                        catch (SmtpException exception)
-                        {
-                            transaction.Rollback();
-
-                            Logger.Fatal(exception.Message);
-
-                            result = GetErrorAlertView(
-                                "Unable To Send Email",
-                                "Unable to send email. If problems persist contact system support.",
-                                string.Empty);
-                        }
-                        catch (Exception)
-                        {
-                            transaction.Rollback();
-                            throw;
-                        }
-                    }
-                }
-                catch (EntityNotFoundException)
-                {
-                    result = GetErrorAlertView(
-                        "Group Not Found",
-                        "The requested group could not be found.",
-                        string.Empty);
-                }
-                catch (InvalidGroupJoinRequestException ex)
-                {
-                    result = GetErrorAlertView(
-                        "Cannot join group",
-                        ex.Message,
-                        string.Empty);
-                }
-                catch (GroupAccountExistsException)
-                {
-                    result = GetErrorAlertView(
-                        "Group Account Exists",
-                        "You already have an account for this group.",
-                        string.Empty);
-                }
-
-            return result;
-            */
-        }
-
-        /// <summary>
-        /// Delete the account, validating that a new <see cref="AccountRole.HeadOfDelegation"/> has been selected if necessary.
-        /// </summary>
-        /// <param name="viewModel">View model containing details of the delete operation.</param>
-        /// <param name="accountBeingDeleted">The account that is being deleted.</param>
-        /// <exception cref="ModelInvalidException">
-        /// Thrown if a <see cref="DeleteAccountViewModel.SelectedHod"/> has not been selected when required.
-        /// </exception>
-        private void DeleteAccount(DeleteAccountViewModel viewModel, Account accountBeingDeleted)
-        {
-            if (_accountService.IsLastHodOfParticipatingEntity(accountBeingDeleted))
-            {
-                    throw new ModelInvalidException(nameof(viewModel.SelectedHod), "A new Head of Delegation is required.");
-            }
-            else
-            {
-                _accountService.Delete(accountBeingDeleted);
-            }
         }
 
         /// <summary>

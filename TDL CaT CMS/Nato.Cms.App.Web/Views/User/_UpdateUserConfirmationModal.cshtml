@@ -315,15 +315,6 @@
 
                 @foreach (Nato.Cms.App.Web.Models.Accounts.NominateHodViewModel candidates in Model.CandidateHods)
                 {
-                    @*
-                        <tr>
-                            <td>@Html.DisplayNameFor(candidateList => candidateList.Delegation)</td>
-                            <td>
-                                @Html.DropDownListFor(candidates => candidates.NomineeId, candidates.Nominees, string.Empty, new { @class = "col-sm-10 form-control" })
-                            </td>
-                        </tr>
-                    *@
-
                     Html.RenderPartial("_NominateHod", candidates);
                 }
             </div>
@@ -342,27 +333,12 @@
 
         <script type="text/javascript">
 
-            $('#updateUserConfirmationModal').on('shown.bs.modal', function () {
-                alert('TADAAA!');
-                // nominateHodRequestHelper.hodAccounts = @JsonHodAccountIds;
-                // nominateHoDRequestHelper.initialiseForm();
-            });
-
             $(document).ready(function () {
-                // nominateHoDRequestHelper.hodAccounts = @JsonHodAccountIds;
                 nominateHodRequestHelper.initialiseForm(@JsonHodAccountIds);
             });
 
             /// <summary>Gets the modal contents.</summary>
             function nominateHodRequest(event) {
-
-                // var accountId = htmlElement.id.split('-')[0];
-                // alert(event.data);
-                //nominateHoDRequestHelper.payload.nomineeId = 999;
-
-                // var hodAccount = nominateHoDRequestHelper.hodAccounts.find(item => item.id === event.data);
-                // hodAccount.hasFocus = true;
-                // hodAccount.isProcessed = true;
 
                 nominateHodRequestHelper.setupRequest(event.data);
 
@@ -383,11 +359,11 @@
     }
     else
     {
-<div class="alert alert-warning below" role="alert">
-    <span class="glyphicon glyphicon-warning-sign"></span>
-    You are requesting a change of Delegation from @Model.ExistingDelegation to @Model.Delegation for @Model.LastName, @Model.FirstName. This will result in their current Group Accounts (@Model.GroupAccounts)
-    being deleted and replacement Group Accounts under the @Model.Delegation Delegation being submitted for authorisation/approval. In addition, any documents checked out by @Model.LastName, @Model.FirstName will be released.
-</div>
+        <div class="alert alert-warning below" role="alert">
+            <span class="glyphicon glyphicon-warning-sign"></span>
+            You are requesting a change of Delegation from @Model.ExistingDelegation to @Model.Delegation for @Model.LastName, @Model.FirstName. This will result in their current Group Accounts (@Model.GroupAccounts)
+            being deleted and replacement Group Accounts under the @Model.Delegation Delegation being submitted for authorisation/approval. In addition, any documents checked out by @Model.LastName, @Model.FirstName will be forcibly checked-in.
+        </div>
     }
 }
 
