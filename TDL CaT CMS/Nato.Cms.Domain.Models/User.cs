@@ -793,12 +793,6 @@ namespace Nato.Cms.Domain.Models
                     participatingEntity = MultinationalOrganisation;
                 }
             }
-            /*
-            else if (AssociatedBody.Abbreviation == "ACO" || AssociatedBody.Abbreviation == "ACT")
-            {
-                participatingEntity = Delegation != null ? Delegation : Nationality;
-            }
-            */
             else
             {
                 participatingEntity = AssociatedBody;
