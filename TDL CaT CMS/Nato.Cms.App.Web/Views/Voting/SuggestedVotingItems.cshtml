@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.SuggestedVotingItemsViewModel>
+﻿@model List<Nato.Cms.App.Web.Models.SuggestedVotingItemsViewModel>
 
 @{
     ViewBag.Title = "Suggested Documents for Entry into current Voting Period";
@@ -6,8 +6,11 @@
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    @using (Html.BeginForm())
+    @using (Html.BeginForm("SuggestedVotingItems", "Voting", FormMethod.Post))
     {
+        <div class="row">
+            <input type="text" id="searchInput" placeholder="Search..." />
+        </div>
         @Html.AntiForgeryToken()
         <div class="form-horizontal">
             <table class="table sortable-table">
@@ -20,7 +23,15 @@
                 <tbody>
                     @if (Model.Any())
                     {
-                        @Html.DisplayFor(m => Model)
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Name</td>
+                                <td><input type="checkbox" id="@item" value="@item.AddToVotes"></td>
+                            </tr>
+                        }
+
+                        @*@Html.DisplayFor(m => Model)*@
                     }
                     else
                     {
@@ -34,10 +45,22 @@
         if (Model.Any())
         {
             <div class="form-group">
-                <input type="submit" value="Submit Documents for Voting" class="btn btn-primary" />
+                <button type="submit" class="btn btn-primary" >Submit Documents for Voting</button>
             </div>
         }
     }
 </div>
 
-@Scripts.Render("~/bundles/DataTables-Generic")
+@*@Scripts.Render("~/bundles/DataTables-Generic")*@
+
+<script>
+    $(document).ready(function () {
+        $('#searchInput').on('keyup', function () {
+            var searchValue = $(this).val().toLowerCase(); 
+
+            $('table tbody tr').filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(searchValue) > -1);
+            });
+        });
+    });
+</script>
