@@ -126,7 +126,7 @@ namespace Nato.Cms.Domain.Models
             switch (user.Status)
             {
                 case (Statuses.National):
-                    returnStatus = $"Nation ({user.Nationality.Abbreviation})";
+                    returnStatus = $"Nation ({user.TryGetDefaultDelegation().Abbreviation})";
                     break;
 
                 case (Statuses.NATO):
@@ -134,7 +134,7 @@ namespace Nato.Cms.Domain.Models
                     break;
 
                 case (Statuses.Industry):
-                    returnStatus = $"Nation ({user.Nationality.Abbreviation})";
+                    returnStatus = $"Nation ({user.TryGetDefaultDelegation().Abbreviation})";
                     break;
 
                 case (Statuses.MultinationalOrganisation):
@@ -161,13 +161,9 @@ namespace Nato.Cms.Domain.Models
             {
                 return user.Delegation;
             }
-            else if (user.Nationality.IsNatoNation)
-            {
-                return user.Nationality;
-            }
             else
             {
-                return null;
+                return user.Nationality;
             }
         }
     }
