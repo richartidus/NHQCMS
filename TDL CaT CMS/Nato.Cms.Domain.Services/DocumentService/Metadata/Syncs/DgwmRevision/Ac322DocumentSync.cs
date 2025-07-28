@@ -112,52 +112,107 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs.DgwmRevision
                 handler => handler.ImsHeaderLogo);
 
             SetMetadataProperty(
-                GetSignatureBlock(0),
+                GetFirstSignatory(),
                 MetadataHandler,
                 handler => handler.SignatureBlock);
 
             SetMetadataProperty(
-                GetSignatureBlock(1),
+                GetSecondSignatory(),
                 MetadataHandler,
                 handler => handler.SignatureBlock1);
 
             SetMetadataProperty(
-                GetSignatureBlock(2),
+                GetThirdSignatory(),
                 MetadataHandler,
                 handler => handler.SignatureBlock2);
         }
 
         /// <summary>
+        /// Gets the first signatory.
+        /// </summary>
+        /// <returns>String to display in the first signatory block.</returns>
+        protected string GetFirstSignatory()
+        {
+            var signatureBlock = "Signed\nInsert signature here...";
+
+            if (Ac322Document.Group.Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Count() > 0)
+            {
+                var signatory = Ac322Document.Group.Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Select(account => account.User).ToList()[0];
+                signatureBlock = GetSignatureBlock(signatory);
+            }
+
+            return signatureBlock;
+        }
+
+        /// <summary>
+        /// Gets the second signatory.
+        /// </summary>
+        /// <returns>String to display in the second signatory block.</returns>
+        protected string GetSecondSignatory()
+        {
+            var signatureBlock = string.Empty;
+
+            if (Ac322Document.MultiRefs.Count() > 0)
+            {
+                signatureBlock = "Signed\nInsert signature here...";
+
+                if (Ac322Document.MultiRefs.First().Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Count() > 0)
+                {
+                    var signatory = Ac322Document.MultiRefs.First().Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Select(account => account.User).ToList()[0];
+                    signatureBlock = GetSignatureBlock(signatory);
+                }
+            }
+
+            return signatureBlock;
+        }
+
+        /// <summary>
+        /// Gets the third signatory.
+        /// </summary>
+        /// <returns>String to display in the third signatory block.</returns>
+        protected string GetThirdSignatory()
+        {
+            var signatureBlock = string.Empty;
+
+            if (Ac322Document.MultiRefs.Count > 1)
+            {
+                signatureBlock = "Signed\nInsert signature here...";
+
+                if (Ac322Document.MultiRefs.Skip(1).First().Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Count() > 0)
+                {
+                    var signatory = Ac322Document.MultiRefs.Skip(1).First().Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Select(account => account.User).ToList()[0];
+                    signatureBlock = GetSignatureBlock(signatory);
+                }
+            }
+
+            return signatureBlock;
+        }
+
+        /// <summary>
         /// Gets a SignatureBlock string.
         /// </summary>
-        /// <param name="signatoryIndex">The index of the item to be retrieved from the list of signatories.</param>
+        /// <param name="signatory">The <see cref="User"/> who is the signatory.</param>
         /// <returns>String to display in the SignatureBlock.</returns>
-        protected string GetSignatureBlock(int signatoryIndex)
+        protected string GetSignatureBlock(User signatory)
         {
-            var signatureBlock = "Insert signature here...";
+            var signatureBlock = "Signed\n";
+            signatureBlock += signatory.FirstName.Substring(0, 1).ToUpper()
+                + ". "
+                + signatory.LastName.ToUpper()
+                + "\n";
 
-            if (Ac322Document.Group.Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Count() > signatoryIndex)
+            if (signatory.MilitaryService != null)
             {
-                var signatory = Ac322Document.Group.Accounts.Where(account => account.AdditionalAccountRole?.Role == AdditionalRole.Secretary).Select(account => account.User).ToList()[signatoryIndex];
-
-                signatureBlock = signatory.FirstName.Substring(0, 1).ToUpper()
-                    + ". "
-                    + signatory.LastName.ToUpper()
-                    + "\n";
-
-                if (signatory.MilitaryService != null)
-                {
-                    signatureBlock += signatory.NatoRankTitle
-                        + ", "
-                        + signatory.Nationality
-                        + " "
-                        + signatory.MilitaryService.Name;
-                }
-                else
-                {
-                    signatureBlock += signatory.Nationality
-                        + "Civ";
-                }
+                signatureBlock += signatory.NatoRankTitle
+                    + ", "
+                    + signatory.Nationality
+                    + " "
+                    + signatory.MilitaryService.Name;
+            }
+            else
+            {
+                signatureBlock += signatory.Nationality
+                    + " Civ";
             }
 
             return signatureBlock;

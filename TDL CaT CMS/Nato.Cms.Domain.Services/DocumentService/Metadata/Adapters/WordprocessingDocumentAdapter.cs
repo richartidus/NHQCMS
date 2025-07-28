@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             SetContentControlBlockValue(
                 "SignatureBlock1",
-                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(value, "Normal")));
+                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(value, "2ndSignatory")));
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
         {
             SetContentControlBlockValue(
                 "SignatureBlock2",
-                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(value, "Normal")));
+                new SdtContentBlock(WordprocessingMLHelper.QuickParagraphCreateWithStyle(value, "3rdSignatory")));
         }
 
 
