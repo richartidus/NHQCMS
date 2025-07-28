@@ -307,12 +307,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
                         contentBlock.AppendChild(
                             new Paragraph(
                                 new ParagraphProperties(new ParagraphStyleId { Val = "DocumentReferenceList" }),
-                                new Run(new Text($"{reference.AttachedRevision.DocumentName} {reference.AttachedRevision.ApprovedDate.Value.ToShortDateString()}"))));
+                                new Run(GetFormattedAc322Reference(reference, false))));
                     }
                 }
                 else
                 {
-                    contentBlock.AppendChild(new Paragraph(new Run(new Text($"Reference: {references.First().AttachedRevision.DocumentName} {references.First().AttachedRevision.ApprovedDate.Value.ToShortDateString()}"))));
+                    contentBlock.AppendChild(new Paragraph(new Run(GetFormattedAc322Reference(references.First(), true))));
                 }
             }
             else
@@ -506,6 +506,29 @@ namespace Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters
             const string cirNotRequired = "Not required.";
 
             return required ? cirRequired : cirNotRequired;
+        }
+
+        /// <summary>
+        /// Gets an AC/322 reference text.
+        /// </summary>
+        /// <param name="reference">The AC/322 Reference.</param>
+        /// <param name="isSoleReference">Whether this is the sole reference.</param>
+        /// <returns>SdtContentRun.</returns>
+        private static Text GetFormattedAc322Reference(Ac322DocumentReference reference, bool isSoleReference)
+        {
+            Text text;
+            var soleReference = (isSoleReference) ? "Reference: " : string.Empty;
+
+            if (reference.AttachedRevision.Document.Type.Name == "AC/322")
+            {
+                text = new Text($"{soleReference}{reference.AttachedRevision.DocumentNumber}, {reference.AttachedRevision.Document.Title}, {reference.AttachedRevision.ApprovedDate.Value.ToString("dd MMM yyyy")}");
+            }
+            else
+            {
+                text = new Text($"{soleReference}{reference.AttachedRevision.DocumentName}, {reference.AttachedRevision.ApprovedDate.Value.ToString("dd MMM yyyy")}");
+            }
+
+            return text;
         }
 
         /// <summary>
