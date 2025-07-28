@@ -201,6 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return Enum.GetValues(typeof(PermissionRole))
                 .Cast<PermissionRole>()
+                .Where(p => p != PermissionRole.Administrator)
                 .ToDictionary(
                     role => (int)role,
                     role => EnumHelper.GetValueDisplayName<PermissionRole>(role));
