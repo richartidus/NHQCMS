@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
                         revision.Meeting.Id == meetingToFilterBy.Id
                         && revision.Status == RevisionStatus.Approved
                         && revision.Document.Type.Id == documentType.Id
-                        && revision.Document.Title.Contains(query))
+                        && (revision.Document.Title.Contains(query)) || revision.Document.DocumentName.Contains(query))
                         .Take(50));
                 }
             }
@@ -105,7 +105,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
                     revision.Document.Group.Id == group.Id
                     && revision.Status == RevisionStatus.Approved
                     && revision.Document.Type.Id == documentType.Id
-                    && revision.Document.Title.Contains(query))
+                    && (revision.Document.Title.Contains(query)) || revision.Document.DocumentName.Contains(query))
                     .Take(50));
             }
 
