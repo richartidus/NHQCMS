@@ -101,7 +101,7 @@ jobs:
   - job: BuildSP
     displayName: Build - SharePoint Solution
     pool:
-      name: SharePoint Build Agents
+      name: nhqcms-selfhosted
       demands: SharePoint
     
     steps:
