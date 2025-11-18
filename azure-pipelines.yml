@@ -14,33 +14,6 @@ trigger:
 - refs/tags/*
 
 jobs:
-  # ===================
-  # Build Documentation
-  # ===================
-  - job: Documentation
-    displayName: Build - Documentation
-    pool:
-      vmImage: 'ubuntu-latest'
-    container:
-      #image: borwelldocker.azurecr.io/mdp2pdf:latest
-      #endpoint: 'borwell - Internal Docker'
-      image: borwelldocker.azurecr.io/mdp2pdf:latest
-      endpoint: 'docker.borwell.com'
-    steps:
-    - task: CmdLine@2
-      inputs:
-        script: 'node /mdp2pdf/cli.bundle.js ''doc'''
-    - task: CopyFiles@2
-      inputs:
-        Contents: 'doc/*.pdf'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/docs'
-        flattenFolders: true
-    - task: PublishBuildArtifacts@1
-      displayName: 'Publish Artifacts'
-      inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/docs'
-        ArtifactName: 'Documentation'
-        publishLocation: 'Container'
 
   # ===================
   # Build Website Solution
@@ -211,7 +184,7 @@ jobs:
 
   - job: ArchiveEverything
     displayName: 'Archives Everything'
-    dependsOn: [Documentation, BuildAndTest, BuildSP, BuildDMT]
+    dependsOn: [BuildAndTest, BuildSP, BuildDMT]
     pool:
       vmImage: 'ubuntu-latest'
     steps:
