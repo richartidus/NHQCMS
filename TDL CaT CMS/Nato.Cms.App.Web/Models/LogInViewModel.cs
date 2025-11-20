@@ -4,11 +4,11 @@ namespace Nato.Cms.App.Web.Models
 {
     public class LogInViewModel
     {
-        [Required]
+        //[Required]
         [Display(Name = "Username")]
         public string UserName { get; set; }
 
-        [Required]
+        //[Required]
         [DataType(DataType.Password)]
         [Display(Name = "Password")]
         public string Password { get; set; }

@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 _logger.Debug("User is authenticated but user does not have SharePoint cookie. Logging user out.");
                 formsAuthenticationService.SignOut();
-                formsAuthenticationService.RedirectToLoginPage();
+                //formsAuthenticationService.RedirectToLoginPage();
                 _logger.Trace("User signed out. Redirecting to Login page.");
             }
 

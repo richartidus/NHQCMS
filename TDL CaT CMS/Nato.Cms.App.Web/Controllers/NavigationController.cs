@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
@@ -114,9 +116,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult Notifications()
         {
-            var notifications = GetNotificationsForUser(GetCurrentUser().Id);
+            //var currentUser = GetCurrentUser();
+            //var notifications = GetNotificationsForUser(currentUser.Id);
 
-            return PartialView("_Notifications", notifications);
+            return PartialView("_Notifications", new NavBarNotificationsViewModel(new List<Notification>(), 0));
         }
 
         /// <summary>
