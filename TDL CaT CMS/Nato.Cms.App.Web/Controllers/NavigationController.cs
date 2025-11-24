@@ -116,10 +116,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public PartialViewResult Notifications()
         {
-            //var currentUser = GetCurrentUser();
-            //var notifications = GetNotificationsForUser(currentUser.Id);
+            var currentUser = GetCurrentUser();
+            var notifications = GetNotificationsForUser(currentUser.Id);
 
-            return PartialView("_Notifications", new NavBarNotificationsViewModel(new List<Notification>(), 0));
+            return PartialView("_Notifications", notifications);
         }
 
         /// <summary>

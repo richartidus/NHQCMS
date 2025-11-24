@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System.Web;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
@@ -47,9 +48,11 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
 
+            var user = (string)HttpContext.Current.Session["Username"];
+            
             // Fetch the current user.
             var currentUser = unitOfWork.GetRepository<User>()
-                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
+                .GetByUsername(user);
 
             // Fetch the group resolver.
             var groupIdToResolve = FetchIdValue(filterContext, _idProperty);

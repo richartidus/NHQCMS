@@ -496,8 +496,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                     // New manual cookie
                     CreateAuthCookie(model.UserName);
-                    //Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
+                //Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
 
+                Session.Add("Username", model.UserName);
                     result = GetRedirectAuthenticatedUserResult();
                 }
                 catch (ServerException)
