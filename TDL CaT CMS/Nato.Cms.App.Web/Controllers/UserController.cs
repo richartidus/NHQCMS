@@ -471,34 +471,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            //if (ModelState.IsValid)
-            //{
                 try
                 {
                     
                     var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, Logger);
-                    //var sharePointAuthCookie = sharePointFactory.GetAuthCookie();
-                    //var sharePointContext = sharePointFactory.GetSharePointContext();
-
-                    //var sharePointUser = sharePointContext.Web.CurrentUser;
-                    //sharePointContext.Load(sharePointUser, user => user.UserId);
-                    //sharePointContext.ExecuteQuery();
-
-                    //if (!UserExistsInCmsDb(sharePointUser.UserId.NameId.ToLower()))
-                    //{
-                    //    Logger.Warn(
-                    //        string.Format(
-                    //            "User {0} exists in SharePoint but does not exist in the CMS database.",
-                    //            model.UserName));
-                    //    ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
-                    //    return View(model);
-                    //}
-
+                    
                     // New manual cookie
                     CreateAuthCookie(model.UserName);
-                //Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
 
-                Session.Add("Username", model.UserName);
+                    Session.Add("Username", model.UserName);
                     result = GetRedirectAuthenticatedUserResult();
                 }
                 catch (ServerException)
@@ -518,7 +499,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                     result = error.ErrorViewResult;
                 }
-            //}
 
             return result;
         }
