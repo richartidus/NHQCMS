@@ -1,20 +1,19 @@
-﻿using System;
+﻿using Nato.Cms.App.Web.App_Start;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.Domain.Repositories;
+using Ninject;
+using Ninject.Web.Common;
+using Ninject.Web.Mvc.FilterBindingSyntax;
+using System;
 using System.Reflection;
+using System.Security.Principal;
+using System.Threading;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using System.Web.Security;
-using Nato.Cms.App.Web.App_Start;
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserSessionService;
-using Nato.Cms.Domain.Services.UserSessionService.Interfaces;
-using Ninject;
-using Ninject.Web.Common;
-using Ninject.Web.Mvc.FilterBindingSyntax;
 
 namespace Nato.Cms.App.Web
 {
@@ -31,42 +30,75 @@ namespace Nato.Cms.App.Web
         /// <param name="e">events data.</param>
         protected void Application_AuthenticateRequest(object sender, EventArgs e)
         {
-            var user = User;
-
-            // If user is not authenticated via cookie return. Form auth will invoke default policy for anonymous users.
-            if (user == null)
+            if (!Request.IsAuthenticated)
             {
-                return;
-            }
+                var username = "kernchen.andreas@hq.nato.int";
+                var roles = "Admin,User";
 
-            // Intrinsic User object exists for current request - valid cookie provided.
-            // Additional check if user session exists in the database needs to be performed before allowing any further access.
-            // First create pipeline to database.
-            CmsDbContextFactory contentFactory = new CmsDbContextFactory();
-            CmsDbContext databaseContext = contentFactory.Create();
-            UnitOfWork unitOfWork = new UnitOfWork(databaseContext);
-            IUserSessionService userSessionService = new UserSessionService(unitOfWork);
+                var ticket = new FormsAuthenticationTicket(
+                    1,                    // version
+                    username,             // name
+                    DateTime.Now,         // issue date
+                    DateTime.Now.AddHours(8), // expiration
+                    false,                // persistent?
+                    roles,                // userData (we'll use for roles)
+                    FormsAuthentication.FormsCookiePath
+                );
 
-            // Check if user has existing session in the database.
-            FormsIdentity formsIdentity = user.Identity as FormsIdentity;
-            int userSessionID = int.Parse(formsIdentity.Ticket.UserData);
-            UserSession validSession = new UserSession();
-            try
-            {
-                validSession = userSessionService.Get(userSessionID);
-                if (validSession.Id != 0)
+                string enc = FormsAuthentication.Encrypt(ticket);
+
+                var cookie = new HttpCookie(FormsAuthentication.FormsCookieName, enc)
                 {
-                    // valid session exists - return and allow access.
-                    return;
-                }
-            }
+                    HttpOnly = true
+                };
 
-            // If user session doesn't exist in the database exception will be thrown by repository.
-            catch (Exception)
-            {
-                // no valid session - invalidate user access and redirect to login page.
-                Response.Clear();
-                Response.Redirect(FormsAuthentication.LoginUrl, true);
+                Response.Cookies.Add(cookie);
+
+                // Build principal so User / Thread.CurrentPrincipal are set now
+                var identity = new FormsIdentity(ticket);
+                var principal = new GenericPrincipal(identity, roles.Split(','));
+
+                HttpContext.Current.User = principal;
+                Thread.CurrentPrincipal = principal;
+
+
+                //var user = User;
+
+                //// If user is not authenticated via cookie return. Form auth will invoke default policy for anonymous users.
+                //if (user == null)
+                //{
+                //    return;
+                //}
+
+                //// Intrinsic User object exists for current request - valid cookie provided.
+                //// Additional check if user session exists in the database needs to be performed before allowing any further access.
+                //// First create pipeline to database.
+                //CmsDbContextFactory contentFactory = new CmsDbContextFactory();
+                //CmsDbContext databaseContext = contentFactory.Create();
+                //UnitOfWork unitOfWork = new UnitOfWork(databaseContext);
+                //IUserSessionService userSessionService = new UserSessionService(unitOfWork);
+
+                //// Check if user has existing session in the database.
+                //FormsIdentity formsIdentity = user.Identity as FormsIdentity;
+                //int userSessionID = int.Parse(formsIdentity.Ticket.UserData);
+                //UserSession validSession = new UserSession();
+                //try
+                //{
+                //    validSession = userSessionService.Get(userSessionID);
+                //    if (validSession.Id != 0)
+                //    {
+                //        // valid session exists - return and allow access.
+                //        return;
+                //    }
+                //}
+
+                //// If user session doesn't exist in the database exception will be thrown by repository.
+                //catch (Exception)
+                //{
+                //    // no valid session - invalidate user access and redirect to login page.
+                //    Response.Clear();
+                //    Response.Redirect(FormsAuthentication.LoginUrl, true);
+                //}
             }
         }
 

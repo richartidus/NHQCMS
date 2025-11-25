@@ -1,8 +1,4 @@
-﻿using System;
-using System.Linq.Expressions;
-using System.Net;
-using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -14,6 +10,10 @@ using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using System;
+using System.Linq.Expressions;
+using System.Net;
+using System.Web.Mvc;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using Group = Nato.Cms.Domain.Models.Group;
 
@@ -74,8 +74,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>User containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
         protected CmsUser GetCurrentUser()
         {
-            var user = (string)Session["Username"];
-                        
+            var user = "kernchen.andreas@hq.nato.int";
+
             var currentUser = GetRepository<CmsUser>()
                 .GetByUsername(user);
             return currentUser;

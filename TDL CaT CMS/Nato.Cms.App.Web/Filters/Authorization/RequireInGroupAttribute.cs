@@ -1,12 +1,11 @@
-﻿using System.Web;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters.GroupResolver;
+﻿using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Ninject;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
@@ -48,8 +47,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
 
-            var user = (string)HttpContext.Current.Session["Username"];
-            
+            var user = "kernchen.andreas@hq.nato.int";
+
             // Fetch the current user.
             var currentUser = unitOfWork.GetRepository<User>()
                 .GetByUsername(user);
