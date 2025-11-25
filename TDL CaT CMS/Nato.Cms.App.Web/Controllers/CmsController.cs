@@ -74,10 +74,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>User containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
         protected CmsUser GetCurrentUser()
         {
-            var user = "kernchen.andreas@hq.nato.int";
+            string currentUserName;
+#if DEBUG
+            currentUserName = Request.Cookies["User"]?.Value;
+#else
+            currentUserName = User.Identity.Name;
+#endif
 
             var currentUser = GetRepository<CmsUser>()
-                .GetByUsername(user);
+                .GetByUsername(currentUserName);
             return currentUser;
         }
 

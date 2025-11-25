@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
 
-            var user = "kernchen.andreas@hq.nato.int";
+            string user = filterContext.HttpContext.User.Identity.Name;
 
             // Fetch the current user.
             var currentUser = unitOfWork.GetRepository<User>()

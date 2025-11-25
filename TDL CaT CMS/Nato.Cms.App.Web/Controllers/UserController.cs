@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Net;
-using System.Net.Mail;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Security;
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
@@ -35,6 +26,15 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Net;
+using System.Net.Mail;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Security;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
 
@@ -471,34 +471,33 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-                try
-                {
-                    
-                    var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, Logger);
-                    
-                    // New manual cookie
-                    CreateAuthCookie(model.UserName);
+            try
+            {
 
-                    Session.Add("Username", model.UserName);
-                    result = GetRedirectAuthenticatedUserResult();
-                }
-                catch (ServerException)
-                {
-                    // If we got this far, something failed, redisplay form
-                    ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
-                    result = View(model);
-                }
-                catch (ClientRequestException)
-                {
-                    var error = new ErrorAlertView
-                    {
-                        Title = "Server Error",
-                        Message = "The Sharepoint server is not available",
-                        Description = "Please try again later. If the error persists over a long period of time please contact the NHQC3S CMS Administrator."
-                    };
+                var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, Logger);
 
-                    result = error.ErrorViewResult;
-                }
+                // New manual cookie
+                CreateAuthCookie(model.UserName);
+
+                result = GetRedirectAuthenticatedUserResult();
+            }
+            catch (ServerException)
+            {
+                // If we got this far, something failed, redisplay form
+                ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
+                result = View(model);
+            }
+            catch (ClientRequestException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Server Error",
+                    Message = "The Sharepoint server is not available",
+                    Description = "Please try again later. If the error persists over a long period of time please contact the NHQC3S CMS Administrator."
+                };
+
+                result = error.ErrorViewResult;
+            }
 
             return result;
         }
@@ -1282,6 +1281,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userName"><see cref="User.Email"/> to create the <see cref="HttpCookie"/> for.</param>
         private void CreateAuthCookie(string userName)
         {
+#if DEBUG
+            Response.Cookies["User"].Value = userName;
+#endif
+
             var user = GetUserFromDb(userName);
             var userSessionId = CreateUserSession(user);
             var dateIssued = DateTime.Now;
@@ -1340,9 +1343,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void RemoveCurrentUserSession()
         {
+#if DEBUG
+            Response.Cookies["User"].Value = null;
+#else
             var identity = User.Identity as FormsIdentity;
             var sessionId = int.Parse(identity.Ticket.UserData);
             _userSessionService.Delete(sessionId);
+#endif
+
         }
     }
 }
