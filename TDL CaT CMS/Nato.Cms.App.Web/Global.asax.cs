@@ -30,10 +30,9 @@ namespace Nato.Cms.App.Web
         /// <param name="e">events data.</param>
         protected void Application_AuthenticateRequest(object sender, EventArgs e)
         {
-#if DEBUG
             if (!Request.IsAuthenticated)
             {
-                var username = Request.Cookies["User"]?.Value;
+                var username = Request.Cookies["nhqcms-user"]?.Value;
 
                 if (string.IsNullOrEmpty(username))
                 {
@@ -66,45 +65,44 @@ namespace Nato.Cms.App.Web
                 HttpContext.Current.User = principal;
                 Thread.CurrentPrincipal = principal;
             }
-#else
-            var user = User;
 
-            // If user is not authenticated via cookie return. Form auth will invoke default policy for anonymous users.
-            if (user == null)
-            {
-                return;
-            }
+            //var user = User;
 
-            // Intrinsic User object exists for current request - valid cookie provided.
-            // Additional check if user session exists in the database needs to be performed before allowing any further access.
-            // First create pipeline to database.
-            CmsDbContextFactory contentFactory = new CmsDbContextFactory();
-            CmsDbContext databaseContext = contentFactory.Create();
-            UnitOfWork unitOfWork = new UnitOfWork(databaseContext);
-            IUserSessionService userSessionService = new UserSessionService(unitOfWork);
+            //// If user is not authenticated via cookie return. Form auth will invoke default policy for anonymous users.
+            //if (user == null)
+            //{
+            //    return;
+            //}
 
-            // Check if user has existing session in the database.
-            FormsIdentity formsIdentity = user.Identity as FormsIdentity;
-            int userSessionID = int.Parse(formsIdentity.Ticket.UserData);
-            UserSession validSession = new UserSession();
-            try
-            {
-                validSession = userSessionService.Get(userSessionID);
-                if (validSession.Id != 0)
-                {
-                    // valid session exists - return and allow access.
-                    return;
-                }
-            }
+            //// Intrinsic User object exists for current request - valid cookie provided.
+            //// Additional check if user session exists in the database needs to be performed before allowing any further access.
+            //// First create pipeline to database.
+            //CmsDbContextFactory contentFactory = new CmsDbContextFactory();
+            //CmsDbContext databaseContext = contentFactory.Create();
+            //UnitOfWork unitOfWork = new UnitOfWork(databaseContext);
+            //IUserSessionService userSessionService = new UserSessionService(unitOfWork);
 
-            // If user session doesn't exist in the database exception will be thrown by repository.
-            catch (Exception)
-            {
-                // no valid session - invalidate user access and redirect to login page.
-                Response.Clear();
-                Response.Redirect(FormsAuthentication.LoginUrl, true);
-            }
-#endif
+            //// Check if user has existing session in the database.
+            //FormsIdentity formsIdentity = user.Identity as FormsIdentity;
+            //int userSessionID = int.Parse(formsIdentity.Ticket.UserData);
+            //UserSession validSession = new UserSession();
+            //try
+            //{
+            //    validSession = userSessionService.Get(userSessionID);
+            //    if (validSession.Id != 0)
+            //    {
+            //        // valid session exists - return and allow access.
+            //        return;
+            //    }
+            //}
+
+            //// If user session doesn't exist in the database exception will be thrown by repository.
+            //catch (Exception)
+            //{
+            //    // no valid session - invalidate user access and redirect to login page.
+            //    Response.Clear();
+            //    Response.Redirect(FormsAuthentication.LoginUrl, true);
+            //}
         }
 
         /// <summary>

@@ -75,11 +75,10 @@ namespace Nato.Cms.App.Web.Controllers
         protected CmsUser GetCurrentUser()
         {
             string currentUserName;
-#if DEBUG
-            currentUserName = Request.Cookies["User"]?.Value;
-#else
-            currentUserName = User.Identity.Name;
-#endif
+
+            currentUserName = Request.Cookies["nhqcms-user"]?.Value;
+
+            //currentUserName = User.Identity.Name;
 
             var currentUser = GetRepository<CmsUser>()
                 .GetByUsername(currentUserName);

@@ -1281,11 +1281,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userName"><see cref="User.Email"/> to create the <see cref="HttpCookie"/> for.</param>
         private void CreateAuthCookie(string userName)
         {
-#if DEBUG
-            Response.Cookies["User"].Value = userName;
-#endif
-
             var user = GetUserFromDb(userName);
+
+            if (user != null)
+            {
+                Response.Cookies["nhqcms-user"].Value = userName;
+            }
+
             var userSessionId = CreateUserSession(user);
             var dateIssued = DateTime.Now;
             var ticket = new FormsAuthenticationTicket(1, user.Email, dateIssued, dateIssued.Add(FormsAuthentication.Timeout), false, userSessionId.ToString());
@@ -1343,13 +1345,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void RemoveCurrentUserSession()
         {
-#if DEBUG
-            Response.Cookies["User"].Value = null;
-#else
-            var identity = User.Identity as FormsIdentity;
-            var sessionId = int.Parse(identity.Ticket.UserData);
-            _userSessionService.Delete(sessionId);
-#endif
+            Response.Cookies["nhqcms-user"].Value = null;
+
+            //var identity = User.Identity as FormsIdentity;
+            //var sessionId = int.Parse(identity.Ticket.UserData);
+            //_userSessionService.Delete(sessionId);
 
         }
     }
