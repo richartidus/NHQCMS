@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Builders;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.CamlQueries;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.SharePoint;
+using System;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
 {
@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
             _sharePointWebService = sharePointWebService;
             _unitOfwork = unitOfWork;
 
-            CreateCalendar();
+            //CreateCalendar();
         }
 
         /// <summary>
@@ -75,13 +75,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         /// <param name="calendarEvent">Calendar event structure.</param>
         public void CreateEvent(ICalendarEvent calendarEvent)
         {
-            var list = GetCalendarSharePointList();
-            var listCreationInformation = new ListItemCreationInformation() { };
-            var listItem = list.AddItem(listCreationInformation);
+            //var list = GetCalendarSharePointList();
+            //var listCreationInformation = new ListItemCreationInformation() { };
+            //var listItem = list.AddItem(listCreationInformation);
 
-            ModifyCalendarEventListItem(listItem, calendarEvent);
+            //ModifyCalendarEventListItem(listItem, calendarEvent);
 
-            _sharePointWebService.UpdateListItem(listItem);
+            //_sharePointWebService.UpdateListItem(listItem);
         }
 
         /// <summary>
@@ -90,12 +90,12 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         /// <param name="calendarEvent">The calendar event to update.</param>
         public void UpdateEvent(ICalendarEvent calendarEvent)
         {
-            var list = GetCalendarSharePointList();
-            var listItem = GetListItemById(list, calendarEvent.Id);
+            //var list = GetCalendarSharePointList();
+            //var listItem = GetListItemById(list, calendarEvent.Id);
 
-            ModifyCalendarEventListItem(listItem, calendarEvent);
+            //ModifyCalendarEventListItem(listItem, calendarEvent);
 
-            _sharePointWebService.UpdateListItem(listItem);
+            //_sharePointWebService.UpdateListItem(listItem);
         }
 
         /// <summary>
@@ -104,10 +104,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         /// <param name="calendarEvent">The calendar event to delete.</param>
         public void DeleteEvent(ICalendarEvent calendarEvent)
         {
-            var list = GetCalendarSharePointList();
-            var listItem = GetListItemById(list, calendarEvent.Id);
+            //var list = GetCalendarSharePointList();
+            //var listItem = GetListItemById(list, calendarEvent.Id);
 
-            _sharePointWebService.DeleteListItem(listItem);
+            //_sharePointWebService.DeleteListItem(listItem);
         }
 
         /// <summary>
@@ -120,7 +120,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
         public IEnumerable<ICalendarEvent> GetEvents(DateTime fromDate, DateTime toDate, bool isNatoStaff)
         {
             var events = new List<ICalendarEvent>();
-            var list = GetCalendarSharePointList();
+            //var list = GetCalendarSharePointList();
 
             var camlQueryString = string.Format(
                 CalendarCamlQuery.GetEvents,
@@ -128,16 +128,16 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers
                 toDate.ToString("yyyy-MM-ddTHH:mm:ssZ"));
 
             var camlQuery = new CamlQuery() { ViewXml = camlQueryString };
-            var listItems = _sharePointWebService.GetListItemsInList(list, camlQuery);
+            //var listItems = _sharePointWebService.GetListItemsInList(list, camlQuery);
 
-            foreach (var item in listItems)
-            {
-                var sharePointEvent = _eventBuilder.WithListItem(item).Build();
-                if (isNatoStaff || sharePointEvent.IsNatoEvent() == false)
-                {
-                    events.Add(sharePointEvent);
-                }
-            }
+            //foreach (var item in listItems)
+            //{
+            //    var sharePointEvent = _eventBuilder.WithListItem(item).Build();
+            //    if (isNatoStaff || sharePointEvent.IsNatoEvent() == false)
+            //    {
+            //        events.Add(sharePointEvent);
+            //    }
+            //}
 
             return events;
         }

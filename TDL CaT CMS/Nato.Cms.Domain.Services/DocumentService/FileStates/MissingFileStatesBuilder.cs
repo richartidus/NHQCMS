@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.Entity;
-using System.Linq;
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
@@ -10,6 +6,10 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.Extensions;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
 using File = Microsoft.SharePoint.Client.File;
 using Group = Nato.Cms.Domain.Models.Group;
 
@@ -107,8 +107,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
         /// </summary>
         private void PopulateFileNames()
         {
-            var publishedFiles = GetPublishedLists().SelectMany(publishedList => publishedList.GetRootFiles());
-            _publishedFileNames = publishedFiles.Select(file => file.Name).ToList();
+            //var publishedFiles = GetPublishedLists().SelectMany(publishedList => publishedList.GetRootFiles());
+            //_publishedFileNames = publishedFiles.Select(file => file.Name).ToList();
 
             var draftFiles = GetDraftLists().SelectMany(draftList => draftList.GetRootFiles());
             _draftFileNames = draftFiles.Select(file => file.Name).ToList();
@@ -150,16 +150,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.FileStates
                 try
                 {
                     // Get the web containing all draft files for the document owner.
-                    var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(documentOwner);
+                    //var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(documentOwner);
 
                     // Load all lists for the document owner. All lists have to be loaded because .Contains cannot be
                     // used in a ClientContext LoadQuery.
-                    documentOwnerWeb.Context.Load(documentOwnerWeb.Lists);
-                    documentOwnerWeb.Context.ExecuteQuery();
+                    //documentOwnerWeb.Context.Load(documentOwnerWeb.Lists);
+                    //documentOwnerWeb.Context.ExecuteQuery();
 
                     // Only add lists for the group.
-                    var documentOwnerDraftLists = documentOwnerWeb.Lists.ToList();
-                    draftLists.AddRange(documentOwnerDraftLists.Where(list => list.Title.StartsWith(listNamePrefix)));
+                    //var documentOwnerDraftLists = documentOwnerWeb.Lists.ToList();
+                    //draftLists.AddRange(documentOwnerDraftLists.Where(list => list.Title.StartsWith(listNamePrefix)));
                 }
                 catch (InvalidOperationException)
                 {

@@ -1,9 +1,9 @@
-﻿using System.Linq;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Services.MeetingServices
 {
@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Services.MeetingServices
                     draftToMigrate.Document.DocumentNumberBase = documentNumberGenerator.GetNumber();
                 }
 
-                _documentRevisionService.MoveDraftRevisionToMeeting(draftToMigrate, targetMeeting, userPerformingAction);
+                //_documentRevisionService.MoveDraftRevisionToMeeting(draftToMigrate, targetMeeting, userPerformingAction);
                 revisionRepository.Save(draftToMigrate);
             }
         }

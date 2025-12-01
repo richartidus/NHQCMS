@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using DocumentFormat.OpenXml.Packaging;
+﻿using DocumentFormat.OpenXml.Packaging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Ac322DocumentAttachments;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using OpenXmlPowerTools;
+using System;
+using System.Collections.Generic;
+using System.IO;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
 {
@@ -152,13 +152,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Ac322AttachmentMerging
         {
             var localFileStream = new MemoryStream();
 
-            using (var sharePointFileStream = _documentRevisionService.PublishedFileStream(
-                revision,
-                revision.PublishedOriginalFile ?? revision.PublishedFile,
-                _user))
-            {
-                sharePointFileStream.CopyTo(localFileStream);
-            }
+            //using (var sharePointFileStream = _documentRevisionService.PublishedFileStream(
+            //    revision,
+            //    revision.PublishedOriginalFile ?? revision.PublishedFile,
+            //    _user))
+            //{
+            //    sharePointFileStream.CopyTo(localFileStream);
+            //}
 
             return localFileStream;
         }

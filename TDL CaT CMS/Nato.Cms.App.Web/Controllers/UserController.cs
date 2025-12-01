@@ -795,22 +795,22 @@ namespace Nato.Cms.App.Web.Controllers
                         viewModel.ExtranetUser = _membershipService.GetUser(user.AspNetMembershipId);
 
                         // Check SharePoint site users.
-                        if (_sharePointWebService.CheckSiteUser(user.Email) == false)
-                        {
-                            viewModel.IsInSharePointSiteUsers = false;
+                        //if (_sharePointWebService.CheckSiteUser(user.Email) == false)
+                        //{
+                        //    viewModel.IsInSharePointSiteUsers = false;
 
-                            // Autofix!
-                            _sharePointWebService.AddSiteUser(user.Email);
-                        }
+                        //    // Autofix!
+                        //    _sharePointWebService.AddSiteUser(user.Email);
+                        //}
 
-                        // Check SharePoint owner group.
-                        if (_sharePointWebService.CheckOwnerGroup(user.Email) == false)
-                        {
-                            viewModel.IsInSharePointOwnerGroup = false;
+                        //// Check SharePoint owner group.
+                        //if (_sharePointWebService.CheckOwnerGroup(user.Email) == false)
+                        //{
+                        //    viewModel.IsInSharePointOwnerGroup = false;
 
-                            // Autofix!
-                            _sharePointWebService.AddOwnerGroup(user.Email);
-                        }
+                        //    // Autofix!
+                        //    _sharePointWebService.AddOwnerGroup(user.Email);
+                        //}
                     }
                 }
 

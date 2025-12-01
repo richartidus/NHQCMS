@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Events;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices.CalendarServices.Handlers;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 {
@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             // Figure out if it is a Meeting event or a Calendar event, via its scope.
             if (eventScope == CalendarEventScope.Calendar)
             {
-                calendarEvent = _calendarHandler.GetEvent(eventId, user.IsNato());
+                //calendarEvent = _calendarHandler.GetEvent(eventId, user.IsNato());
             }
             else
             {
@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
 
             ValidateCalendarEvent(calendarEvent);
 
-            _calendarHandler.CreateEvent(calendarEvent);
+            //_calendarHandler.CreateEvent(calendarEvent);
         }
 
         /// <summary>
@@ -114,11 +114,11 @@ namespace Nato.Cms.Domain.Services.SharePointServices.CalendarServices
             }
 
             // Ensure that the event exists, and that the user can edit it.
-            var calendarEventToUpdate = _calendarHandler.GetEvent(calendarEvent.Id, user.IsNato());
-            if (calendarEventToUpdate.UserCanModify(user) == false)
-            {
-                throw new CalendarAccessDeniedException("User cannot edit event.");
-            }
+            //var calendarEventToUpdate = _calendarHandler.GetEvent(calendarEvent.Id, user.IsNato());
+            //if (calendarEventToUpdate.UserCanModify(user) == false)
+            //{
+            //    throw new CalendarAccessDeniedException("User cannot edit event.");
+            //}
 
             ValidateCalendarEvent(calendarEvent);
 
