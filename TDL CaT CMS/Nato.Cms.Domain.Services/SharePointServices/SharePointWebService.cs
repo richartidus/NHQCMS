@@ -1,10 +1,10 @@
-﻿using System;
-using System.Linq;
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.SharePointServices.Exceptions;
 using Nato.Cms.SharePoint;
+using System;
+using System.Linq;
 using Group = Nato.Cms.Domain.Models.Group;
 
 namespace Nato.Cms.Domain.Services.SharePointServices
@@ -248,7 +248,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             {
                 // Get container where the Web is located.
                 var containerWeb = GetContainerWeb(updatedDocumentOwner.GetType());
-               _sharePointContext.Load(containerWeb, web => web.Webs);
+                _sharePointContext.Load(containerWeb, web => web.Webs);
                 _sharePointContext.ExecuteQuery();
 
                 // Fetch the current Web to update.

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Builders.DocumentActionComments;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
@@ -18,7 +13,6 @@ using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.BackgroundTasks;
 using Nato.Cms.Domain.Models.Collaborations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -31,7 +25,6 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using Nato.Cms.Domain.Services.DocumentService.NumberGeneration;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
@@ -41,6 +34,11 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Web.Mvc;
 using Group = Nato.Cms.Domain.Models.Group;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -1481,12 +1479,12 @@ namespace Nato.Cms.App.Web.Controllers
                         "User does not have permission to view draft of document ID: " + id);
                 }
 
-                var documentStream = _documentRevisionService.DraftFileStream(revision, GetCurrentUser());
+                //var documentStream = _documentRevisionService.DraftFileStream(revision, GetCurrentUser());
 
-                result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
-                {
-                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName)
-                };
+                //result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
+                //{
+                //    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName)
+                //};
             }
             catch (EntityNotFoundException)
             {
@@ -1529,12 +1527,12 @@ namespace Nato.Cms.App.Web.Controllers
                     revision.Document,
                     document => document.ViewPublishedRevisionPermission);
 
-                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
+                //var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
 
-                result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
-                {
-                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName)
-                };
+                //result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
+                //{
+                //    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName)
+                //};
             }
             catch (EntityNotFoundException)
             {

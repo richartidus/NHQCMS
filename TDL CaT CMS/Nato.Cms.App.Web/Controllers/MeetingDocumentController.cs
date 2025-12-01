@@ -1,6 +1,4 @@
-﻿using System;
-using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
+﻿using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MeetingDocument;
@@ -17,7 +15,8 @@ using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.References;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Logging;
-using Nato.Cms.SharePoint;
+using System;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -281,12 +280,12 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var revisionFile = revision.PublishedFile;
 
-                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser(), true, true);
+                //var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser(), true, true);
 
-                result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
-                {
-                    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName)
-                };
+                //result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
+                //{
+                //    FileDownloadName = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName)
+                //};
             }
             catch (EntityNotFoundException)
             {
