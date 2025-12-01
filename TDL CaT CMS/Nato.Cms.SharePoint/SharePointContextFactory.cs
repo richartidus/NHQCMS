@@ -1,17 +1,17 @@
-﻿using System;
+﻿using Microsoft.SharePoint.Client;
+using Nato.Cms.Logging;
+using System;
 using System.Collections;
 using System.Linq;
 using System.Net;
 using System.Web.Configuration;
-using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
 
 namespace Nato.Cms.SharePoint
 {
     /// <summary>
     /// Helpers methods for interacting with a SharePoint site.
     /// </summary>
-    public class SharePointContextFactory :IDisposable
+    public class SharePointContextFactory : IDisposable
     {
         /// <summary>
         /// Name of the Cookie containing the SharePoint authentication token.
@@ -105,10 +105,14 @@ namespace Nato.Cms.SharePoint
             m_context.ExecutingWebRequest += (s, e) =>
             {
                 m_logger.Debug(
-                    string.Format("Executing context request using cookie {0}", m_authCookie.Value ?? "Null cookie"));
+                    string.Format("Executing context request using cookie {0}", m_authCookie?.Value ?? "Null cookie"));
 
                 e.WebRequestExecutor.WebRequest.CookieContainer = new CookieContainer();
-                e.WebRequestExecutor.WebRequest.CookieContainer.Add(m_authCookie);
+
+                if (m_authCookie != null)
+                {
+                    e.WebRequestExecutor.WebRequest.CookieContainer.Add(m_authCookie);
+                }
 
                 m_logger.Trace("Finished adding cookie to context request.");
             };
@@ -174,19 +178,19 @@ namespace Nato.Cms.SharePoint
             return cookies.Cast<Cookie>().First(cookie => cookie.Name == AUTH_COOKIE_NAME);
         }
 
-        public void Dispose() 
-        { 
-            Dispose(true); 
-            GC.SuppressFinalize(this); 
-        } 
-         
-        protected virtual void Dispose(bool disposing) 
-        { 
-            if (disposing) 
-            { 
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
                 m_context?.Dispose();
-            } 
-        } 
-        
+            }
+        }
+
     }
 }

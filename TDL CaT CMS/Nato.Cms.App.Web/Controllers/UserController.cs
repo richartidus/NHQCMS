@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Net;
-using System.Net.Mail;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Security;
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
@@ -35,6 +26,15 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Net;
+using System.Net.Mail;
+using System.Web;
+using System.Web.Mvc;
+using System.Web.Security;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
 
@@ -471,34 +471,33 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-                try
-                {
-                    
-                    var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, Logger);
-                    
-                    // New manual cookie
-                    CreateAuthCookie(model.UserName);
+            try
+            {
 
-                    Session.Add("Username", model.UserName);
-                    result = GetRedirectAuthenticatedUserResult();
-                }
-                catch (ServerException)
-                {
-                    // If we got this far, something failed, redisplay form
-                    ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
-                    result = View(model);
-                }
-                catch (ClientRequestException)
-                {
-                    var error = new ErrorAlertView
-                    {
-                        Title = "Server Error",
-                        Message = "The Sharepoint server is not available",
-                        Description = "Please try again later. If the error persists over a long period of time please contact the NHQC3S CMS Administrator."
-                    };
+                var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, Logger);
 
-                    result = error.ErrorViewResult;
-                }
+                // New manual cookie
+                CreateAuthCookie(model.UserName);
+
+                result = GetRedirectAuthenticatedUserResult();
+            }
+            catch (ServerException)
+            {
+                // If we got this far, something failed, redisplay form
+                ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
+                result = View(model);
+            }
+            catch (ClientRequestException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Server Error",
+                    Message = "The Sharepoint server is not available",
+                    Description = "Please try again later. If the error persists over a long period of time please contact the NHQC3S CMS Administrator."
+                };
+
+                result = error.ErrorViewResult;
+            }
 
             return result;
         }
@@ -796,22 +795,22 @@ namespace Nato.Cms.App.Web.Controllers
                         viewModel.ExtranetUser = _membershipService.GetUser(user.AspNetMembershipId);
 
                         // Check SharePoint site users.
-                        if (_sharePointWebService.CheckSiteUser(user.Email) == false)
-                        {
-                            viewModel.IsInSharePointSiteUsers = false;
+                        //if (_sharePointWebService.CheckSiteUser(user.Email) == false)
+                        //{
+                        //    viewModel.IsInSharePointSiteUsers = false;
 
-                            // Autofix!
-                            _sharePointWebService.AddSiteUser(user.Email);
-                        }
+                        //    // Autofix!
+                        //    _sharePointWebService.AddSiteUser(user.Email);
+                        //}
 
-                        // Check SharePoint owner group.
-                        if (_sharePointWebService.CheckOwnerGroup(user.Email) == false)
-                        {
-                            viewModel.IsInSharePointOwnerGroup = false;
+                        //// Check SharePoint owner group.
+                        //if (_sharePointWebService.CheckOwnerGroup(user.Email) == false)
+                        //{
+                        //    viewModel.IsInSharePointOwnerGroup = false;
 
-                            // Autofix!
-                            _sharePointWebService.AddOwnerGroup(user.Email);
-                        }
+                        //    // Autofix!
+                        //    _sharePointWebService.AddOwnerGroup(user.Email);
+                        //}
                     }
                 }
 
@@ -1283,6 +1282,12 @@ namespace Nato.Cms.App.Web.Controllers
         private void CreateAuthCookie(string userName)
         {
             var user = GetUserFromDb(userName);
+
+            if (user != null)
+            {
+                Response.Cookies["nhqcms-user"].Value = userName;
+            }
+
             var userSessionId = CreateUserSession(user);
             var dateIssued = DateTime.Now;
             var ticket = new FormsAuthenticationTicket(1, user.Email, dateIssued, dateIssued.Add(FormsAuthentication.Timeout), false, userSessionId.ToString());
@@ -1340,9 +1345,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void RemoveCurrentUserSession()
         {
-            var identity = User.Identity as FormsIdentity;
-            var sessionId = int.Parse(identity.Ticket.UserData);
-            _userSessionService.Delete(sessionId);
+            Response.Cookies["nhqcms-user"].Value = null;
+
+            //var identity = User.Identity as FormsIdentity;
+            //var sessionId = int.Parse(identity.Ticket.UserData);
+            //_userSessionService.Delete(sessionId);
+
         }
     }
 }

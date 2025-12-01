@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Threading;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
@@ -17,7 +12,6 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Adapters;
 using Nato.Cms.Domain.Services.DocumentService.Metadata.Syncs;
-using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.ImsHeaderLogoFileSystemService;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -25,6 +19,11 @@ using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
 using File = Nato.Cms.Domain.Models.File;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using User = Nato.Cms.Domain.Models.User;
@@ -121,7 +120,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var sharePointFile = default(SharePointFile);
             if (revision.DraftFile != null && DraftExists(revision))
             {
-                sharePointFile = GetDraftFileDetails(revision);
+                //sharePointFile = GetDraftFileDetails(revision);
             }
 
             using (var transaction = _unitOfWork.GetRepository<Revision>().BeginTransaction())
@@ -132,7 +131,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     // Remove any associated collaborations from the database.
                     DeleteAssociatedCollaborations(revision);
-                    
+
                     // If we have a draft file, delete it from the database.
                     if (revision.DraftFile != null)
                     {
@@ -200,7 +199,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             try
             {
                 // Fetch the revision draft file from SharePoint.
-                GetDraftFileDetails(revision);
+                //GetDraftFileDetails(revision);
 
                 // Draft exist!
                 draftExists = true;
@@ -282,7 +281,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public void DraftCheckOut(Revision revision, User userPerformingAction)
         {
             // Fetch the revision draft file from SharePoint.
-            var sharePointFile = GetDraftFileDetails(revision);
+            //var sharePointFile = GetDraftFileDetails(revision);
 
             // Check the user can access the revision due to security requirements.
             CheckRevisionSecurityRequirements(revision, userPerformingAction);
@@ -295,7 +294,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             // Check out the file.
-            _sharePointFileHandler.CheckOut(sharePointFile);
+            //_sharePointFileHandler.CheckOut(sharePointFile);
         }
 
         /// <summary>
@@ -309,26 +308,26 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
-                var sharePointFile = GetDraftFileDetails(revision);
+                //var sharePointFile = GetDraftFileDetails(revision);
 
                 // Check the user can access the revision due to security requirements.
                 CheckRevisionSecurityRequirements(revision, userPerformingAction);
 
                 // Ensure that the file is checked out.
-                var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
-                if (checkedOutUser == null)
-                {
-                    throw new UnauthorizedAccessException("File is not checked out.");
-                }
+                //var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
+                //if (checkedOutUser == null)
+                //{
+                //    throw new UnauthorizedAccessException("File is not checked out.");
+                //}
 
                 // Ensure that the user performing the action has the file checked out.
-                if (checkedOutUser.Id != userPerformingAction.Id)
-                {
-                    throw new UnauthorizedAccessException("File is not checked out to the user attempting to discard the check out.");
-                }
+                //if (checkedOutUser.Id != userPerformingAction.Id)
+                //{
+                //    throw new UnauthorizedAccessException("File is not checked out to the user attempting to discard the check out.");
+                //}
 
                 // Discard the check out.
-                _sharePointFileHandler.CheckOutDiscard(sharePointFile);
+                //_sharePointFileHandler.CheckOutDiscard(sharePointFile);
             }
         }
 
@@ -343,17 +342,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
-                var sharePointFile = GetDraftFileDetails(revision);
+                //var sharePointFile = GetDraftFileDetails(revision);
 
                 // Check the user can access the revision due to security requirements.
                 CheckRevisionSecurityRequirements(revision, userPerformingAction);
 
                 // Ensure that the file is checked out.
-                var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
-                if (checkedOutUser == null)
-                {
-                    throw new UnauthorizedAccessException("File is not checked out.");
-                }
+                //var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
+                //if (checkedOutUser == null)
+                //{
+                //    throw new UnauthorizedAccessException("File is not checked out.");
+                //}
 
                 // Ensure that the user performing the action is allowed to force discard check out.
                 if (CanForceDiscardCheckOut(revision, userPerformingAction) == false)
@@ -362,7 +361,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
 
                 // Discard the check out.
-                _sharePointFileHandler.CheckOutDiscard(sharePointFile);
+                //_sharePointFileHandler.CheckOutDiscard(sharePointFile);
             }
         }
 
@@ -376,10 +375,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
-                var sharePointFile = GetDraftFileDetails(revision);
+                //var sharePointFile = GetDraftFileDetails(revision);
 
                 // Discard the check out.
-                _sharePointFileHandler.CheckOutDiscard(sharePointFile);
+                //_sharePointFileHandler.CheckOutDiscard(sharePointFile);
             }
         }
 
@@ -407,10 +406,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
-                var sharePointFile = GetDraftFileDetails(revision);
+                //var sharePointFile = GetDraftFileDetails(revision);
 
                 // Get the user that has the file checked out.
-                user = GetFileCheckedOutUser(sharePointFile);
+                //user = GetFileCheckedOutUser(sharePointFile);
             }
 
             return user;
@@ -466,46 +465,46 @@ namespace Nato.Cms.Domain.Services.DocumentService
             revision.PublishedFile = new File(revision.DraftFile.Name, revision.DraftFile.Type, revision.DraftFile.Author);
 
             // Fetch the list to create the published file within.
-            var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision);
+            //var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision);
 
             // Create published file within the list and return it.
-            var sharePointFile = _sharePointFileHandler.CreateFile(publishedRevisionList, fileStream, revision.PublishedFile.FullFileName);
+            //var sharePointFile = _sharePointFileHandler.CreateFile(publishedRevisionList, fileStream, revision.PublishedFile.FullFileName);
 
             // Enforce content type is set correctly.
-            EnforceDocumentContentType(revision, sharePointFile);
+            //EnforceDocumentContentType(revision, sharePointFile);
 
             // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
             try
             {
-                var revisionStream = sharePointFile.LoadToMemoryStream();
-                var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
+                //var revisionStream = sharePointFile.LoadToMemoryStream();
+                //var adapterFactory = new AdapterFactory(sharePointFile, revisionStream, _imsHeaderLogoFileService);
 
                 if (syncMetadata)
                 {
-                    var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
-                    var metadataSync = metadataSyncFactory.GetMetadataSync();
-                    metadataSync.Sync();
+                    //var metadataSyncFactory = new MetadataSyncFactory(revision, adapterFactory.GetAdapter());
+                    //var metadataSync = metadataSyncFactory.GetMetadataSync();
+                    //metadataSync.Sync();
                 }
 
-                sharePointFile.SaveBinary(revisionStream);
+                //sharePointFile.SaveBinary(revisionStream);
             }
             catch (MetadataSyncException)
             {
                 // Remove the file as we are unable to continue.
-                _sharePointFileHandler.DeleteFile(sharePointFile);
+                //_sharePointFileHandler.DeleteFile(sharePointFile);
 
                 throw;
             }
 
             // Check in the published file.
-            _sharePointFileHandler.CheckIn(sharePointFile, "Published.");
+            //_sharePointFileHandler.CheckIn(sharePointFile, "Published.");
 
             // Does the file convert to PDF?
-            if (sharePointFile.ConvertsToPdf())
-            {
-                // Wait for conversion to complete.
-                VerifyPdfConversion(revision);
-            }
+            //if (sharePointFile.ConvertsToPdf())
+            //{
+            //    // Wait for conversion to complete.
+            //    VerifyPdfConversion(revision);
+            //}
         }
 
         /// <summary>
@@ -636,13 +635,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _sharePointWebService.GetDraftRevisionList(draftRevision);
 
                 // Generate the revision draft file URL.
-                var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(draftRevision));
+                //var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(draftRevision));
                 var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftRevision.DraftFile.FullFileName);
-                var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
+                //var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
 
                 // Move the file in SharePoint.
-                _logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
-                _sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
+                //_logger.Debug($"Moving {sharePointDraftFile.ServerRelativeUrl} to {fileUrl}");
+                //_sharePointFileHandler.MoveFile(sharePointDraftFile, fileUrl);
 
                 // Ensure the metadata within the file itself is up-to-date.
                 DraftCheckOut(draftRevision, draftRevision.DraftFile.Author);
@@ -830,33 +829,33 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             // Get the group web where the revision published file will be located.
-            var groupWeb = _sharePointWebService.GetGroupWeb(revision.Document.Group);
+            //var groupWeb = _sharePointWebService.GetGroupWeb(revision.Document.Group);
 
             // Generate the revision published file URL.
             var groupPublishedLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.PublishedRevisionListTitle(revision));
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName);
-            var fileUrl = $"{groupWeb.ServerRelativeUrl}/{groupPublishedLibraryUrl}/{fileNameUrl}";
-            _logger.Debug($"Generated revision published file URL: {fileUrl}");
+            //var fileUrl = $"{groupWeb.ServerRelativeUrl}/{groupPublishedLibraryUrl}/{fileNameUrl}";
+            //_logger.Debug($"Generated revision published file URL: {fileUrl}");
 
             // Fetch the revision published file.
             var fileDetails = default(SharePointFile);
 
             // Try to load the file details from SharePoint.
-            try
-            {
-                fileDetails = _sharePointFileHandler.GetDetails(groupWeb, fileUrl);
-            }
-            catch (ServerException exception)
-            {
-                // If file is not found throw as a more specific exception.
-                if (exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
-                {
-                    throw new RevisionFileNotFoundException($"Revision {revision.Id} could not be found at SharePoint URL {fileUrl}");
-                }
+            //try
+            //{
+            //    fileDetails = _sharePointFileHandler.GetDetails(groupWeb, fileUrl);
+            //}
+            //catch (ServerException exception)
+            //{
+            //    // If file is not found throw as a more specific exception.
+            //    if (exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
+            //    {
+            //        throw new RevisionFileNotFoundException($"Revision {revision.Id} could not be found at SharePoint URL {fileUrl}");
+            //    }
 
-                // Unexpected error; re-throw.
-                throw;
-            }
+            //    // Unexpected error; re-throw.
+            //    throw;
+            //}
 
             return fileDetails;
         }
