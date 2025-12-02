@@ -13,68 +13,84 @@
     }
     @foreach (var item in Model.Editions)
     {
-        <div>
-            <h3>
-                <b>
-                    @Html.ActionLink(item.Name, "Update", new { id = item.Id })
-                </b>
-            </h3>
 
-            <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#@item.Id.ToString()_data">@item.AssociatedChangeProposals.Count() Change Proposal(s)</button>
-            
-            <div class="row-fluid">
-                @if (item.CanAssociate)
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <h3 style="margin-top:5px; margin-bottom:5px;">
+                            <b>
+                                @Html.ActionLink(item.Name, "Update", new { id = item.Id })
+                            </b>
+                        </h3>
+                    </div>
+
+                    <div class="col-xs-4" style="text-align:right;">
+                        @if (item.CanAssociate)
+                        {
+                            @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
+                        }
+                        @if (item.CanDelete)
+                        {
+                            @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+
+                        }
+                    </div>
+
+                    <div class="col-xs-2" style="text-align:right;">
+                        <button type="button" class="btn btn-primary" data-toggle="collapse" data-target="#@item.Id.ToString()_data">@item.AssociatedChangeProposals.Count() Change Proposal(s)</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-body" style="padding:0px;">
+                @if (item.AssociatedChangeProposals.Count > 0)
                 {
-                    @Html.ActionLink("Associate Change Proposals", "AssociateChangeProposals", new { Id = item.Id }, new { @class = "btn btn-sm btn-primary" })
+                    <div id="@item.Id.ToString()_data" class="collapse">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="col-md-4">
+                                        @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().ChangeProposalNumber)
+                                    </th>
+                                    <th class="col-md-7">
+                                        @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().Label)
+                                    </th>
+                                    <th class="col-md-1">
+                                        @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().DocumentSection)
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var Associated in item.AssociatedChangeProposals)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Associated.ChangeProposalNumber
+                                        </td>
+                                        <td>
+                                            @Associated.Label
+                                        </td>
+                                        <td>
+                                            @Associated.DocumentSection
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
                 }
-                @if (item.CanDelete)
+                @if (item.AssociatedChangeProposals.Count == 0)
                 {
-                    @Html.ActionLink("Delete", "Delete", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })
+                    <div id="@item.Id.ToString()_data">
+                        <div class="emptyTableDivStyle">
+                            <strong> No Associated DCP/DCRs </strong>
+                        </div>
+                    </div>
                 }
             </div>
-            @if (item.AssociatedChangeProposals.Count > 0)
-            {
-                <div id="@item.Id.ToString()_data" class="collapse">
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th class="col-md-4">
-                                    @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().ChangeProposalNumber)
-                                </th>
-                                <th class="col-md-7">
-                                    @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().Label)
-                                </th>
-                                <th class="col-md-1">
-                                    @Html.DisplayNameFor(model => model.Editions.FirstOrDefault().AssociatedChangeProposals.FirstOrDefault().DocumentSection)
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var Associated in item.AssociatedChangeProposals)
-                            {
-                                <tr>
-                                    <td>
-                                        @Associated.ChangeProposalNumber
-                                    </td>
-                                    <td>
-                                        @Associated.Label
-                                    </td>
-                                    <td>
-                                        @Associated.DocumentSection
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-
-            }
-            @if (item.AssociatedChangeProposals.Count == 0)
-            {
-                <div class="emptyTableDivStyle">
-                    <strong> No Associated DCP/DCRs </strong>
-                </div>
-            }
         </div>
     }
     <div>
