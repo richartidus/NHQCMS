@@ -78,8 +78,7 @@
                     </td>
                     <td class="col-md-3">
                         @foreach (var commentSheetRevision in record.CommentSheetsRevision(Model.Meeting)
-                            .OrderBy(commentSheetRevision => commentSheetRevision.Meeting.End)
-                            .ThenBy(commentSheetRevision => commentSheetRevision.Document.Originator.Name))
+                            .OrderByDescending(commentSheetRevision => commentSheetRevision.ApprovedDate))
                         {
                             var csCssClasses = "";
                             if (commentSheetRevision.Meeting.Id == Model.Meeting.Id)
