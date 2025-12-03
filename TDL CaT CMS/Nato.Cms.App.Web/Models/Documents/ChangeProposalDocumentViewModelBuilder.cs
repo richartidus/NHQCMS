@@ -65,6 +65,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             ChangeProposalViewModel.NatoEffectiveDate = ChangeProposal.NatoEffectiveDate;
             ChangeProposalViewModel.NationalCode = ChangeProposal.NationalCode;
             ChangeProposalViewModel.ConfigurationItem = ChangeProposal.ConfigurationItem.Name;
+            ChangeProposalViewModel.ConfigurationItemIncorporatedEdition = ChangeProposal.EditionIncorporatedIn != null ? ChangeProposal.EditionIncorporatedIn.Name : "n/a";
 
             AddCommentSheetsToViewModel();
             AddMovementsToViewModel();
