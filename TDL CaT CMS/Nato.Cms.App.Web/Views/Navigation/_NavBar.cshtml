@@ -27,10 +27,12 @@
 
                     <ul class="dropdown-menu scrollable-menu" role="menu">
                         <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
+                        @*
                         @if (Model.CurrentUserIsNatoHqStaff)
                         {
                             <li>@Html.ActionLink("Comment Periods / Silence Procedures", "DocumentsUnderCommentOrSilence", "Documents", null, null)</li>
                         }
+                        *@
                         <li>@Html.ActionLink("Draft Submissions", "DraftSubmissions", "Submissions", null, null)</li>
                         @if (Model.CurrentUserIsNatoHqStaff)
                         {
@@ -78,10 +80,13 @@
                             <li>@Html.ActionLink("Classifications", "Index", "Classification")</li>
                         }
                         <li>@Html.ActionLink("Communities", "Index", "Community")</li>
+                        @*
                         @if (Model.CurrentUserIsSuperUserOrNatoHqStaff)
                         {
                             <li>@Html.ActionLink("Distribution Lists", "Index", "DistributionList")</li>
                         }
+                        *@
+                        @*
                         @if (Model.CurrentUserIsSuperUser)
                         {
                             <li>@Html.ActionLink("Global NHQC3S Roles", "Manage", "Nhqc3sGlobalRole")</li>
@@ -90,14 +95,17 @@
                         {
                             <li>@Html.ActionLink("Global NHQC3S Roles", "Index", "Nhqc3sGlobalRole")</li>
                         }
+                        *@
                         @if (Model.CurrentUserIsSuperUserOrNatoHqStaff)
                         {
                             <li>@Html.ActionLink("Groups", "Manage", "Group")</li>
                         }
+                        @*
                         @if (Model.CurrentUserIsSuperUserOrNatoHqStaff)
                         {
                             <li>@Html.ActionLink("IMS Header Logos", "Index", "ImsHeaderLogo")</li>
                         }
+                        *@
                         @if (Model.CurrentUserIsSuperUser)
                         {
                             <li>@Html.ActionLink("Logs", "Index", "Logs")</li>

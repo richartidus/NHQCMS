@@ -142,10 +142,12 @@ namespace Nato.Cms.App.Web.Models.DistributionLists
         /// </summary>
         private void PopulateIncludedUserUrls()
         {
+            /*
             _viewModel.IncludedUsers.AutoCompleteAction = _urlService.GetAbsoluteUrl(
                 DistributionListControllerUrl, nameof(DistributionListController.SearchNatoUsers));
             _viewModel.IncludedUsers.NewRowAction = _urlService.GetAbsoluteUrl(
                 DistributionListControllerUrl, nameof(DistributionListController.GetIncludedUserRow));
+            */
         }
     }
 }

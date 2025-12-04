@@ -16,14 +16,16 @@
     <div class="col-sm-6">
         <div id="document-scope-panel" class="panel panel-primary">
             <div class="panel-heading">
-                <span class="show heading-select">1) Create a NATO or meeting document</span>
+                <span class="show heading-select">1) Create a document</span>
             </div>
             <div class="panel-body">
                 <button id="select-meeting-document" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span>Create Meeting Document</button>
+                @*
                 @if (Model.IsUserNatoStaff)
                 {
                     <button id="select-nhq-document" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-pencil"></span> Create NATO Document</button>
                 }
+                *@
             </div>
         </div>
 
