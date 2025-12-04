@@ -239,8 +239,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             // Comment sheets...
             var commentSheetRevisionsParagraphs = new Paragraph();
             var commentSheetsRevision = record.CommentSheetsRevision(meeting)
-                .OrderBy(commentSheetRevision => commentSheetRevision.Meeting.Id)
-                .ThenBy(commentSheetRevision => commentSheetRevision.Document.Originator.Abbreviation);
+                .OrderByDescending(cs => cs.ApprovedDate);
             foreach (var commentSheetRevision in commentSheetsRevision)
             {
                 // Add revision link.
