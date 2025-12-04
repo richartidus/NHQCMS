@@ -199,7 +199,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public IUserDetailsViewModel ToUpdateRequest(User user)
         {
             OrganisationId = user.OrganisationId;
-            Status = user.Status;
             Email = user.Email;
             Nationality = user.Nationality.Name;
 

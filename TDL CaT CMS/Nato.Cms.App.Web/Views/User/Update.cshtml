@@ -21,15 +21,7 @@
             <h4>Personal</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.Status)
-                @Html.EnumDropDownListFor(model => model.Status, new
-                {
-                    @class = "form-control",
-                    @readonly = true,
-                    @disabled = "disabled",
-                    data_toggle = "tooltip",
-                    data_placement = "top",
-                    title = "This field cannot be changed."
-                })
+                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
                 @Html.HiddenFor(model => model.Status)
             </div>
 
