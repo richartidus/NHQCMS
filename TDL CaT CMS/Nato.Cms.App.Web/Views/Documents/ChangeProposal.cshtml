@@ -92,6 +92,13 @@
             </div>
 
             <div class="form-group">
+                @Html.LabelFor(m => m.ConfigurationItemIncorporatedEdition, new { @class = "col-sm-2 control-label" })
+                <div class="col-sm-10">
+                    <p class="form-control-static">@Html.DisplayFor(m => m.ConfigurationItemIncorporatedEdition)</p>
+                </div>
+            </div>
+
+            <div class="form-group">
                 @Html.LabelFor(m => m.CoOrdinatedImplementationRequired, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@(Model.CoOrdinatedImplementationRequired ? "Yes" : "No")</p>

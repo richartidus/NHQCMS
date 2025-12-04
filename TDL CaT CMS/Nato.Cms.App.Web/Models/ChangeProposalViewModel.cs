@@ -17,6 +17,12 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("CI")]
         public string ConfigurationItem { get; set; }
 
+        /// <summary>
+        /// Gets or sets name of the Edition the Configuration Item was incorporated in.
+        /// </summary>
+        [DisplayName("Incorporated In")]
+        public string ConfigurationItemIncorporatedEdition { get; set; }
+
         [DisplayName("CIR")]
         public bool CoOrdinatedImplementationRequired { get; set; }
 
