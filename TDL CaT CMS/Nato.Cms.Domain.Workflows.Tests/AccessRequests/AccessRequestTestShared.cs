@@ -39,6 +39,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 LastName = "Newman",
                 FirstName = "Ben",
                 NationId = NationModels.GetValidNation().Id,
+                DelegationId = NationModels.GetValidNation().Id,
                 Organisation = "borwell Ltd.",
                 Position = "Software Engineer",
                 AddressLine1 = "Unit 32",

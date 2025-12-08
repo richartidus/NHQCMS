@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <param name="releasability">The releasability to check.</param>
         private void CheckUserIsInReleasability(AuthorizationContext filterContext, User user, Releasability releasability)
         {
-            if (user.DefaultDelegation.IsInReleasability(releasability) == false)
+            if (user.TryGetDefaultDelegation() == null || user.TryGetDefaultDelegation().IsInReleasability(releasability) == false)
             {
                 var errorAlert = new ErrorAlertView
                 {

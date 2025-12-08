@@ -29,6 +29,19 @@ namespace Nato.Cms.Domain.Services.EntityServices.Interfaces
         void DeleteWithNewHod(Account accountToDelete, Account userAccount);
 
         /// <summary>
+        /// Deletes an <see cref="Account"/>, except in the event that the account holder is the last <see cref="AccountRole.HeadOfDelegation"/>, without specifying a new <see cref="AccountRole.HeadOfDelegation"/> and without notifications for the <see cref="User"/>s of the participating entity.
+        /// </summary>
+        /// <param name="accountToDelete">Account that is being deleted.</param>
+        void SafeSilentDelete(Account accountToDelete);
+
+        /// <summary>
+        /// Assign a new <see cref="AccountRole.HeadOfDelegation"/> for the participating entity.
+        /// </summary>
+        /// <param name="actioningHodAccountId">The identifier for the <see cref="Account"/> actioning this operation.</param>
+        /// <param name="nominatedHodAccountId">The identifier for the <see cref="Account"/> being assigned <see cref="AccountRole.HeadOfDelegation"/>.</param>
+        void AssignHod(int actioningHodAccountId, int nominatedHodAccountId);
+
+        /// <summary>
         /// Returns a boolean value as to whether an account is the last active Head of Delegation
         /// for a Participating Entity.
         /// </summary>

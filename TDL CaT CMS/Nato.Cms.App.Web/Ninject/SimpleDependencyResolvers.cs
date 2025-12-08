@@ -1,6 +1,10 @@
 ﻿using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders;
 using Nato.Cms.App.Web.Models.Users.DeleteUserChecks.Builders.Interfaces;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Services.ListBuilderService;
+using Nato.Cms.App.Web.Services.ListBuilderService.Implementations;
+using Nato.Cms.App.Web.Services.UserServices;
+using Nato.Cms.App.Web.Services.UserServices.Implementations;
 using Nato.Cms.Domain.Models.DeleteUser;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.BackgroundTasks;
@@ -99,11 +103,13 @@ namespace Nato.Cms.App.Web.Ninject
             Bind<IArchivedUserDetailsService>().To<ArchivedUserDetailsService>();
             Bind<IDocumentService>().To<DocumentService>();
             Bind<IUserSessionService>().To<UserSessionService>();
-            Bind<IDeleteUserBackgroundTaskService>().To<DeleteUserBackgroundTaskService>();
-            Bind<IDeleteUserDocumentCheckedOutRecordService>().To<DeleteUserDocumentCheckedOutRecordService>();
+            Bind<IUserBackgroundTaskService>().To<UserBackgroundTaskService>();
+            Bind<IUserDocumentCheckedOutRecordService>().To<UserDocumentCheckedOutRecordService>();
             Bind<IBackgroundTasksManager>().To<BackgroundTasksManager>();
             Bind<IConfigurationItemEditionService>().To<ConfigurationItemEditionService>();
             Bind<IChangeProposalService>().To<ChangeProposalService>();
+            Bind<IUpdateUserService>().To<UpdateUserService>();
+            Bind<IListBuilderService>().To<ListBuilderService>();
         }
 
         /// <summary>

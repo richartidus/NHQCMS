@@ -27,8 +27,8 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 
             UserId = deleteUserDocumentCheckedOutRequest.UserId;
             Documents = deleteUserDocumentCheckedOutRequest
-                .DeleteUserBackgroundTask
-                .CheckedOutDocuments
+                .UserBackgroundTask
+                .CheckedOutDocuments.Where(r => r.Archived == false)
                 .Select(c => new DeleteUserDocumentCheckedOutItemViewModel(c.CheckedOutDocument)
                 {
                     CheckedOutUserId = UserId
@@ -36,10 +36,10 @@ namespace Nato.Cms.App.Web.Models.Users.DeleteUserChecks
 
             DeleteUserBackgroundTaskViewModel = new DeleteUserBackgroundTaskViewModel
             {
-                BackgroundTaskState = deleteUserDocumentCheckedOutRequest.DeleteUserBackgroundTask.BackgroundTaskState,
-                OriginatorId = deleteUserDocumentCheckedOutRequest.DeleteUserBackgroundTask.Owner.Id,
-                OriginatorEmail = deleteUserDocumentCheckedOutRequest.DeleteUserBackgroundTask.Owner.Email,
-                OriginatorDisplayName = deleteUserDocumentCheckedOutRequest.DeleteUserBackgroundTask.Owner.DisplayName
+                BackgroundTaskState = deleteUserDocumentCheckedOutRequest.UserBackgroundTask.BackgroundTaskState,
+                OriginatorId = deleteUserDocumentCheckedOutRequest.UserBackgroundTask.Owner.Id,
+                OriginatorEmail = deleteUserDocumentCheckedOutRequest.UserBackgroundTask.Owner.Email,
+                OriginatorDisplayName = deleteUserDocumentCheckedOutRequest.UserBackgroundTask.Owner.DisplayName
             };
         }
 

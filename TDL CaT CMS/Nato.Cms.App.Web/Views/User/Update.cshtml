@@ -19,6 +19,7 @@
 
         <div class="col-md-4">
             <h4>Personal</h4>
+
             <div class="form-group">
                 @Html.LabelFor(model => model.Status)
                 @Html.EnumDropDownListFor(model => model.Status, new
@@ -32,6 +33,15 @@
                 })
                 @Html.HiddenFor(model => model.Status)
             </div>
+
+            @if (Model.Status == Statuses.National || Model.Status == Statuses.Industry)
+            {
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DelegationId)
+                    @Html.DropDownListFor(model => model.DelegationId, Model.Delegations, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.DelegationId)
+                </div>
+            }
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.SubStatus)
@@ -76,15 +86,12 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.Nationality)
-                @Html.TextBoxFor(model => model.Nationality, new
+                @Html.LabelFor(model => model.NationId)
+                @Html.DropDownListFor(model => model.NationId, Model.Nationalities, string.Empty, new
                 {
                     @class = "form-control",
-                    @readonly = true,
-                    data_toggle = "tooltip",
-                    data_placement = "top",
-                    title = "This field cannot be changed."
                 })
+                @Html.ValidationMessageFor(model => model.NationId)
             </div>
 
             @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
@@ -128,8 +135,15 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
-                @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Organisation)
+                @Html.TextBoxFor(model => model.Organisation, new
+                {
+                    @class = "form-control",
+                    @readonly = true,
+                    data_toggle = "tooltip",
+                    data_placement = "top",
+                    title = "This field cannot be changed."
+                })
+                @*@Html.ValidationMessageFor(model => model.Organisation)*@
             </div>
 
             <div class="form-group hide">
@@ -151,6 +165,7 @@
                     data_placement = "top",
                     title = "This field cannot be changed."
                 })
+
             </div>
 
             <div class="form-group">
@@ -250,23 +265,45 @@
         </div>
 
         <div class="col-md-12">
-            <hr />
+            <div class="form-footer">
 
-            @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
-            @if (Model.IsCurrentUser == false)
-            {
-                @Ajax.ModalLink(
-                    "Delete User",
-                    "Delete User",
-                    "DeleteUserChecks",
-                    "DeleteUser",
-                    new { userId = Model.Id },
-                    new { @class = "btn btn-danger" },
-                    AjaxModalSize.Large)
-            }
-            <button class="btn btn-primary pull-right" type="submit">Save Changes</button>
+                @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
+                @if (Model.IsCurrentUser == false)
+                {
+                    @Ajax.ModalLink(
+                        "Delete User",
+                        "Delete User",
+                        "DeleteUserChecks",
+                        "DeleteUser",
+                        new { userId = Model.Id },
+                        new { @class = "btn btn-danger" },
+                        AjaxModalSize.Large)
+                }
+                @*
+                    <button class="btn btn-primary pull-right" id="confirmDetailsModalBtn" type="submit">Save Changes</button>
+                *@
+                <button class="btn btn-primary" id="confirmDetailsModalBtn" type="button">Save Changes</button>
+            </div>
         </div>
     }
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="updateUserConfirmationModal" aria-labelledby="updateUserConfirmationModalLabel">
+    <div class="modal-dialog" id="confirm-user-details-modal" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Confirm User Details</h4>
+            </div>
+            <div class="modal-body">
+                @* Populated via Modal Helpers *@
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="submitRequestBtn">Continue <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
+            </div>
+        </div>
+    </div>
 </div>
 
 @section Scripts {
@@ -280,6 +317,19 @@
     @Scripts.Render("~/bundles/AjaxPanel")
 
     <script type="text/javascript">
+
+        /// <summary>The form to post.</summary>
+        var form = $('form');
+
+        /// <summary>The confirm user details modal.</summary>
+        var confirmDetailsModal;
+
+        /// <summary>The submit request button on the modal.</summary>
+        var submitBtn;
+
+        /// <summary>The submit button on the form.</summary>
+        var confirmDetailsBtn;
+
         function getUserDetailInputs() {
             /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
             /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
@@ -287,10 +337,14 @@
 
             return {
                 status: $("#@Html.IdFor(model => model.Status)"),
+                delegation: $("#@Html.IdFor(model => model.DelegationId)"),
                 subStatus: $("#@Html.IdFor(model => model.SubStatus)"),
                 rank: $("#@Html.IdFor(model => model.RankId)"),
                 title: $("#@Html.IdFor(model => model.TitleId)"),
                 natoGrade: $("#@Html.IdFor(model => model.NatoGradeId)"),
+                nationality: $("#@Html.IdFor(model => model.NationId)"),
+                natoOrganisation: $("#@Html.IdFor(model => model.OrganisationId)"),
+                officeSymbol: $("#@Html.IdFor(model => model.OfficeSymbolId)"),
                 organisation: $("#@Html.IdFor(model => model.Organisation)"),
                 position: $("#@Html.IdFor(model => model.Position)"),
                 militaryService: $("#@Html.IdFor(model => model.MilitaryServiceId)")
@@ -302,8 +356,11 @@
 
             $('[data-toggle="tooltip"]').tooltip();
 
-            var formHandler = new CoreUserDetailsFormHandler(getUserDetailInputs());
+            //var formHandler = new CoreUserDetailsFormHandler(getUserDetailInputs());
+            var formHandler = new UpdateUserDetailsFormHandler(getUserDetailInputs());
             formHandler.initialiseEditor();
+
+            setupEventHandlers();
 
             $(document).on('deleteUserInitialise', function (event, userId, elementSelector) {
                 event.preventDefault();
@@ -314,7 +371,46 @@
         function initialiseDeleteUserCheckPanels(userId, elementSelector) {
             var editor = new DeleteUserEditor(elementSelector, userId);
             editor.initialiseEditor();
-        }
+    }
+
+    function setupEventHandlers() {
+        /// <summary>Sets up the event handlers.</summary>
+
+        /// <summary>The confirm user details modal.</summary>
+            confirmDetailsModal = $('#updateUserConfirmationModal');
+
+        /// <summary>The submit request button on the modal.</summary>
+        submitBtn = $('#submitRequestBtn');
+
+        /// <summary>The submit button on the form.</summary>
+        confirmDetailsBtn = $('#confirmDetailsModalBtn');
+
+        /// <summary>Gets the modal contents.</summary>
+        confirmDetailsBtn.click(function () {
+            confirmDetailsModal.modal('show');
+            modalHelpers.setModalProcessing(confirmDetailsModal);
+
+            // alert(form.serialize());
+
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("UpdateUserConfirmation", "User")',
+                data: form.serialize(),
+                success: function (data) {
+                    modalHelpers.setModalComplete(confirmDetailsModal, data);
+                },
+                error: function (data) {
+                    modalHelpers.setModalComplete(confirmDetailsModal, data.responseText);
+                }
+            });
+        });
+
+        /// <summary>Sets the button to Processing and submits the form.</summary>
+        submitBtn.click(function () {
+            confirmDetailsModal.modal('hide');
+            form.submit();
+        });
+    }
 
     </script>
 }

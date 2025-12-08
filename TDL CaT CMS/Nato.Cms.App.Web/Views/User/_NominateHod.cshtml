@@ -1,0 +1,25 @@
+﻿@using Nato.Cms.Domain.Models.Enums
+@using Nato.Cms.App.Web.Models.Accounts
+@model Nato.Cms.App.Web.Models.Accounts.NominateHodViewModel
+
+@*
+<tr>
+    <td>@Model.GroupName (@Model.DelegationName)</td>
+    <td>
+        @Html.DropDownListFor(Model => Model.NomineeId, Model.Nominees, string.Empty, new { @class = "col-sm-10 form-control" })
+    </td>
+</tr>
+*@
+
+<div class="form-horizontal">
+    <div class="form-group">
+        <label class="control-label col-sm-4" for="@Model.AccountId-list">@Model.GroupName</label>
+        @Html.HiddenFor(Model => Model.AccountId, new { id = $"{Model.AccountId}-textbox"})
+        <div class="col-sm-6">
+            <p class="form-control-static">
+                @Html.DropDownListFor(Model => Model.AccountId, Model.Nominees, string.Empty, new { id = $"{Model.AccountId}-list", @class = "col-sm-10 form-control" })
+            </p>
+        </div>
+        <button type="button" class="btn btn-default col-sm-2" id="@Model.AccountId-button">Update <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
+    </div>
+</div>

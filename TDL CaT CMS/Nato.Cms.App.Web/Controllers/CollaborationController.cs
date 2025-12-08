@@ -629,8 +629,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Filter out users whose nations community prevents them from seeing the document based on releasability.
             eligibleUsers = eligibleUsers.Where(user =>
-                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
-                revision.Releasability.Nations.Contains(user.Nationality));
+                revision.Releasability.Communities.Any(community => user.TryGetDefaultDelegation().Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.TryGetDefaultDelegation()));
 
             // Filter out users who would already be able to collaborate (they are from same nation and in the group).
             return eligibleUsers.Where(user =>
@@ -654,8 +654,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Filter out users whose nations community prevents them from seeing the document based on releasability.
             eligibleUsers = eligibleUsers.Where(user =>
-                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
-                revision.Releasability.Nations.Contains(user.Nationality));
+                revision.Releasability.Communities.Any(community => user.TryGetDefaultDelegation().Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.TryGetDefaultDelegation()));
 
             // Filter out users who would already be able to collaborate (they are from same nation and in the group).
             return eligibleUsers.Where(user =>
@@ -676,8 +676,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Filter out users whose nations community prevents them from seeing the document based on releasability.
             eligibleUsers = eligibleUsers.Where(user =>
-                revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
-                revision.Releasability.Nations.Contains(user.Nationality));
+                revision.Releasability.Communities.Any(community => user.TryGetDefaultDelegation().Communities.Contains(community)) ||
+                revision.Releasability.Nations.Contains(user.TryGetDefaultDelegation()));
 
             // Filter out the current user.
             return eligibleUsers.Where(user => user.Id != GetCurrentUser().Id);

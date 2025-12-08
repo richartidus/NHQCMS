@@ -14,6 +14,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         Statuses? Status { get; set; }
 
         /// <summary>
+        /// Gets or sets the delegation the user represents.
+        /// </summary>
+        int? DelegationId { get; set; }
+
+        /// <summary>
         /// Gets or sets the Status of the user within their primary status (e.g. Military, Civilian).
         /// </summary>
         SubStatuses? SubStatus { get; set; }
@@ -42,6 +47,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the NATO Grade ID of the users NATO grade.
         /// </summary>
         int? NatoGradeId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the users  nationality.
+        /// </summary>
+        int NationId { get; set; }
 
         /// <summary>
         /// Gets or sets the Users last name.

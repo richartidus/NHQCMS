@@ -622,8 +622,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
                 mockWorkflow.Workflow.Activate(accountGroupManager.User, AccountRole.User);
                 Assert.Fail($"{nameof(InvalidAccountStatusException)} not thrown.");
             }
-            catch (InvalidAccountStatusException)
+            catch (InvalidAccountStatusException e)
             {
+                var msg = e.Message;
+                var stop = true;
             }
         }
 

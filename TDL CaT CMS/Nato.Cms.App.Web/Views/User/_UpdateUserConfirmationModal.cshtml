@@ -1,0 +1,369 @@
+﻿@using Newtonsoft.Json;
+
+@model Nato.Cms.App.Web.Models.Users.UpdateUserConfirmationViewModel
+
+@{
+    List<int> HodAccountIds;
+
+    string JsonHodAccountIds = string.Empty;
+}
+
+@if (Model.CandidateHods.Count == 0)
+{
+    <div class="alert alert-info" role="alert">
+        <span class="glyphicon glyphicon-info-sign"></span>
+        Please confirm that the following information is correct
+    </div>
+}
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.WorkingEntity, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.WorkingEntity)
+                    </p>
+                </div>
+            </div>
+        </div>
+        @if (Model.WorkingEntity == "National" || Model.WorkingEntity == "Industry")
+        {
+            <div class="form-horizontal">
+                <div class="form-group compact">
+                    @Html.LabelFor(m => m.Delegation, new { @class = "control-label col-sm-6" })
+                    <div class="col-sm-6 filled">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(m => m.Delegation)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (Model.WorkingEntity != "Industry")
+        {
+            <div class="form-horizontal">
+                <div class="form-group compact">
+                    @Html.LabelFor(m => m.SubStatus, new { @class = "control-label col-sm-6" })
+                    <div class="col-sm-6 filled">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(m => m.SubStatus)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (Model.SubStatus == "Military")
+        {
+            <div class="form-horizontal">
+                <div class="form-group compact">
+                    @Html.LabelFor(m => m.MilitaryService, new { @class = "control-label col-sm-6" })
+                    <div class="col-sm-6 filled">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(m => m.MilitaryService)
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="form-group compact">
+                    @Html.LabelFor(m => m.Rank, new { @class = "control-label col-sm-6" })
+                    <div class="col-sm-6 filled">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(m => m.Rank)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (Model.WorkingEntity == "Industry" || Model.SubStatus == "Civilian")
+        {
+            <div class="form-horizontal">
+                <div class="form-group compact">
+                    @Html.LabelFor(m => m.Title, new { @class = "control-label col-sm-6" })
+                    <div class="col-sm-6 filled">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(m => m.Title)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.LastName, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.LastName)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.FirstName, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.FirstName)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.Nationality, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.Nationality)
+                    </p>
+                </div>
+            </div>
+        </div>
+        @if (Model.WorkingEntity == "NATO")
+        {
+            <div class="form-horizontal">
+                <div class="form-group compact">
+                    @Html.LabelFor(m => m.NatoOrganisation, new { @class = "control-label col-sm-6" })
+                    <div class="col-sm-6 filled">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(m => m.NatoOrganisation)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            if (Model.NatoOrganisation == "NHQC3S")
+            {
+                <div class="form-horizontal">
+                    <div class="form-group compact">
+                        @Html.LabelFor(m => m.SupportStaff, new { @class = "control-label col-sm-6" })
+                        <div class="col-sm-6 filled">
+                            <p class="form-control-static">
+                                @Html.DisplayFor(m => m.SupportStaff)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="form-horizontal">
+                <div class="form-group compact">
+                    @Html.LabelFor(m => m.Organisation, new { @class = "control-label col-sm-6" })
+                    <div class="col-sm-6 filled">
+                        <p class="form-control-static">
+                            @Html.DisplayFor(m => m.Organisation)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.Position, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.Position)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.EmailAddress, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.EmailAddress)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.AdditionalEmailAddress, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.AdditionalEmailAddress)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.NsnDsn, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.NsnDsn)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.Phone, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.Phone)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.Fax, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.Fax)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.AddressLine1, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.AddressLine1)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.AddressLine2, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.AddressLine2)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.AddressLine3, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.AddressLine3)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.City, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.City)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.State, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.State)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.ZipCode, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.ZipCode)
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group compact">
+                @Html.LabelFor(m => m.Country, new { @class = "control-label col-sm-6" })
+                <div class="col-sm-6 filled">
+                    <p class="form-control-static">
+                        @Html.DisplayFor(m => m.Country)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@if (Model.ShowDelegationChangeWarning)
+{
+
+    if (Model.CandidateHods.Count > 0)
+    {
+        <div class="alert alert-info below" role="alert">
+            <span class="glyphicon glyphicon-alert"></span>
+            You are requesting a change of Delegation from @Model.ExistingDelegation to @Model.Delegation for @Model.LastName, @Model.FirstName.<br />
+            Please nominate a @Model.ExistingDelegation Head of Delegation for the following Groups:
+        </div>
+
+        <div class="row" id="candidate-hods">
+            <div class="col-md-8">
+
+                @{
+                    HodAccountIds = Model.CandidateHods.Select(account => account.AccountId).ToList<int>();
+
+                    JsonHodAccountIds = JsonConvert.SerializeObject(HodAccountIds);
+                }
+
+                @foreach (Nato.Cms.App.Web.Models.Accounts.NominateHodViewModel candidates in Model.CandidateHods)
+                {
+                    Html.RenderPartial("_NominateHod", candidates);
+                }
+            </div>
+        </div>
+
+        <div class="toast" id="nominate-toast">
+            <div class="toast-button">
+                <button type="button" class="close" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="toast-body">
+                <strong><span id="nominate-toast-result"></span></strong> - <span id="nominate-toast-message"></span>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+
+            $(document).ready(function () {
+                nominateHodRequestHelper.initialiseForm(@JsonHodAccountIds);
+            });
+
+            /// <summary>Gets the modal contents.</summary>
+            function nominateHodRequest(event) {
+
+                nominateHodRequestHelper.setupRequest(event.data);
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("NominateHod", "Account")',
+                    data: nominateHodRequestHelper.payload,
+                    success: function (data) {
+                        nominateHodRequestHelper.onAjaxSuccess(data);
+                    },
+                    error: function (data) {
+                        nominateHodRequestHelper.onAjaxError(data);
+                    }
+                });
+            };
+
+        </script>
+    }
+    else
+    {
+        <div class="alert alert-warning below" role="alert">
+            <span class="glyphicon glyphicon-warning-sign"></span>
+            You are requesting a change of Delegation from @Model.ExistingDelegation to @Model.Delegation for @Model.LastName, @Model.FirstName. This will result in their current Group Accounts (@Model.GroupAccounts)
+            being deleted and replacement Group Accounts under the @Model.Delegation Delegation being submitted for authorisation/approval. In addition, any documents checked out by @Model.LastName, @Model.FirstName will be forcibly checked-in.
+        </div>
+    }
+}
+

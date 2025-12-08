@@ -106,9 +106,9 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         private readonly IArchivedUserDetailsService _archivedUserDetailsService;
 
         /// <summary>
-        /// Pipeline to the <see cref="IDeleteUserBackgroundTaskService"/>.
+        /// Pipeline to the <see cref="IUserBackgroundTaskService"/>.
         /// </summary>
-        private readonly IDeleteUserBackgroundTaskService _deleteUserBackgroundTaskService;
+        private readonly IUserBackgroundTaskService _userBackgroundTaskService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserService"/> class.
@@ -128,7 +128,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
         /// <param name="meetingAttendeeService">Service for interaction with <see cref="Meeting.Attendees"/> entities.</param>
         /// <param name="archivedUserDetailsService">Service for interaction with <see cref="ArchivedUserDetails"/> entities.</param>
         /// <param name="deleteUserBuilderFactory">Factory for returning <see cref="IDeleteUserRequest"/>s.</param>
-        /// <param name="deleteUserBackgroundTaskService"> the injected <see cref="IDeleteUserBackgroundTaskService"/>.</param>
+        /// <param name="userBackgroundTaskService"> the injected <see cref="IUserBackgroundTaskService"/>.</param>
         public DeleteUserService(
             UnitOfWork unitOfWork,
             IImsDocumentService imsDocumentService,
@@ -145,7 +145,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
             IMeetingAttendeeService meetingAttendeeService,
             IArchivedUserDetailsService archivedUserDetailsService,
             IDeleteUserBuilderFactory deleteUserBuilderFactory,
-            IDeleteUserBackgroundTaskService deleteUserBackgroundTaskService)
+            IUserBackgroundTaskService userBackgroundTaskService)
         {
             _unitOfWork = unitOfWork
                 ?? throw new ArgumentNullException(nameof(unitOfWork), "Cnanot be null");
@@ -177,9 +177,8 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser
                 ?? throw new ArgumentNullException(nameof(archivedUserDetailsService), "Cannot be null");
             _deleteUserBuilderFactory = deleteUserBuilderFactory
                 ?? throw new ArgumentNullException(nameof(deleteUserBuilderFactory), "Cannot be null");
-            _deleteUserBackgroundTaskService = deleteUserBackgroundTaskService
-                ?? throw new ArgumentNullException(nameof(deleteUserBackgroundTaskService), "Cannot be null");
-
+            _userBackgroundTaskService = userBackgroundTaskService
+                ?? throw new ArgumentNullException(nameof(userBackgroundTaskService), "Cannot be null");
         }
 
         /// <summary>

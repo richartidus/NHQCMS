@@ -1,11 +1,16 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.App.Web.Models.Users;
+using Nato.Cms.App.Web.Services.ListBuilderService;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.BackgroundTasks;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -18,6 +23,7 @@ namespace Nato.Cms.App.Web.Tests.Models
     [TestClass]
     public class AccessRequestViewModelBuilderTests
     {
+
         /// <summary>
         /// Ensures that the constructor throws if a null <see cref="UnitOfWork"/> is provided.
         /// </summary>
@@ -26,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             try
             {
-                new AccessRequestViewModelBuilder(null, null, null);
+                new AccessRequestViewModelBuilder(null, null, null,null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -144,25 +150,6 @@ namespace Nato.Cms.App.Web.Tests.Models
 
         /// <summary>
         /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
-        /// <see cref="CommonUserViewModelProperties.Countries"/> property.
-        /// </summary>
-        [TestMethod]
-        public void Build_ValidBuilderState_PopulatesCountriesSelectList()
-        {
-            var builder = GetBuilderWithMockedUnitOfWork();
-            builder.SetViewModel(new AccessRequestViewModel());
-            var viewModel = builder.Build();
-
-            CollectionAssert.Contains(
-                viewModel.Countries.Select(item => item.Value).ToList(),
-                NationModels.GetValidNation().Id.ToString());
-            CollectionAssert.Contains(
-                viewModel.Countries.Select(selectListItem => selectListItem.Text).ToList(),
-                NationModels.GetValidNation().Name);
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
         /// <see cref="AccessRequestViewModel.OfficeSymbols"/> property.
         /// </summary>
         [TestMethod]
@@ -254,25 +241,6 @@ namespace Nato.Cms.App.Web.Tests.Models
         }
 
         /// <summary>
-        /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
-        /// <see cref="AccessRequestViewModel.Nationalities"/> property.
-        /// </summary>
-        [TestMethod]
-        public void Build_ValidBuilderState_PopulatesNationalitiesList()
-        {
-            var builder = GetBuilderWithMockedUnitOfWork();
-            builder.SetViewModel(new AccessRequestViewModel());
-            var viewModel = builder.Build();
-
-            CollectionAssert.Contains(
-                viewModel.Nationalities.Select(item => item.Value).ToList(),
-                NationModels.GetValidNation().Id.ToString());
-            CollectionAssert.Contains(
-                viewModel.Nationalities.Select(selectListItem => selectListItem.Text).ToList(),
-                NationModels.GetValidNation().Name);
-        }
-
-        /// <summary>
         /// Creates a new instance of <see cref="AccessRequestViewModelBuilder"/> using a
         /// mocked <see cref="UnitOfWork"/>.
         /// </summary>
@@ -281,7 +249,6 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
@@ -289,7 +256,7 @@ namespace Nato.Cms.App.Web.Tests.Models
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockMilitaryServiceSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockCommunitySetup().Object);
 
-            return new AccessRequestViewModelBuilder(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>());
+            return new AccessRequestViewModelBuilder(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>(), MockObject.Get<PermissionChecker>(), MockObject.Get<IListBuilderService>());
         }
     }
 }

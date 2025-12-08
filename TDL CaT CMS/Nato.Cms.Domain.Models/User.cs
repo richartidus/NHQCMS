@@ -785,7 +785,7 @@ namespace Nato.Cms.Domain.Models
             {
                 if (MultinationalOrganisation == null)
                 {
-                    // Default to Nationality. Safety net to stop this method from breaking the application where users have not set their Delegation
+                    // Safety net to stop this method from breaking the application where users have not set their Delegation
                     participatingEntity = Delegation != null ? Delegation : Nationality;
                 }
                 else
@@ -870,17 +870,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Returns a boolean value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>.
+        /// Gets a value as to whether a user's <see cref="Status"/> is set to <see cref="Statuses.NATO"/>.
         /// </summary>
+        /// <returns>A boolean</returns>
         public bool IsNato()
         {
             return Status == Statuses.NATO;
         }
-
-        /// <summary>
-        /// Gets a default value for <see cref="Delegation"/>.
-        /// </summary>
-        /// <returns>Returns a <see cref="User"/>'s nationality where their delegation is not set.</returns>
-        public Nation DefaultDelegation => Delegation == null ? Nationality : Delegation;
     }
 }

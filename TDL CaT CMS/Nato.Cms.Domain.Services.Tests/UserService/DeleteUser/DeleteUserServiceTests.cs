@@ -107,9 +107,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
         private Mock<IArchivedUserDetailsService> _mockArchivedUserDetailsService;
 
         /// <summary>
-        /// Mock <see cref="IDeleteUserBackgroundTaskService"/> for use in tests.
+        /// Mock <see cref="IUserBackgroundTaskService"/> for use in tests.
         /// </summary>
-        private Mock<IDeleteUserBackgroundTaskService> _mockDeleteUserBackgroundTaskService;
+        private Mock<IUserBackgroundTaskService> _mockUserBackgroundTaskService;
 
         /// <summary>
         /// Initializes the tests.
@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
             _mockMeetingAttendeeService = new Mock<IMeetingAttendeeService>();
             _mockArchivedUserDetailsService = new Mock<IArchivedUserDetailsService>();
             _mockDeleteUserBuilderFactory = new Mock<IDeleteUserBuilderFactory>();
-            _mockDeleteUserBackgroundTaskService = new Mock<IDeleteUserBackgroundTaskService>();
+            _mockUserBackgroundTaskService = new Mock<IUserBackgroundTaskService>();
 
             var mockReviewLineRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<DgwmWorkflowReviewLine>, DgwmWorkflowReviewLine>(new List<DgwmWorkflowReviewLine>()
             {
@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -200,7 +200,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -233,7 +233,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -266,7 +266,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -299,7 +299,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -332,7 +332,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -365,7 +365,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -398,7 +398,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -431,7 +431,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -464,7 +464,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -497,7 +497,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -530,7 +530,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -563,7 +563,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     null,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -596,7 +596,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     null,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -629,7 +629,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     null,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown");
             }
             catch (ArgumentNullException ex)
@@ -857,7 +857,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser
                     _mockMeetingAttendeeService.Object,
                     _mockArchivedUserDetailsService.Object,
                     _mockDeleteUserBuilderFactory.Object,
-                    _mockDeleteUserBackgroundTaskService.Object);
+                    _mockUserBackgroundTaskService.Object);
         }
     }
 }

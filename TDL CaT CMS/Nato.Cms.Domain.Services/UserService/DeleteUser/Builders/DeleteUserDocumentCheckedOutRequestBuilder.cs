@@ -23,6 +23,11 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         private readonly IDocumentService _documentService;
 
         /// <summary>
+        /// Pipeline to the <see cref="IUserBackgroundTaskService"/>.
+        /// </summary>
+        private readonly IUserBackgroundTaskService _userBackgroundTaskService;
+
+        /// <summary>
         /// The <see cref="User"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.
         /// </summary>
         private User _user;
@@ -33,26 +38,21 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
         private BackgroundTaskState _backgroundTaskState;
 
         /// <summary>
-        /// The <see cref="DeleteUserBackgroundTask"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.
+        /// The <see cref="UserBackgroundTask"/> to build the <see cref="DeleteUserDocumentCheckedOutRequest"/> for.
         /// </summary>
-        private DeleteUserBackgroundTask _deleteUserBackgroundTask;
-
-        /// <summary>
-        /// Pipeline to the <see cref="IDeleteUserBackgroundTaskService"/>.
-        /// </summary>
-        private readonly IDeleteUserBackgroundTaskService _deleteUserBackgroundTaskService;
+        private UserBackgroundTask _deleteUserBackgroundTask;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentCheckedOutRequestBuilder"/> class.
         /// </summary>
         /// <param name="documentService">Service for interaction with <see cref="Document"/> entities.</param>
-        /// <param name="deleteUserBackgroundTaskService">The injected <see cref="IDeleteUserBackgroundTaskService"/>.</param>
-        public DeleteUserDocumentCheckedOutRequestBuilder(IDocumentService documentService, IDeleteUserBackgroundTaskService deleteUserBackgroundTaskService)
+        /// <param name="userBackgroundTaskService">The injected <see cref="IUserBackgroundTaskService"/>.</param>
+        public DeleteUserDocumentCheckedOutRequestBuilder(IDocumentService documentService, IUserBackgroundTaskService userBackgroundTaskService)
         {
             _documentService = documentService
                 ?? throw new ArgumentNullException(nameof(documentService), "Cannot be null");
-            _deleteUserBackgroundTaskService = deleteUserBackgroundTaskService
-                ?? throw new ArgumentNullException(nameof(deleteUserBackgroundTaskService), "Cannot be null");
+            _userBackgroundTaskService = userBackgroundTaskService
+                ?? throw new ArgumentNullException(nameof(userBackgroundTaskService), "Cannot be null");
         }
 
         /// <summary>
@@ -81,29 +81,29 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Builders
             return new DeleteUserDocumentCheckedOutRequest()
             {
                 UserId = _user.Id,
-                DeleteUserBackgroundTask = GetDeleteUserBackgroundTask()
+                UserBackgroundTask = GetUserBackgroundTask()
             };
         }
 
         /// <summary>
-        /// Method for getting the <see cref="DeleteUserBackgroundTask"/> associated with the <see cref="User"/> pending deletion.
+        /// Method for getting the <see cref="UserBackgroundTask"/> associated with the <see cref="User"/> pending deletion.
         /// </summary>
-        /// <returns>A <see cref="DeleteUserBackgroundTask"/>.</returns>
-        private DeleteUserBackgroundTask GetDeleteUserBackgroundTask()
+        /// <returns>A <see cref="UserBackgroundTask"/>.</returns>
+        private UserBackgroundTask GetUserBackgroundTask()
         {
-            var backgroundTask = default(DeleteUserBackgroundTask);
+            var backgroundTask = default(UserBackgroundTask);
 
             // We should definitely have a Delete User Background Task at this point. If we can't find it, we'll wait for hangfire to finish creating it.
-            if (_deleteUserBackgroundTaskService.HasActiveBackgroundTask(_user) != true)
+            if (_userBackgroundTaskService.HasActiveBackgroundTask(_user) != true)
             {
                 while (backgroundTask == null)
                 {
-                    backgroundTask = _deleteUserBackgroundTaskService.GetBackgroundTaskForUserPendingDeletion(_user);
+                    backgroundTask = _userBackgroundTaskService.GetBackgroundTaskForUser(_user);
                 }
             }
             else
             {
-                backgroundTask = _deleteUserBackgroundTaskService.GetBackgroundTaskForUserPendingDeletion(_user);
+                backgroundTask = _userBackgroundTaskService.GetBackgroundTaskForUser(_user);
             }
 
             return backgroundTask;

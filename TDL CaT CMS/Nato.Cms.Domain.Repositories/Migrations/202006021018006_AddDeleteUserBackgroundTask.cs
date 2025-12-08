@@ -9,7 +9,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         public override void Up()
         {
             CreateTable(
-                "dbo.DeleteUserBackgroundTask",
+                "dbo.UserBackgroundTask",
                 c => new
                     {
                         Id = c.Int(nullable: false, identity: true),
@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.UserPendingDeletionId);
             
             CreateTable(
-                "dbo.DeleteUserDocumentCheckedOutRecord",
+                "dbo.UserDocumentCheckedOutRecord",
                 c => new
                     {
                         Id = c.Int(nullable: false, identity: true),
@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.Document", t => t.CheckedOutDocumentId, cascadeDelete: true)
-                .ForeignKey("dbo.DeleteUserBackgroundTask", t => t.DeleteUserBackgroundTaskId, cascadeDelete: true)
+                .ForeignKey("dbo.UserBackgroundTask", t => t.DeleteUserBackgroundTaskId, cascadeDelete: true)
                 .Index(t => t.DeleteUserBackgroundTaskId)
                 .Index(t => t.CheckedOutDocumentId);
             
@@ -43,16 +43,16 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         public override void Down()
         {
-            DropForeignKey("dbo.DeleteUserBackgroundTask", "UserPendingDeletionId", "dbo.User");
-            DropForeignKey("dbo.DeleteUserBackgroundTask", "OwnerId", "dbo.User");
-            DropForeignKey("dbo.DeleteUserDocumentCheckedOutRecord", "DeleteUserBackgroundTaskId", "dbo.DeleteUserBackgroundTask");
-            DropForeignKey("dbo.DeleteUserDocumentCheckedOutRecord", "CheckedOutDocumentId", "dbo.Document");
-            DropIndex("dbo.DeleteUserDocumentCheckedOutRecord", new[] { "CheckedOutDocumentId" });
-            DropIndex("dbo.DeleteUserDocumentCheckedOutRecord", new[] { "DeleteUserBackgroundTaskId" });
-            DropIndex("dbo.DeleteUserBackgroundTask", new[] { "UserPendingDeletionId" });
-            DropIndex("dbo.DeleteUserBackgroundTask", new[] { "OwnerId" });
-            DropTable("dbo.DeleteUserDocumentCheckedOutRecord");
-            DropTable("dbo.DeleteUserBackgroundTask");
+            DropForeignKey("dbo.UserBackgroundTask", "UserAwaitingTaskId", "dbo.User");
+            DropForeignKey("dbo.UserBackgroundTask", "OwnerId", "dbo.User");
+            DropForeignKey("dbo.UserDocumentCheckedOutRecord", "UserBackgroundTaskId", "dbo.UserBackgroundTask");
+            DropForeignKey("dbo.UserDocumentCheckedOutRecord", "CheckedOutDocumentId", "dbo.Document");
+            DropIndex("dbo.UserDocumentCheckedOutRecord", new[] { "CheckedOutDocumentId" });
+            DropIndex("dbo.UserDocumentCheckedOutRecord", new[] { "UserBackgroundTaskId" });
+            DropIndex("dbo.UserBackgroundTask", new[] { "UserAwaitingTaskId" });
+            DropIndex("dbo.UserBackgroundTask", new[] { "OwnerId" });
+            DropTable("dbo.UserDocumentCheckedOutRecord");
+            DropTable("dbo.UserBackgroundTask");
         }
     }
 }

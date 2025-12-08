@@ -667,4 +667,64 @@ input[type=file] {
 .btn-warning.disabled {
     color: #fff5e7;
 }
+.form-group.compact {
+    margin: 0 0 7px 0;
+}
+.modal-dialog#confirm-user-details-modal {
+    width: 75%;
+}
+#confirm-user-details-modal .control-label {
+    padding-top: 0;
+}
+#confirm-user-details-modal .form-control-static {
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+#confirm-user-details-modal .filled {
+    min-height: 20px;
+    background-color: #f2f2f2;
+}
+#confirm-user-details-modal .alert.below {
+    margin: 13px 0 0 0;
+}
+#candidate-hods .control-label {
+    padding-top: 7px;
+    padding-bottom: 7px;
+}
+#candidate-hods .form-group {
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+#candidate-hods .form-control {
+    padding: 0;
+}
+.form-footer {
+    padding: 15px;
+    text-align: right;
+    border-top: 1px solid #e5e5e5;
+}
+
+.toast {
+    position: fixed;
+    top: 60%;
+    right: 50%;
+    min-width: 200px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1050;
+}
+.toast .close {
+    float: none;
+    font-size: 20px;
+}
+.toast .toast-button {
+    padding: 5px;
+    text-align: right;
+}
+.toast .toast-body {
+    padding: 0 15px 15px 15px;
+}
+
 

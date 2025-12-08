@@ -250,6 +250,22 @@
     <Compile Include="Migrations\202402231049067_AddDelegationToUser.designer.cs">
       <DependentUpon>202402231049067_AddDelegationToUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202409240946577_RenameDeleteUserBackgroundTask.cs" />
+    <Compile Include="Migrations\202409240946577_RenameDeleteUserBackgroundTask.Designer.cs">
+      <DependentUpon>202409240946577_RenameDeleteUserBackgroundTask.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202409241049474_RenameBackgroundTaskColumns.cs" />
+    <Compile Include="Migrations\202409241049474_RenameBackgroundTaskColumns.Designer.cs">
+      <DependentUpon>202409241049474_RenameBackgroundTaskColumns.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202409261051081_UpdateBackgroundTaskKeysindexes.cs" />
+    <Compile Include="Migrations\202409261051081_UpdateBackgroundTaskKeysindexes.Designer.cs">
+      <DependentUpon>202409261051081_UpdateBackgroundTaskKeysindexes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202411051236597_ReconfigureCascadeOnUserBackgroundTask.cs" />
+    <Compile Include="Migrations\202411051236597_ReconfigureCascadeOnUserBackgroundTask.Designer.cs">
+      <DependentUpon>202411051236597_ReconfigureCascadeOnUserBackgroundTask.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -285,8 +301,8 @@
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\AdditionalAccountRoleMap.cs" />
     <Compile Include="ModelMapping\ArchivedUserDetailsMap.cs" />
-    <Compile Include="ModelMapping\BackgroundTasks\DeleteUserBackgroundTaskMap.cs" />
-    <Compile Include="ModelMapping\BackgroundTasks\DeleteUserDocumentCheckedOutRecordMap.cs" />
+    <Compile Include="ModelMapping\BackgroundTasks\UserBackgroundTaskMap.cs" />
+    <Compile Include="ModelMapping\BackgroundTasks\UserDocumentCheckedOutRecordMap.cs" />
     <Compile Include="ModelMapping\DistributionLists\DistributionListMap.cs" />
     <Compile Include="ModelMapping\Ac322DocumentAttachments\Ac322DocumentAttachmentMap.cs" />
     <Compile Include="ModelMapping\DocumentActionCommentMap.cs" />
@@ -526,6 +542,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202402231049067_AddDelegationToUser.resx">
       <DependentUpon>202402231049067_AddDelegationToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202409240946577_RenameDeleteUserBackgroundTask.resx">
+      <DependentUpon>202409240946577_RenameDeleteUserBackgroundTask.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202409241049474_RenameBackgroundTaskColumns.resx">
+      <DependentUpon>202409241049474_RenameBackgroundTaskColumns.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202409261051081_UpdateBackgroundTaskKeysindexes.resx">
+      <DependentUpon>202409261051081_UpdateBackgroundTaskKeysindexes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411051236597_ReconfigureCascadeOnUserBackgroundTask.resx">
+      <DependentUpon>202411051236597_ReconfigureCascadeOnUserBackgroundTask.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

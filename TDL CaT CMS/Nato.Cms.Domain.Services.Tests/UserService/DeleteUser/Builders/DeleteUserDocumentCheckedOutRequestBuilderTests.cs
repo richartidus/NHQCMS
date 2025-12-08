@@ -26,9 +26,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         private Mock<IDocumentService> _mockDocumentService;
 
         /// <summary>
-        /// Mock <see cref="IDeleteUserBackgroundTaskService"/> for use in tests.
+        /// Mock <see cref="IUserBackgroundTaskService"/> for use in tests.
         /// </summary>
-        private Mock<IDeleteUserBackgroundTaskService> _mockDeleteUserBackgroundTaskService;
+        private Mock<IUserBackgroundTaskService> _mockDeleteUserBackgroundTaskService;
 
         /// <summary>
         /// A <see cref="User"/> with <see cref="Document"/>(s) checked out to them for use in tests.
@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         public void Intialise()
         {
             _mockDocumentService = new Mock<IDocumentService>();
-            _mockDeleteUserBackgroundTaskService = new Mock<IDeleteUserBackgroundTaskService>();
+            _mockDeleteUserBackgroundTaskService = new Mock<IUserBackgroundTaskService>();
             _checkOutUser = UserModels.GetValidUserWithAccount(5);
             var documents = new List<Document>()
             {
@@ -112,10 +112,10 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         [TestMethod]
         public void Build_GivenUserThatHasDocumentsCheckedOut_ReturnsInvalidModel()
         {
-            var backgroundTask = new Models.BackgroundTasks.DeleteUserBackgroundTask();
-            backgroundTask.CheckedOutDocuments.Add(new DeleteUserDocumentCheckedOutRecord());
+            var backgroundTask = new Models.BackgroundTasks.UserBackgroundTask();
+            backgroundTask.CheckedOutDocuments.Add(new UserDocumentCheckedOutRecord());
             _mockDeleteUserBackgroundTaskService.Setup(s => s.HasActiveBackgroundTask(_checkOutUser)).Returns(true);
-            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUserPendingDeletion(_checkOutUser)).Returns(backgroundTask);
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUser(_checkOutUser)).Returns(backgroundTask);
 
             var builder = GetInstantiatedBuilder();
             var model = builder
@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService.DeleteUser.Builders
         public void Build_GivenUserThatHasNoDocumentsCheckedOut_ReturnsValidModel()
         {
             _mockDeleteUserBackgroundTaskService.Setup(s => s.HasActiveBackgroundTask(UserModels.GetValidUserWithAccount(2))).Returns(true);
-            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUserPendingDeletion(UserModels.GetValidUserWithAccount(2))).Returns(new Models.BackgroundTasks.DeleteUserBackgroundTask());
+            _mockDeleteUserBackgroundTaskService.Setup(s => s.GetBackgroundTaskForUser(UserModels.GetValidUserWithAccount(2))).Returns(new Models.BackgroundTasks.UserBackgroundTask());
 
             var builder = GetInstantiatedBuilder();
             var model = builder

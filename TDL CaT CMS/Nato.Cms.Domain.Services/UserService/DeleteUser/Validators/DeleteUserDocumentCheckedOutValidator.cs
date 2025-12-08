@@ -18,20 +18,21 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         private readonly IDocumentService _documentService;
 
         /// <summary>
-        /// Pipeline to the <see cref="IDeleteUserBackgroundTaskService"/>.
+        /// Pipeline to the <see cref="IUserBackgroundTaskService"/>.
         /// </summary>
-        private readonly IDeleteUserBackgroundTaskService _deleteUserBackgroundTaskService;
+        private readonly IUserBackgroundTaskService _userBackgroundTaskService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DeleteUserDocumentCheckedOutValidator"/> class.
         /// </summary>
         /// <param name="documentService">The <see cref="IDocumentService"/> to find out what <see cref="Document"/>(s) are checked out to the <see cref="User"/>.</param>
-        public DeleteUserDocumentCheckedOutValidator(IDocumentService documentService, IDeleteUserBackgroundTaskService deleteUserBackgroundTaskService)
+        /// <param name="userBackgroundTaskService">The <see cref="IUserBackgroundTaskService"/> for the <see cref="User"/> being deleted.</param>
+        public DeleteUserDocumentCheckedOutValidator(IDocumentService documentService, IUserBackgroundTaskService userBackgroundTaskService)
         {
             _documentService = documentService
                 ?? throw new ArgumentNullException(nameof(documentService), "Cannot be null");
-            _deleteUserBackgroundTaskService = deleteUserBackgroundTaskService
-                ?? throw new ArgumentNullException(nameof(deleteUserBackgroundTaskService), "Cannot be null");
+            _userBackgroundTaskService = userBackgroundTaskService
+                ?? throw new ArgumentNullException(nameof(userBackgroundTaskService), "Cannot be null");
         }
 
         /// <summary>
@@ -41,7 +42,7 @@ namespace Nato.Cms.Domain.Services.UserService.DeleteUser.Validators
         /// <returns>True if the <see cref="User"/> has no <see cref="Document"/>(s) checked out to them.</returns>
         public override bool CanBeDeleted(User user)
         {
-            return _deleteUserBackgroundTaskService.GetBackgroundTaskForUserPendingDeletion(user).CheckedOutDocuments.Any() == false;
+            return _userBackgroundTaskService.GetBackgroundTaskForUser(user).CheckedOutDocuments.Where(d => d.Archived == false).Any() == false;
         }
     }
 }

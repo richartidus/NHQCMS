@@ -1,4 +1,6 @@
-﻿@model Nato.Cms.App.Web.Models.Users.UserDetailsInfoViewModel
+﻿@using Nato.Cms.Domain.Models.Enums
+
+@model Nato.Cms.App.Web.Models.Users.UserDetailsInfoViewModel
 
 <div class="col-md-4">
     <h3>Personal</h3>
@@ -10,6 +12,14 @@
                     <td>@Html.DisplayNameFor(model => model.Status)</td>
                     <td>@Html.DisplayFor(model => model.Status)</td>
                 </tr>
+
+                @if (Model.Status == Statuses.National || Model.Status == Statuses.Industry)
+                {
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.DelegationName)</td>
+                        <td>@Html.DisplayFor(model => model.DelegationName)</td>
+                    </tr>
+                }
 
                 @if (Model.Status != Nato.Cms.Domain.Models.Enums.Statuses.Industry)
                 {

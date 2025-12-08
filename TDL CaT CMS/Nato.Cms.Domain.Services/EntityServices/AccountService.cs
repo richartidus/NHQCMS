@@ -105,18 +105,84 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     DeleteAccount(accountToDelete);
                     userAccount.Role = AccountRole.HeadOfDelegation;
                     UnitOfWork.GetRepository<Account>().Save(userAccount);
-
                     NotifyUserOfAccountRoleChange(userAccount, outgoingUser, AccountRole.HeadOfDelegation);
 
                     var accountsToNotify = UnitOfWork.GetRepository<Account>()
-                        .Get(account => account.Group.Id == userAccount.Group.Id
-                            && (account.User.Nationality.Id == userAccount.User.Nationality.Id
-                            || (account.User.Nationality.Id != userAccount.User.Nationality.Id
-                                && account.Role == AccountRole.GroupManager)));
+                        .Get(account => account.Group.Id == userAccount.Group.Id)
+                        .ToList()
+                        .Where(account => account.User.TryGetDefaultDelegation() == userAccount.User.TryGetDefaultDelegation() || account.Role == AccountRole.GroupManager);
 
                     foreach (var recipient in accountsToNotify)
                     {
                         NotifyUsersOfHodChange(recipient, outgoingUser, userAccount.User);
+                    }
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
+        }
+
+        /// <inheritdoc/>
+        public void SafeSilentDelete(Account accountToDelete)
+        {
+            if (accountToDelete == null)
+            {
+                throw new ArgumentNullException(nameof(accountToDelete), $"");
+            }
+
+            if (!IsLastHodOfParticipatingEntity(accountToDelete))
+            {
+                using (var transaction = UnitOfWork.GetRepository<Account>().BeginTransaction())
+                {
+                    try
+                    {
+                        DeleteAccount(accountToDelete);
+
+                        transaction.Commit();
+                    }
+                    catch (Exception)
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Assign a new <see cref="AccountRole.HeadOfDelegation"/> for the participating entity.
+        /// </summary>
+        /// <param name="actioningHodAccountId">The identifier for the <see cref="Account"/> actioning this operation.</param>
+        /// <param name="nominatedHodAccountId">The identifier for the <see cref="Account"/> being assigned <see cref="AccountRole.HeadOfDelegation"/>.</param>
+        public void AssignHod(int actioningHodAccountId, int nominatedHodAccountId)
+        {
+            var actioningHod = UnitOfWork.GetRepository<Account>().Get(actioningHodAccountId);
+            var nominatedHod = UnitOfWork.GetRepository<Account>().Get(nominatedHodAccountId);
+            ValidateNewHod(actioningHod, nominatedHod);
+
+            using (var transaction = UnitOfWork.GetRepository<Account>().BeginTransaction())
+            {
+                try
+                {
+                    var actioningUser = actioningHod.User;
+                    nominatedHod.Role = AccountRole.HeadOfDelegation;
+                    UnitOfWork.GetRepository<Account>().Save(nominatedHod);
+
+                    NotifyUserOfAccountRoleChange(nominatedHod, actioningUser, AccountRole.HeadOfDelegation);
+
+                    var accountsToNotify = UnitOfWork.GetRepository<Account>()
+                        .Get(account => account.Group.Id == nominatedHod.Group.Id)
+                        .ToList()
+                        .Where(account => account.User.TryGetDefaultDelegation() == nominatedHod.User.TryGetDefaultDelegation() || account.Role == AccountRole.GroupManager);
+
+                    foreach (var recipient in accountsToNotify)
+                    {
+                        NotifyUsersOfHodChange(recipient, actioningUser, nominatedHod.User);
                     }
 
                     transaction.Commit();

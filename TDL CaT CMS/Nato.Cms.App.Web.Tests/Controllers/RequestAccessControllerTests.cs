@@ -19,6 +19,7 @@ using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
+using Nato.Cms.App.Web.Services.ListBuilderService;
 
 namespace Nato.Cms.App.Web.Tests.Controllers
 {
@@ -186,7 +187,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 MockObject.Get<ISupportStaffService>(),
                 MockObject.Get<IMultinationalOrganisationService>(),
                 MockObject.Get<INatoBodyService>(),
-                MockObject.Get<PermissionChecker>());
+                MockObject.Get<PermissionChecker>(),
+                MockObject.Get<IListBuilderService>());
 
             return controller;
         }

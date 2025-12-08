@@ -1,14 +1,22 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Accounts;
+using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -92,6 +100,88 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="Account"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Account"/> to delete.</param>
+        /// <returns>Don't know yet</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireCurrentOrSuperUserOrGroupManagePermission(
+            nameof(DeleteAccountViewModel.AccountId), ResolverIdSource.AccountId)]
+        public ActionResult SilentDelete(DeleteAccountViewModel viewModel)
+        {
+            ActionResult result = RedirectToAction("Details", "User", new { id = viewModel.UserId });
+
+            // Get the user the account is assigned to before we delete the account, so we can redirect to the users
+            // details page after deleting.
+            var accountBeingDeleted = _accountService.Get(viewModel.AccountId);
+            var accountUser = accountBeingDeleted.User;
+
+            try
+            {
+                DeleteAccount(viewModel, accountBeingDeleted);
+            }
+            catch (ModelInvalidException modelInvalidException)
+            {
+                ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                result = View(_deleteAccountViewModelBuilder
+                    .WithViewModel(viewModel)
+                    .WithAccount(accountBeingDeleted)
+                    .IsLastHod(_accountService.IsLastHodOfParticipatingEntity(accountBeingDeleted))
+                    .Build());
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Provide the valid user types available to a user, from their access request.
+        /// </summary>
+        /// <param name="viewModel">Access request to derive user types from.</param>
+        /// <returns>User types available to a user, from their access request.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult NominateHod(NominateHodJsonRequestViewModel viewModel)
+        {
+            var result = default(JsonContainer);
+            var groupId = _accountService.Get(viewModel.currentHodAccountId).GroupId;
+            var currentUser = GetCurrentUser();
+            var hodAccount = currentUser.Accounts.Where(account => account.Id == viewModel.currentHodAccountId).FirstOrDefault();
+            var groupManagerAccount = currentUser.Accounts.Where(account => account.GroupId == groupId && account.Role == AccountRole.GroupManager).FirstOrDefault();
+
+            // if (GetCurrentUser().Accounts.Any(account => account.Id == viewModel.currentHodAccountId) == false)
+            if (hodAccount == null && groupManagerAccount == null && currentUser.SuperUser == false)
+            {
+                result = new JsonContainer
+                {
+                    Success = false,
+                    ErrorMessage = "Access Denied."
+                };
+            }
+            else
+            {
+                try
+                {
+                    _accountService.AssignHod(viewModel.currentHodAccountId, viewModel.nomineeAccountId);
+                    result = new JsonContainer
+                    {
+                        Success = true,
+                    };
+                }
+                catch (Exception exception)
+                {
+                    result = new JsonContainer
+                    {
+                        Success = false,
+                        ErrorMessage = exception.Message
+                    };
+                }
+            }
+
+            return Json(result);
         }
 
         /// <summary>
