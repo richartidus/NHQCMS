@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.App.Web.Models.Users.Enums;
@@ -993,6 +994,13 @@ namespace Nato.Cms.App.Web.Controllers
             model.Titles = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Title).ToSelectList();
             model.Ranks = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Rank).ToSelectList();
             model.NatoGrades = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.NatoGrade).ToSelectList();
+                       
+            model.Organisations = GetNatoOrganisationsList();
+
+            model.Nationalities = GetNationalitiesList();
+
+
+
 
             model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
@@ -1006,6 +1014,48 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return model;
+        }
+
+        private SelectList GetNationalitiesList()
+        {
+            var natoCommunity = GetRepository<Community>().GetNatoCommunity();
+            var natoList = GetRepository<Nation>()
+                .Get()
+                .Select(nation => new DataSelectListItem
+                {
+                    Value = nation.Id.ToString(),
+                    Text = nation.Name,
+                    DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
+                })
+                .OrderBy(nation => nation.Text).ToList();
+
+            foreach(var body in natoList)
+            {
+                natoCommunity.
+            }
+
+            var list = new SelectList(natoList, "Id", "Name");
+
+
+            return list;
+        }
+
+        private SelectList GetNatoOrganisationsList()
+        {
+            var organisations = GetRepository<NatoAgency>().Get().ToList();
+
+            var nhqc3sBody = new NatoBody("NHQC3S", (int)NatoOrganisations.NHQC3S);
+            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)NatoOrganisations.NHQC3S));
+
+            var natoBodies = GetRepository<NatoBody>().Get();
+            foreach (var body in natoBodies)
+            {
+                organisations.Add(new NatoAgency(body.Name, body, body.Id));
+            }
+
+            organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
+            var result = new SelectList(organisations, "Id", "Name");
+            return result;
         }
 
         /// <summary>
@@ -1135,6 +1185,9 @@ namespace Nato.Cms.App.Web.Controllers
             var country = GetRepository<Nation>().Get(model.CountryId);
 
             user.Status = model.Status.Value;
+            user.Nationality = GetRepository<Nation>().Get((int)model.NationalityId);
+
+
             user.SubStatus = model.SubStatus;
 
             user.NatoRankTitle = rankOrTitle;

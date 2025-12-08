@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+﻿using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -121,6 +122,19 @@ namespace Nato.Cms.App.Web.Models.Users
         public string MilitaryService { get; private set; }
 
         /// <summary>
+        /// Gets or sets a list of Nationalities
+        /// </summary>
+        public SelectList Nationalities { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nations for nationality drop-down.
+        /// </summary>
+        /// <remarks>
+        /// Not a SelectList because data attributes are used client-side.
+        /// </remarks>
+        public int? NationalityId { get; set; }
+
+        /// <summary>
         /// Gets the nationality of the user.
         /// </summary>
         /// <remarks>
@@ -147,6 +161,11 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [DisplayName("Office Symbol")]
         public int? OfficeSymbolId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets the list of NATO Organisations
+        /// </summary>
+        public SelectList Organisations { get; set; }
 
         /// <summary>
         /// Gets or sets the chosen organisation.

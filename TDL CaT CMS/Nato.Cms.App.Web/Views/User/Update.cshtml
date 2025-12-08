@@ -68,29 +68,16 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.Nationality)
-                @Html.TextBoxFor(model => model.Nationality, new
-                {
-                    @class = "form-control",
-                    @readonly = true,
-                    data_toggle = "tooltip",
-                    data_placement = "top",
-                    title = "This field cannot be changed."
-                })
+                @Html.LabelFor(model => model.NationalityId)
+                @Html.DropDownListFor(model => model.NationalityId, Model.Nationalities, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NationalityId)
             </div>
 
             @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
             {
                 <div class="form-group">
                     @Html.LabelFor(model => model.NatoOrganisationName)
-                    @Html.TextBoxFor(model => model.NatoOrganisationName, new
-                    {
-                        @class = "form-control",
-                        @readonly = true,
-                        data_toggle = "tooltip",
-                        data_placement = "top",
-                        title = "This field cannot be changed."
-                    })
+                    @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
                 </div>
 
                 if (string.IsNullOrWhiteSpace(Model.SupportStaffName) == false)
@@ -100,10 +87,8 @@
                         @Html.TextBoxFor(model => model.SupportStaffName, new
                         {
                             @class = "form-control",
-                            @readonly = true,
                             data_toggle = "tooltip",
-                            data_placement = "top",
-                            title = "This field cannot be changed."
+                            data_placement = "top"
                         })
                     </div>
                 }
