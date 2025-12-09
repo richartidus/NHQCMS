@@ -43,12 +43,14 @@ namespace Nato.Cms.App.Web.Controllers
                 ?? throw new ArgumentNullException(nameof(dgwmWorkflowService), "Cannot be null.");
         }
 
+        /*
         /// <summary>
         /// Returns a view for viewing the cms-wide roles within the system.
         /// </summary>
         /// <returns>A view for viewing the cms-wide roles within the system.</returns>
         [HttpGet]
         [RequireIsNatoSupportStaff]
+
         public ActionResult Index()
         {
             var globalRoles = GetRepository<Nhqc3sGlobalRole>().Get()
@@ -56,7 +58,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View("Index", globalRoles);
         }
+        */
 
+        /*
         /// <summary>
         /// Returns a view for managing the cms-wide roles within the system
         /// </summary>
@@ -69,7 +73,9 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = ConvertRolesToManageViewModel(roles);
             return View(viewModel);
         }
+        */
 
+        /*
         /// <summary>
         /// Delete a user from the iHubPublishing role, and return a partial view with an updated view of users
         /// </summary>
@@ -94,7 +100,9 @@ namespace Nato.Cms.App.Web.Controllers
             returnView = PartialView("~/Views/Nhqc3sGlobalRole/_IHubPublishing.cshtml", iHubUsers);
             return returnView;
         }
+        */
 
+        /*
         /// <summary>
         /// Delete a user from the iHubPublishing role, and return a partial view with an updated view of users
         /// </summary>
@@ -128,7 +136,9 @@ namespace Nato.Cms.App.Web.Controllers
             returnView = PartialView("~/Views/Nhqc3sGlobalRole/_IHubPublishing.cshtml", iHubUsers);
             return returnView;
         }
+        */
 
+        /*
         /// <summary>
         /// Post action for updating roles within the Global Role Management
         /// </summary>
@@ -162,6 +172,7 @@ namespace Nato.Cms.App.Web.Controllers
             ModelState.Clear(); // Needed to return correct user role ids
             return View(returnViewModel);
         }
+        */
 
         /// <summary>
         /// Convert a list of roles to a manage view model

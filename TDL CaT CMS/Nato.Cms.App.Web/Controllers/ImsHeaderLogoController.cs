@@ -58,6 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoDomainBuilder = new ImsHeaderLogoDomainModelBuilder(unitOfWork);
         }
 
+        /*
         /// <summary>
         /// Gets a view containing all IMS header logos to manage.
         /// </summary>
@@ -78,7 +79,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View("Index", viewModel);
         }
-
+        */
+        /*
         /// <summary>
         /// Returns the view for archiving a <see cref="ImsHeaderLogo"/> entity.
         /// </summary>
@@ -95,7 +97,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(viewModel);
         }
-
+        */
+        /*
         /// <summary>
         /// Processes a request to archive a <see cref="OfficeSymbol"/>.
         /// </summary>
@@ -111,7 +114,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Index");
         }
-
+        */
+        /*
         /// <summary>
         /// Reinstate an existing <see cref="ImsHeaderLogo"/>.
         /// </summary>
@@ -128,7 +132,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(viewModel);
         }
-
+        */
+        /*
         /// <summary>
         /// Processes a request to reinstate a <see cref="ImsHeaderLogo"/>.
         /// </summary>
@@ -144,7 +149,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Archived");
         }
-
+        */
+        /*
         /// <summary>
         /// Gets a form to create a new IMS header logo.
         /// </summary>
@@ -156,7 +162,8 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = _imsHeaderLogoViewModelBuilder.Build<ImsHeaderLogoItemViewModel>();
             return View("New", viewModel);
         }
-
+        */
+        /*
         /// <summary>
         /// Processes a request to create a new IMS header logo.
         /// </summary>
@@ -193,7 +200,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return result;
         }
-
+        */
+        /*
         /// <summary>
         /// Gets a list of all archived <see cref="ImsHeaderLogo"/> entities.
         /// </summary>
@@ -208,7 +216,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(archivedHeaderLogos);
         }
-
+        */
+        /*
         /// <summary>
         /// Gets the view to update an <see cref="ImsHeaderLogo"/>.
         /// </summary>
@@ -225,7 +234,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(updateViewModel);
         }
-
+        */
+        /*
         /// <summary>
         /// Processes a request to update an <see cref="ImsHeaderLogo"/>.
         /// </summary>
@@ -264,6 +274,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             return result;
         }
+        */
 
         /// <summary>
         /// Handles exceptions thrown when performing an ImsHeaderLogo form action.

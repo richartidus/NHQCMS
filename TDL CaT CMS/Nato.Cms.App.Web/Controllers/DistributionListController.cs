@@ -54,6 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
             _urlService = urlService;
         }
 
+        /*
         /// <summary>
         /// Gets a list of all available <see cref="DistributionList"/>s.
         /// </summary>
@@ -74,7 +75,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View("Index", viewModel);
         }
+        */
 
+        /*
         /// <summary>
         /// Gets a form to create a new <see cref="DistributionList"/>.
         /// </summary>
@@ -87,7 +90,9 @@ namespace Nato.Cms.App.Web.Controllers
                 .Build();
             return View(viewModel);
         }
+        */
 
+        /*
         /// <summary>
         /// Processes a request to create a new <see cref="DistributionList"/>.
         /// </summary>
@@ -122,7 +127,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             return result;
         }
+        */
 
+        /*
         /// <summary>
         /// Gets a form to update an existing <see cref="DistributionList"/>.
         /// </summary>
@@ -138,7 +145,9 @@ namespace Nato.Cms.App.Web.Controllers
                 .Build();
             return View(viewModel);
         }
+        */
 
+        /*
         /// <summary>
         /// Processes a request to update an existing <see cref="DistributionList"/>.
         /// </summary>
@@ -173,7 +182,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             return result;
         }
+        */
 
+        /*
         /// <summary>
         /// Archives an existing list.
         /// </summary>
@@ -186,7 +197,9 @@ namespace Nato.Cms.App.Web.Controllers
             var unarchivedList = _distributionListService.Get(id);
             return View(new ArchiveDistributionListViewModel(unarchivedList));
         }
+        */
 
+        /*
         /// <summary>
         /// Processes a request to archive a <see cref="DistributionList"/>.
         /// </summary>
@@ -202,7 +215,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Index");
         }
+        */
 
+        /*
         /// <summary>
         /// Gets a list of all archived lists.
         /// </summary>
@@ -217,7 +232,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(archivedDistributionLists);
         }
+        */
 
+        /*
         /// <summary>
         /// Reinstate an existing list.
         /// </summary>
@@ -230,7 +247,9 @@ namespace Nato.Cms.App.Web.Controllers
             var archivedDistributionList = _distributionListService.Get(id, true);
             return View(new ArchiveDistributionListViewModel(archivedDistributionList));
         }
+        */
 
+        /*
         /// <summary>
         /// Processes a request to reinstate a list.
         /// </summary>
@@ -246,7 +265,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Archived");
         }
+        */
 
+        /*
         /// <summary>
         /// Gets <see cref="User"/>s with <see cref="Statuses.NATO"/> and matching the provided search term.
         /// </summary>
@@ -267,7 +288,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(userModels, JsonRequestBehavior.AllowGet);
         }
+        */
 
+        /*
         /// <summary>
         /// Gets the row to append a new user to a <see cref="PeoplePickerViewModel"/>.
         /// </summary>
@@ -280,5 +303,6 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new PeoplePickerItemViewModel(_userService.Get(id));
             return PartialView("EditorTemplates/PeoplePickerItemViewModel", viewModel);
         }
+        */
     }
 }
