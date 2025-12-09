@@ -66,7 +66,7 @@
             if (agendaItem.References.Any())
             {
                 <h4>References:</h4>
-                <ol class="references" type="a">
+                <ol class="references" type="1">
                     @foreach (var reference in agendaItem.References.OrderBy(reference => reference.Position))
                     {
                         <li class="@WriteReportStyleClasses(reference.Styles)">
@@ -79,7 +79,7 @@
             if (agendaItem.Actions.Any())
             {
                 <h4>Actions:</h4>
-                <ol class="actions" type="a">
+                <ol class="actions" type="1">
                     @foreach (var action in agendaItem.Actions.OrderBy(action => action.Position))
                     {
                         if (action.ActionItem == null)
