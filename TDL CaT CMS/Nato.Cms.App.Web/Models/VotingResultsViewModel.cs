@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using Nato.Cms.Domain.Models;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -40,5 +41,24 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the <see cref="VoteResultsViewModel"/>.
         /// </summary>
         public ICollection<VoteResultsViewModel> Results { get; set; } = new List<VoteResultsViewModel>();
+
+        /// <summary>
+        /// Get Voting Entities from all the results
+        /// </summary>
+        /// <param name="onlyActive"></param>
+        /// <returns></returns>
+        public Dictionary<int, string> GetVotingEntities(bool onlyActive = false)
+        {
+            if (onlyActive)
+            {
+                return Results.First().VotingEntities
+                    .Where(ve => Results.Any(r => r.Votes.Keys.Contains(ve.Key)))
+                    .ToDictionary(ve => ve.Key, ve => ve.Value);
+            }
+            else
+            {
+                return Results.First().VotingEntities;
+            }
+        }
     }
 }
