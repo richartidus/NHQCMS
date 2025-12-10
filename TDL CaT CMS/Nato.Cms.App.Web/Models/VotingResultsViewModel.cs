@@ -43,13 +43,19 @@ namespace Nato.Cms.App.Web.Models
         public ICollection<VoteResultsViewModel> Results { get; set; } = new List<VoteResultsViewModel>();
 
         /// <summary>
+        /// Gets or sets a value indicating whether to show only active voting entities.
+        /// </summary>
+        [DisplayName("Show Only Active Voting Entities")]
+        public bool ShowOnlyActiveVotingEntities { get; set; } = false;
+
+        /// <summary>
         /// Get Voting Entities from all the results
         /// </summary>
         /// <param name="onlyActive"></param>
         /// <returns></returns>
-        public Dictionary<int, string> GetVotingEntities(bool onlyActive = false)
+        public Dictionary<int, string> GetVotingEntities()
         {
-            if (onlyActive)
+            if (ShowOnlyActiveVotingEntities)
             {
                 return Results.First().VotingEntities
                     .Where(ve => Results.Any(r => r.Votes.Keys.Contains(ve.Key)))
