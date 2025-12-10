@@ -42,6 +42,7 @@ namespace Nato.Cms.App.Web.Models.Users
             LastName = user.LastName;
             FirstName = user.FirstName;
             Nationality = user.Nationality.Name;
+            NationalityId = user.Nationality.Id;
             Position = user.Position;
             OrganisationId = user.OrganisationId;
             OfficeSymbolId = user.OfficeSymbol?.Id;
@@ -132,6 +133,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <remarks>
         /// Not a SelectList because data attributes are used client-side.
         /// </remarks>
+        [DisplayName("Nationality")]
         public int? NationalityId { get; set; }
 
         /// <summary>
@@ -175,8 +177,17 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the name of the NATO organisation.
         /// </summary>
-        [DisplayName("NATO Organisation")]
         public string NatoOrganisationName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nato organisations drop-down.
+        /// </summary>
+        /// <remarks>
+        /// Not a SelectList because data attributes are used client-side.
+        /// </remarks>
+        /// 
+        [DisplayName("NATO Organisation")]
+        public int? NatoOrganisationId { get; set; }
 
         /// <summary>
         /// Gets or sets the name of the Support Staff.

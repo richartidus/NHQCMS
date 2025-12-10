@@ -1029,15 +1029,10 @@ namespace Nato.Cms.App.Web.Controllers
                 })
                 .OrderBy(nation => nation.Text).ToList();
 
-            foreach(var body in natoList)
-            {
-                natoCommunity.
-            }
+            var list = GetRepository<Nation>().Get().ToList();
 
-            var list = new SelectList(natoList, "Id", "Name");
-
-
-            return list;
+            var result = new SelectList(list, "Id", "Name");
+            return result;
         }
 
         private SelectList GetNatoOrganisationsList()

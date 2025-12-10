@@ -76,8 +76,9 @@
             @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
             {
                 <div class="form-group">
-                    @Html.LabelFor(model => model.NatoOrganisationName)
+                    @Html.LabelFor(model => model.NatoOrganisationId)
                     @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.NatoOrganisationId)
                 </div>
 
                 if (string.IsNullOrWhiteSpace(Model.SupportStaffName) == false)

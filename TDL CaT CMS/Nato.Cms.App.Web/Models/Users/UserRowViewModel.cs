@@ -30,6 +30,7 @@ namespace Nato.Cms.App.Web.Models.Users
             Phone = user.Phone;
             Organisation = user.Organisation;
             Position = user.Position;
+            Nationality = user.Nationality.Name;
         }
 
         /// <summary>
@@ -71,5 +72,11 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets the <see cref="User.Phone"/>.
         /// </summary>
         public string Phone { get; private set; }
+
+
+        /// <summary>
+        /// Gets the <see cref="User.Nationality"/>.
+        /// </summary>
+        public string Nationality { get; private set; }
     }
 }
