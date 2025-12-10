@@ -135,6 +135,10 @@
                         {
                             <li>@Html.ActionLink("Web Content", "Edit", "Home")</li>
                         }
+                        @if (Model.CurrentUserIsSuperUserOrNatoHqStaff)
+                        {
+                            <li>@Html.ActionLink("Reports", "Index", "NhqReports")</li>
+                        }
                     </ul>
                 </li>
             </ul>

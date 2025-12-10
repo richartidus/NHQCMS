@@ -1,0 +1,157 @@
+﻿@model Nato.Cms.App.Web.Models.NhqReportsModel
+@{
+    ViewBag.Title = "NATO HQ Reports";
+}
+
+@section styles{
+    @Styles.Render("~/Content/DataTables-Bootstrap")
+}
+
+@{
+    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
+    // binding.
+    const string formId = "newAc322EnclosureModalForm";
+
+    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
+    var ajaxOptions = new AjaxOptions
+    {
+        OnBegin = "onBeginFormAjax",
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
+    };
+}
+
+@using (Ajax.BeginForm("ReportResults", "NhqReports", new AjaxOptions
+{
+    OnBegin = "OnBeginFormAjax",
+    OnSuccess = "UpdateResultsTable",
+    OnComplete = "OnCompleteFormAjax"
+}))
+{
+    @*
+    @Html.HiddenFor(m => m.GroupId)
+    *@
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">Search Criteria</h3>
+        </div>
+        @*Main Section*@
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.GroupId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-6">
+                        @Html.DropDownListFor(m => m.GroupId, Model.Groups, "Any Group", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-2"></div>
+                    <div id="group-search-assistant" class="hidden col-md-6">
+                        <div class="alert-info search-assistant-text text-center">
+                            Try expanding your search by selecting 'Any Group'
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-footer text-right">
+            <button data-initial="Search" id="filter-submit" class="btn btn-primary">Filter</button>
+        </div>
+    </div>
+}
+
+<table id="resultsTable" class="table table-hover table-middle">
+    <thead>
+        <tr>
+            <th>Group</th>
+            <th>User Name</th>
+            <th>User Email</th>
+            <th>Nation</th>
+            <th>Last Logged In</th>
+        </tr>
+    </thead>
+</table>
+
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Basic")
+
+<script type="text/javascript">
+        $(document).ready(function() {
+
+            $("#filter-submit").click(GetLogDataFromQuery);
+        });
+
+        $("#GroupId").change(function () {
+            if ($(this).val() != "") {
+                var label = $('#TypeId :selected').parent().attr('label');
+                if (label === "NATO") {
+                    $("#TypeId")[0].selectedIndex = 0;
+                }
+            }
+        });
+
+        function renderHyperLink(data, type, row) {
+            /// <summary>Render the hyperlink for the title.</summary>
+            /// <param name="data" type="Object">The data for the current row.</param>
+            /// <param name="type" type="Object">The type of data.</param>
+            /// <param name="row" type="Object">The row the hyperlink is applied to.</param>
+
+            var hyperLinkBase = "@Url.Action("Document", "Documents")";
+
+            return "<a href=\"" + hyperLinkBase + "/" + row.Id + "\" target='_blank'>" + data + "</a>";
+        }
+
+        function HideHelpers() {
+            $("#group-search-assistant").addClass("hidden");
+        }
+
+        function UpdateHelpers() {
+            UpdateGroupHelpers();
+        }
+
+        function UpdateGroupHelpers() {
+            if ($("#GroupId").val() != "") {
+                if ($("#group-search-assistant").hasClass("hidden")) {
+                    $("#group-search-assistant").removeClass("hidden");
+                }
+            } else {
+                if (!$("#group-search-assistant").hasClass("hidden")) {
+                    $("#group-search-assistant").addClass("hidden");
+                }
+            }
+        }
+
+        function OnBeginFormAjax() {
+            /// <summary>Once the ajax request has started, set the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), true);
+            //setListToProcessing();
+        }
+
+        function OnCompleteFormAjax() {
+            /// <summary>On completion of the ajax request, change the processing button.</summary>
+
+            inputHelpers.setButtonProcessingState($("#search-submit"), false);
+        }
+
+        function GetLogDataFromQuery() {
+            /// <summary>Retreives log data by submitting the query form via an AJAX query.</summary>
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("ReportResults", "NhqReports")",
+                dataType: "json",
+                //data: selectedGroup
+                data: $("#GroupId option:selected").val()
+            }).done(function (result) {
+                if (result.Success) {
+                    //ClearErrorMessages();
+                    //UpdateDataTable(result.Values);
+                } else {
+                    $("#queryValidationMessage").removeClass("hidden");
+                    $("#queryValidationError").html(result.ErrorMessage);
+                }
+
+                inputHelpers.setButtonProcessingState($("#btnQueryForm"), false);
+            });
+        }
+
+</script>
+}
