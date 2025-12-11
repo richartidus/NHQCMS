@@ -26,6 +26,12 @@ namespace Nato.Cms.App.Web.Models
         public int VotingPeriodId { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether only active voting entities are displayed.
+        /// </summary>
+        [DisplayName("Only Show Active Voting Entities")]
+        public bool OnlyShowActiveVotingEntities { get; set; } = false;
+
+        /// <summary>
         /// Gets or sets selected <see cref="VotingPeriod"/>.
         /// </summary>
         public VotingPeriodViewModel VotingPeriod { get; set; }

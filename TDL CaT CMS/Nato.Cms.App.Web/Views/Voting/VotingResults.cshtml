@@ -8,19 +8,19 @@
     <div id="meeting" class="pull-left">
         Meeting Archive: @Html.DropDownListFor(model => model.VotingPeriodId, Model.AvailableVotingPeriods)
     </div>
+
 </div>
 
 <hr />
 
 <h3>@ViewBag.Title (@Model.VotingPeriod.VotingPeriodStartDate.ToString("d") - @Model.VotingPeriod.VotingPeriodEndDate.ToString("d"))</h3>
 
+<div>
+    @Html.CheckBoxFor(model => model.OnlyShowActiveVotingEntities)
+    @Html.DisplayNameFor(model => model.OnlyShowActiveVotingEntities)
+</div>
+
 <div id="results" class="voting-results">
-    @*<div class="checkbox">
-        <label>
-            @Html.CheckBoxFor(m => m.ShowOnlyActiveVotingEntities)
-            @Html.DisplayNameFor(model => model.ShowOnlyActiveVotingEntities)
-        </label>
-    </div>*@
     @if (Model.Results.Any())
     {
         <table id="votingResultsTable" class="table table-bordered table-striped text-center vertical-center">
@@ -80,8 +80,8 @@
 
     <script type="text/javascript">
         $(document).ready(function () {
-            $('#@Html.IdFor(model => model.VotingPeriodId)').change(function () {
-                var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })' + '&periodId=' + $('#@Html.IdFor(model => model.VotingPeriodId)').val();
+            $('#@Html.IdFor(model => model.VotingPeriodId), #@Html.IdFor(model => model.OnlyShowActiveVotingEntities)').change(function () {
+                var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId})' + '&periodId=' + $('#@Html.IdFor(model => model.VotingPeriodId)').val() + '&onlyActiveVotingEntities=' + $('#@Html.IdFor(model => model.OnlyShowActiveVotingEntities)').is(':checked');
                 window.location.href = url;
             });
 

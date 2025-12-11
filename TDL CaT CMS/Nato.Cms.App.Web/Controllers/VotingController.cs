@@ -146,10 +146,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId">Group to show voting results for.</param>
         /// <param name="periodId">Period to show voting results for.</param>
+        /// <param name="onlyActiveVotingEntities">If to show only the voting entities that have casted a vote.</param>
         /// <returns>View with a list of voting results.</returns>
         [RequireInGroupWithPermission(Permission.VotingViewResults, "groupId")]
         [GroupSideBar("groupId")]
-        public ActionResult VotingResults(int groupId, int? periodId, bool onlyActiveVotingEntities = true)
+        public ActionResult VotingResults(int groupId, int? periodId, bool onlyActiveVotingEntities = false)
         {
             ActionResult result;
             try
@@ -193,6 +194,8 @@ namespace Nato.Cms.App.Web.Controllers
                         .Select(dv => dv.Id)
                         .ToList();
                 documentVotingLinkIds.ForEach(d => model.Results.Add(ConvertToVoteResultsViewModel(d, votingEntities)));
+
+                model.OnlyShowActiveVotingEntities = onlyActiveVotingEntities;
 
                 // Remove any inactive voting entities
                 if (onlyActiveVotingEntities)
