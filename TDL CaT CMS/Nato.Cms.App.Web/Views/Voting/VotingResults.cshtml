@@ -78,7 +78,7 @@
 {
     @Scripts.Render("~/bundles/DataTables-Basic")
 
-    <script type="text/javascript">
+<script type="text/javascript">
         $(document).ready(function () {
             $('#@Html.IdFor(model => model.VotingPeriodId), #@Html.IdFor(model => model.OnlyShowActiveVotingEntities)').change(function () {
                 var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId})' + '&periodId=' + $('#@Html.IdFor(model => model.VotingPeriodId)').val() + '&onlyActiveVotingEntities=' + $('#@Html.IdFor(model => model.OnlyShowActiveVotingEntities)').is(':checked');
@@ -91,12 +91,11 @@
                     leftColumns: 2
                 },
                 paging: false,
-/*                scrollY: 'calc(100vh - 370px)',*/
-                scrollX: true,
+                scrollX: !$('#@Html.IdFor(model => model.OnlyShowActiveVotingEntities)').is(':checked'),
                 "order": []
             });
 
             $('#votingResultsTable').width('100%');
         });
-    </script>
+</script>
 }
