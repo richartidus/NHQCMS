@@ -599,7 +599,8 @@
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewGeneralDocumentViewModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewNumberJsonRequests\NewGeneralDocumentNumberJsonRequest.cs" />
-    <Compile Include="Models\NhqReportsModel.cs" />
+    <Compile Include="Models\NhqReports\GroupUserInfoViewModel.cs" />
+    <Compile Include="Models\NhqReports\NhqReportsViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\OfficeSymbolViewModel.cs" />
     <Compile Include="Models\RecordActionComments\DeleteCommentModalViewModel.cs" />
     <Compile Include="Models\RecordActionComments\CommentViewModel.cs" />

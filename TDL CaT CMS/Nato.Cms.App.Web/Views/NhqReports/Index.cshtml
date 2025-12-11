@@ -1,82 +1,63 @@
-﻿@model Nato.Cms.App.Web.Models.NhqReportsModel
+﻿@model Nato.Cms.App.Web.Models.NhqReports.NhqReportsViewModel
 @{
     ViewBag.Title = "NATO HQ Reports";
 }
-
-@section styles{
-    @Styles.Render("~/Content/DataTables-Bootstrap")
-}
-
-@{
-    // ID for the AJAX form; is used when re-loading the form to work out where to put the returned HTML and for event
-    // binding.
-    const string formId = "newAc322EnclosureModalForm";
-
-    // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
-    var ajaxOptions = new AjaxOptions
-    {
-        OnBegin = "onBeginFormAjax",
-        OnSuccess = "onSuccessFormAjax",
-        OnFailure = "onFailureFormAjax"
-    };
-}
-
-@using (Ajax.BeginForm("ReportResults", "NhqReports", new AjaxOptions
-{
-    OnBegin = "OnBeginFormAjax",
-    OnSuccess = "UpdateResultsTable",
-    OnComplete = "OnCompleteFormAjax"
-}))
-{
-    @*
-    @Html.HiddenFor(m => m.GroupId)
-    *@
-    <div class="panel panel-primary">
-        <div class="panel-heading">
-            <h3 class="panel-title">Search Criteria</h3>
-        </div>
-        @*Main Section*@
-        <div class="panel-body">
-            <div class="form-horizontal">
-                <div class="form-group">
-                    @Html.LabelFor(m => m.GroupId, new { @class = "control-label col-md-2" })
-                    <div class="col-md-6">
-                        @Html.DropDownListFor(m => m.GroupId, Model.Groups, "Any Group", new { @class = "form-control" })
-                    </div>
-                    <div class="col-md-2"></div>
-                    <div id="group-search-assistant" class="hidden col-md-6">
-                        <div class="alert-info search-assistant-text text-center">
-                            Try expanding your search by selecting 'Any Group'
-                        </div>
+<h2>@ViewBag.Title</h2>
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Search Criteria</h3>
+    </div>
+    @*Main Section*@
+    <div class="panel-body">
+        <form id="queryForm" class="form form-horizontal">
+            <div class="form-group">
+                @Html.LabelFor(m => m.GroupId, new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    @Html.DropDownListFor(m => m.GroupId, Model.Groups, "Any Group", new { @class = "form-control" })
+                </div>
+                <div class="col-md-2"></div>
+                <div id="group-search-assistant" class="hidden col-md-6">
+                    <div class="alert-info search-assistant-text text-center">
+                        Try expanding your search by selecting 'Any Group'
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="panel-footer text-right">
-            <button data-initial="Search" id="filter-submit" class="btn btn-primary">Filter</button>
-        </div>
+        </form>
     </div>
-}
+    <div class="panel-footer text-right">
+        <button data-initial="Search" id="filter-submit" class="btn btn-primary">Filter</button>
+    </div>
+</div>
 
-<table id="resultsTable" class="table table-hover table-middle">
+<table id="results-table" class="dataTable table table-striped">
     <thead>
         <tr>
             <th>Group</th>
             <th>User Name</th>
             <th>User Email</th>
-            <th>Nation</th>
             <th>Last Logged In</th>
         </tr>
     </thead>
 </table>
 
+@section styles{
+    @Styles.Render("~/Content/DataTables-Bootstrap")
+    @Styles.Render("~/Content/dateTimePicker")
+}
+
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Basic")
+    @Scripts.Render("~/bundles/DataTables-Generic")
+    @Scripts.Render("~/bundles/dateTimePicker")
 
-<script type="text/javascript">
+    <script type="text/javascript">
+
+        var dataTable = $("#results-table");
+
         $(document).ready(function() {
 
-            $("#filter-submit").click(GetLogDataFromQuery);
+            SetupDataTable();
+            $("#filter-submit").click(GetGroupDataFromQuery);
         });
 
         $("#GroupId").change(function () {
@@ -119,31 +100,65 @@
             }
         }
 
-        function OnBeginFormAjax() {
-            /// <summary>Once the ajax request has started, set the processing button.</summary>
 
-            inputHelpers.setButtonProcessingState($("#search-submit"), true);
-            //setListToProcessing();
+        function ClearDataTable() {
+            /// <summary>Clears the datatable.</summary>
+
+            dataTable.clear();
+            dataTable.draw();
         }
 
-        function OnCompleteFormAjax() {
-            /// <summary>On completion of the ajax request, change the processing button.</summary>
+        function UpdateDataTable(jsonData) {
+            /// <summary>Updates the data table with the data provided.</summary>
+            /// <param name="jsonData" type="Object">JSON data to update the datatable with.</param>
 
-            inputHelpers.setButtonProcessingState($("#search-submit"), false);
+            dataTable.clear();
+            dataTable.rows.add(jsonData);
+            dataTable.draw();
         }
 
-        function GetLogDataFromQuery() {
-            /// <summary>Retreives log data by submitting the query form via an AJAX query.</summary>
+        function SetupDataTable() {
+            /// <summary>Performs the initial setup of the datatable used to display query data.</summary>
+
+            dataTable = dataTable.DataTable({
+                columns: [
+                    { data: "GroupName" },
+                    { data: "UserFullName" },
+                    { data: "UserEmail" },
+                    {
+                        data: "UserLastLogin",
+                        render: ToJavaScriptDate
+                    },
+                ],
+                order: [[0, "asc"]]
+            });
+        }
+
+        function ToJavaScriptDate(value) {
+            /// <summary>Parse a JSON date value into a Javascript date. Substring is used to remove the '/Date' value.</summary>
+            /// <param name="value" type="String">JSON date value to parse into a Javascript date.</param>
+            /// <returns type="String">Parsed date string.</returns>
+            if (value != null) {
+                var date = new Date(parseInt(value.substr(6)));
+                return date.toUTCString();
+            } else {
+                return 'N/A';
+            }
+        }
+
+        function GetGroupDataFromQuery() {
+            /// <summary>Retreives group data by submitting the query form via an AJAX query.</summary>
+
             $.ajax({
                 method: "POST",
                 url: "@Url.Action("ReportResults", "NhqReports")",
                 dataType: "json",
-                //data: selectedGroup
-                data: $("#GroupId option:selected").val()
+                //data: $("#GroupId option:selected").val()
+                data: $("#queryForm").serialize()
             }).done(function (result) {
                 if (result.Success) {
-                    //ClearErrorMessages();
-                    //UpdateDataTable(result.Values);
+                    ClearErrorMessages();
+                    UpdateDataTable(result.Values);
                 } else {
                     $("#queryValidationMessage").removeClass("hidden");
                     $("#queryValidationError").html(result.ErrorMessage);
@@ -153,5 +168,12 @@
             });
         }
 
-</script>
+        function ClearErrorMessages() {
+            /// <summary>Clears the error message fields.</summary>
+
+            $("#queryValidationMessage").addClass("hidden");
+            $("#errorReferenceValidationMessage").addClass("hidden");
+        }
+
+    </script>
 }
