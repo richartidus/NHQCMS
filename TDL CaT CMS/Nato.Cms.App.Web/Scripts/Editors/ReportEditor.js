@@ -98,9 +98,6 @@ function ReportEditor(editor) {
         _agendaItemAjaxPanel.showPanel();
         _self.hideAgendaItemElementPanels();
 
-        // Move the preview panel back to the top level section.
-        //window.location.hash = _parentSection;
-        //bringAnchorIntoView(_parentSection)
         _parentAgendaItem = null;
     }
 
@@ -119,8 +116,9 @@ function ReportEditor(editor) {
 
         _previewXhr = $.get(previewEndpoint, function (response) {
             $('#previewWindow').empty().append(response);
+            bringParentIntoView(_parentSection, _parentAgendaItem);
         });
-        bringParentIntoView(_parentSection, _parentAgendaItem);
+        
     }
 
     this.onSectionHeaderChange = function() {
@@ -146,8 +144,6 @@ function ReportEditor(editor) {
 
         $('#reportEditor').trigger('report:agendaItemChange', sectionHeaderId);
 
-        //window.location.hash = sectionHeaderScrollAnchor;
-        //bringAnchorIntoView(sectionHeaderScrollAnchor);
         _parentSection = sectionHeaderScrollAnchor;
         bringParentIntoView(_parentSection, _parentAgendaItem);
     }
@@ -163,15 +159,11 @@ function ReportEditor(editor) {
             throw new Error('Undefined sectionHeaderId.');
         }
 
-        var scrollAnchor = 'preview-S-' + sectionHeaderId;
-
         // Load the panel from the server.
         var requestData = {
             sectionHeaderId: sectionHeaderId
         }
         _agendaItemAjaxPanel.loadPanel(requestData);
-        //window.location.hash = scrollAnchor;
-        //bringAnchorIntoView(scrollAnchor);
         bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
@@ -193,8 +185,6 @@ function ReportEditor(editor) {
         $('#reportEditor').trigger('report:actionChange', agendaItemId);
         $('#reportEditor').trigger('report:actionItemChange', agendaItemId);
 
-        //window.location.hash = agendaItemScrollAnchor;
-        //bringAnchorIntoView(agendaItemScrollAnchor);
         bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
@@ -209,18 +199,11 @@ function ReportEditor(editor) {
             throw new Error('Undefined agendaItemId.');
         }
 
-        var scrollAnchor = "preview-I-" + agendaItemId;
-
-        var agendaItemRow = $(event.target).closest('li');
-        var agendaItemRowId = agendaItemRow.data('id');
-
         // Load the panel from the server.
         var requestData = {
             agendaItemId: agendaItemId
         }
         _referenceAjaxPanel.loadPanel(requestData);
-        //window.location.hash = scrollAnchor;
-        //bringAnchorIntoView(scrollAnchor);
         bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
@@ -235,15 +218,12 @@ function ReportEditor(editor) {
             throw new Error('Undefined agendaItemId.');
         }
 
-        var scrollAnchor = "preview-I-" + agendaItemId;
-
         // Load the panel from the server.
         var requestData = {
             agendaItemId: agendaItemId
         }
 
         _actionAjaxPanel.loadPanel(requestData);
-        //bringAnchorIntoView(scrollAnchor);
         bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
@@ -258,15 +238,12 @@ function ReportEditor(editor) {
             throw new Error('Undefined agendaItemId.');
         }
 
-        var scrollAnchor = "preview-I-" + agendaItemId;
-
         // Load the panel from the server.
         var requestData = {
             agendaItemId: agendaItemId
         }
 
         _actionItemAjaxPanel.loadPanel(requestData);
-        //bringAnchorIntoView(scrollAnchor);
         bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
