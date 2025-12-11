@@ -15,12 +15,12 @@
 <h3>@ViewBag.Title (@Model.VotingPeriod.VotingPeriodStartDate.ToString("d") - @Model.VotingPeriod.VotingPeriodEndDate.ToString("d"))</h3>
 
 <div id="results" class="voting-results">
-    <div class="checkbox">
+    @*<div class="checkbox">
         <label>
             @Html.CheckBoxFor(m => m.ShowOnlyActiveVotingEntities)
             @Html.DisplayNameFor(model => model.ShowOnlyActiveVotingEntities)
         </label>
-    </div>
+    </div>*@
     @if (Model.Results.Any())
     {
         <table id="votingResultsTable" class="table table-bordered table-striped text-center vertical-center">
@@ -29,7 +29,7 @@
                     <th>Change Proposal</th>
                     <th>@Html.DisplayNameFor(m => m.Results.First().SectionName)</th>
 
-                    @foreach (KeyValuePair<int, string> votingEntity in Model.GetVotingEntities())
+                    @foreach (KeyValuePair<int, string> votingEntity in Model.Results.First().VotingEntities)
                     {
                         <th class="dt-no-sort">@votingEntity.Value</th>
                     }
@@ -49,7 +49,7 @@
                                 <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, null)</td>
                             }
                             <td>@Html.DisplayFor(m => model.SectionName)</td>
-                            @foreach (KeyValuePair<int, string> votingEntity in Model.GetVotingEntities())
+                            @foreach (KeyValuePair<int, string> votingEntity in model.VotingEntities)
                             {
                                 if (model.Votes.ContainsKey(votingEntity.Key))
                                 {

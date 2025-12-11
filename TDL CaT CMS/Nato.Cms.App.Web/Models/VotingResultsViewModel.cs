@@ -1,7 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
@@ -41,30 +40,5 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the <see cref="VoteResultsViewModel"/>.
         /// </summary>
         public ICollection<VoteResultsViewModel> Results { get; set; } = new List<VoteResultsViewModel>();
-
-        /// <summary>
-        /// Gets or sets a value indicating whether to show only active voting entities.
-        /// </summary>
-        [DisplayName("Show Only Active Voting Entities")]
-        public bool ShowOnlyActiveVotingEntities { get; set; } = false;
-
-        /// <summary>
-        /// Get Voting Entities from all the results
-        /// </summary>
-        /// <param name="onlyActive"></param>
-        /// <returns></returns>
-        public Dictionary<int, string> GetVotingEntities()
-        {
-            if (ShowOnlyActiveVotingEntities)
-            {
-                return Results.First().VotingEntities
-                    .Where(ve => Results.Any(r => r.Votes.Keys.Contains(ve.Key)))
-                    .ToDictionary(ve => ve.Key, ve => ve.Value);
-            }
-            else
-            {
-                return Results.First().VotingEntities;
-            }
-        }
     }
 }
