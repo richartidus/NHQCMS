@@ -51,16 +51,18 @@
 
     @foreach (var sectionHeader in Model.SectionHeaders.OrderBy(sectionHeader => sectionHeader.Position))
     {
-        <h2 class="@WriteReportStyleClasses(sectionHeader.Styles)">
+        <h2 class="@WriteReportStyleClasses(sectionHeader.Styles)"
+            id="preview-S-@sectionHeader.Id">
             <span class="indent">@sectionHeader.Position</span>
-            <span id="section-@sectionHeader.Position">@sectionHeader.Name</span>
+            <span id="S-@sectionHeader.Id">@sectionHeader.Name</span>
         </h2>
 
         foreach (var agendaItem in sectionHeader.AgendaItems.OrderBy(agendaItem => agendaItem.Position))
         {
-            <h3 class="@WriteReportStyleClasses(agendaItem.Styles)">
+            <h3 class="@WriteReportStyleClasses(agendaItem.Styles)"
+                id="preview-I-@agendaItem.Id">
                 <span class="indent">@sectionHeader.Position.@agendaItem.Position</span>
-                <span id="section-@sectionHeader.Position-agenda-@agendaItem.Position">@agendaItem.Name</span>
+                <span id="S-@sectionHeader.Id-I-agenda-@agendaItem.Id">@agendaItem.Name</span>
             </h3>
 
             if (agendaItem.References.Any())
@@ -69,7 +71,8 @@
                 <ol class="references" type="a">
                     @foreach (var reference in agendaItem.References.OrderBy(reference => reference.Position))
                     {
-                        <li class="@WriteReportStyleClasses(reference.Styles)">
+                        <li class="@WriteReportStyleClasses(reference.Styles)"
+                            id="preview-R-@reference.Id">
                             @Html.ActionLink(reference.RevisionDocumentNumber, "ViewReferencedRevision", "MeetingDocument", new { id = reference.ReferenceId }, null)
                         </li>
                     }
@@ -84,13 +87,15 @@
                     {
                         if (action.ActionItem == null)
                         {
-                            <li class="@WriteReportStyleClasses(action.Styles)">
+                            <li class="@WriteReportStyleClasses(action.Styles)"
+                                id="preview-A-@action.Id">
                                 @action.Description
                             </li>
                         }
                         else
                         {
-                            <li id="@action.ActionItem.FormattedNumber" class="@WriteReportStyleClasses(action.Styles)">
+                            <li class="@WriteReportStyleClasses(action.Styles)"
+                                id="preview-R-@action.Id">
                                 Note the status of @WriteActionItemLink(action.ActionItem)
 
                                 <p>

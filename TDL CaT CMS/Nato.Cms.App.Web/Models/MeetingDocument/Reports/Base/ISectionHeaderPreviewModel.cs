@@ -7,6 +7,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
     /// </summary>
     public interface ISectionHeaderPreviewModel : IStyleableReportElement
     {
+        int Id { get; }
+
         /// <summary>
         /// Gets the position of the header.
         /// </summary>

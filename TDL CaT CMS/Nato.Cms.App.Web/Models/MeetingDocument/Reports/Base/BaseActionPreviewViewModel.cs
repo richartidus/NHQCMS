@@ -18,9 +18,12 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// <param name="action"><see cref="BaseAction"/> to represent.</param>
         protected BaseActionPreviewViewModel(TAction action)
         {
+            Id = action.Id;
             Position = action.Position;
             Description = action.Description;
         }
+
+        public int Id { get; }
 
         /// <summary>
         /// Gets the position of the action.

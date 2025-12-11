@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Microsoft.SharePoint.Client.Microfeed;
 using Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems;
 
@@ -16,6 +17,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// <param name="agendaItem"><see cref="RecordAgendaItem"/> to represent.</param>
         public RecordAgendaItemPreviewViewModel(RecordAgendaItem agendaItem)
         {
+            Id = agendaItem.Id;
             Position = agendaItem.Position;
             Name = agendaItem.Name;
             References = agendaItem.RecordReferences.Select(reference => new RecordReferencePreviewViewModel(reference));
@@ -31,6 +33,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
                 Styles |= ReportStyle.Closed;
             }
         }
+
+        public int Id { get; }
 
         /// <summary>
         /// Gets the position of the item.

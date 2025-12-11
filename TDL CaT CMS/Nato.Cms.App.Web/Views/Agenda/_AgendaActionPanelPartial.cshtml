@@ -25,71 +25,74 @@ else
         <tbody id="agendaActionTableContent">
             @foreach (var agendaAction in Model.AgendaActions)
             {
-                <tr data-action-id="@agendaAction.Id">
+                <tr data-action-id="@agendaAction.Id"
+                    data-scroll-anchor="I-@Model.AgendaAgendaItemId-A-@agendaAction.Id">
+
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaAction.Position)</td>
-                    <td>@Html.DisplayFor(model => agendaAction.Description) &nbsp;
-                        @if (agendaAction.UseMeetingsSecurityClassification)
+                    <td>
+                        @Html.DisplayFor(model => agendaAction.Description) &nbsp;
+                    @if (agendaAction.UseMeetingsSecurityClassification)
+                    {
+                        <a href="#" data-toggle="tooltip" title="This action has explicit Classification and Releasability to the Meeting.">
+                            <span class="glyphicon glyphicon-lock"></span>
+                        </a>
+                    }
+                </td>
+                <td class="text-right" style="width: 275px;">
+                    <div class="btn-group reorder-group">
+                        @if (agendaAction.Id == Model.AgendaActions.First().Id)
                         {
-                            <a href="#" data-toggle="tooltip" title="This action has explicit Classification and Releasability to the Meeting.">
-                                <span class="glyphicon glyphicon-lock"></span>
-                            </a>
+                            <button class="btn btn-default" disabled="disabled">
+                                <span class="glyphicon glyphicon-arrow-up"></span>
+                            </button>
                         }
-                    </td>
-                    <td class="text-right" style="width: 275px;">
-                        <div class="btn-group reorder-group">
-                            @if (agendaAction.Id == Model.AgendaActions.First().Id)
-                            {
-                                <button class="btn btn-default" disabled="disabled">
-                                    <span class="glyphicon glyphicon-arrow-up"></span>
-                                </button>
-                            }
-                            else
-                            {
-                                <button data-direction="up" class="btn btn-default reorder-btn">
-                                    <span class="glyphicon glyphicon-arrow-up"></span>
-                                </button>
-                            }
-
-                            @if (agendaAction.Id == Model.AgendaActions.Last().Id)
-                            {
-                                <button class="btn btn-default" disabled="disabled">
-                                    <span class="glyphicon glyphicon-arrow-down"></span>
-                                </button>
-                            }
-                            else
-                            {
-                                <button data-direction="down" class="btn btn-default reorder-btn">
-                                    <span class="glyphicon glyphicon-arrow-down"></span>
-                                </button>
-                            }
-                        </div>
-
-                        @{
-                            var disabledCss = agendaAction.RelatedToActionItem ? "disabled" : string.Empty;
-
-                            @Ajax.ModalLink(
-                                        "Update",
-                                        "Update Action",
-                                        "UpdateAgendaActionModal",
-                                        "Agenda",
-                                        new { id = agendaAction.Id },
-                                        new { @class = $"btn btn-default {disabledCss}" })
-                            <span>
-                                @*
-                                    Span to prevent buttons being too close to each other.
-                                    Needed because Razor strips white-space while in C# code, causing the space between
-                                    buttons to be stripped out.
-                                *@
-                            </span>
-                            @Ajax.ModalLink(
-                                "Delete",
-                                "Delete Action",
-                                "DeleteAgendaActionModal",
-                                "Agenda",
-                                new { id = agendaAction.Id },
-                                new { @class = $"btn btn-danger {disabledCss}" })
+                        else
+                        {
+                            <button data-direction="up" class="btn btn-default reorder-btn">
+                                <span class="glyphicon glyphicon-arrow-up"></span>
+                            </button>
                         }
-                    </td>
+
+                        @if (agendaAction.Id == Model.AgendaActions.Last().Id)
+                        {
+                            <button class="btn btn-default" disabled="disabled">
+                                <span class="glyphicon glyphicon-arrow-down"></span>
+                            </button>
+                        }
+                        else
+                        {
+                            <button data-direction="down" class="btn btn-default reorder-btn">
+                                <span class="glyphicon glyphicon-arrow-down"></span>
+                            </button>
+                        }
+                    </div>
+
+                    @{
+                        var disabledCss = agendaAction.RelatedToActionItem ? "disabled" : string.Empty;
+
+                        @Ajax.ModalLink(
+                                    "Update",
+                                    "Update Action",
+                                    "UpdateAgendaActionModal",
+                                    "Agenda",
+                                    new { id = agendaAction.Id },
+                                    new { @class = $"btn btn-default {disabledCss}" })
+                        <span>
+                            @*
+                Span to prevent buttons being too close to each other.
+                Needed because Razor strips white-space while in C# code, causing the space between
+                buttons to be stripped out.
+                            *@
+                        </span>
+                        @Ajax.ModalLink(
+                            "Delete",
+                            "Delete Action",
+                            "DeleteAgendaActionModal",
+                            "Agenda",
+                            new { id = agendaAction.Id },
+                            new { @class = $"btn btn-danger {disabledCss}" })
+                    }
+                </td>
                 </tr>
             }
         </tbody>
