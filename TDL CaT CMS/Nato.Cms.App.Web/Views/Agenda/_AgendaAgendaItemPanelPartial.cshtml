@@ -25,7 +25,11 @@ else
         <tbody id="agendaAgendaItemTableContent">
             @foreach (var agendaAgendaItem in Model.AgendaAgendaItems)
             {
-                <tr data-agenda-item-id="@agendaAgendaItem.Id" data-agenda-item-position="@agendaAgendaItem.Position" data-section-position="@Model.AgendaSectionHeaderPosition">
+                <tr data-agenda-item-id="@agendaAgendaItem.Id" 
+                    data-agenda-item-position="@agendaAgendaItem.Position" 
+                    data-section-position="@Model.AgendaSectionHeaderPosition"
+                    data-scroll-anchor="S-@Model.AgendaSectionHeaderId-I-@agendaAgendaItem.Id">
+                    
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaAgendaItem.Position)</td>
                     <td class="agenda-item-name">@Html.DisplayFor(model => agendaAgendaItem.Name)</td>
                     <td class="text-right" style="width: 345px;">

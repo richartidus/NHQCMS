@@ -10,6 +10,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
     /// </summary>
     public interface IActionPreviewModel : IStyleableReportElement
     {
+        int Id { get; }
+
         /// <summary>
         /// Gets the position of the action.
         /// </summary>

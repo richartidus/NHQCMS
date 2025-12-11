@@ -17,6 +17,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
         /// <param name="sectionHeader"><see cref="RecordSectionHeader"/> to represent.</param>
         public RecordSectionHeaderPreviewViewModel(RecordSectionHeader sectionHeader)
         {
+            Id = sectionHeader.Id;
             Position = sectionHeader.Position;
             Name = sectionHeader.Name;
             AgendaItems = sectionHeader.RecordAgendaItems.Select(agendaItem => new RecordAgendaItemPreviewViewModel(agendaItem));
@@ -32,6 +33,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Record
             }
         }
 
+        public int Id { get; }
         /// <summary>
         /// Gets the position of the item.
         /// </summary>

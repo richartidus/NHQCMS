@@ -27,7 +27,8 @@ else
         <tbody id="agendaReferenceTableContent">
             @foreach (var agendaReference in Model.AgendaReferences)
             {
-                <tr data-reference-id="@agendaReference.Id">
+                <tr data-reference-id="@agendaReference.Id"
+                    data-scroll-anchor="I-@Model.AgendaAgendaItemId-R-@agendaReference.Id">
                     <td style="width: 80px;">@Html.DisplayFor(model => agendaReference.Position)</td>
                     <td>@Html.DisplayFor(model => agendaReference.Group)</td>
                     <td>@Html.DisplayFor(model => agendaReference.Type)</td>

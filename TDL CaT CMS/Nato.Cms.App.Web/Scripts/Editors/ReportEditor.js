@@ -28,6 +28,8 @@ function ReportEditor(editor) {
 
     /// <field name="_parentSection" type="Object">Object to store the section anchor that was selected.</field>
     var _parentSection = null;
+    var _parentAgendaItem = null;
+    
 
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
@@ -97,7 +99,9 @@ function ReportEditor(editor) {
         _self.hideAgendaItemElementPanels();
 
         // Move the preview panel back to the top level section.
-        window.location.hash = _parentSection;
+        //window.location.hash = _parentSection;
+        //bringAnchorIntoView(_parentSection)
+        _parentAgendaItem = null;
     }
 
     this.onReportChange = function () {
@@ -116,6 +120,7 @@ function ReportEditor(editor) {
         _previewXhr = $.get(previewEndpoint, function (response) {
             $('#previewWindow').empty().append(response);
         });
+        bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
     this.onSectionHeaderChange = function() {
@@ -132,7 +137,7 @@ function ReportEditor(editor) {
         var sectionHeaderRow = $(event.target).closest('tr');
         var sectionHeaderId = sectionHeaderRow.data('sectionHeaderId');
         var sectionHeaderName = sectionHeaderRow.children('.section-header-name').text();
-        var sectionHeaderPosition = sectionHeaderRow.children('.section-header-position').text();
+        var sectionHeaderScrollAnchor = 'preview-S-' + sectionHeaderId;
 
         $('.managing-section-name').text(sectionHeaderName);
         $('.managing-section').removeClass('hide');
@@ -141,9 +146,10 @@ function ReportEditor(editor) {
 
         $('#reportEditor').trigger('report:agendaItemChange', sectionHeaderId);
 
-        var documentPosition = "section-" + sectionHeaderPosition;
-        window.location.hash = documentPosition;
-        _parentSection = documentPosition;
+        //window.location.hash = sectionHeaderScrollAnchor;
+        //bringAnchorIntoView(sectionHeaderScrollAnchor);
+        _parentSection = sectionHeaderScrollAnchor;
+        bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
     this.onAgendaItemChange = function (event, sectionHeaderId) {
@@ -157,11 +163,16 @@ function ReportEditor(editor) {
             throw new Error('Undefined sectionHeaderId.');
         }
 
+        var scrollAnchor = 'preview-S-' + sectionHeaderId;
+
         // Load the panel from the server.
         var requestData = {
             sectionHeaderId: sectionHeaderId
         }
         _agendaItemAjaxPanel.loadPanel(requestData);
+        //window.location.hash = scrollAnchor;
+        //bringAnchorIntoView(scrollAnchor);
+        bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
     this.onAgendaItemManage = function (event) {
@@ -171,8 +182,7 @@ function ReportEditor(editor) {
         var agendaItemRow = $(event.target).closest('tr');
         var agendaItemId = agendaItemRow.data('agenda-item-id');
         var agendaItemName = agendaItemRow.children('.agenda-item-name').text();
-        var agendaItemPosition = agendaItemRow.data('agenda-item-position');
-        var sectionPosition = agendaItemRow.data('section-position');
+        _parentAgendaItem = "preview-I-" + agendaItemId;
 
         $('.managing-agenda-item-name').text(agendaItemName);
         $('.managing-agenda-item').removeClass('hide');
@@ -183,7 +193,9 @@ function ReportEditor(editor) {
         $('#reportEditor').trigger('report:actionChange', agendaItemId);
         $('#reportEditor').trigger('report:actionItemChange', agendaItemId);
 
-        window.location.hash = "section-" + sectionPosition + "-agenda-" + agendaItemPosition;
+        //window.location.hash = agendaItemScrollAnchor;
+        //bringAnchorIntoView(agendaItemScrollAnchor);
+        bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
     this.onReferenceChange = function(event, agendaItemId) {
@@ -197,11 +209,19 @@ function ReportEditor(editor) {
             throw new Error('Undefined agendaItemId.');
         }
 
+        var scrollAnchor = "preview-I-" + agendaItemId;
+
+        var agendaItemRow = $(event.target).closest('li');
+        var agendaItemRowId = agendaItemRow.data('id');
+
         // Load the panel from the server.
         var requestData = {
             agendaItemId: agendaItemId
         }
         _referenceAjaxPanel.loadPanel(requestData);
+        //window.location.hash = scrollAnchor;
+        //bringAnchorIntoView(scrollAnchor);
+        bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
     this.onActionChange = function(event, agendaItemId) {
@@ -215,11 +235,16 @@ function ReportEditor(editor) {
             throw new Error('Undefined agendaItemId.');
         }
 
+        var scrollAnchor = "preview-I-" + agendaItemId;
+
         // Load the panel from the server.
         var requestData = {
             agendaItemId: agendaItemId
         }
+
         _actionAjaxPanel.loadPanel(requestData);
+        //bringAnchorIntoView(scrollAnchor);
+        bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
     this.onActionItemChange = function(event, agendaItemId) {
@@ -233,11 +258,16 @@ function ReportEditor(editor) {
             throw new Error('Undefined agendaItemId.');
         }
 
+        var scrollAnchor = "preview-I-" + agendaItemId;
+
         // Load the panel from the server.
         var requestData = {
             agendaItemId: agendaItemId
         }
+
         _actionItemAjaxPanel.loadPanel(requestData);
+        //bringAnchorIntoView(scrollAnchor);
+        bringParentIntoView(_parentSection, _parentAgendaItem);
     }
 
     this.hideAgendaItemElementPanels = function() {
@@ -246,5 +276,23 @@ function ReportEditor(editor) {
         _referenceAjaxPanel.hidePanel();
         _actionAjaxPanel.hidePanel();
         _actionItemAjaxPanel.hidePanel();
+        _parentAgendaItem = null;
+    }
+
+    function bringAnchorIntoView(anchor) {
+        var element = document.getElementById(anchor);
+        if (element) {
+            element.scrollIntoView({
+                block: 'start'
+            });
+        }
+    }
+
+    function bringParentIntoView(parentSection, parentAgendaItem) {
+        if (parentAgendaItem) {
+            bringAnchorIntoView(parentAgendaItem);
+        } else if (parentSection) {
+            bringAnchorIntoView(parentSection);
+        }
     }
 }

@@ -16,6 +16,7 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
         /// <param name="reference"><see cref="BaseReference"/> to represent.</param>
         protected BaseReferencePreviewViewModel(TReference reference)
         {
+            Id = reference.Id;
             Position = reference.Position;
             RevisionDocumentNumber = reference.Revision.DocumentName;
             ReferenceId = reference.Id;
@@ -25,6 +26,8 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Base
                 Styles |= ReportStyle.Bold;
             }
         }
+
+        public int Id { get; }
 
         /// <summary>
         /// Gets the position of the item.

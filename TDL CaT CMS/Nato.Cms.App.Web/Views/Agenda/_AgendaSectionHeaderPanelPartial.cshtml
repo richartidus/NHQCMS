@@ -25,7 +25,8 @@ else
         <tbody id="agendaSectionHeaderTableContent">
             @foreach (var agendaSectionHeader in Model.AgendaSectionHeaders)
             {
-                <tr data-section-header-id="@agendaSectionHeader.Id">
+                <tr data-section-header-id="@agendaSectionHeader.Id"
+                    data-scroll-anchor="S-@agendaSectionHeader.Id">
                     <td class="section-header-position" style="width: 80px;">@Html.DisplayFor(model => agendaSectionHeader.Position)</td>
                     <td class="section-header-name">@Html.DisplayFor(model => agendaSectionHeader.Name)</td>
                     <td class="text-right" style="width: 345px;">

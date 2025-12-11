@@ -16,10 +16,13 @@ namespace Nato.Cms.App.Web.Models.MeetingDocument.Reports.Agenda
         /// <param name="agendaSectionHeader"><see cref="AgendaSectionHeader"/> to represent.</param>
         public AgendaSectionHeaderPreviewViewModel(AgendaSectionHeader agendaSectionHeader)
         {
+            Id = agendaSectionHeader.Id;
             Position = agendaSectionHeader.Position;
             Name = agendaSectionHeader.Name;
             AgendaItems = agendaSectionHeader.AgendaAgendaItems.Select(agendaItem => new AgendaAgendaItemPreviewViewModel(agendaItem));
         }
+
+        public int Id { get; }
 
         /// <summary>
         /// Gets the position of the item.
