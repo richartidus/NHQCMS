@@ -21,7 +21,7 @@
             <h4>Personal</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.Status)
-                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
+                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control", @readonly = true })
                 @Html.HiddenFor(model => model.Status)
             </div>
 
@@ -68,183 +68,193 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.NationalityId)
-                @Html.DropDownListFor(model => model.NationalityId, Model.Nationalities, string.Empty, new { @class = "form-control" })
+                @Html.LabelFor(model => model.Nationality)
+                @Html.TextBoxFor(model => model.Nationality, new
+                {
+                    @class = "form-control"
+                })
                 @Html.ValidationMessageFor(model => model.NationalityId)
+                
             </div>
 
-            @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
-            {
-                <div class="form-group">
-                    @Html.LabelFor(model => model.NatoOrganisationId)
-                    @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.NatoOrganisationId)
-                </div>
+                @*<div class="form-group">
+                        @Html.LabelFor(model => model.NationalityId)
+                        @Html.DropDownListFor(model => model.NationalityId, Model.Nationalities, string.Empty, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.NationalityId)
+                    </div>*@
 
-                if (string.IsNullOrWhiteSpace(Model.SupportStaffName) == false)
+                @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
                 {
                     <div class="form-group">
-                        @Html.LabelFor(model => model.SupportStaffName)
-                        @Html.TextBoxFor(model => model.SupportStaffName, new
-                        {
-                            @class = "form-control",
-                            data_toggle = "tooltip",
-                            data_placement = "top"
-                        })
+                        @Html.LabelFor(model => model.NatoOrganisationId)
+                        @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.NatoOrganisationId)
+                    </div>
+
+                    if (string.IsNullOrWhiteSpace(Model.SupportStaffName) == false)
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.SupportStaffName)
+                            @Html.TextBoxFor(model => model.SupportStaffName, new
+                            {
+                                @class = "form-control",
+                                data_toggle = "tooltip",
+                                data_placement = "top"
+                            })
+                        </div>
+                    }
+                }
+
+                @if (Model.OfficeSymbols != null)
+                {
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.OfficeSymbolId) <small class="optional-tag">Optional</small>
+                        @Html.DropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.OfficeSymbolId)
                     </div>
                 }
-            }
 
-            @if (Model.OfficeSymbols != null)
-            {
-                <div class="form-group">
-                    @Html.LabelFor(model => model.OfficeSymbolId) <small class="optional-tag">Optional</small>
-                    @Html.DropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.OfficeSymbolId)
+                <div class="form-group hide">
+                    @Html.LabelFor(model => model.Organisation)
+                    @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Organisation)
                 </div>
-            }
 
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.Organisation)
-                @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Organisation)
+                <div class="form-group hide">
+                    @Html.LabelFor(model => model.Position)
+                    @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Position)
+                </div>
             </div>
 
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.Position)
-                @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.Position)
-            </div>
-        </div>
+            <div class="col-md-4">
+                <h4>Contact</h4>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Email)
+                    @Html.TextBoxFor(model => model.Email, new
+                    {
+                        @class = "form-control",
+                        @readonly = true,
+                        data_toggle = "tooltip",
+                        data_placement = "top",
+                        title = "This field cannot be changed."
+                    })
+                </div>
 
-        <div class="col-md-4">
-            <h4>Contact</h4>
-            <div class="form-group">
-                @Html.LabelFor(model => model.Email)
-                @Html.TextBoxFor(model => model.Email, new
+                <div class="form-group">
+                    @Html.LabelFor(model => model.AdditionalEmail) <small class="optional-tag">Optional</small>
+                    @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.AdditionalEmail)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
+                    @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.NsnDsn)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Phone)
+                    <div class="input-group">
+                        <div class="input-group-addon">+</div>
+                        @Html.TextBoxFor(model => model.Phone, new { @class = "form-control" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Phone)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Fax) <small class="optional-tag">Optional</small>
+                    <div class="input-group">
+                        <div class="input-group-addon">+</div>
+                        @Html.TextBoxFor(model => model.Fax, new { @class = "form-control" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Fax)
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <h4>Address</h4>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.AddressLine1)
+                    @Html.TextBoxFor(model => model.AddressLine1, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.AddressLine1)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.AddressLine2)
+                    @Html.TextBoxFor(model => model.AddressLine2, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.AddressLine2)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.AddressLine3)
+                    @Html.TextBoxFor(model => model.AddressLine3, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.AddressLine3)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.City)
+                    @Html.TextBoxFor(model => model.City, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.City)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.State) <small class="optional-tag">Optional</small>
+                    @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.State)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ZipCode)
+                    @Html.TextBoxFor(model => model.ZipCode, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.ZipCode)
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.CountryId)
+                    @Html.DropDownListFor(model => model.CountryId, Model.Countries, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CountryId)
+                </div>
+
+                @if (Model.IsCurrentUserSuperUser &&
+                     Model.IsCurrentUser == false &&
+                     Model.EligibleForSuperUser)
                 {
-                    @class = "form-control",
-                    @readonly = true,
-                    data_toggle = "tooltip",
-                    data_placement = "top",
-                    title = "This field cannot be changed."
-                })
+                    <div class="form-group">
+                        @Html.CheckBoxFor(model => model.SuperUser)
+                        @Html.LabelFor(model => model.SuperUser)
+                    </div>
+                }
+                else
+                {
+                    <div class="helpCursor">
+                        <a href="#" class="helpCursor" data-toggle="tooltip" title="Only NHQC3S Support Staff can be super users.">
+                            <label>
+                                <input type="checkbox" name="SuperUserCheckbox" disabled /> <strong class="defaultLabelColor">Super User</strong> <br />
+                            </label>
+                        </a>
+                    </div>
+                }
             </div>
 
-            <div class="form-group">
-                @Html.LabelFor(model => model.AdditionalEmail) <small class="optional-tag">Optional</small>
-                @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.AdditionalEmail)
+            <div class="col-md-12">
+                <hr />
+
+                @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
+                @if (Model.IsCurrentUser == false)
+                {
+                    @Ajax.ModalLink(
+                        "Delete User",
+                        "Delete User",
+                        "DeleteUserChecks",
+                        "DeleteUser",
+                        new { userId = Model.Id },
+                        new { @class = "btn btn-danger" },
+                        AjaxModalSize.Large)
+                }
+                <button class="btn btn-primary pull-right" type="submit">Save Changes</button>
             </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
-                @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.NsnDsn)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Phone)
-                <div class="input-group">
-                    <div class="input-group-addon">+</div>
-                    @Html.TextBoxFor(model => model.Phone, new { @class = "form-control" })
-                </div>
-                @Html.ValidationMessageFor(model => model.Phone)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Fax) <small class="optional-tag">Optional</small>
-                <div class="input-group">
-                    <div class="input-group-addon">+</div>
-                    @Html.TextBoxFor(model => model.Fax, new { @class = "form-control" })
-                </div>
-                @Html.ValidationMessageFor(model => model.Fax)
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <h4>Address</h4>
-            <div class="form-group">
-                @Html.LabelFor(model => model.AddressLine1)
-                @Html.TextBoxFor(model => model.AddressLine1, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.AddressLine1)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.AddressLine2)
-                @Html.TextBoxFor(model => model.AddressLine2, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.AddressLine2)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.AddressLine3)
-                @Html.TextBoxFor(model => model.AddressLine3, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.AddressLine3)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.City)
-                @Html.TextBoxFor(model => model.City, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.City)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.State) <small class="optional-tag">Optional</small>
-                @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.State)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.ZipCode)
-                @Html.TextBoxFor(model => model.ZipCode, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ZipCode)
-            </div>
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.CountryId)
-                @Html.DropDownListFor(model => model.CountryId, Model.Countries, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.CountryId)
-            </div>
-
-            @if (Model.IsCurrentUserSuperUser &&
-                 Model.IsCurrentUser == false &&
-                 Model.EligibleForSuperUser)
-            {
-                <div class="form-group">
-                    @Html.CheckBoxFor(model => model.SuperUser)
-                    @Html.LabelFor(model => model.SuperUser)
-                </div>
-            }
-            else
-            {
-                <div class="helpCursor">
-                    <a href="#" class="helpCursor" data-toggle="tooltip" title="Only NHQC3S Support Staff can be super users.">
-                        <label>
-                            <input type="checkbox" name="SuperUserCheckbox" disabled /> <strong class="defaultLabelColor">Super User</strong> <br />
-                        </label>
-                    </a>
-                </div>
-            }
-        </div>
-
-        <div class="col-md-12">
-            <hr />
-
-            @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
-            @if (Model.IsCurrentUser == false)
-            {
-                @Ajax.ModalLink(
-                    "Delete User",
-                    "Delete User",
-                    "DeleteUserChecks",
-                    "DeleteUser",
-                    new { userId = Model.Id },
-                    new { @class = "btn btn-danger" },
-                    AjaxModalSize.Large)
-            }
-            <button class="btn btn-primary pull-right" type="submit">Save Changes</button>
-        </div>
-    }
+        }
 </div>
 
 @section Scripts {
