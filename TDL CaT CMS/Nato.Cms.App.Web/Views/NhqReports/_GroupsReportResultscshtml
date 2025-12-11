@@ -1,0 +1,206 @@
+﻿@model Nato.Cms.App.Web.Models.SideBarViewModel
+
+@if (Model != null)
+{
+    if (string.IsNullOrEmpty(Model.GroupLogo) == false)
+    {
+        <a href="@Url.Action("Index", "Group", new { id = Model.GroupId })">
+            <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo" />
+        </a>
+    }
+    else
+    {
+        <a href="@Url.Action("Index", "Group", new { id = Model.GroupId })">
+            <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+        </a>
+    }
+}
+else
+{
+    <a href="@Url.Action("Index", "Home")">
+        <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+    </a>
+}
+
+@if (Model != null)
+{
+    <span class="header">@Model.GroupName</span>
+    if (Model.GroupUserRole != null)
+    {
+        <ul>
+            <li>
+                <a href="@Url.Action("MeetingList", "Submissions", new { id = Model.GroupId })">Meetings</a>
+            </li>
+            <li>
+                <a href="@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })">Voting Information</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Participants", "Group", new { id = Model.GroupId })">Authorised Users</a>
+            </li>
+            @if (Model.NtdlipActive)
+            {
+                <li>
+                    <a href="@Url.Action("Index", "Platform", new { id = Model.GroupId })">NTDLIP</a>
+                </li>
+            }
+        </ul>
+
+        <span class="sub-header dropdown-panel-header" data-toggle="collapse" data-target="#documents-panel">
+            <i class="fa fa-chevron-right arrow" aria-hidden="true"></i>
+            Documents
+        </span>
+        <div id="documents-panel" class="collapse collapse-panel">
+            <ul>
+                <li>
+                    <a href="@Url.Action("Index", "DocumentGeneration")#group=@Model.GroupId">Create Document</a>
+                </li>
+                @if (Model.CanUploadLegacyDocuments)
+                {
+                    <li>
+                        <a href="@Url.Action("Index", "MeetingDocumentAssociation", new { id = Model.GroupId })">Meeting Document Association</a>
+                    </li>
+                }
+                <li>
+                    <a href="@Url.Action("Search", "ProposalSearch", new { groupId = Model.GroupId })">Change Proposals</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Search", "DocumentSearch", new { groupId = Model.GroupId })">Meeting & Other Documents</a>
+                </li>
+            </ul>
+        </div>
+
+        <span class="sub-header dropdown-panel-header" data-toggle="collapse" data-target="#management-panel">
+            <i class="fa fa-chevron-right arrow" aria-hidden="true"></i>
+            Management
+        </span>
+        <div id="management-panel" class="collapse collapse-panel">
+            <ul>
+                @if (Model.CanManage && Model.CanCastVotes)
+                {
+                    <li>
+                        <a href="@Url.Action("ActiveVotingPeriodIndex", "Voting", new { groupId = Model.GroupId })">Cast Votes</a>
+                    </li>
+                }
+                @if (Model.CanManage && Model.CanManagePendingAccess)
+                {
+                    <li>
+                        <a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a>
+                    </li>
+                }
+
+                    <li>
+                        <a href="@Url.Action("Index", "ConfigurationItem", new { id = Model.GroupId })">Configuration Item Management</a>
+                    </li>
+                    
+                @if (Model.CanManage && Model.CanManageMeetings)
+                {
+                    <li>
+                        <a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Meeting Management</a>
+                    </li>
+                }
+                @if (Model.CanManage && Model.CanManageVotingPeriods)
+                {
+                    <li>
+                        <a href="@Url.Action("VotingPeriodDocumentsIndex", "Voting", new { groupId = Model.GroupId })">Voting Management</a>
+                    </li>
+                }
+                @if (Model.CanManage && Model.CanManageManageGroups)
+                {
+                    <li>
+                        <a href="@Url.Action("Edit", "Group", new { groupId = Model.GroupId })">Landing Page Management</a>
+                    </li>
+                }
+                @if (Model.CanManage && Model.CanManageMissingFiles)
+                {
+                    <li>
+                        <a href="@Url.Action("Index", "MissingFile" , new { id=Model.GroupId })">Missing File Management</a>
+                    </li>
+                }
+            </ul>
+        </div>
+        
+        <span class="sub-header dropdown-panel-header" data-toggle="collapse" data-target="#meeting-items-panel">
+            <i class="fa fa-chevron-right arrow" aria-hidden="true"></i>
+            Meeting Items
+        </span>
+        <div id="meeting-items-panel" class="collapse collapse-panel">
+            <ul>
+                <li>
+                    <a href="@Url.Action("Index", "MySubmissions", new { id = Model.GroupId })">My Submissions</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("IndexByGroup", "MeetingAttendance", new { id = Model.GroupId})">Attendance List</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("AgendaByGroup", "MeetingDocument", new { id = Model.GroupId })">Meeting Agenda</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("RecordOfMeetingByGroup", "MeetingDocument", new { id = Model.GroupId })">Record of Meeting</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "MovementRecord", new { groupId = Model.GroupId })">Change Proposal Movement Record</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("ActionItemStatusList", "ActionItemStatus", new { groupId = Model.GroupId })">Action Item Status List</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "SubmissionLog", new { id = Model.GroupId })">Submission Log</a>
+                </li>
+            </ul>
+        </div>
+    }
+}
+
+<span class="header">Information</span>
+<ul>
+    <li>
+        <a href="@Url.Action("TravelersInfo", "Home")">Travellers Info</a>
+    </li>
+    <li>
+        <a href="@Url.Action("Disclaimer", "Home")">Disclaimer</a>
+    </li>
+    <li>
+        <a href="https://nso.nato.int">STANAGs</a>
+    </li>
+    <li>
+        <a href="https://nhqc3s.hq.nato.int/Apps/ETSI/etsi.htm">ETSI Stds</a>
+    </li>
+    <li>
+        <a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP2/default.aspx">NISPViewer</a>
+    </li>
+    <li>
+        <a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP/index.html">NISP</a>
+    </li>
+</ul>
+
+<script>
+    $(function () {
+
+        $(".collapse-panel").on("shown.bs.collapse ", function () {
+            /// <summary>When a panel is shown, store its value in local storage.</summary>
+
+            $(this).prev().find(".fa").toggleClass("fa-chevron-right fa-chevron-down");
+            localStorage.setItem($(this).prev().data("target"), true);
+        });
+
+        $(".collapse-panel").on("hidden.bs.collapse", function () {
+            /// <summary>When a panel is hidden, store its value in local storage.</summary>
+
+            $(this).prev().find(".fa").toggleClass("fa-chevron-right fa-chevron-down");
+            localStorage.setItem($(this).prev().data("target"), false);
+        });
+
+
+        $(".dropdown-panel-header").each(function () {
+            /// <summary>
+            /// For each dropdown panel header, retrieve its bootstrap collapse value and show/hide.
+            /// </summary>
+
+            var targetId = $(this).data("target");
+            var keyValue = localStorage.getItem(targetId);
+            if (keyValue && keyValue === 'true') {
+                $(targetId).collapse('show');
+            }
+        });
+    });
+</script>

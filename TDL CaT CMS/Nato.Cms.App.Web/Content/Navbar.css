@@ -42,6 +42,13 @@
         color: #0C3A6B;
     }
 
+    .navbar-nato .navbar-nav .dropdown-menu {
+        max-height: 500px;
+        margin-bottom: 10px;
+        overflow-x: scroll;
+        -webkit-overflow-scrolling: touch;
+    }
+
     .navbar-nato .navbar-nav > li > a {
         padding-top: 25px;
         padding-bottom: 25px;
