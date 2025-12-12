@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
+﻿using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -42,7 +43,7 @@ namespace Nato.Cms.App.Web.Models.Users
             FirstName = user.FirstName;
             Nationality = user.Nationality.Name;
             Position = user.Position;
-            OrganisationId = user.OrganisationId;
+            OrganisationId = currentUser.OrganisationId;
             OfficeSymbolId = user.OfficeSymbol?.Id;
             SuperUser = user.SuperUser;
 
@@ -121,6 +122,36 @@ namespace Nato.Cms.App.Web.Models.Users
         public string MilitaryService { get; private set; }
 
         /// <summary>
+        /// Gets or sets a list of Nationalities
+        /// </summary>
+        public SelectList Nationalities { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nations for nationality drop-down.
+        /// </summary>
+        /// <remarks>
+        /// Not a SelectList because data attributes are used client-side.
+        /// </remarks>
+        [DisplayName("Nationality")]
+        public int? NationalityId { get; set; }
+
+
+        ///// <summary>
+        ///// Gets or sets a list of Nationalities
+        ///// </summary>
+        //public SelectList Nationalities { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nations for nationality drop-down.
+        /// </summary>
+        /// <remarks>
+        /// Not a SelectList because data attributes are used client-side.
+        /// </remarks>
+        //[DisplayName("Nationality")]
+        //public int? NationalityId { get; set; }
+
+
+        /// <summary>
         /// Gets the nationality of the user.
         /// </summary>
         /// <remarks>
@@ -149,14 +180,19 @@ namespace Nato.Cms.App.Web.Models.Users
         public int? OfficeSymbolId { get; set; }
 
         /// <summary>
+        /// Gets or Sets the list of NATO Organisations
+        /// </summary>
+        public SelectList Organisations { get; set; }
+
+        /// <summary>
         /// Gets or sets the chosen organisation.
         /// </summary>
+        [DisplayName("NATO Organisation")]
         public int? OrganisationId { get; set; }
 
         /// <summary>
         /// Gets or sets the name of the NATO organisation.
         /// </summary>
-        [DisplayName("NATO Organisation")]
         public string NatoOrganisationName { get; set; }
 
         /// <summary>
@@ -199,7 +235,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public IUserDetailsViewModel ToUpdateRequest(User user)
         {
             OrganisationId = user.OrganisationId;
-            Status = user.Status;
             Email = user.Email;
             Nationality = user.Nationality.Name;
 

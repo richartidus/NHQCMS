@@ -71,5 +71,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets the <see cref="User.Phone"/>.
         /// </summary>
         public string Phone { get; private set; }
+
     }
 }
