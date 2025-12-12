@@ -21,7 +21,15 @@
             <h4>Personal</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.Status)
-                @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control", @readonly = true })
+                @Html.EnumDropDownListFor(model => model.Status, new
+                {
+                    @class = "form-control",
+                    @readonly = true,
+                    @disabled = "disabled",
+                    data_toggle = "tooltip",
+                    data_placement = "top",
+                    title = "This field cannot be changed."
+                })
                 @Html.HiddenFor(model => model.Status)
             </div>
 
@@ -71,24 +79,20 @@
                 @Html.LabelFor(model => model.Nationality)
                 @Html.TextBoxFor(model => model.Nationality, new
                 {
-                    @class = "form-control"
+                    @class = "form-control",
+                    @readonly = true,
+                    data_toggle = "tooltip",
+                    data_placement = "top",
+                    title = "This field cannot be changed."
                 })
-                @Html.ValidationMessageFor(model => model.NationalityId)
-                
             </div>
 
-                @*<div class="form-group">
-                        @Html.LabelFor(model => model.NationalityId)
-                        @Html.DropDownListFor(model => model.NationalityId, Model.Nationalities, string.Empty, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.NationalityId)
-                    </div>*@
-
-                @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
+                @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false || Html.DisplayTextFor(model => model.Status).ToString() == Statuses.NATO.ToString())
                 {
                     <div class="form-group">
-                        @Html.LabelFor(model => model.NatoOrganisationId)
+                        @Html.LabelFor(model => model.OrganisationId)
                         @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(model => model.NatoOrganisationId)
+                        @Html.ValidationMessageFor(model => model.OrganisationId)
                     </div>
 
                     if (string.IsNullOrWhiteSpace(Model.SupportStaffName) == false)

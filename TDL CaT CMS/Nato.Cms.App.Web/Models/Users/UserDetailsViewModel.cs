@@ -42,9 +42,8 @@ namespace Nato.Cms.App.Web.Models.Users
             LastName = user.LastName;
             FirstName = user.FirstName;
             Nationality = user.Nationality.Name;
-            NationalityId = user.Nationality.Id;
             Position = user.Position;
-            OrganisationId = user.OrganisationId;
+            OrganisationId = currentUser.OrganisationId;
             OfficeSymbolId = user.OfficeSymbol?.Id;
             SuperUser = user.SuperUser;
 
@@ -136,6 +135,22 @@ namespace Nato.Cms.App.Web.Models.Users
         [DisplayName("Nationality")]
         public int? NationalityId { get; set; }
 
+
+        ///// <summary>
+        ///// Gets or sets a list of Nationalities
+        ///// </summary>
+        //public SelectList Nationalities { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nations for nationality drop-down.
+        /// </summary>
+        /// <remarks>
+        /// Not a SelectList because data attributes are used client-side.
+        /// </remarks>
+        //[DisplayName("Nationality")]
+        //public int? NationalityId { get; set; }
+
+
         /// <summary>
         /// Gets the nationality of the user.
         /// </summary>
@@ -172,22 +187,13 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the chosen organisation.
         /// </summary>
+        [DisplayName("NATO Organisation")]
         public int? OrganisationId { get; set; }
 
         /// <summary>
         /// Gets or sets the name of the NATO organisation.
         /// </summary>
         public string NatoOrganisationName { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of nato organisations drop-down.
-        /// </summary>
-        /// <remarks>
-        /// Not a SelectList because data attributes are used client-side.
-        /// </remarks>
-        /// 
-        [DisplayName("NATO Organisation")]
-        public int? NatoOrganisationId { get; set; }
 
         /// <summary>
         /// Gets or sets the name of the Support Staff.

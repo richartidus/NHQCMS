@@ -997,11 +997,6 @@ namespace Nato.Cms.App.Web.Controllers
                        
             model.Organisations = GetNatoOrganisationsList();
 
-            model.Nationalities = GetNationalitiesList();
-
-
-
-
             model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
@@ -1014,25 +1009,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return model;
-        }
-
-        private SelectList GetNationalitiesList()
-        {
-            var natoCommunity = GetRepository<Community>().GetNatoCommunity();
-            var natoList = GetRepository<Nation>()
-                .Get()
-                .Select(nation => new DataSelectListItem
-                {
-                    Value = nation.Id.ToString(),
-                    Text = nation.Name,
-                    DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
-                })
-                .OrderBy(nation => nation.Text).ToList();
-
-            var list = GetRepository<Nation>().Get().ToList();
-
-            var result = new SelectList(list, "Id", "Name");
-            return result;
         }
 
         private SelectList GetNatoOrganisationsList()
@@ -1159,6 +1135,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
 
+
             var natoGrade = default(NatoRankTitle);
             if (model.NatoGradeId.HasValue)
             {
@@ -1180,8 +1157,6 @@ namespace Nato.Cms.App.Web.Controllers
             var country = GetRepository<Nation>().Get(model.CountryId);
 
             user.Status = model.Status.Value;
-            user.Nationality = GetRepository<Nation>().Get((int)model.NationalityId);
-
 
             user.SubStatus = model.SubStatus;
 
