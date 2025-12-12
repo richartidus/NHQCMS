@@ -53,7 +53,7 @@
 
 #meeting-document ol > li:before {
     counter-increment: list;
-    content: "(" counter(list, lower-alpha) ")";
+    content: "(" counter(list, numeric) ")";
     float: left;
     width: 40px;
 }
