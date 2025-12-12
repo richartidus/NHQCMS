@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <summary>
         /// The reference numbering type.
         /// </summary>
-        private const NumberFormatValues ReferencesNumberingType = NumberFormatValues.LowerLetter;
+        private const NumberFormatValues ReferencesNumberingType = NumberFormatValues.Decimal;
 
         /// <summary>
         /// The reference numbering format.
@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <summary>
         /// The action numbering type.
         /// </summary>
-        private const NumberFormatValues ActionsNumberingType = NumberFormatValues.LowerLetter;
+        private const NumberFormatValues ActionsNumberingType = NumberFormatValues.Decimal;
 
         /// <summary>
         /// The action numbering format.
