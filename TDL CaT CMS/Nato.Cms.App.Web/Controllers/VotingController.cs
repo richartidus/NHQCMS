@@ -17,7 +17,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.EntityServices.Interfaces;
-using Nato.Cms.Domain.Services.EntityServices.NatoWorkingStructures;
 using Nato.Cms.Domain.Services.EntityServices.Voting;
 using Nato.Cms.Logging;
 
@@ -147,10 +146,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId">Group to show voting results for.</param>
         /// <param name="periodId">Period to show voting results for.</param>
+        /// <param name="onlyActiveVotingEntities">If to show only the voting entities that have casted a vote.</param>
         /// <returns>View with a list of voting results.</returns>
         [RequireInGroupWithPermission(Permission.VotingViewResults, "groupId")]
         [GroupSideBar("groupId")]
-        public ActionResult VotingResults(int groupId, int? periodId)
+        public ActionResult VotingResults(int groupId, int? periodId, bool onlyActiveVotingEntities = false)
         {
             ActionResult result;
             try
@@ -194,6 +194,23 @@ namespace Nato.Cms.App.Web.Controllers
                         .Select(dv => dv.Id)
                         .ToList();
                 documentVotingLinkIds.ForEach(d => model.Results.Add(ConvertToVoteResultsViewModel(d, votingEntities)));
+
+                model.OnlyShowActiveVotingEntities = onlyActiveVotingEntities;
+
+                // Remove any inactive voting entities
+                if (onlyActiveVotingEntities)
+                {
+                    var activeVotingEntities = model.Results.First().VotingEntities
+                    .Where(ve => model.Results.Any(r => r.Votes.Keys.Contains(ve.Key)))
+                    .ToDictionary(ve => ve.Key, ve => ve.Value);
+
+                    //Override the voting entities to only the active ones
+                    foreach (var voteResult in model.Results)
+                    {
+                        voteResult.VotingEntities = activeVotingEntities;
+                    }
+                }
+
 
                 model.Results = model.Results.OrderBy(votingResult => votingResult.MultiDocumentNumber ?? 0)
                     .ThenBy(votingResult => votingResult.ConfigurationItemName)

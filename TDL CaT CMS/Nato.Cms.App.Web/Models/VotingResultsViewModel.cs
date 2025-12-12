@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using Nato.Cms.Domain.Models;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Web.Mvc;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -24,6 +24,12 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets selected <see cref="VotingPeriod"/> identifier.
         /// </summary>
         public int VotingPeriodId { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether only active voting entities are displayed.
+        /// </summary>
+        [DisplayName("Only Show Active Voting Entities")]
+        public bool OnlyShowActiveVotingEntities { get; set; } = false;
 
         /// <summary>
         /// Gets or sets selected <see cref="VotingPeriod"/>.

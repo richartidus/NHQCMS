@@ -8,11 +8,17 @@
     <div id="meeting" class="pull-left">
         Meeting Archive: @Html.DropDownListFor(model => model.VotingPeriodId, Model.AvailableVotingPeriods)
     </div>
+
 </div>
 
 <hr />
 
 <h3>@ViewBag.Title (@Model.VotingPeriod.VotingPeriodStartDate.ToString("d") - @Model.VotingPeriod.VotingPeriodEndDate.ToString("d"))</h3>
+
+<div>
+    @Html.CheckBoxFor(model => model.OnlyShowActiveVotingEntities)
+    @Html.DisplayNameFor(model => model.OnlyShowActiveVotingEntities)
+</div>
 
 <div id="results" class="voting-results">
     @if (Model.Results.Any())
@@ -36,11 +42,11 @@
                         <tr>
                             @if (model.IsVotingExpiredPrematurely)
                             {
-                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId}, new { @class = "premature-voting-period" })</td>
+                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, new { @class = "premature-voting-period" })</td>
                             }
                             else
                             {
-                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId}, null)</td>
+                                <td>@Html.ActionLink(model.DlcpNumber, "Document", "Documents", new { id = model.DocId }, null)</td>
                             }
                             <td>@Html.DisplayFor(m => model.SectionName)</td>
                             @foreach (KeyValuePair<int, string> votingEntity in model.VotingEntities)
@@ -72,10 +78,10 @@
 {
     @Scripts.Render("~/bundles/DataTables-Basic")
 
-    <script type="text/javascript">
+<script type="text/javascript">
         $(document).ready(function () {
-            $('#@Html.IdFor(model => model.VotingPeriodId)').change(function () {
-                var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId })' + '&periodId=' + $('#@Html.IdFor(model => model.VotingPeriodId)').val();
+            $('#@Html.IdFor(model => model.VotingPeriodId), #@Html.IdFor(model => model.OnlyShowActiveVotingEntities)').change(function () {
+                var url = '@Url.Action("VotingResults", "Voting", new { groupId = Model.GroupId})' + '&periodId=' + $('#@Html.IdFor(model => model.VotingPeriodId)').val() + '&onlyActiveVotingEntities=' + $('#@Html.IdFor(model => model.OnlyShowActiveVotingEntities)').is(':checked');
                 window.location.href = url;
             });
 
@@ -85,12 +91,11 @@
                     leftColumns: 2
                 },
                 paging: false,
-                scrollY: 'calc(100vh - 370px)',
-                scrollX: true,
+                scrollX: !$('#@Html.IdFor(model => model.OnlyShowActiveVotingEntities)').is(':checked'),
                 "order": []
             });
 
             $('#votingResultsTable').width('100%');
         });
-    </script>
+</script>
 }
